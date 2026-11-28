@@ -1838,3 +1838,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   LAB lines (LOCAL_INTERCONNECT at X13) → PORTAADDR[i]; data out leaves over M4K_BUFFER (like an LE buffer) into the
   neighbouring LAB's lines or onto R4 / C4; the clock over a line → M4K_LEFT_CONTROL_INPUT → CLK0. Contents, layouts and
   modes are decoded already (m9kpatch.py, m9k_mode.json, board-tested 2026-11-23). Plan M6 in STATUS.md.
+- 18:59 Batch 310-339: 28 of 30 exact, 2 unroutable. All random designs 173/180 exact, 4 differ, 3 unroutable.
+  Plan rewritten (user): M6 robust builds without Quartus at build time (current), M7 baseline from models, M8 M9K ROM,
+  M9 long wires, M10 multipliers, M11 more I/O. M6 measure: first-build exactness with probing off; batch 340-369.
