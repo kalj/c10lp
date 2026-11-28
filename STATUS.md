@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-28 20:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-28 22:22. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -93,4 +93,4 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-designcheck.py on 30 more fresh random designs. Next: scoping M9K memory in the flow.
+M6 experiment: 30 fresh random designs with C4 -> R4 turns out of the database (first build 24/30 exact with them).
