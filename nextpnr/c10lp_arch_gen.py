@@ -160,7 +160,9 @@ def tile_pips(m, dw, seen_nb, x, y):
             if r in (-1, 4) and m.bits(r4, f"C4_X{x - a}_Y{y - r}_N0_I{w2}") is not None:
                 pips.append((f"R4_{w}_{k}", f"C4_{w2}_{a}_{r}"))
     for w2, a, r in c4_wires():
-        if 0 <= r <= 3:
+        # C4 -> R4 turns: 7 of the 10 corrections in the M6 measurement's first-build failures (legality varies by
+        # position beyond the learned key); C10LP_NO_C4R4=1 leaves them out of the database (experiment)
+        if 0 <= r <= 3 and os.environ.get("C10LP_NO_C4R4") != "1":
             c4 = f"C4_X{x - a}_Y{y - r}_N0_I{w2}"
             for w, k in r4_wires():
                 if k == (-1 if w in R4_RIGHT else 3) and m.bits(c4, f"R4_X{x - k}_Y{y}_N0_I{w}") is not None:

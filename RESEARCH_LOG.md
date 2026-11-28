@@ -1841,3 +1841,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 18:59 Batch 310-339: 28 of 30 exact, 2 unroutable. All random designs 173/180 exact, 4 differ, 3 unroutable.
   Plan rewritten (user): M6 robust builds without Quartus at build time (current), M7 baseline from models, M8 M9K ROM,
   M9 long wires, M10 multipliers, M11 more I/O. M6 measure: first-build exactness with probing off; batch 340-369.
+- 21:28 **M6 measurement (30 fresh designs, probing off): first build exact 24/30 (80%)**: small 19/20, larger 5/10;
+  after corrections 28/30; all routed. 7 of the 10 corrections the 6 failures needed were C4 → R4 turns (refused).
+  Experiment: the same measurement on another fresh batch with C4 → R4 turns out of the database (C10LP_NO_C4R4=1).
