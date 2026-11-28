@@ -284,6 +284,7 @@ class Model:
         self._exact_edge = None                          # and of hops onto / off the bottom edge's C4s
         self._fix = None                                 # cross-check corrections (hopfix.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
+        self._bad_keys = None                            # C4 -> R4 keys refused somewhere
         self._memo = {}                                  # bits() per (u, v, min_inst)
         self._lfb_any = None
         # local feedback measured with the RCF oracle (R4 detours, out/localfb_oracle*.json): class-independent, so
@@ -411,7 +412,18 @@ class Model:
                 pc = os.path.join(OUT, "corner.json")
                 self._corner = json.load(open(pc)) if os.path.exists(pc) else {}
             import corner as CO
+            if self._bad_keys is None:
+                # C4 -> R4 keys Quartus refused somewhere (hopfix.json "refused"): their legality varies by position, so
+                # they aren't used at all (M6 experiment: without C4 -> R4 turns 25/26 routed designs were exact on the
+                # first build but 4/10 larger ones didn't route; with all of them 24/30 and 7 of 10 corrections were
+                # refused C4 -> R4 turns)
+                self._bad_keys = set()
+                for hk, he in (self._fix or {}).items():
+                    if isinstance(he, dict) and he.get("refused") and hk.startswith("C4_") and "->R4_" in hk:
+                        self._bad_keys |= {f"{a}|{b}" for a, b, _xy, _f in CO.keys(*hk.split("->"))}
             for kd, kk, (dx, dy), _fr in CO.keys(u, v):      # not `kind`: that is this module's kind()
+                if f"{kd}|{kk}" in self._bad_keys:
+                    return None
                 e = self._corner.get(f"{kd}|{kk}")
                 an = CO.anchor(dx, dy)
                 if e and an:

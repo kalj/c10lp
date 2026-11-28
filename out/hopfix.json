@@ -1463,5 +1463,9 @@
    ]
   ],
   "evidence": "rd365 cross-check: all honoured"
+ },
+ "C4_X5_Y3_N0_I18->LOCAL_INTERCONNECT_X6_Y5_N0_I15": {
+  "refused": true,
+  "evidence": "RCF error in the rd392 cross-check"
  }
 }

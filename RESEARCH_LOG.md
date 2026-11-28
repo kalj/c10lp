@@ -1844,3 +1844,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 21:28 **M6 measurement (30 fresh designs, probing off): first build exact 24/30 (80%)**: small 19/20, larger 5/10;
   after corrections 28/30; all routed. 7 of the 10 corrections the 6 failures needed were C4 → R4 turns (refused).
   Experiment: the same measurement on another fresh batch with C4 → R4 turns out of the database (C10LP_NO_C4R4=1).
+- 23:41 **Experiment without C4 → R4 turns (30 fresh designs): first build exact 25/30**, 4 unroutable (all larger), so
+  25 of the 26 routed designs exact on the first build (96%); with the turns 24/30 and 0 unroutable. Middle way: only
+  C4 → R4 keys Quartus has refused somewhere are left out (switchmodel); testing on another fresh batch (400-429).
