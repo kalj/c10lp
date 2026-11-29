@@ -61,13 +61,15 @@ it is parked with a note and the next one starts.
 - `make design V=FILE TOP=MODULE`: one command from Verilog to a checked bitstream.
 
 **Next, in order** (the end goal first: a build with no Quartus; then capabilities beyond it):
-1. **M6: robust builds without Quartus at build time (current).** Today the build can call the Quartus oracle when a
+1. **M6: robust builds without Quartus at build time: parked 2026-11-29 17:50 (time box).** Reached: on-demand probing off
+   by default, parallel stress test, first build exact 87% of fresh designs (94% of those that route). Open: ~1 in 8
+   fresh designs with 10-16 registers doesn't route (congestion; router2 and wider regions didn't help). Today the build can call the Quartus oracle when a
    net doesn't route, and every database rebuild re-routes the named designs.
    - (a) The remaining stress failures (1-2 unroutable, 4 with one unexplained Quartus-only cell); (b) designs with
      30-60 LEs (more corpus where they go, wider regions); (c) freeze the learned corrections so builds are
      reproducible; (d) on-demand probing off by default.
    - Done when 95% of fresh random designs up to 16 registers come out exact on the first build with no Quartus call.
-2. **M7: no Quartus at all: the baseline from models.** Today `make baseline` compiles the empty design once.
+2. **M7: no Quartus at all: the baseline from models (current).** Today `make baseline` compiles the empty design once.
    - Done so far: the LAB default pattern (22 cells, 83% of the core bits, exact).
    - (a) The M9K / multiplier columns' default cells; (b) the edge rows and the left / right edge columns; (c) the
      periphery (the I/O tiles' settings for unused and used pins; needs their meaning, not a copy of the file).
@@ -93,4 +95,4 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M6: rerunning the 10 non-exact designs of the 60-design measurement with the router2 fallback (4 designs x 3 seeds).
+M7 (a): analysing the baseline's M9K / multiplier column defaults (offline, no compiles).

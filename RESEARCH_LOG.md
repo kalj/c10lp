@@ -1888,3 +1888,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 16:46 Rerun with the router2 fallback: still 7 unroutable of 60 (router2 doesn't finish them either). And a flaw:
   when the routers run out of time they name no failing net, and npnr_io then gave up at once, never trying its larger
   fallback regions; now such a round moves on to the next region (the first is 5 x 4 LABs, tight for 16 registers).
+- 17:47 Rerun with the region fallback for congestion: the 7 still don't route (4 now hit designcheck's 30-minute cap
+  while npnr_io works through the regions). **M6 parked (time box)** at: first build exact 78/90 (87%) over the two
+  latest fresh batches, 94% of the designs that route; ~1 in 8 fresh designs (mostly 10-16 registers) doesn't route.
+  Open M6 items stay listed. Next: M7 (the baseline from models), step (a): the M9K / multiplier columns' defaults.
