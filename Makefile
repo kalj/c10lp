@@ -99,7 +99,7 @@ npnr-lock: out/lock.json out/lo_quartus_0000.rbf
 design: out/lo_quartus_0000.rbf
 	python3 flow/design.py $(V) $(TOP)
 
-.PHONY: design baseline blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock
+.PHONY: design baseline blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock npnr-rom
 
 # M8: a 16-word ROM in an M9K (examples/rom.v, rom.hex): address from D1..D4, D5 = bit 0 xor bit 1 of the word
 out/rom.json: examples/rom.v examples/rom.hex
