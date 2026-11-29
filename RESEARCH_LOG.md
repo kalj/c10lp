@@ -1943,3 +1943,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   off each build's residual. Held out (first batch, 287 builds): **944 taps right, 25 wrong, 1,433 unknown** (source
   keys not seen in training). out/m9k_taps.json (316 keys). Next: the path library from the corpus routes whose hops
   are all priced, and the M9K tile in the database.
+- 21:03 M8 path library (m9kpaths.py): 1,026 address and 875 data corpus routes fully priced (taps, M4K_BUFFER
+  defaults, switch model) over 56 M9K sites -> out/m9kpaths.json. Unpriced hops are mostly LAB-side R4/C4 drivers next
+  to the M9K column and unseen taps.
