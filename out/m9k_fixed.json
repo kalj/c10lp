@@ -1,5 +1,5 @@
 {
-"about": "M8 (m9kclk.py): cells of an M9K used as a 512 x 9 ROM, relative to the M9K column's first frame (f0 of the next LAB column - 300) and the row anchor; [frame, row, value]. rom512x9: in every romx: build (outside the contents); clk_global: CLK0 from the row clock via LAB_CLK I5 / BLK_CLK_BUF I5 (every romxk: build with that path); clk_local: CLK0 from a local line via M4K_LEFT_CONTROL_INPUT also clears this cell",
+"about": "M8 (m9kclk.py): cells of an M9K used as a 512 x 9 ROM, relative to the M9K column's first frame (f0 of the next LAB column - 300) and the row anchor; [frame, row, value]. rom512x9: in every romx: build (outside the contents, frames 14..269); clk_global: CLK0 from the row clock via LAB_CLK I5 / BLK_CLK_BUF I5 (every romxk: build with that path); clk_local: CLK0 from a local line via M4K_LEFT_CONTROL_INPUT also clears this cell",
 "rom512x9": [
 [
 1,
@@ -24,36 +24,6 @@
 [
 13,
 -11,
-1
-],
-[
-268,
--17,
-1
-],
-[
-268,
--15,
-1
-],
-[
-269,
--20,
-1
-],
-[
-269,
--19,
-1
-],
-[
-269,
--18,
-1
-],
-[
-269,
--16,
 1
 ]
 ],

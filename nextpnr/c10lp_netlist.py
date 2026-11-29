@@ -79,8 +79,7 @@ def main() -> int:
                                       port_directions={**{k: "input" for k in conn_r if k != "Q"}, "Q": "output"},
                                       connections=conn_r)
     # M8: M9K ROMs (yosys/c10lp_m9k.txt): a M9K_ROM cell; its contents go to the assembler through the side file.
-    # Constant address bits come from one constant-0 LUT (the library routes start at LE buffers); data bits 0..3 only
-    # (M4K_BUFFER 0..3, the routes the corpus has)
+    # Data bits 0..3 only (M4K_BUFFER 0..3, the routes the corpus has)
     roms = ynet.roms(path, top)
     used = {v for d in design.values() for v in d["inputs"].values()} | {out_net}
     for name, r in sorted(roms.items()):
@@ -89,15 +88,11 @@ def main() -> int:
             raise SystemExit(f"{name}: the ROM's clock must be the design's clock")
         for j, a in enumerate(r["addr"]):
             if a.startswith("1'b"):
+                # a constant address bit stays unconnected: an M9K address pin without a route reads 1, and Quartus
+                # (rom design's check build) leaves it so and stores the words there (the assembler does the same)
                 if a != "1'b0":
                     raise SystemExit(f"{name}: address bit {j} tied to 1 not supported")
-                if "rom_gnd" not in design:
-                    design["rom_gnd"] = dict(mask=0, inputs={}, net="rom_gnd_net", registered=False, q=None,
-                                             src="rom_gnd")
-                    cells["rom_gnd"] = dict(type="LUT4", parameters={"INIT": "0" * 16}, attributes={},
-                                            port_directions={"F": "output"}, connections={"F": [bit("rom_gnd_net")]})
-                    phys_of["rom_gnd"] = {}
-                a = "rom_gnd_net"
+                continue
             conn[f"A[{j}]"] = [bit(a)]
         for k, q in enumerate(r["data"]):
             if q in used:
@@ -199,6 +194,68 @@ def main() -> int:
                            and ox0 <= int(m_[1]) <= ox1 and oy0 <= int(m_[2]) <= oy1})
             oi_ = next(i for i, d in design.items() if d["net"] == out_net or (d["registered"] and d["q"] == out_net))
             regions[oi_] = [list(c) for c in cand]
+        if roms:
+            # M8: the ROM's site, from the M9K path library (m9kpaths.json): its address routes start at LE buffers
+            # of certain LABs and its data routes end at lines of others, so the cells driving the address must sit
+            # in the former (and, pin-fed, where the pin paths reach), the LUTs reading the data in the latter (the
+            # output LUT also within its D5 candidates); the first site where every such set is non-empty
+            m9 = json.load(open(os.path.join(HERE, "out", "m9kpaths.json")))
+            starts, ends, sbank = {}, {}, {}
+            maddr = json.load(open(os.path.join(HERE, "out", "m9k_addr.json")))
+            for k in m9["address"]:
+                site, s0, e = k.split("|")
+                mm = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)", s0)      # LE n drives buffers 2n, 2n + 1
+                le_ = (int(mm[1]), int(mm[2]), int(mm[3]) // 2)
+                ln = e.rsplit("_I", 1)[1]
+                starts.setdefault(site, set()).add(le_)
+                for bk in ("A", "B"):                     # address bit 0's mux takes bank A lines, bits 1..8 bank B
+                    if ln in maddr["lines"][bk]:
+                        sbank.setdefault((site, bk), set()).add(le_)
+            for k in m9["data"]:
+                site, s0, e = k.split("|")
+                mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)", e)
+                q_ = int(s0.rsplit("_I", 1)[1])               # M4K_BUFFER k carries data bit k
+                ends.setdefault((site, q_), set()).add((int(mm[1]), int(mm[2])))
+                ends.setdefault(site, set()).add((int(mm[1]), int(mm[2])))
+            (rname, r), = roms.items() if len(roms) == 1 else (_ for _ in ()).throw(SystemExit("one ROM per design"))
+            anets = {a for a in r["addr"] if not a.startswith("1'b")}
+            dnets = {q for q in r["data"] if q in used}
+            drv = [i for i, d in design.items() if (d["q"] if d["registered"] else d["net"]) in anets]
+            # the bank each driver needs: bank A if it feeds address bit 0, B for the others (both: the constant)
+            need = {i: {"A" if j == 0 else "B" for j, a in enumerate(r["addr"])
+                        if a == (design[i]["q"] if design[i]["registered"] else design[i]["net"])} for i in drv}
+            rd = [i for i, d in design.items() if set(d["inputs"].values()) & dnets]
+            best = None
+            for site in sorted(set(starts) & {e for e in ends if isinstance(e, str)}, key=lambda st: -len(starts[st])):
+                if len(starts[site]) < len(drv):
+                    continue
+                sets_ = {}
+                for i in drv:
+                    # pin-fed: anywhere its pins' paths reach (not only the placement rectangle near the output)
+                    pins_i = {pin_of[v] for v in design[i]["inputs"].values() if v in pin_of}
+                    base = set.intersection(*[reach.get(p_, set()) for p_ in pins_i]) if pins_i else None
+                    ok_ = set.intersection(*[sbank.get((site, bk), set()) for bk in need[i]])
+                    sets_[i] = {c for c in ok_ if base is None or c[:2] in base}
+                for i in rd:
+                    # the LABs every data bit it reads reaches
+                    bits_i = [k_ for k_, q in enumerate(r["data"]) if q in set(design[i]["inputs"].values())]
+                    e_ = set.intersection(*[ends.get((site, k_), set()) for k_ in bits_i])
+                    if i in regions and regions[i] and len(regions[i][0]) == 3:      # the output LE's candidates
+                        sets_[i] = [c for c in regions[i] if (c[0], c[1]) in e_]
+                    else:
+                        base = {tuple(l) for l in regions.get(i, [])} if i in regions else None
+                        sets_[i] = e_ & base if base is not None else e_
+                if all(sets_.values()):
+                    best = (site, sets_)
+                    break
+            if not best:
+                raise SystemExit("no M9K site whose library routes fit the ROM's address and data cells")
+            site, sets_ = best
+            sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
+            cells[f"rom_{rname}"]["attributes"]["BEL"] = f"X{sx}Y{sy}/ROM"
+            for i, st in sets_.items():
+                regions[i] = [list(c) for c in sorted(st)]
+            print(f"ROM {rname} at M9K {site}: {len(drv)} address cells, {len(rd)} data readers", flush=True)
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},

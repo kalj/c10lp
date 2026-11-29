@@ -38,10 +38,10 @@ print('in every global-clock build, not every romx build:', sorted(c for c in ck
 print('in every romx build, not every global one:', sorted(c for c in cx - ck if -40 <= c[0] <= 300))
 print('all frames, global-only:', sorted(ck - cx)); print('romxk common has (1,-29,0)?', (1, -29, 0) in ck, '(3,-32,0)?', (3, -32, 0) in ck)
 # ROM 512 x 9 mode: in every romx build, outside the contents (frames 14..267 from the column start, m9kpatch's F = +14)
-mode = sorted(c for c in cx if not 14 <= c[0] < 268 and c != (3, -32, 0))
+mode = sorted(c for c in cx if not 14 <= c[0] < 270 and c != (3, -32, 0))   # contents: frames 14..269
 json.dump({"about": "M8 (m9kclk.py): cells of an M9K used as a 512 x 9 ROM, relative to the M9K column's first frame "
                     "(f0 of the next LAB column - 300) and the row anchor; [frame, row, value]. rom512x9: in every "
-                    "romx: build (outside the contents); clk_global: CLK0 from the row clock via LAB_CLK I5 / "
+                    "romx: build (outside the contents, frames 14..269); clk_global: CLK0 from the row clock via LAB_CLK I5 / "
                     "BLK_CLK_BUF I5 (every romxk: build with that path); clk_local: CLK0 from a local line via "
                     "M4K_LEFT_CONTROL_INPUT also clears this cell",
            "rom512x9": [list(c) for c in mode], "clk_global": [[-10, -34, 1]], "clk_local": [[3, -32, 0]]},

@@ -137,40 +137,58 @@ def place_ranked(design: dict, out_net: str):
     return les
 
 
-def clock_block(design: dict, les: dict) -> str:
+def clock_block(design: dict, les: dict, sinks=()) -> str:
     """The clock net K~inputclkctrl: global -> spine -> per row: row clock buffer -> the region's LAB clock line ->
-    each LAB's clock buffer -> every register.  Registers may span several rows of one LAB-clock region; each row
-    branches off the spine (label on GLOBAL_CLK_V)."""
-    labs = sorted({les[i][:2] for i, d in design.items() if d["registered"]})
-    region = lambda x: 0 if x <= 12 else 13 if x <= 20 else 21 if x <= 29 else 30
-    spine = lambda x: 12 if x <= 20 else 29
-    (x0, y0) = labs[0]
-    if len({region(x) for x, _ in labs}) != 1:
-        raise SystemExit("registers in more than one LAB-clock region: not supported yet")
-    gv = f"GLOBAL_CLK_V:X{spine(x0)}Y0S0I4"
-    parts, first_row = [], True
-    for y in sorted({y for _, y in labs}):
-        lc = f"LAB_CLK:X{region(x0)}Y{y}S0I5"
-        row = (f"\tCLKBUF_OUT:X0Y14S32I0;\n\tGLOBAL_CLK_H:X0Y14S0I4;\n\tlabel = Label_{gv}, {gv};\n" if first_row
-               else f"\tbranch_point = Label_{gv};\n") + \
-            f"\tSCLK_TO_ROWCLK_BUF:X{spine(x0)}Y{y}S0I14;\n\tlabel = Label_{lc}, {lc};\n"
-        first_row, first_lab = False, True
-        for (x, yy) in labs:
-            if yy != y:
-                continue
-            bb = f"BLK_CLK_BUF:X{x}Y{y}S0I5"
-            regs = sorted(d["src_reg"] for i, d in design.items() if d["registered"] and les[i][:2] == (x, y))
-            for k, r in enumerate(regs):
-                if k == 0:
-                    lead = row if first_lab else f"\tbranch_point = Label_{lc};\n"
-                    parts.append(lead + f"\tlabel = Label_{bb}, {bb};\n\tdest = ( {r}, CLK );")
-                    first_lab = False
-                else:
-                    parts.append(f"\tbranch_point = Label_{bb};\n\tdest = ( {r}, CLK );")
+    each LAB's clock buffer -> every register.  Registers may span rows and LAB-clock regions: each spine (X12 for
+    regions 0 / 13, X29 for 21 / 30) is a branch off GLOBAL_CLK_H, each row a branch off its spine (label on
+    GLOBAL_CLK_V), each region of a row a branch off the row buffer.  sinks: further (x, y, dest line) clocked from
+    BLK_CLK_BUF_X<x>_Y<y> I5 (the M9K's CLK0)."""
+    region = lambda x: 0 if x <= 12 else 13 if x <= 20 else 21 if x <= 29 else 30  # noqa: E731
+    spine = lambda x: 12 if x <= 20 else 29  # noqa: E731
+    dests = {}
+    for i, d in design.items():
+        if d["registered"]:
+            dests.setdefault(les[i][:2], []).append(f"\tdest = ( {d['src_reg']}, CLK );")
+    for x, y, dl in sinks:
+        dests.setdefault((x, y), []).append(dl)
+    parts, first_h = [], True
+    # a spine is two segments: GLOBAL_CLK_V at Y0 feeds rows 1..14, at Y15 rows 15..28 (Quartus's names, rom design)
+    for sp, seg in sorted({(spine(x), 0 if y < 15 else 15) for x, y in dests}):
+        gv = f"GLOBAL_CLK_V:X{sp}Y{seg}S0I4"
+        first_row = True
+        for y in sorted({y for x, y in dests if spine(x) == sp and (0 if y < 15 else 15) == seg}):
+            rb = f"SCLK_TO_ROWCLK_BUF:X{sp}Y{y}S0I14"
+            first_reg = True
+            for rg in sorted({region(x) for x, yy in dests if yy == y and spine(x) == sp}):
+                lc = f"LAB_CLK:X{rg}Y{y}S0I5"
+                first_lab = True
+                for (x, yy) in sorted(dests):
+                    if yy != y or region(x) != rg or spine(x) != sp:
+                        continue
+                    bb = f"BLK_CLK_BUF:X{x}Y{y}S0I5"
+                    for k, dl in enumerate(sorted(dests[(x, y)])):
+                        if k:
+                            parts.append(f"\tbranch_point = Label_{bb};\n{dl}")
+                            continue
+                        if first_lab and first_reg and first_row:
+                            head = ("\tCLKBUF_OUT:X0Y14S32I0;\n\tlabel = Label_GLOBAL_CLK_H:X0Y14S0I4, "
+                                    "GLOBAL_CLK_H:X0Y14S0I4;\n" if first_h else "\tbranch_point = Label_GLOBAL_CLK_H:X0Y14S0I4;\n")
+                            head += f"\tlabel = Label_{gv}, {gv};\n\tlabel = Label_{rb}, {rb};\n\tlabel = Label_{lc}, {lc};\n"
+                            first_h = False
+                        elif first_lab and first_reg:
+                            head = f"\tbranch_point = Label_{gv};\n\tlabel = Label_{rb}, {rb};\n\tlabel = Label_{lc}, {lc};\n"
+                        elif first_lab:
+                            head = f"\tbranch_point = Label_{rb};\n\tlabel = Label_{lc}, {lc};\n"
+                        else:
+                            head = f"\tbranch_point = Label_{lc};\n"
+                        parts.append(head + f"\tlabel = Label_{bb}, {bb};\n{dl}")
+                        first_lab = first_reg = first_row = False
+                first_reg = False
+            first_row = False
     return "signal_name = K~inputclkctrl {\n" + "\n\n".join(parts) + "\n}\n"
 
 
-def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str):
+def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str, rom=None):
     """The packed design as a WYSIWYG netlist (module fuzz_top), so Quartus sees exactly our LEs: one lcell_comb per LE
     (dont_touch) and one dffeas per register, nets as wires.  Used only for the check build."""
     v = lambda n: n                                   # net names as in the routing description
@@ -190,10 +208,21 @@ def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str)
     for i, d in sorted(design.items()):
         conns = ", ".join(f".{p.lower()}({v(x)})" for p, x in sorted(d["inputs"].items()))
         L.append(f"  cyclone10lp_lcell_comb #(.lut_mask(16'h{d['mask']:04X}), .sum_lutc_input(\"datac\"), .dont_touch(\"on\"))"
-                 f" {i} ({conns}, .combout({v(d['net'])}));")
+                 f" {i} ({conns + ', ' if conns else ''}.combout({v(d['net'])}));")
         if d["registered"]:
             L.append(f"  dffeas {d['src_reg']} (.d({v(d['net'])}), .clk({v(clk)}), .q({v(d['q'])}), .ena({v(d.get('ena', "1'b1"))}), .clrn({v(d.get('clrn', "1'b1"))}),"
                      f" .prn(1'b1), .sclr({v(d.get('sclr', "1'b0"))}), .aload(1'b0), .asdata(1'b0), .sload(1'b0));")
+    if rom:
+        # M8: the ROM as the corpus's romx: design has it (same parameters, so Quartus names its nets alike:
+        # altsyncram:u|altsyncram_lqt:auto_generated|q_a[k])
+        q = [v(n) if n else f"rom_q{k}" for k, n in enumerate(rom["data"])]
+        if any(not n for n in rom["data"]):
+            L.append("  wire " + ", ".join(x for x, n in zip(q, rom["data"]) if not n) + ";")
+        L.append(f"""  altsyncram #(.operation_mode("ROM"), .width_a(9), .widthad_a(9), .numwords_a(512),
+    .lpm_type("altsyncram"), .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"),
+    .init_file("rom.mif"), .intended_device_family("Cyclone 10 LP")) u (
+    .clock0({v(clk)}), .address_a({{{", ".join(v(a) if a else "1'b0" for a in reversed(rom["addr"]))}}}),
+    .q_a({{{", ".join(reversed(q))}}}));""")
     L.append("endmodule")
     open(path, "w").write("\n".join(L) + "\n")
 
@@ -233,13 +262,17 @@ def main() -> int:
     return 0
 
 
-def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, extra=(), cells_v=None):
+def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, extra=(), cells_v=None,
+         clock_sinks=(), post=None, rom=None):
     """From a placement and the LUT-input routes (.rcf text): add the output path and the clock, assemble, and write
     out/ypnr_TOP.{rcf,rbf,v} and out/ypnr_TOP_locs.qsf (also used by the nextpnr flow, nextpnr/npnr2asm.py).
     outpath: a D5 path from the pin path library (LE buffer ... I/O block line, BLOCK_INPUT_MUX) instead of OUT_LE's
     measured one; its hops are priced like any route, plus the block mux's line select (out/d5mux.json).  extra:
     further cells to set (the input pads' IOIBUF -> IO_DATAIN selects).  cells_v: {(frame, byte, plane): value} to
-    write as well (the M9K's taps, address muxes, mode, clock and contents)."""
+    write as well (the M9K's taps, address muxes, mode and clock); clock_sinks: further clock destinations (x, y,
+    dest line) for clock_block; post: a function applied to the finished bytes (the M9K's contents, whose header
+    weights differ); rom: {"site": (x, y), "addr": [9 nets], "data": [9 nets or None], "init": [512 words]} for the
+    check build's netlist (an altsyncram "u" at the site, contents in ypnr_TOP.mif)."""
     mux_clear = set()
     if outpath:
         mux = json.load(open(os.path.join(OUT, "d5mux.json")))
@@ -264,23 +297,33 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
         rcf = rcf[:i] + "\n\n" + branch.rstrip("\n") + rcf[i:]
     else:
         rcf += head + branch + "}\n"
-    rcf += clock_block(design, les)
+    rcf += clock_block(design, les, clock_sinks)
     open(os.path.join(OUT, f"ypnr_{top}.rcf"), "w").write(rcf)
     a = asm.assemble(top, rcf, les, None, None, dw, insts=design,
                      aliases={f"{p}~input": ports[p][0] for p in ports if dirs[p] == "input"})
     cells = {tuple(c) for c in op["cells"]}
     a.clear |= mux_clear
     glob_ = {(f, p, b): v for f, p, b, v in json.load(open(os.path.join(OUT, "clockmodel_blink24p_from_blink24q_global.json")))}
-    glob_.update(cells_v or {})                         # M8: the M9K's cells with their values (npnr2asm.py)
+    for c, v_ in (cells_v or {}).items():              # M8: the M9K's cells (npnr2asm.py), decided like routes
+        (a.set if v_ else a.clear).add(c)
     data = asm.finish(a, top, les, cells, glob_, {}, True)
+    if post:
+        data = post(data)
     open(os.path.join(OUT, f"ypnr_{top}.rbf"), "wb").write(data)
-    write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"))
+    write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"), rom)
+    if rom:
+        import xdev
+        open(os.path.join(OUT, f"ypnr_{top}.mif"), "w").write(xdev.rom_mif(rom["init"]))
+    elif os.path.exists(os.path.join(OUT, f"ypnr_{top}.mif")):
+        os.remove(os.path.join(OUT, f"ypnr_{top}.mif"))
     with open(os.path.join(OUT, f"ypnr_{top}_locs.qsf"), "w") as f:
         for i, (x, y, n) in sorted(les.items(), key=lambda kv: kv[1]):
             d = design[i]
             f.write(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{n} -to "{d["src"]}"\n')
             if d["registered"]:
                 f.write(f'set_location_assignment FF_X{x}_Y{y}_N{n + 1} -to "{d["src_reg"]}"\n')
+        if rom:
+            f.write(f'set_location_assignment M9K_X{rom["site"][0]}_Y{rom["site"][1]}_N0 -to "u"\n')
     return a
 
 

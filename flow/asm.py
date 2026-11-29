@@ -142,7 +142,8 @@ class Asm:
         self.set |= set(bits)
 
     # Clock distribution (the .rcf's K~inputclkctrl net, the same shape at three positions):
-    #   GLOBAL_CLK_H -> GLOBAL_CLK_V_X12 / _X29: the quadrant cell (487 / 1592, byte 54, plane 5) cleared
+    #   GLOBAL_CLK_H -> GLOBAL_CLK_V_X12 / _X29: the quadrant cell cleared, (487 / 1592, byte 54, plane 5) for the Y0
+    #       segment, (487 / 1592, byte 27, plane 1) for Y15
     #   SCLK_TO_ROWCLK_BUF -> LAB_CLK_X{0,13,21,30}_Y: the row clock select, frame 488 / 489 / 1593 / 1594 by the line's
     #       region, bytes ROW[y].low - 62 + offset on the row's plane: -1 cleared, +5 and +8 set
     #   LOCAL_INTERCONNECT I8 -> LAB_CONTROL_MUX I1: the LAB's clock taken through a LAB line (6 cells, LAB-relative)
@@ -159,7 +160,9 @@ class Asm:
         tu, tv = mu.group(1), mv.group(1)
         xv, yv, iv = int(mv.group(2)), int(mv.group(3)), int(mv.group(4))
         if tu == "GLOBAL_CLK_H" and tv == "GLOBAL_CLK_V":
-            self.clear.add((487, 54, 5) if xv <= 20 else (1592, 54, 5))
+            # the spine segment's cell: Y0 (rows 1..14) byte 54 plane 5, Y15 (rows 15..28) byte 27 plane 1 (rom
+            # design's check build: X29_Y15 cleared (1592, 27, 1))
+            self.clear.add((487 if xv <= 20 else 1592, 54, 5) if yv < 15 else (487 if xv <= 20 else 1592, 27, 1))
             return True
         if tu == "SCLK_TO_ROWCLK_BUF" and tv == "LAB_CLK" and xv in self.ROWSEL_FRAME:
             low, plane = lutpos.ROW[yv]

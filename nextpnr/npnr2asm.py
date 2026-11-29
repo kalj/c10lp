@@ -48,6 +48,12 @@ def node(x: int, y: int, w: str):
         return f"LOCAL_INTERCONNECT_X{m[1]}_Y{m[2]}_N0_I{m[3]}"
     if w.startswith("PW_"):                              # a pin path's wire, named after its node
         return w[3:]
+    m = re.match(r"Q(\d)$", w)                           # M8: an M9K tile's data output / own lines
+    if m:
+        return f"M4K_BUFFER_X{x}_Y{y}_N0_I{m[1]}"
+    m = re.match(r"ML(\d+)$", w)
+    if m:
+        return f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{m[1]}"
     m = re.match(r"LL(\d+)$", w)
     if m:
         return f"LOCAL_LINE_X{x}_Y{y}_N0_I{m[1]}"
@@ -69,6 +75,76 @@ def trim_pad(path):
     return path[i0:]
 
 
+def m9k_cells(rom_at: dict, rom_addr: list, sd: dict):
+    """M8: an M9K ROM's cells {(frame, byte, plane): value}, its clock destination and the contents writer: ROM-mode
+    and global-clock cells (m9k_fixed.json), each address route's tap into the M9K line (m9k_taps.json) and the line's
+    address-mux select (m9k_addr.json), all relative to the M9K column's first frame and the row anchor; the contents
+    (m9kpatch.cell, data bits read only) with the M9K header weights."""
+    if not rom_at:
+        return {}, (), None
+    import basegen as B
+    import lutpatch
+    import m9kaddr as MA
+    import m9kpatch
+    import rbfgeom
+    import routegraph as G
+    import routemap as R
+    (sx, sy), rname = next(iter(rom_at.items()))
+    f0 = R._col_frame(sx + 1) - 300
+    anc = {y: l0 for (_x, y), _f, l0 in B.labs()}
+    l0 = anc[sy]
+    cells_v = {}
+
+    def put(f, r, v):
+        c = G.cell_of(f0 + f, l0 + r)
+        if c is None:
+            raise SystemExit(f"M9K X{sx}Y{sy}: no cell at ({f}, {r})")
+        cells_v[c] = v
+    fixed = json.load(open(os.path.join(OUT, "m9k_fixed.json")))
+    for f, r, v in fixed["rom512x9"] + fixed["clk_global"]:
+        put(f, r, v)
+    taps = json.load(open(os.path.join(OUT, "m9k_taps.json")))["taps"]
+    am = json.load(open(os.path.join(OUT, "m9k_addr.json")))
+    for x, y, j, path in rom_addr:
+        u, v = path[-2], path[-1]
+        mu = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$", u)
+        ln = int(v.rsplit("_I", 1)[1])
+        key = f"{ln}|{mu[1]}|{int(mu[4])}|{int(mu[2]) - sx}|{int(mu[3]) - sy}"
+        if key not in taps:
+            raise SystemExit(f"M9K tap {u} -> {v} not in m9k_taps.json")
+        for f, r in taps[key]:
+            put(f, r, 1)
+        mc = MA.cells(am, j, ln)
+        if mc is None:
+            raise SystemExit(f"address bit {j} from M9K line {ln}: no mux code")
+        for f, r in mc:
+            put(f, r, 1)
+    (rom,) = sd["roms"].values()
+    used = {q for q in rom["data"]} & {v for d in sd["design"].values() for v in d["inputs"].values()}
+    rbits = [k for k, q in enumerate(rom["data"]) if q in used]
+    site = f"X{sx}_Y{sy}"
+
+    def post(data: bytes) -> bytes:
+        buf = bytearray(data)
+        hs = lutpatch.header_sum(data)
+        # unconnected (constant) address bits read 1: logical word w sits at w | those bits (Quartus does the same)
+        ones = sum(1 << j for j, a_ in enumerate(rom["addr"]) if a_.startswith("1'b"))
+        for w, val in enumerate(rom["init"]):
+            if w & ones:
+                continue                                 # only the words the design can address
+            for b in rbits:
+                if val >> b & 1:
+                    f, p, pl = m9kpatch.cell(site, w | ones, b)
+                    off = 32 + f * 255 + p
+                    if not buf[off] >> pl & 1:
+                        buf[off] |= 1 << pl
+                        hs += m9kpatch.header_weight(f, p, pl)
+        lutpatch.patch_crc(buf, rbfgeom.infer(data))
+        lutpatch.set_header_sum(buf, hs % (1 << 32))
+        return bytes(buf)
+    return cells_v, [(sx, sy, f"\tdest = ( {rname}, CLK0 );")], post
+
+
 def main() -> int:
     routed, side, top = sys.argv[1], sys.argv[2], sys.argv[3]
     sd = json.load(open(side))
@@ -84,6 +160,12 @@ def main() -> int:
             m = re.match(r"X(\d+)Y(\d+)/LE(\d+)_LUT$", c["attributes"]["NEXTPNR_BEL"])
             les[name] = (int(m[1]), int(m[2]), 2 * int(m[3]))
     net_of_bit = {n["bits"][0]: name for name, n in mod["netnames"].items() if n["bits"]}
+    rom_at = {}                                         # M8: M9K site -> the ROM's .rcf name
+    for name, c in mod["cells"].items():
+        if c["type"] == "M9K_ROM":
+            mm = re.match(r"X(\d+)Y(\d+)/ROM$", c["attributes"]["NEXTPNR_BEL"])
+            rom_at[(int(mm[1]), int(mm[2]))] = "altsyncram:u|altsyncram_lqt:auto_generated|q_a[0]"
+    rom_addr = []
     lib = json.load(open(os.path.join(OUT, "iopaths.json")))
     model = S.Model()
     in_port = {b[0]: p for p, b in sd["ports"].items() if sd["dirs"][p] == "input"}
@@ -142,6 +224,19 @@ def main() -> int:
                                              f"\tdest = ( {design[i]['src_reg']}, {port} );"))
                         nroutes += 1
                 continue
+            am = re.match(r"A(\d)$", m[3]) if m else None
+            if am and (int(m[1]), int(m[2])) in rom_at:
+                # M8: an M9K address port: the route ends at the M9K's own line, then its address mux
+                path, w = [], parent[wire]
+                while w is not None:
+                    if not TW.match(w) and (not path or path[-1] != w):
+                        path.append(w)
+                    w = parent.get(w)
+                path.reverse()
+                rom_addr.append((int(m[1]), int(m[2]), int(am[1]), path))
+                blocks[name].append((path, f"\tdest = ( {rom_at[(int(m[1]), int(m[2]))]}, PORTAADDR[{am[1]}] );"))
+                nroutes += 1
+                continue
             lm = re.match(r"LE(\d+)_L(\d+)$", m[3]) if m else None
             if not lm:
                 continue
@@ -169,6 +264,11 @@ def main() -> int:
                 pass                                    # own register feedback: hard-wired, nothing to route
             else:
                 raise SystemExit(f"net {name}: unexpected path {path} into {inst} I{inp}")
+    if rom_at:
+        (r_,) = sd["roms"].values()
+        for k, q in enumerate(r_["data"]):
+            if q in blocks:
+                rname[q] = f"altsyncram:u|altsyncram_lqt:auto_generated|q_a[{k}]"
     # .rcf text with labels and branch points, as router.py writes it
     text = []
     for s, bl in sorted(blocks.items()):
@@ -193,8 +293,15 @@ def main() -> int:
             raise SystemExit(f"{nd}: the D5 path crosses net {owner[nd]}")
     rcf = "\n".join(text) + "\n"
     dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
+    cells_v, sinks, post = m9k_cells(rom_at, rom_addr, sd)
+    rom = None
+    if rom_at:
+        (r_,) = sd["roms"].values()
+        used_ = {v for d in design.values() for v in d["inputs"].values()}
+        rom = dict(site=next(iter(rom_at)), init=r_["init"], data=[q if q in used_ else None for q in r_["data"]],
+                   addr=[a_ if not a_.startswith("1'b") else None for a_ in r_["addr"]])
     a = ypnr.emit(top, design, les, rcf, sd["ports"], sd["dirs"], set(sd["clocks"]), sd["out_net"], dw,
-                  outpath=outpath, extra=extra)
+                  outpath=outpath, extra=extra, cells_v=cells_v, clock_sinks=sinks, post=post, rom=rom)
     print(f"{len(les)} LEs from nextpnr, {nroutes} LUT-input routes; not modelled: {dict(a.unknown)} -> out/ypnr_{top}.rbf")
     return 0
 

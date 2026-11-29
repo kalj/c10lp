@@ -1949,3 +1949,13 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 21:07 M8 clock (m9kclk.py, 117 romxk: builds): CLK0 from the global (row clock -> LAB_CLK I5 -> BLK_CLK_BUF I5,
   114 of 117 builds) sets one cell, (-10, -34); a local-line clock (romx:) clears (3, -32) instead. With the ROM
   512 x 9 mode cells -> out/m9k_fixed.json. Tables now tracked: m9k_addr, m9k_fixed, m9k_taps, m9kpaths.
+- 21:34 **M8 end to end, first ROM design** (examples/rom.v: 16 words, address registered from D1..D4, D5 = bit 0
+  xor bit 1, two registers): Yosys (c10lp_m9k.txt) -> c10lp_netlist (site choice: address LEs where the library routes
+  start, per bank; data readers where each read bit's routes end) -> nextpnr (routed, seed 1, M9K X25_Y28) -> npnr2asm
+  (M9K taps, address muxes, mode, global clock, contents with M9K header weights) -> ycheck --fresh (altsyncram "u" at
+  the site, rom.mif): RCF errors 0, **branches honoured 22/22, 7 core cells differ** (from 65). Fixed on the way:
+  the clock route over several LAB-clock regions and both spine segments (GLOBAL_CLK_V Y0 for rows 1-14, Y15 for
+  15-28, whose H -> V cell is (frame, 27, 1) instead of (frame, 54, 5)); constant address bits stay unconnected (they
+  read 1; Quartus stores the words at w | those bits); m9k_fixed's ROM mode had content cells (frames 268/269 are
+  contents, 14..269). Left: 4 cells in LAB X24's frames +13/+15 (rows -49/-10 from the site; the M4K_BUFFER -> R4
+  hops, priced 0) and 3 more ((245,13,5), (246,12,5) at X6Y7/8, (949,175,5) at X19Y10): next.
