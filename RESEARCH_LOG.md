@@ -1934,3 +1934,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 19:35 M8 clock: romxk: (romx: with the clock on the global pin E2, pull-up off) builds; the M9K takes the global
   the same way a LAB does: GLOBAL_CLK_H -> GLOBAL_CLK_V -> SCLK_TO_ROWCLK_BUF (row) -> LAB_CLK_X13 -> BLK_CLK_BUF_X13
   -> CLK0. A romxk batch for its cells follows the running romx corpus.
+- 20:59 M8 corpus 2,286 romx: builds (1,500 in 5,167 s). Address model 179/230 right, 0 wrong. Held-out hop
+  tables (learn 1,999, test 287): MINU 4: 89% right, 546 extra; 6: 185 extra; 8: 76 extra, 85% right. More builds
+  barely help the naive per-key intersection: the M9K taps need a structural model (per line: row pair, per source a
+  2-cell code), as for the LAB taps. romxk: batch (120) running for the clock cells.
