@@ -1885,3 +1885,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   unroutable; of the designs that routed 50/53 (94%) exact first time. With the previous batch: 78/90 (87%). The 7:
   4 with router1 still churning at the 120 s limit with 1-3 arcs left, 2 "no routing after 12 rounds", 1 net with
   no pin-fed end. npnr_io now tries router2 (4 seeds in parallel) in each round before narrowing.
+- 16:46 Rerun with the router2 fallback: still 7 unroutable of 60 (router2 doesn't finish them either). And a flaw:
+  when the routers run out of time they name no failing net, and npnr_io then gave up at once, never trying its larger
+  fallback regions; now such a round moves on to the next region (the first is 5 x 4 LABs, tight for 16 registers).

@@ -116,6 +116,13 @@ def main() -> int:
                 widened[own] = True
                 print(f"round {rnd}: no legal placement for {own}: its LAB set widened to the region {region}", flush=True)
                 continue
+            if regions_list:
+                # router1 / router2 ran out of time with a few arcs left (congestion: 4 of 7 unroutable in the 60-design
+                # measurement): a larger region spreads the logic
+                region = regions_list.pop(0)
+                env["C10LP_REGION"] = region
+                print(f"round {rnd}: no route and no net named (congestion): next region {region}", flush=True)
+                continue
             print(f"round {rnd}: no seed routes and nextpnr names no net:\n{open(log).read()[-600:]}")
             return 1
         placed = os.path.join(OUT, f"npnr_{top}_placed.json")
