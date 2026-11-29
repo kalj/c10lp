@@ -1931,3 +1931,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   sync read port, 512 x 9, init) and a black box (c10lp_m9k_bb.v) turn a $readmemh ROM into one C10LP_M9K_ROM cell
   (INIT, 9-bit address, clock, 9-bit data); run as "read_verilog -lib c10lp_m9k_bb.v; ...; proc; opt; memory -nomap;
   memory_libmap -lib c10lp_m9k.txt; synth_intel ... -nobram". Not yet in flow/design.py (needs the back end).
+- 19:35 M8 clock: romxk: (romx: with the clock on the global pin E2, pull-up off) builds; the M9K takes the global
+  the same way a LAB does: GLOBAL_CLK_H -> GLOBAL_CLK_V -> SCLK_TO_ROWCLK_BUF (row) -> LAB_CLK_X13 -> BLK_CLK_BUF_X13
+  -> CLK0. A romxk batch for its cells follows the running romx corpus.

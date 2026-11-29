@@ -170,9 +170,9 @@ class Job:
         if self.design.startswith("rom:"):
             _, site, spec = self.design.split(":")
             return f"{self.dev}__rom-{site}-{spec}__{self.pins}"
-        if self.design.startswith("romx:"):
-            _, site, a, q = self.design.split(":")
-            return f"{self.dev}__romx-{site}-A{a}-Q{q}__{self.pins}"
+        if self.design.startswith(("romx:", "romxk:")):
+            head, site, a, q = self.design.split(":")
+            return f"{self.dev}__{head}-{site}-A{a}-Q{q}__{self.pins}"
         if self.design.startswith("tpl:"):
             _, tname, spec = self.design.split(":")
             return f"{self.dev}__tpl-{tname}-{spec}__{self.pins}"
@@ -656,7 +656,7 @@ endmodule
   assign Q = C ? (D ? q[3] : q[2]) : (D ? q[1] : q[0]);
 endmodule
 """
-    if job.design.startswith("romx:"):
+    if job.design.startswith(("romx:", "romxk:")):
         # M8 routing corpus: the address counter in one LAB, the data read by one LUT in another (romx:SITE:AX_AY:QX_QY)
         return f"""module fuzz_top(input wire A, B, C, D, output wire Q);
   reg [8:0] a = 9'd0;
@@ -872,6 +872,8 @@ def qsf(job: Job) -> str:
         pins = dict(pins, A=job.design.split(":")[1])
     if job.design.startswith(("pll:", "pllc:", "pll5:", "pllcnt:")):    # input clock on a dedicated clock pin (CLK1 = PIN_E2, the Vidor's 48 MHz)
         pins = dict(pins, B="PIN_E2")
+    if job.design.startswith("romxk:"):            # romx: with the clock B on the Vidor's 48 MHz pin (a global)
+        pins = dict(pins, B="PIN_E2")
     if job.design.startswith(("demo:", "gsel:")):  # extra input K = the Vidor's 48 MHz clock pin
         pins = dict(pins, K="PIN_E2")
     if job.design.startswith("gclk:"):             # gclk:PIN: ffe2:ena:0 (4 registers clocked by B) with B moved to PIN
@@ -1046,12 +1048,14 @@ def qsf(job: Job) -> str:
         _, site, _spec = job.design.split(":")
         L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
-    elif job.design.startswith("romx:"):
+    elif job.design.startswith(("romx:", "romxk:")):
         _, site, a, q = job.design.split(":")
         L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
         L.append(f'set_location_assignment LAB_X{a.replace("_", "_Y")} -to "a[*]"')
         L.append(f'set_location_assignment LCCOMB_X{q.replace("_", "_Y")}_N0 -to "mx"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
+        if job.design.startswith("romxk:"):         # E2 (a dedicated clock pin) has no weak pull-up
+            L.append("set_instance_assignment -name WEAK_PULL_UP_RESISTOR OFF -to B")
     elif job.design.startswith(("mux1p:", "mux1c:")):
         _, sd, sa, _k = job.design.split(":")
         x, y, _n = job.loc
@@ -1136,7 +1140,7 @@ def extra_files(job) -> dict[str, str]:
         return {f: open(os.path.join(tdir, f)).read() for f in sorted(os.listdir(tdir)) if f.endswith(".mif")}
     if job.design.startswith("rom:"):
         return {"rom.mif": rom_mif(rom_words(job.design.split(":")[2]))}
-    if job.design.startswith("romx:"):
+    if job.design.startswith(("romx:", "romxk:")):
         return {"rom.mif": rom_mif(rom_words("r1"))}
     if job.design.startswith("rom2:"):
         _, wd, _site, spec = job.design.split(":")

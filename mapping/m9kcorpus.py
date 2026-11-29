@@ -5,7 +5,7 @@ one LAB, its data read by one LUT in another) at random sites and positions; per
 back-annotation (.rcf) is reduced to each net's hop list and destinations, saved as out/<job>.rcfroutes.json beside
 the cached RBF (both stay in out/, not committed; the learners keep derived cells only).  No board runs.
 
-  m9kcorpus.py [N] [SEED]          (NPAR parallel builds, default 8)
+  m9kcorpus.py [N] [SEED] [romx|romxk]   (NPAR parallel builds, default 8; romxk: the clock on the global pin E2)
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ OUT = os.path.join(HERE, "out")
 LABCOLS = [x for x in range(1, 41) if x not in (13, 18, 25, 34)]
 
 
-def jobs(n: int, seed: int) -> list[xdev.Job]:
+def jobs(n: int, seed: int, head: str = "romx") -> list[xdev.Job]:
     rnd = random.Random(seed)
     out = []
     while len(out) < n:
@@ -37,7 +37,7 @@ def jobs(n: int, seed: int) -> list[xdev.Job]:
         a, q = near(), near()
         if a == q:
             continue
-        out.append(xdev.Job("c10_016", f"romx:X{sx}_Y{sy}:{a[0]}_{a[1]}:{q[0]}_{q[1]}", (0, 0, 0)))
+        out.append(xdev.Job("c10_016", f"{head}:X{sx}_Y{sy}:{a[0]}_{a[1]}:{q[0]}_{q[1]}", (0, 0, 0)))
     return out
 
 
@@ -68,8 +68,10 @@ def one(job: xdev.Job):
 def main() -> int:
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 200
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 1
-    js = jobs(n, seed)
-    json.dump([j.name for j in js], open(os.path.join(OUT, f"m9kcorpus_{seed}_jobs.json"), "w"), indent=0)
+    head = sys.argv[3] if len(sys.argv) > 3 else "romx"
+    js = jobs(n, seed, head)
+    json.dump([j.name for j in js], open(os.path.join(OUT, f"m9kcorpus_{head}{seed}_jobs.json" if head != "romx" else
+                                                       f"m9kcorpus_{seed}_jobs.json"), "w"), indent=0)
     st = {}
     with cf.ThreadPoolExecutor(int(os.environ.get("NPAR", "8"))) as ex:
         for name, s in ex.map(one, js):
