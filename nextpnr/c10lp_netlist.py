@@ -226,7 +226,13 @@ def main() -> int:
                         if a == (design[i]["q"] if design[i]["registered"] else design[i]["net"])} for i in drv}
             rd = [i for i, d in design.items() if set(d["inputs"].values()) & dnets]
             best = None
-            for site in sorted(set(starts) & {e for e in ends if isinstance(e, str)}, key=lambda st: -len(starts[st])):
+            # nearest the pins and the output LE first (the rom2 counter: its pin-fed enable logic near D1..D4 and
+            # its registers at X25_Y28 left a net unroutable), then the most address routes
+            def dist(st):
+                x_, y_ = map(int, re.match(r"X(\d+)_Y(\d+)$", st).groups())
+                return abs(x_ - (ox0 + ox1) / 2) + abs(y_ - (oy0 + oy1) / 2)
+            for site in sorted(set(starts) & {e for e in ends if isinstance(e, str)},
+                               key=lambda st: (dist(st), -len(starts[st]))):
                 if len(starts[site]) < len(drv):
                     continue
                 sets_ = {}
