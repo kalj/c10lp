@@ -1879,3 +1879,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   M6 batches after the diagonal corpus: 111/120 exact, 3 unroutable, 6 to redo (the artefact).
 - 14:29 M6 leftovers rerun (parallel, atomic database): the 120 M6-batch designs end at **113 exact, 7 unroutable,
   0 inexact** (from 107 / 13). A fresh parallel batch (480-509) is running.
+- 14:40 **Fresh parallel batch 480-509: first build exact 28/30 (93%)**, small 19/20 (1 unroutable), larger 9/10 (from
+  5-7/10 in earlier batches); 29/30 after corrections. A 60-design measurement (40 small, 20 larger) to settle M6.
