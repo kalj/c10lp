@@ -1946,3 +1946,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 21:03 M8 path library (m9kpaths.py): 1,026 address and 875 data corpus routes fully priced (taps, M4K_BUFFER
   defaults, switch model) over 56 M9K sites -> out/m9kpaths.json. Unpriced hops are mostly LAB-side R4/C4 drivers next
   to the M9K column and unseen taps.
+- 21:07 M8 clock (m9kclk.py, 117 romxk: builds): CLK0 from the global (row clock -> LAB_CLK I5 -> BLK_CLK_BUF I5,
+  114 of 117 builds) sets one cell, (-10, -34); a local-line clock (romx:) clears (3, -32) instead. With the ROM
+  512 x 9 mode cells -> out/m9k_fixed.json. Tables now tracked: m9k_addr, m9k_fixed, m9k_taps, m9kpaths.

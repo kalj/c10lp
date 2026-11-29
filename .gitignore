@@ -24,6 +24,9 @@ out/*
 !out/padmap.json
 !out/ioe.json
 !out/m9k_addr.json
+!out/m9k_fixed.json
+!out/m9k_taps.json
+!out/m9kpaths.json
 !out/delays.json
 !out/corner.json
 !out/d5mux.json
