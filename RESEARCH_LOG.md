@@ -1853,3 +1853,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Unroutable: 2 router1 timeouts (60 s), 2 placement failures (pin rectangle + LAB control rule), 1 net inside one LAB
   (congestion: each local line reaches 2 of 4 LUT inputs per LE parity, each LAB line ~43% of the input muxes, a
   regular pattern, so physical). npnr_io's per-run limit 60 → 120 s; measuring on another fresh batch (430-459).
+- 04:14 **M6 batch 430-459: first build exact 26/30 (87%); every design that routed was exact on its first build
+  (26/26)**, no Quartus in the build. The 4 failures: 1 timeout, 3 placement failures (pin-fed cells with 1-4 allowed
+  LABs under the LAB control rule). npnr_io now widens such a cell's LAB set to the whole current region when nextpnr
+  can't legalise it. Rerunning those.

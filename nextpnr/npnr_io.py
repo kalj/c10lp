@@ -44,7 +44,7 @@ def main() -> int:
     all_regions = opt("--region", "3,3,9,9").split(";")
     regions_list = list(all_regions)
     region = regions_list.pop(0)
-    probed = {}
+    probed, widened = {}, {}
     regions_path = netlist.replace(".json", "_regions.json")
     regions = json.load(open(regions_path))
     work = os.path.join(OUT, f"npnr_{top}_io_regions.json")
@@ -65,6 +65,17 @@ def main() -> int:
             mm = re.search(r"Failed to find a route for arc \d+ of net (\S+)\.", open(log).read())
             net = mm.group(1) if mm else net
         if net is None:
+            # a placement that can't be legalised (tight pin-fed LAB sets under the LAB control rule: rd451 / rd457 /
+            # rd459): widen that cell's set by the whole current region and try again
+            mp = re.search(r"Unable to find legal placement for cell '([^']+)'", open(log).read())
+            own = mp and (mp.group(1)[2:] if mp.group(1).startswith("r_") else mp.group(1))
+            if own and own in regions and not widened.get(own):
+                x0, y0, x1, y1 = map(int, region.split(","))
+                add = [[x, y] for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
+                regions[own] = regions[own] + [l for l in add if l not in regions[own] and len(l) == 2]
+                widened[own] = True
+                print(f"round {rnd}: no legal placement for {own}: its LAB set widened to the region {region}", flush=True)
+                continue
             print(f"round {rnd}: no seed routes and nextpnr names no net:\n{open(log).read()[-600:]}")
             return 1
         placed = os.path.join(OUT, f"npnr_{top}_placed.json")
