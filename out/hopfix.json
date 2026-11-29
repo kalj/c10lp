@@ -1467,5 +1467,17 @@
  "C4_X5_Y3_N0_I18->LOCAL_INTERCONNECT_X6_Y5_N0_I15": {
   "refused": true,
   "evidence": "RCF error in the rd392 cross-check"
+ },
+ "R4_X11_Y6_N0_I12->C4_X12_Y2_N0_I20": {
+  "refused": true,
+  "evidence": "rd407 cross-check: wrong cells"
+ },
+ "LE_BUFFER_X7_Y6_N0_I30->C4_X6_Y2_N0_I22": {
+  "refused": true,
+  "evidence": "RCF error in the rd424 cross-check"
+ },
+ "LE_BUFFER_X7_Y6_N0_I31->R4_X4_Y6_N0_I31": {
+  "refused": true,
+  "evidence": "RCF error in the rd424 cross-check"
  }
 }

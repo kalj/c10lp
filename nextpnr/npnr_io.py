@@ -27,7 +27,7 @@ OUT = os.path.join(HERE, "out")
 NPNR = os.environ.get("NEXTPNR", os.path.join(HERE, "..", "nextpnr", "build", "nextpnr-himbaechel"))
 
 
-def run(cmd, log, env, timeout=60):
+def run(cmd, log, env, timeout=120):    # router1 can churn on congested designs (rd410: 36,000 iterations in 60 s)
     with open(log, "w") as f:
         try:
             return subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, timeout=timeout, env=env).returncode

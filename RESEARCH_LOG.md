@@ -1847,3 +1847,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 23:41 **Experiment without C4 → R4 turns (30 fresh designs): first build exact 25/30**, 4 unroutable (all larger), so
   25 of the 26 routed designs exact on the first build (96%); with the turns 24/30 and 0 unroutable. Middle way: only
   C4 → R4 keys Quartus has refused somewhere are left out (switchmodel); testing on another fresh batch (400-429).
+- 01:56 **Middle way (never-refused C4 → R4 keys only), 30 fresh designs: first build exact 24/30**, 2 differ, 4
+  unroutable; no corrections were C4 → R4 any more (3 left: R4 → C4, buffer → C4, buffer → R4). All three variants
+  land at 80-83%, within the batch-to-batch noise of 30 designs; kept the middle way (removes an error class).
+  Unroutable: 2 router1 timeouts (60 s), 2 placement failures (pin rectangle + LAB control rule), 1 net inside one LAB
+  (congestion: each local line reaches 2 of 4 LUT inputs per LE parity, each LAB line ~43% of the input muxes, a
+  regular pattern, so physical). npnr_io's per-run limit 60 → 120 s; measuring on another fresh batch (430-459).
