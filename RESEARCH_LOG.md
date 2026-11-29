@@ -1892,3 +1892,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   while npnr_io works through the regions). **M6 parked (time box)** at: first build exact 78/90 (87%) over the two
   latest fresh batches, 94% of the designs that route; ~1 in 8 fresh designs (mostly 10-16 registers) doesn't route.
   Open M6 items stay listed. Next: M7 (the baseline from models), step (a): the M9K / multiplier columns' defaults.
+- 17:52 **M7 baseline from models, rules 2-4** (basegen.py): the two M9K columns share one 30-cell per-row pattern
+  (1678/1680), the multiplier columns one cell per row (56/56), and two clock-spine frame pairs beside X12 and X30
+  (6 cells per frame and row, plus 11 on the clock-control rows 7/8/21/22; 760/760). Total **92.8%** of the 25,509
+  core cells, 2 extra (from 83.0%). The rest (~1,800) are the I/O tiles' core cells: per side row 8 bands (one per pad
+  slot) with 4-5 band shapes, so they look like a per-pad property. padmap.py maps every pin to its IOPAD (X, Y, N)
+  from the timing reports of the iopin: builds (only the derived location kept) to test that.
