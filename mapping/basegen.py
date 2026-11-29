@@ -9,7 +9,9 @@ Built up rule by rule and checked against Quartus's build (out/lo_quartus_0000.r
   3. the multiplier columns (X18, X34): one cell per row, frame f0(next LAB column) - 28
   4. two spine frame pairs (X12's east side from f0(X12) + 17, X30's west side from f0(X30) - 22): 6 cells per frame
      and row; on rows 7, 8, 21, 22 (the clock control rows) also 11 cells in the frame before the pair
-  ... (further rules: the I/O columns, periphery)
+  5. the I/O tiles: cells predicted from the class of one or two pad slots (bonded / unbonded / special / none, from
+     ioeprobe.py; out/ioe.json), only the predicates without an error (IO_RULES)
+  ... (further rules: the rest of the I/O tiles, periphery)
 Reports, per rule, the core cells it gets right / misses / adds.
 
   basegen.py
@@ -36,6 +38,47 @@ M9K_PATTERN = [(0, -34), (1, -34), (1, -30), (1, -29), (3, -32), (3, -30), (3, -
 MULT_PATTERN = [(0, -33)]
 SPINE_PATTERN = [(f, r) for f in (0, 1) for r in (-63, -52, -42, -29, -21, -9)]
 SPINE_CTRL_ROWS = (7, 8, 21, 22)
+# I/O tiles (rule 5): (side, cell offset, slot N or (and|or, N1, N2), slot classes): the cell is set when the slot's
+# class (out/ioe.json, the baseline's own pins A..D "used") is in the set.  Offsets: left/right (frame from the I/O
+# column's first frame 37 / 1966, row from the row anchor); bottom/top (frame from the LAB column's f0, line).  Only
+# predicates without an error on the baseline are kept (35 of 256 offsets; the rest is open)
+IO_RULES = [
+    ('L', (8, -52), 21, ('unbonded',)),
+    ('L', (8, -17), 7, ('unbonded',)),
+    ('L', (8, 0), 0, ('unbonded',)),
+    ('L', (10, -45), ('or', 0, 14), (('unbonded',), ('bonded', 'unbonded'))),
+    ('L', (10, -10), 0, ('bonded', 'unbonded')),
+    ('L', (10, -9), 0, ('bonded', 'unbonded')),
+    ('L', (11, -51), 21, ('unbonded',)),
+    ('L', (11, -34), 14, ('unbonded',)),
+    ('L', (11, -16), 7, ('unbonded',)),
+    ('R', (25, -51), 21, ('unbonded',)),
+    ('R', (25, -34), 14, ('unbonded',)),
+    ('R', (25, -16), 7, ('unbonded',)),
+    ('R', (26, -45), 21, ('bonded', 'unbonded')),
+    ('R', (26, -10), 0, ('bonded', 'unbonded')),
+    ('R', (26, -9), 0, ('bonded', 'unbonded')),
+    ('R', (28, -52), 21, ('unbonded',)),
+    ('R', (28, -35), 14, ('unbonded',)),
+    ('R', (28, -17), 7, ('unbonded',)),
+    ('R', (28, 0), 0, ('unbonded',)),
+    ('B', (-12, 3), 14, ('used',)),
+    ('B', (-12, 8), 0, ('used',)),
+    ('B', (-11, 10), 14, ('used',)),
+    ('B', (-11, 22), 14, ('used',)),
+    ('B', (-10, 4), 28, ('unbonded',)),
+    ('B', (-8, 3), 28, ('unbonded',)),
+    ('B', (-7, 2), 14, ('used',)),
+    ('B', (3, 3), 0, ('none',)),
+    ('B', (4, 4), 21, ('unbonded',)),
+    ('B', (6, 3), 21, ('unbonded',)),
+    ('B', (10, 3), 0, ('bonded', 'unbonded', 'used')),
+    ('T', (-13, 2011), 28, ('bonded',)),
+    ('T', (3, 2012), 0, ('none',)),
+    ('T', (4, 2011), 21, ('unbonded',)),
+    ('T', (6, 2012), 21, ('unbonded',)),
+    ('T', (10, 2012), 0, ('bonded', 'unbonded')),
+]
 SPINE_CTRL_PATTERN = [(-1, r) for r in (-62, -56, -50, -45, -40, -34, -28, -22, -16, -10, -5)]
 
 
@@ -101,7 +144,28 @@ def main() -> int:
     add.discard(None)
     print(f"rule 4, spine frames: right {len(add & truth)}, extra {len(add - truth)}")
     gen |= add
-    print(f"rules 1-4: right {len(gen & truth)}, missed {len(truth - gen)}, extra {len(gen - truth)} of {len(truth)}"
+    import json
+    ioe = json.load(open(os.path.join(OUT, "ioe.json")))
+    used = {(1, 0, 0), (3, 0, 28), (3, 0, 14), (3, 0, 7)}
+    cls = lambda x, y, n: "used" if (x, y, n) in used else ioe.get(f"X{x}_Y{y}_N{n}", "none").split(":")[0]  # noqa: E731
+    labcols = sorted({x for (x, _y), _f, _l in L})
+    add = set()
+    for sd, k, n, S in IO_RULES:
+        if sd in "LR":
+            tl = [((0 if sd == "L" else 41, y, None), (37 if sd == "L" else 1966) + k[0], anc[y] + k[1]) for y in anc]
+        else:
+            tl = [((x, 0 if sd == "B" else 29, None), col[x] + k[0], k[1]) for x in labcols]
+        for (x, y, _), f, line in tl:
+            if isinstance(n, tuple):
+                v1, v2 = cls(x, y, n[1]) in S[0], cls(x, y, n[2]) in S[1]
+                on = (v1 and v2) if n[0] == "and" else (v1 or v2)
+            else:
+                on = n == "always" or cls(x, y, n) in S
+            if on and (c := G.cell_of(f, line)):
+                add.add(c)
+    print(f"rule 5, I/O tiles ({len(IO_RULES)} predicates): right {len(add & truth)}, extra {len(add - truth)}")
+    gen |= add
+    print(f"rules 1-5: right {len(gen & truth)}, missed {len(truth - gen)}, extra {len(gen - truth)} of {len(truth)}"
           f" core cells ({100 * len(gen & truth) / len(truth):.1f}%)")
     return 0
 

@@ -1904,3 +1904,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   an IOE at all (rows 15-19 left, scattered right). Quartus's fitter messages tell (3 test builds: bonded fits;
   unbonded "not connected to the I/O cell"; X0Y16 "JTAG pin location"), but fitter messages are not on the allowed
   list (RBF, timing reports, .rcf): question to the user. The right side's extra 37a/37b cells: not yet explained.
+- 18:49 **M7 rule 5, I/O tiles**: ioeprobe.py classified all 624 IOPAD slots (bonded 154, unbonded 189, special 4,
+  none 277; fitter outcomes, user-approved). A learner tried, per I/O-tile cell offset, the predicate "class of slot N
+  (or two slots, and/or) in S": 35 of 256 offsets have one without an error (mostly "unbonded" cells), 447 cells, 0
+  extra. Baseline from models now **94.6%** (24,127 of 25,509 core cells, 2 extra). The other I/O cells (~1,380) aren't
+  explained by slot classes alone (the best predicates still err; also with the baseline's own pins as a class):
+  parked (time box). Next: M8 (b), learning from the M9K corpus (287 of 300 builds; 13 placements refused).
