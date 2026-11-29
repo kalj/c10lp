@@ -1864,3 +1864,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 10:11 Diagonal corpus batch (xrkn_c4g, 500 builds): c4sel 2,158 → 2,388, R4 → C4 495 → 604, C4 → R4 only 50 → 62
   (held-out C4 → R4 still 4/33: the pair rule rejects most of what the corpus shows; needs the oracle); held-out C4 taps
   352/1. Rebuilt; rerunning the 13 unroutable M6 designs.
+- 10:53 **Cyclone IV GX scoping (EP4CGX150DF31C7, for a lab with retired Terasic boards; user's openxc7 contact).**
+  Quartus Prime Lite 21.1 supports it; a small design compiles in 27 s. The uncompressed RBF (4,928,127 bytes) has the
+  same format as the 10CL016's: 32-byte preamble, per-frame CRC with init 0xfe54, little-endian; 6,154 frames of 796
+  bytes (10CL016: 1,966 of 255), so ~9.6x the bits for ~10x the logic (149,760 LEs, 720 9-bit multipliers, 6.6 Mbit
+  M9K, 8 GXB channels). Two builds differing only in one LUT's function differ in 8 cells over consecutive frames
+  (3167..3174), two adjacent bytes (440/441), one plane: the same layout as lutpos.py describes for the 10CL016.
+  So the format tooling and the methods transfer; the geometry (column frames, row / plane mapping for 796-byte
+  frames) and every position-based table need re-deriving on that die. Raw files stay in the job's tmp (not committed).
