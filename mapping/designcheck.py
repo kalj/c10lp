@@ -8,7 +8,8 @@ registers, Q = r_0; some registers get a clock enable from a pin.  Yosys -> c10l
 not, RCF errors, branches honoured, core cells differing (besides the RCF-mode bit).  No board runs.
 Output: out/designcheck.json {name: {...}} and a summary line.
 
-  designcheck.py [N] [SEED0] [MAXREG]          (MAXREG > 8: 10..MAXREG registers)
+  designcheck.py [N] [SEED0] [MAXREG] [--jobs J]   (MAXREG > 8: 10..MAXREG registers; J designs in parallel, default
+                                                  3 or DC_JOBS)
   designcheck.py --verilog FILE TOP [...]      (existing designs, e.g. examples/lock.v lock)
 """
 from __future__ import annotations
@@ -22,7 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 OUT = os.path.join(HERE, "out")
-RES = os.path.join(OUT, "designcheck.json")
+RES = os.environ.get("DC_RES", os.path.join(OUT, "designcheck.json"))   # DC_RES: a separate results file
 OPS = ["&", "|", "^"]
 
 
@@ -106,76 +107,119 @@ def run(cmd, timeout=1800):
     return r.returncode, r.stdout + r.stderr
 
 
+def prepare(top: str, src, maxreg: int) -> dict | None:
+    """Yosys and the netlist converter; an error entry, or None when the design is ready for nextpnr."""
+    v = src or os.path.join(OUT, f"{top}.v")
+    if src is None:
+        open(v, "w").write(design(int(top[2:]), maxreg))
+    run(["yosys", "-q", "-p", f"read_verilog {v}; synth_intel -family cyclone10lp -nodsp -nobram -top {top};"
+         f" write_json out/{top}.json"])
+    rc, out = run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
+                   "--out-le", "auto"])
+    return {"status": "netlist: " + out.strip().splitlines()[-1][:120]} if rc else None
+
+
+def attempt(top: str) -> tuple[dict, dict]:
+    """One build and cross-check of a prepared design against the current database (read only): its result and the
+    corrections the cross-check proves (refused hops, single-hop cell fixes)."""
+    e = {}
+    rc, out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
+                   "--region", "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10", "--seeds", "20", "--rounds", "12"])
+    if rc:
+        e["status"] = "no route: " + (out.strip().splitlines() or [""])[-1][:120]
+        return e, {}
+    rc, out = run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, "--fresh"])
+    m = re.search(r"RCF errors (\d+).*branches honoured (\d+) / (\d+)", out)
+    d = re.search(r"core bits differing (\d+)", out)
+    e.update(rcf_errors=int(m[1]) if m else None, honoured=f"{m[2]}/{m[3]}" if m else None,
+             differing=int(d[1]) - 1 if d else None,
+             detail=next((ln for ln in out.splitlines() if ln.startswith("core bits")), "")[:300],
+             not_honoured=[ln.strip()[:200] for ln in out.splitlines() if "not honoured" in ln][:3])
+    e["status"] = "exact" if e.get("differing") == 0 and e.get("rcf_errors") == 0 else "differs"
+    rp = os.path.join(OUT, f"ycheck_{top}_refused.json")
+    ref = json.load(open(rp)) if os.path.exists(rp) else []
+    if ref:
+        # option B at the cross-check: hops Quartus refused, for hopfix.json (the model drops them, their LABs get own
+        # tile types, and the pin path library is rebuilt: a refused hop can sit in an I/O path)
+        return e, {f"{u}->{v}": {"refused": True, "evidence": f"RCF error in the {top} cross-check"} for u, v in ref}
+    if e["status"] == "differs" and e.get("rcf_errors") == 0:
+        return e, cell_fixes(top, e)
+    return e, {}
+
+
 def main() -> int:
-    if "--verilog" in sys.argv:
+    """Designs run in parallel (--jobs J, default 3; with npnr_io.py's 4 parallel seeds that is ~12 of 16 threads, the
+    machine budget),
+    in rounds: every pending design builds and cross-checks against the same database; then the corrections they prove
+    are merged into hopfix.json and the library and database rebuilt once, and only the corrected designs run again
+    (at most 6 rounds).  The database is never rebuilt while a design is building."""
+    import concurrent.futures as cf
+    args = sys.argv[1:]
+    jobs = int(args[args.index("--jobs") + 1]) if "--jobs" in args else int(os.environ.get("DC_JOBS", "3"))
+    if "--jobs" in args:
+        i = args.index("--jobs")
+        args = args[:i] + args[i + 2:]
+    maxreg = 8
+    if "--verilog" in args:
         # existing designs (examples/*.v), checked and corrected the same way: --verilog FILE TOP [FILE TOP ...]
-        a = sys.argv[sys.argv.index("--verilog") + 1:]
+        a = args[args.index("--verilog") + 1:]
         todo = [(a[i + 1], a[i]) for i in range(0, len(a) - 1, 2)]
     else:
-        n = int(sys.argv[1]) if len(sys.argv) > 1 else 20
-        s0 = int(sys.argv[2]) if len(sys.argv) > 2 else 100
-        maxreg = int(sys.argv[3]) if len(sys.argv) > 3 else 8
+        n = int(args[0]) if len(args) > 0 else 20
+        s0 = int(args[1]) if len(args) > 1 else 100
+        maxreg = int(args[2]) if len(args) > 2 else 8
         todo = [(f"rd{seed}", None) for seed in range(s0, s0 + n)]
     res = json.load(open(RES)) if os.path.exists(RES) else {}
-    for top, src in todo:
-        if top in res and src is None:
-            continue
-        v = src or os.path.join(OUT, f"{top}.v")
-        if src is None:
-            open(v, "w").write(design(int(top[2:]), maxreg))
-        e = {}
-        rc, out = run(["yosys", "-q", "-p", f"read_verilog {v}; synth_intel -family cyclone10lp -nodsp -nobram -top {top};"
-                       f" write_json out/{top}.json"])
-        rc, out = run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
-                       "--out-le", "auto"])
-        if rc:
-            e["status"] = "netlist: " + out.strip().splitlines()[-1][:120]
-        for attempt in range(6 if not rc else 0):
-            rc, out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
-                           "--region", "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10", "--seeds", "20", "--rounds", "12"])
-            if rc:
-                e["status"] = "no route: " + (out.strip().splitlines() or [""])[-1][:120]
-            else:
-                rc, out = run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, "--fresh"])
-                m = re.search(r"RCF errors (\d+).*branches honoured (\d+) / (\d+)", out)
-                d = re.search(r"core bits differing (\d+)", out)
-                e.update(rcf_errors=int(m[1]) if m else None, honoured=f"{m[2]}/{m[3]}" if m else None,
-                         differing=int(d[1]) - 1 if d else None,
-                         detail=next((ln for ln in out.splitlines() if ln.startswith("core bits")), "")[:300],
-                         not_honoured=[ln.strip()[:200] for ln in out.splitlines() if "not honoured" in ln][:3])
-                e["status"] = "exact" if e.get("differing") == 0 and e.get("rcf_errors") == 0 else "differs"
-                if attempt == 0:
-                    e["first_build"] = e["status"]           # M6: exact on the first build, before any correction
-                # option B at the cross-check: hops Quartus refused go into hopfix.json ("refused"), the database
-                # gets their LABs' own tile types, and the design runs again
-                ref = json.load(open(os.path.join(OUT, f"ycheck_{top}_refused.json"))) if os.path.exists(
-                    os.path.join(OUT, f"ycheck_{top}_refused.json")) else []
-                fixes = cell_fixes(top, e) if not ref and e["status"] == "differs" and e.get("rcf_errors") == 0 else {}
-                if fixes and attempt < 5:
-                    fp = os.path.join(OUT, "hopfix.json")
-                    fix = json.load(open(fp))
-                    fix.update(fixes)
-                    json.dump(fix, open(fp, "w"), indent=1)
-                    run([sys.executable, "mapping/iopaths.py"])
-                    run(["nextpnr/build_chipdb.sh"])
-                    e["learned"] = e.get("learned", []) + sorted(fixes)
-                    continue
-                if ref and attempt < 5:
-                    fp = os.path.join(OUT, "hopfix.json")
-                    fix = json.load(open(fp))
-                    for u, v in ref:
-                        fix[f"{u}->{v}"] = {"refused": True, "evidence": f"RCF error in the {top} cross-check"}
-                    json.dump(fix, open(fp, "w"), indent=1)
-                    # the pin path library too: a refused hop can sit in an I/O path (rd115: LE_BUFFER_X6_Y8_I31 ->
-                    # C4_X6_Y4_I23 on a D5 path), whose pips live in the pad tiles
-                    run([sys.executable, "mapping/iopaths.py"])
-                    run(["nextpnr/build_chipdb.sh"])
-                    e["learned"] = e.get("learned", []) + ref
-                    continue
+    todo = [(t, src) for t, src in todo if not (t in res and src is None)]
+    entries = {}
+    with cf.ThreadPoolExecutor(jobs) as ex:
+        prep = dict(zip([t for t, _ in todo], ex.map(lambda ts: prepare(ts[0], ts[1], maxreg), todo)))
+    pending = []
+    for t, _src in todo:
+        if prep[t]:
+            entries[t] = prep[t]
+        else:
+            pending.append(t)
+            entries[t] = {}
+    for rnd in range(6):
+        if not pending:
             break
-        res[top] = e
+        with cf.ThreadPoolExecutor(jobs) as ex:
+            results = dict(zip(pending, ex.map(attempt, pending)))
+        merged, again = {}, []
+        for t in pending:
+            e, fixes = results[t]
+            learned = entries[t].get("learned", [])
+            first = entries[t].get("first_build")
+            entries[t] = e
+            if learned:
+                e["learned"] = learned
+            if rnd == 0 and e["status"] in ("exact", "differs"):
+                e["first_build"] = e["status"]            # M6: exact on the first build, before any correction
+            elif first:
+                e["first_build"] = first
+            if fixes and rnd < 5:
+                merged.update(fixes)
+                e["learned"] = e.get("learned", []) + sorted(fixes)
+                again.append(t)
+        for t in pending:
+            res[t] = entries[t]
+            print(f"{t}: {entries[t].get('status')} {entries[t].get('honoured', '')} {entries[t].get('differing', '')}",
+                  flush=True)
         json.dump(res, open(RES, "w"), indent=1)
-        print(f"{top}: {e.get('status')} {e.get('honoured', '')} {e.get('differing', '')}", flush=True)
+        if merged:
+            fp = os.path.join(OUT, "hopfix.json")
+            fix = json.load(open(fp))
+            fix.update(merged)
+            json.dump(fix, open(fp, "w"), indent=1)
+            run([sys.executable, "mapping/iopaths.py"])
+            run(["nextpnr/build_chipdb.sh"])
+            print(f"round {rnd}: {len(merged)} corrections merged, database rebuilt; {len(again)} designs again",
+                  flush=True)
+        pending = again
+    for t, e in entries.items():
+        res[t] = e
+    json.dump(res, open(RES, "w"), indent=1)
     st = [r.get("status", "").split(":")[0] for r in res.values()]
     print({s: st.count(s) for s in set(st)})
     return 0

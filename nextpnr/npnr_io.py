@@ -57,13 +57,35 @@ def main() -> int:
     for rnd in range(rounds):
         json.dump(regions, open(work, "w"))
         net = None
-        for s in range(1, seeds + 1):
-            if run(base + ["--seed", str(s), "--router", "router1", "--write", routed], log, env) == 0:
-                print(f"round {rnd}: routed with seed {s}", flush=True)
+        # seeds in parallel batches (NPNR_PAR, default 4; nextpnr is single-threaded), each with its own output and
+        # log; the lowest seed that routes wins, so the result is the same as running them in order
+        import concurrent.futures as cf
+        par = int(os.environ.get("NPNR_PAR", "4"))
+        for b0 in range(1, seeds + 1, par):
+            batch = list(range(b0, min(b0 + par, seeds + 1)))
+            with cf.ThreadPoolExecutor(len(batch)) as ex:
+                rcs = list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", "router1", "--write",
+                                                         f"{routed}.s{sd}"], f"{log}.s{sd}", env), batch))
+            ok = [sd for sd, rc in zip(batch, rcs) if rc == 0]
+            for sd in batch:
+                if not ok or sd != ok[0]:
+                    mm = re.search(r"Failed to find a route for arc \d+ of net (\S+)\.", open(f"{log}.s{sd}").read())
+                    net = mm.group(1) if mm else net
+            if ok:
+                sd = ok[0]
+                os.replace(f"{routed}.s{sd}", routed)
+                os.replace(f"{log}.s{sd}", log)
+                for x in batch:
+                    for f in (f"{routed}.s{x}", f"{log}.s{x}"):
+                        if os.path.exists(f):
+                            os.remove(f)
+                print(f"round {rnd}: routed with seed {sd}", flush=True)
                 return subprocess.run([sys.executable, os.path.join(HERE, "nextpnr", "npnr2asm.py"), routed, side,
                                        top]).returncode
-            mm = re.search(r"Failed to find a route for arc \d+ of net (\S+)\.", open(log).read())
-            net = mm.group(1) if mm else net
+            os.replace(f"{log}.s{batch[-1]}", log)          # the last failing run's log, for the checks below
+            for x in batch[:-1]:
+                if os.path.exists(f"{log}.s{x}"):
+                    os.remove(f"{log}.s{x}")
         if net is None:
             # a placement that can't be legalised (tight pin-fed LAB sets under the LAB control rule: rd451 / rd457 /
             # rd459): widen that cell's set by the whole current region and try again
