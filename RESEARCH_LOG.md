@@ -1959,3 +1959,14 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   read 1; Quartus stores the words at w | those bits); m9k_fixed's ROM mode had content cells (frames 268/269 are
   contents, 14..269). Left: 4 cells in LAB X24's frames +13/+15 (rows -49/-10 from the site; the M4K_BUFFER -> R4
   hops, priced 0) and 3 more ((245,13,5), (246,12,5) at X6Y7/8, (949,175,5) at X19Y10): next.
+- 23:54 **lock regression found and fixed**: the M6 stress tests had learned refusals (RCF errors) of 4
+  LE_BUFFER -> C4 hops on D5 output paths of the pin path library, which are Quartus's own corpus routes: the error's
+  attribution was wrong. A hop of a Quartus route now overrides an RCF-error refusal (switchmodel allow_rcf_refused,
+  used by iopaths.py and asm.py), and designcheck no longer learns refusals of library hops. Named designs pins, lock,
+  cnt_en, cnt_clr, cnt_sclr: **5/5 exact** (two after one learned correction each).
+- M8: the M9K's data output selects (m9kdrv.py): M4K_BUFFER k -> a westward R4 sets one pair (west LAB f0 + 13, + 15)
+  at a row per buffer (k = 0: -10, k = 1: -49), 24 keys; the data library keeps only routes with a known select (572).
+  ROM design: constant LUT inputs folded into the mask (ynet), the ROM's data nets aliased for the assembler's input
+  matching; **ycheck: 22/22 branches, 7 core cells off**, all in general routing (the D5 path's R4 -> C4 corner at X5,
+  long pin paths at X2-3 and X19). Yosys ROM mapping now in design.py / designcheck (sources with $readmem); the ROM
+  design runs through the correction loop.

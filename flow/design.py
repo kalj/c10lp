@@ -44,7 +44,10 @@ def main() -> int:
     if len(args) != 2:
         raise SystemExit(__doc__)
     src, top = args
-    run(["yosys", "-q", "-p", f"read_verilog {src}; synth_intel -family cyclone10lp -nodsp -nobram -top {top}; "
+    # a ROM ($readmemh) goes to one M9K (yosys/c10lp_m9k.txt, M8); other designs synthesise as before
+    rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if "$readmem" in open(src).read() else "")
+    mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
+    run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}synth_intel -family cyclone10lp -nodsp -nobram -top {top}; "
          f"write_json out/{top}.json"], "Yosys")
     print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
                "--out-le", "auto"], "netlist").strip().splitlines()[-1])

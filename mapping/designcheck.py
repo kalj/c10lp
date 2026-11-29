@@ -118,7 +118,9 @@ def prepare(top: str, src, maxreg: int) -> dict | None:
     v = src or os.path.join(OUT, f"{top}.v")
     if src is None:
         open(v, "w").write(design(int(top[2:]), maxreg))
-    run(["yosys", "-q", "-p", f"read_verilog {v}; synth_intel -family cyclone10lp -nodsp -nobram -top {top};"
+    rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if "$readmem" in open(v).read() else "")   # M8: a ROM -> M9K
+    mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
+    run(["yosys", "-q", "-p", f"{rom}read_verilog {v}; {mem}synth_intel -family cyclone10lp -nodsp -nobram -top {top};"
          f" write_json out/{top}.json"])
     rc, out = run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
                    "--out-le", "auto"])
