@@ -91,8 +91,14 @@ it is parked with a note and the next one starts.
 
 ## Waiting for the user
 
+- (2026-11-29) M7 needs which I/O slots have an I/O element. Quartus's fitter messages tell (bonded fits; unbonded:
+  "not connected to the I/O cell"; JTAG/config locations say so), but fitter messages aren't on the allowed-output
+  list. Allow them as a source for this one fact (pass/fail and message class per IOPAD location, ~250 small builds)?
+  Otherwise the slot layout has to be read from the baseline itself.
+
 - (User 2026-11-26: keep the current test-bench sketch, D1..D5; raise it again only when it becomes a real limitation.)
 
 ## Running now
 
-M7 (a): analysing the baseline's M9K / multiplier column defaults (offline, no compiles).
+M8 (a): m9kcorpus.py, 300 romx: builds (8 parallel) for the M9K routing corpus. M7 at 92.8% of the baseline's core
+cells; its I/O part waits on the question below.
