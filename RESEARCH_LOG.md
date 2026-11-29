@@ -1927,3 +1927,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   intersection 2,116 extra; with explain-away and >= 6 uses 74 extra, 2,566 missed** (unseen (line, source) taps).
   The M9K taps: frames 278-280, a row pair per line (line k: rows -(4k-1)/-4k for k = 1..7, ...), two cells per
   (line, source) whose code depends on the source index too, so a table as for the LAB taps: 1,500 more builds.
+- 19:33 M8 front end: Yosys 0.66 has no BRAM mapping for cyclone10lp, so yosys/c10lp_m9k.txt (memory_libmap: one
+  sync read port, 512 x 9, init) and a black box (c10lp_m9k_bb.v) turn a $readmemh ROM into one C10LP_M9K_ROM cell
+  (INIT, 9-bit address, clock, 9-bit data); run as "read_verilog -lib c10lp_m9k_bb.v; ...; proc; opt; memory -nomap;
+  memory_libmap -lib c10lp_m9k.txt; synth_intel ... -nobram". Not yet in flow/design.py (needs the back end).

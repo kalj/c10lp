@@ -1,0 +1,12 @@
+# M8: an M9K as a ROM for Yosys's memory_libmap (one synchronous read port, contents from the initial value).
+# 512 x 9, the layout decoded and board-tested (lib/m9kpatch.py); left as cell C10LP_M9K_ROM (black box: c10lp_m9k_bb.v) for the netlist
+# converter (nextpnr/c10lp_netlist.py).
+ram block \C10LP_M9K_ROM {
+	abits 9;
+	width 9;
+	cost 2;
+	init any;
+	port sr "R" {
+		clock posedge;
+	}
+}
