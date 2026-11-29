@@ -1861,3 +1861,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   learned; held-out coverage C4 drivers ~98%, C4 taps ~93%, R4 taps ~73%, R4 → C4 ~56%, C4 → R4 ~12%, long wires
   almost none, plus ~150 position refusals and 35 excluded C4 → R4 keys. Third corpus batch with diagonal sinks
   (corpus_vert.py --diagonal, 500 builds) for corner turns.
+- 10:11 Diagonal corpus batch (xrkn_c4g, 500 builds): c4sel 2,158 → 2,388, R4 → C4 495 → 604, C4 → R4 only 50 → 62
+  (held-out C4 → R4 still 4/33: the pair rule rejects most of what the corpus shows; needs the oracle); held-out C4 taps
+  352/1. Rebuilt; rerunning the 13 unroutable M6 designs.
