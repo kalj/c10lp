@@ -45,8 +45,12 @@ def one(job: xdev.Job):
     rp = os.path.join(OUT, job.name + ".rcfroutes.json")
     if os.path.exists(rp):
         return job.name, "cached"
-    m = xdev.build_one(job, OUT, True)
     work = os.path.join(OUT, "work", job.name)
+    if not os.path.isdir(work):                            # an interrupted run: cached RBF but no work directory
+        for ext in (".rbf", ".json"):
+            if os.path.exists(os.path.join(OUT, job.name + ext)):
+                os.remove(os.path.join(OUT, job.name + ext))
+    m = xdev.build_one(job, OUT, True)
     if not m.get("ok"):
         shutil.rmtree(work, ignore_errors=True)
         return job.name, "build failed"
