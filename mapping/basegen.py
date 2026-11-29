@@ -4,7 +4,12 @@
 
 Built up rule by rule and checked against Quartus's build (out/lo_quartus_0000.rbf, from make baseline) after each:
   1. every LAB: the cells set relative to its LE N0 in nearly every LAB of the baseline (LAB_PATTERN)
-  ... (further rules: special columns, periphery)
+  2. the M9K columns (X13, X25): one per-row pattern, the same in both, from frame f0(next LAB column) - 300 and the
+     row anchor (LE N0's row of the LABs on that row; it depends on y only)
+  3. the multiplier columns (X18, X34): one cell per row, frame f0(next LAB column) - 28
+  4. two spine frame pairs (X12's east side from f0(X12) + 17, X30's west side from f0(X30) - 22): 6 cells per frame
+     and row; on rows 7, 8, 21, 22 (the clock control rows) also 11 cells in the frame before the pair
+  ... (further rules: the I/O columns, periphery)
 Reports, per rule, the core cells it gets right / misses / adds.
 
   basegen.py
@@ -23,6 +28,15 @@ import routegraph as G  # noqa: E402
 import routemap as R  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+# per row of an M9K column, (frame from the column's first frame, row from the row anchor); found in every row of both
+# columns of the all-zero baseline
+M9K_PATTERN = [(0, -34), (1, -34), (1, -30), (1, -29), (3, -32), (3, -30), (3, -29), (4, -30), (5, -31), (6, -31),
+               (6, -30), (6, -29), (7, -30), (11, -64), (11, -60), (11, -58), (11, -55), (11, -54), (11, -7), (11, -5),
+               (11, -2), (11, -1), (12, -64), (13, -69), (13, -65), (13, -64), (13, -61), (13, -55), (13, -8), (13, -2)]
+MULT_PATTERN = [(0, -33)]
+SPINE_PATTERN = [(f, r) for f in (0, 1) for r in (-63, -52, -42, -29, -21, -9)]
+SPINE_CTRL_ROWS = (7, 8, 21, 22)
+SPINE_CTRL_PATTERN = [(-1, r) for r in (-62, -56, -50, -45, -40, -34, -28, -22, -16, -10, -5)]
 
 
 def labs():
@@ -71,6 +85,24 @@ def main() -> int:
             bad[(x, y)] = miss
     print("  LABs where pattern cells are clear in the baseline:", len(bad), sorted(bad.items())[:20])
     print("  pattern:", pattern)
+    anc = {}
+    for (_x, y), _f0, l0 in L:
+        anc[y] = l0
+    col = {x: R._col_frame(x) for x in range(42)}
+    for name, starts, pat in (("rule 2, M9K columns", (col[14] - 300, col[26] - 300), M9K_PATTERN),
+                              ("rule 3, multiplier columns", (col[19] - 28, col[35] - 28), MULT_PATTERN)):
+        add = {G.cell_of(a + f, l0 + r) for a in starts for l0 in anc.values() for f, r in pat} - {None}
+        print(f"{name} ({len(pat)} cells x {len(anc)} rows x {len(starts)}): right {len(add & truth)}, extra "
+              f"{len(add - truth)}")
+        gen |= add
+    starts = (col[12] + 17, col[30] - 22)
+    add = {G.cell_of(a + f, l0 + r) for a in starts for l0 in anc.values() for f, r in SPINE_PATTERN}
+    add |= {G.cell_of(a + f, anc[y] + r) for a in starts for y in SPINE_CTRL_ROWS for f, r in SPINE_CTRL_PATTERN}
+    add.discard(None)
+    print(f"rule 4, spine frames: right {len(add & truth)}, extra {len(add - truth)}")
+    gen |= add
+    print(f"rules 1-4: right {len(gen & truth)}, missed {len(truth - gen)}, extra {len(gen - truth)} of {len(truth)}"
+          f" core cells ({100 * len(gen & truth) / len(truth):.1f}%)")
     return 0
 
 
