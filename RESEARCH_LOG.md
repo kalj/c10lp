@@ -1877,3 +1877,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   rebuilt between rounds (932 s). Its rebuild overlapped the old sequential rerun and gave 6 spurious "Unable to read
   chipdb" failures there: build_chipdb.sh now writes both files under temporary names and renames them into place.
   M6 batches after the diagonal corpus: 111/120 exact, 3 unroutable, 6 to redo (the artefact).
+- 14:29 M6 leftovers rerun (parallel, atomic database): the 120 M6-batch designs end at **113 exact, 7 unroutable,
+  0 inexact** (from 107 / 13). A fresh parallel batch (480-509) is running.
