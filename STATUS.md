@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-29 10:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-29 12:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -93,4 +93,5 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-Rerunning the 13 unroutable M6 designs after the diagonal corpus batch (xrkn_c4g).
+Parallel designcheck (3 designs x 4 nextpnr seeds): rerunning the 9 non-exact M6 designs (6 were a database-rebuild
+race, now fixed with atomic writes).
