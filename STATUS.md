@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-29 00:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-29 02:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -93,4 +93,4 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M6: 30 fresh random designs with only never-refused C4 -> R4 keys in the database (first-build measurement).
+M6 first-build measurement on fresh batch 430-459 (never-refused C4 -> R4 keys only, nextpnr limit 120 s).
