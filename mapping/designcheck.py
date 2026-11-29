@@ -159,6 +159,8 @@ def main() -> int:
     if "--jobs" in args:
         i = args.index("--jobs")
         args = args[:i] + args[i + 2:]
+    # the machine budget (80%, ~13 of 16 threads; memory machine-budget): designs x nextpnr seeds per design <= 12
+    os.environ.setdefault("NPNR_PAR", str(max(1, 12 // jobs)))
     maxreg = 8
     if "--verilog" in args:
         # existing designs (examples/*.v), checked and corrected the same way: --verilog FILE TOP [FILE TOP ...]
