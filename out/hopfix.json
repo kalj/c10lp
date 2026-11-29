@@ -1643,5 +1643,132 @@
  "R4_X11_Y6_N0_I8->C4_X12_Y2_N0_I18": {
   "refused": true,
   "evidence": "rd562 cross-check: wrong cells"
+ },
+ "R4_X4_Y11_N0_I2->C4_X5_Y7_N0_I13": {
+  "refused": true,
+  "evidence": "cnt_en cross-check: wrong cells"
+ },
+ "C4_X4_Y8_N0_I11->R4_X5_Y8_N0_I3": {
+  "refused": true,
+  "evidence": "RCF error in the cnt_sclr cross-check"
+ },
+ "R4_X4_Y7_N0_I30->R4_X0_Y7_N0_I31": {
+  "refused": true,
+  "evidence": "RCF error in the cnt_sclr cross-check"
+ },
+ "R4_X12_Y7_N0_I11->R4_X16_Y7_N0_I14": {
+  "cells": [
+   [
+    856,
+    215,
+    6
+   ],
+   [
+    854,
+    216,
+    6
+   ]
+  ],
+  "added": [
+   [
+    854,
+    216,
+    6
+   ]
+  ],
+  "evidence": "cnt_sclr cross-check: all honoured, the partner Quartus sets"
+ },
+ "R4_X7_Y7_N0_I7->C4_X8_Y3_N0_I17": {
+  "refused": true,
+  "evidence": "cnt_sclr cross-check: wrong cells"
+ },
+ "R4_X15_Y26_N0_I11->R4_X19_Y26_N0_I10": {
+  "cells": [
+   [
+    951,
+    35,
+    0
+   ],
+   [
+    949,
+    36,
+    0
+   ]
+  ],
+  "added": [
+   [
+    949,
+    36,
+    0
+   ]
+  ],
+  "evidence": "rom cross-check: all honoured, the partner Quartus sets"
+ },
+ "R4_X15_Y10_N0_I11->R4_X19_Y10_N0_I10": {
+  "cells": [
+   [
+    951,
+    174,
+    5
+   ],
+   [
+    949,
+    175,
+    5
+   ]
+  ],
+  "added": [
+   [
+    949,
+    175,
+    5
+   ]
+  ],
+  "evidence": "rom cross-check: all honoured, the partner Quartus sets"
+ },
+ "C16_X2_Y1_N0_I0->C16_X2_Y14_N0_I0": {
+  "refused": true,
+  "evidence": "rom cross-check: wrong cells"
+ },
+ "C16_X2_Y14_N0_I0->R4_X3_Y26_N0_I14": {
+  "refused": true,
+  "evidence": "rom cross-check: wrong cells"
+ },
+ "R4_X15_Y6_N0_I11->R4_X19_Y6_N0_I10": {
+  "cells": [
+   [
+    951,
+    145,
+    6
+   ],
+   [
+    949,
+    146,
+    6
+   ]
+  ],
+  "added": [
+   [
+    949,
+    146,
+    6
+   ]
+  ],
+  "evidence": "rom cross-check: all honoured, the partner Quartus sets"
+ },
+ "R4_X5_Y7_N0_I17->C4_X5_Y3_N0_I12": {
+  "cells": [
+   [
+    245,
+    13,
+    5
+   ],
+   [
+    246,
+    12,
+    5
+   ]
+  ],
+  "evidence": "rom cross-check (all 22 branches honoured): the corner was priced with the next C4 -> C4 hop's cells (245,234,7)/(248,235,7); Quartus sets the pair (245,13,5)/(246,12,5) in X5's C4 driver frames at rows 7/8"
  }
 }

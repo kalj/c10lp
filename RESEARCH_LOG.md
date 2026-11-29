@@ -1970,3 +1970,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   matching; **ycheck: 22/22 branches, 7 core cells off**, all in general routing (the D5 path's R4 -> C4 corner at X5,
   long pin paths at X2-3 and X19). Yosys ROM mapping now in design.py / designcheck (sources with $readmem); the ROM
   design runs through the correction loop.
+- 00:20 **M8: the ROM design is exact** against Quartus's forced build (only the RCF-mode bit differs; 22/22
+  branches). The correction loop learned 5 cell fixes on the long pin paths (C16 / R4), and one by hand from the last
+  cross-check: R4_X5_Y7 I17 -> C4_X5_Y3 I12 (the D5 path's corner) had been priced with the next C4 -> C4 hop's
+  cells; Quartus sets (245,13,5) / (246,12,5) in X5's C4 driver frames (hopfix.json, evidence noted).
