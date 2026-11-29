@@ -86,6 +86,24 @@ def main() -> int:
             for x in batch[:-1]:
                 if os.path.exists(f"{log}.s{x}"):
                     os.remove(f"{log}.s{x}")
+        # router2 (negotiated congestion over all nets) on a few seeds before narrowing: router1 often churns to the
+        # time limit with 1-3 arcs left (4 of 7 unroutable in the 60-design M6 measurement)
+        r2 = list(range(1, par + 1))
+        with cf.ThreadPoolExecutor(len(r2)) as ex:
+            rcs = list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", "router2", "--write",
+                                                     f"{routed}.r{sd}"], f"{log}.r{sd}", env), r2))
+        ok = [sd for sd, rc in zip(r2, rcs) if rc == 0]
+        for x in r2:
+            if not ok or x != ok[0]:
+                for f in (f"{routed}.r{x}", f"{log}.r{x}"):
+                    if os.path.exists(f):
+                        os.remove(f)
+        if ok:
+            os.replace(f"{routed}.r{ok[0]}", routed)
+            os.replace(f"{log}.r{ok[0]}", log)
+            print(f"round {rnd}: routed with router2, seed {ok[0]}", flush=True)
+            return subprocess.run([sys.executable, os.path.join(HERE, "nextpnr", "npnr2asm.py"), routed, side,
+                                   top]).returncode
         if net is None:
             # a placement that can't be legalised (tight pin-fed LAB sets under the LAB control rule: rd451 / rd457 /
             # rd459): widen that cell's set by the whole current region and try again

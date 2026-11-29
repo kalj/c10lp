@@ -771,21 +771,16 @@
     278,
     246,
     6
-   ],
+   ]
+  ],
+  "dropped": [
    [
     280,
     186,
     6
    ]
   ],
-  "dropped": [
-   [
-    281,
-    186,
-    6
-   ]
-  ],
-  "evidence": "rd267 cross-check: all honoured"
+  "evidence": "rd566 cross-check: all honoured"
  },
  "C4_X21_Y6_N0_I16->R4_X18_Y9_N0_I24": {
   "refused": true,
@@ -1644,5 +1639,9 @@
    ]
   ],
   "evidence": "rd500 cross-check: all honoured, the partner Quartus sets"
+ },
+ "R4_X11_Y6_N0_I8->C4_X12_Y2_N0_I18": {
+  "refused": true,
+  "evidence": "rd562 cross-check: wrong cells"
  }
 }

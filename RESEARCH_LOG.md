@@ -1881,3 +1881,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   0 inexact** (from 107 / 13). A fresh parallel batch (480-509) is running.
 - 14:40 **Fresh parallel batch 480-509: first build exact 28/30 (93%)**, small 19/20 (1 unroutable), larger 9/10 (from
   5-7/10 in earlier batches); 29/30 after corrections. A 60-design measurement (40 small, 20 larger) to settle M6.
+- 16:02 **60-design M6 measurement (40 small, 20 larger; 81 min): first build exact 50/60 (83%)**, 3 differ, 7
+  unroutable; of the designs that routed 50/53 (94%) exact first time. With the previous batch: 78/90 (87%). The 7:
+  4 with router1 still churning at the 120 s limit with 1-3 arcs left, 2 "no routing after 12 rounds", 1 net with
+  no pin-fed end. npnr_io now tries router2 (4 seeds in parallel) in each round before narrowing.
