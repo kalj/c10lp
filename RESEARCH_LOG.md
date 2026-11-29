@@ -1898,3 +1898,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   core cells, 2 extra (from 83.0%). The rest (~1,800) are the I/O tiles' core cells: per side row 8 bands (one per pad
   slot) with 4-5 band shapes, so they look like a per-pad property. padmap.py maps every pin to its IOPAD (X, Y, N)
   from the timing reports of the iopin: builds (only the derived location kept) to test that.
+- 18:04 padmap: all 138 input pins located (L 22, R 29, B 44, T 43; side slots N 0/7/14/21, top/bottom also 28;
+  595 s). **The side I/O bands follow the pads**: each slot is two bands; the second band's cell is frame 9 (left) /
+  27 (right) for a bonded input pin (22/22, 29/29) and frame 8 / 28 otherwise (52/55 left). Open: which slots have
+  an IOE at all (rows 15-19 left, scattered right). Quartus's fitter messages tell (3 test builds: bonded fits;
+  unbonded "not connected to the I/O cell"; X0Y16 "JTAG pin location"), but fitter messages are not on the allowed
+  list (RBF, timing reports, .rcf): question to the user. The right side's extra 37a/37b cells: not yet explained.
