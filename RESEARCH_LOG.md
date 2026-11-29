@@ -1922,3 +1922,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   encoding in rows** (R4 I8 -> LI I8: LAB (14, -35), M9K (279, -35); C4 I7 -> LI I9: LAB rows -39/-40, M9K -40/-40):
   next, a frame map from the LAB tap tables to the M9K tile. Many M4K_BUFFER -> R4/C4 keys show no cell change (their
   selection may be the mux's default encoding); clock input LI -> M4K_LEFT_CONTROL_INPUT: 2-8 cells, few uses.
+- 19:32 M8 corpus 886 builds (2,023 s for 600). Address model on it: 176/230 pairs right, 0 wrong. m9kexplain.py:
+  in-sample the tables explain 93% of the M9K-frame cells (0 extra); **held out (learn on 574, test on 287): naive
+  intersection 2,116 extra; with explain-away and >= 6 uses 74 extra, 2,566 missed** (unseen (line, source) taps).
+  The M9K taps: frames 278-280, a row pair per line (line k: rows -(4k-1)/-4k for k = 1..7, ...), two cells per
+  (line, source) whose code depends on the source index too, so a table as for the LAB taps: 1,500 more builds.
