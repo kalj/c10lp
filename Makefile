@@ -100,3 +100,12 @@ design: out/lo_quartus_0000.rbf
 	python3 flow/design.py $(V) $(TOP)
 
 .PHONY: design baseline blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock
+
+# M8: a 16-word ROM in an M9K (examples/rom.v, rom.hex): address from D1..D4, D5 = bit 0 xor bit 1 of the word
+out/rom.json: examples/rom.v examples/rom.hex
+	$(YOSYS) -q -p "read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog $<; hierarchy -top rom; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; synth_intel -family cyclone10lp -nodsp -nobram -top rom; write_json $@"
+
+npnr-rom: out/rom.json out/lo_quartus_0000.rbf
+	nextpnr/build_chipdb.sh $(NEXTPNR)
+	python3 nextpnr/c10lp_netlist.py out/rom.json rom out/npnr_rom.json --io --out-le auto
+	python3 nextpnr/npnr_io.py out/npnr_rom.json out/npnr_rom_side.json rom --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12

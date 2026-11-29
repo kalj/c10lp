@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-29 22:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 00:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -101,11 +101,16 @@ it is parked with a note and the next one starts.
 
 ## Waiting for the user
 
+- (2026-11-30) **Board test of the ROM design?** examples/rom.v (make npnr-rom; hwtests/romtest.py) is the first file
+  of a new kind: an M9K configured by our assembler (address muxes, taps, mode, clock, contents). It passes every
+  offline check: exact against Quartus's forced build except the RCF-mode bit (22/22 branches), timing positive at
+  all corners (setup >= 14.4 ns, hold >= 0.15 ns), gate PASS against Quartus's normal build, periphery identical; the
+  contents read back 16/16 from our file. Within the approved class, or a new class for you to approve?
+
 
 - (User 2026-11-26: keep the current test-bench sketch, D1..D5; raise it again only when it becomes a real limitation.)
 
 ## Running now
 
-M8: the ROM design (examples/rom.v) goes Yosys -> nextpnr -> asm -> Quartus check with 22/22 branches and 7 core cells
-off. Regression: lock no longer routes on the database with M9K tiles; checking with a database without them
-(C10LP_M9K=0).
+Waiting for the board question above. M8 offline: done for the ROM design. Next: more ROM designs (other sites, more
+address bits) through the correction loop, then the done criterion (make design with a ROM, board).
