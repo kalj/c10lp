@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-29 18:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-29 20:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -96,5 +96,6 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M8 (b): learning the M9K's hops from the corpus (address muxes done: out/m9k_addr.json; local interconnect taps look
-like the LAB tap encoding in other frames). M7 at 94.6% (I/O rest parked).
+M8: 1,500 more romx: corpus builds (seed 3), then a romxk: batch (ROM clocked from the global). Done so far: address
+mux model (out/m9k_addr.json), Yosys ROM mapping (yosys/c10lp_m9k.txt), first hop table. Next: an M9K path library
+(proven corpus routes, as iopaths.json) and the M9K tile in the database. M7 at 94.6% (I/O rest parked).
