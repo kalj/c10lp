@@ -170,6 +170,9 @@ class Job:
         if self.design.startswith("rom:"):
             _, site, spec = self.design.split(":")
             return f"{self.dev}__rom-{site}-{spec}__{self.pins}"
+        if self.design.startswith("romx:"):
+            _, site, a, q = self.design.split(":")
+            return f"{self.dev}__romx-{site}-A{a}-Q{q}__{self.pins}"
         if self.design.startswith("tpl:"):
             _, tname, spec = self.design.split(":")
             return f"{self.dev}__tpl-{tname}-{spec}__{self.pins}"
@@ -653,6 +656,20 @@ endmodule
   assign Q = C ? (D ? q[3] : q[2]) : (D ? q[1] : q[0]);
 endmodule
 """
+    if job.design.startswith("romx:"):
+        # M8 routing corpus: the address counter in one LAB, the data read by one LUT in another (romx:SITE:AX_AY:QX_QY)
+        return f"""module fuzz_top(input wire A, B, C, D, output wire Q);
+  reg [8:0] a = 9'd0;
+  always @(posedge B) if (A) a <= a + 9'd1;
+  wire [8:0] q;
+  altsyncram #(.operation_mode("ROM"), .width_a(9), .widthad_a(9), .numwords_a(512),
+    .lpm_type("altsyncram"), .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"),
+    .init_file("rom.mif"), .intended_device_family("{fam}")) u (
+    .clock0(B), .address_a(a), .q_a(q));
+  {PRIM[fam]}_lcell_comb #(.lut_mask(16'h6996), .sum_lutc_input("datac"), .dont_touch("on"))
+    mx (.dataa(q[0]), .datab(q[1]), .datac(q[2]), .datad(q[3]), .combout(Q));
+endmodule
+"""
     if job.design.startswith("tpl:"):
         _, tname, spec = job.design.split(":")
         return tpl_verilog(tname, spec)
@@ -1029,6 +1046,12 @@ def qsf(job: Job) -> str:
         _, site, _spec = job.design.split(":")
         L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
+    elif job.design.startswith("romx:"):
+        _, site, a, q = job.design.split(":")
+        L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
+        L.append(f'set_location_assignment LAB_X{a.replace("_", "_Y")} -to "a[*]"')
+        L.append(f'set_location_assignment LCCOMB_X{q.replace("_", "_Y")}_N0 -to "mx"')
+        L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
     elif job.design.startswith(("mux1p:", "mux1c:")):
         _, sd, sa, _k = job.design.split(":")
         x, y, _n = job.loc
@@ -1113,6 +1136,8 @@ def extra_files(job) -> dict[str, str]:
         return {f: open(os.path.join(tdir, f)).read() for f in sorted(os.listdir(tdir)) if f.endswith(".mif")}
     if job.design.startswith("rom:"):
         return {"rom.mif": rom_mif(rom_words(job.design.split(":")[2]))}
+    if job.design.startswith("romx:"):
+        return {"rom.mif": rom_mif(rom_words("r1"))}
     if job.design.startswith("rom2:"):
         _, wd, _site, spec = job.design.split(":")
         w, d = (int(v) for v in wd.split("x"))

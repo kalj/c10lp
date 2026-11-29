@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""M8 (a): routing corpus around the M9K blocks.  romx: builds (xdev.py: a ROM at an M9K site, its address counter in
+one LAB, its data read by one LUT in another) at random sites and positions; per build Quartus's routing
+back-annotation (.rcf) is reduced to each net's hop list and destinations, saved as out/<job>.rcfroutes.json beside
+the cached RBF (both stay in out/, not committed; the learners keep derived cells only).  No board runs.
+
+  m9kcorpus.py [N] [SEED]          (NPAR parallel builds, default 8)
+"""
+from __future__ import annotations
+
+import concurrent.futures as cf
+import json
+import os
+import random
+import re
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "hwtests")]
+import rcfforce as F  # noqa: E402
+import xdev  # noqa: E402
+
+OUT = os.path.join(HERE, "out")
+LABCOLS = [x for x in range(1, 41) if x not in (13, 18, 25, 34)]
+
+
+def jobs(n: int, seed: int) -> list[xdev.Job]:
+    rnd = random.Random(seed)
+    out = []
+    while len(out) < n:
+        sx = rnd.choice((13, 25))
+        sy = rnd.randint(1, 28)
+        near = lambda: (rnd.choice([x for x in LABCOLS if abs(x - sx) <= 6]),  # noqa: E731
+                        min(28, max(1, sy + rnd.randint(-6, 6))))
+        a, q = near(), near()
+        if a == q:
+            continue
+        out.append(xdev.Job("c10_016", f"romx:X{sx}_Y{sy}:{a[0]}_{a[1]}:{q[0]}_{q[1]}", (0, 0, 0)))
+    return out
+
+
+def one(job: xdev.Job):
+    rp = os.path.join(OUT, job.name + ".rcfroutes.json")
+    if os.path.exists(rp):
+        return job.name, "cached"
+    m = xdev.build_one(job, OUT, True)
+    work = os.path.join(OUT, "work", job.name)
+    if not m.get("ok"):
+        shutil.rmtree(work, ignore_errors=True)
+        return job.name, "build failed"
+    rc, out = F.run(work, "--back_annotate=routing")
+    if rc:
+        shutil.rmtree(work, ignore_errors=True)
+        return job.name, "back-annotation failed"
+    nets = {sig: [{"path": p, "dest": list(d)} for p, d in bl]
+            for sig, bl in F.branches(open(os.path.join(work, "fuzz.rcf")).read()).items()}
+    json.dump({"job": job.name, "nets": nets}, open(rp, "w"), indent=0)
+    shutil.rmtree(work, ignore_errors=True)
+    return job.name, "ok"
+
+
+def main() -> int:
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 200
+    seed = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    js = jobs(n, seed)
+    json.dump([j.name for j in js], open(os.path.join(OUT, f"m9kcorpus_{seed}_jobs.json"), "w"), indent=0)
+    st = {}
+    with cf.ThreadPoolExecutor(int(os.environ.get("NPAR", "8"))) as ex:
+        for name, s in ex.map(one, js):
+            st[s] = st.get(s, 0) + 1
+            if s not in ("ok", "cached"):
+                print(name, s, flush=True)
+    print(st)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

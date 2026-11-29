@@ -350,7 +350,7 @@ def branches(rcf: str) -> dict[str, list[tuple[list[str], tuple[str, str, str]]]
                     path.append(node_name(ln.rstrip(";")))
                 elif ln.startswith("dest = "):
                     # a pin's dest has no route_port ("dest = ( Q~output, I );"): physical port None
-                    d = re.match(r"dest = \( (\S+), (\w+) \)(?:, route_port = (\w+))?;", ln)
+                    d = re.match(r"dest = \( (\S+), ([\w\[\]]+) \)(?:, route_port = (\w+))?;", ln)   # PORTAADDR[1]
                     if d:
                         dest = d.groups()
             if dest:
