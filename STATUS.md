@@ -78,7 +78,17 @@ it is parked with a note and the next one starts.
    routing isn't.
    - (a) Corpus: ROM designs at the M9K sites (columns X13, X25) with the logic in different LABs; from their .rcf
      routes learn wire → M9K line taps, line → PORTAADDR / CLK0 muxes, M4K_BUFFER → line / R4 / C4 drivers.
-   - (b) Database: an M9K tile type with a ROM bel (address, clock, data-out pins).
+   - (b) Database: an M9K tile type with a ROM bel (address, clock, data-out pins). **Done 2026-11-29**: 56 ROM sites
+     with library routes (m9kpaths.json), address mux pips (m9k_addr.json), clock from the global.
+   - (b2) Front end: yosys/c10lp_m9k.txt + c10lp_m9k_bb.v -> a C10LP_M9K_ROM cell; ynet.roms(), c10lp_netlist.py
+     emits M9K_ROM (constant address bits from a constant-0 LUT; data bits 0..3); ynet inserts pass-through LUTs.
+     **Done.** examples/rom.v is the test design.
+   - (b3) Placement: the address LEs must sit where library routes to the chosen site start, the data readers where
+     its data routes end (and the output LE in the D5 region): choose the site in c10lp_netlist.py, pin the ROM bel,
+     give those cells LAB sets. Next.
+   - (c2) npnr2asm.py: M9K tile wires -> nodes (Q<k> = M4K_BUFFER, ML<l> = the M9K's LOCAL_INTERCONNECT, A<j> sinks);
+     cells from m9k_taps / m9k_addr / m9k_fixed / m9kpatch (contents) via ypnr.emit(cells_v=...).
+   - (d) ycheck for ROM designs: write_netlist with an altsyncram at the site, the .rcf with PORTAADDR / q_a dests.
    - (c) Assembler: port muxes, buffers, mode bits, contents (m9kpatch.py).
    - Done when a Verilog design with a ROM (`$readmemh`) goes through `make design` exact against Quartus and reads
      back right on the board (address from D1..D4 / a counter, data on D5).

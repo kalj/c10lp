@@ -334,6 +334,70 @@ def main() -> int:
             pw[nd].add(D5_TILE)
         pips[D5_TILE] |= set(zip(chain, chain[1:]))
         n_out += 1
+    # M8: M9K sites with library routes (mapping/m9kpaths.py): a tile per site with a ROM bel (address A0..8 from the
+    # M9K's own lines ML<l> through the address mux, out/m9k_addr.json; data Q0..3 = M4K_BUFFER 0..3; the clock from
+    # the global), its address routes from LAB LE buffers to ML<l> and data routes from Q<k> to LAB lines hop by hop
+    # over PW_ wires, as the pin paths
+    tnames = {pad: f"IO_X{pad[0]}Y{pad[1]}" for pad in tiles}
+    n_m9k = 0
+    m9p = os.path.join(OUT, "m9kpaths.json")
+    if os.path.exists(m9p) and os.environ.get("C10LP_M9K", "1") == "1":
+        mlib = json.load(open(m9p))
+        maddr = json.load(open(os.path.join(OUT, "m9k_addr.json")))
+        sites = sorted({k.split("|")[0] for k in mlib["address"]} & {k.split("|")[0] for k in mlib["data"]})
+        for site in sites:
+            sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
+            t = ch.create_tile_type(f"M9K_X{sx}Y{sy}")
+            tiles[(sx, sy)], tnames[(sx, sy)] = t, f"M9K_X{sx}Y{sy}"
+            t.create_wire("GCLK", "GCLK")
+            t.create_wire("M9K_CLK", "M9K_CLK")
+            for j in range(9):
+                t.create_wire(f"A{j}", "M9K_ADDR")
+            for k in range(4):
+                t.create_wire(f"Q{k}", "M9K_DATA")
+            bel = t.create_bel("ROM", "M9K_ROM", z=0)
+            for j in range(9):
+                t.add_bel_pin(bel, f"A[{j}]", f"A{j}", PinType.INPUT)
+            t.add_bel_pin(bel, "CLK", "M9K_CLK", PinType.INPUT)
+            for k in range(4):
+                t.add_bel_pin(bel, f"Q[{k}]", f"Q{k}", PinType.OUTPUT)
+            pips[(sx, sy)].add(("GCLK", "M9K_CLK"))
+            lines = set()
+            for key, path in mlib["address"].items():
+                if not key.startswith(site + "|"):
+                    continue
+                mm = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)$", path[0])
+                if not mm or (int(mm[1]), int(mm[2])) not in labs:
+                    continue
+                ln = int(path[-1].rsplit("_I", 1)[1])
+                lines.add(ln)
+                chain = [f"PW_{nd}" for nd in path[:-1]] + [f"ML{ln}"]
+                for nd in path[:-1]:
+                    pw[nd].add((sx, sy))
+                pips[(sx, sy)] |= set(zip(chain, chain[1:]))
+            for ln in sorted(lines):
+                t.create_wire(f"ML{ln}", "M9K_LINE")
+                for j in range(9):
+                    bank = "A" if j == 0 else "B"
+                    if str(ln) in maddr["lines"][bank] and str(j) in maddr["ports"]:
+                        pips[(sx, sy)].add((f"ML{ln}", f"A{j}"))
+            for key, path in mlib["data"].items():
+                if not key.startswith(site + "|"):
+                    continue
+                k = int(path[0].rsplit("_I", 1)[1])
+                mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", path[-1])
+                lx, ly, kl = map(int, mm.groups())
+                if k > 3 or (lx, ly) not in labs:
+                    continue
+                w = f"IL_{lx}_{ly}_{kl}"
+                if ((sx, sy), w) not in il[(lx, ly, kl)]:
+                    il[(lx, ly, kl)].append(((sx, sy), w))
+                chain = [f"Q{k}"] + [f"PW_{nd}" for nd in path[1:-1]] + [w]
+                for nd in path[1:-1]:
+                    pw[nd].add((sx, sy))
+                pips[(sx, sy)] |= set(zip(chain, chain[1:]))
+            n_m9k += 1
+        print(f"  M9K: {n_m9k} ROM sites with library routes", flush=True)
     for pad, t in tiles.items():
         for w in sorted({w for v in il.values() for p_, w in v if p_ == pad}
                         | {f"PW_{nd}" for nd, pads in pw.items() if pad in pads}):
@@ -373,7 +437,7 @@ def main() -> int:
     for x in range(X):
         for y in range(Y):
             ch.set_tile_type(x, y, own[(x, y)] if (x, y) in own else f"LAB_{klass(x, y)[0]}_{klass(x, y)[1]}" if (x, y) in labs
-                             else "IO_CLK" if (x, y) == (0, 0) else f"IO_X{x}Y{y}" if (x, y) in tiles else "NULL")
+                             else "IO_CLK" if (x, y) == (0, 0) else tnames[(x, y)] if (x, y) in tiles else "NULL")
     # nodes: R4 wires over the LAB tiles they span; neighbour buffers; the global clock
     for y in range(Y):
         for s in range(-4, X + 4):
@@ -414,7 +478,8 @@ def main() -> int:
     for nd, members in pw_extra.items():               # pin-path wires the database has no node for
         if len(members) > 1:
             ch.add_node(members)
-    ch.add_node([NodeWire(0, 0, "GCLK")] + [NodeWire(x, y, "GCLK") for x, y in sorted(labs)])
+    ch.add_node([NodeWire(0, 0, "GCLK")] + [NodeWire(x, y, "GCLK") for x, y in sorted(labs)]
+                + [NodeWire(x, y, "GCLK") for (x, y), nm in sorted(tnames.items()) if nm.startswith("M9K_")])
     # nominal timing (one speed grade) so nextpnr's timing-driven placement runs; real numbers can come from
     # Quartus's timing reports later.  Our designs are checked with Quartus's own analysis (ycheck --timing).
     from himbaechel_dbgen.chip import TimingValue, ClockEdge

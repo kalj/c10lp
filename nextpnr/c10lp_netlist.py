@@ -78,6 +78,35 @@ def main() -> int:
             cells[f"r_{inst}"] = dict(type="DFF", parameters={}, attributes=fattrs,
                                       port_directions={**{k: "input" for k in conn_r if k != "Q"}, "Q": "output"},
                                       connections=conn_r)
+    # M8: M9K ROMs (yosys/c10lp_m9k.txt): a M9K_ROM cell; its contents go to the assembler through the side file.
+    # Constant address bits come from one constant-0 LUT (the library routes start at LE buffers); data bits 0..3 only
+    # (M4K_BUFFER 0..3, the routes the corpus has)
+    roms = ynet.roms(path, top)
+    used = {v for d in design.values() for v in d["inputs"].values()} | {out_net}
+    for name, r in sorted(roms.items()):
+        conn = {"CLK": [bit(r["clk"])]}
+        if r["clk"] != clk:
+            raise SystemExit(f"{name}: the ROM's clock must be the design's clock")
+        for j, a in enumerate(r["addr"]):
+            if a.startswith("1'b"):
+                if a != "1'b0":
+                    raise SystemExit(f"{name}: address bit {j} tied to 1 not supported")
+                if "rom_gnd" not in design:
+                    design["rom_gnd"] = dict(mask=0, inputs={}, net="rom_gnd_net", registered=False, q=None,
+                                             src="rom_gnd")
+                    cells["rom_gnd"] = dict(type="LUT4", parameters={"INIT": "0" * 16}, attributes={},
+                                            port_directions={"F": "output"}, connections={"F": [bit("rom_gnd_net")]})
+                    phys_of["rom_gnd"] = {}
+                a = "rom_gnd_net"
+            conn[f"A[{j}]"] = [bit(a)]
+        for k, q in enumerate(r["data"]):
+            if q in used:
+                if k > 3:
+                    raise SystemExit(f"{name}: data bit {k} read; the M9K routes cover bits 0..3")
+                conn[f"Q[{k}]"] = [bit(q)]
+        cells[f"rom_{name}"] = dict(type="M9K_ROM", parameters={}, attributes={},
+                                    port_directions={k: "output" if k.startswith("Q") else "input" for k in conn},
+                                    connections=conn)
     if clk:
         cells["gclk"] = dict(type="GCLK_DRV", parameters={}, attributes={"BEL": "X0Y0/GCLK_DRV"},
                              port_directions={"O": "output"}, connections={"O": [bit(clk)]})
@@ -175,7 +204,8 @@ def main() -> int:
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},
                "ports": {}, "cells": cells, "netnames": netnames}}}, open(out, "w"), indent=1)
     json.dump({"design": design, "phys": phys_of, "out_net": out_net, "clock": clk, "ports": ports, "dirs": dirs,
-               "clocks": sorted(clocks), "io": io}, open(out.replace(".json", "_side.json"), "w"), indent=1)
+               "clocks": sorted(clocks), "io": io, "roms": roms}, open(out.replace(".json", "_side.json"), "w"),
+              indent=1)
     print(f"{len(design)} LEs ({sum(d['registered'] for d in design.values())} registered) -> {out}")
     return 0
 

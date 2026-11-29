@@ -233,12 +233,13 @@ def main() -> int:
     return 0
 
 
-def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, extra=()):
+def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, extra=(), cells_v=None):
     """From a placement and the LUT-input routes (.rcf text): add the output path and the clock, assemble, and write
     out/ypnr_TOP.{rcf,rbf,v} and out/ypnr_TOP_locs.qsf (also used by the nextpnr flow, nextpnr/npnr2asm.py).
     outpath: a D5 path from the pin path library (LE buffer ... I/O block line, BLOCK_INPUT_MUX) instead of OUT_LE's
     measured one; its hops are priced like any route, plus the block mux's line select (out/d5mux.json).  extra:
-    further cells to set (the input pads' IOIBUF -> IO_DATAIN selects)."""
+    further cells to set (the input pads' IOIBUF -> IO_DATAIN selects).  cells_v: {(frame, byte, plane): value} to
+    write as well (the M9K's taps, address muxes, mode, clock and contents)."""
     mux_clear = set()
     if outpath:
         mux = json.load(open(os.path.join(OUT, "d5mux.json")))
@@ -270,6 +271,7 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     cells = {tuple(c) for c in op["cells"]}
     a.clear |= mux_clear
     glob_ = {(f, p, b): v for f, p, b, v in json.load(open(os.path.join(OUT, "clockmodel_blink24p_from_blink24q_global.json")))}
+    glob_.update(cells_v or {})                         # M8: the M9K's cells with their values (npnr2asm.py)
     data = asm.finish(a, top, les, cells, glob_, {}, True)
     open(os.path.join(OUT, f"ypnr_{top}.rbf"), "wb").write(data)
     write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"))

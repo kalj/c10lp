@@ -48,9 +48,28 @@ def read(path: str, top: str):
             for ctl, idle in (("ena", "1'b1"), ("clrn", "1'b1"), ("sclr", "1'b0")):   # enable, async / sync clear
                 if conn.get(ctl, idle) != idle:
                     regs[name][ctl] = conn[ctl]
+        elif c["type"] == "C10LP_M9K_ROM":
+            continue                                       # M8: an M9K ROM (yosys/c10lp_m9k.txt), read by roms()
         else:
             raise SystemExit(f"cell type {c['type']} not supported yet")
     return luts, regs, ports, dirs
+
+
+def roms(path: str, top: str) -> dict:
+    """M8: the netlist's M9K ROMs: {name: {"init": 512 words of 9 bits (x = 0), "addr": [9 nets or 1'b0/1'b1],
+    "clk": net, "data": [9 nets or None]}}."""
+    m = json.load(open(path))["modules"][top]
+    out = {}
+    for name, c in m["cells"].items():
+        if c["type"] != "C10LP_M9K_ROM":
+            continue
+        init = c["parameters"]["INIT"].replace("x", "0")
+        bits = [int(b) for b in reversed(init)]           # LSB first: word w bit k = bits[9 * w + k]
+        words = [sum(bits[9 * w + k] << k for k in range(9)) for w in range(512)]
+        con = c["connections"]
+        out[name] = dict(init=words, addr=[bitname(b) for b in con["PORT_R_ADDR"]],
+                         clk=bitname(con["PORT_R_CLK"][0]), data=[bitname(b) for b in con["PORT_R_RD_DATA"]])
+    return out
 
 
 def pack(luts: dict, regs: dict):
@@ -73,8 +92,15 @@ def pack(luts: dict, regs: dict):
         if reg:
             used_regs.add(reg)
     left = set(regs) - used_regs
-    if left:
-        raise SystemExit(f"registers without a packable LUT (need a pass-through LUT): {sorted(left)}")
+    # a register fed straight from a pin, a ROM output or a shared net: a pass-through LUT (DATAA) in its LE
+    for k, rn in enumerate(sorted(left)):
+        r = regs[rn]
+        inst = f"pt{k}"
+        design[inst] = dict(mask=0xAAAA, inputs={"DATAA": r["d"]}, net=f"{r['d']}_pt{k}", registered=True, q=r["q"],
+                            src=rn)
+        for ctl in ("ena", "clrn", "sclr"):
+            if ctl in r:
+                design[inst][ctl] = r[ctl]
     clocks = {r["clk"] for r in regs.values()}
     return design, clocks
 
