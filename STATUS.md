@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-29 02:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-29 04:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -93,4 +93,4 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M6 first-build measurement on fresh batch 430-459 (never-refused C4 -> R4 keys only, nextpnr limit 120 s).
+M6: rerunning the unroutable designs of the four M6 batches with placement-set widening.
