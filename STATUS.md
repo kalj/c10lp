@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-29 14:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-29 16:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -93,4 +93,4 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-Rerun of the non-exact M6 designs, and a fresh parallel M6 batch (480-509, first-build measurement).
+M6: rerunning the 10 non-exact designs of the 60-design measurement with the router2 fallback (4 designs x 3 seeds).
