@@ -1872,3 +1872,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (3167..3174), two adjacent bytes (440/441), one plane: the same layout as lutpos.py describes for the 10CL016.
   So the format tooling and the methods transfer; the geometry (column frames, row / plane mapping for 796-byte
   frames) and every position-based table need re-deriving on that die. Raw files stay in the job's tmp (not committed).
+- 11:36 **Parallel stress test works** (designcheck rounds, 3 designs × 4 nextpnr seeds by default; user: up to 80% of
+  the machine): a test on 4 fresh designs, 2 at a time, came out 4/4 exact with one correction merged and the database
+  rebuilt between rounds (932 s). Its rebuild overlapped the old sequential rerun and gave 6 spurious "Unable to read
+  chipdb" failures there: build_chipdb.sh now writes both files under temporary names and renames them into place.
+  M6 batches after the diagonal corpus: 111/120 exact, 3 unroutable, 6 to redo (the artefact).
