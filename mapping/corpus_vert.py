@@ -24,15 +24,19 @@ import routes  # noqa: E402
 import xdev  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+DIAGONAL = "--diagonal" in sys.argv
 
 
 def main() -> int:
+    sys.argv = [a for a in sys.argv if a != "--diagonal"]
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 500
     rnd = random.Random(int(sys.argv[2]) if len(sys.argv) > 2 else 2711)
     cols = [x for x in range(2, 12) if R._col_frame(x) is not None]
     jobs, names = [], set()
     while len(jobs) < n:
         dy, dx = rnd.choice((-4, -3, -2, -1, 1, 2, 3, 4)), rnd.choice((-2, -1, 0, 0, 1, 2))
+        if DIAGONAL and dx == 0:
+            dx = rnd.choice((-3, -2, -1, 1, 2, 3))     # --diagonal: sinks off the source's column (corner turns)
         X, Y = rnd.choice(cols), rnd.randint(3, 11)
         if not 2 <= Y + dy <= 28 or R._col_frame(X + dx) is None:
             continue

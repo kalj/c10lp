@@ -1857,3 +1857,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (26/26)**, no Quartus in the build. The 4 failures: 1 timeout, 3 placement failures (pin-fed cells with 1-4 allowed
   LABs under the LAB control rule). npnr_io now widens such a cell's LAB set to the whole current region when nextpnr
   can't legalise it. Rerunning those.
+- 09:29 M6 rerun finished. Why routing still fails (user's question): nextpnr only has the switches we measured or
+  learned; held-out coverage C4 drivers ~98%, C4 taps ~93%, R4 taps ~73%, R4 → C4 ~56%, C4 → R4 ~12%, long wires
+  almost none, plus ~150 position refusals and 35 excluded C4 → R4 keys. Third corpus batch with diagonal sinks
+  (corpus_vert.py --diagonal, 500 builds) for corner turns.

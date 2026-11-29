@@ -1479,5 +1479,9 @@
  "LE_BUFFER_X7_Y6_N0_I31->R4_X4_Y6_N0_I31": {
   "refused": true,
   "evidence": "RCF error in the rd424 cross-check"
+ },
+ "C4_X9_Y3_N0_I14->R4_X6_Y5_N0_I31": {
+  "refused": true,
+  "evidence": "RCF error in the rd457 cross-check"
  }
 }
