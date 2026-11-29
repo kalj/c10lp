@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""M8: M4K_BUFFER -> R4 / C4 (the M9K's data outputs onto the fabric), from the m9kcorpus.py builds.  The selecting
+cells sit in the west LAB column's driver frames: a pair (f0 + 13, r), (f0 + 15, r) of the LAB at the site's row,
+the row r (from the site's row anchor) depending on the hop (rom design check: M4K_BUFFER I0 -> R4 I22 at X25: rows
+-10; I1 -> R4 I24: -49).  Per hop key (buffer, target type, index, dx, dy) the row whose pair is set in every build
+using it (at least 3 builds); frames relative to the west LAB column's f0 (X12 for X13 sites, X24 for X25: the M9K
+columns sit at different distances from them).
+
+  m9kdrv.py        -> out/m9k_drv.json {"k|type|idx|dx|dy": [[df, r], ...]}
+"""
+from __future__ import annotations
+
+import collections
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+import basegen as B  # noqa: E402
+import routegraph as G  # noqa: E402
+import routemap as R  # noqa: E402
+import xdev  # noqa: E402
+
+OUT = os.path.join(HERE, "out")
+N = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
+FRAMES = (13, 14, 15)
+
+
+def main() -> int:
+    anc = {y: l0 for (_x, y), _f, l0 in B.labs()}
+    base = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
+    bit = lambda b, c: b[32 + c[0] * 255 + c[1]] >> c[2] & 1  # noqa: E731
+    uses = collections.defaultdict(list)
+    for f in glob.glob(os.path.join(OUT, "c10_016__romx*-*.rcfroutes.json")):
+        name = os.path.basename(f)[:-len(".rcfroutes.json")]
+        buf = xdev.load(OUT, name)
+        if buf is None:
+            continue
+        sx, sy = map(int, re.search(r"-X(\d+)_Y(\d+)-", name).groups())
+        wf = R._col_frame(sx - 1)
+        on = {(df, r) for df in FRAMES for r in range(-69, 1)
+              if (c := G.cell_of(wf + df, anc[sy] + r)) and bit(buf, c) and not bit(base, c)}
+        for bl in json.load(open(f))["nets"].values():
+            for b in bl:
+                p = b["path"]
+                if len(p) > 1 and p[0].startswith("M4K_BUFFER"):
+                    mv = N.match(p[1])
+                    k = f"{p[0].rsplit('_I', 1)[1]}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}"
+                    uses[k].append(on)
+    model, st = {}, collections.Counter()
+    for k, lst in uses.items():
+        if len(lst) < 3:
+            st["< 3 uses"] += 1
+            continue
+        com = set.intersection(*lst)
+        rows = [r for r in {r for _f, r in com} if (13, r) in com and (15, r) in com]
+        if len(rows) == 1:
+            model[k] = [[13, rows[0]], [15, rows[0]]]
+            st["one row"] += 1
+        else:
+            st[f"{len(rows)} rows"] += 1
+    json.dump(model, open(os.path.join(OUT, "m9k_drv.json"), "w"), indent=0)
+    print(f"{len(uses)} M4K_BUFFER hop keys: {dict(st)} -> out/m9k_drv.json")
+    for k in sorted(model)[:12]:
+        print(" ", k, model[k])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

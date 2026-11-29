@@ -146,8 +146,14 @@ def attempt(top: str) -> tuple[dict, dict]:
     ref = json.load(open(rp)) if os.path.exists(rp) else []
     if ref:
         # option B at the cross-check: hops Quartus refused, for hopfix.json (the model drops them, their LABs get own
-        # tile types, and the pin path library is rebuilt: a refused hop can sit in an I/O path)
-        return e, {f"{u}->{v}": {"refused": True, "evidence": f"RCF error in the {top} cross-check"} for u, v in ref}
+        # tile types, and the pin path library is rebuilt: a refused hop can sit in an I/O path).  Not a hop of the pin
+        # path library: those are Quartus's own corpus routes, legal; the error is about their context
+        lib = json.load(open(os.path.join(OUT, "iopaths.json")))
+        proven = {(a, b) for kind in ("input", "output") for p in lib[kind].values() for a, b in zip(p, p[1:])}
+        ref = [h for h in ref if tuple(h) not in proven]
+        if ref:
+            return e, {f"{u}->{v}": {"refused": True, "evidence": f"RCF error in the {top} cross-check"}
+                       for u, v in ref}
     if e["status"] == "differs" and e.get("rcf_errors") == 0:
         return e, cell_fixes(top, e)
     return e, {}

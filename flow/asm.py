@@ -82,6 +82,9 @@ def node_le(node: str):
 class Asm:
     def __init__(self):
         self.m = S.Model()
+        # hops refused after an RCF error but used by a Quartus route of the pin path library (switchmodel): nextpnr
+        # reaches them only through those library paths, so they are priced here
+        self.m.allow_rcf_refused = True
         self._g = None                        # the corpus route graph, built only for the LAB-line fallback below
         self.local = {k: v for k, v in json.load(open(os.path.join(HERE, "data", "li_local_table.json")))["entries"].items()}
         self.osel = json.load(open(os.path.join(HERE, "data", "le_output_select.json")))

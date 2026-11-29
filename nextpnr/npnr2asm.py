@@ -75,7 +75,7 @@ def trim_pad(path):
     return path[i0:]
 
 
-def m9k_cells(rom_at: dict, rom_addr: list, sd: dict):
+def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
     """M8: an M9K ROM's cells {(frame, byte, plane): value}, its clock destination and the contents writer: ROM-mode
     and global-clock cells (m9k_fixed.json), each address route's tap into the M9K line (m9k_taps.json) and the line's
     address-mux select (m9k_addr.json), all relative to the M9K column's first frame and the row anchor; the contents
@@ -119,6 +119,17 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict):
             raise SystemExit(f"address bit {j} from M9K line {ln}: no mux code")
         for f, r in mc:
             put(f, r, 1)
+    # data outputs: each route's first hop M4K_BUFFER -> R4 / C4 selects the buffer in the west LAB column (m9kdrv.py)
+    drv = json.load(open(os.path.join(OUT, "m9k_drv.json")))
+    wf = R._col_frame(sx - 1)
+    for path in rom_data:
+        mv = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$", path[1])
+        key = f"{path[0].rsplit('_I', 1)[1]}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}"
+        if key not in drv:
+            raise SystemExit(f"M9K output {path[0]} -> {path[1]} not in m9k_drv.json")
+        for f, r in drv[key]:
+            c = G.cell_of(wf + f, l0 + r)
+            cells_v[c] = 1
     (rom,) = sd["roms"].values()
     used = {q for q in rom["data"]} & {v for d in sd["design"].values() for v in d["inputs"].values()}
     rbits = [k for k, q in enumerate(rom["data"]) if q in used]
@@ -293,7 +304,8 @@ def main() -> int:
             raise SystemExit(f"{nd}: the D5 path crosses net {owner[nd]}")
     rcf = "\n".join(text) + "\n"
     dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
-    cells_v, sinks, post = m9k_cells(rom_at, rom_addr, sd)
+    rom_data = [p for s_, bl in blocks.items() for p, _d in bl if p and p[0].startswith("M4K_BUFFER")]
+    cells_v, sinks, post = m9k_cells(rom_at, rom_addr, sd, rom_data)
     rom = None
     if rom_at:
         (r_,) = sd["roms"].values()

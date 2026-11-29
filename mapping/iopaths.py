@@ -30,6 +30,7 @@ SKIP_IN = {("IOPAD", "IOIBUF"), ("IOIBUF", "IOIBUF")}       # the pad's own conf
 
 def main() -> int:
     m = S.Model()
+    m.allow_rcf_refused = True          # a hop of a Quartus route is legal whatever a cross-check's RCF error blamed
     inp, outp, stats = {}, {}, collections.Counter()
     for f in sorted(glob.glob(os.path.join(OUT, "*_jobs.json"))):
         if "holdout" in f:

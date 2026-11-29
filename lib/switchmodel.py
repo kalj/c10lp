@@ -285,6 +285,7 @@ class Model:
         self._fix = None                                 # cross-check corrections (hopfix.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
         self._bad_keys = None                            # C4 -> R4 keys refused somewhere
+        self.allow_rcf_refused = False                   # iopaths.py: corpus routes prove their hops legal
         self._memo = {}                                  # bits() per (u, v, min_inst)
         self._lfb_any = None
         # local feedback measured with the RCF oracle (R4 detours, out/localfb_oracle*.json): class-independent, so
@@ -391,7 +392,13 @@ class Model:
             self._fix = {k: v_ for k, v_ in json.load(open(pf)).items() if not k.startswith("_")} if os.path.exists(pf) else {}
         if f"{u}->{v}" in self._fix:
             e = self._fix[f"{u}->{v}"]
-            return None if e.get("refused") else [tuple(c) for c in e["cells"]]   # refused by Quartus: no hop
+            # refused by Quartus: no hop.  Except where a Quartus route of the corpus uses the hop (the pin path
+            # library, iopaths.py: allow_rcf_refused), a refusal from an RCF error is the error's context, not the
+            # hop (the 4 D5 output paths lost on 2026-11-29: LE_BUFFER -> C4 refused after a cross-check)
+            if not e.get("refused"):
+                return [tuple(c) for c in e["cells"]]
+            if not (self.allow_rcf_refused and e.get("evidence", "").startswith("RCF error")):
+                return None
         t = typ(u, v)
         if not t:
             return None

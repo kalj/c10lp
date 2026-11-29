@@ -4,9 +4,8 @@
 whose every hop is priced, so nextpnr can use them as pseudo-paths and the assembler knows their cells:
   address: LE_BUFFER of a LAB -> R4/C4/... -> LOCAL_INTERCONNECT line of the M9K (then the address mux, m9k_addr.json)
   data:    M4K_BUFFER of the M9K -> R4/C4/... -> LOCAL_INTERCONNECT line of a LAB
-Pricing: hops into the M9K's local interconnect from m9k_taps.json, M4K_BUFFER -> R4/C4 from m9k_hops.json (keys
-with >= 3 uses and no cell change: the driver mux's default selects the M9K output), everything else from the switch
-model.  Keys: "X13_Y10|<start node>|<end node>" -> nodes.
+Pricing: hops into the M9K's local interconnect from m9k_taps.json, M4K_BUFFER -> R4/C4 from m9k_drv.json (the
+buffer's select in the west LAB column), everything else from the switch model.  Keys: "X13_Y10|<start node>|<end node>" -> nodes.
 
   m9kpaths.py       -> out/m9kpaths.json {"address": {...}, "data": {...}}
 """
@@ -30,7 +29,7 @@ N = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 def pricer():
     m = S.Model()
     taps = json.load(open(os.path.join(OUT, "m9k_taps.json")))["taps"]
-    hops = json.load(open(os.path.join(OUT, "m9k_hops.json")))["hops"]
+    drv = json.load(open(os.path.join(OUT, "m9k_drv.json")))
 
     def priced(u, v, sx, sy) -> bool:
         mu, mv = N.match(u), N.match(v)
@@ -39,9 +38,8 @@ def pricer():
         if mv[1] == "LOCAL_INTERCONNECT" and (int(mv[2]), int(mv[3])) == (sx, sy):
             return f"{int(mv[4])}|{mu[1]}|{int(mu[4])}|{int(mu[2]) - sx}|{int(mu[3]) - sy}" in taps
         if mu[1] == "M4K_BUFFER":
-            e = hops.get("|".join(map(str, (mu[1], int(mu[4]), 0, 0, mv[1], int(mv[4]), int(mv[2]) - sx,
-                                             int(mv[3]) - sy))))
-            return bool(e) and e[1] >= 3 and not e[0]
+            # the buffer's output select in the west LAB column (m9kdrv.py)
+            return f"{int(mu[4])}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}" in drv
         try:
             return m.bits(u, v) is not None
         except Exception:
