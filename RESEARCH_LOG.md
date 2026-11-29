@@ -1910,3 +1910,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   extra. Baseline from models now **94.6%** (24,127 of 25,509 core cells, 2 extra). The other I/O cells (~1,380) aren't
   explained by slot classes alone (the best predicates still err; also with the baseline's own pins as a class):
   parked (time box). Next: M8 (b), learning from the M9K corpus (287 of 300 builds; 13 placements refused).
+- 18:53 **M8: the M9K address muxes** (m9kaddr.py, from 287 romx: corpus builds, .rcf + RBF): a port picks one
+  of its lines with two cells like a LUT input mux, (group frame of the line, row a/b of the port) and (the bank's
+  enable frame, row a/b). Two banks: port 0 (enable frame +9, groups -1..3, beside the M9K) and ports 1-8 (enable
+  frame +275, groups 270..274: after the memory contents, i.e. the frames just west of X14 / X26). Fitted without a
+  conflict; **168 of 220 observed (port, line) pairs predicted right in every build, 0 wrong**, 52 lines not yet
+  resolved (their second cell is already set in the baseline or co-occurs). ROM mode cells: set in every ROM build.
+  Next: M4K_BUFFER drivers (data out), the clock input, and the R4/C4 taps of the M9K's local interconnect.
