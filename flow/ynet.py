@@ -37,7 +37,16 @@ def read(path: str, top: str):
         if c["type"] == "cyclone10lp_lcell_comb":
             mask = c["parameters"]["lut_mask"]
             mask = int(mask, 2) if set(mask) <= {"0", "1"} else int(mask, 16)
-            luts[name] = dict(mask=mask, inputs={PORT[k]: v for k, v in conn.items() if k in PORT}, out=conn["combout"])
+            ins = {PORT[k]: v for k, v in conn.items() if k in PORT}
+            # constant inputs folded into the mask (the LUT no longer depends on them): Quartus and our assembler
+            # put a constant on different physical inputs when the others are permuted (rom design: datac/datad 1)
+            for p_, v in list(ins.items()):
+                if v in ("1'b0", "1'b1"):
+                    k = "ABCD".index(p_[-1])
+                    val = v == "1'b1"
+                    mask = sum((mask >> ((i & ~(1 << k)) | (val << k)) & 1) << i for i in range(16))
+                    del ins[p_]
+            luts[name] = dict(mask=mask, inputs=ins, out=conn["combout"])
         elif c["type"] == "$not":
             luts[name] = dict(mask=0x5555, inputs={"DATAA": conn["A"]}, out=conn["Y"])
         elif c["type"] == "dffeas":
