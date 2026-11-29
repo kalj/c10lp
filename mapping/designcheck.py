@@ -100,11 +100,17 @@ def cell_fixes(top: str, e: dict) -> dict:
 
 
 def run(cmd, timeout=1800):
+    # own process group, killed whole on a timeout: npnr_io.py's nextpnr children were left running (10 orphans)
+    p = subprocess.Popen(cmd, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                         start_new_session=True)
     try:
-        r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True, timeout=timeout)
+        out, _ = p.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
+        import signal
+        os.killpg(p.pid, signal.SIGKILL)
+        p.communicate()
         return 124, f"timeout after {timeout} s"           # a design that can't be routed in time counts as such
-    return r.returncode, r.stdout + r.stderr
+    return p.returncode, out
 
 
 def prepare(top: str, src, maxreg: int) -> dict | None:
