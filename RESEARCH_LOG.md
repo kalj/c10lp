@@ -1917,3 +1917,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   conflict; **168 of 220 observed (port, line) pairs predicted right in every build, 0 wrong**, 52 lines not yet
   resolved (their second cell is already set in the baseline or co-occurs). ROM mode cells: set in every ROM build.
   Next: M4K_BUFFER drivers (data out), the clock input, and the R4/C4 taps of the M9K's local interconnect.
+- 18:54 M8 hop learner around the M9K (whole-chip diffs relative to the site, 623 hop keys, 381 with >= 3
+  uses): R4/C4 -> M9K LOCAL_INTERCONNECT taps sit in frames +278/+279 (just west of X14 / X26) and **match the LAB tap
+  encoding in rows** (R4 I8 -> LI I8: LAB (14, -35), M9K (279, -35); C4 I7 -> LI I9: LAB rows -39/-40, M9K -40/-40):
+  next, a frame map from the LAB tap tables to the M9K tile. Many M4K_BUFFER -> R4/C4 keys show no cell change (their
+  selection may be the mux's default encoding); clock input LI -> M4K_LEFT_CONTROL_INPUT: 2-8 cells, few uses.

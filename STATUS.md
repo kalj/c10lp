@@ -96,5 +96,5 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M8 (a): m9kcorpus.py (300 romx: builds). M7: ioeprobe.py (I/O element per IOPAD slot; fitter messages approved by the
-user 2026-11-29), then the I/O cell learner.
+M8 (b): learning the M9K's hops from the corpus (address muxes done: out/m9k_addr.json; local interconnect taps look
+like the LAB tap encoding in other frames). M7 at 94.6% (I/O rest parked).
