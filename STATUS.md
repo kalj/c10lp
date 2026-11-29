@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-29 08:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-29 10:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -93,4 +93,4 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M6: rerunning the unroutable designs of the four M6 batches with placement-set widening.
+Rerunning the 13 unroutable M6 designs after the diagonal corpus batch (xrkn_c4g).
