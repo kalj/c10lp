@@ -22,7 +22,7 @@ F0 = {13: col[14] - 300, 25: col[26] - 300}
 base = open('out/lo_quartus_0000.rbf', 'rb').read()
 bit = lambda b, c: b[32 + c[0] * 255 + c[1]] >> c[2] & 1
 N = re.compile(r'(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$')
-FR = [*range(-2, 16), *range(268, 281)]
+FR = [*range(int(os.environ.get('FR0', '-2')), 16), *range(268, 281)]
 def diff(name, sx, sy):
     buf = xdev.load('out', name); out = set()
     for fr in FR:

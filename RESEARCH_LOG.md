@@ -1938,3 +1938,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   tables (learn 1,999, test 287): MINU 4: 89% right, 546 extra; 6: 185 extra; 8: 76 extra, 85% right. More builds
   barely help the naive per-key intersection: the M9K taps need a structural model (per line: row pair, per source a
   2-cell code), as for the LAB taps. romxk: batch (120) running for the clock cells.
+- 21:02 **M8 taps, structural** (m9ktaps.py): the M9K's local lines have three tap banks (lines 0-14 at
+  +278..280, 15-37 at -12..-7, 38-47 at +270..272) with a row pair per line; the 2-cell code per (line, source) is read
+  off each build's residual. Held out (first batch, 287 builds): **944 taps right, 25 wrong, 1,433 unknown** (source
+  keys not seen in training). out/m9k_taps.json (316 keys). Next: the path library from the corpus routes whose hops
+  are all priced, and the M9K tile in the database.
