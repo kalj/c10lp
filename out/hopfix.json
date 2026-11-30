@@ -1899,5 +1899,27 @@
    ]
   ],
   "evidence": "rom2 cross-check (59/59 branches honoured): an R4 starting in the M9K column, driven from LAB X12's buffer, is one cell at X12 + 24 (row -3 of Y17), not the generic driver pair at + 16 / + 18 (row -23)"
+ },
+ "R4_X3_Y3_N0_I11->R4_X7_Y3_N0_I9": {
+  "cells": [
+   [
+    279,
+    186,
+    7
+   ],
+   [
+    277,
+    187,
+    7
+   ]
+  ],
+  "added": [
+   [
+    277,
+    187,
+    7
+   ]
+  ],
+  "evidence": "rom cross-check: all honoured, the partner Quartus sets"
  }
 }
