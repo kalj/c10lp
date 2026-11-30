@@ -212,6 +212,17 @@ def tile_pips(m, dw, seen_nb, x, y):
     return sorted(set(pips))
 
 
+_W = None
+
+
+def _pips_worker(xy):
+    """tile_pips in a worker process (main: the positions are independent; one model per process)."""
+    global _W
+    if _W is None:
+        _W = (S.Model(), json.load(open(os.path.join(OUT, "limux_dw.json"))), router.seen_neighbour_pairs())
+    return xy, tile_pips(*_W, *xy)
+
+
 # Delays (M5): a pip costs the incremental delay of the element it enters, from Quartus's timing reports
 # (mapping/delays.py -> out/delays.json, median, slow 1200 mV 85 C); the LUT-input permutation pseudo-pips carry the
 # LUT arc of their physical input (datad fastest), so the router's input choice sees it.
@@ -307,10 +318,26 @@ def main() -> int:
             tt.add_bel_pin(ff, "SCLR", "SCLR", PinType.INPUT)
             tt.add_bel_pin(ff, "Q", f"LE{n}_Q", PinType.OUTPUT)
 
+    # the per-tile pips (class representatives and the LABs near refused hops), in parallel worker processes
+    # (C10LP_DB_JOBS, default 6; ~2-3 GB each): the database build was one thread for ~12 minutes
+    fix0 = json.load(open(os.path.join(OUT, "hopfix.json"))) if os.path.exists(os.path.join(OUT, "hopfix.json")) else {}
+    near0 = set()
+    for k, e in fix0.items():
+        if k.startswith("_") or not isinstance(e, dict) or not e.get("refused"):
+            continue
+        for nd in k.split("->"):
+            pn = S.parse(nd)
+            if pn:
+                near0 |= {(pn[1] + dx, pn[2] + dy) for dx in range(-4, 5) for dy in range(-5, 6)}
+    import multiprocessing as mp
+    positions = sorted(set(rep.values()) | (near0 & labs))
+    with mp.get_context("fork").Pool(int(os.environ.get("C10LP_DB_JOBS", "6"))) as pool:
+        pipcache = dict(pool.map(_pips_worker, positions, chunksize=4))
+    print(f"  pips of {len(positions)} tile positions computed", flush=True)
     for c, (rx, ry) in sorted(rep.items()):
         tt = ch.create_tile_type(f"LAB_{c[0]}_{c[1]}")
         make_lab_wires(tt)
-        pips = tile_pips(m, dw, seen_nb, rx, ry)
+        pips = list(pipcache[(rx, ry)])
         # clock enable: LAB line k -> the LAB's ENA (LAB_CONTROL_MUX slot 2), die-wide codes (mapping/ctllearn.py)
         pips += [(f"LINE{k}", w) for k in CTL_LINES[2] for w in ("ENA", "SCLR")] + [(f"LINE{k}", "ACLR")
                                                                                    for k in CTL_LINES[0]]
@@ -489,7 +516,7 @@ def main() -> int:
         c = klass(x, y)
         tt = ch.create_tile_type(f"LAB_{c[0]}_{c[1]}_X{x}Y{y}")
         make_lab_wires(tt)
-        pips = tile_pips(m, dw, seen_nb, x, y)
+        pips = list(pipcache[(x, y)]) if (x, y) in pipcache else tile_pips(m, dw, seen_nb, x, y)
         pips += [(f"LINE{k}", w) for k in CTL_LINES[2] for w in ("ENA", "SCLR")] + [(f"LINE{k}", "ACLR")
                                                                                    for k in CTL_LINES[0]]
         for s_, d_ in pips:
