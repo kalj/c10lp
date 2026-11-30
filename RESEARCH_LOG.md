@@ -2023,3 +2023,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 20:05 **Fresh 60-design measurement with long wires** (rd600-659, none seen before): first build exact **53/60
   (88%)**: small 37/40, larger 16/20; **0 unroutable**; 57/60 exact after corrections. The 60-design measurement before
   long wires: 50/60 (83%), 7 unroutable. M6's target (95% first build) is closer; the unroutable designs are gone.
+- 20:06 **M9 done**: in the fresh batch 31 of 60 designs route over R24 / C16 outside the pin paths, 28 of them
+  exact against Quartus's forced build; routes span up to 25 columns (rd655 X2-X27, rd641 X4-X27, rd653 X3-X27, all
+  exact). A ROM forced to M9K X25_Y20 (rom3) didn't route (router time-out; the general taps per M9K phase are thin
+  there): open, not needed for the criterion.
