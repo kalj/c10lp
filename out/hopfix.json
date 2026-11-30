@@ -1979,5 +1979,59 @@
    ]
   ],
   "evidence": "rd529 cross-check: all honoured"
+ },
+ "C4_X29_Y11_N0_I20->C4_X29_Y9_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd576 cross-check"
+ },
+ "R4_X4_Y8_N0_I21->C4_X5_Y4_N0_I15": {
+  "cells": [
+   [
+    247,
+    67,
+    5
+   ]
+  ],
+  "dropped": [
+   [
+    247,
+    27,
+    5
+   ]
+  ],
+  "evidence": "rd565 cross-check: all honoured"
+ },
+ "R24_X3_Y5_N0_I0->R4_X20_Y5_N0_I23": {
+  "refused": true,
+  "evidence": "rd579 cross-check: wrong cells"
+ },
+ "C4_X6_Y2_N0_I23->R4_X3_Y3_N0_I31": {
+  "refused": true,
+  "evidence": "RCF error in the rd561 cross-check"
+ },
+ "C4_X6_Y2_N0_I22->R4_X3_Y3_N0_I29": {
+  "refused": true,
+  "evidence": "RCF error in the rd563 cross-check"
+ },
+ "R4_X8_Y6_N0_I7->C4_X9_Y2_N0_I17": {
+  "cells": [
+   [
+    387,
+    167,
+    6
+   ]
+  ],
+  "dropped": [
+   [
+    385,
+    128,
+    6
+   ]
+  ],
+  "evidence": "rd563 cross-check: all honoured"
+ },
+ "C4_X6_Y2_N0_I23->LOCAL_INTERCONNECT_X6_Y5_N0_I8": {
+  "refused": true,
+  "evidence": "RCF error in the rd577 cross-check"
  }
 }
