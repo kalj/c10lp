@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 04:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 08:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -108,5 +108,4 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M8: M9K on the general fabric; taps and output selects now keyed per M9K column and row phase (held-out taps 2,307
-right, 0 wrong). rom3 / rom / rom2 through the correction loop. Board test of rom waits on the question above.
+M8: rom board PASS 16/16. rom3 (free-running counter) and rom2 (256 x 4, enabled counter) through the correction loop.
