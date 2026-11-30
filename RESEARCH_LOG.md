@@ -1974,3 +1974,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   branches). The correction loop learned 5 cell fixes on the long pin paths (C16 / R4), and one by hand from the last
   cross-check: R4_X5_Y7 I17 -> C4_X5_Y3 I12 (the D5 path's corner) had been priced with the next C4 -> C4 hop's
   cells; Quartus sets (245,13,5) / (246,12,5) in X5's C4 driver frames (hopfix.json, evidence noted).
+- 01:34 M8: ROM sites ordered nearest the pins / output first (rom2's counter at X25_Y28 was unroutable); the
+  nearest X13 sites (Y6, Y8) then didn't route for rom (a short net into the D5 output LE: congestion, open), so
+  designcheck tries further sites (C10LP_ROM_SKIP). **rom exact at a second site, M9K X13_Y11** (22/22 branches) after
+  one more correction: an R4 -> C4 corner onto the M9K column's C4 (R4_X11_Y7 I12 -> C4_X13_Y8 I9) also sets a pair in
+  the M9K X13_Y8 block's west frames (-9/-7, row -57), besides the X14 driver pair. rom2 (256 x 4, 8-bit counter):
+  no route at any of 6 sites yet.

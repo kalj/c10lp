@@ -1770,5 +1770,54 @@
    ]
   ],
   "evidence": "rom cross-check (all 22 branches honoured): the corner was priced with the next C4 -> C4 hop's cells (245,234,7)/(248,235,7); Quartus sets the pair (245,13,5)/(246,12,5) in X5's C4 driver frames at rows 7/8"
+ },
+ "R4_X4_Y3_N0_I24->R4_X0_Y3_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rom cross-check"
+ },
+ "C4_X9_Y4_N0_I12->C4_X9_Y2_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the rom cross-check"
+ },
+ "LE_BUFFER_X12_Y8_N0_I25->C4_X12_Y9_N0_I10": {
+  "refused": true,
+  "evidence": "rom cross-check: wrong cells"
+ },
+ "R4_X11_Y7_N0_I12->C4_X13_Y8_N0_I9": {
+  "cells": [
+   [
+    787,
+    210,
+    6
+   ],
+   [
+    789,
+    209,
+    6
+   ],
+   [
+    494,
+    25,
+    5
+   ],
+   [
+    496,
+    25,
+    5
+   ]
+  ],
+  "added": [
+   [
+    494,
+    25,
+    5
+   ],
+   [
+    496,
+    25,
+    5
+   ]
+  ],
+  "evidence": "rom cross-check at M9K X13_Y11 (all 22 branches honoured): an R4 -> C4 corner onto the M9K column's C4 also sets a pair in the M9K X13_Y8 block's west frames (-9/-7 from its column start, row -57), besides the X14 driver pair the corner model has"
  }
 }
