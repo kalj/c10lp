@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 20:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 20:35. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -8,8 +8,9 @@ RESEARCH_LOG.md.
 - **(A) Quartus-free blinky on the Vidor's 10CL016:** done 2026-11-25 (`make blinky`: Verilog → Yosys → our place,
   route and assembler → bitstream → runs on the board).
 - **(B) A usable open toolchain for Cyclone 10 LP / Cyclone IV E:** small designs written in Verilog go through
-  Yosys → nextpnr → our assembler to a working bitstream, with real I/O, clocking and control signals, without
-  Quartus. About **84%** there.
+  Yosys → nextpnr → our assembler to a working bitstream, with real I/O, clocking, control signals and ROMs, without
+  Quartus. About **95%** there. What's left for (B): first-build exactness without the Quartus correction loop (M6,
+  88% → 95%) and the empty-design baseline from models instead of one Quartus compile (M7).
 
 ## Status by component
 
@@ -17,20 +18,26 @@ RESEARCH_LOG.md.
 |---|---|---|
 | Bitstream format, CRCs, LUTs, LE configuration | decoded; byte-exact assembly of whole designs | ~95% |
 | Routing inside a LAB (local lines, LUT inputs, feedback) | die-wide rules, exact | ~95% |
-| Horizontal routing (neighbour links, R4) | drivers, continuations, taps; held-out R4 → line 131/187, 0 wrong | ~88% |
-| Vertical routing (C4) | drivers, taps, corner turns R4 <-> C4 and C4 -> C4 continuations from 1,700 corpus builds; refusals learned per position | ~76% |
-| Long wires (R24, C16) | used inside the pin paths only (exact per-position solves); R24 → R4 structure found | ~10% |
-| Clock | global clock to registers in one region, as modelled hops | ~60% |
-| I/O | D1..D4 in and D5 out as nextpnr cells, pin paths hop by hop in the database; on the board (pins 16/16, lock 24/24) | ~55% |
-| Control signals (clock enable, resets) | enable, async and sync clear through nextpnr, all three on the board; enable + sync clear in one LAB (slot 3) not yet | ~75% |
-| Memory and multipliers (M9K, DSP) | M9K contents / layouts / modes decoded and board-tested; M9K routing scoped (M6); not in the flow | ~25% |
-| nextpnr integration | Himbächel uarch, chip database from our models, I/O cells, control signals, timing, `make design`; random-design stress test 168/174 exact; learned cross-check corrections | ~88% |
-| Timing model | delays per resource type and cell arc from Quartus timing reports (150 projects) in the database; nextpnr estimates 11-16% above Quartus on all four timed designs | ~65% |
+| Horizontal routing (neighbour links, R4) | drivers, continuations, taps; held-out R4 → line 131/187, 0 wrong | ~90% |
+| Vertical routing (C4) | drivers, taps, corner turns R4 ↔ C4, C4 → C4 continuations; refusals learned per position; X12's drivers 4 frames later | ~80% |
+| Long wires (R24, C16) | database wires; 352 learnt hop keys (held out 4,903 / 4,906 right), C16 → R4 exits only where solved exactly | ~75% |
+| Clock | global clock over several LAB-clock regions and both spine segments; to registers and the M9K | ~75% |
+| I/O | D1..D4 in and D5 out as nextpnr cells over a pin path library; all 624 I/O slots classified | ~55% |
+| Control signals (clock enable, resets) | enable, async and sync clear through nextpnr, all on the board; enable + sync clear in one LAB (slot 3) not yet | ~75% |
+| Memory (M9K) | ROM (≤ 512 words × 4 bits, `$readmemh`) through `make design`, on the board; RAM not yet | ~70% |
+| Multipliers (DSP) | decoded earlier (data/dsp.json); not in the flow | ~10% |
+| nextpnr integration | Himbächel uarch, database from our models (parallel build, ~4 min), I/O, controls, M9K, long wires, timing, `make design` | ~95% |
+| Timing model | delays per resource type and cell arc from Quartus timing reports; nextpnr 11-16% above Quartus | ~65% |
+| Baseline from models (M7) | LAB pattern, M9K / multiplier / spine columns, I/O slot rules: 94.6% of core bits, 2 wrong | ~50% |
+
+**Stress test** (random register networks, 3-16 registers, none seen before; exact against Quartus's build with our
+placement and routing forced): **53/60 exact on the first build (88%), 0 unroutable**, 57/60 after the correction loop
+(2026-11-30, with long wires; before them 50/60 and 7 unroutable).
 
 ## On the board
 
-All predicted 2.861 Hz before loading, all exact against Quartus's build with our placement and routing forced
-(except one RCF-mode artifact bit), timing positive, gate PASS.
+All exact against Quartus's build with our placement and routing forced (except one RCF-mode artifact bit), timing
+positive, gate PASS, periphery identical before loading.
 
 | Design | Flow | D5 |
 |---|---|---|
@@ -38,77 +45,49 @@ All predicted 2.861 Hz before loading, all exact against Quartus's build with ou
 | blinky, 3 LABs in one row | `make npnr-blinky` (Yosys → nextpnr → asm) | 2.8607 Hz |
 | blinky spread over X6/X8/X10 (R4 wires) | ypnr `--labs` | 2.8610 Hz |
 | blinky over rows 3 and 7, 8 LUTs in row 7 (21 C4 wires) | nextpnr, forced row split | 2.8610 Hz |
-| blinky with the output pin as a nextpnr cell (D5 over the pin path library) | `make npnr-blinky-io` | 2.8611 Hz |
+| blinky with the output pin as a nextpnr cell | `make npnr-blinky-io` | 2.8611 Hz |
 | D1..D4 → three registers → D5, Q = (A^B) \| (C&D) | `make npnr-pins` | 16/16 |
-| counter with clock enable from D1 (LAB control mux) | `make npnr-cnt-en` | 2.8611 Hz, holds |
+| counter with clock enable from D1 | `make npnr-cnt-en` | 2.8611 Hz, holds |
 | counter with async clear from D1 | `make npnr-cnt-clr` | 2.8607 Hz, held low |
-| 16-word ROM in an M9K, address from D1..D4 (M8) | `make design V=examples/rom.v TOP=rom`, `hwtests/romtest.py` | 16/16 addresses (2026-11-30, twice) |
 | counter with sync clear from D1 | `make npnr-cnt-sclr` | 2.8613 Hz, held low |
-| **combination lock on D1..D4 (M4)** | `make npnr-lock` | 24/24 steps |
+| combination lock on D1..D4 | `make npnr-lock` | 24/24 steps |
+| **16-word ROM in an M9K, address from D1..D4** | `make design V=examples/rom.v TOP=rom`, `hwtests/romtest.py` | 16/16 addresses (twice) |
 
 (Earlier board runs: template blinkies, own routing, third position; see RESEARCH_LOG.md.)
 
-## Plan
+## Milestones
 
-End goal (B): small designs written in Verilog go through Yosys → nextpnr → our assembler to a working bitstream,
-with real I/O, clocking and control signals, **without Quartus**. Each milestone ends with a board run (or, where the
-board can't show it, a byte-exact check). **Working rule:** each task gets a time box; when it stops producing results
-it is parked with a note and the next one starts.
+**Working rule:** each task gets a time box; when it stops producing results it is parked with a note and the next one
+starts. Each milestone ends with a board run, or a byte-exact check where the board can't show it.
 
 **Done:**
-- M1 vertical routing (C4 drivers / taps, corner turns R4 ↔ C4, C4 → C4), M2 I/O as nextpnr cells (D1..D4, D5 over the
-  pin path library), M3 register controls (enable, async / sync clear), M4 a second real design (the combination
-  lock), M5 timing model (nextpnr 11-16% above Quartus). All on the board; random-design stress test 168/174 exact.
-- `make design V=FILE TOP=MODULE`: one command from Verilog to a checked bitstream.
+- M1 vertical routing, M2 I/O as nextpnr cells, M3 register controls, M4 a second real design (the lock), M5 timing
+  model; `make design V=FILE TOP=MODULE` (2026-11-25..28).
+- **M8 M9K ROM in the flow** (2026-11-30): Yosys memory rule → a ROM cell → nextpnr (M9K tiles on the fabric: learned
+  taps per column and row phase, address muxes, output selects, global clock) → assembler (mode, contents) → Quartus
+  check → board 16/16. rom2 (256 × 4) and rom3 exact offline.
+- **M9 long wires in the database** (2026-11-30): R24 / C16 from 1,946 long-distance corpus builds; unroutable stress
+  designs gone; exact routes over up to 25 columns.
 
-**Next, in order** (the end goal first: a build with no Quartus; then capabilities beyond it):
-1. **M6: robust builds without Quartus at build time: parked 2026-11-29 17:50 (time box).** Reached: on-demand probing off
-   by default, parallel stress test, first build exact 87% of fresh designs (94% of those that route). Open: ~1 in 8
-   fresh designs with 10-16 registers doesn't route (congestion; router2 and wider regions didn't help). Today the build can call the Quartus oracle when a
-   net doesn't route, and every database rebuild re-routes the named designs.
-   - (a) The remaining stress failures (1-2 unroutable, 4 with one unexplained Quartus-only cell); (b) designs with
-     30-60 LEs (more corpus where they go, wider regions); (c) freeze the learned corrections so builds are
-     reproducible; (d) on-demand probing off by default.
-   - Done when 95% of fresh random designs up to 16 registers come out exact on the first build with no Quartus call.
-2. **M7: no Quartus at all: the baseline from models (current).** Today `make baseline` compiles the empty design once.
-   - Done so far: the LAB default pattern (22 cells, 83% of the core bits, exact).
-   - (a) The M9K / multiplier columns' default cells; (b) the edge rows and the left / right edge columns; (c) the
-     periphery (the I/O tiles' settings for unused and used pins; needs their meaning, not a copy of the file).
-   - Done when `basegen.py` writes a file byte-identical to lo_quartus_0000.rbf, and `make design` uses it.
-3. **M8: M9K ROM in the flow: done 2026-11-30** (make design V=examples/rom.v TOP=rom: safe to load; board 16/16
-   twice; rom2 / rom3 exact offline) (beyond the end goal's definition, but what real designs need first). Contents, layouts and modes are decoded and board-tested (2026-11-23); the
-   routing isn't.
-   - (a) Corpus: ROM designs at the M9K sites (columns X13, X25) with the logic in different LABs; from their .rcf
-     routes learn wire → M9K line taps, line → PORTAADDR / CLK0 muxes, M4K_BUFFER → line / R4 / C4 drivers.
-   - (b) Database: an M9K tile type with a ROM bel (address, clock, data-out pins). **Done 2026-11-29**: 56 ROM sites
-     with library routes (m9kpaths.json), address mux pips (m9k_addr.json), clock from the global.
-   - (b2) Front end: yosys/c10lp_m9k.txt + c10lp_m9k_bb.v -> a C10LP_M9K_ROM cell; ynet.roms(), c10lp_netlist.py
-     emits M9K_ROM (constant address bits from a constant-0 LUT; data bits 0..3); ynet inserts pass-through LUTs.
-     **Done.** examples/rom.v is the test design.
-   - (b3) Placement: the address LEs must sit where library routes to the chosen site start, the data readers where
-     its data routes end (and the output LE in the D5 region): choose the site in c10lp_netlist.py, pin the ROM bel,
-     give those cells LAB sets. Next.
-   - (c2) npnr2asm.py: M9K tile wires -> nodes (Q<k> = M4K_BUFFER, ML<l> = the M9K's LOCAL_INTERCONNECT, A<j> sinks);
-     cells from m9k_taps / m9k_addr / m9k_fixed / m9kpatch (contents) via ypnr.emit(cells_v=...).
-   - (d) ycheck for ROM designs: write_netlist with an altsyncram at the site, the .rcf with PORTAADDR / q_a dests.
-   - (c) Assembler: port muxes, buffers, mode bits, contents (m9kpatch.py).
-   - Done when a Verilog design with a ROM (`$readmemh`) goes through `make design` exact against Quartus and reads
-     back right on the board (address from D1..D4 / a counter, data on D5).
-4. **M9: long wires (R24, C16) as database wires: done 2026-11-30** (fresh stress designs 53/60 exact on the first
-   build, 0 unroutable, from 50/60 with 7 unroutable; 28 exact designs route over long wires, up to 25 columns) (R24 is an input of the R4 driver mux, frames +16..+18; needs a probe
-   campaign: the corpus is pad-centric). Done when a design spread over 10+ columns routes exact.
-5. **M10: multipliers (DSP blocks)** in the flow, as M8. Done when a small multiply runs on the board.
-6. **M11: more I/O and clocks.** Other header pins and a second clock or the PLL. Offline (exact against Quartus) first;
-   on the board it needs an extended test-bench sketch (user decision, 2026-11-26: not now).
-7. **Later:** Cyclone IV E (EP4CE6 / EP4CE15, same dies as the 10CL006 / 10CL016).
+**Next, in order:**
+1. **M6: first build exact without the correction loop (current).** 88% of fresh designs today. The errors left are
+   mostly corner turns (R4 → C4) and C4 → C4 continuations: 1,500 more diagonal corpus builds running, then relearn
+   and measure on fresh designs. Also: (a) freeze the learned corrections so builds are reproducible; (b) designs of
+   30-60 LEs; (c) the correction loop can overwrite a verified correction with a refusal from a round with another
+   route. Done when 95% of fresh designs up to 16 registers are exact on the first build.
+2. **M7: the baseline from models**, so not even `make baseline` needs Quartus. At 94.6% of the core bits; left: the
+   rest of the I/O tiles' core cells (~1,380, not explained by slot classes alone) and the periphery frames. Done when
+   `basegen.py` writes a file byte-identical to lo_quartus_0000.rbf and `make design` uses it.
+3. **M10: multipliers (DSP blocks)** in the flow, as M8. Done when a small multiply runs on the board.
+4. **M11: more I/O and clocks.** Other header pins, a second clock or the PLL; exact offline first. On the board it
+   needs an extended test-bench sketch (user, 2026-11-26: not now).
+5. **Later:** RAM in the M9K; Cyclone IV E (EP4CE6 / EP4CE15, the same dies as the 10CL006 / 10CL016).
 
 ## Waiting for the user
 
-
-
-- (User 2026-11-26: keep the current test-bench sketch, D1..D5; raise it again only when it becomes a real limitation.)
+- Nothing open. (User 2026-11-26: keep the current test-bench sketch, D1..D5; raise it again only when it becomes a
+  real limitation.)
 
 ## Running now
 
-M6: 1,500 diagonal corpus builds (xrkn_c4h) for the corner / C4 learners (first-build errors are mostly R4 -> C4 and
-C4 -> C4); then relearn and re-measure on fresh designs.
+M6: 1,500 diagonal corpus builds (xrkn_c4h) for the corner / C4 learners; then relearn and re-measure on fresh designs.
