@@ -29,14 +29,14 @@ OUT = os.path.join(HERE, "out")
 REGIONS = "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10"
 
 
-def run(cmd, what):
+def run(cmd, what, env=None, fail=True):
     print(f"== {what}", flush=True)
-    r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
+    r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True, env=env)
     out = r.stdout + r.stderr
-    if r.returncode:
+    if r.returncode and fail:
         print(out[-1500:])
         raise SystemExit(f"FAILED: {what}")
-    return out
+    return out if not r.returncode else None
 
 
 def main() -> int:
@@ -49,10 +49,20 @@ def main() -> int:
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}synth_intel -family cyclone10lp -nodsp -nobram -top {top}; "
          f"write_json out/{top}.json"], "Yosys")
-    print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
-               "--out-le", "auto"], "netlist").strip().splitlines()[-1])
-    out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
-               "--region", REGIONS, "--seeds", "20", "--rounds", "12"], "nextpnr place / route, assemble")
+    # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
+    # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
+    tries = [(g, k) for g in ("1", "0") for k in range(6)] if rom else [("1", 0)]
+    out = None
+    for gen, skip in tries:
+        env = dict(os.environ, C10LP_ROM_SKIP=str(skip), C10LP_M9K_GENERAL=gen)
+        print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
+                   "--out-le", "auto"], "netlist", env).strip().splitlines()[0 if rom else -1])
+        last = (gen, skip) == tries[-1]
+        out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
+                   "--region", REGIONS, "--seeds", "20" if not rom else "8", "--rounds", "12" if not rom else "3"],
+                  "nextpnr place / route, assemble", env, fail=last)
+        if out is not None:
+            break
     print("\n".join(ln for ln in out.splitlines() if ln.startswith(("round", "  bundle")) or "LEs from" in ln))
     rbf = os.path.join(OUT, f"ypnr_{top}.rbf")
     if "--no-check" in sys.argv:
