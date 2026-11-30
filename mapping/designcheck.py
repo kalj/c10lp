@@ -99,10 +99,10 @@ def cell_fixes(top: str, e: dict) -> dict:
     return out
 
 
-def run(cmd, timeout=1800):
+def run(cmd, timeout=1800, env=None):
     # own process group, killed whole on a timeout: npnr_io.py's nextpnr children were left running (10 orphans)
     p = subprocess.Popen(cmd, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                         start_new_session=True)
+                         start_new_session=True, env=env)
     try:
         out, _ = p.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -137,12 +137,11 @@ def attempt(top: str) -> tuple[dict, dict]:
     for skip in range(1, 6) if rc and roms else ():
         # a ROM design that doesn't route: the next M9K site (c10lp_netlist.py C10LP_ROM_SKIP; the sites nearest the
         # output were congested for rom / rom2)
-        os.environ["C10LP_ROM_SKIP"] = str(skip)
+        env = dict(os.environ, C10LP_ROM_SKIP=str(skip))   # per subprocess: designs run in parallel threads
         run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
-             "--out-le", "auto"])
+             "--out-le", "auto"], env=env)
         rc, out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
-                       "--region", "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10", "--seeds", "8", "--rounds", "3"])
-        os.environ.pop("C10LP_ROM_SKIP")
+                       "--region", "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10", "--seeds", "8", "--rounds", "3"], env=env)
         if not rc:
             e["rom_site_skip"] = skip
             break
