@@ -171,6 +171,20 @@ def attempt(top: str) -> tuple[dict, dict]:
             return e, {f"{u}->{v}": {"refused": True, "evidence": f"RCF error in the {top} cross-check"}
                        for u, v in ref}
     if e["status"] == "differs" and e.get("rcf_errors") == 0:
+        # a branch Quartus didn't honour without an RCF error: it left our route at some hop and rerouted (the D5
+        # path LE_BUFFER_X6_Y6 I31 -> C4_X6_Y2 I23 -> C4_X6_Y0 I44 in 3 of 20 larger designs): that hop, refused
+        div = {}
+        for ln in out.splitlines():
+            mm = re.match(r"\s*not honoured: .*?: ours (.*?); Quartus (.*)$", ln)
+            if not mm:
+                continue
+            ours, theirs = mm[1].split(), mm[2].split()
+            i = next((k for k, (a, b) in enumerate(zip(ours, theirs)) if a != b), min(len(ours), len(theirs)))
+            if 0 < i < len(ours):
+                div[f"{ours[i - 1]}->{ours[i]}"] = {"refused": True,
+                                                    "evidence": f"not honoured in the {top} cross-check (Quartus left it)"}
+        if div:
+            return e, div
         return e, cell_fixes(top, e)
     return e, {}
 
