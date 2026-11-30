@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 14:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 16:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -109,5 +109,6 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M9: longwire.json from 1,946 long builds (429 keys, held out 99.8%); database with R24 / C16 wires rebuilt; regression of
-the named designs, then the M6 designs that didn't route, to see whether long wires help.
+M9: the long-wire database broke the named designs (pricing order, then refused long-wire pips); fixed (fallback only,
+pips only where the absolute hop is priced, keys with the column class); regression rerunning. Database build now
+parallel (222 s instead of ~700).

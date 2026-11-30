@@ -3,7 +3,7 @@
 """M9: hops onto and off the long wires (R24 across, C16 down) from the corpus (corpus_vert.py --long and the older
 batches): per key, the cells near the long wire's start that every build using the hop sets.
 
-Key: (u type, u index, v type, v index, u.x - v.x, u.y - v.y, (v.x + v.y) mod 4), the hop u -> v; cells relative to
+Key: (u type, u index, v type, v index, u.x - v.x, u.y - v.y, (v.x + v.y) mod 4, v.x mod 8), the hop u -> v; cells relative to
 the LAB at v's start (its f0 and row anchor; columns v.x - 1 .. v.x + 1, frames -24..+22, rows -69..0 of v's row and
 the rows above / below), kept when every use sets them, at least 3 uses at 2+ positions, 1-3 cells (a driver is a
 pair or a single cell; more is co-occurring hops).  For long wires starting outside the LAB columns there is no
@@ -46,7 +46,9 @@ def key(u, v):
     if not mu or not mv or not (mu[1] in LONG or mv[1] in LONG):
         return None
     vx, vy = int(mv[2]), int(mv[3])
-    return (f"{mu[1]}|{mu[4]}|{mv[1]}|{mv[4]}|{int(mu[2]) - vx}|{int(mu[3]) - vy}|{(vx + vy) % 4}", (vx, vy))
+    # with the column class (v.x mod 8, as the database's tile classes): legality varies by position beyond the row
+    # phase (a C16 -> R4 exit and an R4 -> R24 entry learnt elsewhere were refused at X3Y6 / X9Y3)
+    return (f"{mu[1]}|{mu[4]}|{mv[1]}|{mv[4]}|{int(mu[2]) - vx}|{int(mu[3]) - vy}|{(vx + vy) % 4}|{vx % 8}", (vx, vy))
 
 
 def uses(files):

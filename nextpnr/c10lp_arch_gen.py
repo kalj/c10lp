@@ -202,11 +202,12 @@ def tile_pips(m, dw, seen_nb, x, y):
             return f"C16_{i}_{a}_{r}" if a in C16_A and r in C16_R and i in C16_IDX else None
         return None
     for key in _lw:
-        ut, ui, vt, vi, dx, dy, ph = key.split("|")
-        if int(ph) != (x + y) % 4:
+        ut, ui, vt, vi, dx, dy, ph, *xc = key.split("|")
+        if int(ph) != (x + y) % 4 or (xc and int(xc[0]) != x % 8):
             continue
         su, sv = tw(ut, int(ui), x + int(dx), y + int(dy)), tw(vt, int(vi), x, y)
-        if su and sv:
+        # the absolute hop priced (so a refusal in hopfix.json removes it: own tile types near refused hops)
+        if su and sv and m.bits(f"{ut}_X{x + int(dx)}_Y{y + int(dy)}_N0_I{ui}", f"{vt}_X{x}_Y{y}_N0_I{vi}") is not None:
             pips.append((su, sv))
     pips.append(("GCLK", "CLK"))
     return sorted(set(pips))

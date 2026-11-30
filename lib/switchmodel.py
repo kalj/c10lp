@@ -404,7 +404,8 @@ class Model:
         if self._longwire is None:
             pl = os.path.join(OUT, "longwire.json")
             self._longwire = json.load(open(pl)) if os.path.exists(pl) else {}
-        lk = f"{pu_[0]}|{pu_[3]}|{pv_[0]}|{pv_[3]}|{pu_[1] - pv_[1]}|{pu_[2] - pv_[2]}|{(pv_[1] + pv_[2]) % 4}"
+        lk = (f"{pu_[0]}|{pu_[3]}|{pv_[0]}|{pv_[3]}|{pu_[1] - pv_[1]}|{pu_[2] - pv_[2]}|{(pv_[1] + pv_[2]) % 4}"
+              f"|{pv_[1] % 8}")
         lc = self._longwire.get(lk)
         an = anchor(pv_[1], pv_[2]) if lc else None
         if not (lc and an):
