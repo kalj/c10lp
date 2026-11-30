@@ -240,7 +240,11 @@ def main() -> int:
                 for i in drv:
                     # pin-fed: anywhere its pins' paths reach (not only the placement rectangle near the output)
                     pins_i = {pin_of[v] for v in design[i]["inputs"].values() if v in pin_of}
-                    base = set.intersection(*[reach.get(p_, set()) for p_ in pins_i]) if pins_i else None
+                    # and a control from a pin (rom2's counter enable): its LAB must get the pin on a line of that slot
+                    cp_i = [(pin_of[design[i][c]], s_) for c, s_ in (("ena", 2), ("clrn", 0), ("sclr", 2))
+                            if design[i].get(c) in pin_of]
+                    sets_l = [reach.get(p_, set()) for p_ in pins_i] + [reach_ctl[s_].get(p_, set()) for p_, s_ in cp_i]
+                    base = set.intersection(*sets_l) if sets_l else None
                     ok_ = set.intersection(*[sbank.get((site, bk), set()) for bk in need[i]])
                     sets_[i] = {c for c in ok_ if base is None or c[:2] in base}
                 for i in rd:
