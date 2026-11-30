@@ -1933,5 +1933,51 @@
  "C4_X12_Y15_N0_I19->R4_X9_Y16_N0_I31": {
   "refused": true,
   "evidence": "RCF error in the cnt_sclr cross-check"
+ },
+ "R24_X3_Y5_N0_I0->R4_X10_Y5_N0_I22": {
+  "refused": true,
+  "evidence": "rd529 cross-check: wrong cells"
+ },
+ "R4_X27_Y7_N0_I7->C4_X28_Y3_N0_I17": {
+  "refused": true,
+  "evidence": "rd529 cross-check: wrong cells"
+ },
+ "R4_X27_Y15_N0_I7->C4_X28_Y11_N0_I17": {
+  "cells": [
+   [
+    1562,
+    43,
+    3
+   ]
+  ],
+  "dropped": [
+   [
+    1560,
+    4,
+    3
+   ]
+  ],
+  "evidence": "rd531 cross-check: all honoured"
+ },
+ "C4_X36_Y4_N0_I20->C4_X36_Y2_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd529 cross-check"
+ },
+ "R4_X31_Y7_N0_I7->C4_X32_Y3_N0_I17": {
+  "cells": [
+   [
+    1706,
+    237,
+    6
+   ]
+  ],
+  "dropped": [
+   [
+    1704,
+    198,
+    6
+   ]
+  ],
+  "evidence": "rd529 cross-check: all honoured"
  }
 }

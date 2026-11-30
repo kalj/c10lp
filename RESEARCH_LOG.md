@@ -2011,3 +2011,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   where the absolute hop is priced (refusals apply), keys with the column class (v.x mod 8; held out 5,212 / 5,221).
   Corrections learnt under the broken pricing reverted. Named designs 5/5 exact again (cnt_sclr after 3 corrections).
   Database build parallel: 222 s instead of ~700.
+- 18:45 **M9 effect on routability** (40 small stress designs rd520-559, first build / unroutable): no long wires
+  36 exact / 4 unroutable; long wires with the first table 27 / 0; with stricter evidence (5 uses at 3+ positions)
+  31 / 0; and without generalised C16 -> R4 exits (8 of 9 corrections had been those) **36 / 0, final 38 exact**.
+  Named designs 5/5 exact. Next: the 20 larger designs (10-16 registers; 3 unroutable before).
