@@ -166,10 +166,31 @@ def attempt(top: str) -> tuple[dict, dict]:
         # path library: those are Quartus's own corpus routes, legal; the error is about their context
         lib = json.load(open(os.path.join(OUT, "iopaths.json")))
         proven = {(a, b) for kind in ("input", "output") for p in lib[kind].values() for a, b in zip(p, p[1:])}
-        ref = [h for h in ref if tuple(h) not in proven]
-        if ref:
-            return e, {f"{u}->{v}": {"refused": True, "evidence": f"RCF error in the {top} cross-check"}
-                       for u, v in ref}
+        # an error blamed on a library hop is about the hop after it (the error line's resource is the next one: D5
+        # paths LE_BUFFER_X6_Y6 I31 -> C4_X6_Y2 I23 -> C4_X6_Y0 I44, the bottom-edge C4 continuation): refuse that one
+        sys.path[:0] = [os.path.join(HERE, d_) for d_ in ("lib",)]
+        import rcfforce as F_
+        paths = [p_ for bl in F_.branches(open(os.path.join(OUT, f"ypnr_{top}.rcf")).read()).values() for p_, _d in bl]
+        shifted, lib_bad = [], []
+        for h in ref:
+            if tuple(h) in proven:
+                nxt = [[p_[i_ + 1], p_[i_ + 2]] for p_ in paths for i_ in range(len(p_) - 2)
+                       if (p_[i_], p_[i_ + 1]) == tuple(h) and (p_[i_ + 1], p_[i_ + 2]) not in proven]
+                shifted += nxt
+                if not nxt:
+                    lib_bad.append(h)             # the whole path is library: drop it from the library (below)
+            else:
+                shifted.append(h)
+        ref = shifted
+        fixes_ = {f"{u}->{v}": {"refused": True, "evidence": f"RCF error in the {top} cross-check"} for u, v in ref}
+        # a library path Quartus refuses in a forced build (an error on its hops, all of them corpus hops): refused with
+        # its own evidence, which the corpus-route rule (switchmodel allow_rcf_refused) doesn't lift, so iopaths.py
+        # drops the path
+        fixes_.update({f"{u}->{v}": {"refused": True, "evidence": f"library path refused in the {top} cross-check"}
+                       for u, v in lib_bad})
+        if fixes_:
+            return e, fixes_
+
     if e["status"] == "differs" and e.get("rcf_errors") == 0:
         # a branch Quartus didn't honour without an RCF error: it left our route at some hop and rerouted (the D5
         # path LE_BUFFER_X6_Y6 I31 -> C4_X6_Y2 I23 -> C4_X6_Y0 I44 in 3 of 20 larger designs): that hop, refused
