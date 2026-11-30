@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 12:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 14:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -109,5 +109,5 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M9: 1,500 more long-distance corpus builds (corpus_vert --long); long-wire hop learner (longwire.py, 211 keys, held
-out 99.8%) in the switch model; R24 / C16 wires in the database (learnt hops only), rebuilding.
+M9: longwire.json from 1,946 long builds (429 keys, held out 99.8%); database with R24 / C16 wires rebuilt; regression of
+the named designs, then the M6 designs that didn't route, to see whether long wires help.
