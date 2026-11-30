@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-30 21:45. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 00:21. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -17,7 +17,7 @@ Vidor 4000), without Quartus. **About 95% there.**
   2. **M7** — generate the empty-design baseline from models instead of one Quartus compile: 94.6% of its core bits.
 - **After the goal:** multipliers (M10), more pins and clocks (M11), RAM, Cyclone IV E.
 - **Waiting for you:** nothing.
-- **Running now:** relearning the corner and C4 tables from 1,500 new corpus builds, then a fresh 60-design measurement.
+- **Running now:** an A/B test of stricter evidence per key for the corner and C4 tables (45 fresh designs each way).
 
 ## Milestones
 
@@ -77,8 +77,12 @@ gate PASS, periphery identical before loading.
   |---|---|---|---|
   | 2026-11-29, before long wires | 50/60 (83%) | 7 | 53/60 |
   | 2026-11-30, with long wires | 53/60 (88%) | 0 | 57/60 |
+  | 2026-11-30, relearnt corner / C4 tables (rd700-759) | 48/60 (80%) | 0 | 59/60 |
+  | 2026-11-30, A/B old vs relearnt tables (rd800-844) | 40/45 vs 40/45 (89%) | 0 | 40 vs 42 |
 
-- First-build errors left are mostly corner turns (R4 → C4) and C4 → C4 continuations: more diagonal corpus, relearn.
+- First-build errors left are mostly C4 taps, corner turns (R4 → C4) and C4 → C4 continuations. 1,500 more diagonal
+  builds didn't change the first-build rate (A/B tie); C4 → R4 turns kept to the first 62 keys (the new corpus's ~430
+  broke the named designs). Next lever: stricter evidence per key (A/B running).
 - Also open: freeze the learned corrections so builds are reproducible; designs of 30-60 LEs; the correction loop can
   overwrite a verified correction with a refusal learnt with another route.
 
