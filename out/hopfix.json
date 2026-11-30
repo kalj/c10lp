@@ -1819,5 +1819,29 @@
    ]
   ],
   "evidence": "rom cross-check at M9K X13_Y11 (all 22 branches honoured): an R4 -> C4 corner onto the M9K column's C4 also sets a pair in the M9K X13_Y8 block's west frames (-9/-7 from its column start, row -57), besides the X14 driver pair the corner model has"
+ },
+ "C4_X13_Y3_N0_I13->LOCAL_INTERCONNECT_X13_Y6_N0_I14": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "M4K_BUFFER_X13_Y6_N0_I3->R4_X9_Y6_N0_I30": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "M4K_BUFFER_X13_Y6_N0_I2->R4_X9_Y6_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "M4K_BUFFER_X13_Y6_N0_I1->R4_X9_Y6_N0_I27": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X11_Y3_N0_I5->R4_X12_Y4_N0_I2": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X13_Y4_N0_I14->LOCAL_INTERCONNECT_X13_Y6_N0_I11": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
  }
 }

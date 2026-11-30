@@ -7,7 +7,7 @@ the row r (from the site's row anchor) depending on the hop (rom design check: M
 using it (at least 3 builds); frames relative to the west LAB column's f0 (X12 for X13 sites, X24 for X25: the M9K
 columns sit at different distances from them).
 
-  m9kdrv.py        -> out/m9k_drv.json {"k|type|idx|dx|dy": [[df, r], ...]}
+  m9kdrv.py        -> out/m9k_drv.json {"column|k|type|idx|dx|dy": [[df, r], ...]}  (per M9K column 13 / 25)
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ def main() -> int:
                 p = b["path"]
                 if len(p) > 1 and p[0].startswith("M4K_BUFFER"):
                     mv = N.match(p[1])
-                    k = f"{p[0].rsplit('_I', 1)[1]}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}"
+                    k = f"{sx}|{p[0].rsplit('_I', 1)[1]}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}"
                     uses[k].append(on)
     model, st = {}, collections.Counter()
     for k, lst in uses.items():

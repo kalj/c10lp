@@ -49,12 +49,15 @@ for l, reg in region.items():
 held = set(json.load(open('out/m9kcorpus_1_jobs.json')))
 def code(name, l):
     ra, rb = lrows[l]; return frozenset((f, r) for f, r, v in resid[name] if f in bank(l) and r in (ra, rb))
+# keys per M9K column (13 / 25): their neighbourhoods differ (X12's spine frames, X24 a LAB), and keys pooled over
+# both were refused by Quartus at X13 (rom2)
+colof = lambda name: int(re.search(r"-X(\d+)_Y", name)[1])
 codes = collections.defaultdict(collections.Counter)
 for l, lst in used.items():
     if l not in lrows: continue
     for name, h in lst:
         if name in held: continue
-        codes[(l, h[:4])][code(name, l)] += 1
+        codes[(l, (colof(name),) + h[:4])][code(name, l)] += 1
 model = {k: c.most_common(1)[0][0] for k, c in codes.items() if c.most_common(1)[0][1] >= 2 and c.most_common(1)[0][1] >= 0.8 * sum(c.values())}
 incons = sum(1 for k, c in codes.items() if c.most_common(1)[0][1] < 0.8 * sum(c.values()))
 ok = bad = unk = 0
@@ -62,15 +65,22 @@ for l, lst in used.items():
     if l not in lrows: continue
     for name, h in lst:
         if name not in held: continue
-        k = (l, h[:4])
+        k = (l, (colof(name),) + h[:4])
         if k not in model: unk += 1
         elif model[k] == code(name, l): ok += 1
         else: bad += 1
 print('lines with rows', len(lrows), 'keys', len(codes), 'model', len(model), 'inconsistent', incons)
 print(f'held-out taps: right {ok}, wrong {bad}, unknown {unk}')
+# the table itself from every build
+codes = collections.defaultdict(collections.Counter)
+for l, lst in used.items():
+    if l not in lrows: continue
+    for name, h in lst:
+        codes[(l, (colof(name),) + h[:4])][code(name, l)] += 1
+model = {k: c.most_common(1)[0][0] for k, c in codes.items() if c.most_common(1)[0][1] >= 2 and c.most_common(1)[0][1] >= 0.8 * sum(c.values())}
 json.dump({"about": "M8: M9K local interconnect taps (m9ktaps.py): per line its tap bank frames and row pair; per "
                    "(line, source) the cells (frame, row) relative to the M9K column's first frame and the row anchor; "
-                   "source = (type, index, dx, dy) from the M9K site",
+                   "source = (type, index, dx, dy) from the M9K site; key column|line|type|index|dx|dy",
            "rows": {str(l): r for l, r in lrows.items()},
-           "taps": {f"{l}|{s[0]}|{s[1]}|{s[2]}|{s[3]}": sorted(c) for (l, s), c in model.items()}},
+           "taps": {f"{s[0]}|{l}|{s[1]}|{s[2]}|{s[3]}|{s[4]}": sorted(c) for (l, s), c in model.items()}},
           open("out/m9k_taps.json", "w"), indent=0)

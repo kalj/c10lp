@@ -109,7 +109,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
         u, v = path[-2], path[-1]
         mu = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$", u)
         ln = int(v.rsplit("_I", 1)[1])
-        key = f"{ln}|{mu[1]}|{int(mu[4])}|{int(mu[2]) - sx}|{int(mu[3]) - sy}"
+        key = f"{sx}|{ln}|{mu[1]}|{int(mu[4])}|{int(mu[2]) - sx}|{int(mu[3]) - sy}"
         if key not in taps:
             raise SystemExit(f"M9K tap {u} -> {v} not in m9k_taps.json")
         for f, r in taps[key]:
@@ -124,7 +124,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
     wf = R._col_frame(sx - 1)
     for path in rom_data:
         mv = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$", path[1])
-        key = f"{path[0].rsplit('_I', 1)[1]}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}"
+        key = f"{sx}|{path[0].rsplit('_I', 1)[1]}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}"
         if key not in drv:
             raise SystemExit(f"M9K output {path[0]} -> {path[1]} not in m9k_drv.json")
         for f, r in drv[key]:

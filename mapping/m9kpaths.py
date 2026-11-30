@@ -36,10 +36,10 @@ def pricer():
         if not mu or not mv:
             return False
         if mv[1] == "LOCAL_INTERCONNECT" and (int(mv[2]), int(mv[3])) == (sx, sy):
-            return f"{int(mv[4])}|{mu[1]}|{int(mu[4])}|{int(mu[2]) - sx}|{int(mu[3]) - sy}" in taps
+            return f"{sx}|{int(mv[4])}|{mu[1]}|{int(mu[4])}|{int(mu[2]) - sx}|{int(mu[3]) - sy}" in taps
         if mu[1] == "M4K_BUFFER":
             # the buffer's output select in the west LAB column (m9kdrv.py)
-            return f"{int(mu[4])}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}" in drv
+            return f"{sx}|{int(mu[4])}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}" in drv
         try:
             return m.bits(u, v) is not None
         except Exception:
