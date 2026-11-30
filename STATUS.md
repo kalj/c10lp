@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 16:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 18:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -109,6 +109,6 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M9: the long-wire database broke the named designs (pricing order, then refused long-wire pips); fixed (fallback only,
-pips only where the absolute hop is priced, keys with the column class); regression rerunning. Database build now
-parallel (222 s instead of ~700).
+M9: long wires in the database make all 40 small stress designs route (4 didn't), but first-build exactness fell
+(36 -> 27 -> 31 of 40 with stricter evidence); errors are long-wire exits (C16 -> R4). Testing without generalised
+C16 -> R4 keys.

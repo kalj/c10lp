@@ -5,7 +5,7 @@ batches): per key, the cells near the long wire's start that every build using t
 
 Key: (u type, u index, v type, v index, u.x - v.x, u.y - v.y, (v.x + v.y) mod 4, v.x mod 8), the hop u -> v; cells relative to
 the LAB at v's start (its f0 and row anchor; columns v.x - 1 .. v.x + 1, frames -24..+22, rows -69..0 of v's row and
-the rows above / below), kept when every use sets them, at least 3 uses at 2+ positions, 1-3 cells (a driver is a
+the rows above / below), kept when every use sets them, at least 5 uses at 3+ positions, 1-3 cells (a driver is a
 pair or a single cell; more is co-occurring hops).  For long wires starting outside the LAB columns there is no
 anchor: skipped.
 
@@ -31,6 +31,7 @@ import xdev  # noqa: E402
 OUT = os.path.join(HERE, "out")
 P = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 LONG = ("R24", "C16")
+MIN_USES, MIN_POS = 5, 3
 
 
 def anchor(x, y):
@@ -75,7 +76,9 @@ def uses(files):
 
 
 def learn(lst, base_sets):
-    if len(lst) < 3 or len({p for p, _s in lst}) < 2:
+    # at least 5 uses at 3+ positions: with 3 at 2 the exits off long wires (C16 -> R4, R24 -> R4) generalised badly:
+    # first-build exact fell from 36 to 27 of 40 small stress designs (13 corrections, all such exits)
+    if len(lst) < MIN_USES or len({p for p, _s in lst}) < MIN_POS:
         return None
     com = set.intersection(*(set(s) for _p, s in lst))
     # minus the cells set at that relative place in the baseline anyway (any LAB pattern): in nearly every build
@@ -99,7 +102,10 @@ def main() -> int:
     freq = collections.Counter(c for s in allsets for c in s)
     # cells set around most long-wire starts anyway (the LAB pattern, popular routes): not a hop's own
     base_sets = {c for c, n in freq.items() if n >= 0.2 * len(allsets)}
-    model = {k: m for k, lst in u.items() if (m := learn(lst, base_sets))}
+    # not C16 -> R4: after the stricter evidence still 8 of 9 corrections in 40 small stress designs (those exits keep the
+    # exact per-position solves of the pin paths only)
+    model = {k: m for k, lst in u.items() if not k.startswith("C16|") or k.split("|")[2] != "R4"
+             if (m := learn(lst, base_sets))}
     kinds = collections.Counter("|".join(k.split("|")[0:3:2]) for k in model)
     print(f"{len(u)} keys, {sum(map(len, u.values()))} uses; {len(model)} learnt {dict(kinds)}")
     if check:
