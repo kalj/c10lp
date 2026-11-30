@@ -88,11 +88,12 @@ openFPGALoader -c usb-blaster out/ypnr_mymodule.rbf    # SRAM only
 
 Ports by name: `K` = the 48 MHz clock (iCLK), `A`..`D` = inputs D1..D4, `Q` = output D5. Supported: LUT logic,
 registers on `K` with clock enable, asynchronous and synchronous clear (not enable and synchronous clear in one LAB);
-small designs (tens of LEs). Not yet: memories, multipliers, other pins or clocks. In a stress test of 125 random
-register networks, 120 come out bit-exact against Quartus's build of the same placement and routing; the rest don't
-route. The cross-check (`flow/ycheck.py`) and the gate need Quartus; without them (`python3 flow/design.py FILE TOP
+small designs (tens of LEs); one ROM of up to 512 words x 4 bits read through a `$readmemh` array (one M9K, data bits
+0..3; see `examples/rom.v`, tested on the board). Not yet: RAM, multipliers, other pins or clocks. In the stress tests
+87% of fresh random register networks come out bit-exact against Quartus's build of the same placement and routing
+on the first build (94% of those that route); about 1 in 8 larger ones doesn't route. The cross-check (`flow/ycheck.py`) and the gate need Quartus; without them (`python3 flow/design.py FILE TOP
 --no-check`) the file is untested. Named examples: `make npnr-pins`, `npnr-lock`, `npnr-cnt-en`, `npnr-cnt-clr`,
-`npnr-cnt-sclr` (all tested on the board).
+`npnr-cnt-sclr`, `npnr-rom` (all tested on the board).
 
 ## Quick start
 

@@ -42,7 +42,7 @@ All predicted 2.861 Hz before loading, all exact against Quartus's build with ou
 | D1..D4 → three registers → D5, Q = (A^B) \| (C&D) | `make npnr-pins` | 16/16 |
 | counter with clock enable from D1 (LAB control mux) | `make npnr-cnt-en` | 2.8611 Hz, holds |
 | counter with async clear from D1 | `make npnr-cnt-clr` | 2.8607 Hz, held low |
-| 16-word ROM in an M9K, address from D1..D4 (M8) | `make npnr-rom`, `hwtests/romtest.py` | 16/16 addresses (2026-11-30) |
+| 16-word ROM in an M9K, address from D1..D4 (M8) | `make design V=examples/rom.v TOP=rom`, `hwtests/romtest.py` | 16/16 addresses (2026-11-30, twice) |
 | counter with sync clear from D1 | `make npnr-cnt-sclr` | 2.8613 Hz, held low |
 | **combination lock on D1..D4 (M4)** | `make npnr-lock` | 24/24 steps |
 
@@ -75,7 +75,8 @@ it is parked with a note and the next one starts.
    - (a) The M9K / multiplier columns' default cells; (b) the edge rows and the left / right edge columns; (c) the
      periphery (the I/O tiles' settings for unused and used pins; needs their meaning, not a copy of the file).
    - Done when `basegen.py` writes a file byte-identical to lo_quartus_0000.rbf, and `make design` uses it.
-3. **M8: M9K ROM in the flow, board PASS 2026-11-30 (rom.v, 16/16)** (beyond the end goal's definition, but what real designs need first). Contents, layouts and modes are decoded and board-tested (2026-11-23); the
+3. **M8: M9K ROM in the flow: done 2026-11-30** (make design V=examples/rom.v TOP=rom: safe to load; board 16/16
+   twice; rom2 / rom3 exact offline) (beyond the end goal's definition, but what real designs need first). Contents, layouts and modes are decoded and board-tested (2026-11-23); the
    routing isn't.
    - (a) Corpus: ROM designs at the M9K sites (columns X13, X25) with the logic in different LABs; from their .rcf
      routes learn wire → M9K line taps, line → PORTAADDR / CLK0 muxes, M4K_BUFFER → line / R4 / C4 drivers.
@@ -108,4 +109,4 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M8: rom board PASS 16/16. rom3 (free-running counter) and rom2 (256 x 4, enabled counter) through the correction loop.
+M8 done. Next by the plan: M9 (long wires as database wires) or back to M6's routability; see Plan.

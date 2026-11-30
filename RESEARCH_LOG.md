@@ -1994,3 +1994,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   column X12 have their driver cells 4 frames later than elsewhere (+23..+25 instead of +19..+21: X12 is followed by
   the spine and M9K frames; switchmodel remaps), and an R4 starting in the M9K column, driven from X12's buffer, is
   one cell at X12 + 24 (hopfix). rom, rom2, rom3 now all exact.
+- 10:06 **M8 done**: make design V=examples/rom.v TOP=rom -> "all checks PASS, safe to load" (M9K X13_Y7; exact
+  except the RCF-mode bit, 22/22, timing PASS, gate PASS, periphery identical) after one learned correction (an R4
+  continuation, from designcheck); board: hwtests/romtest.py **16/16 addresses** (out/romtest_20261130_100649.json).
+  make design now tries further M9K sites and the library mode for a ROM design that doesn't route.
