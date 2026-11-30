@@ -2035,3 +2035,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   the runs): first build exact **40/45 with the old tables and 40/45 with the new** (89%); after corrections 40 vs 42.
   More corpus alone doesn't move first-build exactness; kept the new tables. Next A/B: stricter evidence (5 uses at 3+
   positions) for corner turns and C4 taps, as for the long wires.
+- 00:44 A/B of stricter evidence for corner turns and C4 taps (45 fresh designs rd900-944, corrections restored
+  between the runs): 3 uses at 2+ positions **37/45** first build exact (43 after corrections), 5 uses at 3+ positions
+  **39/45** (42); corner keys 1,186 -> 1,077 (R4 > C4 739, C4 > R4 55, C4 > C4 283). Adopted 5 / 3 as the default.

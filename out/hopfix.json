@@ -2168,5 +2168,55 @@
  "C4_X4_Y3_N0_I18->LOCAL_INTERCONNECT_X5_Y5_N0_I15": {
   "refused": true,
   "evidence": "RCF error in the rd753 cross-check"
+ },
+ "C4_X14_Y8_N0_I18->R4_X11_Y10_N0_I19": {
+  "refused": true,
+  "evidence": "RCF error in the rd900 cross-check"
+ },
+ "R4_X4_Y7_N0_I0->C4_X5_Y3_N0_I12": {
+  "refused": true,
+  "evidence": "rd921 cross-check: wrong cells"
+ },
+ "C4_X6_Y4_N0_I22->R4_X3_Y4_N0_I32": {
+  "refused": true,
+  "evidence": "rd900 cross-check: wrong cells"
+ },
+ "R4_X13_Y16_N0_I26->R4_X9_Y16_N0_I27": {
+  "refused": true,
+  "evidence": "RCF error in the rd900 cross-check"
+ },
+ "C4_X10_Y8_N0_I19->C4_X10_Y6_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd900 cross-check"
+ },
+ "C4_X9_Y8_N0_I14->C4_X9_Y6_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the rd900 cross-check"
+ },
+ "C4_X7_Y5_N0_I20->C4_X7_Y3_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd900 cross-check"
+ },
+ "C4_X5_Y2_N0_I15->LOCAL_INTERCONNECT_X6_Y5_N0_I35": {
+  "cells": [
+   [
+    245,
+    79,
+    6
+   ],
+   [
+    246,
+    80,
+    6
+   ]
+  ],
+  "dropped": [
+   [
+    244,
+    81,
+    6
+   ]
+  ],
+  "evidence": "rd944 cross-check: all honoured"
  }
 }
