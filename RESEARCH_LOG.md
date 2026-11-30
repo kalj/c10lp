@@ -2015,3 +2015,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   36 exact / 4 unroutable; long wires with the first table 27 / 0; with stricter evidence (5 uses at 3+ positions)
   31 / 0; and without generalised C16 -> R4 exits (8 of 9 corrections had been those) **36 / 0, final 38 exact**.
   Named designs 5/5 exact. Next: the 20 larger designs (10-16 registers; 3 unroutable before).
+- 19:34 **M9 result on the 60-design measurement** (rd520-579): with long wires in the database **60/60 route and
+  60/60 end exact** after corrections (before: 53 exact, 7 unroutable); first build 47/60 (small 36/40, larger 11/20;
+  before 50/60 with 7 unroutable). designcheck now also learns silent divergences (a branch Quartus left without an
+  RCF error) and, for errors on library hops, refuses the next hop or drops the library path (evidence "library path
+  refused"). Named designs + rom: 6/6 exact. A fresh batch (rd600-659) measures first-build exactness next.
