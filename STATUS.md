@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 10:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 12:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -94,7 +94,7 @@ it is parked with a note and the next one starts.
    - (c) Assembler: port muxes, buffers, mode bits, contents (m9kpatch.py).
    - Done when a Verilog design with a ROM (`$readmemh`) goes through `make design` exact against Quartus and reads
      back right on the board (address from D1..D4 / a counter, data on D5).
-4. **M9: long wires (R24, C16) as database wires** (R24 is an input of the R4 driver mux, frames +16..+18; needs a probe
+4. **M9: long wires (R24, C16) as database wires (current)** (R24 is an input of the R4 driver mux, frames +16..+18; needs a probe
    campaign: the corpus is pad-centric). Done when a design spread over 10+ columns routes exact.
 5. **M10: multipliers (DSP blocks)** in the flow, as M8. Done when a small multiply runs on the board.
 6. **M11: more I/O and clocks.** Other header pins and a second clock or the PLL. Offline (exact against Quartus) first;
@@ -109,4 +109,5 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M8 done. Next by the plan: M9 (long wires as database wires) or back to M6's routability; see Plan.
+M9: 1,500 more long-distance corpus builds (corpus_vert --long); long-wire hop learner (longwire.py, 211 keys, held
+out 99.8%) in the switch model; R24 / C16 wires in the database (learnt hops only), rebuilding.
