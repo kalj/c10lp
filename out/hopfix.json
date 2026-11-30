@@ -1921,5 +1921,17 @@
    ]
   ],
   "evidence": "rom cross-check: all honoured, the partner Quartus sets"
+ },
+ "C4_X6_Y3_N0_I15->C16_X6_Y6_N0_I0": {
+  "refused": true,
+  "evidence": "cnt_sclr cross-check: wrong cells"
+ },
+ "R24_X7_Y13_N0_I0->R4_X16_Y13_N0_I19": {
+  "refused": true,
+  "evidence": "cnt_sclr cross-check: wrong cells"
+ },
+ "C4_X12_Y15_N0_I19->R4_X9_Y16_N0_I31": {
+  "refused": true,
+  "evidence": "RCF error in the cnt_sclr cross-check"
  }
 }

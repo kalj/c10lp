@@ -2005,3 +2005,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   set, 9,002 uses with keys not seen 3 times. In switchmodel as a fallback after the exact per-position solves
   (R4 -> R24 now 173/633 in that batch). R24 is nearly always index 0 (one per start column), C16 indices 0-8. 1,500 more
   long builds for coverage; then R24 / C16 as database wires.
+- 16:52 M9 integration made safe after two regressions of the named designs (19-49 cells each): (1) the long-wire
+  table priced hops ahead of the older tables (the pin paths' C16 hops changed): now a fallback only, never for a
+  refused hop; (2) database long-wire pips let routes use hops Quartus refuses at some positions: pips now only
+  where the absolute hop is priced (refusals apply), keys with the column class (v.x mod 8; held out 5,212 / 5,221).
+  Corrections learnt under the broken pricing reverted. Named designs 5/5 exact again (cnt_sclr after 3 corrections).
+  Database build parallel: 222 s instead of ~700.
