@@ -50,6 +50,16 @@ K_RIGHT = range(-1, 5)
 C4_IDX = range(0, 24)
 C4_A = (0, 1)
 C4_R = range(-1, 5)
+# M9 long wires (C10LP_LONG, default on): R24_<w>_<k> (k = tile - start column, 0..24) and C16_<w>_<a>_<r> (a = 0, 1
+# columns from the start, r = tile row - start row, -1..16); only the hops longwire.py learnt (per key, in the tile at
+# the target wire's start) become pips
+LONG_ON = os.environ.get("C10LP_LONG", "1") == "1"
+_lw = json.load(open(os.path.join(OUT, "longwire.json"))) if LONG_ON and os.path.exists(os.path.join(OUT, "longwire.json")) else {}
+R24_IDX = sorted({int(k.split("|")[i]) for k in _lw for i, t in ((1, 0), (3, 2)) if k.split("|")[t] == "R24"})
+C16_IDX = sorted({int(k.split("|")[i]) for k in _lw for i, t in ((1, 0), (3, 2)) if k.split("|")[t] == "C16"})
+R24_K = range(0, 25)
+C16_A = (0, 1)
+C16_R = range(-1, 17)
 _ctl = json.load(open(os.path.join(OUT, "ctlmux.json")))
 # LAB lines with a 1-2-cell code into each control slot: 2 = clock enable (ENA), 0 = async clear (ACLR)
 CTL_LINES = {s: sorted(int(k.split("|")[0]) for k, v in _ctl.items() if not k.startswith("_") and k.endswith(f"|{s}")
@@ -174,6 +184,30 @@ def tile_pips(m, dw, seen_nb, x, y):
             for w2, a2, r2 in c4_wires():
                 if r2 in (-1, 4) and m.bits(c4a, f"C4_X{x - a2}_Y{y - r2}_N0_I{w2}") is not None:
                     pips.append((f"C4_{w1}_{a1}_{r1}", f"C4_{w2}_{a2}_{r2}"))
+    # M9: hops onto / off the long wires (longwire.json), in the tile at the target wire's start: the source's tile
+    # wire here, the target's at offset 0
+    def tw(t, i, sx, sy):
+        if t == "R4":
+            k = x - sx
+            ok = (i in R4_LEFT and k in K_LEFT) or (i in R4_RIGHT and k in K_RIGHT)
+            return f"R4_{i}_{k}" if ok and sy == y else None
+        if t == "C4":
+            a, r = x - sx, y - sy
+            return f"C4_{i}_{a}_{r}" if a in C4_A and r in C4_R and i in C4_IDX else None
+        if t == "R24":
+            k = x - sx
+            return f"R24_{i}_{k}" if k in R24_K and sy == y and i in R24_IDX else None
+        if t == "C16":
+            a, r = x - sx, y - sy
+            return f"C16_{i}_{a}_{r}" if a in C16_A and r in C16_R and i in C16_IDX else None
+        return None
+    for key in _lw:
+        ut, ui, vt, vi, dx, dy, ph = key.split("|")
+        if int(ph) != (x + y) % 4:
+            continue
+        su, sv = tw(ut, int(ui), x + int(dx), y + int(dy)), tw(vt, int(vi), x, y)
+        if su and sv:
+            pips.append((su, sv))
     pips.append(("GCLK", "CLK"))
     return sorted(set(pips))
 
@@ -195,7 +229,7 @@ def pip_class(src: str, dst: str) -> str:
     if dst.startswith("PW_"):
         t = dst[3:].split("_X")[0]
         return t if t in NOMINAL else "IO"
-    for pre, c in (("R4_", "R4"), ("C4_", "C4"), ("BUF", "LE_BUFFER"), ("NB", "LE_BUFFER"), ("LL", "LOCAL_LINE"),
+    for pre, c in (("R4_", "R4"), ("C4_", "C4"), ("R24_", "R24"), ("C16_", "C16"), ("BUF", "LE_BUFFER"), ("NB", "LE_BUFFER"), ("LL", "LOCAL_LINE"),
                    ("ENA", "LAB_CONTROL_MUX"), ("ACLR", "LAB_CONTROL_MUX"), ("SCLR", "LAB_CONTROL_MUX"),
                    ("D5_I", "BLOCK_INPUT_MUX")):
         if dst.startswith(pre):
@@ -248,6 +282,13 @@ def main() -> int:
             tt.create_wire(f"R4_{w}_{k}", "R4")
         for w, a, r in c4_wires():
             tt.create_wire(f"C4_{w}_{a}_{r}", "C4")
+        for w in R24_IDX:
+            for k in R24_K:
+                tt.create_wire(f"R24_{w}_{k}", "R24")
+        for w in C16_IDX:
+            for a in C16_A:
+                for r in C16_R:
+                    tt.create_wire(f"C16_{w}_{a}_{r}", "C16")
         tt.create_wire("GCLK", "GCLK")
         tt.create_wire("CLK", "LAB_CLK")
         tt.create_wire("ENA", "LAB_ENA")
@@ -480,6 +521,20 @@ def main() -> int:
                 members = [NodeWire(cx + a, y + r, f"C4_{w}_{a}_{r}") for a in C4_A for r in C4_R
                            if (cx + a, y + r) in labs]
                 members += pw_extra.pop(f"C4_X{cx}_Y{y}_N0_I{w}", []) if len(members) > 1 else []
+                if len(members) > 1:
+                    ch.add_node(members)
+        # M9: R24 nodes over the LAB tiles of their 25 offsets, C16 nodes over columns cx, cx + 1 and their rows
+        for s in range(-2, X):
+            for w in R24_IDX:
+                members = [NodeWire(s + k, y, f"R24_{w}_{k}") for k in R24_K if (s + k, y) in labs]
+                members += pw_extra.pop(f"R24_X{s}_Y{y}_N0_I{w}", []) if len(members) > 1 else []
+                if len(members) > 1:
+                    ch.add_node(members)
+        for cx in range(-1, X):
+            for w in C16_IDX:
+                members = [NodeWire(cx + a, y + r, f"C16_{w}_{a}_{r}") for a in C16_A for r in C16_R
+                           if (cx + a, y + r) in labs]
+                members += pw_extra.pop(f"C16_X{cx}_Y{y}_N0_I{w}", []) if len(members) > 1 else []
                 if len(members) > 1:
                     ch.add_node(members)
         for x in range(X):

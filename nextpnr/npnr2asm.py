@@ -66,6 +66,12 @@ def node(x: int, y: int, w: str):
     m = re.match(r"C4_(\d+)_(\d+)_(-?\d+)$", w)
     if m:
         return f"C4_X{x - int(m[2])}_Y{y - int(m[3])}_N0_I{m[1]}"
+    m = re.match(r"R24_(\d+)_(-?\d+)$", w)                 # M9: long wires
+    if m:
+        return f"R24_X{x - int(m[2])}_Y{y}_N0_I{m[1]}"
+    m = re.match(r"C16_(\d+)_(\d+)_(-?\d+)$", w)
+    if m:
+        return f"C16_X{x - int(m[2])}_Y{y - int(m[3])}_N0_I{m[1]}"
     return None
 
 
