@@ -383,6 +383,8 @@ class Model:
         k = (u, v, min_inst)
         if k not in self._memo:
             b = self._bits(u, v, min_inst)
+            if b is None and not (self._fix or {}).get(f"{u}->{v}"):
+                b = self._long(u, v)                     # M9: only where nothing else prices the hop (not a refused one)
             if b and v.startswith("C4_") and not f"{u}->{v}" in (self._fix or {}):
                 # a C4 driven from LAB column X12 (frames +19..+22 of the driver LAB elsewhere): X12 is followed by the
                 # clock-spine and M9K frames, and its C4 driver frames sit 4 later (rom2 at M9K X13_Y17: our cells at
@@ -391,6 +393,24 @@ class Model:
                 b = [(f + 4, p, pl) if f12 + 19 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
             self._memo[k] = b
         return self._memo[k]
+
+    def _long(self, u: str, v: str):
+        """M9: a hop onto / off a long wire from the corpus (longwire.py: per hop key the cells near v's start, held out
+        4,737 of 4,745 uses right), relative to the LAB at v's start; a fallback (ahead of the older tables it changed
+        the named designs' pin paths: 19-49 cells each)."""
+        pu_, pv_ = parse(u), parse(v)
+        if not pu_ or not pv_ or not ({pu_[0], pv_[0]} & {"R24", "C16"}):
+            return None
+        if self._longwire is None:
+            pl = os.path.join(OUT, "longwire.json")
+            self._longwire = json.load(open(pl)) if os.path.exists(pl) else {}
+        lk = f"{pu_[0]}|{pu_[3]}|{pv_[0]}|{pv_[3]}|{pu_[1] - pv_[1]}|{pu_[2] - pv_[2]}|{(pv_[1] + pv_[2]) % 4}"
+        lc = self._longwire.get(lk)
+        an = anchor(pv_[1], pv_[2]) if lc else None
+        if not (lc and an):
+            return None
+        out = [G.cell_of(an[0] + f, an[1] + r) for f, r in lc]
+        return None if None in out else out
 
     def _bits(self, u: str, v: str, min_inst: int = 2):
         # corrections proved by a Quartus cross-check (flow/ycheck.py: Quartus honoured our route, and its build
@@ -455,20 +475,6 @@ class Model:
             e = self._exact_long.get(f"{u}->{v}")
             if e:
                 return [tuple(c) for c in e[2]]
-            # M9: onto / off a long wire from the corpus (longwire.py: per hop key the cells near v's start, held out
-            # 3,297 of 3,303 uses right), relative to the LAB at v's start
-            if self._longwire is None:
-                pl = os.path.join(OUT, "longwire.json")
-                self._longwire = json.load(open(pl)) if os.path.exists(pl) else {}
-            pu_, pv_ = parse(u), parse(v)
-            if pu_ and pv_:
-                lk = f"{pu_[0]}|{pu_[3]}|{pv_[0]}|{pv_[3]}|{pu_[1] - pv_[1]}|{pu_[2] - pv_[2]}|{(pv_[1] + pv_[2]) % 4}"
-                lc = self._longwire.get(lk)
-                an = anchor(pv_[1], pv_[2]) if lc else None
-                if lc and an:
-                    out = [G.cell_of(an[0] + f, an[1] + r) for f, r in lc]
-                    if None not in out:
-                        return out
         if key[0] in ("IO_DATAIN", "IOIBUF"):
             # the input pads sit at fixed positions (D1..D4 on the Vidor): their hops use the exact per-position solve
             # (hopsolve.json), not a class rule (the class table was wrong 120 times in 122 held-out IO_DATAIN -> C16)
