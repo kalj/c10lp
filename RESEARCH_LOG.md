@@ -1998,3 +1998,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   except the RCF-mode bit, 22/22, timing PASS, gate PASS, periphery identical) after one learned correction (an R4
   continuation, from designcheck); board: hwtests/romtest.py **16/16 addresses** (out/romtest_20261130_100649.json).
   make design now tries further M9K sites and the library mode for a ROM design that doesn't route.
+- 12:10 **M9 started**: corpus_vert --long (sinks 6-20 columns, 0-14 rows away, anywhere): 500 builds, 9,450
+  long-wire hops. Getting onto a long wire from the fabric was nearly unpriced (R4 -> R24 21/633, R4 -> C16 11/198).
+  longwire.py learns per hop key (u, v types and indices, offset, (v.x + v.y) mod 4) the cells near v's start that
+  every use sets, minus cells set around most long-wire starts: 211 keys, held out 3,297 / 3,303 uses with all cells
+  set, 9,002 uses with keys not seen 3 times. In switchmodel as a fallback after the exact per-position solves
+  (R4 -> R24 now 173/633 in that batch). R24 is nearly always index 0 (one per start column), C16 indices 0-8. 1,500 more
+  long builds for coverage; then R24 / C16 as database wires.

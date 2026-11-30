@@ -284,6 +284,7 @@ class Model:
         self._exact_edge = None                          # and of hops onto / off the bottom edge's C4s
         self._fix = None                                 # cross-check corrections (hopfix.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
+        self._longwire = None                            # hops onto / off R24 and C16 (longwire.json)
         self._bad_keys = None                            # C4 -> R4 keys refused somewhere
         self.allow_rcf_refused = False                   # iopaths.py: corpus routes prove their hops legal
         self._memo = {}                                  # bits() per (u, v, min_inst)
@@ -454,6 +455,20 @@ class Model:
             e = self._exact_long.get(f"{u}->{v}")
             if e:
                 return [tuple(c) for c in e[2]]
+            # M9: onto / off a long wire from the corpus (longwire.py: per hop key the cells near v's start, held out
+            # 3,297 of 3,303 uses right), relative to the LAB at v's start
+            if self._longwire is None:
+                pl = os.path.join(OUT, "longwire.json")
+                self._longwire = json.load(open(pl)) if os.path.exists(pl) else {}
+            pu_, pv_ = parse(u), parse(v)
+            if pu_ and pv_:
+                lk = f"{pu_[0]}|{pu_[3]}|{pv_[0]}|{pv_[3]}|{pu_[1] - pv_[1]}|{pu_[2] - pv_[2]}|{(pv_[1] + pv_[2]) % 4}"
+                lc = self._longwire.get(lk)
+                an = anchor(pv_[1], pv_[2]) if lc else None
+                if lc and an:
+                    out = [G.cell_of(an[0] + f, an[1] + r) for f, r in lc]
+                    if None not in out:
+                        return out
         if key[0] in ("IO_DATAIN", "IOIBUF"):
             # the input pads sit at fixed positions (D1..D4 on the Vidor): their hops use the exact per-position solve
             # (hopsolve.json), not a class rule (the class table was wrong 120 times in 122 held-out IO_DATAIN -> C16)
