@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 02:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 04:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -112,6 +112,5 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M8: rom exact at two M9K sites (X25_Y28, X13_Y11). The M9K now joins the general fabric in the database (learnt taps
-and output selects as pips, C10LP_M9K_GENERAL); rom and rom2 (256 x 4, counter address) through the correction loop.
-Board test of the ROM design waits on the question above.
+M8: M9K on the general fabric; taps and output selects now keyed per M9K column and row phase (held-out taps 2,307
+right, 0 wrong). rom3 / rom / rom2 through the correction loop. Board test of rom waits on the question above.
