@@ -88,6 +88,23 @@ def cell_fixes(top: str, e: dict) -> dict:
             u, v = near[0]
             out[f"{u}->{v}"] = {"cells": [list(singles[near[0]][0]), list(q)], "added": [list(q)],
                                 "evidence": f"{top} cross-check: all honoured, the partner Quartus sets"}
+    # one Quartus-only cell in the frame band of exactly one multi-cell hop of our routes, in the same LAB (within 69
+    # rows): that hop's third cell (rd935 / rd941: R4_X11_Y13 I31 -> C4_X10_Y9 I22, pair plus (421, 119, 4))
+    if len(qs) == 1 and not ours and not out:
+        q = next(iter(qs))
+        allh = {}
+        for _sig, bl in F.branches(open(os.path.join(OUT, f"ypnr_{top}.rcf")).read()).items():
+            for path, _d in bl:
+                for u, v in zip(path, path[1:]):
+                    b = [norm(c) for c in (m.bits(u, v) or [])]
+                    if len(b) >= 2:
+                        allh[(u, v)] = b
+        band = [h for h, b in allh.items() if min(c[0] for c in b) - 1 <= q[0] <= max(c[0] for c in b) + 1
+                and all(abs(row(c) - row(q)) <= 69 for c in b)]
+        if len(band) == 1:
+            u, v = band[0]
+            out[f"{u}->{v}"] = {"cells": [list(c) for c in allh[band[0]]] + [list(q)], "added": [list(q)],
+                                "evidence": f"{top} cross-check: all honoured, a third cell Quartus sets"}
     for c in ours:
         hops = [h for h, b in claims.items() if c in b]
         if len(hops) != 1:

@@ -2218,5 +2218,32 @@
    ]
   ],
   "evidence": "rd944 cross-check: all honoured"
+ },
+ "R4_X11_Y13_N0_I31->C4_X10_Y9_N0_I22": {
+  "cells": [
+   [
+    420,
+    91,
+    5
+   ],
+   [
+    423,
+    90,
+    5
+   ],
+   [
+    421,
+    119,
+    4
+   ]
+  ],
+  "added": [
+   [
+    421,
+    119,
+    4
+   ]
+  ],
+  "evidence": "rd935 / rd941 cross-checks (all branches honoured, the only difference in both): the corner's pair plus a third cell (X10's C4 driver frames, row 13) Quartus sets"
  }
 }
