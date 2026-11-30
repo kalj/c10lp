@@ -127,8 +127,8 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
         key = f"{sx}|{sy % 4}|{path[0].rsplit('_I', 1)[1]}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}"
         if key not in drv:
             raise SystemExit(f"M9K output {path[0]} -> {path[1]} not in m9k_drv.json")
-        for f, r in drv[key]:
-            c = G.cell_of(wf + f, l0 + r)
+        for reg, f, r in drv[key]:                     # "W": the west LAB column's f0, "M": the M9K column's start
+            c = G.cell_of((wf if reg == "W" else f0) + f, l0 + r)
             cells_v[c] = 1
     (rom,) = sd["roms"].values()
     used = {q for q in rom["data"]} & {v for d in sd["design"].values() for v in d["inputs"].values()}
