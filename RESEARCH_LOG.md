@@ -1988,3 +1988,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   On the way: the correction loop had marked the corner R4_X11_Y7 I12 -> C4_X13_Y8 I9 "refused (wrong cells)" from a
   round with another route; restored to the model's X14 pair (the extra pair seen once belonged to that route's next
   hop, C4 -> M9K line 12, in the M9K X13_Y8 block's frames).
+- 09:15 **M8: rom3 and rom2 exact** (Quartus's forced build except the RCF-mode bit): rom3 (64 x 4, free-running
+  counter; general mode: the M9K on the fabric) 36/36 branches after 2 corrections; rom2 (256 x 4, counter enabled
+  by D1) 59/59 at M9K X13_Y17, timing PASS, after the loop's 11 corrections and two by hand: C4s driven from LAB
+  column X12 have their driver cells 4 frames later than elsewhere (+23..+25 instead of +19..+21: X12 is followed by
+  the spine and M9K frames; switchmodel remaps), and an R4 starting in the M9K column, driven from X12's buffer, is
+  one cell at X12 + 24 (hopfix). rom, rom2, rom3 now all exact.

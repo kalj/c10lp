@@ -381,7 +381,14 @@ class Model:
         """Absolute (frame, byte, plane) bits of hop u -> v, or None if the model has no such switch type."""
         k = (u, v, min_inst)
         if k not in self._memo:
-            self._memo[k] = self._bits(u, v, min_inst)
+            b = self._bits(u, v, min_inst)
+            if b and v.startswith("C4_") and not f"{u}->{v}" in (self._fix or {}):
+                # a C4 driven from LAB column X12 (frames +19..+22 of the driver LAB elsewhere): X12 is followed by the
+                # clock-spine and M9K frames, and its C4 driver frames sit 4 later (rom2 at M9K X13_Y17: our cells at
+                # X12 + 19..21, Quartus's at + 23..25, same rows, 5 C4s)
+                f12 = R._col_frame(12)
+                b = [(f + 4, p, pl) if f12 + 19 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
+            self._memo[k] = b
         return self._memo[k]
 
     def _bits(self, u: str, v: str, min_inst: int = 2):

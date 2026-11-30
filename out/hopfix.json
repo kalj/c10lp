@@ -1837,5 +1837,67 @@
  "LE_BUFFER_X12_Y10_N0_I10->R4_X13_Y10_N0_I3": {
   "refused": true,
   "evidence": "rom cross-check: wrong cells"
+ },
+ "R4_X11_Y5_N0_I22->C4_X12_Y6_N0_I4": {
+  "refused": true,
+  "evidence": "rom3 cross-check: wrong cells"
+ },
+ "LE_BUFFER_X11_Y17_N0_I6->R4_X8_Y17_N0_I22": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X11_Y18_N0_I5->R4_X12_Y18_N0_I4": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "LE_BUFFER_X12_Y17_N0_I12->R4_X9_Y17_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X7_Y6_N0_I5->R4_X8_Y6_N0_I16": {
+  "refused": true,
+  "evidence": "RCF error in the rom3 cross-check"
+ },
+ "C4_X12_Y17_N0_I16->R4_X9_Y18_N0_I22": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "LE_BUFFER_X12_Y17_N0_I12->R4_X9_Y17_N0_I25": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X11_Y18_N0_I5->R4_X12_Y21_N0_I5": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "LE_BUFFER_X12_Y17_N0_I13->C4_X11_Y18_N0_I5": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "LE_BUFFER_X11_Y15_N0_I10->R4_X8_Y15_N0_I27": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X3_Y3_N0_I20->R4_X4_Y5_N0_I9": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X11_Y13_N0_I15->R4_X8_Y15_N0_I26": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X6_Y5_N0_I22->R4_X3_Y5_N0_I32": {
+  "refused": true,
+  "evidence": "RCF error in the rom2 cross-check"
+ },
+ "LE_BUFFER_X12_Y17_N0_I12->R4_X13_Y17_N0_I5": {
+  "cells": [
+   [
+    495,
+    206,
+    3
+   ]
+  ],
+  "evidence": "rom2 cross-check (59/59 branches honoured): an R4 starting in the M9K column, driven from LAB X12's buffer, is one cell at X12 + 24 (row -3 of Y17), not the generic driver pair at + 16 / + 18 (row -23)"
  }
 }
