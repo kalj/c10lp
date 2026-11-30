@@ -133,6 +133,19 @@ def attempt(top: str) -> tuple[dict, dict]:
     e = {}
     rc, out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
                    "--region", "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10", "--seeds", "20", "--rounds", "12"])
+    roms = json.load(open(os.path.join(OUT, f"npnr_{top}_side.json"))).get("roms")
+    for skip in range(1, 6) if rc and roms else ():
+        # a ROM design that doesn't route: the next M9K site (c10lp_netlist.py C10LP_ROM_SKIP; the sites nearest the
+        # output were congested for rom / rom2)
+        os.environ["C10LP_ROM_SKIP"] = str(skip)
+        run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
+             "--out-le", "auto"])
+        rc, out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
+                       "--region", "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10", "--seeds", "8", "--rounds", "3"])
+        os.environ.pop("C10LP_ROM_SKIP")
+        if not rc:
+            e["rom_site_skip"] = skip
+            break
     if rc:
         e["status"] = "no route: " + (out.strip().splitlines() or [""])[-1][:120]
         return e, {}

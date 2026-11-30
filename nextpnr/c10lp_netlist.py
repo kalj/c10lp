@@ -226,6 +226,7 @@ def main() -> int:
                         if a == (design[i]["q"] if design[i]["registered"] else design[i]["net"])} for i in drv}
             rd = [i for i, d in design.items() if set(d["inputs"].values()) & dnets]
             best = None
+            skip = int(os.environ.get("C10LP_ROM_SKIP", "0"))   # C10LP_ROM_SKIP=k: the k-th next feasible site
             # nearest the pins and the output LE first (the rom2 counter: its pin-fed enable logic near D1..D4 and
             # its registers at X25_Y28 left a net unroutable), then the most address routes
             def dist(st):
@@ -252,6 +253,9 @@ def main() -> int:
                         base = {tuple(l) for l in regions.get(i, [])} if i in regions else None
                         sets_[i] = e_ & base if base is not None else e_
                 if all(sets_.values()):
+                    if skip:
+                        skip -= 1
+                        continue
                     best = (site, sets_)
                     break
             if not best:
