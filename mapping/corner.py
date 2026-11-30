@@ -129,6 +129,12 @@ def learn(lst, kind):
 def main() -> int:
     u = uses()
     model = {k: [list(c) for c in m] for k, lst in u.items() if (m := learn(lst, k.split("|")[0]))}
+    # C4 -> R4 turns: only the keys of the first batches (62); the long corpus added ~430 whose legality varies by
+    # position (named designs off exact with them, fresh small designs 33/40 first-build instead of 37)
+    keep_path = os.path.join(OUT, "corner_c4r4_keys.json")
+    if os.path.exists(keep_path):
+        ok = set(json.load(open(keep_path)))
+        model = {k: v for k, v in model.items() if not k.startswith("C4>R4|") or k in ok}
     json.dump(model, open(os.path.join(OUT, "corner.json"), "w"), indent=0)
     kinds = collections.Counter(k.split("|")[0] for k in model)
     print(f"{len(u)} keys, {sum(map(len, u.values()))} uses; {len(model)} with bits {dict(kinds)} -> out/corner.json")

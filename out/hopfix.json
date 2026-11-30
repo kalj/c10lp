@@ -2077,5 +2077,31 @@
  "R4_X7_Y4_N0_I1->R24_X8_Y4_N0_I0": {
   "refused": true,
   "evidence": "rd655 cross-check: wrong cells"
+ },
+ "C4_X5_Y3_N0_I15->LOCAL_INTERCONNECT_X6_Y6_N0_I35": {
+  "cells": [
+   [
+    245,
+    149,
+    6
+   ],
+   [
+    246,
+    150,
+    6
+   ]
+  ],
+  "dropped": [
+   [
+    244,
+    151,
+    6
+   ]
+  ],
+  "evidence": "cnt_sclr cross-check: all honoured"
+ },
+ "C4_X27_Y11_N0_I17->C4_X27_Y9_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rom cross-check"
  }
 }
