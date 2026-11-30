@@ -383,16 +383,16 @@ def main() -> int:
                 mtaps = json.load(open(os.path.join(OUT, "m9k_taps.json")))["taps"]
                 mdrv = json.load(open(os.path.join(OUT, "m9k_drv.json")))
                 for key in mtaps:
-                    cx, ln, ut, ui, dx, dy = key.split("|")
-                    if int(cx) != sx or ut not in ("R4", "C4"):
+                    cx, ph, ln, ut, ui, dx, dy = key.split("|")
+                    if (int(cx), int(ph)) != (sx, sy % 4) or ut not in ("R4", "C4"):
                         continue
                     nd = f"{ut}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{ui}"
                     lines.add(int(ln))
                     pw[nd].add((sx, sy))
                     pips[(sx, sy)].add((f"PW_{nd}", f"ML{ln}"))
                 for key in mdrv:
-                    cx, k, vt, vi, dx, dy = key.split("|")
-                    if int(cx) != sx or int(k) > 3 or vt not in ("R4", "C4"):
+                    cx, ph, k, vt, vi, dx, dy = key.split("|")
+                    if (int(cx), int(ph)) != (sx, sy % 4) or int(k) > 3 or vt not in ("R4", "C4"):
                         continue
                     nd = f"{vt}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{vi}"
                     pw[nd].add((sx, sy))
