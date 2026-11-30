@@ -134,16 +134,18 @@ def attempt(top: str) -> tuple[dict, dict]:
     rc, out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
                    "--region", "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10", "--seeds", "20", "--rounds", "12"])
     roms = json.load(open(os.path.join(OUT, f"npnr_{top}_side.json"))).get("roms")
-    for skip in range(1, 6) if rc and roms else ():
+    tries = [(g, k) for g in ("1", "0") for k in range(6)][1:]
+    for gen, skip in tries if rc and roms else ():
         # a ROM design that doesn't route: the next M9K site (c10lp_netlist.py C10LP_ROM_SKIP; the sites nearest the
-        # output were congested for rom / rom2)
-        env = dict(os.environ, C10LP_ROM_SKIP=str(skip))   # per subprocess: designs run in parallel threads
+        # output were congested for rom / rom2), then the library mode (C10LP_M9K_GENERAL=0: the address and data
+        # cells where the library routes start and end; rom exact at two sites that way)
+        env = dict(os.environ, C10LP_ROM_SKIP=str(skip), C10LP_M9K_GENERAL=gen)   # per subprocess: parallel threads
         run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
              "--out-le", "auto"], env=env)
         rc, out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
                        "--region", "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10", "--seeds", "8", "--rounds", "3"], env=env)
         if not rc:
-            e["rom_site_skip"] = skip
+            e["rom_site_skip"], e["rom_general"] = skip, gen
             break
     if rc:
         e["status"] = "no route: " + (out.strip().splitlines() or [""])[-1][:120]
