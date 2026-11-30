@@ -2020,3 +2020,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   before 50/60 with 7 unroutable). designcheck now also learns silent divergences (a branch Quartus left without an
   RCF error) and, for errors on library hops, refuses the next hop or drops the library path (evidence "library path
   refused"). Named designs + rom: 6/6 exact. A fresh batch (rd600-659) measures first-build exactness next.
+- 20:05 **Fresh 60-design measurement with long wires** (rd600-659, none seen before): first build exact **53/60
+  (88%)**: small 37/40, larger 16/20; **0 unroutable**; 57/60 exact after corrections. The 60-design measurement before
+  long wires: 50/60 (83%), 7 unroutable. M6's target (95% first build) is closer; the unroutable designs are gone.
