@@ -375,6 +375,28 @@ def main() -> int:
                 for nd in path[:-1]:
                     pw[nd].add((sx, sy))
                 pips[(sx, sy)] |= set(zip(chain, chain[1:]))
+            # general access (C10LP_M9K_GENERAL, default on): every learnt tap (m9k_taps.json: an R4 / C4 node into
+            # line l) and output select (m9k_drv.json: Q<k> onto an R4 / C4 node) as a pip over a PW_ wire joined to
+            # that node, so any LE can reach the M9K over the fabric (rom2: 8 enable-sharing address registers found
+            # no legal placement among the library routes' start LEs)
+            if os.environ.get("C10LP_M9K_GENERAL", "1") == "1":
+                mtaps = json.load(open(os.path.join(OUT, "m9k_taps.json")))["taps"]
+                mdrv = json.load(open(os.path.join(OUT, "m9k_drv.json")))
+                for key in mtaps:
+                    ln, ut, ui, dx, dy = key.split("|")
+                    if ut not in ("R4", "C4"):
+                        continue
+                    nd = f"{ut}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{ui}"
+                    lines.add(int(ln))
+                    pw[nd].add((sx, sy))
+                    pips[(sx, sy)].add((f"PW_{nd}", f"ML{ln}"))
+                for key in mdrv:
+                    k, vt, vi, dx, dy = key.split("|")
+                    if int(k) > 3 or vt not in ("R4", "C4"):
+                        continue
+                    nd = f"{vt}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{vi}"
+                    pw[nd].add((sx, sy))
+                    pips[(sx, sy)].add((f"Q{k}", f"PW_{nd}"))
             for ln in sorted(lines):
                 t.create_wire(f"ML{ln}", "M9K_LINE")
                 for j in range(9):

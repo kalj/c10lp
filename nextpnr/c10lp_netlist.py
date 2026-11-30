@@ -267,8 +267,11 @@ def main() -> int:
             site, sets_ = best
             sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
             cells[f"rom_{rname}"]["attributes"]["BEL"] = f"X{sx}Y{sy}/ROM"
-            for i, st in sets_.items():
-                regions[i] = [list(c) for c in sorted(st)]
+            # with the M9K on the fabric (c10lp_arch_gen.py C10LP_M9K_GENERAL, default on) the router finds the way
+            # in and out; only the library mode constrains the address and data cells
+            if os.environ.get("C10LP_M9K_GENERAL", "1") != "1":
+                for i, st in sets_.items():
+                    regions[i] = [list(c) for c in sorted(st)]
             print(f"ROM {rname} at M9K {site}: {len(drv)} address cells, {len(rd)} data readers", flush=True)
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}

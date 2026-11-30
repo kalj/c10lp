@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 00:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 02:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -112,5 +112,6 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-Waiting for the board question above. M8 offline: done for the ROM design. Next: more ROM designs (other sites, more
-address bits) through the correction loop, then the done criterion (make design with a ROM, board).
+M8: rom exact at two M9K sites (X25_Y28, X13_Y11). The M9K now joins the general fabric in the database (learnt taps
+and output selects as pips, C10LP_M9K_GENERAL); rom and rom2 (256 x 4, counter address) through the correction loop.
+Board test of the ROM design waits on the question above.
