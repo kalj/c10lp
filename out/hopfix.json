@@ -1794,31 +1794,9 @@
     789,
     209,
     6
-   ],
-   [
-    494,
-    25,
-    5
-   ],
-   [
-    496,
-    25,
-    5
    ]
   ],
-  "added": [
-   [
-    494,
-    25,
-    5
-   ],
-   [
-    496,
-    25,
-    5
-   ]
-  ],
-  "evidence": "rom cross-check at M9K X13_Y11 (all 22 branches honoured): an R4 -> C4 corner onto the M9K column's C4 also sets a pair in the M9K X13_Y8 block's west frames (-9/-7 from its column start, row -57), besides the X14 driver pair the corner model has"
+  "evidence": "rom cross-checks at M9K X13_Y11: the corner's X14 driver pair (the model's); the pair (494/496, 25, 5) seen with an earlier route belonged to that route's next hop (C4 -> M9K line 12), not to this corner; a 'wrong cells' refusal from a round with another route is overridden"
  },
  "C4_X13_Y3_N0_I13->LOCAL_INTERCONNECT_X13_Y6_N0_I14": {
   "refused": true,
@@ -1843,5 +1821,21 @@
  "C4_X13_Y4_N0_I14->LOCAL_INTERCONNECT_X13_Y6_N0_I11": {
   "refused": true,
   "evidence": "RCF error in the rom2 cross-check"
+ },
+ "C4_X1_Y13_N0_I7->R4_X2_Y13_N0_I6": {
+  "refused": true,
+  "evidence": "RCF error in the rom3 cross-check"
+ },
+ "C4_X13_Y8_N0_I9->LOCAL_INTERCONNECT_X13_Y11_N0_I9": {
+  "refused": true,
+  "evidence": "RCF error in the rom cross-check"
+ },
+ "C4_X11_Y6_N0_I12->C4_X11_Y4_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the rom cross-check"
+ },
+ "LE_BUFFER_X12_Y10_N0_I10->R4_X13_Y10_N0_I3": {
+  "refused": true,
+  "evidence": "rom cross-check: wrong cells"
  }
 }

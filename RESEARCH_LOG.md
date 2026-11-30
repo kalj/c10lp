@@ -1980,3 +1980,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   one more correction: an R4 -> C4 corner onto the M9K column's C4 (R4_X11_Y7 I12 -> C4_X13_Y8 I9) also sets a pair in
   the M9K X13_Y8 block's west frames (-9/-7, row -57), besides the X14 driver pair. rom2 (256 x 4, 8-bit counter):
   no route at any of 6 sites yet.
+- 07:29 **Board: the ROM design PASS** (user: "Ok to run rom tests on the board"): examples/rom.v from our flow
+  (M9K X13_Y11, library mode), exact against Quartus's forced build except the RCF-mode bit (22/22 branches), timing
+  positive (setup >= 14.99 ns, hold >= 0.19 ns), gate PASS against Quartus's normal build (109 cells declared),
+  periphery identical; hwtests/romtest.py: **16/16 addresses right, each read 3 times**, the zero control holding D5 low
+  before and after (out/romtest_20261130_072848.json). The first M9K configured entirely by our assembler on silicon.
+  On the way: the correction loop had marked the corner R4_X11_Y7 I12 -> C4_X13_Y8 I9 "refused (wrong cells)" from a
+  round with another route; restored to the model's X14 pair (the extra pair seen once belonged to that route's next
+  hop, C4 -> M9K line 12, in the M9K X13_Y8 block's frames).

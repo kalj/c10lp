@@ -42,6 +42,7 @@ All predicted 2.861 Hz before loading, all exact against Quartus's build with ou
 | D1..D4 → three registers → D5, Q = (A^B) \| (C&D) | `make npnr-pins` | 16/16 |
 | counter with clock enable from D1 (LAB control mux) | `make npnr-cnt-en` | 2.8611 Hz, holds |
 | counter with async clear from D1 | `make npnr-cnt-clr` | 2.8607 Hz, held low |
+| 16-word ROM in an M9K, address from D1..D4 (M8) | `make npnr-rom`, `hwtests/romtest.py` | 16/16 addresses (2026-11-30) |
 | counter with sync clear from D1 | `make npnr-cnt-sclr` | 2.8613 Hz, held low |
 | **combination lock on D1..D4 (M4)** | `make npnr-lock` | 24/24 steps |
 
@@ -74,7 +75,7 @@ it is parked with a note and the next one starts.
    - (a) The M9K / multiplier columns' default cells; (b) the edge rows and the left / right edge columns; (c) the
      periphery (the I/O tiles' settings for unused and used pins; needs their meaning, not a copy of the file).
    - Done when `basegen.py` writes a file byte-identical to lo_quartus_0000.rbf, and `make design` uses it.
-3. **M8: M9K ROM in the flow** (beyond the end goal's definition, but what real designs need first). Contents, layouts and modes are decoded and board-tested (2026-11-23); the
+3. **M8: M9K ROM in the flow, board PASS 2026-11-30 (rom.v, 16/16)** (beyond the end goal's definition, but what real designs need first). Contents, layouts and modes are decoded and board-tested (2026-11-23); the
    routing isn't.
    - (a) Corpus: ROM designs at the M9K sites (columns X13, X25) with the logic in different LABs; from their .rcf
      routes learn wire → M9K line taps, line → PORTAADDR / CLK0 muxes, M4K_BUFFER → line / R4 / C4 drivers.
@@ -101,11 +102,6 @@ it is parked with a note and the next one starts.
 
 ## Waiting for the user
 
-- (2026-11-30) **Board test of the ROM design?** examples/rom.v (make npnr-rom; hwtests/romtest.py) is the first file
-  of a new kind: an M9K configured by our assembler (address muxes, taps, mode, clock, contents). It passes every
-  offline check: exact against Quartus's forced build except the RCF-mode bit (22/22 branches), timing positive at
-  all corners (setup >= 14.4 ns, hold >= 0.15 ns), gate PASS against Quartus's normal build, periphery identical; the
-  contents read back 16/16 from our file. Within the approved class, or a new class for you to approve?
 
 
 - (User 2026-11-26: keep the current test-bench sketch, D1..D5; raise it again only when it becomes a real limitation.)
