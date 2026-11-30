@@ -1,6 +1,6 @@
 # Status and plan
 
-Updated 2026-11-30 20:05. Where the toolchain stands, the plan, and what's next. History and reasoning are in
+Updated 2026-11-30 20:21. Where the toolchain stands, the plan, and what's next. History and reasoning are in
 RESEARCH_LOG.md.
 
 ## Goals
@@ -110,4 +110,5 @@ it is parked with a note and the next one starts.
 
 ## Running now
 
-M9 done. Next by the plan: M6's remaining first-build errors (88% -> 95%), then M10 (multipliers) or M11 (I/O, clocks).
+M6: 1,500 diagonal corpus builds (xrkn_c4h) for the corner / C4 learners (first-build errors are mostly R4 -> C4 and
+C4 -> C4); then relearn and re-measure on fresh designs.
