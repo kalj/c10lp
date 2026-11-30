@@ -2027,3 +2027,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   exact against Quartus's forced build; routes span up to 25 columns (rd655 X2-X27, rd641 X4-X27, rd653 X3-X27, all
   exact). A ROM forced to M9K X25_Y20 (rom3) didn't route (router time-out; the general taps per M9K phase are thin
   there): open, not needed for the criterion.
+- 23:29 Idea (discussed with the user; not adopted, M6 continues as before): a strict mode that routes only over
+  certified hops (each checked at its absolute position by a Quartus forced build, offline), so every emitted file is
+  correct by construction and the user gets "can't do" instead of a possibly wrong file; coverage would then grow with
+  certification campaigns. Rests on hops' bits being independent of neighbouring routes (two-level muxes aside).
