@@ -30,6 +30,9 @@ import routes  # noqa: E402
 import xdev  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+# evidence per key (C10LP_MIN_USES / C10LP_MIN_POS; 3 / 2 so far, an A/B of 5 / 3 on 2026-11-30)
+MIN_USES = int(os.environ.get("C10LP_MIN_USES", "3"))
+MIN_POS = int(os.environ.get("C10LP_MIN_POS", "2"))
 TRAIN = ("xrkn_c4_jobs.json", "xrkn_c4b_jobs.json", "xrkn_c4c_jobs.json", "xrkn_c4d_jobs.json", "xrkn_c4e_jobs.json", "xrkn_c4f_jobs.json", "xrkn_c4g_jobs.json", "xrkn_c4h_jobs.json", "xrkn_long1_jobs.json", "xrkn_long2_jobs.json")
 HOP = re.compile(r"C4_X(\d+)_Y(\d+)_N0_I(\d+)$")
 LINE = re.compile(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$")
@@ -82,7 +85,7 @@ ROWS = {int(k): v for k, v in json.load(open(os.path.join(OUT, "line_rows.json")
 def learn(lst, line: int, dx: int):
     """Cells set in >= 80% of the uses, near the line's select row (other nets of the same build sink into the same
     LAB, and their selects pass the 80% rule together when the design repeats at many positions)."""
-    if len(lst) < 3 or len({p for p, _s in lst}) < 2 or line not in ROWS:
+    if len(lst) < MIN_USES or len({p for p, _s in lst}) < MIN_POS or line not in ROWS:
         return None
     # the select's band follows the tap's column: a tap into the wire's own column (dx 0) has it in +13..+15, a tap
     # into the next column (dx 1) in -22..-13 (two-net builds: 320 and 397 uses; 18 with cells in both bands are

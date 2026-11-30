@@ -32,6 +32,9 @@ import routes  # noqa: E402
 import xdev  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+# evidence per key (C10LP_MIN_USES / C10LP_MIN_POS; 3 / 2 so far, an A/B of 5 / 3 on 2026-11-30)
+MIN_USES = int(os.environ.get("C10LP_MIN_USES", "3"))
+MIN_POS = int(os.environ.get("C10LP_MIN_POS", "2"))
 TRAIN = ("xrkn_c4_jobs.json", "xrkn_c4b_jobs.json", "xrkn_c4c_jobs.json", "xrkn_c4d_jobs.json", "xrkn_c4e_jobs.json", "xrkn_c4f_jobs.json", "xrkn_c4g_jobs.json", "xrkn_c4h_jobs.json", "xrkn_long1_jobs.json", "xrkn_long2_jobs.json", "xrkn_w2w_jobs.json",
          "route_corpus_jobs.json")
 P = re.compile(r"(R4|C4)_X(\d+)_Y(\d+)_N0_I(\d+)$")
@@ -113,7 +116,7 @@ def uses():
 
 
 def learn(lst, kind):
-    if len(lst) < 3 or len({p for p, _s in lst}) < 2:
+    if len(lst) < MIN_USES or len({p for p, _s in lst}) < MIN_POS:
         return None
     cnt = collections.Counter(c for _p, s in lst for c in s)
     keep = sorted(c for c, n in cnt.items() if n >= 0.8 * len(lst))

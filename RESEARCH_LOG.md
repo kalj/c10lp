@@ -2031,3 +2031,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   certified hops (each checked at its absolute position by a Quartus forced build, offline), so every emitted file is
   correct by construction and the user gets "can't do" instead of a possibly wrong file; coverage would then grow with
   certification campaigns. Rests on hops' bits being independent of neighbouring routes (two-level muxes aside).
+- 23:29 A/B of the relearnt corner / C4 tables (45 fresh designs rd800-844, the corrections file restored between
+  the runs): first build exact **40/45 with the old tables and 40/45 with the new** (89%); after corrections 40 vs 42.
+  More corpus alone doesn't move first-build exactness; kept the new tables. Next A/B: stricter evidence (5 uses at 3+
+  positions) for corner turns and C4 taps, as for the long wires.
