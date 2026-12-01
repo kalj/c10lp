@@ -17,7 +17,10 @@ out/blink.json: examples/blink.v
 out/lo_quartus_0000.rbf: mapping/basegen.py data/defaults_10cl016.json
 	python3 mapping/basegen.py --write $@
 
-baseline: out/lo_quartus_0000.rbf
+# always regenerated and checked (about 1 s): a stale file from elsewhere (an older checkout, a Quartus build) can't
+# stand in for it
+baseline:
+	python3 mapping/basegen.py --write out/lo_quartus_0000.rbf
 
 baseline-quartus:
 	python3 flow/baseline.py
