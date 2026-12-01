@@ -2245,5 +2245,13 @@
    ]
   ],
   "evidence": "rd935 / rd941 cross-checks (all branches honoured, the only difference in both): the corner's pair plus a third cell (X10's C4 driver frames, row 13) Quartus sets"
+ },
+ "C4_X6_Y8_N0_I2->LOCAL_INTERCONNECT_X7_Y8_N0_I19": {
+  "refused": true,
+  "evidence": "RCF error in the rd1043 cross-check"
+ },
+ "C4_X4_Y9_N0_I23->C4_X4_Y7_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd1057 cross-check"
  }
 }

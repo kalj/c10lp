@@ -2038,3 +2038,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 00:44 A/B of stricter evidence for corner turns and C4 taps (45 fresh designs rd900-944, corrections restored
   between the runs): 3 uses at 2+ positions **37/45** first build exact (43 after corrections), 5 uses at 3+ positions
   **39/45** (42); corner keys 1,186 -> 1,077 (R4 > C4 739, C4 > R4 55, C4 > C4 283). Adopted 5 / 3 as the default.
+- 01:00 **Fresh 60-design measurement (rd1000-1059) with the strict corner / C4 tables: first build exact 58/60
+  (97%)**: small 40/40, larger 18/20; 59/60 after corrections; 0 unroutable. Named designs + rom 6/6 exact on the first
+  build. Confirming on a second fresh batch (rd1100-1159) before calling M6 done.
