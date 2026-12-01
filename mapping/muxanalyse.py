@@ -80,7 +80,7 @@ def main() -> int:
         src_of = {(en[3], en[4]): (en[0], en[1]) for en in e.get("entries", [])}
         per_t = collections.defaultdict(list)
         for k, v in e.get("probes", {}).items():
-            if v["honoured"] and v["cells"] is not None:
+            if v.get("honoured") and v.get("cells") is not None:   # (driver-mode records have none)
                 w, L = k.split("->")
                 t = (int(L.split("_X")[1].split("_")[0]), int(L.split("_Y")[1].split("_")[0]))
                 lo, hi = le_zone(t, ds)
