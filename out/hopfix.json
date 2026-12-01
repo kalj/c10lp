@@ -2551,5 +2551,13 @@
    ]
   ],
   "evidence": "mul cross-check: all honoured, the R24 enable Quartus sets"
+ },
+ "C4_X4_Y6_N0_I11->R4_X5_Y6_N0_I14": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
+ },
+ "C4_X17_Y4_N0_I22->LOCAL_INTERCONNECT_X18_Y6_N0_I34": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
  }
 }

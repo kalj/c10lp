@@ -408,6 +408,8 @@ def main() -> int:
     # the global), its address routes from LAB LE buffers to ML<l> and data routes from Q<k> to LAB lines hop by hop
     # over PW_ wires, as the pin paths
     tnames = {pad: f"IO_X{pad[0]}Y{pad[1]}" for pad in tiles}
+    _fx = json.load(open(os.path.join(OUT, "hopfix.json"))) if os.path.exists(os.path.join(OUT, "hopfix.json")) else {}
+    refused = {k for k, e in _fx.items() if isinstance(e, dict) and e.get("refused")}   # M8 / M10 pips skip these
     n_m9k = 0
     m9p = os.path.join(OUT, "m9kpaths.json")
     if os.path.exists(m9p) and os.environ.get("C10LP_M9K", "1") == "1":
@@ -456,6 +458,8 @@ def main() -> int:
                     if (int(cx), int(ph)) != (sx, sy % 4) or ut not in ("R4", "C4"):
                         continue
                     nd = f"{ut}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{ui}"
+                    if f"{nd}->LOCAL_INTERCONNECT_X{sx}_Y{sy}_N0_I{ln}" in refused:
+                        continue
                     lines.add(int(ln))
                     pw[nd].add((sx, sy))
                     pips[(sx, sy)].add((f"PW_{nd}", f"ML{ln}"))
@@ -464,6 +468,8 @@ def main() -> int:
                     if (int(cx), int(ph)) != (sx, sy % 4) or int(k) > 3 or vt not in ("R4", "C4"):
                         continue
                     nd = f"{vt}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{vi}"
+                    if f"M4K_BUFFER_X{sx}_Y{sy}_N0_I{k}->{nd}" in refused:
+                        continue
                     pw[nd].add((sx, sy))
                     pips[(sx, sy)].add((f"Q{k}", f"PW_{nd}"))
             for ln in sorted(lines):
@@ -523,6 +529,8 @@ def main() -> int:
                     if ut not in ("R4", "C4"):
                         continue
                     nd = f"{ut}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{ui}"
+                    if f"{nd}->LOCAL_INTERCONNECT_X{sx}_Y{sy}_N0_I{ln}" in refused:
+                        continue                         # Quartus refused it at this site (a cross-check)
                     lines.add(int(ln))
                     pw[nd].add((sx, sy))
                     pips[(sx, sy)].add((f"PW_{nd}", f"DL{ln}"))
@@ -538,6 +546,8 @@ def main() -> int:
                     if int(q) > 3 or vt not in ("R4", "C4"):
                         continue
                     nd = f"{vt}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{vi}"
+                    if f"DSP_BUFFER_X{sx}_Y{sy}_N0_I{q}->{nd}" in refused:
+                        continue
                     pw[nd].add((sx, sy))
                     pips[(sx, sy)].add((f"Q{q}", f"PW_{nd}"))
                 n_dsp += 1
