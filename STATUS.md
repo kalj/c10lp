@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 12:24. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 14:21. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -23,7 +23,7 @@ Updated 2026-12-01 12:24. History and reasoning: RESEARCH_LOG.md.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
-- **Running now:** R2, the measurement harness (mprobe base designs, mapping/muxenum.py).
+- **Running now:** R2/R3 measurement repeats over 8 target LABs (strict table out/measured_sel.json).
 
 ## Milestones
 
@@ -73,8 +73,8 @@ Done when all of these hold with frozen tables:
 | # | Milestone | State |
 |---|---|---|
 | R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: latest fresh runs small 57/60, bigger 27/40 certified, all exact; about 190 soft certificates, 1 false (rd1824, before the legality check) |
-| R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | done for LAB-line selects 2026-12-01: 496 of 501 measured codes equal the model's, every repeat identical (153); acceptance rule: >= 2 identical measurements from different source placements. Next kinds: R4 / C4 drivers, corners, continuations |
-| R3 | **First measured region:** every switch kind over the region the placer uses for small designs (about X2-X12, Y2-Y10); measured-switch table and strict `certify.py --strict` | |
+| R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | done for LAB-line selects 2026-12-01: 928 of 938 checkable measured codes equal the model's, repeats 311/315 identical, 77 switches the model lacks; strict table rule: two identical measurements in different bases, one with nothing subtracted (113 hops accepted so far). Next kinds: drivers (recorded in the same fits), corners, continuations |
+| R3 | **First measured region:** every switch kind over the region the placer uses for small designs (about X2-X12, Y2-Y10); measured-switch table and strict `certify.py --strict` | started: 8 target LABs (X4-X10, Y4-Y8) being covered |
 | R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | |
 | R5 | **Decoder and equivalence:** decoder with unknown-bit report; decompile to a netlist and prove it equivalent to Yosys's (C5) | |
 | R6 | **Composition and validation:** C3 test set; 300 strict-certified fresh designs cross-checked (C4) | |
