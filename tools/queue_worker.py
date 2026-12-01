@@ -11,8 +11,10 @@ checks out exactly that c10lp commit in its own work tree, checks the Quartus ve
 (make baseline's SHA-256 check), runs the script, and pushes results/<id>/: the named outputs (JSON only) and
 log.txt (the last 200 lines).
 
-Safety: only scripts in ALLOWED run, with the task's arguments as a list (no shell); env keys are limited to ENV_KEYS;
-only .json outputs under out/ are copied back (never RBF / SOF / RCF files or Quartus databases).
+Safety: only commits on c10lp's main branch run (BRANCH: not a fork's or a pull request's commit served by hash);
+only scripts in ALLOWED, with the task's arguments as a list (no shell); env keys limited to ENV_KEYS (no paths);
+only .json outputs under out/ are copied back (never RBF / SOF / RCF files or Quartus databases).  The trust
+boundary is write access to c10lp and to the queue: give the worker a token with read access to c10lp only.
 
   queue_worker.py QUEUE_DIR C10LP_DIR [--once] [--poll SECONDS]
 """
@@ -27,7 +29,8 @@ import time
 
 ALLOWED = {"mapping/muxenum.py", "mapping/designcheck.py", "mapping/corpusledger.py", "flow/regress.py",
            "mapping/basegen.py"}
-ENV_KEYS = {"NPAR", "DC_JOBS", "NPNR_PAR", "C10LP_DB_JOBS", "DC_RES"}
+ENV_KEYS = {"NPAR", "DC_JOBS", "NPNR_PAR", "C10LP_DB_JOBS"}           # no paths (DC_RES could write anywhere)
+BRANCH = "origin/master"                                          # only commits on c10lp's main branch run
 
 
 def git(repo: str, *args, check=True):
@@ -58,6 +61,10 @@ def run_task(queue: str, c10lp: str, t: dict) -> None:
         log.append(f"refused: script {t['script']} not allowed")
     else:
         git(c10lp, "fetch", "-q", "origin")
+        # only a commit on the main branch (not one GitHub serves by hash from a fork or a pull request)
+        if git(c10lp, "merge-base", "--is-ancestor", t["commit"], BRANCH, check=False).returncode:
+            log.append(f"refused: {t['commit']} is not on {BRANCH}")
+            return finish(queue, out, tid, log)
         git(c10lp, "checkout", "-q", "--detach", t["commit"])
         env = dict(os.environ, **{k: str(v) for k, v in t.get("env", {}).items() if k in ENV_KEYS})
         b = subprocess.run(["make", "baseline"], cwd=c10lp, capture_output=True, text=True)
@@ -76,6 +83,10 @@ def run_task(queue: str, c10lp: str, t: dict) -> None:
                     log.append(f"skipped output {o}: only out/*.json is returned")
                 elif os.path.exists(src):
                     shutil.copy(src, os.path.join(out, os.path.basename(o)))
+    finish(queue, out, tid, log)
+
+
+def finish(queue: str, out: str, tid: str, log: list) -> None:
     lines = "\n".join(log).splitlines()[-200:]
     open(os.path.join(out, "log.txt"), "w").write("\n".join(lines) + "\n")
     git(queue, "add", out)
