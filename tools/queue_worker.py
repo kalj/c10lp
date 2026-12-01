@@ -35,11 +35,22 @@ BRANCH = "origin/master"                                          # only commits
 
 
 def git(repo: str, *args, check=True):
-    return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, check=check)
+    # commits need an identity: the worker's own when git has none configured on this machine
+    ident = []
+    if args and args[0] == "commit" and not subprocess.run(["git", "-C", repo, "config", "user.email"],
+                                                           capture_output=True, text=True).stdout.strip():
+        ident = ["-c", "user.name=c10lp queue worker", "-c", f"user.email=worker@{os.uname().nodename}"]
+    r = subprocess.run(["git", "-C", repo, *ident, *args], capture_output=True, text=True)
+    if check and r.returncode:
+        raise RuntimeError(f"git {' '.join(args[:2])} failed: {(r.stdout + r.stderr).strip()[-400:]}")
+    return r
 
 
 def claim(queue: str, tid: str) -> bool:
-    git(queue, "pull", "-q", "--rebase")
+    # start from the remote's state: no stale local claim or result can hide a task (a crashed claim left one staged)
+    git(queue, "fetch", "-q", "origin")
+    git(queue, "reset", "-q", "--hard", "@{u}")
+    git(queue, "clean", "-qfd")
     os.makedirs(os.path.join(queue, "claims"), exist_ok=True)
     p = os.path.join(queue, "claims", tid)
     if os.path.exists(p) or os.path.exists(os.path.join(queue, "results", tid)):
@@ -127,11 +138,14 @@ def main() -> int:
         for f in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
             if not f.endswith(".json"):
                 continue
-            t = json.load(open(os.path.join(tdir, f)))
-            if claim(queue, t["id"]):
-                print(f"{time.strftime('%H:%M:%S')} running {t['id']}", flush=True)
-                run_task(queue, c10lp, t)
-                print(f"{time.strftime('%H:%M:%S')} done {t['id']}", flush=True)
+            try:
+                t = json.load(open(os.path.join(tdir, f)))
+                if claim(queue, t["id"]):
+                    print(f"{time.strftime('%H:%M:%S')} running {t['id']}", flush=True)
+                    run_task(queue, c10lp, t)
+                    print(f"{time.strftime('%H:%M:%S')} done {t['id']}", flush=True)
+            except (RuntimeError, ValueError, KeyError, OSError) as e:   # report, keep polling (retried next round)
+                print(f"{time.strftime('%H:%M:%S')} {f}: {e}", flush=True)
         if "--once" in sys.argv:
             return 0
         if not os.path.isdir(tdir) and last is None:
