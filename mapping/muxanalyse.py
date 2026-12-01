@@ -35,6 +35,21 @@ def main() -> int:
         # the LUT's rows; an odd LE's input-mux cells sit 2 rows lower (flow/asm.py lut_input: col - 2 if odd)
         return min(rows) - (2 if (n // 2) % 2 else 0), max(rows)
 
+    # each line's select rows (from the switch model's codes into LAB lines at any position, relative to the LAB):
+    # two lines whose row bands are 5+ rows apart can't share a select cell, so each can be the other's background
+    band = collections.defaultdict(set)
+    for h, e_ in json.load(open(os.path.join(OUT, "corpus_hops.json"))).items():
+        u, v = h.split("->")
+        if not v.startswith("LOCAL_INTERCONNECT") or e_["bad"] or not e_["ok"]:
+            continue
+        t_ = (int(v.split("_X")[1].split("_")[0]), int(v.split("_Y")[1].split("_")[0]))
+        b_ = m.bits(u, v) if t_ in anc else None
+        if b_:
+            band[int(v.rsplit("_I", 1)[1])] |= {i + lutpos.PLANE_START[p_] - anc[t_][1] for _f, i, p_ in b_}
+
+    def apart(l1, l2):
+        return l1 != l2 and band[l1] and band[l2] and min(abs(a - b) for a in band[l1] for b in band[l2]) >= 5
+
     r = json.load(open(os.path.join(OUT, "muxenum.json")))
     res, codes, ex = collections.Counter(), collections.defaultdict(list), []
     for e in r.values():
@@ -48,16 +63,20 @@ def main() -> int:
                 s = frozenset(tuple(c) for c in v["cells"] if not (lo <= c[1] <= hi and -12 <= c[0] <= 8))
                 per_t[t].append((w, L, s))
         for t, ps in per_t.items():
-            # background only from >= 3 probes on different lines (not the base's own route: a two-stage cell it
-            # shares with a probe was absorbed, X8Y4 line 20's (-16, -20) in two bases)
-            samples = [s for _w, _L, s in ps]
-            if len({L for _w, L, _s in ps}) < 3:
-                res["fewer than 3 lines (no background)"] += len(ps)
-                continue
-            bg = frozenset.intersection(*samples)
+            lo, hi = le_zone(t, ds)
+            smp = [(int(L.rsplit("_I", 1)[1]), s) for _w, L, s in ps]
+            bs = e.get("base", {}).get(f"{t[0]},{t[1]}")
+            if bs and bs["path"]:
+                smp.append((int(bs["path"][-1].rsplit("_I", 1)[1]),
+                            frozenset(tuple(c) for c in bs["cells"] if not (lo <= c[1] <= hi and -12 <= c[0] <= 8))))
             f0, l0 = anc[t]
             for w, L, s in ps:
-                code = s - bg
+                ln = int(L.rsplit("_I", 1)[1])
+                others = [s2 for l2, s2 in smp if apart(ln, l2)]
+                if not others:
+                    res["no sample on a distant line (no background)"] += 1
+                    continue
+                code = s - frozenset.intersection(s, *others)
                 b = m.bits(w, L)
                 pred = frozenset((f - f0, i + lutpos.PLANE_START[p] - l0) for f, i, p in b) if b else None
                 res["no model code" if pred is None else "exactly the model" if pred == code else "differs"] += 1

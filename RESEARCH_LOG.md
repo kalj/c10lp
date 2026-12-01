@@ -2173,3 +2173,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (contamination, never a missing cell). Acceptance rule for the strict table: >= 2 identical measurements at that
   position, other measurements only supersets. 605 probes had no background (one line per target in their base):
   the next runs probe more lines per target and repeat each (wire, line) in a second base.
+- 13:11 **R2 validated for LAB-line selects.** Background from samples on distant lines (row bands >= 5 apart,
+  from the model's codes: a choice of reference only, values all measured; the base's own route counts when distant):
+  **496 of 501 measured codes equal the model's exactly; all 153 codes measured more than once identical.** The 5
+  others: a stray pair in one measurement (repeats discard it) and one cell in the background of both bases at X8Y4
+  (sources placed alike). Strict acceptance rule: >= 2 identical measurements from bases with different source
+  placements. Cost: ~6 s per fit, ~1-10 min per base of 8 targets; covering all ~250 candidate wires of a target LAB
+  is ~250 bases per 8 targets (about 1 h here), twice for the repeats.
