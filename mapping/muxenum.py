@@ -394,6 +394,167 @@ def next_targets(n: int = 8, want: int = 3) -> list:
     return out
 
 
+def route_from(m, lg, w: str, target: tuple, avoid_lab: tuple, depth: int = 4):
+    """A legal path from wire w to any line of LAB `target` (corpus hop patterns, legal here, priced), avoiding wires
+    that start in the source LAB's driver area (column avoid_lab[0] +-1, rows avoid_lab[1] - 3 .. + 1)."""
+    tx, ty = target
+    prev, frontier = {w: None}, [w]
+    for _ in range(depth):
+        nxt = []
+        for u in frontier:
+            pu = parse(u)
+            # onto a line of the target LAB from here?
+            for ln in range(38):
+                L = f"LOCAL_INTERCONNECT_X{tx}_Y{ty}_N0_I{ln}"
+                if legal_here(lg, u, L) and m.bits(u, L):
+                    path = [L, u]
+                    while prev[path[-1]] is not None:
+                        path.append(prev[path[-1]])
+                    return path[::-1]
+            for v in next_hops(u):
+                pv = parse(v)
+                if pv is None:
+                    continue                             # off the die (a pattern translated past the edge)
+                if (v in prev or (abs(pv[1] - avoid_lab[0]) <= 1 and -3 <= pv[2] - avoid_lab[1] <= 1)
+                        or not legal_here(lg, u, v) or not m.bits(u, v)):
+                    continue
+                prev[v] = u
+                nxt.append(v)
+        frontier = nxt
+    return None
+
+
+def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
+    """Driver campaign (R3): each base has up to 8 source LABs, each far from every target and other source; a probe
+    varies only the first hop (buffer -> R4 / C4 wire), the rest of its route reaches a distant target over legal
+    hops avoiding the source's driver area.  Recorded: src_cells (the source's driver area) per probe."""
+    import switchmodel as S
+    m = S.Model()
+    lg = json.load(open(os.path.join(OUT, "legality.json")))
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
+    res = json.load(open(RES)) if os.path.exists(RES) else {}
+    done = {k for e in res.values() for k, v in e.get("probes", {}).items() if v.get("honoured")}
+    labs = sorted(anc)
+    # per source: its drivers (buffer b -> wire w, legal here) not yet measured, and a distant target for each base
+    drv = collections.defaultdict(set)
+    for h, e in json.load(open(os.path.join(OUT, "corpus_hops.json"))).items():
+        a, b = (parse(x) for x in h.split("->"))
+        if a and b and not e["bad"] and a[0] == "LE_BUFFER" and b[0] in ("R4", "C4"):
+            drv[a[3]].add((b[0], b[3], b[1] - a[1], b[2] - a[2]))
+    sources = [t for t in sources if tuple(t) in anc]   # LABs only (the grid has holes: X1-X9, Y15-Y19)
+    per_src = {}
+    for sx, sy in sources:
+        opts = []
+        for bi in range(32):
+            buf = f"LE_BUFFER_X{sx}_Y{sy}_N0_I{bi}"
+            for k, i, dx, dy in sorted(drv[bi]):
+                w = f"{k}_X{sx + dx}_Y{sy + dy}_N0_I{i}"
+                if legal_here(lg, buf, w) and m.bits(buf, w) and f"{buf}->{w}" not in {d.split("|")[0] for d in done}:
+                    opts.append((bi, w))
+        per_src[(sx, sy)] = opts
+    print({s_: len(v) for s_, v in per_src.items()}, flush=True)
+    # one base per group of up to 8 buffers' worth: each source gets one LE slot (its buffer pair) per base
+    bases = []
+    for k in range(64):
+        ent = []
+        for (sx, sy), opts in per_src.items():
+            bis = sorted({bi - bi % 2 for bi, _w in opts})  # LE slots (buffer pairs 2n, 2n + 1)
+            if k < len(bis):
+                bi = bis[k]
+                # a target 4+ columns away, same row band, not near any source or other target
+                cands = [t for t in labs if abs(t[0] - sx) >= 4 and abs(t[1] - sy) <= 3
+                         and all(abs(t[0] - s2[0]) >= 3 or abs(t[1] - s2[1]) >= 4 for s2 in sources)
+                         and all(abs(t[0] - e2[3]) >= 2 or abs(t[1] - e2[4]) >= 2 for e2 in ent) and t != tuple(tree)]
+                if not cands:
+                    continue
+                tx, ty = min(cands, key=lambda t: (abs(t[0] - sx), abs(t[1] - sy)))
+                ent.append((sx, sy, bi - bi % 2, tx, ty, bi))
+        if ent:
+            bases.append(ent)
+    bases = bases[:maxbases]
+    print(f"{len(bases)} driver bases", flush=True)
+
+    def work(ent):
+        spec = "-".join(f"{sx}_{sy}_{n}_{tx}_{ty}" for sx, sy, n, tx, ty, _b in ent)
+        job = xdev.Job("c10_016", f"mprobe:{spec}:0", (tree[0], tree[1], 0), "vidor")
+        try:
+            pr = F.Project(job, ROOT)
+        except (SystemExit, Exception) as e_:            # noqa: BLE001
+            return job.name, {"error": str(e_)[:200]}
+        paths = {s: [F.node_name(r) for r in p] for s, p in F.nets(pr.base_rcf).items()}
+        sig = {}
+        for s, p in paths.items():
+            if p and p[0].startswith("LE_BUFFER") and p[-1].startswith("LOCAL_INTERCONNECT"):
+                for en in ent:
+                    if p[0].startswith(f"LE_BUFFER_X{en[0]}_Y{en[1]}_"):
+                        sig[en] = (s, p)
+        rec = {"entries": [list(en) for en in ent], "mode": "drivers", "base": {}, "probes": {}}
+        for en, (s, p) in sig.items():
+            rec["base"][f"{en[0]},{en[1]}"] = {"path": p,
+                                               "src_cells": area(pr.ident_rbf, zero, en[0], en[1], anc, DRV_F, DRV_R)}
+        opts = {}
+        for en, (s, p) in sig.items():
+            lst = []
+            for bi, w in per_src[(en[0], en[1])]:
+                if bi - bi % 2 != en[2]:
+                    continue                             # this base's LE slot: its two buffers
+                buf = f"LE_BUFFER_X{en[0]}_Y{en[1]}_N0_I{bi}"
+                rest = route_from(m, lg, w, (en[3], en[4]), (en[0], en[1]))
+                if rest:
+                    lst.append((f"{buf}->{w}", [buf] + rest))
+            opts[en] = lst
+        for k in range(max((len(v) for v in opts.values()), default=0)):
+            rd = [(opts[en][k][0], (s, p, opts[en][k][1])) for en, (s, p) in sig.items() if k < len(opts[en])]
+            fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
+            for (key, pb), (ok, msg) in zip(rd, fits):
+                sx_, sy_ = parse(pb[2][0])[1:3]
+                rec["probes"][key] = {"honoured": bool(ok), "msg": (msg or "")[:120], "path": pb[2],
+                                      "src_cells": area(rbf, zero, sx_, sy_, anc, DRV_F, DRV_R) if ok and rbf else None}
+        return job.name, rec
+
+    import concurrent.futures as cf
+    t0 = time.time()
+    with cf.ThreadPoolExecutor(workers) as ex:
+        for name, rec in ex.map(work, bases):
+            res[name] = rec
+            json.dump(res, open(RES, "w"), separators=(",", ":"))
+            pr_ = rec.get("probes", {})
+            print(f"{name[:60]}: {len(pr_)} probes, {sum(v['honoured'] for v in pr_.values())} honoured, "
+                  f"{time.time() - t0:.0f} s", flush=True)
+    return 0
+
+
+def driver_groups(want: int = 3, per: int = 8) -> list:
+    """Driver campaign sources: for every position class, `want` source LABs, in groups of `per` that are 4+ columns or
+    4+ rows apart (each source's driver area reaches the two LABs below), with a tree LAB far from all of them."""
+    import muxanalyse as MA
+    anc = {(x, y) for (x, y), _f, _l in B.labs()}
+    pool = collections.defaultdict(list)
+    for (x, y) in sorted(anc):
+        if 3 <= x <= 38 and 5 <= y <= 26 and x not in MA.SPECIAL_X and y not in MA.SPECIAL_Y:
+            pool[MA.pclass(x, y)].append((x, y))
+    import random
+    rnd = random.Random(7)
+    picks = []
+    for c in sorted(pool):
+        rnd.shuffle(pool[c])
+        picks += pool[c][:want]
+    groups = []
+    while picks:
+        g = []
+        for p_ in list(picks):
+            if all(abs(p_[0] - q[0]) >= 4 or abs(p_[1] - q[1]) >= 4 for q in g):
+                g.append(p_)
+                picks.remove(p_)
+                if len(g) == per:
+                    break
+        cands = [t for t in anc if 3 <= t[0] <= 38 and 3 <= t[1] <= 26]
+        tree = max(cands, key=lambda t: min(abs(t[0] - q[0]) + abs(t[1] - q[1]) for q in g))
+        groups.append((tree, g))
+    return groups
+
+
 def main() -> int:
     a = sys.argv[1:]
     if not a:
@@ -401,6 +562,9 @@ def main() -> int:
     maxp = int(a[a.index("--max") + 1]) if "--max" in a else 1000
     workers = int(a[a.index("--workers") + 1]) if "--workers" in a else 5
     a = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
+    if a[0] == "drivers":                               # drivers TREEX,TREEY S1X,S1Y ... [--bases N]
+        mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 64
+        return run_drv([tuple(map(int, t.split(","))) for t in a[2:]], tuple(map(int, a[1].split(","))), workers, mb)
     if a[0] == "campaign":                              # campaign [--rounds R]: next targets by class, run, analyse
         rounds = int(sys.argv[sys.argv.index("--rounds") + 1]) if "--rounds" in sys.argv else 3
         mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 200
