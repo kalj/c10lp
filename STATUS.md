@@ -16,7 +16,7 @@ Vidor 4000), without Quartus. **About 97% there.**
   (94.8% of its core bits today).
 - **After the goal:** more pins and clocks (M11), more multiplier shapes, RAM, Cyclone IV E.
 - **Waiting for you:** nothing.
-- **Running now:** `make design` on the multiply design (check it says safe to load).
+- **Running now:** nothing heavy; M7's way forward is your call (see the chat of 2026-12-01).
 
 ## Milestones
 

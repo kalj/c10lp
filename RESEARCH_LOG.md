@@ -2099,3 +2099,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 07:00 **Board: the multiply design PASS** (user: "Yes go ahead and run"): hwtests/multest.py **16/16** input
   combinations, each read 3 times, the zero control holding D5 low before and after (out/multest_20261201_070019.json).
   The first embedded multiplier configured by our assembler on silicon.
+- 07:03 make design V=examples/mul.v TOP=mul: "all checks PASS, safe to load" (after making the ROM fallback settings
+  apply to ROM designs only: the multiply had taken the ROM path and routed differently).
