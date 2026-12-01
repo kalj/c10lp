@@ -30,6 +30,7 @@ out/*
 !out/m9k_drv.json
 !out/longwire.json
 !out/corner_c4r4_keys.json
+!out/pinattr.json
 !out/delays.json
 !out/corner.json
 !out/d5mux.json
@@ -41,3 +42,6 @@ __pycache__/
 
 # per-design cross-check templates (flow/ycheck.py --fresh), regenerated on demand
 templates/ycheck_*/
+
+# Intel public pin table (local copy, not committed; mapping/pinattr.py keeps derived attributes)
+data/10cl016_pinout.xls

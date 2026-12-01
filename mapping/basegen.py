@@ -41,8 +41,11 @@ SPINE_CTRL_ROWS = (7, 8, 21, 22)
 # I/O tiles (rule 5): (side, cell offset, slot N or (and|or, N1, N2), slot classes): the cell is set when the slot's
 # class (out/ioe.json, the baseline's own pins A..D "used") is in the set.  Offsets: left/right (frame from the I/O
 # column's first frame 37 / 1966, row from the row anchor); bottom/top (frame from the LAB column's f0, line).  Only
-# predicates without an error on the baseline are kept (35 of 256 offsets; the rest is open)
-IO_RULES = [
+# predicates without an error on the baseline are kept, with one slot class only (a natural group, not a mixture that
+# fits 28-36 tiles by chance): classes from ioe.json, split for bonded pins by Intel's pin table (pinattr.py: b_cfg,
+# b_vref, b_clk, b_p / b_n differential halves, b_x); "bonded" left = bonded slots without a located pin
+# the first set (2026-11-29): slot classes only (bonded / unbonded / special / none / used), one or two slots
+IO_RULES_SLOT = [
     ('L', (8, -52), 21, ('unbonded',)),
     ('L', (8, -17), 7, ('unbonded',)),
     ('L', (8, 0), 0, ('unbonded',)),
@@ -78,6 +81,89 @@ IO_RULES = [
     ('T', (4, 2011), 21, ('unbonded',)),
     ('T', (6, 2012), 21, ('unbonded',)),
     ('T', (10, 2012), 0, ('bonded', 'unbonded')),
+]
+IO_RULES = [
+    ('L', (8, -52), 21, ('unbonded',)),
+    ('L', (8, -17), 7, ('unbonded',)),
+    ('L', (8, 0), 0, ('unbonded',)),
+    ('L', (9, -55), 0, ('bonded',)),
+    ('L', (9, -54), 0, ('bonded',)),
+    ('L', (9, -43), 0, ('bonded',)),
+    ('L', (9, -42), 0, ('bonded',)),
+    ('L', (9, -31), 0, ('bonded',)),
+    ('L', (9, -30), 0, ('bonded',)),
+    ('L', (9, -19), 0, ('bonded',)),
+    ('L', (9, -12), 0, ('bonded',)),
+    ('L', (9, -8), 0, ('bonded',)),
+    ('L', (9, -7), 0, ('bonded',)),
+    ('L', (10, -60), 0, ('bonded',)),
+    ('L', (10, -58), 0, ('bonded',)),
+    ('L', (10, -46), 0, ('bonded',)),
+    ('L', (10, -34), 0, ('bonded',)),
+    ('L', (10, -33), 0, ('bonded',)),
+    ('L', (10, -22), 0, ('bonded',)),
+    ('L', (10, -13), 0, ('bonded',)),
+    ('L', (11, -51), 21, ('unbonded',)),
+    ('L', (11, -34), 14, ('unbonded',)),
+    ('L', (11, -16), 7, ('unbonded',)),
+    ('R', (25, -51), 21, ('unbonded',)),
+    ('R', (25, -34), 14, ('unbonded',)),
+    ('R', (25, -16), 7, ('unbonded',)),
+    ('R', (26, -60), 0, ('bonded',)),
+    ('R', (26, -58), 0, ('bonded',)),
+    ('R', (26, -46), 0, ('bonded',)),
+    ('R', (26, -34), 0, ('bonded',)),
+    ('R', (26, -33), 0, ('bonded',)),
+    ('R', (26, -22), 0, ('bonded',)),
+    ('R', (26, -13), 0, ('bonded',)),
+    ('R', (27, -55), 0, ('bonded',)),
+    ('R', (27, -54), 0, ('bonded',)),
+    ('R', (27, -43), 0, ('bonded',)),
+    ('R', (27, -42), 0, ('bonded',)),
+    ('R', (27, -31), 0, ('bonded',)),
+    ('R', (27, -30), 0, ('bonded',)),
+    ('R', (27, -19), 0, ('bonded',)),
+    ('R', (27, -12), 0, ('bonded',)),
+    ('R', (27, -8), 0, ('bonded',)),
+    ('R', (27, -7), 0, ('bonded',)),
+    ('R', (28, -52), 21, ('unbonded',)),
+    ('R', (28, -35), 14, ('unbonded',)),
+    ('R', (28, -17), 7, ('unbonded',)),
+    ('R', (28, 0), 0, ('unbonded',)),
+    ('B', (-23, 10), 14, ('b_vref',)),
+    ('B', (-23, 15), 14, ('b_vref',)),
+    ('B', (-23, 23), 14, ('b_vref',)),
+    ('B', (-21, 10), 14, ('b_vref',)),
+    ('B', (-21, 18), 14, ('b_vref',)),
+    ('B', (-21, 23), 14, ('b_vref',)),
+    ('B', (-13, 3), 0, ('bonded',)),
+    ('B', (-12, 2), 0, ('bonded',)),
+    ('B', (-12, 3), 7, ('used',)),
+    ('B', (-12, 8), 0, ('used',)),
+    ('B', (-11, 10), 7, ('used',)),
+    ('B', (-11, 22), 7, ('used',)),
+    ('B', (-10, 4), 28, ('unbonded',)),
+    ('B', (-8, 2), 0, ('bonded',)),
+    ('B', (-8, 3), 28, ('unbonded',)),
+    ('B', (-7, 2), 7, ('used',)),
+    ('B', (0, 3), 0, ('bonded',)),
+    ('B', (1, 2), 0, ('bonded',)),
+    ('B', (3, 3), 0, ('none',)),
+    ('B', (4, 2), 0, ('bonded',)),
+    ('B', (4, 4), 21, ('unbonded',)),
+    ('B', (5, 2), 0, ('bonded',)),
+    ('B', (6, 3), 21, ('unbonded',)),
+    ('T', (-24, 2012), 0, ('bonded',)),
+    ('T', (-13, 2012), 0, ('bonded',)),
+    ('T', (-12, 2013), 0, ('bonded',)),
+    ('T', (-8, 2013), 0, ('bonded',)),
+    ('T', (0, 2012), 0, ('bonded',)),
+    ('T', (1, 2013), 0, ('bonded',)),
+    ('T', (3, 2012), 0, ('none',)),
+    ('T', (4, 2011), 21, ('unbonded',)),
+    ('T', (4, 2013), 0, ('bonded',)),
+    ('T', (5, 2013), 0, ('bonded',)),
+    ('T', (6, 2012), 21, ('unbonded',)),
 ]
 SPINE_CTRL_PATTERN = [(-1, r) for r in (-62, -56, -50, -45, -40, -34, -28, -22, -16, -10, -5)]
 
@@ -147,23 +233,36 @@ def main() -> int:
     import json
     ioe = json.load(open(os.path.join(OUT, "ioe.json")))
     used = {(1, 0, 0), (3, 0, 28), (3, 0, 14), (3, 0, 7)}
-    cls = lambda x, y, n: "used" if (x, y, n) in used else ioe.get(f"X{x}_Y{y}_N{n}", "none").split(":")[0]  # noqa: E731
+    pa = json.load(open(os.path.join(OUT, "pinattr.json")))
+
+    def cls(x, y, n):
+        k = f"X{x}_Y{y}_N{n}"
+        if (x, y, n) in used:
+            return "used"
+        c = ioe.get(k, "none").split(":")[0]
+        a = pa.get(k)
+        if c == "bonded" and a:
+            return "b_cfg" if a["cfg"] else "b_vref" if a["vref"] else "b_clk" if a["clk"] else "b_" + (a["diff"] or "x")
+        return c
     labcols = sorted({x for (x, _y), _f, _l in L})
     add = set()
-    for sd, k, n, S in IO_RULES:
-        if sd in "LR":
-            tl = [((0 if sd == "L" else 41, y, None), (37 if sd == "L" else 1966) + k[0], anc[y] + k[1]) for y in anc]
-        else:
-            tl = [((x, 0 if sd == "B" else 29, None), col[x] + k[0], k[1]) for x in labcols]
-        for (x, y, _), f, line in tl:
-            if isinstance(n, tuple):
-                v1, v2 = cls(x, y, n[1]) in S[0], cls(x, y, n[2]) in S[1]
-                on = (v1 and v2) if n[0] == "and" else (v1 or v2)
-            else:
-                on = n == "always" or cls(x, y, n) in S
-            if on and (c := G.cell_of(f, line)):
-                add.add(c)
-    print(f"rule 5, I/O tiles ({len(IO_RULES)} predicates): right {len(add & truth)}, extra {len(add - truth)}")
+    def cls_slot(x, y, n):
+        return "used" if (x, y, n) in used else ioe.get(f"X{x}_Y{y}_N{n}", "none").split(":")[0]
+    for rules, cl in ((IO_RULES_SLOT, cls_slot), (IO_RULES, cls)):
+      for sd, k, n, S in rules:
+          if sd in "LR":
+              tl = [((0 if sd == "L" else 41, y, None), (37 if sd == "L" else 1966) + k[0], anc[y] + k[1]) for y in anc]
+          else:
+              tl = [((x, 0 if sd == "B" else 29, None), col[x] + k[0], k[1]) for x in labcols]
+          for (x, y, _), f, line in tl:
+              if isinstance(n, tuple):
+                  v1, v2 = cl(x, y, n[1]) in S[0], cl(x, y, n[2]) in S[1]
+                  on = (v1 and v2) if n[0] == "and" else (v1 or v2)
+              else:
+                  on = n == "always" or cl(x, y, n) in S
+              if on and (c := G.cell_of(f, line)):
+                  add.add(c)
+    print(f"rule 5, I/O tiles ({len(IO_RULES_SLOT)} + {len(IO_RULES)} predicates): right {len(add & truth)}, extra {len(add - truth)}")
     gen |= add
     print(f"rules 1-5: right {len(gen & truth)}, missed {len(truth - gen)}, extra {len(gen - truth)} of {len(truth)}"
           f" core cells ({100 * len(gen & truth) / len(truth):.1f}%)")

@@ -2050,3 +2050,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   corrections, but first build exact 10/20: under 20 LEs 6/7, 20-30 3/6, 30+ 1/7. The corrections (C4 taps, C4 -> C4)
   cluster at X2-X5, Y2-Y6, the lower-left corner by the bottom edge and the pins, where big designs spill and the
   corpus is thin: corpus_vert --corner (sources X1-7, Y2-6), 1,000 builds, then relearn.
+- 03:13 M7 with Intel's pin table (public documentation, approved; the XLS was the format on offer, converted
+  with LibreOffice; the file stays local, out/pinattr.json keeps per-slot bank / VREF / DIFFIO p-n / clock / config
+  attributes for the 138 located pins): bonded slots split by those attributes; one-class predicates only (a natural
+  group, not a 3-4-class mixture that fits 28-36 tiles by chance; with one baseline there is no held-out check): 81 more
+  exact predicates, largest group "bonded without a located pin" (the dedicated / config pins). With the first 35:
+  **94.8%** of the core cells (24,182 / 25,509, 2 extra), from 94.6%. The remaining ~1,330 I/O tile cells don't follow
+  from slot classes and pin functions either; parked again (time box). M7 also has the periphery frames left.
