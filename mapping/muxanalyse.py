@@ -67,6 +67,10 @@ def main() -> int:
         return l1 != l2 and band[l1] and band[l2] and min(abs(a - b) for a in band[l1] for b in band[l2]) >= 5
 
     r = json.load(open(os.path.join(OUT, "muxenum.json")))
+    import glob                                          # results from other machines (the queue worker): merged
+    for f in sorted(glob.glob(os.path.join(OUT, "muxenum_*.json"))):
+        for k, v in json.load(open(f)).items():
+            r.setdefault(k, v)
     pp = os.path.join(OUT, "measured_sel.json")
     prev = json.load(open(pp)) if os.path.exists(pp) else {}   # the previous strict table (exact backgrounds)
     res, codes, ex = collections.Counter(), collections.defaultdict(list), []
