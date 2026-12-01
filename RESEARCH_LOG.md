@@ -2041,3 +2041,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 01:00 **Fresh 60-design measurement (rd1000-1059) with the strict corner / C4 tables: first build exact 58/60
   (97%)**: small 40/40, larger 18/20; 59/60 after corrections; 0 unroutable. Named designs + rom 6/6 exact on the first
   build. Confirming on a second fresh batch (rd1100-1159) before calling M6 done.
+- 01:20 **M6 done**: second fresh batch (rd1100-1159) first build exact **57/60 (95%)**, 60/60 after corrections;
+  both batches together **115/120 (96%)** exact on the first build with no Quartus call, small designs 80/80, larger
+  35/40, 0 unroutable. The levers that got there: long wires in the database (M9), and 5 uses at 3+ positions per key
+  for long-wire hops, corner turns and C4 taps. Still open, as follow-ups: freezing the learnt corrections for
+  reproducible builds; designs of 30-60 LEs.

@@ -1,23 +1,22 @@
 # Status
 
-Updated 2026-12-01 00:21. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 01:20. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
 **Goal:** small Verilog designs → Yosys → nextpnr → our assembler → a working bitstream for the 10CL016 (Arduino MKR
-Vidor 4000), without Quartus. **About 95% there.**
+Vidor 4000), without Quartus. **About 97% there.**
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, and one ROM (`$readmemh`, up to 512 × 4). Eleven designs run
   on the board, among them a combination lock and a ROM.
-- **How reliable:** 88% of fresh random designs (3-16 registers) are bit-exact against Quartus on the first build,
-  none fail to route; 95% after the correction loop.
-- **Left for the goal:**
-  1. **M6** — first build exact without the Quartus correction loop: 88% → 95% (current).
-  2. **M7** — generate the empty-design baseline from models instead of one Quartus compile: 94.6% of its core bits.
+- **How reliable:** 96% of fresh random designs (3-16 registers) are bit-exact against Quartus on the first build
+  (115/120; small designs 80/80), none fail to route.
+- **Left for the goal:** **M7** — generate the empty-design baseline from models instead of one Quartus compile
+  (94.6% of its core bits today).
 - **After the goal:** multipliers (M10), more pins and clocks (M11), RAM, Cyclone IV E.
 - **Waiting for you:** nothing.
-- **Running now:** an A/B test of stricter evidence per key for the corner and C4 tables (45 fresh designs each way).
+- **Running now:** M7 (the baseline from models).
 
 ## Milestones
 
@@ -27,9 +26,9 @@ Vidor 4000), without Quartus. **About 95% there.**
 | M1 vertical routing · M2 I/O cells · M3 register controls · M4 combination lock · M5 timing model | done 2026-11-25..28, all on the board |
 | M8 M9K ROM in the flow | done 2026-11-30, board 16/16 |
 | M9 long wires (R24, C16) in the database | done 2026-11-30 |
-| **M6 first build exact without the correction loop** | **current: 88% of fresh designs (target 95%)** |
-| M7 baseline from models | 94.6% of core bits (parked: I/O tile cells) |
-| M10 multipliers (DSP) | next after M6 / M7 |
+| M6 first build exact without the correction loop | done 2026-12-01: 115/120 fresh designs (96%) |
+| **M7 baseline from models** | **current: 94.6% of core bits** |
+| M10 multipliers (DSP) | next after M7 |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
 ## Details
@@ -69,7 +68,7 @@ gate PASS, periphery identical before loading.
 | combination lock on D1..D4 | `make npnr-lock` | 24/24 steps |
 | 16-word ROM, address from D1..D4 | `make design V=examples/rom.v TOP=rom` | 16/16 (twice) |
 
-### M6 in detail
+### M6 in detail (done)
 
 - Fresh 60-design measurements (none seen before; exact against Quartus's forced build):
 
@@ -79,10 +78,12 @@ gate PASS, periphery identical before loading.
   | 2026-11-30, with long wires | 53/60 (88%) | 0 | 57/60 |
   | 2026-11-30, relearnt corner / C4 tables (rd700-759) | 48/60 (80%) | 0 | 59/60 |
   | 2026-11-30, A/B old vs relearnt tables (rd800-844) | 40/45 vs 40/45 (89%) | 0 | 40 vs 42 |
+  | 2026-12-01, A/B 3 vs 5 uses per key (rd900-944) | 37/45 vs 39/45 | 0 | 43 vs 42 |
+  | **2026-12-01, strict tables (rd1000-1059)** | **58/60 (97%)** | 0 | 59/60 |
+  | **2026-12-01, strict tables (rd1100-1159)** | **57/60 (95%)** | 0 | 60/60 |
 
-- First-build errors left are mostly C4 taps, corner turns (R4 → C4) and C4 → C4 continuations. 1,500 more diagonal
-  builds didn't change the first-build rate (A/B tie); C4 → R4 turns kept to the first 62 keys (the new corpus's ~430
-  broke the named designs). Next lever: stricter evidence per key (A/B running).
+- Reached with long wires in the database (M9) and stricter evidence per key (5 uses at 3+ positions) for
+  long-wire hops, corner turns and C4 taps.
 - Also open: freeze the learned corrections so builds are reproducible; designs of 30-60 LEs; the correction loop can
   overwrite a verified correction with a refusal learnt with another route.
 

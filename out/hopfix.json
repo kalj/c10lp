@@ -2253,5 +2253,52 @@
  "C4_X4_Y9_N0_I23->C4_X4_Y7_N0_I23": {
   "refused": true,
   "evidence": "RCF error in the rd1057 cross-check"
+ },
+ "R24_X3_Y5_N0_I0->R4_X14_Y5_N0_I5": {
+  "cells": [
+   [
+    785,
+    100,
+    6
+   ]
+  ],
+  "dropped": [
+   [
+    820,
+    65,
+    6
+   ]
+  ],
+  "evidence": "rd1140 cross-check: all honoured"
+ },
+ "C4_X5_Y3_N0_I17->LOCAL_INTERCONNECT_X6_Y5_N0_I29": {
+  "refused": true,
+  "evidence": "RCF error in the rd1144 cross-check"
+ },
+ "C4_X6_Y8_N0_I22->C4_X6_Y6_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd1154 cross-check"
+ },
+ "C4_X4_Y3_N0_I12->LOCAL_INTERCONNECT_X4_Y5_N0_I10": {
+  "cells": [
+   [
+    206,
+    80,
+    6
+   ],
+   [
+    204,
+    80,
+    6
+   ]
+  ],
+  "added": [
+   [
+    204,
+    80,
+    6
+   ]
+  ],
+  "evidence": "rd1144 cross-check: all honoured, the partner Quartus sets"
  }
 }
