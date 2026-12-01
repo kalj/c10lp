@@ -113,8 +113,16 @@ def main() -> int:
             print("Quartus check failed (not 21.1.1, or not found; QUARTUS_BIN?):", (q.stdout + q.stderr)[-500:])
             return 1
         print("Quartus check: the empty design matches the recorded 21.1.1 build", flush=True)
+    last = None
     while True:
-        git(queue, "pull", "-q", "--rebase", check=False)
+        pl = git(queue, "pull", "-q", "--rebase", check=False)
+        if pl.returncode:                                # say why (wrong branch, credentials), once per new error
+            err = (pl.stdout + pl.stderr).strip()
+            if err != last:
+                print(f"{time.strftime('%H:%M:%S')} git pull failed in {queue}: {err[-400:]}", flush=True)
+            last = err
+        else:
+            last = None
         tdir = os.path.join(queue, "tasks")
         for f in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
             if not f.endswith(".json"):
@@ -126,6 +134,9 @@ def main() -> int:
                 print(f"{time.strftime('%H:%M:%S')} done {t['id']}", flush=True)
         if "--once" in sys.argv:
             return 0
+        if not os.path.isdir(tdir) and last is None:
+            print(f"{time.strftime('%H:%M:%S')} no tasks/ in {queue} yet (branch: "
+                  f"{git(queue, 'branch', '--show-current', check=False).stdout.strip()})", flush=True)
         time.sleep(poll)
 
 
