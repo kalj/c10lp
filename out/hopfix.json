@@ -2804,5 +2804,49 @@
    ]
   ],
   "evidence": "rd1731 cross-check: all honoured, the partner Quartus sets"
+ },
+ "R4_X13_Y5_N0_I14->R24_X17_Y5_N0_I0": {
+  "cells": [
+   [
+    885,
+    61,
+    6
+   ],
+   [
+    888,
+    94,
+    6
+   ]
+  ],
+  "added": [
+   [
+    888,
+    94,
+    6
+   ]
+  ],
+  "evidence": "mul cross-check: all honoured, the R24 enable Quartus sets"
+ },
+ "C16_X15_Y16_N0_I0->R24_X16_Y23_N0_I0": {
+  "cells": [
+   [
+    850,
+    83,
+    1
+   ],
+   [
+    853,
+    96,
+    1
+   ]
+  ],
+  "added": [
+   [
+    853,
+    96,
+    1
+   ]
+  ],
+  "evidence": "mul cross-check: all honoured, the R24 enable Quartus sets"
  }
 }
