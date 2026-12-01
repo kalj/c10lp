@@ -2077,3 +2077,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 05:00 M10 port mux: ports 2, 5 (, 8, ...) of each operand are a second bank (enable frame 0, rows shared with
   a neighbour); with the always-set cells removed **all 16 used ports resolved, 303 pairs right in every build, 0
   wrong** (202 lines not yet resolved).
+- 05:01 M10 learners from the 999 mulx: builds: **taps into the multiplier's lines** (dsptaps.py, per column /
+  row phase / line / source, lines by lift): held out 1,590 right, 5 wrong, 1,538 unknown; **output selects**
+  DSP_BUFFER k -> R4 / C4 (dspdrv.py, lift over the column and its LAB neighbours): held out 707 right, 0 wrong, 89
+  unknown. Next: the multiplier's fixed cells, the database tile, npnr2asm / ycheck, a board design.
