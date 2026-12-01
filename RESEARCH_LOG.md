@@ -2141,3 +2141,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   never contradicted): c4sel 2,244 / 2,262, table 872 / 1,262, corner 588 / 782, c4drv 578 / 732, long 223 / 233.
   certify.py on that (re-graded without the designs' own corrections): 27/60 small, 1/30 bigger certified; all 7
   wrong designs refused, but rd1622's wrong hop (a long-wire key at the bottom edge) was key-backed.
+- 09:54 mul re-learnt (exact again, 2 cells) and **board PASS 16/16** with the new route
+  (out/multest_20261201_095351.json; the approved multiplier class). New: flow/regress.py / make regress, every
+  board-tested example through make design's full check plus certify's verdict, after table changes.
