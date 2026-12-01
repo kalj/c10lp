@@ -64,7 +64,7 @@ def work(names):
             if not ok and len(e["bad_in"]) < 3:
                 e["bad_in"].append(name)
             # per table key (the evidence that generalises across positions): uses, positions, contradictions
-            kk = f"{re.sub(r'[0-9]+$', '', str(tag))}#{wk}"
+            kk = f"{re.sub(r'[0-9]+$', '', str(tag).replace('+shift', ''))}#{wk}"    # as certify.keytag
             ke = keys.setdefault(kk, {"ok": 0, "bad": 0, "ok_alone": 0, "pos": set(), "bad_pos": set()})
             ke["ok" if ok else "bad"] += 1
             ke["ok_alone"] += ok and alone

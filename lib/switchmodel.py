@@ -414,21 +414,24 @@ class Model:
                 b = self._long(u, v)                     # M9: only where nothing else prices the hop (not a refused one)
                 if b:
                     self._w, self._wk = "long", self._lk
-            if b and v.startswith("R4_X13_") and not f"{u}->{v}" in (self._fix or {}):
-                # an R4 starting in the M9K column X13 (driven from X12): its driver cells 4 frames later too (mul at
-                # X18Y6: our X12 + 16 / + 18, Quartus's + 20 / + 22, same rows, 3 hops)
-                f12 = R._col_frame(12)
-                b2 = [(f + 4, p, pl) if f12 + 13 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
-                self._w = f"{self._w}+shift" if b2 != b else self._w
-                b = b2
-            if b and v.startswith("C4_") and not f"{u}->{v}" in (self._fix or {}):
-                # a C4 driven from LAB column X12 (frames +19..+22 of the driver LAB elsewhere): X12 is followed by the
-                # clock-spine and M9K frames, and its C4 driver frames sit 4 later (rom2 at M9K X13_Y17: our cells at
-                # X12 + 19..21, Quartus's at + 23..25, same rows, 5 C4s)
-                f12 = R._col_frame(12)
-                b2 = [(f + 4, p, pl) if f12 + 19 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
-                self._w = f"{self._w}+shift" if b2 != b else self._w
-                b = b2
+            # LAB columns followed by clock-spine frames (X12 before the M9K column X13, X29 before X30): their R4 / C4
+            # driver cells sit 4 frames later than elsewhere
+            for xc in (12, 29):
+                if (b and v.startswith(f"R4_X{xc + 1}_") and not f"{u}->{v}" in (self._fix or {})
+                        and (xc == 12 or u.startswith("LE_BUFFER"))):   # X29: drivers only (R4 -> R4 into X30 isn't)
+                    # an R4 starting in the next column, driven from xc (mul at X18Y6: our X12 + 16 / + 18, Quartus's
+                    # + 20 / + 22, 3 hops; X29: all 50 corpus uses of right-going drivers, 2026-12-01)
+                    fx = R._col_frame(xc)
+                    b2 = [(f + 4, p, pl) if fx + 13 <= f <= fx + 22 else (f, p, pl) for f, p, pl in b]
+                    self._w = f"{self._w}+shift" if b2 != b else self._w
+                    b = b2
+                if b and v.startswith("C4_") and not f"{u}->{v}" in (self._fix or {}):
+                    # a C4 driven from xc (frames +19..+22 of the driver LAB elsewhere; rom2 at M9K X13_Y17: our cells
+                    # at X12 + 19..21, Quartus's at + 23..25, 5 C4s; X29: 95 of the corpus's 111 C4-driver misses)
+                    fx = R._col_frame(xc)
+                    b2 = [(f + 4, p, pl) if fx + 19 <= f <= fx + 22 else (f, p, pl) for f, p, pl in b]
+                    self._w = f"{self._w}+shift" if b2 != b else self._w
+                    b = b2
             self._memo[k] = b
             self.why[(u, v)] = self._w if b is not None else None
             self.whykey[(u, v)] = (self._wk or f"{u}->{v}") if b is not None else None

@@ -92,6 +92,12 @@ def record_keys(top: str, wrong: list | None = None) -> None:
 RULES = ("r4r4", "r4drv", "lfb")                     # die-wide rules: legality is part of the rule (0 contradictions)
 
 
+def keytag(tag) -> str:
+    """The source name a key's evidence is pooled under: without the instance count, and without "+shift" (the column
+    frame shift before the clock spine is its own rule, 0 contradictions in the corpus since 2026-12-01)."""
+    return re.sub(r"[0-9]+$", "", str(tag).replace("+shift", ""))
+
+
 def legal(u: str, v: str) -> bool:
     """The switch exists here: its legality key (mapping/legality.py, out/legality.json) was seen legal in Quartus's
     routes and never refused (rd1824: a key-backed C4 -> C4 hop Quartus refused)."""
@@ -114,13 +120,13 @@ def backed(u: str, v: str, tag, key) -> str | None:
     """Why the hop is backed by the corpus ("key", "hop"), or None."""
     if tag is None:
         return None
-    if str(tag) not in RULES and not legal(u, v):
+    if str(tag).replace("+shift", "") not in RULES and not legal(u, v):
         return None
     ev = evidence()
     h = ev["hops"].get(f"{u}->{v}")
     if h and h["bad"]:
         return None                                  # contradicted at this very position
-    k = key_evidence(f"{re.sub(r'[0-9]+$', '', str(tag))}#{key}")
+    k = key_evidence(f"{keytag(tag)}#{key}")
     if not k["bad"] and k["ok"] >= KEY_USES and k["pos"] >= KEY_POS and k["ok_alone"] >= 1:
         return "key"
     if h and h["ok_alone"] >= 1 and str(tag).startswith(("solve", "fix")):
@@ -201,7 +207,7 @@ def grade(top: str, m: S.Model | None = None) -> dict:
         if any(x.startswith(BLOCKS) for x in (u, v)):
             tag, why = f"block:{tag}", None
         cells[(u, v)] = b
-        keys[(u, v)] = f"{re.sub(r'[0-9]+$', '', str(m.why.get((u, v))))}#{m.whykey.get((u, v))}" if b else None
+        keys[(u, v)] = f"{keytag(m.why.get((u, v)))}#{m.whykey.get((u, v))}" if b else None
         if why:
             tag = f"{why}:{tag}"
         elif verified(led, u, v, b):

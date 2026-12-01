@@ -2144,3 +2144,12 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 09:54 mul re-learnt (exact again, 2 cells) and **board PASS 16/16** with the new route
   (out/multest_20261201_095351.json; the approved multiplier class). New: flow/regress.py / make regress, every
   board-tested example through make design's full check plus certify's verdict, after table changes.
+- 11:09 Goal C (reliable without Quartus) added to STATUS with criteria C1-C6 (user asked for a concrete
+  goal). rd1824 (fresh bigger run rd1800-1859, 60/60 exact, 25 certified): a **false certificate**: a key-backed
+  C4 -> C4 hop (span 2) Quartus refused. New mapping/legality.py: switch legality per kind pair, the coarsest key
+  separating hops seen in Quartus's routes from refused ones (C4 -> C4 span 2: (index, index, Y mod 4), 15 legal vs
+  15 refused, no overlap); certify.py requires it (rd1824's hop: not in the legal set). Model fix from the corpus
+  contradictions: LAB column X29 (before the clock spine at X30) has its R4 / C4 driver cells 4 frames later, as X12
+  does (R4 right drivers: 50/50 corpus uses wrong at X29, 0 elsewhere); applied to drivers only (R4 -> R4 into X30
+  isn't shifted: 266 contradictions when it was). Corpus contradictions: r4drv_right 50 -> 0, c4drv 111 -> 16,
+  corner 69 -> 18, r4r4 0. Re-grade: small 44/60, bigger 4/51 and 3/30 certified, the 7 wrong designs refused.
