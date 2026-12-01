@@ -334,8 +334,8 @@ def main() -> int:
             # frozen entries: a correction already in the table is never replaced by one of the other kind (cells vs
             # refused: the loop once overwrote a proved cell correction with a refusal learnt on another route); the
             # clash goes to hopfix_conflicts.json for review, and a design that needs it stays not exact
-            cf = os.path.join(OUT, "hopfix_conflicts.json")
-            conf = json.load(open(cf)) if os.path.exists(cf) else {}
+            cfp = os.path.join(OUT, "hopfix_conflicts.json")
+            conf = json.load(open(cfp)) if os.path.exists(cfp) else {}
             for k, v in merged.items():
                 old = fix.get(k)
                 if isinstance(old, dict) and isinstance(v, dict) and bool(old.get("refused")) != bool(v.get("refused")):
@@ -343,7 +343,7 @@ def main() -> int:
                     continue
                 fix[k] = v
             if conf:
-                json.dump(conf, open(cf, "w"), indent=1)
+                json.dump(conf, open(cfp, "w"), indent=1)
             json.dump(fix, open(fp, "w"), indent=1)
             run([sys.executable, "mapping/iopaths.py"])
             run(["nextpnr/build_chipdb.sh"])

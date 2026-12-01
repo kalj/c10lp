@@ -3,17 +3,18 @@
 """Certify or refuse a routed design without Quartus: is every hop priced from strong evidence?
 
 Every hop of our route (out/ypnr_TOP.rcf) is priced by lib/switchmodel.py, which records the source (Model.why):
-  strong  fix (a correction proved by a Quartus cross-check), solveN (the exact per-position solve, N builds), r4r4,
-          r4drv, r4drv_right, lfb, neighbour (die-wide rules), c4drv, c4sel, corner (learnt key tables with strict
-          evidence), tableN with N >= TABLE_MIN or 99 (oracle-measured)
+  strong  solveN (the exact per-position solve, N builds), r4r4, r4drv, r4drv_right, lfb, neighbour (die-wide
+          rules), c4drv, c4sel, corner (learnt key tables with strict evidence), tableN with N >= TABLE_MIN
+  not on their own (wrong in the 30 bigger designs rd1600-1629, 2026-12-01): fix (a cross-check's correction: another
+          design proved other cells for the same hop) and oracle / table99 (measured entries)
   weak    long (the long-wire fallback), ...+shift (an ad-hoc frame shift), tableN with a small N, an unpriced
           routing hop, and hops into or out of an M9K or a multiplier (their taps are graded separately; not yet)
 Hops priced by other code are not graded here: the clock tree (GLOBAL_CLK ... BLK_CLK_BUF) and LAB control
 (LOCAL_INTERCONNECT -> LAB_CONTROL_MUX) are die-wide rules; an I/O block's input mux (the D5 output path) comes from
 the pin path library.
   plus: a hop of the pin path library (Quartus's own corpus routes, exact cells), and a hop in the ledger of verified
-  hops (out/verified_hops.json: this node pair with these cells was in a design exact against Quartus's forced build,
-  in 2 designs, or in 1 where no other hop of that design shares a cell with it, which could hide an error)
+  hops (out/verified_hops.json: this node pair with these cells was in a design exact against Quartus's forced build
+  where no other hop of that design shared a cell with it, which could hide an error)
 A design is certified when no hop is weak.  The claim to test: a certified design is exact against Quartus's forced
 build.  Exit 0 if certified.
 
@@ -33,7 +34,7 @@ import rcfforce as F  # noqa: E402
 import switchmodel as S  # noqa: E402
 
 TABLE_MIN = 5
-STRONG = {"fix", "r4r4", "r4drv", "r4drv_right", "lfb", "neighbour", "c4drv", "c4sel", "corner"}
+STRONG = {"r4r4", "r4drv", "r4drv_right", "lfb", "neighbour", "c4drv", "c4sel", "corner"}
 OTHER = {("GLOBAL_CLK_H", "GLOBAL_CLK_V"), ("GLOBAL_CLK_V", "SCLK_TO_ROWCLK_BUF"), ("SCLK_TO_ROWCLK_BUF", "LAB_CLK"),
          ("LAB_CLK", "BLK_CLK_BUF"), ("LOCAL_INTERCONNECT", "LAB_CONTROL_MUX")}
 BLOCKS = ("DSP_BUFFER", "M4K_BUFFER", "BLOCK_INPUT_MUX", "DSP_", "M9K")
@@ -48,8 +49,8 @@ def strong(tag: str | None) -> bool:
         return False
     if tag in STRONG or tag.startswith("solve"):
         return True
-    m = re.fullmatch(r"table(\d+)", tag)
-    return bool(m) and int(m[1]) >= TABLE_MIN
+    m = re.fullmatch(r"table(\d+)", tag)                # 99: oracle-measured, wrong in 3 of 30 bigger designs
+    return bool(m) and TABLE_MIN <= int(m[1]) < 99
 
 
 LEDGER = os.path.join(HERE, "out", "verified_hops.json")
@@ -58,7 +59,9 @@ LEDGER = os.path.join(HERE, "out", "verified_hops.json")
 def verified(led: dict, u: str, v: str, cells) -> bool:
     e = led.get(f"{u}->{v}")
     return bool(e and cells is not None and sorted(map(list, cells)) == e["cells"]
-                and (len(e["designs"]) >= 2 or e.get("alone")))
+                and e.get("alone") and not e.get("conflict"))
+    # "alone" required (in some exact design no other hop shared a cell with it): two designs aren't enough; rd1608's
+    # R4 -> C4 turn was verified in 3 designs, each with the C4's continuation setting 2 of its cells, and wrong alone
 
 
 def record(top: str, path: str = LEDGER) -> int:
