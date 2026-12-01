@@ -360,6 +360,39 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     return 0
 
 
+def next_targets(n: int = 8, want: int = 3) -> list:
+    """Goal C per class: the next n target LABs, from the position classes (muxanalyse.pclass) with the fewest
+    measured positions so far, spread over the die (interior LABs, X 3..38, Y 3..26, not special columns or rows)."""
+    import muxanalyse as MA
+    anc = {(x, y) for (x, y), _f, _l in B.labs()}
+    res = json.load(open(RES)) if os.path.exists(RES) else {}
+    have = collections.defaultdict(set)
+    for e in res.values():
+        for en in e.get("entries", []):
+            have[MA.pclass(en[3], en[4])].add((en[3], en[4]))
+    pool = collections.defaultdict(list)
+    for (x, y) in sorted(anc):
+        if 3 <= x <= 38 and 3 <= y <= 26 and x not in MA.SPECIAL_X and y not in MA.SPECIAL_Y:
+            pool[MA.pclass(x, y)].append((x, y))
+    out = []
+    for c in sorted(pool, key=lambda c_: (len(have[c_]), c_)):
+        if len(have[c]) >= want:
+            continue
+        # the candidate farthest from this class's measured positions (spread over the die)
+        # not near another target of this run (a LAB's own LE cells and drivers reach into its neighbours' areas)
+        cands = [p_ for p_ in pool[c] if p_ not in have[c] and (12, 12) != p_
+                 and all(abs(p_[0] - q[0]) >= 2 or abs(p_[1] - q[1]) >= 2 for q in out)]
+        if not cands:
+            continue
+        # farthest from this class's measured positions; ties: spread from the die centre outwards
+        best = max(cands, key=lambda p_: (min([abs(p_[0] - q[0]) + abs(p_[1] - q[1]) for q in have[c]] or [99]),
+                                          -abs(p_[0] - 20) - abs(p_[1] - 14)))
+        out.append(best)
+        if len(out) >= n:
+            break
+    return out
+
+
 def main() -> int:
     a = sys.argv[1:]
     if not a:
@@ -367,6 +400,16 @@ def main() -> int:
     maxp = int(a[a.index("--max") + 1]) if "--max" in a else 1000
     workers = int(a[a.index("--workers") + 1]) if "--workers" in a else 5
     a = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
+    if a[0] == "campaign":                              # campaign [--rounds R]: next targets by class, run, analyse
+        rounds = int(sys.argv[sys.argv.index("--rounds") + 1]) if "--rounds" in sys.argv else 3
+        mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 200
+        tg = next_targets()
+        print("targets:", tg, flush=True)
+        for _r in range(rounds):
+            run2(tg, (12, 12), workers, mb)
+            subprocess_run = __import__("subprocess").run
+            subprocess_run([sys.executable, os.path.join(HERE, "mapping", "muxanalyse.py")])
+        return 0
     if a[0] == "run2":                                  # run2 TREEX,TREEY T1X,T1Y ... [--bases N]
         mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 10 ** 6
         return run2([tuple(map(int, t.split(","))) for t in a[2:]], tuple(map(int, a[1].split(","))), workers, mb)

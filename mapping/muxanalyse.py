@@ -23,6 +23,22 @@ import lutpos  # noqa: E402
 import switchmodel as S  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+# position classes (goal C, accepted per class): column class X mod 8, row phase Y mod 4; special columns (beside the
+# M9K columns X13 / X25, the multiplier columns X18 / X34, and X12 / X29 before the clock spine) and the edges are
+# classes of their own
+SPECIAL_X = {1, 2, 12, 14, 17, 19, 24, 26, 29, 33, 35, 39, 40}
+SPECIAL_Y = {1, 2, 27, 28}
+
+
+def pclass(x: int, y: int) -> str:
+    return f"{'X%d' % x if x in SPECIAL_X else 'x%d' % (x % 8)}{'Y%d' % y if y in SPECIAL_Y else 'y%d' % (y % 4)}"
+
+
+def relkey(w: str, L: str) -> str:
+    """(wire kind, index, dx, dy) relative to the target LAB, and the line: the code's name within a class."""
+    tx, ty = int(L.split("_X")[1].split("_")[0]), int(L.split("_Y")[1].split("_")[0])
+    return (f"{w.split('_X')[0]}|{int(w.rsplit('_I', 1)[1])}|{int(w.split('_X')[1].split('_')[0]) - tx}|"
+            f"{int(w.split('_Y')[1].split('_')[0]) - ty}|{int(L.rsplit('_I', 1)[1])}")
 
 
 def main() -> int:
@@ -142,6 +158,29 @@ def main() -> int:
             continue
         acc[h] = {"cells": [list(c) for c in cells], "n": len(ms)}
     json.dump(acc, open(os.path.join(OUT, "measured_sel.json"), "w"), separators=(",", ":"))
+    # per class: a code measured identically at >= 3 distinct positions of the class (at least one with nothing
+    # subtracted), every other measurement of that key in the class a superset (a stray pair)
+    bycls = collections.defaultdict(list)                # (relkey, class) -> [(code, position hop, clean)]
+    for h, ms in absm.items():
+        w, L = h.split("->")
+        tx, ty = int(L.split("_X")[1].split("_")[0]), int(L.split("_Y")[1].split("_")[0])
+        for c, _s, clean in ms:
+            bycls[f"{relkey(w, L)}|{pclass(tx, ty)}"].append((tuple(map(tuple, c)), h, clean))
+    cacc, crej = {}, collections.Counter()
+    for k, ms in bycls.items():
+        ok = None
+        for c, _n in collections.Counter(c for c, _h, _cl in ms).most_common():
+            pos = {h for c2, h, _cl in ms if c2 == c}
+            if (len(pos) >= 3 and any(cl for c2, _h, cl in ms if c2 == c)
+                    and all(set(c) <= set(c2) for c2, _h, _cl in ms)):
+                ok = (c, sorted(pos))
+                break
+        if ok:
+            cacc[k] = {"code": [list(x) for x in ok[0]], "positions": ok[1]}
+        else:
+            crej["fewer than 3 positions" if len({h for _c, h, _cl in ms}) < 3 else "disagreement"] += 1
+    json.dump(cacc, open(os.path.join(OUT, "measured_class.json"), "w"), separators=(",", ":"))
+    print(f"class table: {len(cacc)} codes accepted for their class, not yet: {dict(crej)} -> out/measured_class.json")
     print(f"strict table: {len(acc)} hops accepted at their position, not yet: {dict(rej)} -> out/measured_sel.json")
     return 0
 
