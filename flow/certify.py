@@ -8,7 +8,8 @@ Every hop of our route (out/ypnr_TOP.rcf) is priced by lib/switchmodel.py, which
             positions, >= 5 times, at least once with no other hop sharing its cells, and never contradicted;
   hop       an absolute entry (an exact per-position solve, a correction) confirmed alone at this very position;
   verified  the ledger (out/verified_hops.json): this hop with these cells, alone, in a design exact against Quartus;
-and never contradicted at this position in the corpus (out/corpus_hops.json).  Not graded here: the clock tree, LAB
+and never contradicted at this position in the corpus (out/corpus_hops.json); and, except for the die-wide rules, its
+switch is legal here: its legality key (mapping/legality.py) seen legal in Quartus's routes, never refused.  Not graded here: the clock tree, LAB
 control (die-wide rules), the pin path library's hops (Quartus's own corpus routes).  Hops into or out of an M9K or
 a multiplier are weak for now (their taps aren't scored yet).
 A design is certified when no hop is weak.  The claim to test: a certified design is exact against Quartus's forced
@@ -88,9 +89,32 @@ def record_keys(top: str, wrong: list | None = None) -> None:
     json.dump(d, open(DKEYS, "w"), separators=(",", ":"))
 
 
+RULES = ("r4r4", "r4drv", "lfb")                     # die-wide rules: legality is part of the rule (0 contradictions)
+
+
+def legal(u: str, v: str) -> bool:
+    """The switch exists here: its legality key (mapping/legality.py, out/legality.json) was seen legal in Quartus's
+    routes and never refused (rd1824: a key-backed C4 -> C4 hop Quartus refused)."""
+    import json
+    ev = evidence()
+    if "legal" not in ev:
+        p = os.path.join(HERE, "out", "legality.json")
+        ev["legal"] = {k: (e["key"], set(e["legal"]), set(e["refused"]))
+                       for k, e in (json.load(open(p)).items() if os.path.exists(p) else [])}
+    import legality as LG
+    kp, _a, _b = LG.kindpair(u, v)
+    if kp not in ev["legal"]:
+        return True                                  # kinds outside the routing fabric (pads, clock, LE inputs)
+    name, ok, bad = ev["legal"][kp]
+    k = LG.keyof(name, u, v)
+    return k in ok and k not in bad
+
+
 def backed(u: str, v: str, tag, key) -> str | None:
     """Why the hop is backed by the corpus ("key", "hop"), or None."""
     if tag is None:
+        return None
+    if str(tag) not in RULES and not legal(u, v):
         return None
     ev = evidence()
     h = ev["hops"].get(f"{u}->{v}")
