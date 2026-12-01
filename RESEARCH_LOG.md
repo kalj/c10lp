@@ -2101,3 +2101,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   The first embedded multiplier configured by our assembler on silicon.
 - 07:03 make design V=examples/mul.v TOP=mul: "all checks PASS, safe to load" (after making the ROM fallback settings
   apply to ROM designs only: the multiply had taken the ROM path and routed differently).
+- 07:16 **How other open toolchains handle the baseline** (their sources read): Trellis (ECP5) ships per-device
+  base configs (misc/basecfgs/empty_*.config, ~180 entries, incl. "unknown:" bits) that nextpnr applies before its own
+  config; prjxray (7-series) zero-fills frames and adds a per-part required_features.fasm from its database; Apicula
+  (Gowin) starts from zeros plus a chip-db "const" table of always-set fuses and pip "default" fuses, parsed from the
+  vendor's data files; Mistral (Cyclone V) has clear() to "all defaults" from its database; IceStorm (iCE40) starts
+  from all zeros. None runs the vendor tool per installation; all ship derived default data. Relevant to M7 option (b).
