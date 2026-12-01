@@ -71,6 +71,28 @@ def typ(u: str, v: str):
     return k, (pv[1], pv[2]), (-30, 30)
 
 
+def _hopsolve() -> dict:
+    """The exact per-position solves: the full out/hopsolve.json where the corpus was solved here, else the extract the
+    flow needs (out/hopsolve_flow.json, shipped; switchmodel.py --export-hopsolve rewrites it)."""
+    full = os.path.join(OUT, "hopsolve.json")
+    return json.load(open(full if os.path.exists(full) else os.path.join(OUT, "hopsolve_flow.json")))
+
+
+def export_hopsolve() -> int:
+    """Write out/hopsolve_flow.json: the entries the four exact lookups of Model._bits can use."""
+    keep = {}
+    for k, v in json.load(open(os.path.join(OUT, "hopsolve.json"))).items():
+        w = k.split("->")[1]
+        if not (v[0] >= 2 and len(v[2]) <= MAX_EXACT):
+            continue
+        if (("LOCAL_INTERCONNECT_X" in w and "_Y0_" in w and v[2]) or (("C16_" in k or "R24_" in k) and v[2])
+                or (k.startswith(("IO_DATAIN", "IOIBUF")) and (v[2] or (k.startswith("IOIBUF") and "->IO_DATAIN" in k)))
+                or (re.search(r"C4_X\d+_Y[01]_", k) and v[2])):
+            keep[k] = v
+    json.dump(keep, open(os.path.join(OUT, "hopsolve_flow.json"), "w"), separators=(",", ":"))
+    return len(keep)
+
+
 def anchor(ax, ay):
     f0, l0 = R._col_frame(ax), R._row_index(ay)
     return (f0, l0) if f0 is not None and l0 is not None else None
@@ -451,7 +473,7 @@ class Model:
         if pv0 and pv0[2] == 0 and pv0[0] == "LOCAL_INTERCONNECT":
             # a line of an I/O block in row 0 (D5's on the Vidor): fixed positions, so the exact per-position solve
             if self._exact_io is None:
-                self._exact_io = {k: v for k, v in json.load(open(os.path.join(OUT, "hopsolve.json"))).items()
+                self._exact_io = {k: v for k, v in _hopsolve().items()
                                   if "LOCAL_INTERCONNECT_X" in k.split("->")[1] and "_Y0_" in k.split("->")[1]
                                   and v[0] >= 2 and v[2] and len(v[2]) <= MAX_EXACT}
             e = self._exact_io.get(f"{u}->{v}")
@@ -488,7 +510,7 @@ class Model:
             # long wires: on the Vidor's input paths they start next to the fixed pads, so the same hops recur at the
             # same positions; use the exact per-position solve (hopsolve.json) where one exists
             if self._exact_long is None:
-                self._exact_long = {k: v for k, v in json.load(open(os.path.join(OUT, "hopsolve.json"))).items()
+                self._exact_long = {k: v for k, v in _hopsolve().items()
                                     if ("C16_" in k or "R24_" in k) and v[0] >= 2 and v[2] and len(v[2]) <= MAX_EXACT}
             e = self._exact_long.get(f"{u}->{v}")
             if e:
@@ -500,7 +522,7 @@ class Model:
             if self._exact is None:
                 # an IOIBUF -> IO_DATAIN solve with no bits is the default selection, already in the all-zero baseline
                 # (which configures D1..D4 as inputs): priced, nothing to set (pad X1Y0, pin N3)
-                self._exact = {k: v for k, v in json.load(open(os.path.join(OUT, "hopsolve.json"))).items()
+                self._exact = {k: v for k, v in _hopsolve().items()
                                if k.startswith(("IO_DATAIN", "IOIBUF")) and v[0] >= 2 and len(v[2]) <= MAX_EXACT
                                and (v[2] or (k.startswith("IOIBUF") and "->IO_DATAIN" in k))}
             e = self._exact.get(f"{u}->{v}")
@@ -583,7 +605,7 @@ class Model:
             if any(p_ and p_[0] == "C4" and p_[2] < 2 for p_ in (parse(u), parse(v))):
                 # the bottom edge's C4s, numbered differently from mid-die: else the exact per-position solve
                 if self._exact_edge is None:
-                    self._exact_edge = {k: v_ for k, v_ in json.load(open(os.path.join(OUT, "hopsolve.json"))).items()
+                    self._exact_edge = {k: v_ for k, v_ in _hopsolve().items()
                                         if re.search(r"C4_X\d+_Y[01]_", k) and v_[0] >= 2 and v_[2]
                                         and len(v_[2]) <= MAX_EXACT}
                 x = self._exact_edge.get(f"{u}->{v}")
@@ -673,6 +695,8 @@ def main() -> int:
         print(f"{len(t)} switch types (with column class):", dict(kinds))
     elif cmd == "check":
         check(sys.argv[2])
+    elif cmd == "--export-hopsolve":
+        print(f"{export_hopsolve()} entries -> out/hopsolve_flow.json")
     else:
         print(__doc__)
     return 0
