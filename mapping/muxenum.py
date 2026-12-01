@@ -195,6 +195,112 @@ def run(sx: int, sy: int, targets: list, maxp: int, workers: int) -> int:
     return 0
 
 
+def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set):
+    """Per target: candidate wires w (corpus inputs of its LAB lines, translated; some line legal here), each with a
+    source buffer that drives w directly (a corpus driver pattern LE_BUFFER b -> w, legal at that source position).
+    Returns {target: [(w, source LAB, buffer index)]}."""
+    H = json.load(open(os.path.join(OUT, "corpus_hops.json")))
+    drv = collections.defaultdict(set)                   # (wire kind, index) -> {(buffer, dx, dy)}
+    for h, e in H.items():
+        a, b = (parse(x) for x in h.split("->"))
+        if a and b and not e["bad"] and a[0] == "LE_BUFFER" and b[0] in ("R4", "C4"):
+            drv[(b[0], b[3])].add((a[3], b[1] - a[1], b[2] - a[2]))
+    _adj, rel = legal_graph()
+    out = {}
+    tset = {tuple(t) for t in targets} | {tuple(tree)}
+    for tx, ty in targets:
+        ws = {}
+        for kind, idx, dx, dy, line in sorted(rel):
+            if kind not in ("R4", "C4"):
+                continue
+            w = f"{kind}_X{tx + dx}_Y{ty + dy}_N0_I{idx}"
+            if w in ws or not legal_here(lg, w, f"LOCAL_INTERCONNECT_X{tx}_Y{ty}_N0_I{line}"):
+                continue
+            pw = parse(w)
+            for b, ddx, ddy in sorted(drv.get((kind, idx), ())):
+                sx, sy = pw[1] - ddx, pw[2] - ddy
+                if ((sx, sy) in anc and (sx, sy) not in tset and (sx, sy) not in ((tx - 1, ty), (tx + 1, ty))
+                        and legal_here(lg, f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}", w)):
+                    # not beside the target in its row: that LAB's driver cells fall in the target's select frames
+                    ws[w] = (sx, sy, b)
+                    break
+        out[(tx, ty)] = [(w, *v) for w, v in ws.items() if not any(k.startswith(w + "->") for k in done)]
+    return out
+
+
+def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
+    """Each base: up to 8 (target, wire) pairs, each source LE driving its wire directly; probes: every line 0..37."""
+    lg = json.load(open(os.path.join(OUT, "legality.json")))
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
+    res = json.load(open(RES)) if os.path.exists(RES) else {}
+    done = {k for e in res.values() for k in e.get("probes", {})}
+    cand = plan(targets, tree, lg, anc, done)
+    print({t: len(v) for t, v in cand.items()}, flush=True)
+    bases = []
+    for k in range(max((len(v) for v in cand.values()), default=0)):
+        ent, slots = [], collections.defaultdict(set)
+        for t in targets:
+            if k < len(cand[tuple(t)]):
+                w, sx, sy, b = cand[tuple(t)][k]
+                n = b - b % 2
+                if n in slots[(sx, sy)]:
+                    continue                             # slot taken in this base (rare): a later base
+                slots[(sx, sy)].add(n)
+                ent.append((sx, sy, n, t[0], t[1], w, b))
+        if ent:
+            bases.append(ent)
+    bases = bases[:maxbases]
+    print(f"{len(bases)} bases, up to {sum(len(e) for e in bases)} wires x 38 lines", flush=True)
+
+    def work(ent):
+        spec = "-".join(f"{sx}_{sy}_{n}_{tx}_{ty}" for sx, sy, n, tx, ty, _w, _b in ent)
+        dslot = 14 * (bases.index(ent) % 2)            # the target LE alternates N0 / N14: its own cells move, the
+        job = xdev.Job("c10_016", f"mprobe:{spec}:{dslot}", (tree[0], tree[1], 0), "vidor")   # selects don't
+        try:
+            pr = F.Project(job, ROOT)
+        except (SystemExit, Exception) as e_:            # noqa: BLE001
+            return job.name, {"error": str(e_)[:200]}
+        paths = {s: [F.node_name(r) for r in p] for s, p in F.nets(pr.base_rcf).items()}
+        sig = {}
+        for s, p in paths.items():
+            if p and p[0].startswith("LE_BUFFER") and p[-1].startswith("LOCAL_INTERCONNECT"):
+                pv = parse(p[-1])
+                for e in ent:
+                    if (pv[1], pv[2]) == (e[3], e[4]) and p[0].startswith(f"LE_BUFFER_X{e[0]}_Y{e[1]}_"):
+                        sig[e] = (s, p)
+        rec = {"entries": [list(e) for e in ent], "base": {}, "probes": {}}
+        for e, (s, p) in sig.items():
+            rec["base"][f"{e[3]},{e[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, e[3], e[4], anc)}
+        rec["dslot"] = dslot
+        lines = {e: [ln for ln in range(38) if legal_here(lg, e[5], f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}")]
+                 for e in sig}                           # only lines legal by their legality key (coverage, not
+        for k in range(max((len(v) for v in lines.values()), default=0)):   # correctness, if one is missed)
+            rd = []
+            for e, (s, p) in sig.items():
+                if k >= len(lines[e]):
+                    continue
+                L = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{lines[e][k]}"
+                rd.append((f"{e[5]}->{L}", (s, p, [f"LE_BUFFER_X{e[0]}_Y{e[1]}_N0_I{e[6]}", e[5], L])))
+            fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
+            for (key, pb), (ok, msg) in zip(rd, fits):
+                tx, ty = parse(pb[2][-1])[1:3]
+                rec["probes"][key] = {"honoured": bool(ok), "msg": (msg or "")[:120],
+                                      "cells": area(rbf, zero, tx, ty, anc) if ok and rbf else None}
+        return job.name, rec
+
+    import concurrent.futures as cf
+    t0 = time.time()
+    with cf.ThreadPoolExecutor(workers) as ex:
+        for name, rec in ex.map(work, bases):
+            res[name] = rec
+            json.dump(res, open(RES, "w"), separators=(",", ":"))
+            pr_ = rec.get("probes", {})
+            print(f"{name[:60]}: {len(pr_)} probes, {sum(v['honoured'] for v in pr_.values())} honoured, "
+                  f"{time.time() - t0:.0f} s", flush=True)
+    return 0
+
+
 def main() -> int:
     a = sys.argv[1:]
     if not a:
@@ -202,6 +308,9 @@ def main() -> int:
     maxp = int(a[a.index("--max") + 1]) if "--max" in a else 1000
     workers = int(a[a.index("--workers") + 1]) if "--workers" in a else 5
     a = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
+    if a[0] == "run2":                                  # run2 TREEX,TREEY T1X,T1Y ... [--bases N]
+        mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 10 ** 6
+        return run2([tuple(map(int, t.split(","))) for t in a[2:]], tuple(map(int, a[1].split(","))), workers, mb)
     if a[0] == "run":
         sx, sy = map(int, a[1].split(","))
         return run(sx, sy, [tuple(map(int, t.split(","))) for t in a[2:]], maxp, workers)

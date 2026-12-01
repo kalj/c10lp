@@ -248,9 +248,18 @@ set_location_assignment LCCOMB_X{x}_Y{y}_N{n} -to "le_inst"
 
 
 def mprobe_targets(job: Job) -> list[tuple[int, int]]:
-    """mprobe:T1X_T1Y-T2X_T2Y-...[:SEED]: the target LABs (at most 8)."""
+    """mprobe:T1X_T1Y-T2X_T2Y-...: the target LABs (at most 8), sources in LAB loc; or
+    mprobe:SX_SY_SN_TX_TY-...: each target with its own source LE at LCCOMB_X{SX}_Y{SY}_N{SN}."""
+    return [t[-2:] for t in mprobe_entries(job)]
+
+
+def mprobe_entries(job: Job) -> list[tuple]:
     spec = job.design.split(":")[1]
-    return [tuple(int(v) for v in t.split("_")) for t in spec.split("-")][:8]
+    out = []
+    for i, t in enumerate(spec.split("-")[:8]):
+        v = tuple(int(x) for x in t.split("_"))
+        out.append(v if len(v) == 5 else (job.loc[0], job.loc[1], 2 * i) + v)
+    return out
 
 
 def verilog(job: Job) -> str:
@@ -1024,15 +1033,17 @@ def qsf(job: Job) -> str:
     elif job.design.startswith("mprobe:"):
         x, y, _n = job.loc
         tg = mprobe_targets(job)
-        for i, (tx, ty) in enumerate(tg):
-            L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * i} -to "src{i}"')
-            L.append(f'set_location_assignment LCCOMB_X{tx}_Y{ty}_N0 -to "dst{i}"')
+        own = all(len(t.split("_")) == 5 for t in job.design.split(":")[1].split("-"))
+        for i, (sx_, sy_, sn_, tx, ty) in enumerate(mprobe_entries(job)):
+            L.append(f'set_location_assignment LCCOMB_X{sx_}_Y{sy_}_N{sn_} -to "src{i}"')
+            dn = int(job.design.split(":")[2]) if len(job.design.split(":")) > 2 else 0   # mprobe:SPEC:DSTSLOT
+            L.append(f'set_location_assignment LCCOMB_X{tx}_Y{ty}_N{dn} -to "dst{i}"')
         nt, lv = 0, len(tg)                          # XOR-tree LEs, as verilog() builds them (4 inputs each)
         while lv > 1:
             lv = (lv + 3) // 4
             nt += lv
-        for k in range(nt):
-            L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * (len(tg) + k)} -to "x{k}"')
+        for k in range(nt):                          # the tree in LAB loc (after the sources when they're there too)
+            L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * (k if own else len(tg) + k)} -to "x{k}"')
     elif job.design.startswith(("xr:", "xr3:")):
         _, ns, dx, nd, *dy = job.design.split(":")
         x, y, _n = job.loc
