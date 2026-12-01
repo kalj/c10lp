@@ -52,8 +52,10 @@ def main() -> int:
 
     r = json.load(open(os.path.join(OUT, "muxenum.json")))
     res, codes, ex = collections.Counter(), collections.defaultdict(list), []
+    absm = collections.defaultdict(list)                 # absolute hop -> [(code relative to the LAB, source LAB)]
     for e in r.values():
         ds = e.get("dslot", 0)
+        src_of = {(en[3], en[4]): (en[0], en[1]) for en in e.get("entries", [])}
         per_t = collections.defaultdict(list)
         for k, v in e.get("probes", {}).items():
             if v["honoured"] and v["cells"] is not None:
@@ -85,6 +87,7 @@ def main() -> int:
                 pw = (w.split("_X")[0], int(w.rsplit("_I", 1)[1]), int(w.split("_X")[1].split("_")[0]) - t[0],
                       int(w.split("_Y")[1].split("_")[0]) - t[1])
                 codes[f"{pw}|{int(L.rsplit('_I', 1)[1])}|{t[1] % 4}|{t[0] % 8}"].append(sorted(code))
+                absm[f"{w}->{L}"].append((sorted(code), src_of.get(t)))
     print(dict(res))
     many = {k: v for k, v in codes.items() if len(v) > 1}
     same = sum(1 for v in many.values() if all(x == v[0] for x in v))
@@ -92,6 +95,31 @@ def main() -> int:
     for x in ex:
         print("  ", x)
     json.dump(codes, open(os.path.join(OUT, "muxcodes.json"), "w"), separators=(",", ":"))
+    # the strict table: a code accepted at this very position when >= 2 measurements from different source placements
+    # agree and every other measurement is a superset (a stray pair, never a missing cell)
+    acc, rej = {}, collections.Counter()
+    for h, ms in absm.items():
+        best = collections.Counter(tuple(map(tuple, c)) for c, _s in ms).most_common()
+        ok = None
+        for c, _n in best:
+            srcs = {tuple(s_) for c2, s_ in ms if tuple(map(tuple, c2)) == c and s_}
+            if len(srcs) >= 2 and all(set(c) <= set(map(tuple, c2)) for c2, _s in ms):
+                ok = c
+                break
+        if ok is None:
+            rej["fewer than 2 placements" if len(ms) < 2 or len({tuple(s_) for _c, s_ in ms if s_}) < 2
+                else "disagreement"] += 1
+            continue
+        t = (int(h.split("->")[1].split("_X")[1].split("_")[0]), int(h.split("->")[1].split("_Y")[1].split("_")[0]))
+        f0, l0 = anc[t]
+        import routegraph as G
+        cells = [G.cell_of(f0 + f, l0 + r_) for f, r_ in ok]
+        if None in cells:
+            rej["outside the grid"] += 1
+            continue
+        acc[h] = {"cells": [list(c) for c in cells], "n": len(ms)}
+    json.dump(acc, open(os.path.join(OUT, "measured_sel.json"), "w"), separators=(",", ":"))
+    print(f"strict table: {len(acc)} hops accepted at their position, not yet: {dict(rej)} -> out/measured_sel.json")
     return 0
 
 

@@ -110,12 +110,16 @@ def legal_here(lg: dict, u: str, v: str) -> bool:
     return k in set(e["legal"]) and k not in set(e["refused"])
 
 
-def area(buf: bytes, zero: bytes, tx: int, ty: int, anc: dict) -> list:
-    """Cells set in buf and clear in the zero baseline, in target LAB (tx, ty)'s select area."""
+DRV_F, DRV_R = (-22, 26), (-153, 3)                    # a LAB's driver area (R4 / C4 drivers from its LE buffers)
+
+
+def area(buf: bytes, zero: bytes, tx: int, ty: int, anc: dict, fr=SEL_F, rr=SEL_R) -> list:
+    """Cells set in buf and clear in the zero baseline, in LAB (tx, ty)'s select area (or the given frame / row
+    ranges, relative to its anchor)."""
     f0, l0 = anc[(tx, ty)]
     out = []
-    for df in range(SEL_F[0], SEL_F[1] + 1):
-        for dr in range(SEL_R[0], SEL_R[1] + 1):
+    for df in range(fr[0], fr[1] + 1):
+        for dr in range(rr[0], rr[1] + 1):
             c = G.cell_of(f0 + df, l0 + dr)
             if c is None:
                 continue
@@ -276,7 +280,8 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                         sig[e] = (s, p)
         rec = {"entries": [list(e) for e in ent], "base": {}, "probes": {}}
         for e, (s, p) in sig.items():
-            rec["base"][f"{e[3]},{e[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, e[3], e[4], anc)}
+            rec["base"][f"{e[3]},{e[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, e[3], e[4], anc),
+                                            "src_cells": area(pr.ident_rbf, zero, e[0], e[1], anc, DRV_F, DRV_R)}
         rec["dslot"] = dslot
         # per target: its planned wire and every other candidate wire reachable from the same source buffer in <= 2
         # legal hops, each with its legal lines (several lines per target and base: the base's background is then
@@ -308,8 +313,10 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
             fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
             for (key, pb), (ok, msg) in zip(rd, fits):
                 tx, ty = parse(pb[2][-1])[1:3]
-                rec["probes"][key] = {"honoured": bool(ok), "msg": (msg or "")[:120],
-                                      "cells": area(rbf, zero, tx, ty, anc) if ok and rbf else None}
+                sx_, sy_ = parse(pb[2][0])[1:3]          # the source LAB: its driver area holds this probe's driver
+                rec["probes"][key] = {"honoured": bool(ok), "msg": (msg or "")[:120], "path": pb[2],
+                                      "cells": area(rbf, zero, tx, ty, anc) if ok and rbf else None,
+                                      "src_cells": area(rbf, zero, sx_, sy_, anc, DRV_F, DRV_R) if ok and rbf else None}
         return job.name, rec
 
     import concurrent.futures as cf
