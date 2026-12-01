@@ -17,7 +17,7 @@ ninja -C ../nextpnr/build nextpnr-himbaechel bbasm
 ## Use
 
 ```bash
-make baseline            # once (one Quartus compile of the empty design)
+make baseline            # once: the empty design, generated from models (no Quartus)
 make npnr-blinky         # chip database -> netlist -> nextpnr -> npnr2asm.py -> out/ypnr_blink.rbf
 python3 flow/ycheck.py out/blink.json blink --fresh --timing    # Quartus with nextpnr's placement and routing forced
 ```
