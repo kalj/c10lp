@@ -15,7 +15,10 @@ Vidor 4000), without Quartus. **About 97% there.**
 - **Left for the goal:** **M7** — generate the empty-design baseline from models instead of one Quartus compile
   (94.6% of its core bits today).
 - **After the goal:** multipliers (M10), more pins and clocks (M11), RAM, Cyclone IV E.
-- **Waiting for you:** nothing.
+- **Waiting for you:** may M7 use Intel's published pin-out file for the 10CL016 (public documentation: each pin's
+  bank, VREF / differential pair / clock / configuration function)? The baseline's remaining ~1,380 I/O-tile cells
+  don't follow from which slots are bonded alone; the pins' functions are the likely missing factor. Only derived
+  per-slot attributes would be kept.
 - **Running now:** M7 (the baseline from models).
 
 ## Milestones
