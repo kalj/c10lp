@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 02:22. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 03:13. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -13,10 +13,9 @@ Vidor 4000), without Quartus. **About 97% there.**
 - **How reliable:** 96% of fresh random designs (3-16 registers) are bit-exact against Quartus on the first build
   (115/120; small designs 80/80), none fail to route.
 - **Left for the goal:** **M7** — generate the empty-design baseline from models instead of one Quartus compile
-  (94.6% of its core bits today).
+  (94.8% of its core bits today).
 - **After the goal:** multipliers (M10), more pins and clocks (M11), RAM, Cyclone IV E.
-- **Waiting for you:** the 10CL016 pin-out file (TXT) from Intel's Pin-Out Files page, saved in the repo's `data/` directory
-  (approved 2026-12-01; Intel's site refuses automated downloads).
+- **Waiting for you:** nothing.
 - **Running now:** 1,000 corpus builds in the lower-left corner (bigger designs' first-build errors sit there), then relearn.
 
 ## Milestones
@@ -28,7 +27,7 @@ Vidor 4000), without Quartus. **About 97% there.**
 | M8 M9K ROM in the flow | done 2026-11-30, board 16/16 |
 | M9 long wires (R24, C16) in the database | done 2026-11-30 |
 | M6 first build exact without the correction loop | done 2026-12-01: 115/120 fresh designs (96%) |
-| **M7 baseline from models** | **current: 94.6% of core bits** |
+| **M7 baseline from models** | **current: 94.8% of core bits** |
 | M10 multipliers (DSP) | next after M7 |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
@@ -50,7 +49,7 @@ Vidor 4000), without Quartus. **About 97% there.**
 | Multipliers (DSP) | decoded (data/dsp.json); not in the flow | ~10% |
 | nextpnr integration | uarch, database from our models (~4 min parallel build), `make design` | ~95% |
 | Timing model | from Quartus timing reports; nextpnr 11-16% above Quartus | ~65% |
-| Baseline from models | LAB pattern, M9K / multiplier / spine columns, I/O slot rules | ~50% |
+| Baseline from models | LAB pattern, M9K / multiplier / spine columns, I/O slot and pin-function rules: 94.8% of core bits | ~50% |
 
 ### On the board
 
@@ -92,9 +91,9 @@ gate PASS, periphery identical before loading.
 
 ### M7 in detail
 
-`basegen.py` regenerates 94.6% of the baseline's 25,509 core cells (2 wrong): the LAB pattern, the M9K, multiplier
-and clock-spine columns, and 35 I/O-slot rules. Left: ~1,380 I/O tile cells that slot classes alone don't explain,
-and the periphery frames. Done when it writes a file byte-identical to lo_quartus_0000.rbf and `make design` uses it.
+`basegen.py` regenerates 94.8% of the baseline's 25,509 core cells (2 wrong): the LAB pattern, the M9K, multiplier
+and clock-spine columns, and 116 I/O-slot rules (slot classes from fitter outcomes, pin functions from Intel's pin
+table). Left: ~1,330 I/O tile cells that neither explains, and the periphery frames. Done when it writes a file byte-identical to lo_quartus_0000.rbf and `make design` uses it.
 
 ### Working rules
 
