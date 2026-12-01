@@ -11,10 +11,14 @@ Every hop of our route (out/ypnr_TOP.rcf) is priced by lib/switchmodel.py, which
 Hops priced by other code are not graded here: the clock tree (GLOBAL_CLK ... BLK_CLK_BUF) and LAB control
 (LOCAL_INTERCONNECT -> LAB_CONTROL_MUX) are die-wide rules; an I/O block's input mux (the D5 output path) comes from
 the pin path library.
+  plus: a hop of the pin path library (Quartus's own corpus routes, exact cells), and a hop in the ledger of verified
+  hops (out/verified_hops.json: this node pair with these cells was in a design exact against Quartus's forced build,
+  in 2 designs, or in 1 where no other hop of that design shares a cell with it, which could hide an error)
 A design is certified when no hop is weak.  The claim to test: a certified design is exact against Quartus's forced
 build.  Exit 0 if certified.
 
-  certify.py TOP          (after nextpnr/npnr_io.py; reads out/ypnr_TOP.rcf)
+  certify.py TOP            (after nextpnr/npnr_io.py; reads out/ypnr_TOP.rcf)
+  certify.py --record TOP   (after an exact Quartus cross-check of TOP: add its hops to the ledger)
 """
 from __future__ import annotations
 
@@ -48,17 +52,57 @@ def strong(tag: str | None) -> bool:
     return bool(m) and int(m[1]) >= TABLE_MIN
 
 
+LEDGER = os.path.join(HERE, "out", "verified_hops.json")
+
+
+def verified(led: dict, u: str, v: str, cells) -> bool:
+    e = led.get(f"{u}->{v}")
+    return bool(e and cells is not None and sorted(map(list, cells)) == e["cells"]
+                and (len(e["designs"]) >= 2 or e.get("alone")))
+
+
+def record(top: str, path: str = LEDGER) -> int:
+    """After a design came out exact against Quartus's forced build: add its priced hops to the ledger."""
+    import json
+    c = json.load(open(os.path.join(HERE, "out", f"certify_{top}.json")))
+    led = json.load(open(path)) if os.path.exists(path) else {}
+    cells = {h: [tuple(x) for x in cl] for h, cl in c["cells"].items() if cl}
+    use = collections.Counter(x for cl in cells.values() for x in set(cl))
+    n = 0
+    for h, cl in cells.items():
+        alone = all(use[x] == 1 for x in cl)
+        e = led.get(h)
+        if e and e["cells"] != sorted(map(list, cl)):
+            e["conflict"] = True                     # other cells verified before: keep the first, mark it
+            continue
+        e = led.setdefault(h, {"cells": sorted(map(list, cl)), "designs": []})
+        if top not in e["designs"]:
+            e["designs"].append(top)
+            n += 1
+        e["alone"] = e.get("alone", False) or alone
+    json.dump(led, open(path, "w"), separators=(",", ":"))
+    return n
+
+
 def grade(top: str, m: S.Model | None = None) -> dict:
-    """{"certified": bool, "weak": [(u, v, tag)], "tags": Counter, "hops": {(u, v): tag}}"""
+    """{"certified": bool, "weak": [(u, v, tag)], "tags": Counter, "hops": {(u, v): tag}, "cells": {(u, v): bits}}"""
+    import json
     m = m or S.Model()
+    led = json.load(open(LEDGER)) if os.path.exists(LEDGER) else {}
+    lib = json.load(open(os.path.join(HERE, "out", "iopaths.json")))
+    libhops = {(a, b) for k in ("input", "output") for p in lib[k].values() for a, b in zip(p, p[1:])}
     rcf = open(os.path.join(HERE, "out", f"ypnr_{top}.rcf")).read()
     hops = {}
     for _s, bl in F.branches(rcf).items():
         for p, _d in bl:
             for u, v in zip(p, p[1:]):
                 hops[(u, v)] = None
-    weak, tags = [], collections.Counter()
+    weak, tags, cells = [], collections.Counter(), {}
     for (u, v) in hops:
+        if (u, v) in libhops:
+            hops[(u, v)] = "iolib"
+            tags["iolib"] += 1
+            continue
         io = re.search(r"_X(\d+)_Y(\d+)_", v)
         if (kind(u), kind(v)) in OTHER or (kind(v) == "BLOCK_INPUT_MUX" and io
                                             and (int(io[2]) in (0, 29) or int(io[1]) in (0, 41))):
@@ -73,19 +117,26 @@ def grade(top: str, m: S.Model | None = None) -> dict:
         tag = m.why.get((u, v)) if b is not None else None
         if any(x.startswith(BLOCKS) for x in (u, v)):
             tag = f"block:{tag}"
+        cells[(u, v)] = b
+        if not strong(tag) and verified(led, u, v, b):
+            tag = f"verified:{tag}"
         hops[(u, v)] = tag
         tags[re.sub(r"\d+$", "", str(tag))] += 1
-        if not strong(tag):
+        if not (strong(tag) or str(tag).startswith("verified:")):
             weak.append((u, v, tag))
-    return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops}
+    return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells}
 
 
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--record":
+        print(f"{record(sys.argv[2])} hops recorded as verified by {sys.argv[2]}")
+        return 0
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     g = grade(sys.argv[1])
     import json
-    json.dump({"certified": g["certified"], "hops": {f"{u}->{v}": t for (u, v), t in g["hops"].items()}},
+    json.dump({"certified": g["certified"], "hops": {f"{u}->{v}": t for (u, v), t in g["hops"].items()},
+               "cells": {f"{u}->{v}": b for (u, v), b in g["cells"].items()}},
               open(os.path.join(HERE, "out", f"certify_{sys.argv[1]}.json"), "w"))
     print(f"hops: {dict(g['tags'])}")
     for u, v, t in g["weak"][:20]:

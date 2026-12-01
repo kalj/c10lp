@@ -323,6 +323,8 @@ def main() -> int:
                 again.append(t)
         for t in pending:
             res[t] = entries[t]
+            if entries[t].get("status") == "exact":       # certify.py's ledger: every hop of an exact design
+                run([sys.executable, "flow/certify.py", "--record", t])
             print(f"{t}: {entries[t].get('status')} {entries[t].get('honoured', '')} {entries[t].get('differing', '')}",
                   flush=True)
         json.dump(res, open(RES, "w"), indent=1)
