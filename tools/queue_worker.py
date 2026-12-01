@@ -7,8 +7,8 @@ tasks/<id>.json:
   {"id": "<id>", "commit": "<c10lp commit>", "script": "mapping/muxenum.py", "args": ["--region", "2,2,12,10"],
    "outputs": ["out/muxenum.json"], "env": {"NPAR": "24"}}
 The worker claims a task by committing claims/<id> (a push conflict means another worker won: it pulls and moves on),
-checks out exactly that c10lp commit in its own work tree, checks the Quartus version through the generated baseline
-(make baseline's SHA-256 check), runs the script, and pushes results/<id>/: the named outputs (JSON only) and
+checks out exactly that c10lp commit in its own work tree, regenerates the baseline (make baseline: models, SHA-256
+checked), runs the script, and pushes results/<id>/: the named outputs (JSON only) and
 log.txt (the last 200 lines).
 
 Safety: only commits on c10lp's main branch run (BRANCH: not a fork's or a pull request's commit served by hash);
@@ -16,7 +16,8 @@ only scripts in ALLOWED, with the task's arguments as a list (no shell); env key
 only .json outputs under out/ are copied back (never RBF / SOF / RCF files or Quartus databases).  The trust
 boundary is write access to c10lp and to the queue: give the worker a token with read access to c10lp only.
 
-  queue_worker.py QUEUE_DIR C10LP_DIR [--once] [--poll SECONDS]
+  queue_worker.py QUEUE_DIR C10LP_DIR [--once] [--poll SECONDS] [--skip-quartus-check]
+                                     (at start it compiles the empty design once to check the Quartus version)
 """
 from __future__ import annotations
 
@@ -104,6 +105,14 @@ def main() -> int:
         raise SystemExit(__doc__)
     queue, c10lp = map(os.path.abspath, args)
     poll = int(sys.argv[sys.argv.index("--poll") + 1]) if "--poll" in sys.argv else 60
+    # once at start: this machine's Quartus must build the empty design byte-identical to the recorded 21.1.1 build
+    # (make baseline generates it from models since M7, so that alone doesn't check Quartus); about 15 s
+    if "--skip-quartus-check" not in sys.argv:
+        q = subprocess.run(["make", "-B", "baseline-quartus"], cwd=c10lp, capture_output=True, text=True)
+        if q.returncode:
+            print("Quartus check failed (not 21.1.1, or not found; QUARTUS_BIN?):", (q.stdout + q.stderr)[-500:])
+            return 1
+        print("Quartus check: the empty design matches the recorded 21.1.1 build", flush=True)
     while True:
         git(queue, "pull", "-q", "--rebase", check=False)
         tdir = os.path.join(queue, "tasks")

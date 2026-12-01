@@ -25,7 +25,9 @@ hostname, and nobody else needs to see the history.
    ```bash
    cd c10lp-worker && make baseline-quartus
    ```
-4. Start the worker. It polls every 60 s; `--once` handles the waiting tasks and exits:
+4. Start the worker. At start it compiles the empty design once (about 15 s) and refuses to run if the result
+   doesn't match the recorded Quartus 21.1.1 build. Then it polls every 60 s; `--once` handles the waiting tasks and
+   exits:
    ```bash
    python3 c10lp-worker/tools/queue_worker.py c10lp-queue c10lp-worker
    ```
