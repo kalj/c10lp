@@ -189,6 +189,10 @@ def attempt(top: str) -> tuple[dict, dict]:
     if rc:
         e["status"] = "no route: " + (out.strip().splitlines() or [""])[-1][:120]
         return e, {}
+    # the Quartus-free verdict first (flow/certify.py), to test the claim: certified -> exact
+    rc_c, out_c = run([sys.executable, "flow/certify.py", top])
+    e["certified"] = rc_c == 0
+    e["weak"] = [ln.strip()[6:][:160] for ln in out_c.splitlines() if ln.strip().startswith("weak:")][:8]
     rc, out = run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, "--fresh"])
     m = re.search(r"RCF errors (\d+).*branches honoured (\d+) / (\d+)", out)
     d = re.search(r"core bits differing (\d+)", out)
@@ -291,6 +295,7 @@ def main() -> int:
         with cf.ThreadPoolExecutor(jobs) as ex:
             results = dict(zip(pending, ex.map(attempt, pending)))
         merged, again = {}, []
+        entries_prev = {t: dict(entries[t]) for t in pending}
         for t in pending:
             e, fixes = results[t]
             learned = entries[t].get("learned", [])
@@ -300,6 +305,16 @@ def main() -> int:
                 e["learned"] = learned
             if rnd == 0 and e["status"] in ("exact", "differs"):
                 e["first_build"] = e["status"]            # M6: exact on the first build, before any correction
+                e["cert_first"] = e.get("certified")      # certify.py's verdict on the first build
+                # the sources of the hops the cross-check corrected (certify's grade of the first build)
+                cj = os.path.join(OUT, f"certify_{t}.json")
+                if fixes and os.path.exists(cj):
+                    hp = json.load(open(cj))["hops"]
+                    e["wrong_tags"] = [hp.get(k, "?") for k in fixes]
+            elif rnd > 0:
+                for k_ in ("cert_first", "wrong_tags"):
+                    if k_ in entries_prev.get(t, {}):
+                        e[k_] = entries_prev[t][k_]
             elif first:
                 e["first_build"] = first
             if fixes and rnd < 5:

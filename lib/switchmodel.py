@@ -288,6 +288,8 @@ class Model:
         self._bad_keys = None                            # C4 -> R4 keys refused somewhere
         self.allow_rcf_refused = False                   # iopaths.py: corpus routes prove their hops legal
         self._memo = {}                                  # bits() per (u, v, min_inst)
+        self.why = {}                                    # bits(): the source that priced each hop (certify.py)
+        self._w = None
         self._lfb_any = None
         # local feedback measured with the RCF oracle (R4 detours, out/localfb_oracle*.json): class-independent, so
         # keyed (buffer, line)
@@ -382,21 +384,28 @@ class Model:
         """Absolute (frame, byte, plane) bits of hop u -> v, or None if the model has no such switch type."""
         k = (u, v, min_inst)
         if k not in self._memo:
+            self._w = None
             b = self._bits(u, v, min_inst)
             if b is None and not (self._fix or {}).get(f"{u}->{v}"):
                 b = self._long(u, v)                     # M9: only where nothing else prices the hop (not a refused one)
+                self._w = "long" if b else self._w
             if b and v.startswith("R4_X13_") and not f"{u}->{v}" in (self._fix or {}):
                 # an R4 starting in the M9K column X13 (driven from X12): its driver cells 4 frames later too (mul at
                 # X18Y6: our X12 + 16 / + 18, Quartus's + 20 / + 22, same rows, 3 hops)
                 f12 = R._col_frame(12)
-                b = [(f + 4, p, pl) if f12 + 13 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
+                b2 = [(f + 4, p, pl) if f12 + 13 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
+                self._w = f"{self._w}+shift" if b2 != b else self._w
+                b = b2
             if b and v.startswith("C4_") and not f"{u}->{v}" in (self._fix or {}):
                 # a C4 driven from LAB column X12 (frames +19..+22 of the driver LAB elsewhere): X12 is followed by the
                 # clock-spine and M9K frames, and its C4 driver frames sit 4 later (rom2 at M9K X13_Y17: our cells at
                 # X12 + 19..21, Quartus's at + 23..25, same rows, 5 C4s)
                 f12 = R._col_frame(12)
-                b = [(f + 4, p, pl) if f12 + 19 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
+                b2 = [(f + 4, p, pl) if f12 + 19 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
+                self._w = f"{self._w}+shift" if b2 != b else self._w
+                b = b2
             self._memo[k] = b
+            self.why[(u, v)] = self._w if b is not None else None
         return self._memo[k]
 
     def _long(self, u: str, v: str):
@@ -430,6 +439,7 @@ class Model:
             # library, iopaths.py: allow_rcf_refused), a refusal from an RCF error is the error's context, not the
             # hop (the 4 D5 output paths lost on 2026-11-29: LE_BUFFER -> C4 refused after a cross-check)
             if not e.get("refused"):
+                self._w = "fix"
                 return [tuple(c) for c in e["cells"]]
             if not (self.allow_rcf_refused and e.get("evidence", "").startswith("RCF error")):
                 return None
@@ -445,6 +455,7 @@ class Model:
                                   if "LOCAL_INTERCONNECT_X" in k.split("->")[1] and "_Y0_" in k.split("->")[1]
                                   and v[0] >= 2 and v[2] and len(v[2]) <= MAX_EXACT}
             e = self._exact_io.get(f"{u}->{v}")
+            self._w = f"solve{e[0]}" if e else None
             return [tuple(c) for c in e[2]] if e else None
         if {key[0], key[2]} == {"R4", "C4"} or (key[0] == key[2] == "C4"):   # corner turns and C4 -> C4
             # corner turns: an input of the target wire's driver mux (mapping/corner.py; held-out 37/41 R4 -> C4 and
@@ -468,6 +479,7 @@ class Model:
                 e = self._corner.get(f"{kd}|{kk}")
                 an = CO.anchor(dx, dy)
                 if e and an:
+                    self._w = "corner"
                     out = [G.cell_of(an[0] + f, an[1] + r) for f, r in e]
                     return None if None in out else out
             # no corner entry: fall through (a bottom-edge C4's turn has an exact per-position solve, used by the pin
@@ -480,6 +492,7 @@ class Model:
                                     if ("C16_" in k or "R24_" in k) and v[0] >= 2 and v[2] and len(v[2]) <= MAX_EXACT}
             e = self._exact_long.get(f"{u}->{v}")
             if e:
+                self._w = f"solve{e[0]}"
                 return [tuple(c) for c in e[2]]
         if key[0] in ("IO_DATAIN", "IOIBUF"):
             # the input pads sit at fixed positions (D1..D4 on the Vidor): their hops use the exact per-position solve
@@ -491,8 +504,10 @@ class Model:
                                if k.startswith(("IO_DATAIN", "IOIBUF")) and v[0] >= 2 and len(v[2]) <= MAX_EXACT
                                and (v[2] or (k.startswith("IOIBUF") and "->IO_DATAIN" in k))}
             e = self._exact.get(f"{u}->{v}")
+            self._w = f"solve{e[0]}" if e else None
             return [tuple(c) for c in e[2]] if e else None
         if key[0] == "R4" and key[2] == "R4" and key[5] == 0:
+            self._w = "r4r4"
             return self._r4r4(u, v)
         if key[0] == "LE_BUFFER" and key[2] == "R4" and key[4:6] == (1, 0):
             # right-going drivers (r4drv_right.py): legal per (buffer, phase); a bit pair at frames +16/+18 of the
@@ -507,15 +522,19 @@ class Model:
             a = anchor(ax, ay)
             if not e or a is None:
                 return None
+            self._w = "r4drv_right"
             out = [G.cell_of(a[0] + f, a[1] + l) for f, l in e]
             return None if None in out else out
         if self.r4 and key[0] == "LE_BUFFER" and key[2] == "R4" and key[4:6] == (-3, 0):
+            self._w = "r4drv"
             return self._r4_driver(key[1], key[3], ax, ay)
         if key[0] == "LE_BUFFER" and key[2] == "LOCAL_INTERCONNECT" and key[4:6] == (0, 0) and (key[1], key[3]) in self.lfb:
             a = anchor(ax, ay)
+            self._w = "lfb"
             out = [G.cell_of(a[0] + f, a[1] + l) for f, l in self.lfb[(key[1], key[3])]]
             return None if None in out else out
         if key[0] == "LE_BUFFER" and key[2] == "LOCAL_INTERCONNECT" and key[4] in (-1, 1) and key[5] == 0:
+            self._w = "neighbour"
             return self._neighbour(key[1], key[4], ax - key[4], ay, key[3])
         e = self.t.get(key + (klass(kind(key), ax, ay),))
         if e is None and key[0] == "LE_BUFFER" and key[2] == "LOCAL_INTERCONNECT" and key[4:6] == (0, 0):
@@ -539,6 +558,7 @@ class Model:
                 c = None
             if c:
                 e = [99, 1.0, c]
+                self._w = "c4drv"
         if key[0] == "C4" and key[2] == "LOCAL_INTERCONNECT":
             # C4 taps from the corpus (c4sel.py): per (wire, column offset, row offset, line, X mod 8), the cells near
             # the line's select row set in >= 80% of the uses.  Preferred over the corpus table, whose C4 selects keep
@@ -557,6 +577,7 @@ class Model:
             # c4sel, else an oracle-measured entry (tapforce.py, count 99); not the corpus table's own C4 selects
             # (wrong 6 times in 50 held-out)
             e = [99, 1.0, c] if c else (e if e and e[0] == 99 else None)
+            self._w = "c4sel" if c else "oracle" if e else None
         a = anchor(ax, ay)
         if not e or e[0] < min_inst or a is None:
             if any(p_ and p_[0] == "C4" and p_[2] < 2 for p_ in (parse(u), parse(v))):
@@ -566,8 +587,11 @@ class Model:
                                         if re.search(r"C4_X\d+_Y[01]_", k) and v_[0] >= 2 and v_[2]
                                         and len(v_[2]) <= MAX_EXACT}
                 x = self._exact_edge.get(f"{u}->{v}")
+                self._w = f"solve{x[0]}" if x else None
                 return [tuple(c) for c in x[2]] if x else None
             return None
+        if self._w is None:
+            self._w = f"table{e[0]}"                     # the corpus class table, by its instance count
         out = [G.cell_of(a[0] + f, a[1] + l) for f, l in e[2]]
         return None if None in out else out
 
