@@ -385,6 +385,11 @@ class Model:
             b = self._bits(u, v, min_inst)
             if b is None and not (self._fix or {}).get(f"{u}->{v}"):
                 b = self._long(u, v)                     # M9: only where nothing else prices the hop (not a refused one)
+            if b and v.startswith("R4_X13_") and not f"{u}->{v}" in (self._fix or {}):
+                # an R4 starting in the M9K column X13 (driven from X12): its driver cells 4 frames later too (mul at
+                # X18Y6: our X12 + 16 / + 18, Quartus's + 20 / + 22, same rows, 3 hops)
+                f12 = R._col_frame(12)
+                b = [(f + 4, p, pl) if f12 + 13 <= f <= f12 + 22 else (f, p, pl) for f, p, pl in b]
             if b and v.startswith("C4_") and not f"{u}->{v}" in (self._fix or {}):
                 # a C4 driven from LAB column X12 (frames +19..+22 of the driver LAB elsewhere): X12 is followed by the
                 # clock-spine and M9K frames, and its C4 driver frames sit 4 later (rom2 at M9K X13_Y17: our cells at
