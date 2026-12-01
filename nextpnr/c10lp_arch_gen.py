@@ -526,11 +526,13 @@ def main() -> int:
                     lines.add(int(ln))
                     pw[nd].add((sx, sy))
                     pips[(sx, sy)].add((f"PW_{nd}", f"DL{ln}"))
+                seen = {tuple(x) for x in dport.get("seen", [])}
                 for ln in sorted(lines):
                     t.create_wire(f"DL{ln}", "DSP_LINE")
                     for j in range(18):
                         for port, wn in ((j, f"A{j}"), (100 + j, f"B{j}")):
-                            if str(ln) in dport["lines"].get(bank(port), {}) and str(port) in dport["ports"]:
+                            if str(ln) in dport["lines"].get(bank(port), {}) and str(port) in dport["ports"] \
+                                    and (port, ln) in seen:      # only (port, line) pairs Quartus used
                                 pips[(sx, sy)].add((f"DL{ln}", wn))
                 for _cx, _ph, q, vt, vi, dx, dy in outs:
                     if int(q) > 3 or vt not in ("R4", "C4"):

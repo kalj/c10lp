@@ -63,4 +63,7 @@ if mdl:
         elif all(set(c) <= s for s in lst): ok += 1
         else: bad += 1
     print(f'port mux model: {ok} pairs right in every build, {bad} wrong, {unk} unknown; ports {len(mdl["ports"])}, lines {[len(v) for v in mdl["lines"].values()]}')
+    # the (port, line) pairs Quartus used in the corpus: a port's mux takes only some of its bank's lines (the mul
+    # design's check refused DATAB[4] / DATAB[7] / DATAA[7] from lines of their bank)
+    mdl["seen"] = sorted([p_, l_] for p_, l_ in u2)
     json.dump(mdl, open('out/dsp_port.json', 'w'), indent=0)

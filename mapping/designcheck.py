@@ -88,6 +88,22 @@ def cell_fixes(top: str, e: dict) -> dict:
             u, v = near[0]
             out[f"{u}->{v}"] = {"cells": [list(singles[near[0]][0]), list(q)], "added": [list(q)],
                                 "evidence": f"{top} cross-check: all honoured, the partner Quartus sets"}
+    # a hop onto an R24 whose start LAB has the Quartus-only cell at (-20, -29): that R24 driver's enable, which the
+    # long-wire learner drops as too common (set for 55% of hops onto R24, mostly from the west; mul design: 3 of 8)
+    if qs and not ours:
+        import longwire as LW
+        for _sig, bl in F.branches(open(os.path.join(OUT, f"ypnr_{top}.rcf")).read()).items():
+            for path, _d in bl:
+                for u, v in zip(path, path[1:]):
+                    pv = S.parse(v)
+                    if not pv or pv[0] != "R24":
+                        continue
+                    an = LW.anchor(pv[1], pv[2])
+                    c = G.cell_of(an[0] - 20, an[1] - 29) if an else None
+                    if c in qs and f"{u}->{v}" not in out:
+                        b = [norm(x) for x in (m.bits(u, v) or [])]
+                        out[f"{u}->{v}"] = {"cells": [list(x) for x in b] + [list(c)], "added": [list(c)],
+                                            "evidence": f"{top} cross-check: all honoured, the R24 enable Quartus sets"}
     # one Quartus-only cell in the frame band of exactly one multi-cell hop of our routes, in the same LAB (within 69
     # rows): that hop's third cell (rd935 / rd941: R4_X11_Y13 I31 -> C4_X10_Y9 I22, pair plus (421, 119, 4))
     if len(qs) == 1 and not ours and not out:

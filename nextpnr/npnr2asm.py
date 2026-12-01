@@ -360,11 +360,7 @@ def main() -> int:
         for k, q in enumerate(r_["data"]):
             if q in blocks:
                 rname[q] = f"altsyncram:u|altsyncram_lqt:auto_generated|q_a[{k}]"
-    if dsp_at:
-        (mu_,) = sd["muls"].values()
-        for k, q in enumerate(mu_["y"][:4]):
-            if q in blocks:
-                rname[q] = f"po[{k}]"                    # the mac_out's outputs in the check netlist
+    # (M10: the product nets keep our names; the check netlist assigns them from the mac_out's outputs)
     # .rcf text with labels and branch points, as router.py writes it
     text = []
     for s, bl in sorted(blocks.items()):
