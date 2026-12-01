@@ -2074,3 +2074,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   mux onto DATAA[k] / DATAB[k]; results DSP_BUFFER k -> R4. Port mux (dspport.py, m9kaddr's fit): **239 (port, line)
   pairs right in every build, 0 wrong**; 12 ports resolved (rows +3..-20, two per port); ports A2 / A5 / B2 / B5 use
   another mux (frame +1 over many rows): open.
+- 05:00 M10 port mux: ports 2, 5 (, 8, ...) of each operand are a second bank (enable frame 0, rows shared with
+  a neighbour); with the always-set cells removed **all 16 used ports resolved, 303 pairs right in every build, 0
+  wrong** (202 lines not yet resolved).

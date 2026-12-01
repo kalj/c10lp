@@ -3,7 +3,7 @@
 """M10: the embedded multiplier's input port mux (DATAA[k] / DATAB[k] from the multiplier column's own local lines), from
 the mulx: corpus (m9kcorpus.py mulx): the same structure as the M9K address mux (m9kaddr.py fit: a row pair per port,
 two cells per line, group frames -8..-2 and the enable frame -1 from the column start, f0(next LAB column) - 28).
-Ports 2 and 5 of each operand use another mux (cells in frame +1 over many rows): open.
+Ports 2, 5, ... of each operand: a second bank (enable frame 0).
 
   dspport.py        -> out/dsp_port.json (ports: A0..17 = 0..17, B0..17 = 100..117)
 """
@@ -43,11 +43,14 @@ print(len(uses), 'port/line keys,', len(model), 'with 3+ uses; cell counts', sor
 for k in sorted(model)[:16]: print(k, len(uses[k]), model[k][:4])
 import m9kaddr as MA
 pmap = {('A', i): i for i in range(18)} | {('B', i): 100 + i for i in range(18)}
-MA.BANKS = {"A": (-1, range(-8, -1))}
-MA.bank_of = lambda port: "A"
+# two banks: most ports enable in frame -1; ports 2, 5, 8, ... of each operand in frame 0 (their rows overlap a
+# neighbour's)
+MA.BANKS = {"A": (-1, range(-8, -1)), "B": (0, range(-8, 0))}
+MA.bank_of = lambda port: "B" if port % 100 % 3 == 2 else "A"
 u2 = collections.defaultdict(list)
 for (ab, i, ln), lst in uses.items():
-    u2[(pmap[(ab, i)], ln)] = [{(f, r) for f, r, v in s if v == 1} for s in lst]
+    # minus the cells in every build (multiplier mode, the reader's and register LAB's usual cells)
+    u2[(pmap[(ab, i)], ln)] = [{(f, r) for f, r, v in s - common if v == 1} for s in lst]
 try:
     mdl = MA.fit(u2)
 except SystemExit as e:
@@ -59,5 +62,5 @@ if mdl:
         if c is None: unk += 1
         elif all(set(c) <= s for s in lst): ok += 1
         else: bad += 1
-    print(f'port mux model: {ok} pairs right in every build, {bad} wrong, {unk} unknown; ports {len(mdl["ports"])}, lines {len(mdl["lines"]["A"])}')
+    print(f'port mux model: {ok} pairs right in every build, {bad} wrong, {unk} unknown; ports {len(mdl["ports"])}, lines {[len(v) for v in mdl["lines"].values()]}')
     json.dump(mdl, open('out/dsp_port.json', 'w'), indent=0)
