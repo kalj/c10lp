@@ -311,6 +311,9 @@ def main() -> int:
                 if fixes and os.path.exists(cj):
                     hp = json.load(open(cj))["hops"]
                     e["wrong_tags"] = [hp.get(k, "?") for k in fixes]
+                    sys.path[:0] = [os.path.join(HERE, "flow")]
+                    import certify as CT
+                    CT.record_keys(t, sorted(fixes))   # the corrected hops' keys are contradicted
             elif rnd > 0:
                 for k_ in ("cert_first", "wrong_tags"):
                     if k_ in entries_prev.get(t, {}):

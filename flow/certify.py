@@ -48,6 +48,46 @@ def evidence():
     return _EV
 
 
+DKEYS = os.path.join(HERE, "out", "design_keys.json")
+
+
+def key_evidence(name: str) -> dict:
+    """A table key's evidence: Quartus's corpus (out/corpus_keys.json) plus the stress-test designs cross-checked by
+    Quartus (out/design_keys.json: alone uses in exact designs, contradictions in differing ones)."""
+    import json
+    ev = evidence()
+    if "dkeys" not in ev:
+        ev["dkeys"] = json.load(open(DKEYS)) if os.path.exists(DKEYS) else {}
+    c, d = ev["keys"].get(name) or {}, ev["dkeys"].get(name) or {}
+    return {"ok": c.get("ok", 0) + len(d.get("pos", [])), "bad": c.get("bad", 0) + d.get("bad", 0),
+            "pos": c.get("pos", 0) + len(d.get("pos", [])), "ok_alone": c.get("ok_alone", 0) + len(d.get("pos", []))}
+
+
+def record_keys(top: str, wrong: list | None = None) -> None:
+    """After a Quartus cross-check of TOP: exact (wrong None) -> each key used alone gains this position; differing ->
+    the keys of the hops the cross-check corrected (wrong: node pairs) are contradicted."""
+    import json
+    c = json.load(open(os.path.join(HERE, "out", f"certify_{top}.json")))
+    d = json.load(open(DKEYS)) if os.path.exists(DKEYS) else {}
+    if wrong is None:
+        cells = {h: [tuple(x) for x in cl] for h, cl in c["cells"].items() if cl}
+        use = collections.Counter(x for cl in cells.values() for x in set(cl))
+        for h, cl in cells.items():
+            k = c.get("keys", {}).get(h)
+            if k and all(use[x] == 1 for x in cl):
+                e = d.setdefault(k, {"pos": [], "bad": 0, "bad_in": []})
+                if h not in e["pos"]:
+                    e["pos"].append(h)
+    else:
+        for h in wrong:
+            k = c.get("keys", {}).get(h)
+            if k:
+                e = d.setdefault(k, {"pos": [], "bad": 0, "bad_in": []})
+                e["bad"] += 1
+                e["bad_in"].append(f"{top}: {h}")
+    json.dump(d, open(DKEYS, "w"), separators=(",", ":"))
+
+
 def backed(u: str, v: str, tag, key) -> str | None:
     """Why the hop is backed by the corpus ("key", "hop"), or None."""
     if tag is None:
@@ -56,8 +96,8 @@ def backed(u: str, v: str, tag, key) -> str | None:
     h = ev["hops"].get(f"{u}->{v}")
     if h and h["bad"]:
         return None                                  # contradicted at this very position
-    k = ev["keys"].get(f"{re.sub(r'[0-9]+$', '', str(tag))}#{key}")
-    if k and not k["bad"] and k["ok"] >= KEY_USES and k["pos"] >= KEY_POS and k["ok_alone"] >= 1:
+    k = key_evidence(f"{re.sub(r'[0-9]+$', '', str(tag))}#{key}")
+    if not k["bad"] and k["ok"] >= KEY_USES and k["pos"] >= KEY_POS and k["ok_alone"] >= 1:
         return "key"
     if h and h["ok_alone"] >= 1 and str(tag).startswith(("solve", "fix")):
         return "hop"                                 # an absolute entry, confirmed alone at this position
@@ -115,7 +155,7 @@ def grade(top: str, m: S.Model | None = None) -> dict:
         for p, _d in bl:
             for u, v in zip(p, p[1:]):
                 hops[(u, v)] = None
-    weak, tags, cells = [], collections.Counter(), {}
+    weak, tags, cells, keys = [], collections.Counter(), {}, {}
     for (u, v) in hops:
         if (u, v) in libhops:
             hops[(u, v)] = "iolib"
@@ -137,6 +177,7 @@ def grade(top: str, m: S.Model | None = None) -> dict:
         if any(x.startswith(BLOCKS) for x in (u, v)):
             tag, why = f"block:{tag}", None
         cells[(u, v)] = b
+        keys[(u, v)] = f"{re.sub(r'[0-9]+$', '', str(m.why.get((u, v))))}#{m.whykey.get((u, v))}" if b else None
         if why:
             tag = f"{why}:{tag}"
         elif verified(led, u, v, b):
@@ -145,19 +186,21 @@ def grade(top: str, m: S.Model | None = None) -> dict:
         tags[re.sub(r"\d+$", "", str(tag))] += 1
         if not str(tag).startswith(("key:", "hop:", "verified:")):
             weak.append((u, v, tag))
-    return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells}
+    return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells, "keys": keys}
 
 
 def main() -> int:
     if len(sys.argv) == 3 and sys.argv[1] == "--record":
         print(f"{record(sys.argv[2])} hops recorded as verified by {sys.argv[2]}")
+        record_keys(sys.argv[2])
         return 0
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     g = grade(sys.argv[1])
     import json
     json.dump({"certified": g["certified"], "hops": {f"{u}->{v}": t for (u, v), t in g["hops"].items()},
-               "cells": {f"{u}->{v}": b for (u, v), b in g["cells"].items()}},
+               "cells": {f"{u}->{v}": b for (u, v), b in g["cells"].items()},
+               "keys": {f"{u}->{v}": k for (u, v), k in g["keys"].items()}},
               open(os.path.join(HERE, "out", f"certify_{sys.argv[1]}.json"), "w"))
     print(f"hops: {dict(g['tags'])}")
     for u, v, t in g["weak"][:20]:
