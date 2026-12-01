@@ -5,7 +5,8 @@ one LAB, its data read by one LUT in another) at random sites and positions; per
 back-annotation (.rcf) is reduced to each net's hop list and destinations, saved as out/<job>.rcfroutes.json beside
 the cached RBF (both stay in out/, not committed; the learners keep derived cells only).  No board runs.
 
-  m9kcorpus.py [N] [SEED] [romx|romxk]   (NPAR parallel builds, default 8; romxk: the clock on the global pin E2)
+  m9kcorpus.py [N] [SEED] [romx|romxk|mulx]   (NPAR parallel builds, default 8; romxk: the clock on the global pin E2;
+                                               mulx: an 18 x 18 multiplier in column X18 / X34, M10)
 """
 from __future__ import annotations
 
@@ -23,14 +24,14 @@ import rcfforce as F  # noqa: E402
 import xdev  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
-LABCOLS = [x for x in range(1, 41) if x not in (13, 18, 25, 34)]
+LABCOLS = [x for x in range(1, 41) if x not in (13, 18, 25, 34)]   # LAB columns (13 / 25 M9K, 18 / 34 multipliers)
 
 
 def jobs(n: int, seed: int, head: str = "romx") -> list[xdev.Job]:
     rnd = random.Random(seed)
     out = []
     while len(out) < n:
-        sx = rnd.choice((13, 25))
+        sx = rnd.choice((18, 34) if head == "mulx" else (13, 25))   # M10: the multiplier columns
         sy = rnd.randint(1, 28)
         near = lambda: (rnd.choice([x for x in LABCOLS if abs(x - sx) <= 6]),  # noqa: E731
                         min(28, max(1, sy + rnd.randint(-6, 6))))

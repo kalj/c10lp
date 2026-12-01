@@ -172,6 +172,9 @@ class Job:
         if self.design.startswith("rom:"):
             _, site, spec = self.design.split(":")
             return f"{self.dev}__rom-{site}-{spec}__{self.pins}"
+        if self.design.startswith("mulx:"):
+            _, site, a, q = self.design.split(":")
+            return f"{self.dev}__mulx-{site}-A{a}-Q{q}__{self.pins}"
         if self.design.startswith(("romx:", "romxk:")):
             head, site, a, q = self.design.split(":")
             return f"{self.dev}__{head}-{site}-A{a}-Q{q}__{self.pins}"
@@ -248,6 +251,24 @@ def verilog(job: Job) -> str:
         return verilog(Job(job.dev, "lut:0000", job.loc, job.pins))
     if job.design.startswith(("iopin:", "iopinq:")):
         return verilog(Job(job.dev, "lut:6996", job.loc, job.pins))
+    if job.design.startswith("mulx:"):
+        # M10 routing corpus: an 18 x 18 multiplier (unregistered) at a DSP site, 8-bit operands from a shift register in
+        # one LAB (upper bits 0), four product bits read by one LUT in another (mulx:SITE:AX_AY:QX_QY; clock B)
+        p = PRIM[fam]
+        return f"""module fuzz_top(input wire A, B, C, D, output wire Q);
+  reg [15:0] sh = 0;
+  always @(posedge B) sh <= {{sh, A ^ C ^ D}};
+  wire [35:0] o;
+  {p}_mac_mult #(.dataa_width(18), .datab_width(18), .dataa_clock("none"), .datab_clock("none"),
+    .signa_clock("none"), .signb_clock("none")) mm (
+    .dataa({{10'b0, sh[7:0]}}), .datab({{10'b0, sh[15:8]}}), .signa(1'b0), .signb(1'b0),
+    .clk(B), .aclr(1'b0), .ena(1'b1), .dataout(o));
+  wire [35:0] po;
+  {p}_mac_out #(.dataa_width(36), .output_clock("none")) mo (.dataa(o), .clk(B), .aclr(1'b0), .ena(1'b1), .dataout(po));
+  {p}_lcell_comb #(.lut_mask(16'h6996), .sum_lutc_input("datac"), .dont_touch("on"))
+    mx (.dataa(po[0]), .datab(po[1]), .datac(po[2]), .datad(po[3]), .combout(Q));
+endmodule
+"""
     if job.design.startswith("macm:"):
         # macm:WA:WB:SA:SB:CKIN:CKOUT: cyclone10lp_mac_mult "mm" + mac_out "mo" (pinned by qsf) on dataa/datab from a shift
         # register (clock B); SA/SB = 0/1 constant signs; CKIN/CKOUT = "none" or "0" (input / output registers); Q = parity
@@ -930,6 +951,13 @@ def qsf(job: Job) -> str:
         x, y, nn = job.loc
         L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{nn} -to "lut_inst"')
         L.append(f'set_instance_assignment -name WEAK_PULL_UP_RESISTOR {"ON" if job.design.split(":")[2] == "1" else "OFF"} -to A')
+    elif job.design.startswith("mulx:"):
+        _, site, a, q = job.design.split(":")
+        y = site.split("_Y")[1]
+        L.append(f'set_location_assignment DSPMULT_{site}_N0 -to "mm"')
+        L.append(f'set_location_assignment DSPOUT_{site}_N2 -to "mo"')
+        L.append(f'set_location_assignment LAB_X{a.replace("_", "_Y")} -to "sh[*]"')
+        L.append(f'set_location_assignment LCCOMB_X{q.replace("_", "_Y")}_N0 -to "mx"')
     elif job.design.startswith("macm:"):
         L.append(f'set_location_assignment DSPMULT_X{job.loc[0]}_Y{job.loc[1]}_N0 -to "mm"')
         if job.loc[2] >= 0:
