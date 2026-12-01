@@ -1,42 +1,77 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""R2 analysis of out/muxenum.json: per base and target, the background is the cells common to the base build and
-every honoured probe of that target in it (other nets are fixed by the .rcf, and selections of different lines
-share nothing); the rest is the select code plus the target LE's input-mux cells for that line and slot.  Compared
-with the switch model's codes; the input-mux remainder must agree across wires and targets."""
-import json, collections, sys
-sys.path[:0] = ['lib', 'flow', 'mapping', 'hwtests']
-import switchmodel as S, basegen as B, lutpos
-m = S.Model()
-anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
-r = json.load(open('out/muxenum.json'))
-rows = []
-for job, e in r.items():
-    ds = e.get('dslot', 0)
-    per_t = collections.defaultdict(list)
-    for k, v in e.get('probes', {}).items():
-        if v['honoured'] and v['cells'] is not None:
-            w, L = k.split('->'); t = (int(L.split('_X')[1].split('_')[0]), int(L.split('_Y')[1].split('_')[0]))
-            per_t[t].append((w, int(L.rsplit('_I', 1)[1]), frozenset(map(tuple, v['cells']))))
-    for t, ps in per_t.items():
-        base = e['base'].get(f"{t[0]},{t[1]}")
-        if not base or len({p[1] for p in ps}) < 2: continue
-        bg = frozenset.intersection(frozenset(map(tuple, base['cells'])), *[p[2] for p in ps])
-        for w, L, cells in ps:
-            rows.append((t, ds, w, L, cells - bg))
-lutin = collections.defaultdict(list)
-res = collections.Counter(); ex = []
-for t, ds, w, L, rest in rows:
-    Ln = f"LOCAL_INTERCONNECT_X{t[0]}_Y{t[1]}_N0_I{L}"; b = m.bits(w, Ln); f0, l0 = anc[t]
-    pred = frozenset((f - f0, i + lutpos.PLANE_START[p] - l0) for f, i, p in b) if b else None
-    if pred is None: res['model has no code'] += 1; continue
-    if pred <= rest:
-        res['model code within measured'] += 1; lutin[(t, ds, L)].append(rest - pred)
-    else:
-        res['model cell missing in measured'] += 1
-        if len(ex) < 6: ex.append((w, L, m.why.get((w, Ln)), sorted(rest), sorted(pred)))
-print(len(rows), dict(res))
-same = sum(len(set(v)) == 1 for v in lutin.values() if len(v) > 1); multi = sum(1 for v in lutin.values() if len(v) > 1)
-print('remainder (input mux) identical across wires for the same (target, slot, line):', same, 'of', multi)
-for k, v in list(lutin.items())[:4]: print(' ', k, [sorted(x) for x in v][:3])
-for x in ex: print('  MISSING', x)
+"""R2 analysis of out/muxenum.json (goal C): measured LAB-line select codes.
+
+A probe's cells in the target LAB's area are: the target LE's own cells (configuration and input mux: its rows,
+frames >= -12; removed by geometry), the select code of the probed (wire, line), and background (other nets of the
+base, fixed by the .rcf, hence the same in every probe of that base and target).  Background = select-zone cells
+common to all honoured probes of the target in the base, when they span at least 2 lines; code = the rest.
+Checks: equal to the switch model's code; equal across bases, LE slots and target LABs of the same class.
+Output: out/muxcodes.json {"(wire kind, index, dx, dy)|line|Y mod 4|X mod 8": [codes seen]}.
+
+  muxanalyse.py
+"""
+import collections
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "hwtests")]
+import basegen as B  # noqa: E402
+import lutpos  # noqa: E402
+import switchmodel as S  # noqa: E402
+
+OUT = os.path.join(HERE, "out")
+
+
+def main() -> int:
+    m = S.Model()
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+
+    def le_zone(t, n):
+        c = lutpos._predict_phys(t[0], t[1], n)
+        rows = {ci[1] + lutpos.PLANE_START[ci[2]] - anc[t][1] for ci in c}
+        # the LUT's rows; an odd LE's input-mux cells sit 2 rows lower (flow/asm.py lut_input: col - 2 if odd)
+        return min(rows) - (2 if (n // 2) % 2 else 0), max(rows)
+
+    r = json.load(open(os.path.join(OUT, "muxenum.json")))
+    res, codes, ex = collections.Counter(), collections.defaultdict(list), []
+    for e in r.values():
+        ds = e.get("dslot", 0)
+        per_t = collections.defaultdict(list)
+        for k, v in e.get("probes", {}).items():
+            if v["honoured"] and v["cells"] is not None:
+                w, L = k.split("->")
+                t = (int(L.split("_X")[1].split("_")[0]), int(L.split("_Y")[1].split("_")[0]))
+                lo, hi = le_zone(t, ds)
+                s = frozenset(tuple(c) for c in v["cells"] if not (lo <= c[1] <= hi and -12 <= c[0] <= 8))
+                per_t[t].append((w, L, s))
+        for t, ps in per_t.items():
+            if len({L for _w, L, _s in ps}) < 2:
+                res["one line only (no background)"] += len(ps)
+                continue
+            bg = frozenset.intersection(*[s for _w, _L, s in ps])
+            f0, l0 = anc[t]
+            for w, L, s in ps:
+                code = s - bg
+                b = m.bits(w, L)
+                pred = frozenset((f - f0, i + lutpos.PLANE_START[p] - l0) for f, i, p in b) if b else None
+                res["no model code" if pred is None else "exactly the model" if pred == code else "differs"] += 1
+                if pred is not None and pred != code and len(ex) < 6:
+                    ex.append((f"{w}->{L}"[:64], "extra", sorted(code - pred), "missing", sorted(pred - code)))
+                pw = (w.split("_X")[0], int(w.rsplit("_I", 1)[1]), int(w.split("_X")[1].split("_")[0]) - t[0],
+                      int(w.split("_Y")[1].split("_")[0]) - t[1])
+                codes[f"{pw}|{int(L.rsplit('_I', 1)[1])}|{t[1] % 4}|{t[0] % 8}"].append(sorted(code))
+    print(dict(res))
+    many = {k: v for k, v in codes.items() if len(v) > 1}
+    same = sum(1 for v in many.values() if all(x == v[0] for x in v))
+    print(f"codes measured more than once: {len(many)}, identical every time: {same}")
+    for x in ex:
+        print("  ", x)
+    json.dump(codes, open(os.path.join(OUT, "muxcodes.json"), "w"), separators=(",", ":"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

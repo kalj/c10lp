@@ -2165,3 +2165,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   fixed by the .rcf); rest = select code + the LE's input-mux cells for (line, slot). First check: 10/10 model codes
   inside the measured cells, and the input-mux remainder identical across wires and target LABs (line 16 slot N0:
   (-5, 1); line 1: (-5, 0), (-2, 0)). Yield per base still low (one wire taps few lines): next more lines per target.
+- 12:59 **R2: measured select codes agree with the model.** 120 more bases (about 30 min). muxanalyse.py:
+  target LE's own cells removed by geometry (its LUT rows, frames -12..+8; odd LEs' input mux 2 rows lower), base
+  background = select-zone cells common to the target's probes in that base. 571 codes with a background: **561 equal
+  the switch model's code exactly**, 10 have an extra pair; no model cell ever missing. Codes measured more than once
+  (same wire / line / class): 167 of 173 identical; the 6 others: one measurement a superset by one stray pair
+  (contamination, never a missing cell). Acceptance rule for the strict table: >= 2 identical measurements at that
+  position, other measurements only supersets. 605 probes had no background (one line per target in their base):
+  the next runs probe more lines per target and repeat each (wire, line) in a second base.
