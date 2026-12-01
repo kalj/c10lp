@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 16:11. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 16:21. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -23,7 +23,7 @@ Updated 2026-12-01 16:11. History and reasoning: RESEARCH_LOG.md.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
-- **Running now:** R2/R3 measurement repeats over 8 target LABs (strict table out/measured_sel.json).
+- **Running now:** R3 class campaign 1 (8 new position classes). Second machine (5950X): Claude Code worker session set up, sanity-001 passed; nextpnr build there waits for dev packages.
 
 ## Milestones
 
