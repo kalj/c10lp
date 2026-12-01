@@ -32,6 +32,8 @@ out/*
 !out/corner_c4r4_keys.json
 !out/pinattr.json
 !out/dsp_port.json
+!out/dsp_taps.json
+!out/dsp_drv.json
 !out/delays.json
 !out/corner.json
 !out/d5mux.json
