@@ -42,8 +42,8 @@ _EV = {}
 def evidence():
     if not _EV:
         import json
-        for k, f in (("hops", "corpus_hops.json"), ("keys", "corpus_keys.json")):
-            p = os.path.join(HERE, "out", f)
+        for k, f in (("hops", "corpus_hops_min.json"), ("keys", "corpus_keys.json")):
+            p = os.path.join(HERE, "out", f)             # hops: the contradicted ones and confirmed absolute entries
             _EV[k] = json.load(open(p)) if os.path.exists(p) else {}
     return _EV
 

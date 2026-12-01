@@ -95,6 +95,9 @@ def main() -> int:
                     a[f] += e[f]
                 a["bad_in"] = (a["bad_in"] + e["bad_in"])[:3]
     json.dump(allh, open(os.path.join(OUT, "corpus_hops.json"), "w"), separators=(",", ":"))
+    json.dump({k: {"bad": e["bad"], "ok_alone": e["ok_alone"]} for k, e in allh.items()          # shipped (certify.py)
+               if e["bad"] or (e["ok_alone"] and str(e["tag"]).startswith(("solve", "fix")))},
+              open(os.path.join(OUT, "corpus_hops_min.json"), "w"), separators=(",", ":"))
     json.dump({k: {"ok": e["ok"], "bad": e["bad"], "ok_alone": e["ok_alone"], "pos": len(e["pos"]),
                    "bad_pos": sorted(e["bad_pos"])[:5]} for k, e in allk.items()},
               open(os.path.join(OUT, "corpus_keys.json"), "w"), separators=(",", ":"))
