@@ -166,11 +166,12 @@ class Project:
             self._qsf(False)
             shutil.copy(os.path.join(self.work, "base.rcf"), os.path.join(self.work, "fuzz.rcf"))
 
-    def force_batch(self, probes: list):
+    def force_batch(self, probes: list, want_rbf: bool = False):
         """force() for several probes in one fit: [(signal, old, new), ...] with distinct signals.  An RCF error names a
         file line, which falls in one probe's block; back-annotation tells which forced routes held.  Returns
         [(honoured, message)] in probe order.  No bits: Quartus reroutes a failed net its own way, so the batch's diff
-        mixes probes (honoured probes are re-run alone for their bits, see scan_batched)."""
+        mixes probes (honoured probes are re-run alone for their bits, see scan_batched).  want_rbf: also assemble and
+        return (results, rbf) - for probes whose bits sit in disjoint areas (muxenum.py: one selection per LAB)."""
         rcf = self.base_rcf
         assert len({sg for sg, _o, _n in probes}) == len(probes), "one probe per signal in a batch"
         text = rcf
@@ -189,8 +190,11 @@ class Project:
         try:
             rc, out = run(self.work, tool="quartus_fit")
             if rc:
-                return [(False, "fit failed")] * len(probes)
+                return ([(False, "fit failed")] * len(probes), None) if want_rbf else [(False, "fit failed")] * len(probes)
             errs = [int(e) for e in re.findall(r"Error on line number (\d+) in Routing Constraints File", out)]
+            data = None
+            if want_rbf and not run(self.work, tool="quartus_asm")[0]:
+                data = self.rbf()
             run(self.work, "--back_annotate=routing")
             got = nets(open(os.path.join(self.work, "fuzz.rcf")).read())
             res = []
@@ -203,7 +207,7 @@ class Project:
                 ok = any(g[i:i + len(want)] == want for i in range(len(g)))
                 res.append((ok and not mine, f"rcf error at hop {mine[0] - sl - 1}" if mine
                             else "honoured" if ok else "rerouted"))
-            return res
+            return (res, data) if want_rbf else res
         finally:
             self._qsf(False)
             shutil.copy(os.path.join(self.work, "base.rcf"), os.path.join(self.work, "fuzz.rcf"))

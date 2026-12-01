@@ -190,6 +190,8 @@ class Job:
         if self.design.startswith(("mux:", "mux1:")):
             kind, a, d, sel = self.design.split(":")
             return f"{self.dev}__{kind}-{a}-{d}-{sel}_X{self.loc[0]}Y{self.loc[1]}__{self.pins}"
+        if self.design.startswith("mprobe:"):
+            return f"{self.dev}__mprobe-{self.design[7:].replace(':', '_')}_X{self.loc[0]}Y{self.loc[1]}__{self.pins}"
         if self.design.startswith("lab2:"):
             _, ns, nd = self.design.split(":")
             dy = f"dy{self.loc[2]}" if self.loc[2] else ""
@@ -243,6 +245,12 @@ set_location_assignment PIN_G15 -to LED0
 set_location_assignment LCCOMB_X{x}_Y{y}_N{n} -to "le_inst"
 """
     return name, v, q
+
+
+def mprobe_targets(job: Job) -> list[tuple[int, int]]:
+    """mprobe:T1X_T1Y-T2X_T2Y-...[:SEED]: the target LABs (at most 8)."""
+    spec = job.design.split(":")[1]
+    return [tuple(int(v) for v in t.split("_")) for t in spec.split("-")][:8]
 
 
 def verilog(job: Job) -> str:
@@ -405,6 +413,31 @@ endmodule
     .dont_touch("on")) lf (.dataa(t[0]), .datab(t[1]), .datac(t[2]), .datad(t[3]), .combout(Q));""")
         return ("module fuzz_top(input wire A, B, C, D, output wire Q);\n  wire [3:0] t;\n"
                 + "\n".join(cells) + "\nendmodule\n")
+    if job.design.startswith("mprobe:"):
+        # mprobe:T1X_T1Y-T2X_T2Y-...[:SEED]: mux-probe base (goal C, R2).  Source LEs src_i in LAB loc (pins A..D,
+        # distinct masks); each drives dst_i, a single-input LE (dataa only) alone in target LAB i, so that LAB's
+        # line-select area holds exactly one selection; dst outputs XOR-tree back to the source LAB -> Q.
+        p = PRIM[fam]
+        tg = mprobe_targets(job)
+        masks = ["6996", "9669", "A5A5", "3C3C", "0FF0", "5A5A", "C33C", "6969"]
+        cells, outs = [], []
+        for i in range(len(tg)):
+            cells.append(f"""  {p}_lcell_comb #(.lut_mask(16'h{masks[i]}), .sum_lutc_input("datac"), .dont_touch("on"))
+    src{i} (.dataa(A), .datab(B), .datac(C), .datad(D), .combout(s[{i}]));
+  {p}_lcell_comb #(.lut_mask(16'h5555), .sum_lutc_input("datac"), .dont_touch("on")) dst{i} (.dataa(s[{i}]), .combout(d[{i}]));""")
+            outs.append(f"d[{i}]")
+        lvl, k = outs, 0
+        while len(lvl) > 1:
+            nxt = []
+            for j in range(0, len(lvl), 4):
+                grp = (lvl[j:j + 4] + ["1'b0"] * 4)[:4]
+                cells.append(f"""  {p}_lcell_comb #(.lut_mask(16'h6996), .sum_lutc_input("datac"), .dont_touch("on"))
+    x{k} (.dataa({grp[0]}), .datab({grp[1]}), .datac({grp[2]}), .datad({grp[3]}), .combout(x[{k}]));""")
+                nxt.append(f"x[{k}]")
+                k += 1
+            lvl = nxt
+        return (f"module fuzz_top(input wire A, B, C, D, output wire Q);\n  wire [{len(tg) - 1}:0] s, d;\n"
+                f"  wire [{max(k, 1) - 1}:0] x;\n" + "\n".join(cells) + f"\n  assign Q = {lvl[0]};\nendmodule\n")
     if job.design.startswith(("xr:", "xr3:")):
         # xr:NS:DX:ND[:DY]: source LE (slot NS, pins A..D) in LAB (x, y); dst LE (slot ND) in LAB (x+DX, y)
         # reads only the source (dataa), other inputs unconnected; dst -> Q.  One net crosses LABs.
@@ -988,6 +1021,18 @@ def qsf(job: Job) -> str:
         x, y, nn = job.loc
         L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{nn} -to "lut_inst"')
         L += IO_VARIANTS[job.design.split(":")[1]]
+    elif job.design.startswith("mprobe:"):
+        x, y, _n = job.loc
+        tg = mprobe_targets(job)
+        for i, (tx, ty) in enumerate(tg):
+            L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * i} -to "src{i}"')
+            L.append(f'set_location_assignment LCCOMB_X{tx}_Y{ty}_N0 -to "dst{i}"')
+        nt, lv = 0, len(tg)                          # XOR-tree LEs, as verilog() builds them (4 inputs each)
+        while lv > 1:
+            lv = (lv + 3) // 4
+            nt += lv
+        for k in range(nt):
+            L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * (len(tg) + k)} -to "x{k}"')
     elif job.design.startswith(("xr:", "xr3:")):
         _, ns, dx, nd, *dy = job.design.split(":")
         x, y, _n = job.loc
