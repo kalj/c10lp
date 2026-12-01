@@ -11,14 +11,19 @@ Built up rule by rule and checked against Quartus's build (out/lo_quartus_0000.r
      and row; on rows 7, 8, 21, 22 (the clock control rows) also 11 cells in the frame before the pair
   5. the I/O tiles: cells predicted from the class of one or two pad slots (bonded / unbonded / special / none, from
      ioeprobe.py; out/ioe.json), only the predicates without an error (IO_RULES)
-  ... (further rules: the rest of the I/O tiles, periphery)
+  then the defaults table (data/defaults_10cl016.json): what the rules don't explain yet, as positions of unknown
+  meaning (as Project Trellis's base configs): 855 core cells to set, 2 to clear, the periphery frames' set bits
 Reports, per rule, the core cells it gets right / misses / adds.
 
-  basegen.py
+  basegen.py                 the per-rule report against out/lo_quartus_0000.rbf
+  basegen.py --write FILE    the baseline without Quartus (make baseline); checked against the recorded SHA-256
+  basegen.py --derive        rewrite the defaults table from Quartus's build (after a rule is added)
 """
 from __future__ import annotations
 
+import builtins
 import collections
+import json
 import os
 import sys
 
@@ -30,12 +35,17 @@ import routegraph as G  # noqa: E402
 import routemap as R  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+PRE, PERI = rbfgeom.PREAMBLE, 37               # preamble bytes; periphery frames 0-36 (no CRC)
 LAST_GEN = None
 # per row of an M9K column, (frame from the column's first frame, row from the row anchor); found in every row of both
 # columns of the all-zero baseline
 M9K_PATTERN = [(0, -34), (1, -34), (1, -30), (1, -29), (3, -32), (3, -30), (3, -29), (4, -30), (5, -31), (6, -31),
                (6, -30), (6, -29), (7, -30), (11, -64), (11, -60), (11, -58), (11, -55), (11, -54), (11, -7), (11, -5),
                (11, -2), (11, -1), (12, -64), (13, -69), (13, -65), (13, -64), (13, -61), (13, -55), (13, -8), (13, -2)]
+# rule 1: the cells set relative to LE N0 in every LAB of the baseline (learnt from it, now fixed; main() rechecks)
+LAB_PATTERN = [(0, -34), (0, -29), (7, -31), (8, -31), (9, -31), (10, -63), (10, -62), (10, -55), (10, -54), (10, -47),
+               (10, -46), (10, -39), (10, -38), (10, -30), (10, -25), (10, -24), (10, -17), (10, -16), (10, -9),
+               (10, -8), (10, -1), (10, 0)]
 MULT_PATTERN = [(0, -33)]
 SPINE_PATTERN = [(f, r) for f in (0, 1) for r in (-63, -52, -42, -29, -21, -9)]
 SPINE_CTRL_ROWS = (7, 8, 21, 22)
@@ -187,10 +197,10 @@ def core_cells(buf, g):
             for b in range(8) if buf[i] >> b & 1}
 
 
-def main() -> int:
-    z = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
-    g = rbfgeom.infer(z)
-    truth = core_cells(z, g)
+def rules(truth: set, verbose: bool = True) -> set:
+    """Rules 1-5: the core cells set in the all-zero baseline. truth: the baseline's cells, for the per-rule report
+    (an empty set when there is no baseline)."""
+    print = builtins.print if verbose else (lambda *a, **k: None)   # noqa: A001
     L = list(labs())
     cnt = collections.Counter()
     for _xy, f0, l0 in L:
@@ -200,6 +210,9 @@ def main() -> int:
                 if c and c in truth:
                     cnt[(f, r)] += 1
     pattern = sorted(k for k, n in cnt.items() if n >= 0.5 * len(L))
+    if truth and pattern != LAB_PATTERN:
+        print("  NOTE: the learnt LAB pattern differs from LAB_PATTERN")
+    pattern = LAB_PATTERN
     gen = set()
     for _xy, f0, l0 in L:
         gen |= {G.cell_of(f0 + f, l0 + r) for f, r in pattern}
@@ -211,7 +224,7 @@ def main() -> int:
     for (x, y), f0, l0 in L:
         mine = {G.cell_of(f0 + f, l0 + r) for f, r in pattern}
         miss = len(mine - truth)
-        if miss:
+        if miss and truth:
             bad[(x, y)] = miss
     print("  LABs where pattern cells are clear in the baseline:", len(bad), sorted(bad.items())[:20])
     print("  pattern:", pattern)
@@ -268,7 +281,79 @@ def main() -> int:
     global LAST_GEN
     LAST_GEN = gen                                      # for other scripts (zqprobe.py)
     print(f"rules 1-5: right {len(gen & truth)}, missed {len(truth - gen)}, extra {len(gen - truth)} of {len(truth)}"
-          f" core cells ({100 * len(gen & truth) / len(truth):.1f}%)")
+          f" core cells ({100 * len(gen & truth) / max(len(truth), 1):.1f}%)")
+    return gen
+
+
+DEFAULTS = os.path.join(HERE, "data", "defaults_10cl016.json")
+
+
+def derive_defaults(z: bytes) -> dict:
+    """The defaults table (as Project Trellis's misc/basecfgs, X-Ray's required_features.fasm): the bits of the
+    all-zero baseline that rules 1-5 don't explain, as positions labelled unknown, plus the file layout.  Derived once
+    from Quartus's build; every entry should shrink away as rules explain it."""
+    g = rbfgeom.infer(z)
+    end = PRE + g.nframes * g.frame
+    assert z[:PRE] == b"\xff" * PRE and z[end:] == b"\xff" * (len(z) - end), "preamble / postamble not all ones"
+    truth = {c for c in core_cells(z[:end], g)}
+    gen = rules(truth, verbose=False)
+    peri = {}
+    for f in range(PERI):
+        on = [i * 8 + b for i in range(g.frame) for b in range(8) if z[PRE + f * g.frame + i] >> b & 1]
+        if on:
+            peri[f] = on
+    return {"_note": "Defaults of the 10CL016's all-zero design (Vidor pin set) that basegen.py's rules don't explain "
+                     "yet, as bit positions (not a copy of the file): core cells [frame, byte, bit] to set / clear "
+                     "after the rules, periphery frames 0-36 as set bit indices (byte * 8 + bit), all unknown "
+                     "meaning.  Derived from Quartus 21.1.1's build of that design (basegen.py --derive).",
+            "size": len(z), "frame": g.frame, "nframes": g.nframes, "crc_init": g.init, "crc_first": g.crc_frames[0],
+            "core_unknown": sorted(truth - gen), "core_clear": sorted(gen - truth),
+            "periphery_unknown": {str(f): v for f, v in peri.items()}}
+
+
+def generate(d: dict | None = None) -> bytes:
+    """The all-zero baseline from rules 1-5 plus the defaults table; CRCs computed. No Quartus."""
+    d = d or json.load(open(DEFAULTS))
+    F, n = d["frame"], d["nframes"]
+    buf = bytearray(b"\xff" * PRE + bytes(n * F) + b"\xff" * (d["size"] - PRE - n * F))
+    for f, on in d["periphery_unknown"].items():
+        for k in on:
+            buf[PRE + int(f) * F + k // 8] |= 1 << k % 8
+    cells = (rules(set(), verbose=False) | {tuple(c) for c in d["core_unknown"]}) - {tuple(c) for c in d["core_clear"]}
+    for f, i, b in cells:
+        buf[PRE + f * F + i] |= 1 << b
+    for f in range(d["crc_first"], n):
+        s0 = PRE + f * F
+        buf[s0 + F - 2:s0 + F] = rbfgeom.crc16(bytes(buf[s0:s0 + F - 2]), d["crc_init"]).to_bytes(2, "little")
+    return bytes(buf)
+
+
+def main() -> int:
+    if "--derive" in sys.argv:                      # once, from Quartus's build: write the defaults table
+        z = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
+        d = derive_defaults(z)
+        json.dump(d, open(DEFAULTS, "w"), separators=(",", ":"))
+        np_ = sum(len(v) for v in d["periphery_unknown"].values())
+        print(f"{DEFAULTS}: {len(d['core_unknown'])} core cells to set, {len(d['core_clear'])} to clear, {np_} "
+              f"periphery bits")
+        assert generate(d) == z, "the generated file differs from Quartus's build"
+        print("generated file == Quartus's build")
+        return 0
+    if "--write" in sys.argv:                       # the baseline without Quartus
+        import hashlib
+        out = sys.argv[sys.argv.index("--write") + 1]
+        z = generate()
+        want = next(e["sha256"] for e in json.load(open(os.path.join(HERE, "data", "corpus.json")))["builds"]
+                    if e["job"] == "c10_016__lut0000_X10Y10N0__vidorlo")
+        got = hashlib.sha256(z).hexdigest()
+        if got != want:
+            print(f"generated baseline has SHA-256 {got}, not the recorded {want}")
+            return 1
+        open(out, "wb").write(z)
+        print(f"{out}: generated from models + defaults table (no Quartus); matches the recorded build")
+        return 0
+    z = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
+    rules(core_cells(z, rbfgeom.infer(z)))
     return 0
 
 

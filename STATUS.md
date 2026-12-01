@@ -1,22 +1,24 @@
 # Status
 
-Updated 2026-12-01 07:00. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 07:31. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
 **Goal:** small Verilog designs → Yosys → nextpnr → our assembler → a working bitstream for the 10CL016 (Arduino MKR
-Vidor 4000), without Quartus. **About 97% there.**
+Vidor 4000), without Quartus. **Reached 2026-12-01** (Quartus is now only the optional cross-check).
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
   on the board, among them a combination lock, a ROM and a multiply.
 - **How reliable:** 96% of fresh random designs (3-16 registers) are bit-exact against Quartus on the first build
   (115/120; small designs 80/80), none fail to route.
-- **Left for the goal:** **M7** — generate the empty-design baseline from models instead of one Quartus compile
-  (94.8% of its core bits today).
-- **After the goal:** more pins and clocks (M11), more multiplier shapes, RAM, Cyclone IV E.
+- **No Quartus needed:** `make baseline` generates the empty design from models plus a defaults table (Trellis-style,
+  positions of unknown meaning), byte-identical to Quartus's; `make design ... NOCHECK=1` then runs with no Quartus
+  at all. Without the cross-check a file is untested: 96% of fresh designs are exact on the first build.
+- **Next:** shrink the defaults table (periphery from periph.py's pin models, the 855 core cells), more pins and
+  clocks (M11), more multiplier shapes, RAM, Cyclone IV E.
 - **Waiting for you:** nothing.
-- **Running now:** nothing heavy; M7's way forward is your call (see the chat of 2026-12-01).
+- **Running now:** nothing heavy.
 
 ## Milestones
 
@@ -27,7 +29,7 @@ Vidor 4000), without Quartus. **About 97% there.**
 | M8 M9K ROM in the flow | done 2026-11-30, board 16/16 |
 | M9 long wires (R24, C16) in the database | done 2026-11-30 |
 | M6 first build exact without the correction loop | done 2026-12-01: 115/120 fresh designs (96%) |
-| M7 baseline from models | 94.8% of core bits (parked: I/O tile cells, periphery) |
+| M7 baseline from models | done 2026-12-01: rules for 96.6% of the core + a defaults table; byte-identical |
 | M10 multipliers (DSP) | done 2026-12-01: 8 x 8 multiply on the board 16/16 |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
@@ -49,7 +51,7 @@ Vidor 4000), without Quartus. **About 97% there.**
 | Multipliers (DSP) | 8 x 8 unsigned multiply (the corpus's operand shape) through the flow, on the board; other widths / signed not yet | ~70% |
 | nextpnr integration | uarch, database from our models (~4 min parallel build), `make design` | ~95% |
 | Timing model | from Quartus timing reports; nextpnr 11-16% above Quartus | ~65% |
-| Baseline from models | LAB pattern, M9K / multiplier / spine columns, I/O slot and pin-function rules: 94.8% of core bits | ~50% |
+| Baseline from models | rules (LAB pattern, M9K / multiplier / spine columns, I/O slots, pin functions) for 96.6% of the core cells; the rest and the periphery in data/defaults_10cl016.json | ~95% (rules: core ~97%, periphery 0%) |
 
 ### On the board
 
@@ -89,11 +91,13 @@ gate PASS, periphery identical before loading.
 - Also open: freeze the learned corrections so builds are reproducible; designs of 30-60 LEs; the correction loop can
   overwrite a verified correction with a refusal learnt with another route.
 
-### M7 in detail
+### M7 in detail (done)
 
-`basegen.py` regenerates 94.8% of the baseline's 25,509 core cells (2 wrong): the LAB pattern, the M9K, multiplier
-and clock-spine columns, and 116 I/O-slot rules (slot classes from fitter outcomes, pin functions from Intel's pin
-table). Left: ~1,330 I/O tile cells that neither explains, and the periphery frames. Done when it writes a file byte-identical to lo_quartus_0000.rbf and `make design` uses it.
+`basegen.py --write` (`make baseline`) builds the all-zero baseline without Quartus: rules 1-5 give 24,182 of the
+25,037 core cells (96.6%); `data/defaults_10cl016.json` adds the other 855, clears 2 and holds the periphery frames'
+19,068 set bits, all as positions of unknown meaning (the approach of Project Trellis's base configs and X-Ray's
+required features). The output equals Quartus's build byte for byte (SHA-256 checked on every run). Shrinking the table:
+the periphery from `periph.py`'s per-pin models, then the I/O tile cells.
 
 ### Working rules
 

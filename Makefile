@@ -1,5 +1,7 @@
 # Open flow for the blinky: Verilog -> Yosys -> ypnr.py (pack, place, route, assemble) -> out/ypnr_blink.rbf
-#   make baseline      the one Quartus step: the all-zero design the assembler starts from (out/lo_quartus_0000.rbf)
+#   make baseline      the all-zero design the assembler starts from (out/lo_quartus_0000.rbf), generated from models
+#                      plus data/defaults_10cl016.json (no Quartus; checked against the recorded SHA-256)
+#   make baseline-quartus  the same file compiled by Quartus instead (the cross-check)
 #   make blinky        build the bitstream (no Quartus)
 #   make blinky-check  also build the same netlist in Quartus with our placement/routing forced, and diff (needs Quartus)
 #   make npnr-blinky   the same design placed and routed by nextpnr-himbaechel (c10lp uarch, ../nextpnr built with it)
@@ -12,10 +14,13 @@ YOSYS ?= yosys
 out/blink.json: examples/blink.v
 	$(YOSYS) -q -p "read_verilog $<; synth_intel -family cyclone10lp -nodsp -nobram -top blink; write_json $@"
 
-out/lo_quartus_0000.rbf:
-	python3 flow/baseline.py
+out/lo_quartus_0000.rbf: mapping/basegen.py data/defaults_10cl016.json
+	python3 mapping/basegen.py --write $@
 
 baseline: out/lo_quartus_0000.rbf
+
+baseline-quartus:
+	python3 flow/baseline.py
 
 out/ypnr_blink.rbf: out/blink.json out/lo_quartus_0000.rbf flow/ypnr.py flow/ynet.py flow/router.py flow/asm.py lib/switchmodel.py
 	python3 flow/ypnr.py $< blink
@@ -96,10 +101,11 @@ npnr-lock: out/lock.json out/lo_quartus_0000.rbf
 	python3 nextpnr/npnr_io.py out/npnr_lock.json out/npnr_lock_side.json lock --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
 # your own design: make design V=path/to/file.v TOP=module  (ports K, A..D, Q; see flow/design.py)
+#   NOCHECK=1: no Quartus at all, but the file is then untested (the cross-check and gate need Quartus)
 design: out/lo_quartus_0000.rbf
-	python3 flow/design.py $(V) $(TOP)
+	python3 flow/design.py $(V) $(TOP) $(if $(NOCHECK),--no-check)
 
-.PHONY: design baseline blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock npnr-rom
+.PHONY: design baseline baseline-quartus blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock npnr-rom
 
 # M8: a 16-word ROM in an M9K (examples/rom.v, rom.hex): address from D1..D4, D5 = bit 0 xor bit 1 of the word
 out/rom.json: examples/rom.v examples/rom.hex

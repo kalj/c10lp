@@ -36,8 +36,8 @@ are ordinary output and may be used).
   - wider routing coverage (all R4 taps, C4, I/O);
   - clock enables and resets;
   - nextpnr integration;
-  - generating the all-zero baseline from models, so the flow needs no Quartus at all. Today `make baseline`
-    compiles it once with Quartus (about 15 s); the derived tables ship in `out/`.
+  - generating the all-zero baseline from models, so the flow needs no Quartus at all: done 2026-12-01
+    (`mapping/basegen.py`: rules for 96.6% of the core cells, plus a defaults table for the rest, as below).
 
 The chronological record, with every campaign, log file and decision, is in
 [`RESEARCH_LOG.md`](RESEARCH_LOG.md). Discussion with the original mapper's author is in
@@ -63,7 +63,7 @@ The chronological record, with every campaign, log file and decision, is in
 ## Open flow (Verilog → bitstream)
 
 ```bash
-make baseline        # once: Quartus compiles the empty design the assembler starts from (~15 s)
+make baseline        # once: generate the empty design the assembler starts from (models + defaults table; no Quartus)
 make blinky          # Yosys -> ypnr.py (pack, place, route, assemble) -> out/ypnr_blink.rbf; no Quartus
 make blinky-check    # cross-check: Quartus builds the same netlist with our placement and routing forced
                      # (RCF), then the two files are diffed
@@ -72,8 +72,11 @@ python3 hwtests/blinktest.py --yosys   # board: gate check, all-zero control, lo
 ```
 
 The design is `examples/blink.v` (a 24-bit counter on the 48 MHz clock, bit 23 on D5). The derived tables the
-flow reads ship in `out/`. The one Quartus step is `make baseline`: one compile of the empty design (Quartus Prime
-Lite 21.1.1; `baseline.py` checks the result's SHA-256), because Quartus bitstreams aren't committed. Limits today: the placer fills three fixed LABs
+flow reads ship in `out/`. `make baseline` generates the empty design from models (`mapping/basegen.py`) plus a
+defaults table (`data/defaults_10cl016.json`) and checks it against the SHA-256 of Quartus Prime Lite 21.1.1's build.
+Like Project Trellis's base configs and Project X-Ray's required features, the table lists the default bits the rules
+don't explain yet (855 core cells, 2 to clear, the 19,068 set bits of the periphery frames) as positions of unknown
+meaning; it shrinks as rules explain them. `make baseline-quartus` compiles the same file with Quartus instead. Limits today: the placer fills three fixed LABs
 (X8–X10, Y3) and the output must come from the one LE with a measured path to D5.
 
 ### Your own design (nextpnr)
@@ -89,10 +92,11 @@ openFPGALoader -c usb-blaster out/ypnr_mymodule.rbf    # SRAM only
 Ports by name: `K` = the 48 MHz clock (iCLK), `A`..`D` = inputs D1..D4, `Q` = output D5. Supported: LUT logic,
 registers on `K` with clock enable, asynchronous and synchronous clear (not enable and synchronous clear in one LAB);
 small designs (tens of LEs); one ROM of up to 512 words x 4 bits read through a `$readmemh` array (one M9K, data bits
-0..3; see `examples/rom.v`, tested on the board). Not yet: RAM, multipliers, other pins or clocks. In the stress tests
+0..3; see `examples/rom.v`, tested on the board); an 8 x 8 unsigned multiply in an embedded multiplier
+(`examples/mul.v`, tested on the board). Not yet: RAM, other multiplier shapes, other pins or clocks. In the stress tests
 87% of fresh random register networks come out bit-exact against Quartus's build of the same placement and routing
-on the first build (94% of those that route); about 1 in 8 larger ones doesn't route. The cross-check (`flow/ycheck.py`) and the gate need Quartus; without them (`python3 flow/design.py FILE TOP
---no-check`) the file is untested. Named examples: `make npnr-pins`, `npnr-lock`, `npnr-cnt-en`, `npnr-cnt-clr`,
+on the first build (94% of those that route); about 1 in 8 larger ones doesn't route. The cross-check (`flow/ycheck.py`) and the gate need Quartus; without them (`make design ... NOCHECK=1`, no Quartus
+anywhere) the file is untested. Named examples: `make npnr-pins`, `npnr-lock`, `npnr-cnt-en`, `npnr-cnt-clr`,
 `npnr-cnt-sclr`, `npnr-rom` (all tested on the board).
 
 ## Quick start

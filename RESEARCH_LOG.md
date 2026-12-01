@@ -2107,3 +2107,13 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (Gowin) starts from zeros plus a chip-db "const" table of always-set fuses and pip "default" fuses, parsed from the
   vendor's data files; Mistral (Cyclone V) has clear() to "all defaults" from its database; IceStorm (iCE40) starts
   from all zeros. None runs the vendor tool per installation; all ship derived default data. Relevant to M7 option (b).
+- 07:31 **M7 done: the baseline without Quartus** (user: "I like your recommendation. Go with that option" =
+  option (b), Trellis-style). basegen.py: the LAB pattern frozen as LAB_PATTERN (no longer learnt from the baseline at
+  run time); rules() / generate() / --write / --derive; data/defaults_10cl016.json: the bits the rules don't explain,
+  as positions of unknown meaning: 855 core cells to set, 2 to clear (the earlier "1,327 missed" counted the 59
+  all-ones postamble bytes as core cells; rules 1-5 explain 24,182 of 25,037 = 96.6%), and the 19,068 set bits of
+  periphery frames 0-36 (all unknown; periph.py's per-pin models aren't used for it yet). CRCs, preamble and postamble
+  computed. make baseline now generates the file and checks the recorded SHA-256: byte-identical to Quartus's build;
+  make baseline-quartus keeps the old path. With QUARTUS_BIN pointing to an empty directory, out/ removed: make
+  baseline + make design V=examples/mul.v TOP=mul NOCHECK=1 -> byte-identical to the checked, board-tested file.
+  Goal (B) reached: Verilog to a working bitstream with no Quartus. The cross-check / gate still use Quartus (optional).
