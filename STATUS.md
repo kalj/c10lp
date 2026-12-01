@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 07:31. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 09:12. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -10,15 +10,16 @@ Vidor 4000), without Quartus. **Reached 2026-12-01** (Quartus is now only the op
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
   on the board, among them a combination lock, a ROM and a multiply.
-- **How reliable:** 96% of fresh random designs (3-16 registers) are bit-exact against Quartus on the first build
-  (115/120; small designs 80/80), none fail to route.
-- **No Quartus needed:** `make baseline` generates the empty design from models plus a defaults table (Trellis-style,
-  positions of unknown meaning), byte-identical to Quartus's; `make design ... NOCHECK=1` then runs with no Quartus
-  at all. Without the cross-check a file is untested: 96% of fresh designs are exact on the first build.
-- **Next:** shrink the defaults table (periphery from periph.py's pin models, the 855 core cells), more pins and
-  clocks (M11), more multiplier shapes, RAM, Cyclone IV E.
+- **How reliable:** best effort today. Bit-exact against Quartus on the first build: 120/120 fresh small designs
+  (3-8 registers) and 23/30 bigger ones (10-37 registers) in the latest runs. Without the Quartus cross-check a user
+  can't tell which file is right.
+- **No Quartus needed:** `make baseline` generates the empty design (rules + a defaults table, byte-identical to
+  Quartus's); `make design ... NOCHECK=1` runs with no Quartus at all.
+- **New focus (user 2026-12-01): verified output without Quartus**, conservative instead of best effort: a file is
+  either certified exact from the evidence behind every bit, or refused. More features (RAM, multiplier shapes, pins)
+  wait until then. Plan below (V1-V5).
 - **Waiting for you:** nothing.
-- **Running now:** nothing heavy.
+- **Running now:** certification test on 40 new bigger designs (rd1700-1739).
 
 ## Milestones
 
@@ -31,9 +32,31 @@ Vidor 4000), without Quartus. **Reached 2026-12-01** (Quartus is now only the op
 | M6 first build exact without the correction loop | done 2026-12-01: 115/120 fresh designs (96%) |
 | M7 baseline from models | done 2026-12-01: rules for 96.6% of the core + a defaults table; byte-identical |
 | M10 multipliers (DSP) | done 2026-12-01: 8 x 8 multiply on the board 16/16 |
+| (B) Verilog → bitstream without Quartus | done 2026-12-01 |
+| **V verified output without Quartus** | **current: certify.py in testing (V1)** |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
 ## Details
+
+### Plan: verified output without Quartus
+
+The aim: never hand out a wrong file. A design is certified only when every bit we set is backed by evidence that
+holds independently of the rest of the design; otherwise it is refused, with the weak hops named. Measured as: false
+certificates on fresh designs cross-checked by Quartus (must be 0), and the share certified (to raise).
+
+How the other open toolchains do it (sources read 2026-12-01, RESEARCH_LOG.md): IceStorm decompiles each bitstream and
+proves it equivalent to the source in Yosys, and trusts its database because every vendor bitstream decompiles to
+equivalent Verilog; Trellis and X-Ray decode vendor builds and flag bits no database entry explains ("unknown"); their
+fuzzers enumerate every setting of a mux rather than sampling random designs. Our tables are learnt statistically from
+random corpora, so we add evidence grades on top.
+
+| Step | What | State |
+|---|---|---|
+| V1 certify | grade every hop by its source (`flow/certify.py`); a ledger of hops verified alone in exact designs; corrections frozen by kind (no silent overwrite) | in testing: 0 false certificates so far; 57/60 small, 6/30 bigger certified |
+| V2 decoder | our bitstream → features with our models, "unknown bits" listed (as Trellis / X-Ray); on Quartus's corpus builds it measures each table, on our own files every set bit must be explained | next |
+| V3 equivalence | decompile our file to a netlist, prove it equal to Yosys's netlist (Yosys equiv, as IceStorm's check.sh) | after V2 |
+| V4 exhaustive tables | per mux type and position class, force every input with the RCF oracle (Trellis-style enumeration) instead of corpus statistics; prioritised by what V1 refuses most | ongoing |
+| V5 bigger designs | 30-60 LEs: first-build exact and certified shares up (the weak hops V1 names) | ongoing |
 
 ### Components
 

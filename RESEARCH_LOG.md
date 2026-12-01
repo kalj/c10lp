@@ -2117,3 +2117,14 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   make baseline-quartus keeps the old path. With QUARTUS_BIN pointing to an empty directory, out/ removed: make
   baseline + make design V=examples/mul.v TOP=mul NOCHECK=1 -> byte-identical to the checked, board-tested file.
   Goal (B) reached: Verilog to a working bitstream with no Quartus. The cross-check / gate still use Quartus (optional).
+- 09:12 **How other open toolchains guarantee validity** (their sources read; user asked 2026-12-01):
+  IceStorm: icefuzz/check.sh decompiles each bitstream (icebox_vlog) and proves it equivalent to the source in Yosys
+  (equiv_make / equiv_induct / equiv_status -assert); confidence in the database from decompiling every vendor
+  (iCEcube2) bitstream to equivalent Verilog ("pretty confident that we have the 1K and 8K devices completely
+  documented"). Trellis: decoding writes bits no database entry explains as "unknown:" entries; fuzzers enumerate every
+  setting of a mux ("create post-place-and-route designs for all possibilities") and ignore arcs whose change spills
+  outside the tile. X-Ray: bit2fasm --verbose lists bits not converted to features (unknown_bit). Apicula: a
+  gowin_unpack decompiler. Common pattern: (1) exhaustive per-mux enumeration rather than statistics, (2) a decoder
+  whose "unknown bits" on vendor builds measure the database, (3) decompile + formal equivalence for our own output.
+  Our learnt tables are statistical (random corpora), hence certify.py's evidence grades; the analogue of (1) is the
+  RCF oracle forcing every input of a mux.
