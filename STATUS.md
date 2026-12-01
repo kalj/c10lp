@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 09:12. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 10:21. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -19,7 +19,7 @@ Vidor 4000), without Quartus. **Reached 2026-12-01** (Quartus is now only the op
   either certified exact from the evidence behind every bit, or refused. More features (RAM, multiplier shapes, pins)
   wait until then. Plan below (V1-V5).
 - **Waiting for you:** nothing.
-- **Running now:** certification test on 40 new bigger designs (rd1700-1739).
+- **Running now:** certification validation on 60 new bigger designs (rd1800-1859).
 
 ## Milestones
 
@@ -33,7 +33,7 @@ Vidor 4000), without Quartus. **Reached 2026-12-01** (Quartus is now only the op
 | M7 baseline from models | done 2026-12-01: rules for 96.6% of the core + a defaults table; byte-identical |
 | M10 multipliers (DSP) | done 2026-12-01: 8 x 8 multiply on the board 16/16 |
 | (B) Verilog → bitstream without Quartus | done 2026-12-01 |
-| **V verified output without Quartus** | **current: certify.py in testing (V1)** |
+| **V verified output without Quartus** | **current: V1 certify in testing; regression suite in place** |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
 ## Details
@@ -52,7 +52,7 @@ random corpora, so we add evidence grades on top.
 
 | Step | What | State |
 |---|---|---|
-| V1 certify | grade every hop by its source (`flow/certify.py`); a ledger of hops verified alone in exact designs; corrections frozen by kind (no silent overwrite) | in testing: 0 false certificates so far; 57/60 small, 6/30 bigger certified |
+| V1 certify | every hop graded by evidence: die-wide rules, per-key evidence from 12,611 Quartus corpus builds and from cross-checked stress designs (keys used at >= 3 positions, never contradicted), a ledger of hops verified alone; `make design NOCHECK=1` prints the verdict; `make regress` (7/7 examples pass) | in testing: 0 false certificates so far; 27/60 small, 1/30 bigger certified before the design evidence (re-grade), one key-backed wrong hop seen |
 | V2 decoder | our bitstream → features with our models, "unknown bits" listed (as Trellis / X-Ray); on Quartus's corpus builds it measures each table, on our own files every set bit must be explained | next |
 | V3 equivalence | decompile our file to a netlist, prove it equal to Yosys's netlist (Yosys equiv, as IceStorm's check.sh) | after V2 |
 | V4 exhaustive tables | per mux type and position class, force every input with the RCF oracle (Trellis-style enumeration) instead of corpus statistics; prioritised by what V1 refuses most | ongoing |
