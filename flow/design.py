@@ -45,7 +45,8 @@ def main() -> int:
         raise SystemExit(__doc__)
     src, top = args
     # a ROM ($readmemh) goes to one M9K (yosys/c10lp_m9k.txt, M8); other designs synthesise as before
-    rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if "$readmem" in open(src).read() else "")
+    is_rom = "$readmem" in open(src).read()
+    rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
     # a multiply ("*") goes to an embedded multiplier (yosys/c10lp_mul_map.v, M10)
     if re.search(r"[A-Za-z0-9_\])]\s*\*\s*[A-Za-z0-9_(]", open(src).read()):
@@ -57,15 +58,15 @@ def main() -> int:
          f"write_json out/{top}.json"], "Yosys")
     # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
-    tries = [(g, k) for g in ("1", "0") for k in range(6)] if rom else [("1", 0)]
+    tries = [(g, k) for g in ("1", "0") for k in range(6)] if is_rom else [("1", 0)]
     out = None
     for gen, skip in tries:
         env = dict(os.environ, C10LP_ROM_SKIP=str(skip), C10LP_M9K_GENERAL=gen)
         print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
-                   "--out-le", "auto"], "netlist", env).strip().splitlines()[0 if rom else -1])
+                   "--out-le", "auto"], "netlist", env).strip().splitlines()[0 if is_rom else -1])
         last = (gen, skip) == tries[-1]
         out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
-                   "--region", REGIONS, "--seeds", "20" if not rom else "8", "--rounds", "12" if not rom else "3"],
+                   "--region", REGIONS, "--seeds", "20" if not is_rom else "8", "--rounds", "12" if not is_rom else "3"],
                   "nextpnr place / route, assemble", env, fail=last)
         if out is not None:
             break
