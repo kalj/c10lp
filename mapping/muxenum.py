@@ -244,8 +244,11 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
     res = json.load(open(RES)) if os.path.exists(RES) else {}
     # (wire, line) measured until honoured twice, in different bases (the strict table's acceptance rule)
-    done = {k for k, n in collections.Counter(k for e in res.values() for k, v in e.get("probes", {}).items()
-                                               if v.get("honoured")).items() if n >= 2}
+    # done: accepted in the strict table (muxanalyse.py), or tried 4 times (some never get a background)
+    acc_ = json.load(open(os.path.join(OUT, "measured_sel.json"))) if os.path.exists(
+        os.path.join(OUT, "measured_sel.json")) else {}
+    tries = collections.Counter(k for e in res.values() for k in e.get("probes", {}))
+    done = set(acc_) | {k for k, n in tries.items() if n >= 4}
     used_src = collections.defaultdict(set)              # wire -> source LABs it was measured from
     for e in res.values():
         for en in e.get("entries", []):
