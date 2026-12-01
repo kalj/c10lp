@@ -2128,3 +2128,16 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   whose "unknown bits" on vendor builds measure the database, (3) decompile + formal equivalence for our own output.
   Our learnt tables are statistical (random corpora), hence certify.py's evidence grades; the analogue of (1) is the
   RCF oracle forcing every input of a mux.
+- 09:45 Posted the sixth comment on 14sea issue #3 (user: "time for an update of the README and an update in
+  the Issue"): https://github.com/14sea/Cyclone_CRAM_Mapper/issues/3#issuecomment-7305737940 (docs/UPSTREAM_COMMENT_6.md).
+  Before it, a fresh-clone test (Quartus unreachable) found the flow needed the uncommitted out/hopsolve.json: fixed
+  with the shipped extract out/hopsolve_flow.json; lock, mul and the chip database then build in the clone
+  byte-identical to the local ones. Also found: with today's tables the multiply design comes out 2 bits off Quartus
+  (later corrections changed its route); make design and certify.py both refused it. Being re-learnt; next a
+  regression suite over the board-tested examples after every table change.
+- Corpus evidence (corpusledger.py, 12,611 builds, 104,373 distinct hops): wrong share of uses per source: r4r4 /
+  r4drv / lfb 0, c4sel 0.06%, long 0.03%, table99 0.10%, corner 0.24%, c4drv 0.25%, solve 0.26%, r4drv_right 0.53%,
+  table >= 5 1.6%, neighbour 6.5%, fix 5.7%, table < 5 10.6%, oracle 98%. Per key (>= 5 uses at >= 3 positions,
+  never contradicted): c4sel 2,244 / 2,262, table 872 / 1,262, corner 588 / 782, c4drv 578 / 732, long 223 / 233.
+  certify.py on that (re-graded without the designs' own corrections): 27/60 small, 1/30 bigger certified; all 7
+  wrong designs refused, but rd1622's wrong hop (a long-wire key at the bottom edge) was key-backed.
