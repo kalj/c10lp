@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 03:13. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 04:21. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -16,7 +16,7 @@ Vidor 4000), without Quartus. **About 97% there.**
   (94.8% of its core bits today).
 - **After the goal:** multipliers (M10), more pins and clocks (M11), RAM, Cyclone IV E.
 - **Waiting for you:** nothing.
-- **Running now:** 1,000 corpus builds in the lower-left corner (bigger designs' first-build errors sit there), then relearn.
+- **Running now:** M10 (multipliers): 1,000 placed-multiplier corpus builds; M7 parked at 94.8%.
 
 ## Milestones
 
@@ -27,8 +27,8 @@ Vidor 4000), without Quartus. **About 97% there.**
 | M8 M9K ROM in the flow | done 2026-11-30, board 16/16 |
 | M9 long wires (R24, C16) in the database | done 2026-11-30 |
 | M6 first build exact without the correction loop | done 2026-12-01: 115/120 fresh designs (96%) |
-| **M7 baseline from models** | **current: 94.8% of core bits** |
-| M10 multipliers (DSP) | next after M7 |
+| M7 baseline from models | 94.8% of core bits (parked: I/O tile cells, periphery) |
+| **M10 multipliers (DSP)** | **current: Yosys mapping done, corpus building** |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
 ## Details
@@ -84,8 +84,8 @@ gate PASS, periphery identical before loading.
 
 - Reached with long wires in the database (M9) and stricter evidence per key (5 uses at 3+ positions) for
   long-wire hops, corner turns and C4 taps.
-- Bigger designs (5-37 LEs, rd1200-1219): all route, all exact after corrections, but first build 10/20 (under 20 LEs
-  6/7, 20-30 3/6, 30+ 1/7); their errors cluster in the lower-left corner (X2-5, Y2-6). Corner corpus running.
+- Bigger designs (5-37 LEs): first build 10/20 (rd1200-1219), 17/20 a day later (rd1300-1319, the corrections learnt
+  meanwhile carry over); all route and end exact. A corner corpus (X1-7, Y2-6) didn't help (A/B 16 vs 17).
 - Also open: freeze the learned corrections so builds are reproducible; designs of 30-60 LEs; the correction loop can
   overwrite a verified correction with a refusal learnt with another route.
 
