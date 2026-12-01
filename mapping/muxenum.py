@@ -188,7 +188,10 @@ def run(sx: int, sy: int, targets: list, maxp: int, workers: int) -> int:
     def work(k):
         out = []
         for rd in rounds[k::workers]:
-            fits, rbf = clones[k].force_batch([pb for _key, pb in rd], want_rbf=True)
+            try:
+                fits, rbf = clones[k].force_batch([pb for _key, pb in rd], want_rbf=True)
+            except Exception as e_:                      # noqa: BLE001  (a corrupt Quartus file: r3-002 set 10)
+                fits, rbf = [(False, f'fit failed: {str(e_)[:80]}')] * len(rd), None
             for (key, pb), (ok, msg) in zip(rd, fits):
                 tx, ty = parse(pb[2][-1])[1:3]
                 out.append((key, pb, ok, msg, area(rbf, zero, tx, ty, anc) if ok and rbf else None))
@@ -316,7 +319,10 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                     anc_probes.append((h, (s_, p_, pre + [L_a]), e))
                     break
         if anc_probes:
-            fits, rbf = pr.force_batch([pb for _h, pb, _e in anc_probes], want_rbf=True)
+            try:
+                fits, rbf = pr.force_batch([pb for _h, pb, _e in anc_probes], want_rbf=True)
+            except Exception as e_:                      # noqa: BLE001  (a corrupt Quartus file: r3-002 set 10)
+                fits, rbf = [(False, f'fit failed: {str(e_)[:80]}')] * len(anc_probes), None
             rec["anchor"] = {f"{e[3]},{e[4]}": {"hop": h, "cells": area(rbf, zero, e[3], e[4], anc)}
                              for (h, _pb, e), (ok, _msg) in zip(anc_probes, fits) if ok and rbf}
         # per target: its planned wire and every other candidate wire reachable from the same source buffer in <= 2
@@ -347,7 +353,10 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                     continue
                 w2, L, newp = lines[e][k]
                 rd.append((f"{w2}->{L}", (s, p, newp)))
-            fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
+            try:
+                fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
+            except Exception as e_:                      # noqa: BLE001  (a corrupt Quartus file: r3-002 set 10)
+                fits, rbf = [(False, f'fit failed: {str(e_)[:80]}')] * len(rd), None
             for (key, pb), (ok, msg) in zip(rd, fits):
                 tx, ty = parse(pb[2][-1])[1:3]
                 sx_, sy_ = parse(pb[2][0])[1:3]          # the source LAB: its driver area holds this probe's driver
@@ -513,7 +522,10 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
             opts[en] = lst
         for k in range(max((len(v) for v in opts.values()), default=0)):
             rd = [(opts[en][k][0], (s, p, opts[en][k][1])) for en, (s, p) in sig.items() if k < len(opts[en])]
-            fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
+            try:
+                fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
+            except Exception as e_:                      # noqa: BLE001  (a corrupt Quartus file: r3-002 set 10)
+                fits, rbf = [(False, f'fit failed: {str(e_)[:80]}')] * len(rd), None
             for (key, pb), (ok, msg) in zip(rd, fits):
                 sx_, sy_ = parse(pb[2][0])[1:3]
                 rec["probes"][key] = {"honoured": bool(ok), "msg": (msg or "")[:120], "path": pb[2],
