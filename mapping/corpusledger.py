@@ -12,7 +12,8 @@ Limits: this checks the cells we predict (extra cells show up as contradictions)
 lacks shows only in an "unknown bits" count (not yet: it needs the LE configuration of each build modelled too).
 Most tables were learnt from these same builds, so agreement here is in-sample; a contradiction is real.
 
-  corpusledger.py [--jobs J] [--limit N]     -> out/corpus_hops.json, a per-tag summary
+  corpusledger.py [--jobs J] [--limit N]     -> out/corpus_hops.json (per hop), out/corpus_keys.json (per table key:
+                                              uses, positions, contradictions), a per-source summary
 """
 from __future__ import annotations
 
@@ -32,7 +33,7 @@ def work(names):
     import routes
     import switchmodel as S
     m = S.Model()
-    hop = {}
+    hop, keys = {}, {}
     for path in names:
         name = os.path.basename(path)[:-len(".route.json")]
         rbf = os.path.join(OUT, name + ".rbf")
@@ -50,9 +51,9 @@ def work(names):
             except Exception:                           # noqa: BLE001
                 b = None
             if b:
-                priced[(u, v)] = (b, m.why.get((u, v)))
-        use = collections.Counter(c for b, _t in priced.values() for c in set(b))
-        for (u, v), (b, tag) in priced.items():
+                priced[(u, v)] = (b, m.why.get((u, v)), m.whykey.get((u, v)))
+        use = collections.Counter(c for b, _t, _k in priced.values() for c in set(b))
+        for (u, v), (b, tag, wk) in priced.items():
             ok = all(buf[32 + f * 255 + i] >> p & 1 for f, i, p in b)
             alone = all(use[c] == 1 for c in b)
             e = hop.setdefault(f"{u}->{v}", {"tag": tag, "ok": 0, "bad": 0, "ok_alone": 0, "bad_alone": 0,
@@ -62,7 +63,13 @@ def work(names):
                 e["ok_alone" if ok else "bad_alone"] += 1
             if not ok and len(e["bad_in"]) < 3:
                 e["bad_in"].append(name)
-    return hop
+            # per table key (the evidence that generalises across positions): uses, positions, contradictions
+            kk = f"{re.sub(r'[0-9]+$', '', str(tag))}#{wk}"
+            ke = keys.setdefault(kk, {"ok": 0, "bad": 0, "ok_alone": 0, "pos": set(), "bad_pos": set()})
+            ke["ok" if ok else "bad"] += 1
+            ke["ok_alone"] += ok and alone
+            (ke["pos"] if ok else ke["bad_pos"]).add(f"{u}->{v}")
+    return hop, keys
 
 
 def main() -> int:
@@ -73,15 +80,32 @@ def main() -> int:
     if "--limit" in args:
         files = files[:int(args[args.index("--limit") + 1])]
     chunks = [files[i::jobs * 4] for i in range(jobs * 4)]
-    allh = {}
+    allh, allk = {}, {}
     with cf.ProcessPoolExecutor(jobs) as ex:
-        for part in ex.map(work, chunks):
+        for part, kpart in ex.map(work, chunks):
+            for k, e in kpart.items():
+                a = allk.setdefault(k, {"ok": 0, "bad": 0, "ok_alone": 0, "pos": set(), "bad_pos": set()})
+                for f in ("ok", "bad", "ok_alone"):
+                    a[f] += e[f]
+                a["pos"] |= e["pos"]
+                a["bad_pos"] |= e["bad_pos"]
             for k, e in part.items():
                 a = allh.setdefault(k, {"tag": e["tag"], "ok": 0, "bad": 0, "ok_alone": 0, "bad_alone": 0, "bad_in": []})
                 for f in ("ok", "bad", "ok_alone", "bad_alone"):
                     a[f] += e[f]
                 a["bad_in"] = (a["bad_in"] + e["bad_in"])[:3]
     json.dump(allh, open(os.path.join(OUT, "corpus_hops.json"), "w"), separators=(",", ":"))
+    json.dump({k: {"ok": e["ok"], "bad": e["bad"], "ok_alone": e["ok_alone"], "pos": len(e["pos"]),
+                   "bad_pos": sorted(e["bad_pos"])[:5]} for k, e in allk.items()},
+              open(os.path.join(OUT, "corpus_keys.json"), "w"), separators=(",", ":"))
+    kt = collections.defaultdict(collections.Counter)
+    for k, e in allk.items():
+        t = k.split("#")[0]
+        kt[t]["keys"] += 1
+        kt[t]["keys ever bad"] += e["bad"] > 0
+        kt[t]["keys >=5 uses, >=3 pos, 0 bad"] += e["ok"] >= 5 and len(e["pos"]) >= 3 and not e["bad"]
+    for t, c in sorted(kt.items(), key=lambda x: -x[1]["keys"]):
+        print(f"  keys {t:14s} {dict(c)}")
     tag = collections.defaultdict(collections.Counter)
     for e in allh.values():
         t = re.sub(r"\d+$", "", str(e["tag"]))

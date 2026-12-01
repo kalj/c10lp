@@ -82,7 +82,11 @@ def main() -> int:
                 h.update(fn.encode() + open(os.path.join(HERE, d, fn), "rb").read())
     print(f"tables: {h.hexdigest()[:16]}")
     if "--no-check" in sys.argv:
-        print(f"-> {rbf} (NOT CHECKED: run without --no-check before loading it)")
+        # no Quartus: certify.py grades every routing hop by its evidence (in testing: no wrong file certified so
+        # far, but a statistical grade, not a proof)
+        r = subprocess.run([sys.executable, "flow/certify.py", top], cwd=HERE, capture_output=True, text=True)
+        print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-300:])
+        print(f"-> {rbf} (NOT CHECKED against Quartus: run without NOCHECK=1 before relying on it)")
         return 0
     out = run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, "--timing", "--fresh"],
               "Quartus cross-check (ycheck)")

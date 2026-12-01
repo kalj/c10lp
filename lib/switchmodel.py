@@ -311,6 +311,8 @@ class Model:
         self.allow_rcf_refused = False                   # iopaths.py: corpus routes prove their hops legal
         self._memo = {}                                  # bits() per (u, v, min_inst)
         self.why = {}                                    # bits(): the source that priced each hop (certify.py)
+        self.whykey = {}                                 # ... and the table key (or the hop itself, when absolute)
+        self._wk = self._lk = None
         self._w = None
         self._lfb_any = None
         # local feedback measured with the RCF oracle (R4 detours, out/localfb_oracle*.json): class-independent, so
@@ -406,11 +408,12 @@ class Model:
         """Absolute (frame, byte, plane) bits of hop u -> v, or None if the model has no such switch type."""
         k = (u, v, min_inst)
         if k not in self._memo:
-            self._w = None
+            self._w = self._wk = None
             b = self._bits(u, v, min_inst)
             if b is None and not (self._fix or {}).get(f"{u}->{v}"):
                 b = self._long(u, v)                     # M9: only where nothing else prices the hop (not a refused one)
-                self._w = "long" if b else self._w
+                if b:
+                    self._w, self._wk = "long", self._lk
             if b and v.startswith("R4_X13_") and not f"{u}->{v}" in (self._fix or {}):
                 # an R4 starting in the M9K column X13 (driven from X12): its driver cells 4 frames later too (mul at
                 # X18Y6: our X12 + 16 / + 18, Quartus's + 20 / + 22, same rows, 3 hops)
@@ -428,6 +431,7 @@ class Model:
                 b = b2
             self._memo[k] = b
             self.why[(u, v)] = self._w if b is not None else None
+            self.whykey[(u, v)] = (self._wk or f"{u}->{v}") if b is not None else None
         return self._memo[k]
 
     def _long(self, u: str, v: str):
@@ -442,6 +446,7 @@ class Model:
             self._longwire = json.load(open(pl)) if os.path.exists(pl) else {}
         lk = (f"{pu_[0]}|{pu_[3]}|{pv_[0]}|{pv_[3]}|{pu_[1] - pv_[1]}|{pu_[2] - pv_[2]}|{(pv_[1] + pv_[2]) % 4}"
               f"|{pv_[1] % 8}")
+        self._lk = lk
         lc = self._longwire.get(lk)
         an = anchor(pv_[1], pv_[2]) if lc else None
         if not (lc and an):
@@ -501,7 +506,7 @@ class Model:
                 e = self._corner.get(f"{kd}|{kk}")
                 an = CO.anchor(dx, dy)
                 if e and an:
-                    self._w = "corner"
+                    self._w, self._wk = "corner", f"{kd}|{kk}"
                     out = [G.cell_of(an[0] + f, an[1] + r) for f, r in e]
                     return None if None in out else out
             # no corner entry: fall through (a bottom-edge C4's turn has an exact per-position solve, used by the pin
@@ -529,7 +534,7 @@ class Model:
             self._w = f"solve{e[0]}" if e else None
             return [tuple(c) for c in e[2]] if e else None
         if key[0] == "R4" and key[2] == "R4" and key[5] == 0:
-            self._w = "r4r4"
+            self._w, self._wk = "r4r4", "rule"
             return self._r4r4(u, v)
         if key[0] == "LE_BUFFER" and key[2] == "R4" and key[4:6] == (1, 0):
             # right-going drivers (r4drv_right.py): legal per (buffer, phase); a bit pair at frames +16/+18 of the
@@ -544,19 +549,19 @@ class Model:
             a = anchor(ax, ay)
             if not e or a is None:
                 return None
-            self._w = "r4drv_right"
+            self._w, self._wk = "r4drv_right", f"{key[1]}|{key[3]}|{ph}"
             out = [G.cell_of(a[0] + f, a[1] + l) for f, l in e]
             return None if None in out else out
         if self.r4 and key[0] == "LE_BUFFER" and key[2] == "R4" and key[4:6] == (-3, 0):
-            self._w = "r4drv"
+            self._w, self._wk = "r4drv", "rule"
             return self._r4_driver(key[1], key[3], ax, ay)
         if key[0] == "LE_BUFFER" and key[2] == "LOCAL_INTERCONNECT" and key[4:6] == (0, 0) and (key[1], key[3]) in self.lfb:
             a = anchor(ax, ay)
-            self._w = "lfb"
+            self._w, self._wk = "lfb", f"{key[1]}|{key[3]}"
             out = [G.cell_of(a[0] + f, a[1] + l) for f, l in self.lfb[(key[1], key[3])]]
             return None if None in out else out
         if key[0] == "LE_BUFFER" and key[2] == "LOCAL_INTERCONNECT" and key[4] in (-1, 1) and key[5] == 0:
-            self._w = "neighbour"
+            self._w, self._wk = "neighbour", f"{key[1]}|{key[4]}|{key[3]}"
             return self._neighbour(key[1], key[4], ax - key[4], ay, key[3])
         e = self.t.get(key + (klass(kind(key), ax, ay),))
         if e is None and key[0] == "LE_BUFFER" and key[2] == "LOCAL_INTERCONNECT" and key[4:6] == (0, 0):
@@ -580,7 +585,7 @@ class Model:
                 c = None
             if c:
                 e = [99, 1.0, c]
-                self._w = "c4drv"
+                self._w, self._wk = "c4drv", f"{key[1]}|{key[3]}|{key[4]}|{key[5]}|{(ax + ay) % 4}" + (f"|e{sy}" if sy < 2 else "")
         if key[0] == "C4" and key[2] == "LOCAL_INTERCONNECT":
             # C4 taps from the corpus (c4sel.py): per (wire, column offset, row offset, line, X mod 8), the cells near
             # the line's select row set in >= 80% of the uses.  Preferred over the corpus table, whose C4 selects keep
@@ -600,6 +605,7 @@ class Model:
             # (wrong 6 times in 50 held-out)
             e = [99, 1.0, c] if c else (e if e and e[0] == 99 else None)
             self._w = "c4sel" if c else "oracle" if e else None
+            self._wk = k5 if c else None
         a = anchor(ax, ay)
         if not e or e[0] < min_inst or a is None:
             if any(p_ and p_[0] == "C4" and p_[2] < 2 for p_ in (parse(u), parse(v))):
@@ -614,6 +620,7 @@ class Model:
             return None
         if self._w is None:
             self._w = f"table{e[0]}"                     # the corpus class table, by its instance count
+            self._wk = str(key + (klass(kind(key), ax, ay),))
         out = [G.cell_of(a[0] + f, a[1] + l) for f, l in e[2]]
         return None if None in out else out
 

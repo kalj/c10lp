@@ -2,19 +2,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Certify or refuse a routed design without Quartus: is every hop priced from strong evidence?
 
-Every hop of our route (out/ypnr_TOP.rcf) is priced by lib/switchmodel.py, which records the source (Model.why):
-  strong  solveN (the exact per-position solve, N builds), r4r4, r4drv, r4drv_right, lfb, neighbour (die-wide
-          rules), c4drv, c4sel, corner (learnt key tables with strict evidence), tableN with N >= TABLE_MIN
-  not on their own (wrong in the 30 bigger designs rd1600-1629, 2026-12-01): fix (a cross-check's correction: another
-          design proved other cells for the same hop) and oracle / table99 (measured entries)
-  weak    long (the long-wire fallback), ...+shift (an ad-hoc frame shift), tableN with a small N, an unpriced
-          routing hop, and hops into or out of an M9K or a multiplier (their taps are graded separately; not yet)
-Hops priced by other code are not graded here: the clock tree (GLOBAL_CLK ... BLK_CLK_BUF) and LAB control
-(LOCAL_INTERCONNECT -> LAB_CONTROL_MUX) are die-wide rules; an I/O block's input mux (the D5 output path) comes from
-the pin path library.
-  plus: a hop of the pin path library (Quartus's own corpus routes, exact cells), and a hop in the ledger of verified
-  hops (out/verified_hops.json: this node pair with these cells was in a design exact against Quartus's forced build
-  where no other hop of that design shared a cell with it, which could hide an error)
+Every hop of our route (out/ypnr_TOP.rcf) is priced by lib/switchmodel.py, which records the source and the table key
+(Model.why, Model.whykey).  A hop is backed by:
+  key       its table key was used in Quartus's corpus builds (out/corpus_keys.json, mapping/corpusledger.py) at >= 3
+            positions, >= 5 times, at least once with no other hop sharing its cells, and never contradicted;
+  hop       an absolute entry (an exact per-position solve, a correction) confirmed alone at this very position;
+  verified  the ledger (out/verified_hops.json): this hop with these cells, alone, in a design exact against Quartus;
+and never contradicted at this position in the corpus (out/corpus_hops.json).  Not graded here: the clock tree, LAB
+control (die-wide rules), the pin path library's hops (Quartus's own corpus routes).  Hops into or out of an M9K or
+a multiplier are weak for now (their taps aren't scored yet).
 A design is certified when no hop is weak.  The claim to test: a certified design is exact against Quartus's forced
 build.  Exit 0 if certified.
 
@@ -33,24 +29,43 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 import rcfforce as F  # noqa: E402
 import switchmodel as S  # noqa: E402
 
-TABLE_MIN = 5
-STRONG = {"r4r4", "r4drv", "r4drv_right", "lfb", "neighbour", "c4drv", "c4sel", "corner"}
+# key-level evidence from Quartus's corpus (mapping/corpusledger.py, 12,611 builds): a hop is backed when its table key
+# was used at >= KEY_POS distinct positions, >= KEY_USES times, at least once with no other hop sharing its cells, and
+# never contradicted; and this hop itself was never contradicted in the corpus
+KEY_USES, KEY_POS = 5, 3
 OTHER = {("GLOBAL_CLK_H", "GLOBAL_CLK_V"), ("GLOBAL_CLK_V", "SCLK_TO_ROWCLK_BUF"), ("SCLK_TO_ROWCLK_BUF", "LAB_CLK"),
          ("LAB_CLK", "BLK_CLK_BUF"), ("LOCAL_INTERCONNECT", "LAB_CONTROL_MUX")}
 BLOCKS = ("DSP_BUFFER", "M4K_BUFFER", "BLOCK_INPUT_MUX", "DSP_", "M9K")
+_EV = {}
+
+
+def evidence():
+    if not _EV:
+        import json
+        for k, f in (("hops", "corpus_hops.json"), ("keys", "corpus_keys.json")):
+            p = os.path.join(HERE, "out", f)
+            _EV[k] = json.load(open(p)) if os.path.exists(p) else {}
+    return _EV
+
+
+def backed(u: str, v: str, tag, key) -> str | None:
+    """Why the hop is backed by the corpus ("key", "hop"), or None."""
+    if tag is None:
+        return None
+    ev = evidence()
+    h = ev["hops"].get(f"{u}->{v}")
+    if h and h["bad"]:
+        return None                                  # contradicted at this very position
+    k = ev["keys"].get(f"{re.sub(r'[0-9]+$', '', str(tag))}#{key}")
+    if k and not k["bad"] and k["ok"] >= KEY_USES and k["pos"] >= KEY_POS and k["ok_alone"] >= 1:
+        return "key"
+    if h and h["ok_alone"] >= 1 and str(tag).startswith(("solve", "fix")):
+        return "hop"                                 # an absolute entry, confirmed alone at this position
+    return None
 
 
 def kind(n: str) -> str:
     return re.sub(r"_X\d+.*", "", n)
-
-
-def strong(tag: str | None) -> bool:
-    if tag is None:
-        return False
-    if tag in STRONG or tag.startswith("solve"):
-        return True
-    m = re.fullmatch(r"table(\d+)", tag)                # 99: oracle-measured, wrong in 3 of 30 bigger designs
-    return bool(m) and TABLE_MIN <= int(m[1]) < 99
 
 
 LEDGER = os.path.join(HERE, "out", "verified_hops.json")
@@ -118,14 +133,17 @@ def grade(top: str, m: S.Model | None = None) -> dict:
         except Exception:                                # noqa: BLE001  (a node outside the model)
             b = None
         tag = m.why.get((u, v)) if b is not None else None
+        why = backed(u, v, tag, m.whykey.get((u, v))) if b is not None else None
         if any(x.startswith(BLOCKS) for x in (u, v)):
-            tag = f"block:{tag}"
+            tag, why = f"block:{tag}", None
         cells[(u, v)] = b
-        if not strong(tag) and verified(led, u, v, b):
+        if why:
+            tag = f"{why}:{tag}"
+        elif verified(led, u, v, b):
             tag = f"verified:{tag}"
         hops[(u, v)] = tag
         tags[re.sub(r"\d+$", "", str(tag))] += 1
-        if not (strong(tag) or str(tag).startswith("verified:")):
+        if not str(tag).startswith(("key:", "hop:", "verified:")):
             weak.append((u, v, tag))
     return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells}
 
