@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Work-queue worker for a second machine (more cores for Quartus fits), coordinated through a git repository.
+
+The queue repository has tasks/ (pushed by the coordinating session) and results/ (pushed back here).  A task file
+tasks/<id>.json:
+  {"id": "<id>", "commit": "<c10lp commit>", "script": "mapping/muxenum.py", "args": ["--region", "2,2,12,10"],
+   "outputs": ["out/muxenum.json"], "env": {"NPAR": "24"}}
+The worker claims a task by committing claims/<id> (a push conflict means another worker won: it pulls and moves on),
+checks out exactly that c10lp commit in its own work tree, checks the Quartus version through the generated baseline
+(make baseline's SHA-256 check), runs the script, and pushes results/<id>/: the named outputs (JSON only) and
+log.txt (the last 200 lines).
+
+Safety: only scripts in ALLOWED run, with the task's arguments as a list (no shell); env keys are limited to ENV_KEYS;
+only .json outputs under out/ are copied back (never RBF / SOF / RCF files or Quartus databases).
+
+  queue_worker.py QUEUE_DIR C10LP_DIR [--once] [--poll SECONDS]
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+ALLOWED = {"mapping/muxenum.py", "mapping/designcheck.py", "mapping/corpusledger.py", "flow/regress.py",
+           "mapping/basegen.py"}
+ENV_KEYS = {"NPAR", "DC_JOBS", "NPNR_PAR", "C10LP_DB_JOBS", "DC_RES"}
+
+
+def git(repo: str, *args, check=True):
+    return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, check=check)
+
+
+def claim(queue: str, tid: str) -> bool:
+    git(queue, "pull", "-q", "--rebase")
+    os.makedirs(os.path.join(queue, "claims"), exist_ok=True)
+    p = os.path.join(queue, "claims", tid)
+    if os.path.exists(p) or os.path.exists(os.path.join(queue, "results", tid)):
+        return False
+    open(p, "w").write(f"{os.uname().nodename} {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+    git(queue, "add", p)
+    git(queue, "commit", "-qm", f"claim {tid}")
+    if git(queue, "push", "-q", check=False).returncode:
+        git(queue, "reset", "-q", "--hard", "HEAD~1")    # someone else pushed first: drop the claim, try later
+        return False
+    return True
+
+
+def run_task(queue: str, c10lp: str, t: dict) -> None:
+    tid = t["id"]
+    out = os.path.join(queue, "results", tid)
+    os.makedirs(out, exist_ok=True)
+    log = []
+    if t["script"] not in ALLOWED:
+        log.append(f"refused: script {t['script']} not allowed")
+    else:
+        git(c10lp, "fetch", "-q", "origin")
+        git(c10lp, "checkout", "-q", "--detach", t["commit"])
+        env = dict(os.environ, **{k: str(v) for k, v in t.get("env", {}).items() if k in ENV_KEYS})
+        b = subprocess.run(["make", "baseline"], cwd=c10lp, capture_output=True, text=True)
+        log.append(b.stdout[-500:] + b.stderr[-500:])
+        if b.returncode:
+            log.append("refused: the baseline doesn't match the recorded build (another Quartus version?)")
+        else:
+            t0 = time.time()
+            r = subprocess.run([sys.executable, t["script"], *map(str, t.get("args", []))], cwd=c10lp, env=env,
+                               capture_output=True, text=True)
+            log.append((r.stdout + r.stderr)[-20000:])
+            log.append(f"exit {r.returncode}, {time.time() - t0:.0f} s")
+            for o in t.get("outputs", []):
+                src = os.path.normpath(os.path.join(c10lp, o))
+                if not (o.startswith("out/") and o.endswith(".json") and src.startswith(os.path.join(c10lp, "out"))):
+                    log.append(f"skipped output {o}: only out/*.json is returned")
+                elif os.path.exists(src):
+                    shutil.copy(src, os.path.join(out, os.path.basename(o)))
+    lines = "\n".join(log).splitlines()[-200:]
+    open(os.path.join(out, "log.txt"), "w").write("\n".join(lines) + "\n")
+    git(queue, "add", out)
+    git(queue, "commit", "-qm", f"result {tid}")
+    for _ in range(5):
+        if not git(queue, "push", "-q", check=False).returncode:
+            return
+        git(queue, "pull", "-q", "--rebase", check=False)
+        time.sleep(5)
+
+
+def main() -> int:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 2:
+        raise SystemExit(__doc__)
+    queue, c10lp = map(os.path.abspath, args)
+    poll = int(sys.argv[sys.argv.index("--poll") + 1]) if "--poll" in sys.argv else 60
+    while True:
+        git(queue, "pull", "-q", "--rebase", check=False)
+        tdir = os.path.join(queue, "tasks")
+        for f in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
+            if not f.endswith(".json"):
+                continue
+            t = json.load(open(os.path.join(tdir, f)))
+            if claim(queue, t["id"]):
+                print(f"{time.strftime('%H:%M:%S')} running {t['id']}", flush=True)
+                run_task(queue, c10lp, t)
+                print(f"{time.strftime('%H:%M:%S')} done {t['id']}", flush=True)
+        if "--once" in sys.argv:
+            return 0
+        time.sleep(poll)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
