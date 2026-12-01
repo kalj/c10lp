@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 10:53. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 11:23. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -8,8 +8,9 @@ Updated 2026-12-01 10:53. History and reasoning: RESEARCH_LOG.md.
 - **(A) Quartus-free blinky**: reached 2026-11-25.
 - **(B) Small Verilog designs → Yosys → nextpnr → our assembler → a working bitstream, without Quartus**: reached
   2026-12-01 (Quartus is now only the optional cross-check).
-- **(C) Reliable without Quartus**: the flow either certifies a file as correct or refuses it, and a certified file is
-  trustworthy without Quartus. **Current goal**; done when every criterion below holds (section "Goal C").
+- **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
+  measured or proven, never inferred from statistics; anything else is refused. **Current goal**; done when every
+  criterion below holds (section "Goal C"). Milestones R1-R8 lead there.
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
@@ -19,8 +20,8 @@ Updated 2026-12-01 10:53. History and reasoning: RESEARCH_LOG.md.
   can't tell which file is right.
 - **No Quartus needed:** `make baseline` generates the empty design (rules + a defaults table, byte-identical to
   Quartus's); `make design ... NOCHECK=1` runs with no Quartus at all.
-- **Focus (user 2026-12-01): goal C**, conservative instead of best effort. More features (RAM, multiplier shapes,
-  pins) wait until then. Criteria and plan (V1-V5) below.
+- **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
+  shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
 - **Running now:** certification validation on 60 new bigger designs (rd1800-1859).
 
@@ -36,43 +37,54 @@ Updated 2026-12-01 10:53. History and reasoning: RESEARCH_LOG.md.
 | M7 baseline from models | done 2026-12-01: rules for 96.6% of the core + a defaults table; byte-identical |
 | M10 multipliers (DSP) | done 2026-12-01: 8 x 8 multiply on the board 16/16 |
 | (B) Verilog → bitstream without Quartus | done 2026-12-01 |
-| **(C) reliable without Quartus** | **current: criteria C1-C6 below; V1 certify in testing, regression suite in place** |
+| **(C) full reliability without Quartus** | **current: criteria C1-C7, milestones R1-R8 below** |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
 ## Details
 
-### Goal C: reliable without Quartus (criteria)
+### Goal C: full reliability without Quartus
 
-Reached when all of these hold at once, with the tables frozen (one tables fingerprint, `make design` prints it):
+A certified file is correct by construction. Every bit it sets comes from one of:
+- **the baseline**, generated and byte-identical to Quartus's;
+- **a proven rule**: LUT masks, LE modes and controls, the die-wide routing rules, each a complete decode or checked
+  against all corpus uses with 0 contradictions;
+- **a measured switch**: a mux code measured with the RCF oracle (Quartus forced to use exactly that switch) at
+  that very position, every input of the mux, so shared cells are part of the measurement.
+
+No bit rests on generalising a learnt pattern to a new position. Strict mode builds nextpnr's database from measured
+switches only, so every route it finds is certifiable; a design that needs anything else is refused. What remains
+are two stated, tested assumptions: separate muxes' settings are independent (SRAM configuration), and Quartus's
+forced build is the reference.
+
+Done when all of these hold with frozen tables:
 
 | # | Criterion | Today |
 |---|---|---|
-| C1 | **No false certificate:** a validation set of fresh random designs, never used for learning, built with `make design NOCHECK=1` and then cross-checked by Quartus: 0 certified designs differ, with at least 300 certified designs in the set (rule of three: false-certificate rate below 1% at 95% confidence) | 1 false in about 100 certificates (rd1824, an illegal C4 → C4 hop; legality evidence being added) |
-| C2 | **Useful:** in that set, at least 90% of small designs (3-8 registers) and at least 70% of bigger ones (10-37 registers) certified | small 27/60, bigger 25/60 (latest run) |
-| C3 | **Independent checks:** every certified file passes the decoder (each set bit explained by the design's features plus the baseline, no unknown bits; V2) and decompiles to a netlist proven equivalent to Yosys's (V3) | not built |
-| C4 | **Every feature graded:** ROM (M9K) and multiplier taps and ports are graded too; all board-tested examples certified on rebuild | 5/7 examples (ROM, multiply not graded) |
-| C5 | **Silicon:** at least 5 new designs that were certified and never cross-checked by Quartus pass on the board | 0 |
-| C6 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical (lock, multiply, chip database); regress 7/7 |
+| C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or measured switch at that position; `certify.py --strict` lists the source of every bit | soft grade only (statistical keys) |
+| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | none measured this way yet |
+| C3 | **Assumptions tested:** composition (designs combining many measured switches at once) exact against Quartus in every case of a test set | not started |
+| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | soft grade: 1 false in about 100 |
+| C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | not built |
+| C6 | **Silicon:** at least 5 new strict-certified designs, never cross-checked, pass on the board | 0 |
+| C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical; regress 7/7 |
 
-### Plan: verified output without Quartus
+### Milestones toward C
 
-The aim: never hand out a wrong file. A design is certified only when every bit we set is backed by evidence that
-holds independently of the rest of the design; otherwise it is refused, with the weak hops named. Measured as: false
-certificates on fresh designs cross-checked by Quartus (must be 0), and the share certified (to raise).
+| # | Milestone | State |
+|---|---|---|
+| R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: small 44/60, bigger about 5% certified; 1 false certificate (rd1824) led to the legality check |
+| R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | next |
+| R3 | **First measured region:** every switch kind over the region the placer uses for small designs (about X2-X12, Y2-Y10); measured-switch table and strict `certify.py --strict` | |
+| R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | |
+| R5 | **Decoder and equivalence:** decoder with unknown-bit report; decompile to a netlist and prove it equivalent to Yosys's (C5) | |
+| R6 | **Composition and validation:** C3 test set; 300 strict-certified fresh designs cross-checked (C4) | |
+| R7 | **Wider coverage:** the region extended for bigger designs; M9K and multiplier ports, pin paths, clock measured (C2 complete) | |
+| R8 | **Silicon and release:** 5 strict-certified designs on the board, clone test, frozen tables (C6, C7) | |
 
 How the other open toolchains do it (sources read 2026-12-01, RESEARCH_LOG.md): IceStorm decompiles each bitstream and
 proves it equivalent to the source in Yosys, and trusts its database because every vendor bitstream decompiles to
-equivalent Verilog; Trellis and X-Ray decode vendor builds and flag bits no database entry explains ("unknown"); their
-fuzzers enumerate every setting of a mux rather than sampling random designs. Our tables are learnt statistically from
-random corpora, so we add evidence grades on top.
-
-| Step | What | State |
-|---|---|---|
-| V1 certify | every hop graded by evidence: die-wide rules, per-key evidence from 12,611 Quartus corpus builds and from cross-checked stress designs (keys used at >= 3 positions, never contradicted), a ledger of hops verified alone; `make design NOCHECK=1` prints the verdict; `make regress` (7/7 examples pass) | in testing: 0 false certificates so far; 27/60 small, 1/30 bigger certified before the design evidence (re-grade), one key-backed wrong hop seen |
-| V2 decoder | our bitstream → features with our models, "unknown bits" listed (as Trellis / X-Ray); on Quartus's corpus builds it measures each table, on our own files every set bit must be explained | next |
-| V3 equivalence | decompile our file to a netlist, prove it equal to Yosys's netlist (Yosys equiv, as IceStorm's check.sh) | after V2 |
-| V4 exhaustive tables | per mux type and position class, force every input with the RCF oracle (Trellis-style enumeration) instead of corpus statistics; prioritised by what V1 refuses most | ongoing |
-| V5 bigger designs | 30-60 LEs: first-build exact and certified shares up (the weak hops V1 names) | ongoing |
+equivalent Verilog; Trellis and X-Ray decode vendor builds and flag bits no database entry explains ("unknown"), and
+their fuzzers enumerate every setting of a mux rather than sampling random designs. R2-R4 are that enumeration.
 
 ### Components
 
