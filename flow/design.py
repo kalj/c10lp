@@ -72,6 +72,15 @@ def main() -> int:
             break
     print("\n".join(ln for ln in out.splitlines() if ln.startswith(("round", "  bundle")) or "LEs from" in ln))
     rbf = os.path.join(OUT, f"ypnr_{top}.rbf")
+    # the tables this build used (git-tracked out/*.json, data/): the same fingerprint and input give the same file
+    import hashlib
+    h = hashlib.sha256()
+    for d in ("out", "data"):
+        for fn in sorted(os.listdir(os.path.join(HERE, d))):
+            if fn.endswith(".json") and subprocess.run(["git", "ls-files", "--error-unmatch", f"{d}/{fn}"], cwd=HERE,
+                                                       capture_output=True).returncode == 0:
+                h.update(fn.encode() + open(os.path.join(HERE, d, fn), "rb").read())
+    print(f"tables: {h.hexdigest()[:16]}")
     if "--no-check" in sys.argv:
         print(f"-> {rbf} (NOT CHECKED: run without --no-check before loading it)")
         return 0
