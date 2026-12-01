@@ -2157,3 +2157,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   60 new small designs (rd1900-1959): 60/60 exact on the first build, 57 certified (95%); 40 new bigger designs
   (rd2000-2039, 10-37 registers): 40/40 exact, 27 certified (68%). No false certificate in these 84. Running total of
   soft certificates since 2026-12-01 morning: about 190, 1 false (rd1824, before the legality check).
+- 12:34 **R2 harness, first results.** mprobe base designs (lib/xdev.py: per target LAB one single-input LE,
+  its own source LE placed to drive the candidate wire directly; the target LE alternates N0 / N14) and
+  mapping/muxenum.py run2 (probes batched one per target per fit, absolute cells; force_batch can now assemble).
+  Fits ~5-6 s; 60 bases over 8 targets in 7 min (411 probes, 318 honoured). Decomposition (mapping/muxanalyse.py):
+  background per base and target = cells common to the base build and all its honoured probes there (other nets are
+  fixed by the .rcf); rest = select code + the LE's input-mux cells for (line, slot). First check: 10/10 model codes
+  inside the measured cells, and the input-mux remainder identical across wires and target LABs (line 16 slot N0:
+  (-5, 1); line 1: (-5, 0), (-2, 0)). Yield per base still low (one wire taps few lines): next more lines per target.

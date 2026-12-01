@@ -229,7 +229,10 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set):
 
 
 def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
-    """Each base: up to 8 (target, wire) pairs, each source LE driving its wire directly; probes: every line 0..37."""
+    """Each base: up to 8 (target, wire) pairs, each source LE driving its wire directly; probes: up to 12 (wire,
+    line) per target, the planned wire's legal lines and other wires the source reaches in <= 2 legal hops."""
+    import switchmodel as S
+    m = S.Model()
     lg = json.load(open(os.path.join(OUT, "legality.json")))
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
@@ -273,15 +276,32 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
         for e, (s, p) in sig.items():
             rec["base"][f"{e[3]},{e[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, e[3], e[4], anc)}
         rec["dslot"] = dslot
-        lines = {e: [ln for ln in range(38) if legal_here(lg, e[5], f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}")]
-                 for e in sig}                           # only lines legal by their legality key (coverage, not
-        for k in range(max((len(v) for v in lines.values()), default=0)):   # correctness, if one is missed)
+        # per target: its planned wire and every other candidate wire reachable from the same source buffer in <= 2
+        # legal hops, each with its legal lines (several lines per target and base: the base's background is then
+        # the cells common to all of them, with nothing of a selection left in it)
+        used = {x for pth in paths.values() for x in pth}
+        lines = {}
+        for e in sig:
+            buf = f"LE_BUFFER_X{e[0]}_Y{e[1]}_N0_I{e[6]}"
+            opts = []
+            for w2, *_rest in [(e[5],)] + [(c[0],) for c in cand[(e[3], e[4])] if c[0] != e[5]]:
+                pre = [buf, w2] if w2 == e[5] else prefix(m, lg, [buf], w2, used - set(sig[e][1]), depth=2)
+                if not pre:
+                    continue
+                for ln in range(38):
+                    L = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}"
+                    if legal_here(lg, w2, L) and f"{w2}->{L}" not in done:
+                        opts.append((w2, L, pre + [L]))
+                if len(opts) >= 12:
+                    break
+            lines[e] = opts
+        for k in range(max((len(v) for v in lines.values()), default=0)):
             rd = []
             for e, (s, p) in sig.items():
                 if k >= len(lines[e]):
                     continue
-                L = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{lines[e][k]}"
-                rd.append((f"{e[5]}->{L}", (s, p, [f"LE_BUFFER_X{e[0]}_Y{e[1]}_N0_I{e[6]}", e[5], L])))
+                w2, L, newp = lines[e][k]
+                rd.append((f"{w2}->{L}", (s, p, newp)))
             fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
             for (key, pb), (ok, msg) in zip(rd, fits):
                 tx, ty = parse(pb[2][-1])[1:3]
