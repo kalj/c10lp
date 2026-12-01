@@ -2153,3 +2153,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   does (R4 right drivers: 50/50 corpus uses wrong at X29, 0 elsewhere); applied to drivers only (R4 -> R4 into X30
   isn't shifted: 266 contradictions when it was). Corpus contradictions: r4drv_right 50 -> 0, c4drv 111 -> 16,
   corner 69 -> 18, r4r4 0. Re-grade: small 44/60, bigger 4/51 and 3/30 certified, the 7 wrong designs refused.
+- 12:13 Soft-certification validation (certify.py with legality, the X29 shift, corpus + design key evidence):
+  60 new small designs (rd1900-1959): 60/60 exact on the first build, 57 certified (95%); 40 new bigger designs
+  (rd2000-2039, 10-37 registers): 40/40 exact, 27 certified (68%). No false certificate in these 84. Running total of
+  soft certificates since 2026-12-01 morning: about 190, 1 false (rd1824, before the legality check).

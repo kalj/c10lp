@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 11:23. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 12:13. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -15,15 +15,15 @@ Updated 2026-12-01 11:23. History and reasoning: RESEARCH_LOG.md.
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
   on the board, among them a combination lock, a ROM and a multiply.
-- **How reliable:** best effort today. Bit-exact against Quartus on the first build: 120/120 fresh small designs
-  (3-8 registers) and 23/30 bigger ones (10-37 registers) in the latest runs. Without the Quartus cross-check a user
-  can't tell which file is right.
+- **How reliable:** without the Quartus cross-check, `certify.py` grades a file from the evidence behind every hop
+  (soft, statistical): latest fresh runs 100/100 exact on the first build, 57/60 small and 27/40 bigger designs
+  certified, no false certificate since the legality check. Goal C replaces this with certification by construction.
 - **No Quartus needed:** `make baseline` generates the empty design (rules + a defaults table, byte-identical to
   Quartus's); `make design ... NOCHECK=1` runs with no Quartus at all.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
-- **Running now:** certification validation on 60 new bigger designs (rd1800-1859).
+- **Running now:** R2, the measurement harness (mprobe base designs, mapping/muxenum.py).
 
 ## Milestones
 
@@ -63,7 +63,7 @@ Done when all of these hold with frozen tables:
 | C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or measured switch at that position; `certify.py --strict` lists the source of every bit | soft grade only (statistical keys) |
 | C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | none measured this way yet |
 | C3 | **Assumptions tested:** composition (designs combining many measured switches at once) exact against Quartus in every case of a test set | not started |
-| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | soft grade: 1 false in about 100 |
+| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | soft grade: 1 false in about 190 (none since the legality check) |
 | C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | not built |
 | C6 | **Silicon:** at least 5 new strict-certified designs, never cross-checked, pass on the board | 0 |
 | C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical; regress 7/7 |
@@ -72,7 +72,7 @@ Done when all of these hold with frozen tables:
 
 | # | Milestone | State |
 |---|---|---|
-| R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: small 44/60, bigger about 5% certified; 1 false certificate (rd1824) led to the legality check |
+| R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: latest fresh runs small 57/60, bigger 27/40 certified, all exact; about 190 soft certificates, 1 false (rd1824, before the legality check) |
 | R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | next |
 | R3 | **First measured region:** every switch kind over the region the placer uses for small designs (about X2-X12, Y2-Y10); measured-switch table and strict `certify.py --strict` | |
 | R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | |

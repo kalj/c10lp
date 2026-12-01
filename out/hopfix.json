@@ -2949,5 +2949,47 @@
  "LE_BUFFER_X5_Y6_N0_I30->C4_X4_Y2_N0_I23": {
   "refused": true,
   "evidence": "RCF error in the rd1859 cross-check"
+ },
+ "C4_X9_Y7_N0_I20->C4_X9_Y5_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd1958 cross-check"
+ },
+ "C4_X9_Y11_N0_I20->C4_X9_Y9_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd1958 cross-check"
+ },
+ "C4_X3_Y5_N0_I5->R4_X4_Y6_N0_I2": {
+  "refused": true,
+  "evidence": "RCF error in the rd2015 cross-check"
+ },
+ "C4_X8_Y4_N0_I23->C4_X8_Y2_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd2031 cross-check"
+ },
+ "C4_X11_Y2_N0_I15->R24_X12_Y4_N0_I0": {
+  "cells": [
+   [
+    448,
+    3,
+    6
+   ],
+   [
+    451,
+    24,
+    6
+   ]
+  ],
+  "added": [
+   [
+    451,
+    24,
+    6
+   ]
+  ],
+  "evidence": "rd2032 cross-check: all honoured, the R24 enable Quartus sets"
+ },
+ "C4_X3_Y5_N0_I5->R4_X4_Y5_N0_I4": {
+  "refused": true,
+  "evidence": "RCF error in the rd2015 cross-check"
  }
 }
