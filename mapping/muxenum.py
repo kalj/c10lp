@@ -289,6 +289,26 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
             rec["base"][f"{e[3]},{e[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, e[3], e[4], anc),
                                             "src_cells": area(pr.ident_rbf, zero, e[0], e[1], anc, DRV_F, DRV_R)}
         rec["dslot"] = dslot
+        # anchor fit: each target through a hop already accepted in the strict table (reachable from its source); its
+        # area minus that hop's measured code is the base's exact background for every probe of the target
+        acc = json.load(open(os.path.join(OUT, "measured_sel.json"))) if os.path.exists(
+            os.path.join(OUT, "measured_sel.json")) else {}
+        anc_probes = []
+        for e, (s_, p_) in sig.items():
+            buf = f"LE_BUFFER_X{e[0]}_Y{e[1]}_N0_I{e[6]}"
+            for h in acc:
+                w_a, L_a = h.split("->")
+                if not L_a.startswith(f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_"):
+                    continue
+                pre = [buf, w_a] if w_a in {x for x, _b in m.fanout(buf)} or w_a == e[5] else prefix(
+                    m, lg, [buf], w_a, {x for pth in paths.values() for x in pth} - set(p_), depth=2)
+                if pre:
+                    anc_probes.append((h, (s_, p_, pre + [L_a]), e))
+                    break
+        if anc_probes:
+            fits, rbf = pr.force_batch([pb for _h, pb, _e in anc_probes], want_rbf=True)
+            rec["anchor"] = {f"{e[3]},{e[4]}": {"hop": h, "cells": area(rbf, zero, e[3], e[4], anc)}
+                             for (h, _pb, e), (ok, _msg) in zip(anc_probes, fits) if ok and rbf}
         # per target: its planned wire and every other candidate wire reachable from the same source buffer in <= 2
         # legal hops, each with its legal lines (several lines per target and base: the base's background is then
         # the cells common to all of them, with nothing of a selection left in it)

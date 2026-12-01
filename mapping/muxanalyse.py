@@ -51,6 +51,8 @@ def main() -> int:
         return l1 != l2 and band[l1] and band[l2] and min(abs(a - b) for a in band[l1] for b in band[l2]) >= 5
 
     r = json.load(open(os.path.join(OUT, "muxenum.json")))
+    pp = os.path.join(OUT, "measured_sel.json")
+    prev = json.load(open(pp)) if os.path.exists(pp) else {}   # the previous strict table (exact backgrounds)
     res, codes, ex = collections.Counter(), collections.defaultdict(list), []
     absm = collections.defaultdict(list)                 # absolute hop -> [(code relative to the LAB, source LAB)]
     for e in r.values():
@@ -72,9 +74,28 @@ def main() -> int:
                 smp.append((int(bs["path"][-1].rsplit("_I", 1)[1]),
                             frozenset(tuple(c) for c in bs["cells"] if not (lo <= c[1] <= hi and -12 <= c[0] <= 8))))
             f0, l0 = anc[t]
+            # an exact background: the base build when its own route for this target is a hop already accepted in the
+            # strict table (base area - that hop's measured code; codes shared with a probe stay in the probe's code)
+            exact_bg = None
+            an_ = e.get("anchor", {}).get(f"{t[0]},{t[1]}")
+            if an_ and prev.get(an_["hop"]):                  # the base's anchor fit (muxenum.py): an accepted hop
+                kc = {(f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in prev[an_["hop"]]["cells"]}
+                exact_bg = frozenset(tuple(c) for c in an_["cells"] if not (lo <= c[1] <= hi and -12 <= c[0] <= 8)) - frozenset(kc)
+            elif bs and bs["path"] and len(bs["path"]) >= 2 and prev.get(f"{bs['path'][-2]}->{bs['path'][-1]}"):
+                kc = {(f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in prev[f"{bs['path'][-2]}->{bs['path'][-1]}"]["cells"]}
+                exact_bg = smp[-1][1] - frozenset(kc)
             for w, L, s in ps:
                 ln = int(L.rsplit("_I", 1)[1])
                 others = [s2 for l2, s2 in smp if apart(ln, l2)]
+                if exact_bg is not None:
+                    bgc = s & exact_bg                       # exact: nothing of this probe's code can be in it
+                    res["background exact (accepted base route)"] += 1
+                    code = s - bgc
+                    b = m.bits(w, L)
+                    pred = frozenset((f - f0, i + lutpos.PLANE_START[p] - l0) for f, i, p in b) if b else None
+                    res["no model code" if pred is None else "exactly the model" if pred == code else "differs"] += 1
+                    absm[f"{w}->{L}"].append((sorted(code), src_of.get(t), True))
+                    continue
                 if not others:
                     res["no sample on a distant line (no background)"] += 1
                     continue
