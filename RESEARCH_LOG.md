@@ -2096,3 +2096,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   partner; held out 1,588 right, 7 wrong); two corrections from the check (a C4 in X17 driven from the multiplier
   column, a tap's partner; npnr2asm now takes multiplier-tap corrections from hopfix.json). Board test written
   (hwtests/multest.py), waiting for the user's OK: a multiplier configured by our assembler is a new kind of file.
+- 07:00 **Board: the multiply design PASS** (user: "Yes go ahead and run"): hwtests/multest.py **16/16** input
+  combinations, each read 3 times, the zero control holding D5 low before and after (out/multest_20261201_070019.json).
+  The first embedded multiplier configured by our assembler on silicon.
