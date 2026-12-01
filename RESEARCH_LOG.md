@@ -2069,3 +2069,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (rd1300-1319): first build 17/20 without, 16/20 with; 20/20 after corrections either way. Kept the previous
   tables (the c4i batch stays in the learners' list for later). Bigger designs are at 17/20 now, from 10/20 a day ago
   (the corrections learnt since carry over). Named designs + rom 6/6 exact on the first build.
+- 04:59 **M10 corpus**: 999 mulx: builds (an 18 x 18 multiplier at X18 / X34, 8-bit operands from one LAB, a
+  reader LUT in another). The structure is the M9K's: R4 / C4 -> the multiplier column's LOCAL_INTERCONNECT -> a port
+  mux onto DATAA[k] / DATAB[k]; results DSP_BUFFER k -> R4. Port mux (dspport.py, m9kaddr's fit): **239 (port, line)
+  pairs right in every build, 0 wrong**; 12 ports resolved (rows +3..-20, two per port); ports A2 / A5 / B2 / B5 use
+  another mux (frame +1 over many rows): open.
