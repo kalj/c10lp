@@ -21,6 +21,11 @@ hostname, and nobody else needs to see the history.
    git clone https://github.com/kalj/c10lp c10lp-worker
    git clone git@github.com:kalj/c10lp-queue.git        # the queue repository (private)
    ```
+   If you cloned the queue while it was still empty, its `master` has no upstream and the worker can't pull. Fix it
+   once:
+   ```bash
+   cd c10lp-queue && git fetch origin && git checkout -B master origin/master
+   ```
 3. Check the Quartus install. This must print "matches the recorded build":
    ```bash
    cd c10lp-worker && make baseline-quartus
