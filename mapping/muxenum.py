@@ -224,9 +224,7 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
             # a source placement this wire hasn't been measured from (the repeat must come from another one)
             for b, ddx, ddy in sorted(drv.get((kind, idx), ()),
                                       key=lambda o_: (pw[1] - o_[1], pw[2] - o_[2]) in (used_src or {}).get(w, set())):
-                sx, sy = pw[1] - ddx, pw[2] - ddy
-                if (sx, sy) in (used_src or {}).get(w, set()):
-                    continue
+                sx, sy = pw[1] - ddx, pw[2] - ddy           # (an unused placement first; the same one is fine too)
                 if ((sx, sy) in anc and (sx, sy) not in tset and (sx, sy) not in ((tx - 1, ty), (tx + 1, ty))
                         and legal_here(lg, f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}", w)):
                     # not beside the target in its row: that LAB's driver cells fall in the target's select frames

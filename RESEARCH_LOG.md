@@ -2180,3 +2180,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (sources placed alike). Strict acceptance rule: >= 2 identical measurements from bases with different source
   placements. Cost: ~6 s per fit, ~1-10 min per base of 8 targets; covering all ~250 candidate wires of a target LAB
   is ~250 bases per 8 targets (about 1 h here), twice for the repeats.
+- 14:02 R2 acceptance rule refined: a measured code is accepted at its position when two measurements in
+  different bases agree and at least one had an empty background (nothing subtracted: no cell can be missing; the
+  second rules out a stray extra pair). 338 of 1,015 background-resolved measurements had an empty background.
+  Strict table: 113 hops accepted (8 target LABs); 425 measured once, 162 without an empty-background measurement.
+  Model agreement 928 / 938 checkable codes; 77 measured codes the model doesn't have. Queue worker hardened
+  (commits on c10lp's main branch only, no path-valued env keys; WORKER.md: private queue, scoped token).

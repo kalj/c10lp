@@ -78,7 +78,9 @@ def main() -> int:
                 if not others:
                     res["no sample on a distant line (no background)"] += 1
                     continue
-                code = s - frozenset.intersection(s, *others)
+                bgc = frozenset.intersection(s, *others)
+                res["background empty" if not bgc else "background subtracted"] += 1
+                code = s - bgc
                 b = m.bits(w, L)
                 pred = frozenset((f - f0, i + lutpos.PLANE_START[p] - l0) for f, i, p in b) if b else None
                 res["no model code" if pred is None else "exactly the model" if pred == code else "differs"] += 1
@@ -87,7 +89,7 @@ def main() -> int:
                 pw = (w.split("_X")[0], int(w.rsplit("_I", 1)[1]), int(w.split("_X")[1].split("_")[0]) - t[0],
                       int(w.split("_Y")[1].split("_")[0]) - t[1])
                 codes[f"{pw}|{int(L.rsplit('_I', 1)[1])}|{t[1] % 4}|{t[0] % 8}"].append(sorted(code))
-                absm[f"{w}->{L}"].append((sorted(code), src_of.get(t)))
+                absm[f"{w}->{L}"].append((sorted(code), src_of.get(t), not bgc))
     print(dict(res))
     many = {k: v for k, v in codes.items() if len(v) > 1}
     same = sum(1 for v in many.values() if all(x == v[0] for x in v))
@@ -95,19 +97,19 @@ def main() -> int:
     for x in ex:
         print("  ", x)
     json.dump(codes, open(os.path.join(OUT, "muxcodes.json"), "w"), separators=(",", ":"))
-    # the strict table: a code accepted at this very position when >= 2 measurements from different source placements
-    # agree and every other measurement is a superset (a stray pair, never a missing cell)
+    # the strict table: a code accepted at this very position when two measurements in different bases agree, at
+    # least one of them with an empty background (nothing subtracted: no cell can be missing), the other ruling out a
+    # stray extra pair (it never repeats); every other measurement must be a superset
     acc, rej = {}, collections.Counter()
     for h, ms in absm.items():
-        best = collections.Counter(tuple(map(tuple, c)) for c, _s in ms).most_common()
         ok = None
-        for c, _n in best:
-            srcs = {tuple(s_) for c2, s_ in ms if tuple(map(tuple, c2)) == c and s_}
-            if len(srcs) >= 2 and all(set(c) <= set(map(tuple, c2)) for c2, _s in ms):
+        for c, _n in collections.Counter(tuple(map(tuple, c)) for c, _s, _e in ms).most_common():
+            same = [(s_, e_) for c2, s_, e_ in ms if tuple(map(tuple, c2)) == c]
+            if len(same) >= 2 and any(e_ for _s, e_ in same) and all(set(c) <= set(map(tuple, c2)) for c2, _s, _e in ms):
                 ok = c
                 break
         if ok is None:
-            rej["fewer than 2 placements" if len(ms) < 2 or len({tuple(s_) for _c, s_ in ms if s_}) < 2
+            rej["measured once" if len(ms) < 2 else "no empty-background measurement" if not any(e_ for *_x, e_ in ms)
                 else "disagreement"] += 1
             continue
         t = (int(h.split("->")[1].split("_X")[1].split("_")[0]), int(h.split("->")[1].split("_Y")[1].split("_")[0]))
