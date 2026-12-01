@@ -2193,3 +2193,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Build 850 there matches the recorded baseline hash; file transfer byte-identical); sanity-002 stopped at the nextpnr
   build (Boost / Eigen dev packages need sudo). make baseline now always regenerates and checks (the worker found a
   stale file made it a no-op).
+- 18:47 **R3 on two machines.** Worker (5950X, Claude Code session via kalj/c10lp-queue) running r3-002: 10
+  sets of 8 targets for the position classes, ~35 min per set (r3-001 found a bug: the enumerator skipped targets
+  with < 3 lines; fixed). Local class campaign done. Combined strict per-position table: 1,536 hops; class table:
+  371 codes at 2 positions, none at 3 yet (the worker's later sets add them). **Drivers** from the recorded source
+  areas (mapping/drvanalyse.py): usable only where the source LAB hosts one entry and no target LAB lies in its
+  driver area (rows -153..+3); there 220 codes equal the model's, 9 the model's plus extras, repeats 58/63. The
+  current layout puts sources next to targets (13,012 samples excluded): drivers need their own probe layout with
+  isolated sources.
