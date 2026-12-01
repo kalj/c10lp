@@ -133,6 +133,8 @@ class Job:
     @property
     def name(self) -> str:
         d = self.design.replace(":", "")
+        if self.design.startswith("zq:"):
+            return f"{self.dev}__zq-{self.design[3:]}_X{self.loc[0]}Y{self.loc[1]}N{self.loc[2]}__{self.pins}"
         if self.design.startswith("xrkn:"):
             return f"{self.dev}__xrkn-{self.design[5:].replace(':', '_')}_X{self.loc[0]}Y{self.loc[1]}__{self.pins}"
         if self.design.startswith("xrk:"):
@@ -242,6 +244,8 @@ set_location_assignment LCCOMB_X{x}_Y{y}_N{n} -to "le_inst"
 
 def verilog(job: Job) -> str:
     fam = DEVICES[job.dev][0]
+    if job.design.startswith("zq:"):              # zq:VARIANT: the baseline's empty design with one global setting
+        return verilog(Job(job.dev, "lut:0000", job.loc, job.pins))
     if job.design.startswith(("iopin:", "iopinq:")):
         return verilog(Job(job.dev, "lut:6996", job.loc, job.pins))
     if job.design.startswith("macm:"):
@@ -851,6 +855,23 @@ IO_VARIANTS = {
 }
 
 
+# M7: global settings of the empty design (Quartus Settings File assignments, names from Intel's documentation): which
+# baseline cells follow unused-pin reservation, the dual-purpose configuration pins and the default I/O standard
+ZQ_VARIANTS = {
+    "base": [],
+    "unused_gnd": ['set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS OUTPUT DRIVING GROUND"'],
+    "unused_tri": ['set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"'],
+    "unused_pu": ['set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED WITH WEAK PULL-UP"'],
+    "unused_bushold": ['set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED WITH BUS-HOLD CIRCUITRY"'],
+    "data0_io": ['set_global_assignment -name RESERVE_DATA0_AFTER_CONFIGURATION "USE AS REGULAR IO"'],
+    "data1_io": ['set_global_assignment -name RESERVE_DATA1_AFTER_CONFIGURATION "USE AS REGULAR IO"'],
+    "flash_nce_io": ['set_global_assignment -name RESERVE_FLASH_NCE_AFTER_CONFIGURATION "USE AS REGULAR IO"'],
+    "dclk_io": ['set_global_assignment -name RESERVE_DCLK_AFTER_CONFIGURATION "USE AS REGULAR IO"'],
+    "nceo_io": ['set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"'],
+    "std_2v5": ['set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"'],
+}
+
+
 IO_VERILOG = {
     "q_plain": "  assign Q = lut_out;",
     "q_tri": "  assign Q = C ? lut_out : 1'bz;",
@@ -1172,6 +1193,8 @@ def build_one(job: Job, out: str, keep: bool) -> dict:
         vfile = proj + ".v"
     else:
         proj, v, q, vfile = "fuzz", verilog(job), qsf(job), "fuzz_top.v"
+        if job.design.startswith("zq:"):             # the baseline's project file plus one global setting
+            q = qsf(Job(job.dev, "lut:0000", job.loc, job.pins)) + "\n".join(ZQ_VARIANTS[job.design[3:]]) + "\n"
     open(os.path.join(work, vfile), "w").write(v)
     for fname, content in extra_files(job).items():
         open(os.path.join(work, fname), "w").write(content)

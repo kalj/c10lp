@@ -30,6 +30,7 @@ import routegraph as G  # noqa: E402
 import routemap as R  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+LAST_GEN = None
 # per row of an M9K column, (frame from the column's first frame, row from the row anchor); found in every row of both
 # columns of the all-zero baseline
 M9K_PATTERN = [(0, -34), (1, -34), (1, -30), (1, -29), (3, -32), (3, -30), (3, -29), (4, -30), (5, -31), (6, -31),
@@ -264,6 +265,8 @@ def main() -> int:
                   add.add(c)
     print(f"rule 5, I/O tiles ({len(IO_RULES_SLOT)} + {len(IO_RULES)} predicates): right {len(add & truth)}, extra {len(add - truth)}")
     gen |= add
+    global LAST_GEN
+    LAST_GEN = gen                                      # for other scripts (zqprobe.py)
     print(f"rules 1-5: right {len(gen & truth)}, missed {len(truth - gen)}, extra {len(gen - truth)} of {len(truth)}"
           f" core cells ({100 * len(gen & truth) / len(truth):.1f}%)")
     return 0

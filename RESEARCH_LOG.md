@@ -2057,3 +2057,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   exact predicates, largest group "bonded without a located pin" (the dedicated / config pins). With the first 35:
   **94.8%** of the core cells (24,182 / 25,509, 2 extra), from 94.6%. The remaining ~1,330 I/O tile cells don't follow
   from slot classes and pin functions either; parked again (time box). M7 also has the periphery frames left.
+- 03:53 M7 probes of the empty design's global settings (zqprobe.py; setting names from Intel's documentation):
+  the baseline's unused pins are "input tri-stated with weak pull-up" (that variant is byte-identical); "as input
+  tri-stated", the dual-purpose configuration pins as regular I/O and the 2.5 V default standard change only periphery
+  bytes (16-496) and at most 2 core cells; "as output driving ground" changes 411 core cells (129 of them among the
+  unexplained), bus-hold didn't build. So the ~1,330 unexplained core I/O cells are position-specific defaults, not
+  these settings. The periphery: 4,192 set bits in the baseline, only 827 within +-24 bytes of a pin's pull-up anchor
+  on its plane; per-pin offsets common to 90% of pins: -3, -2, 0 only: the rest is global configuration (banks, PLLs,
+  configuration options), a decoding task of its own. M7 stays parked at 94.8% of the core.
