@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 01:20. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 02:22. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -19,7 +19,7 @@ Vidor 4000), without Quartus. **About 97% there.**
   bank, VREF / differential pair / clock / configuration function)? The baseline's remaining ~1,380 I/O-tile cells
   don't follow from which slots are bonded alone; the pins' functions are the likely missing factor. Only derived
   per-slot attributes would be kept.
-- **Running now:** M7 (the baseline from models).
+- **Running now:** 1,000 corpus builds in the lower-left corner (bigger designs' first-build errors sit there), then relearn.
 
 ## Milestones
 
@@ -87,6 +87,8 @@ gate PASS, periphery identical before loading.
 
 - Reached with long wires in the database (M9) and stricter evidence per key (5 uses at 3+ positions) for
   long-wire hops, corner turns and C4 taps.
+- Bigger designs (5-37 LEs, rd1200-1219): all route, all exact after corrections, but first build 10/20 (under 20 LEs
+  6/7, 20-30 3/6, 30+ 1/7); their errors cluster in the lower-left corner (X2-5, Y2-6). Corner corpus running.
 - Also open: freeze the learned corrections so builds are reproducible; designs of 30-60 LEs; the correction loop can
   overwrite a verified correction with a refusal learnt with another route.
 
