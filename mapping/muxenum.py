@@ -330,8 +330,9 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                         opts.append((w2, L, pre + [L]))
                 if len(opts) >= 16:
                     break
-            # a background needs >= 3 different lines of this target in the base (muxanalyse.py): else skip it
-            lines[e] = opts if len({L for _w, L, _p in opts}) >= 3 else []
+            # every option counts: muxanalyse.py takes the background from the base's own route on a distant line or
+            # from the anchor fit (the old ">= 3 lines" rule left most targets without probes: r3-001 set 1, 0 probes)
+            lines[e] = opts
         for k in range(max((len(v) for v in lines.values()), default=0)):
             rd = []
             for e, (s, p) in sig.items():
