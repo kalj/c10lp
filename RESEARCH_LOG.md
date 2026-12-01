@@ -2046,3 +2046,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   35/40, 0 unroutable. The levers that got there: long wires in the database (M9), and 5 uses at 3+ positions per key
   for long-wire hops, corner turns and C4 taps. Still open, as follow-ups: freezing the learnt corrections for
   reproducible builds; designs of 30-60 LEs.
+- 01:52 Bigger fresh designs (rd1200-1219, 10-40 registers, 5-37 LEs): all route, 20/20 exact after
+  corrections, but first build exact 10/20: under 20 LEs 6/7, 20-30 3/6, 30+ 1/7. The corrections (C4 taps, C4 -> C4)
+  cluster at X2-X5, Y2-Y6, the lower-left corner by the bottom edge and the pins, where big designs spill and the
+  corpus is thin: corpus_vert --corner (sources X1-7, Y2-6), 1,000 builds, then relearn.

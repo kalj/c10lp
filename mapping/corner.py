@@ -35,7 +35,7 @@ OUT = os.path.join(HERE, "out")
 # evidence per key (C10LP_MIN_USES / C10LP_MIN_POS): 5 uses at 3+ positions (A/B 2026-12-01: first build 39/45 vs 37/45 with 3 at 2)
 MIN_USES = int(os.environ.get("C10LP_MIN_USES", "5"))
 MIN_POS = int(os.environ.get("C10LP_MIN_POS", "3"))
-TRAIN = ("xrkn_c4_jobs.json", "xrkn_c4b_jobs.json", "xrkn_c4c_jobs.json", "xrkn_c4d_jobs.json", "xrkn_c4e_jobs.json", "xrkn_c4f_jobs.json", "xrkn_c4g_jobs.json", "xrkn_c4h_jobs.json", "xrkn_long1_jobs.json", "xrkn_long2_jobs.json", "xrkn_w2w_jobs.json",
+TRAIN = ("xrkn_c4_jobs.json", "xrkn_c4b_jobs.json", "xrkn_c4c_jobs.json", "xrkn_c4d_jobs.json", "xrkn_c4e_jobs.json", "xrkn_c4f_jobs.json", "xrkn_c4g_jobs.json", "xrkn_c4h_jobs.json", "xrkn_c4i_jobs.json", "xrkn_long1_jobs.json", "xrkn_long2_jobs.json", "xrkn_w2w_jobs.json",
          "route_corpus_jobs.json")
 P = re.compile(r"(R4|C4)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 

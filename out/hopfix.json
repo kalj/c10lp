@@ -2300,5 +2300,102 @@
    ]
   ],
   "evidence": "rd1144 cross-check: all honoured, the partner Quartus sets"
+ },
+ "R4_X7_Y6_N0_I11->R4_X11_Y6_N0_I10": {
+  "cells": [
+   [
+    419,
+    145,
+    6
+   ],
+   [
+    417,
+    146,
+    6
+   ]
+  ],
+  "added": [
+   [
+    417,
+    146,
+    6
+   ]
+  ],
+  "evidence": "rd1203 cross-check: all honoured, the partner Quartus sets"
+ },
+ "C4_X4_Y4_N0_I22->LOCAL_INTERCONNECT_X5_Y7_N0_I36": {
+  "refused": true,
+  "evidence": "rd1203 cross-check: wrong cells"
+ },
+ "C4_X4_Y2_N0_I17->LOCAL_INTERCONNECT_X5_Y5_N0_I26": {
+  "refused": true,
+  "evidence": "RCF error in the rd1213 cross-check"
+ },
+ "C4_X5_Y8_N0_I22->C4_X5_Y6_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd1207 cross-check"
+ },
+ "R4_X5_Y12_N0_I31->C4_X5_Y8_N0_I22": {
+  "refused": true,
+  "evidence": "RCF error in the rd1207 cross-check"
+ },
+ "C4_X28_Y11_N0_I17->C4_X28_Y9_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd1209 cross-check"
+ },
+ "C4_X5_Y3_N0_I19->LOCAL_INTERCONNECT_X6_Y5_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd1212 cross-check"
+ },
+ "C4_X6_Y3_N0_I22->LOCAL_INTERCONNECT_X7_Y6_N0_I21": {
+  "refused": true,
+  "evidence": "RCF error in the rd1214 cross-check"
+ },
+ "C4_X4_Y8_N0_I23->C4_X4_Y6_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the rd1216 cross-check"
+ },
+ "C4_X5_Y9_N0_I14->C4_X5_Y7_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the rd1217 cross-check"
+ },
+ "R4_X2_Y6_N0_I26->LOCAL_INTERCONNECT_X5_Y6_N0_I34": {
+  "refused": true,
+  "evidence": "rd1219 cross-check: wrong cells"
+ },
+ "C4_X5_Y6_N0_I14->C4_X5_Y4_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the rd1217 cross-check"
+ },
+ "R4_X2_Y6_N0_I23->LOCAL_INTERCONNECT_X5_Y6_N0_I32": {
+  "refused": true,
+  "evidence": "rd1219 cross-check: wrong cells"
+ },
+ "C4_X11_Y2_N0_I20->R4_X8_Y3_N0_I26": {
+  "cells": [
+   [
+    449,
+    184,
+    7
+   ],
+   [
+    450,
+    184,
+    7
+   ],
+   [
+    451,
+    205,
+    7
+   ]
+  ],
+  "added": [
+   [
+    451,
+    205,
+    7
+   ]
+  ],
+  "evidence": "rd1219 cross-check: all honoured, a third cell Quartus sets"
  }
 }
