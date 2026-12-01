@@ -66,7 +66,13 @@ def main() -> int:
     def apart(l1, l2):
         return l1 != l2 and band[l1] and band[l2] and min(abs(a - b) for a in band[l1] for b in band[l2]) >= 5
 
-    r = json.load(open(os.path.join(OUT, "muxenum.json")))
+    import time
+    for _try in range(30):                               # a campaign may be mid-write (older, non-atomic writers)
+        try:
+            r = json.load(open(os.path.join(OUT, "muxenum.json")))
+            break
+        except json.JSONDecodeError:
+            time.sleep(2)
     import glob                                          # results from other machines (the queue worker): merged
     for f in sorted(glob.glob(os.path.join(OUT, "muxenum_*.json"))):
         for k, v in json.load(open(f)).items():
@@ -114,7 +120,7 @@ def main() -> int:
                     b = m.bits(w, L)
                     pred = frozenset((f - f0, i + lutpos.PLANE_START[p] - l0) for f, i, p in b) if b else None
                     res["no model code" if pred is None else "exactly the model" if pred == code else "differs"] += 1
-                    absm[f"{w}->{L}"].append((sorted(code), src_of.get(t), True))
+                    absm[f"{w}->{L}"].append((sorted(code), src_of.get(t), True, ds))
                     continue
                 if not others:
                     res["no sample on a distant line (no background)"] += 1
@@ -130,7 +136,7 @@ def main() -> int:
                 pw = (w.split("_X")[0], int(w.rsplit("_I", 1)[1]), int(w.split("_X")[1].split("_")[0]) - t[0],
                       int(w.split("_Y")[1].split("_")[0]) - t[1])
                 codes[f"{pw}|{int(L.rsplit('_I', 1)[1])}|{t[1] % 4}|{t[0] % 8}"].append(sorted(code))
-                absm[f"{w}->{L}"].append((sorted(code), src_of.get(t), not bgc))
+                absm[f"{w}->{L}"].append((sorted(code), src_of.get(t), not bgc, ds))
     print(dict(res))
     many = {k: v for k, v in codes.items() if len(v) > 1}
     same = sum(1 for v in many.values() if all(x == v[0] for x in v))
@@ -144,14 +150,17 @@ def main() -> int:
     acc, rej = {}, collections.Counter()
     for h, ms in absm.items():
         ok = None
-        for c, _n in collections.Counter(tuple(map(tuple, c)) for c, _s, _e in ms).most_common():
-            same = [(s_, e_) for c2, s_, e_ in ms if tuple(map(tuple, c2)) == c]
-            if len(same) >= 2 and any(e_ for _s, e_ in same) and all(set(c) <= set(map(tuple, c2)) for c2, _s, _e in ms):
+        for c, _n in collections.Counter(tuple(map(tuple, c)) for c, _s, _e, _d in ms).most_common():
+            same = [(s_, e_, d_) for c2, s_, e_, d_ in ms if tuple(map(tuple, c2)) == c]
+            # identical with both target-LE slots (N0, N14): the LE's own input-mux cells move with it, so a code
+            # that holds in both contains none of them (R4 I20 -> line 31: frames 13-15 next to N0's rows)
+            if (len(same) >= 2 and any(e_ for _s, e_, _d in same) and len({d_ for *_x, d_ in same}) >= 2
+                    and all(set(c) <= set(map(tuple, c2)) for c2, _s, _e, _d in ms)):
                 ok = c
                 break
         if ok is None:
-            rej["measured once" if len(ms) < 2 else "no empty-background measurement" if not any(e_ for *_x, e_ in ms)
-                else "disagreement"] += 1
+            rej["measured once" if len(ms) < 2 else "no empty-background measurement" if not any(e_ for _c, _s, e_, _d in ms)
+                else "not with both LE slots" if len({d_ for *_x, d_ in ms}) < 2 else "disagreement"] += 1
             continue
         t = (int(h.split("->")[1].split("_X")[1].split("_")[0]), int(h.split("->")[1].split("_Y")[1].split("_")[0]))
         f0, l0 = anc[t]
@@ -168,22 +177,29 @@ def main() -> int:
     for h, ms in absm.items():
         w, L = h.split("->")
         tx, ty = int(L.split("_X")[1].split("_")[0]), int(L.split("_Y")[1].split("_")[0])
-        for c, _s, clean in ms:
-            bycls[f"{relkey(w, L)}|{pclass(tx, ty)}"].append((tuple(map(tuple, c)), h, clean))
-    cacc, crej = {}, collections.Counter()
+        for c, _s, clean, ds_ in ms:
+            bycls[f"{relkey(w, L)}|{pclass(tx, ty)}"].append((tuple(map(tuple, c)), h, clean, ds_))
+    cacc, crej, cdis = {}, collections.Counter(), {}
     for k, ms in bycls.items():
         ok = None
-        for c, _n in collections.Counter(c for c, _h, _cl in ms).most_common():
-            pos = {h for c2, h, _cl in ms if c2 == c}
-            if (len(pos) >= 3 and any(cl for c2, _h, cl in ms if c2 == c)
-                    and all(set(c) <= set(c2) for c2, _h, _cl in ms)):
+        for c, _n in collections.Counter(c for c, _h, _cl, _d in ms).most_common():
+            pos = {h for c2, h, _cl, _d in ms if c2 == c}
+            if (len(pos) >= 3 and any(cl for c2, _h, cl, _d in ms if c2 == c)
+                    and len({d_ for c2, _h, _cl, d_ in ms if c2 == c}) >= 2          # both LE slots (see above)
+                    and all(set(c) <= set(c2) for c2, _h, _cl, _d in ms)):
                 ok = (c, sorted(pos))
                 break
         if ok:
             cacc[k] = {"code": [list(x) for x in ok[0]], "positions": ok[1]}
         else:
-            crej["fewer than 3 positions" if len({h for _c, h, _cl in ms}) < 3 else "disagreement"] += 1
+            k_ = ("fewer than 3 positions" if len({h for _c, h, _cl, _d in ms}) < 3 else
+                  "not with both LE slots" if len({d_ for *_x, d_ in ms}) < 2 else "disagreement")
+            crej[k_] += 1
+            if k_ == "disagreement":
+                cdis[k] = sorted({(c, h.split("->")[1].split("_N0")[0][-8:] + f" N{d_}") for c, h, _cl, d_ in ms})
     json.dump(cacc, open(os.path.join(OUT, "measured_class.json"), "w"), separators=(",", ":"))
+    json.dump({k: [[list(map(list, c)), p_] for c, p_ in v] for k, v in cdis.items()},
+              open(os.path.join(OUT, "measured_class_disagree.json"), "w"), indent=0)
     print(f"class table: {len(cacc)} codes accepted for their class, not yet: {dict(crej)} -> out/measured_class.json")
     print(f"strict table: {len(acc)} hops accepted at their position, not yet: {dict(rej)} -> out/measured_sel.json")
     return 0

@@ -2201,3 +2201,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   driver area (rows -153..+3); there 220 codes equal the model's, 9 the model's plus extras, repeats 58/63. The
   current layout puts sources next to targets (13,012 samples excluded): drivers need their own probe layout with
   isolated sources.
+- 22:08 Overnight R3, both machines. Worker r3-002 at set 9 of 10 (~35-39 min a set); local special
+  columns X2 / X17 / X19 at set 3 of 5. Class table **791 codes accepted for their class** (identical at >= 3
+  positions, one subtraction-free, and now also measured with both target-LE slots N0 and N14: the LE's own
+  input-mux cells at frames 13-15 beside N0's rows got into some codes, R4 I20 -> line 31; a code holding with both
+  slots contains none). Strict per-position table 3,036 under the same slot rule. 15 class codes disagree: superset
+  strays, and R4 I20 -> line 31 with two codes at the same positions with both slots (two switches for the same
+  connection?), not accepted. muxenum.py now writes atomically (the analysis read it mid-write); queued r3-003
+  (drivers, own probe layout: sources far from targets) and r3-004 (special columns X12 / X14 / X29).

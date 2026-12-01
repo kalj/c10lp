@@ -41,6 +41,13 @@ NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 SEL_F, SEL_R = (-19, 15), (-66, 3)                      # the line-select area relative to the LAB anchor
 
 
+def save(res: dict) -> None:
+    """out/muxenum.json, written atomically (the analysis reads it while a campaign runs)."""
+    tmp = f"{RES}.{os.getpid()}.tmp"
+    json.dump(res, open(tmp, "w"), separators=(",", ":"))
+    os.replace(tmp, RES)
+
+
 def parse(n):
     m = NODE.match(n)
     return (m[1], int(m[2]), int(m[3]), int(m[4])) if m else None
@@ -194,7 +201,7 @@ def run(sx: int, sy: int, targets: list, maxp: int, workers: int) -> int:
         key, pb, ok, msg = row[:4]
         done[key] = {"honoured": bool(ok), "msg": (msg or "")[:120], "path": pb[2],
                      "cells": row[4]}
-    json.dump(res, open(RES, "w"), separators=(",", ":"))
+    save(res)
     print(f"{len(rows)} probes, {sum(1 for r in rows if r[2])} honoured, {time.time() - t0:.0f} s", flush=True)
     return 0
 
@@ -354,7 +361,7 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     with cf.ThreadPoolExecutor(workers) as ex:
         for name, rec in ex.map(work, bases):
             res[name] = rec
-            json.dump(res, open(RES, "w"), separators=(",", ":"))
+            save(res)
             pr_ = rec.get("probes", {})
             print(f"{name[:60]}: {len(pr_)} probes, {sum(v['honoured'] for v in pr_.values())} honoured, "
                   f"{time.time() - t0:.0f} s", flush=True)
@@ -518,7 +525,7 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     with cf.ThreadPoolExecutor(workers) as ex:
         for name, rec in ex.map(work, bases):
             res[name] = rec
-            json.dump(res, open(RES, "w"), separators=(",", ":"))
+            save(res)
             pr_ = rec.get("probes", {})
             print(f"{name[:60]}: {len(pr_)} probes, {sum(v['honoured'] for v in pr_.values())} honoured, "
                   f"{time.time() - t0:.0f} s", flush=True)
