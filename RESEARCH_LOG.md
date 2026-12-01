@@ -2065,3 +2065,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   these settings. The periphery: 4,192 set bits in the baseline, only 827 within +-24 bytes of a pin's pull-up anchor
   on its plane; per-pin offsets common to 90% of pins: -3, -2, 0 only: the rest is global configuration (banks, PLLs,
   configuration options), a decoding task of its own. M7 stays parked at 94.8% of the core.
+- 03:58 A/B of the corner corpus (xrkn_c4i, 1,000 builds in X1-7 / Y2-6) on 20 fresh bigger designs
+  (rd1300-1319): first build 17/20 without, 16/20 with; 20/20 after corrections either way. Kept the previous
+  tables (the c4i batch stays in the learners' list for later). Bigger designs are at 17/20 now, from 10/20 a day ago
+  (the corrections learnt since carry over). Named designs + rom 6/6 exact on the first build.
