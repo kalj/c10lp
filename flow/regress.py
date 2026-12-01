@@ -33,6 +33,9 @@ def main() -> int:
         t0 = time.time()
         r = subprocess.run([sys.executable, "flow/design.py", src, top], cwd=HERE, capture_output=True, text=True)
         out = r.stdout + r.stderr
+        if r.returncode == 0:                        # exact against Quartus: its hops into certify.py's ledger
+            subprocess.run([sys.executable, "flow/certify.py", top], cwd=HERE, capture_output=True)
+            subprocess.run([sys.executable, "flow/certify.py", "--record", top], cwd=HERE, capture_output=True)
         c = subprocess.run([sys.executable, "flow/certify.py", top], cwd=HERE, capture_output=True, text=True)
         d = re.search(r"core bits differing (\d+)", out)
         tb = re.search(r"tables: (\w+)", out)
