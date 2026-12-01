@@ -237,7 +237,9 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
     res = json.load(open(RES)) if os.path.exists(RES) else {}
-    done = {k for e in res.values() for k in e.get("probes", {})}
+    # (wire, line) measured until honoured twice, in different bases (the strict table's acceptance rule)
+    done = {k for k, n in collections.Counter(k for e in res.values() for k, v in e.get("probes", {}).items()
+                                               if v.get("honoured")).items() if n >= 2}
     cand = plan(targets, tree, lg, anc, done)
     print({t: len(v) for t, v in cand.items()}, flush=True)
     bases = []
@@ -285,16 +287,17 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
             buf = f"LE_BUFFER_X{e[0]}_Y{e[1]}_N0_I{e[6]}"
             opts = []
             for w2, *_rest in [(e[5],)] + [(c[0],) for c in cand[(e[3], e[4])] if c[0] != e[5]]:
-                pre = [buf, w2] if w2 == e[5] else prefix(m, lg, [buf], w2, used - set(sig[e][1]), depth=2)
+                pre = [buf, w2] if w2 == e[5] else prefix(m, lg, [buf], w2, used - set(sig[e][1]), depth=3)
                 if not pre:
                     continue
                 for ln in range(38):
                     L = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}"
                     if legal_here(lg, w2, L) and f"{w2}->{L}" not in done:
                         opts.append((w2, L, pre + [L]))
-                if len(opts) >= 12:
+                if len(opts) >= 16:
                     break
-            lines[e] = opts
+            # a background needs >= 3 different lines of this target in the base (muxanalyse.py): else skip it
+            lines[e] = opts if len({L for _w, L, _p in opts}) >= 3 else []
         for k in range(max((len(v) for v in lines.values()), default=0)):
             rd = []
             for e, (s, p) in sig.items():

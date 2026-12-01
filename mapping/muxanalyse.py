@@ -48,10 +48,13 @@ def main() -> int:
                 s = frozenset(tuple(c) for c in v["cells"] if not (lo <= c[1] <= hi and -12 <= c[0] <= 8))
                 per_t[t].append((w, L, s))
         for t, ps in per_t.items():
-            if len({L for _w, L, _s in ps}) < 2:
-                res["one line only (no background)"] += len(ps)
+            # background only from >= 3 probes on different lines (not the base's own route: a two-stage cell it
+            # shares with a probe was absorbed, X8Y4 line 20's (-16, -20) in two bases)
+            samples = [s for _w, _L, s in ps]
+            if len({L for _w, L, _s in ps}) < 3:
+                res["fewer than 3 lines (no background)"] += len(ps)
                 continue
-            bg = frozenset.intersection(*[s for _w, _L, s in ps])
+            bg = frozenset.intersection(*samples)
             f0, l0 = anc[t]
             for w, L, s in ps:
                 code = s - bg
