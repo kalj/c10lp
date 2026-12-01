@@ -2081,3 +2081,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   row phase / line / source, lines by lift): held out 1,590 right, 5 wrong, 1,538 unknown; **output selects**
   DSP_BUFFER k -> R4 / C4 (dspdrv.py, lift over the column and its LAB neighbours): held out 707 right, 0 wrong, 89
   unknown. Next: the multiplier's fixed cells, the database tile, npnr2asm / ycheck, a board design.
+- 05:10 **M10 end to end, first try** (examples/mul.v: 8 x 8 multiply of registered D1..D4 operands, D5 = parity of
+  product bits 0..3): Yosys (mul2dsp + c10lp_mul_map.v) -> c10lp_netlist (DSP_MUL at the site nearest the output;
+  operand drivers and product readers within 6 columns / rows of it; the operand shape of the corpus) -> nextpnr
+  (multiplier tiles on the fabric: learnt taps, port mux, output selects; 56 sites) -> npnr2asm (dsp_fixed / taps /
+  port / drv cells) -> ycheck (mac_mult "mm" + mac_out "mo" at the site): Quartus took the forced build, 28 / 37
+  branches honoured, 6 RCF errors in general routing (C4 taps, pin paths); the product routes not found in
+  Quartus's back-annotation yet. Into the correction loop.

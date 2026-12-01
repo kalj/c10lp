@@ -49,8 +49,11 @@ def node(x: int, y: int, w: str):
     if w.startswith("PW_"):                              # a pin path's wire, named after its node
         return w[3:]
     m = re.match(r"Q(\d)$", w)                           # M8: an M9K tile's data output / own lines
+    if m:                                                # (M10: in the multiplier columns X18 / X34 its DSP_BUFFER)
+        return f"DSP_BUFFER_X{x}_Y{y}_N0_I{m[1]}" if x in (18, 34) else f"M4K_BUFFER_X{x}_Y{y}_N0_I{m[1]}"
+    m = re.match(r"DL(\d+)$", w)                         # M10: a multiplier column's own lines
     if m:
-        return f"M4K_BUFFER_X{x}_Y{y}_N0_I{m[1]}"
+        return f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{m[1]}"
     m = re.match(r"ML(\d+)$", w)
     if m:
         return f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{m[1]}"
@@ -162,6 +165,55 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
     return cells_v, [(sx, sy, f"\tdest = ( {rname}, CLK0 );")], post
 
 
+def dsp_cells(dsp_at: dict, dsp_in: list, dsp_out: list) -> dict:
+    """M10: a multiplier's cells {(frame, byte, plane): 1}: its fixed cells for the learnt operand shape
+    (dsp_fixed.json), each operand route's tap into the column's line (dsp_taps.json) and the line's port-mux select
+    (dsp_port.json), each output route's select (dsp_drv.json); relative to the column start (f0 of the next LAB
+    column - 28) and the row anchor."""
+    import basegen as B
+    import m9kaddr as MA
+    import routegraph as G
+    import routemap as R
+    MA.BANKS = {"A": (-1, range(-8, -1)), "B": (0, range(-8, 0))}
+    MA.bank_of = lambda port: "B" if port % 100 % 3 == 2 else "A"
+    (sx, sy), = dsp_at
+    f0 = R._col_frame(sx + 1) - 28
+    l0 = {y: l for (_x, y), _f, l in B.labs()}[sy]
+    out = {}
+
+    def put(f, r, v=1):
+        c = G.cell_of(f0 + f, l0 + r)
+        if c is None:
+            raise SystemExit(f"multiplier X{sx}Y{sy}: no cell at ({f}, {r})")
+        out[c] = v
+    for f, r, v in json.load(open(os.path.join(OUT, "dsp_fixed.json")))["mul18_u8x8"]:
+        put(f, r, v)
+    taps = json.load(open(os.path.join(OUT, "dsp_taps.json")))["taps"]
+    pm = json.load(open(os.path.join(OUT, "dsp_port.json")))
+    for _x, _y, side, j, path in dsp_in:
+        mu = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$", path[-2])
+        ln = int(path[-1].rsplit("_I", 1)[1])
+        key = f"{sx}|{sy % 4}|{ln}|{mu[1]}|{int(mu[4])}|{int(mu[2]) - sx}|{int(mu[3]) - sy}"
+        if key not in taps:
+            raise SystemExit(f"multiplier tap {path[-2]} -> {path[-1]} not in dsp_taps.json")
+        for f, r in taps[key]:
+            put(f, r)
+        c = MA.cells(pm, (0 if side == "A" else 100) + j, ln)
+        if c is None:
+            raise SystemExit(f"operand {side}{j} from line {ln}: no port-mux code")
+        for f, r in c:
+            put(f, r)
+    drv = json.load(open(os.path.join(OUT, "dsp_drv.json")))
+    for path in dsp_out:
+        mv = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$", path[1])
+        key = f"{sx}|{sy % 4}|{path[0].rsplit('_I', 1)[1]}|{mv[1]}|{int(mv[4])}|{int(mv[2]) - sx}|{int(mv[3]) - sy}"
+        if key not in drv:
+            raise SystemExit(f"multiplier output {path[0]} -> {path[1]} not in dsp_drv.json")
+        for f, r in drv[key]:
+            put(f, r)
+    return out
+
+
 def main() -> int:
     routed, side, top = sys.argv[1], sys.argv[2], sys.argv[3]
     sd = json.load(open(side))
@@ -183,6 +235,12 @@ def main() -> int:
             mm = re.match(r"X(\d+)Y(\d+)/ROM$", c["attributes"]["NEXTPNR_BEL"])
             rom_at[(int(mm[1]), int(mm[2]))] = "altsyncram:u|altsyncram_lqt:auto_generated|q_a[0]"
     rom_addr = []
+    dsp_at = {}                                         # M10: multiplier sites
+    for name, c in mod["cells"].items():
+        if c["type"] == "DSP_MUL":
+            mm = re.match(r"X(\d+)Y(\d+)/MUL$", c["attributes"]["NEXTPNR_BEL"])
+            dsp_at[(int(mm[1]), int(mm[2]))] = name
+    dsp_in = []
     lib = json.load(open(os.path.join(OUT, "iopaths.json")))
     model = S.Model()
     in_port = {b[0]: p for p, b in sd["ports"].items() if sd["dirs"][p] == "input"}
@@ -241,6 +299,22 @@ def main() -> int:
                                              f"\tdest = ( {design[i]['src_reg']}, {port} );"))
                         nroutes += 1
                 continue
+            dm = re.match(r"([AB])(\d+)$", m[3]) if m else None
+            if dm and (int(m[1]), int(m[2])) in dsp_at:
+                # M10: a multiplier operand: the route ends at the column's own line, then the port mux
+                path, w, root = [], parent[wire], None
+                while w is not None:
+                    if not TW.match(w) and (not path or path[-1] != w):
+                        path.append(w)
+                    root, w = w, parent.get(w)
+                path.reverse()
+                if re.match(r"X\d+Y\d+/PIN_\w+$", root or ""):
+                    path = trim_pad(path)
+                    rname[name] = f"{in_port[name]}~input"
+                dsp_in.append((int(m[1]), int(m[2]), dm[1], int(dm[2]), path))
+                blocks[name].append((path, f"\tdest = ( o[0], DATA{dm[1]}[{dm[2]}] );"))
+                nroutes += 1
+                continue
             am = re.match(r"A(\d)$", m[3]) if m else None
             if am and (int(m[1]), int(m[2])) in rom_at:
                 # M8: an M9K address port: the route ends at the M9K's own line, then its address mux
@@ -286,6 +360,11 @@ def main() -> int:
         for k, q in enumerate(r_["data"]):
             if q in blocks:
                 rname[q] = f"altsyncram:u|altsyncram_lqt:auto_generated|q_a[{k}]"
+    if dsp_at:
+        (mu_,) = sd["muls"].values()
+        for k, q in enumerate(mu_["y"][:4]):
+            if q in blocks:
+                rname[q] = f"po[{k}]"                    # the mac_out's outputs in the check netlist
     # .rcf text with labels and branch points, as router.py writes it
     text = []
     for s, bl in sorted(blocks.items()):
@@ -312,6 +391,13 @@ def main() -> int:
     dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
     rom_data = [p for s_, bl in blocks.items() for p, _d in bl if p and p[0].startswith("M4K_BUFFER")]
     cells_v, sinks, post = m9k_cells(rom_at, rom_addr, sd, rom_data)
+    mul = None
+    if dsp_at:
+        cells_v.update(dsp_cells(dsp_at, dsp_in, [p for s_, bl in blocks.items() for p, _d in bl
+                                                  if p and p[0].startswith("DSP_BUFFER")]))
+        (mu_,) = sd["muls"].values()
+        used_ = {v for d in design.values() for v in d["inputs"].values()}
+        mul = dict(site=next(iter(dsp_at)), a=mu_["a"], b=mu_["b"], y=[q if q in used_ else None for q in mu_["y"]])
     rom = None
     if rom_at:
         (r_,) = sd["roms"].values()
@@ -319,7 +405,7 @@ def main() -> int:
         rom = dict(site=next(iter(rom_at)), init=r_["init"], data=[q if q in used_ else None for q in r_["data"]],
                    addr=[a_ if not a_.startswith("1'b") else None for a_ in r_["addr"]])
     a = ypnr.emit(top, design, les, rcf, sd["ports"], sd["dirs"], set(sd["clocks"]), sd["out_net"], dw,
-                  outpath=outpath, extra=extra, cells_v=cells_v, clock_sinks=sinks, post=post, rom=rom)
+                  outpath=outpath, extra=extra, cells_v=cells_v, clock_sinks=sinks, post=post, rom=rom, mul=mul)
     print(f"{len(les)} LEs from nextpnr, {nroutes} LUT-input routes; not modelled: {dict(a.unknown)} -> out/ypnr_{top}.rbf")
     return 0
 

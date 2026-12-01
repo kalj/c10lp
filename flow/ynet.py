@@ -59,6 +59,8 @@ def read(path: str, top: str):
                     regs[name][ctl] = conn[ctl]
         elif c["type"] == "C10LP_M9K_ROM":
             continue                                       # M8: an M9K ROM (yosys/c10lp_m9k.txt), read by roms()
+        elif c["type"] == "C10LP_MUL18":
+            continue                                       # M10: an embedded multiplier (c10lp_mul_map.v), muls()
         else:
             raise SystemExit(f"cell type {c['type']} not supported yet")
     return luts, regs, ports, dirs
@@ -124,3 +126,18 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def muls(path: str, top: str) -> dict:
+    """M10: the netlist's embedded multipliers: {name: {"a": [18 nets or 1'b0/1'b1], "b": [...], "y": [36 nets],
+    "signed": (A_SIGNED, B_SIGNED)}}."""
+    m = json.load(open(path))["modules"][top]
+    out = {}
+    for name, c in m["cells"].items():
+        if c["type"] != "C10LP_MUL18":
+            continue
+        con, par = c["connections"], c["parameters"]
+        out[name] = dict(a=[bitname(b) for b in con["A"]], b=[bitname(b) for b in con["B"]],
+                         y=[bitname(b) for b in con["Y"]],
+                         signed=(int(str(par.get("A_SIGNED", "0")), 2), int(str(par.get("B_SIGNED", "0")), 2)))
+    return out

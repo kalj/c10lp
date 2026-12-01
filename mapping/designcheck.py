@@ -137,6 +137,12 @@ def prepare(top: str, src, maxreg: int) -> dict | None:
         open(v, "w").write(design(int(top[2:]), maxreg))
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if "$readmem" in open(v).read() else "")   # M8: a ROM -> M9K
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
+    # a multiply ("*") goes to an embedded multiplier (yosys/c10lp_mul_map.v, M10)
+    if re.search(r"[A-Za-z0-9_\])]\s*\*\s*[A-Za-z0-9_(]", open(v).read()):
+        rom = (rom or "") + "read_verilog -lib yosys/c10lp_mul_bb.v; "
+        mem = (mem or f"hierarchy -top {top}; proc; ") + ("opt -nodffe -nosdff; wreduce; techmap -map +/mul2dsp.v "
+               "-map yosys/c10lp_mul_map.v -D DSP_A_MAXWIDTH=18 -D DSP_B_MAXWIDTH=18 -D DSP_A_MINWIDTH=2 "
+               "-D DSP_B_MINWIDTH=2 -D DSP_NAME=\\$__MUL18X18 t:\\$mul; ")
     run(["yosys", "-q", "-p", f"{rom}read_verilog {v}; {mem}synth_intel -family cyclone10lp -nodsp -nobram -top {top};"
          f" write_json out/{top}.json"])
     rc, out = run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",

@@ -489,6 +489,57 @@ def main() -> int:
                 pips[(sx, sy)] |= set(zip(chain, chain[1:]))
             n_m9k += 1
         print(f"  M9K: {n_m9k} ROM sites with library routes", flush=True)
+    # M10: embedded multipliers (columns X18 / X34, a site per row): operand pins A0..17 / B0..17 from the column's
+    # own lines DL<l> through the port mux (dsp_port.json), learnt taps from R4 / C4 (dsp_taps.json) and output
+    # selects Q0..3 -> R4 / C4 (dsp_drv.json), over PW_ wires joined to those nodes, as the M9K's general access
+    n_dsp = 0
+    if os.path.exists(os.path.join(OUT, "dsp_taps.json")) and os.environ.get("C10LP_DSP", "1") == "1":
+        dtaps = json.load(open(os.path.join(OUT, "dsp_taps.json")))["taps"]
+        ddrv = json.load(open(os.path.join(OUT, "dsp_drv.json")))
+        dport = json.load(open(os.path.join(OUT, "dsp_port.json")))
+        bank = lambda port: "B" if port % 100 % 3 == 2 else "A"  # noqa: E731
+        for sx in (18, 34):
+            for sy in range(1, 29):
+                ph = sy % 4
+                keys = [k.split("|") for k in dtaps if k.startswith(f"{sx}|{ph}|")]
+                outs = [k.split("|") for k in ddrv if k.startswith(f"{sx}|{ph}|")]
+                if not keys or not outs:
+                    continue
+                t = ch.create_tile_type(f"DSP_X{sx}Y{sy}")
+                tiles[(sx, sy)], tnames[(sx, sy)] = t, f"DSP_X{sx}Y{sy}"
+                for j in range(18):
+                    t.create_wire(f"A{j}", "DSP_IN")
+                    t.create_wire(f"B{j}", "DSP_IN")
+                for q in range(4):
+                    t.create_wire(f"Q{q}", "DSP_OUT")
+                bel = t.create_bel("MUL", "DSP_MUL", z=0)
+                for j in range(18):
+                    t.add_bel_pin(bel, f"A[{j}]", f"A{j}", PinType.INPUT)
+                    t.add_bel_pin(bel, f"B[{j}]", f"B{j}", PinType.INPUT)
+                for q in range(4):
+                    t.add_bel_pin(bel, f"Q[{q}]", f"Q{q}", PinType.OUTPUT)
+                lines = set()
+                for _cx, _ph, ln, ut, ui, dx, dy in keys:
+                    if ut not in ("R4", "C4"):
+                        continue
+                    nd = f"{ut}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{ui}"
+                    lines.add(int(ln))
+                    pw[nd].add((sx, sy))
+                    pips[(sx, sy)].add((f"PW_{nd}", f"DL{ln}"))
+                for ln in sorted(lines):
+                    t.create_wire(f"DL{ln}", "DSP_LINE")
+                    for j in range(18):
+                        for port, wn in ((j, f"A{j}"), (100 + j, f"B{j}")):
+                            if str(ln) in dport["lines"].get(bank(port), {}) and str(port) in dport["ports"]:
+                                pips[(sx, sy)].add((f"DL{ln}", wn))
+                for _cx, _ph, q, vt, vi, dx, dy in outs:
+                    if int(q) > 3 or vt not in ("R4", "C4"):
+                        continue
+                    nd = f"{vt}_X{sx + int(dx)}_Y{sy + int(dy)}_N0_I{vi}"
+                    pw[nd].add((sx, sy))
+                    pips[(sx, sy)].add((f"Q{q}", f"PW_{nd}"))
+                n_dsp += 1
+        print(f"  DSP: {n_dsp} multiplier sites", flush=True)
     for pad, t in tiles.items():
         for w in sorted({w for v in il.values() for p_, w in v if p_ == pad}
                         | {f"PW_{nd}" for nd, pads in pw.items() if pad in pads}):

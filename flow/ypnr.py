@@ -188,7 +188,7 @@ def clock_block(design: dict, les: dict, sinks=()) -> str:
     return "signal_name = K~inputclkctrl {\n" + "\n\n".join(parts) + "\n}\n"
 
 
-def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str, rom=None):
+def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str, rom=None, mul=None):
     """The packed design as a WYSIWYG netlist (module fuzz_top), so Quartus sees exactly our LEs: one lcell_comb per LE
     (dont_touch) and one dffeas per register, nets as wires.  Used only for the check build."""
     v = lambda n: n                                   # net names as in the routing description
@@ -223,6 +223,18 @@ def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str,
     .init_file("rom.mif"), .intended_device_family("Cyclone 10 LP")) u (
     .clock0({v(clk)}), .address_a({{{", ".join(v(a) if a else "1'b0" for a in reversed(rom["addr"]))}}}),
     .q_a({{{", ".join(reversed(q))}}}));""")
+    if mul:
+        # M10: the multiplier as the corpus's mulx: design has it (mac_mult "mm" -> o, mac_out "mo" -> po)
+        L.append("  wire [35:0] o, po;")
+        a = ", ".join(v(x) if not x.startswith("1'b") else "1'b0" for x in reversed(mul["a"]))
+        b = ", ".join(v(x) if not x.startswith("1'b") else "1'b0" for x in reversed(mul["b"]))
+        L.append(f"""  cyclone10lp_mac_mult #(.dataa_width(18), .datab_width(18), .dataa_clock("none"), .datab_clock("none"),
+    .signa_clock("none"), .signb_clock("none")) mm (
+    .dataa({{{a}}}), .datab({{{b}}}), .signa(1'b0), .signb(1'b0), .clk({v(clk)}), .aclr(1'b0), .ena(1'b1), .dataout(o));
+  cyclone10lp_mac_out #(.dataa_width(36), .output_clock("none")) mo (.dataa(o), .clk({v(clk)}), .aclr(1'b0), .ena(1'b1), .dataout(po));""")
+        for k, q in enumerate(mul["y"]):
+            if q:
+                L.append(f"  assign {v(q)} = po[{k}];")
     L.append("endmodule")
     open(path, "w").write("\n".join(L) + "\n")
 
@@ -263,7 +275,7 @@ def main() -> int:
 
 
 def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, extra=(), cells_v=None,
-         clock_sinks=(), post=None, rom=None):
+         clock_sinks=(), post=None, rom=None, mul=None):
     """From a placement and the LUT-input routes (.rcf text): add the output path and the clock, assemble, and write
     out/ypnr_TOP.{rcf,rbf,v} and out/ypnr_TOP_locs.qsf (also used by the nextpnr flow, nextpnr/npnr2asm.py).
     outpath: a D5 path from the pin path library (LE buffer ... I/O block line, BLOCK_INPUT_MUX) instead of OUT_LE's
@@ -272,7 +284,8 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     write as well (the M9K's taps, address muxes, mode and clock); clock_sinks: further clock destinations (x, y,
     dest line) for clock_block; post: a function applied to the finished bytes (the M9K's contents, whose header
     weights differ); rom: {"site": (x, y), "addr": [9 nets], "data": [9 nets or None], "init": [512 words]} for the
-    check build's netlist (an altsyncram "u" at the site, contents in ypnr_TOP.mif)."""
+    check build's netlist (an altsyncram "u" at the site, contents in ypnr_TOP.mif); mul: {"site": (x, y), "a" / "b":
+    [18 nets or 1'b0], "y": [36 nets or None]} for a multiplier (mac_mult "mm" + mac_out "mo" at the site)."""
     mux_clear = set()
     if outpath:
         mux = json.load(open(os.path.join(OUT, "d5mux.json")))
@@ -300,6 +313,8 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     rcf += clock_block(design, les, clock_sinks)
     open(os.path.join(OUT, f"ypnr_{top}.rcf"), "w").write(rcf)
     aliases = {f"{p}~input": ports[p][0] for p in ports if dirs[p] == "input"}
+    if mul:
+        aliases.update({f"po[{k}]": q for k, q in enumerate(mul["y"]) if q})   # M10: the multiplier's outputs
     if rom:
         # the ROM's data nets go by Quartus's names in the .rcf (npnr2asm.py); the LUT inputs match by signal
         aliases.update({f"altsyncram:u|altsyncram_lqt:auto_generated|q_a[{k}]": q for k, q in enumerate(rom["data"]) if q})
@@ -313,7 +328,7 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     if post:
         data = post(data)
     open(os.path.join(OUT, f"ypnr_{top}.rbf"), "wb").write(data)
-    write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"), rom)
+    write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"), rom, mul)
     if rom:
         import xdev
         open(os.path.join(OUT, f"ypnr_{top}.mif"), "w").write(xdev.rom_mif(rom["init"]))
@@ -327,6 +342,9 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
                 f.write(f'set_location_assignment FF_X{x}_Y{y}_N{n + 1} -to "{d["src_reg"]}"\n')
         if rom:
             f.write(f'set_location_assignment M9K_X{rom["site"][0]}_Y{rom["site"][1]}_N0 -to "u"\n')
+        if mul:
+            f.write(f'set_location_assignment DSPMULT_X{mul["site"][0]}_Y{mul["site"][1]}_N0 -to "mm"\n')
+            f.write(f'set_location_assignment DSPOUT_X{mul["site"][0]}_Y{mul["site"][1]}_N2 -to "mo"\n')
     return a
 
 

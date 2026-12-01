@@ -102,6 +102,31 @@ def main() -> int:
         cells[f"rom_{name}"] = dict(type="M9K_ROM", parameters={}, attributes={},
                                     port_directions={k: "output" if k.startswith("Q") else "input" for k in conn},
                                     connections=conn)
+    # M10: embedded multipliers (yosys/c10lp_mul_map.v): a DSP_MUL cell at the multiplier site nearest the output
+    # region; the operand shape the tables were learnt on: 8-bit unsigned operands (bits 8..17 constant 0, left
+    # unrouted as Quartus does), product bits 0..3
+    muls = ynet.muls(path, top)
+    for name, mu in sorted(muls.items()):
+        if mu["signed"] != (0, 0):
+            raise SystemExit(f"{name}: signed multipliers not supported yet")
+        conn = {}
+        for side, opb in (("A", mu["a"]), ("B", mu["b"])):
+            for j, n_ in enumerate(opb):
+                if j >= 8:
+                    if n_ != "1'b0":
+                        raise SystemExit(f"{name}: operand {side} wider than 8 bits (the learnt shape)")
+                    continue
+                if n_.startswith("1'b"):
+                    raise SystemExit(f"{name}: constant bit {side}{j} below 8 not supported yet")
+                conn[f"{side}[{j}]"] = [bit(n_)]
+        for k, q in enumerate(mu["y"]):
+            if q in used:
+                if k > 3:
+                    raise SystemExit(f"{name}: product bit {k} read; the learnt routes cover bits 0..3")
+                conn[f"Q[{k}]"] = [bit(q)]
+        cells[f"mul_{name}"] = dict(type="DSP_MUL", parameters={}, attributes={},
+                                    port_directions={k: "output" if k.startswith("Q") else "input" for k in conn},
+                                    connections=conn)
     if clk:
         cells["gclk"] = dict(type="GCLK_DRV", parameters={}, attributes={"BEL": "X0Y0/GCLK_DRV"},
                              port_directions={"O": "output"}, connections={"O": [bit(clk)]})
@@ -273,12 +298,38 @@ def main() -> int:
                 for i, st in sets_.items():
                     regions[i] = [list(c) for c in sorted(st)]
             print(f"ROM {rname} at M9K {site}: {len(drv)} address cells, {len(rd)} data readers", flush=True)
+        if muls:
+            # the multiplier site nearest the output region with learnt taps and output selects
+            dt = json.load(open(os.path.join(HERE, "out", "dsp_taps.json")))["taps"]
+            dd = json.load(open(os.path.join(HERE, "out", "dsp_drv.json")))
+            sites = [(sx_, sy_) for sx_ in (18, 34) for sy_ in range(1, 29)
+                     if any(k.startswith(f"{sx_}|{sy_ % 4}|") for k in dt) and any(k.startswith(f"{sx_}|{sy_ % 4}|") for k in dd)]
+            force = os.environ.get("C10LP_DSP_SITE")
+            sites.sort(key=lambda st: abs(st[0] - (ox0 + ox1) / 2) + abs(st[1] - (oy0 + oy1) / 2))
+            for i_, mname in enumerate(sorted(muls)):
+                sx_, sy_ = map(int, force.split(",")) if force else sites[i_]
+                cells[f"mul_{mname}"]["attributes"]["BEL"] = f"X{sx_}Y{sy_}/MUL"
+                print(f"multiplier {mname} at X{sx_}Y{sy_}", flush=True)
+                # the cells driving its operands near it (within 6 columns / rows), pin-fed ones where their pins'
+                # paths reach (the output region's rectangle put them 10+ columns away: unroutable)
+                ops = {n_ for n_ in muls[mname]["a"] + muls[mname]["b"] if not n_.startswith("1'b")}
+                prod = set(muls[mname]["y"][:4])
+                box = {(x_, y_) for x_ in range(sx_ - 6, sx_ + 7) for y_ in range(sy_ - 6, sy_ + 7)
+                       if 1 <= x_ <= 40 and 1 <= y_ <= 28 and x_ not in (13, 18, 25, 34)}   # LAB positions only
+                for i, d in design.items():
+                    if (d["q"] if d["registered"] else d["net"]) in ops or (set(d["inputs"].values()) & prod
+                                                                             and not (i in regions and regions[i] and len(regions[i][0]) == 3)):
+                        pins_i = {pin_of[v] for v in d["inputs"].values() if v in pin_of}
+                        base = set.intersection(*[reach.get(p_, set()) for p_ in pins_i]) if pins_i else None
+                        st = {l for l in box if base is None or l in base}
+                        if st:
+                            regions[i] = [list(l) for l in sorted(st)]
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},
                "ports": {}, "cells": cells, "netnames": netnames}}}, open(out, "w"), indent=1)
     json.dump({"design": design, "phys": phys_of, "out_net": out_net, "clock": clk, "ports": ports, "dirs": dirs,
-               "clocks": sorted(clocks), "io": io, "roms": roms}, open(out.replace(".json", "_side.json"), "w"),
+               "clocks": sorted(clocks), "io": io, "roms": roms, "muls": muls}, open(out.replace(".json", "_side.json"), "w"),
               indent=1)
     print(f"{len(design)} LEs ({sum(d['registered'] for d in design.values())} registered) -> {out}")
     return 0
