@@ -2186,3 +2186,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Strict table: 113 hops accepted (8 target LABs); 425 measured once, 162 without an empty-background measurement.
   Model agreement 928 / 938 checkable codes; 77 measured codes the model doesn't have. Queue worker hardened
   (commits on c10lp's main branch only, no path-valued env keys; WORKER.md: private queue, scoped token).
+- 15:58 R2/R3 campaign over 8 target LABs, three rounds after the done-test fix: strict table 151 -> 250 ->
+  272 -> 278 hops accepted (saturating: 264 measured once, 199 without an empty-background measurement); 1,265 bases
+  in all (~8,000 forced fits), 141 with an anchor. Second machine: a Claude Code worker session on the 5950X (queue
+  kalj/c10lp-queue, instructions in its CLAUDE.md; tools/queue_worker.py dropped). sanity-001 passed (Quartus 21.1.1
+  Build 850 there matches the recorded baseline hash; file transfer byte-identical); sanity-002 stopped at the nextpnr
+  build (Boost / Eigen dev packages need sudo). make baseline now always regenerates and checks (the worker found a
+  stale file made it a no-op).
