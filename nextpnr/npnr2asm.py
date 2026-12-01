@@ -190,14 +190,19 @@ def dsp_cells(dsp_at: dict, dsp_in: list, dsp_out: list) -> dict:
         put(f, r, v)
     taps = json.load(open(os.path.join(OUT, "dsp_taps.json")))["taps"]
     pm = json.load(open(os.path.join(OUT, "dsp_port.json")))
+    fixes = json.load(open(os.path.join(OUT, "hopfix.json")))
     for _x, _y, side, j, path in dsp_in:
         mu = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$", path[-2])
         ln = int(path[-1].rsplit("_I", 1)[1])
         key = f"{sx}|{sy % 4}|{ln}|{mu[1]}|{int(mu[4])}|{int(mu[2]) - sx}|{int(mu[3]) - sy}"
-        if key not in taps:
+        hf = fixes.get(f"{path[-2]}->{path[-1]}")
+        if hf and hf.get("cells"):                        # a cross-check's correction for this tap (absolute cells)
+            out.update({tuple(c): 1 for c in hf["cells"]})
+        elif key not in taps:
             raise SystemExit(f"multiplier tap {path[-2]} -> {path[-1]} not in dsp_taps.json")
-        for f, r in taps[key]:
-            put(f, r)
+        else:
+            for f, r in taps[key]:
+                put(f, r)
         c = MA.cells(pm, (0 if side == "A" else 100) + j, ln)
         if c is None:
             raise SystemExit(f"operand {side}{j} from line {ln}: no port-mux code")

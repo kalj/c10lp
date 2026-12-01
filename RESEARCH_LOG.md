@@ -2088,3 +2088,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   port / drv cells) -> ycheck (mac_mult "mm" + mac_out "mo" at the site): Quartus took the forced build, 28 / 37
   branches honoured, 6 RCF errors in general routing (C4 taps, pin paths); the product routes not found in
   Quartus's back-annotation yet. Into the correction loop.
+- 06:58 **M10: the multiply design is exact** (examples/mul.v: D1..D4 registered, 16 distinct operand bits, an
+  8 x 8 multiply in the embedded multiplier at X18Y6, D5 = parity of product bits 0..3): Quartus's forced build except
+  the RCF-mode bit, 79/79 branches, timing PASS, gate PASS (913 cells declared), periphery identical. On the way:
+  M8 / M10 database pips skip refused hops (the loop relearnt them); R4s starting in the M9K column X13 have their
+  driver cells 4 frames later; the multiplier taps' two-level pairs (dsptaps.py: strict code plus the loose pair
+  partner; held out 1,588 right, 7 wrong); two corrections from the check (a C4 in X17 driven from the multiplier
+  column, a tap's partner; npnr2asm now takes multiplier-tap corrections from hopfix.json). Board test written
+  (hwtests/multest.py), waiting for the user's OK: a multiplier configured by our assembler is a new kind of file.

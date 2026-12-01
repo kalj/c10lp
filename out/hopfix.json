@@ -2559,5 +2559,140 @@
  "C4_X17_Y4_N0_I22->LOCAL_INTERCONNECT_X18_Y6_N0_I34": {
   "refused": true,
   "evidence": "RCF error in the mul cross-check"
+ },
+ "C4_X17_Y12_N0_I22->C4_X17_Y10_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
+ },
+ "C4_X17_Y5_N0_I14->C4_X17_Y3_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
+ },
+ "C4_X17_Y8_N0_I22->C4_X17_Y6_N0_I23": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
+ },
+ "C4_X17_Y9_N0_I14->C4_X17_Y7_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
+ },
+ "C4_X17_Y14_N0_I14->C4_X17_Y12_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
+ },
+ "C4_X17_Y10_N0_I14->C4_X17_Y8_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
+ },
+ "C4_X10_Y8_N0_I22->C4_X10_Y5_N0_I22": {
+  "refused": true,
+  "evidence": "mul cross-check: wrong cells"
+ },
+ "C4_X17_Y13_N0_I14->C4_X17_Y11_N0_I17": {
+  "refused": true,
+  "evidence": "RCF error in the mul cross-check"
+ },
+ "R4_X12_Y9_N0_I11->R4_X16_Y9_N0_I10": {
+  "cells": [
+   [
+    856,
+    104,
+    5
+   ],
+   [
+    854,
+    105,
+    5
+   ]
+  ],
+  "added": [
+   [
+    854,
+    105,
+    5
+   ]
+  ],
+  "evidence": "mul cross-check: all honoured, the partner Quartus sets"
+ },
+ "C16_X9_Y9_N0_I0->R24_X10_Y16_N0_I0": {
+  "cells": [
+   [
+    378,
+    97,
+    3
+   ],
+   [
+    381,
+    110,
+    3
+   ]
+  ],
+  "added": [
+   [
+    381,
+    110,
+    3
+   ]
+  ],
+  "evidence": "mul cross-check: all honoured, the R24 enable Quartus sets"
+ },
+ "R4_X15_Y7_N0_I1->C4_X17_Y3_N0_I13": {
+  "cells": [
+   [
+    927,
+    7,
+    5
+   ],
+   [
+    928,
+    7,
+    5
+   ],
+   [
+    921,
+    6,
+    5
+   ],
+   [
+    922,
+    7,
+    5
+   ]
+  ],
+  "added": [
+   [
+    921,
+    6,
+    5
+   ],
+   [
+    922,
+    7,
+    5
+   ]
+  ],
+  "evidence": "mul cross-check (all 79 branches honoured): a C4 in column X17 driven from the multiplier column X18; Quartus also sets (921,6,5) / (922,7,5)"
+ },
+ "C4_X17_Y3_N0_I20->LOCAL_INTERCONNECT_X18_Y6_N0_I30": {
+  "cells": [
+   [
+    928,
+    189,
+    6
+   ],
+   [
+    927,
+    189,
+    6
+   ]
+  ],
+  "added": [
+   [
+    927,
+    189,
+    6
+   ]
+  ],
+  "evidence": "mul cross-check: the multiplier tap's pair partner (-13, -4) (dsp_taps had the strict cell only)"
  }
 }

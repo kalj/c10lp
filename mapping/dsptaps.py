@@ -54,7 +54,7 @@ def main() -> int:
             if fr < 37 or by >= 253:
                 continue
             r_ = (fr - f0s[sx], by + lutpos.PLANE_START[bt] - anc[sy])
-            if -30 <= r_[0] <= 30 and -80 <= r_[1] <= 10 and bb[i]:
+            if -30 <= r_[0] <= 30 and -80 <= r_[1] <= 80 and bb[i]:
                 rel.add(r_)
         taps, ports = {}, []
         for bl in json.load(open(f))["nets"].values():
@@ -82,24 +82,43 @@ def main() -> int:
     for name, *_r, taps, _p in data:
         for ln in taps:
             used[ln].add(name)
-    region = {}
+    region, loose = {}, {}
     for ln, names in used.items():
         cu = collections.Counter(c for n in names for c in resid[n])
         cn = collections.Counter(c for n in resid if n not in names for c in resid[n])
-        region[ln] = {c for c, k in cu.items() if k / len(names) > 0.25 and cn[c] / max(len(resid) - len(names), 1) < 0.02}
+        # by lift ratio, not "almost never otherwise": a two-level mux's column cell is shared by the lines of a group,
+        # so it is set when another line of the group is used too (the mul check: 9 taps missing their pair cell)
+        nn = max(len(resid) - len(names), 1)
+        # strict: in a quarter of the line's uses, almost never otherwise; loose: from 3%, 10x lift (a cell of a few of
+        # its sources: line 30's (-13, -4) 25%, line 37's (-10, -60) 6%)
+        region[ln] = {c for c, k in cu.items() if k / len(names) > 0.25 and cn[c] / nn < 0.02}
+        loose[ln] = {c for c, k in cu.items() if k / len(names) > 0.03 and k / len(names) > 10 * cn[c] / nn}
+    if os.environ.get("DSPTAPS_DEBUG"):
+        for ln, cell in ((30, (-13, -4)), (17, (-15, -5)), (1, (8, -3)), (37, (-10, -60))):
+            nm = used[ln]
+            a = sum(cell in resid[n] for n in nm) / len(nm)
+            b = sum(cell in resid[n] for n in resid if n not in nm) / max(len(resid) - len(nm), 1)
+            allr = sum(cell in r for r in [d[3] for d in data]) / len(data)
+            print("line", ln, cell, f"set when used {a:.2f}, otherwise {b:.2f}, in rel at all {allr:.2f}", cell in common)
+        return 0
     rnd = random.Random(5)
     test = set(rnd.sample(sorted(resid), len(resid) // 5))
 
-    def learn(names):
+    def learn1(names, reg):
         codes = collections.defaultdict(collections.Counter)
         for name, sx, sy, rel, taps, _p in data:
             if name not in names:
                 continue
             for ln, src in taps.items():
-                codes[(sx, sy % 4, ln) + src][frozenset(resid[name] & region.get(ln, set()))] += 1
+                codes[(sx, sy % 4, ln) + src][frozenset(resid[name] & reg.get(ln, set()))] += 1
         return {k: c.most_common(1)[0][0] for k, c in codes.items()
                 if c.most_common(1)[0][1] >= 2 and c.most_common(1)[0][1] >= 0.8 * sum(c.values())
                 and c.most_common(1)[0][0]}
+
+    def learn(names):
+        # the strict code; a loose 2-cell code that contains it adds its pair partner (a two-level mux's other cell)
+        st, lo = learn1(names, region), learn1(names, loose)
+        return {k: (lo[k] if k in lo and len(lo[k]) == 2 and v < lo[k] else v) for k, v in st.items()}
     model = learn(set(resid) - test)
     ok = bad = unk = 0
     for name, sx, sy, rel, taps, _p in data:
@@ -109,7 +128,7 @@ def main() -> int:
             k = (sx, sy % 4, ln) + src
             if k not in model:
                 unk += 1
-            elif model[k] == frozenset(resid[name] & region.get(ln, set())):
+            elif set(model[k]) <= resid[name]:              # every predicted cell set in the held-out build
                 ok += 1
             else:
                 bad += 1
