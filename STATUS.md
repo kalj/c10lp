@@ -1,11 +1,15 @@
 # Status
 
-Updated 2026-12-01 10:21. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 10:53. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
-**Goal:** small Verilog designs → Yosys → nextpnr → our assembler → a working bitstream for the 10CL016 (Arduino MKR
-Vidor 4000), without Quartus. **Reached 2026-12-01** (Quartus is now only the optional cross-check).
+**Goals** for the 10CL016 (Arduino MKR Vidor 4000):
+- **(A) Quartus-free blinky**: reached 2026-11-25.
+- **(B) Small Verilog designs → Yosys → nextpnr → our assembler → a working bitstream, without Quartus**: reached
+  2026-12-01 (Quartus is now only the optional cross-check).
+- **(C) Reliable without Quartus**: the flow either certifies a file as correct or refuses it, and a certified file is
+  trustworthy without Quartus. **Current goal**; done when every criterion below holds (section "Goal C").
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
@@ -15,9 +19,8 @@ Vidor 4000), without Quartus. **Reached 2026-12-01** (Quartus is now only the op
   can't tell which file is right.
 - **No Quartus needed:** `make baseline` generates the empty design (rules + a defaults table, byte-identical to
   Quartus's); `make design ... NOCHECK=1` runs with no Quartus at all.
-- **New focus (user 2026-12-01): verified output without Quartus**, conservative instead of best effort: a file is
-  either certified exact from the evidence behind every bit, or refused. More features (RAM, multiplier shapes, pins)
-  wait until then. Plan below (V1-V5).
+- **Focus (user 2026-12-01): goal C**, conservative instead of best effort. More features (RAM, multiplier shapes,
+  pins) wait until then. Criteria and plan (V1-V5) below.
 - **Waiting for you:** nothing.
 - **Running now:** certification validation on 60 new bigger designs (rd1800-1859).
 
@@ -33,10 +36,23 @@ Vidor 4000), without Quartus. **Reached 2026-12-01** (Quartus is now only the op
 | M7 baseline from models | done 2026-12-01: rules for 96.6% of the core + a defaults table; byte-identical |
 | M10 multipliers (DSP) | done 2026-12-01: 8 x 8 multiply on the board 16/16 |
 | (B) Verilog → bitstream without Quartus | done 2026-12-01 |
-| **V verified output without Quartus** | **current: V1 certify in testing; regression suite in place** |
+| **(C) reliable without Quartus** | **current: criteria C1-C6 below; V1 certify in testing, regression suite in place** |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
 ## Details
+
+### Goal C: reliable without Quartus (criteria)
+
+Reached when all of these hold at once, with the tables frozen (one tables fingerprint, `make design` prints it):
+
+| # | Criterion | Today |
+|---|---|---|
+| C1 | **No false certificate:** a validation set of fresh random designs, never used for learning, built with `make design NOCHECK=1` and then cross-checked by Quartus: 0 certified designs differ, with at least 300 certified designs in the set (rule of three: false-certificate rate below 1% at 95% confidence) | 1 false in about 100 certificates (rd1824, an illegal C4 → C4 hop; legality evidence being added) |
+| C2 | **Useful:** in that set, at least 90% of small designs (3-8 registers) and at least 70% of bigger ones (10-37 registers) certified | small 27/60, bigger 25/60 (latest run) |
+| C3 | **Independent checks:** every certified file passes the decoder (each set bit explained by the design's features plus the baseline, no unknown bits; V2) and decompiles to a netlist proven equivalent to Yosys's (V3) | not built |
+| C4 | **Every feature graded:** ROM (M9K) and multiplier taps and ports are graded too; all board-tested examples certified on rebuild | 5/7 examples (ROM, multiply not graded) |
+| C5 | **Silicon:** at least 5 new designs that were certified and never cross-checked by Quartus pass on the board | 0 |
+| C6 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical (lock, multiply, chip database); regress 7/7 |
 
 ### Plan: verified output without Quartus
 
