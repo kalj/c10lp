@@ -199,7 +199,7 @@ def run(sx: int, sy: int, targets: list, maxp: int, workers: int) -> int:
     return 0
 
 
-def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set):
+def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: dict | None = None):
     """Per target: candidate wires w (corpus inputs of its LAB lines, translated; some line legal here), each with a
     source buffer that drives w directly (a corpus driver pattern LE_BUFFER b -> w, legal at that source position).
     Returns {target: [(w, source LAB, buffer index)]}."""
@@ -221,8 +221,12 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set):
             if w in ws or not legal_here(lg, w, f"LOCAL_INTERCONNECT_X{tx}_Y{ty}_N0_I{line}"):
                 continue
             pw = parse(w)
-            for b, ddx, ddy in sorted(drv.get((kind, idx), ())):
+            # a source placement this wire hasn't been measured from (the repeat must come from another one)
+            for b, ddx, ddy in sorted(drv.get((kind, idx), ()),
+                                      key=lambda o_: (pw[1] - o_[1], pw[2] - o_[2]) in (used_src or {}).get(w, set())):
                 sx, sy = pw[1] - ddx, pw[2] - ddy
+                if (sx, sy) in (used_src or {}).get(w, set()):
+                    continue
                 if ((sx, sy) in anc and (sx, sy) not in tset and (sx, sy) not in ((tx - 1, ty), (tx + 1, ty))
                         and legal_here(lg, f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}", w)):
                     # not beside the target in its row: that LAB's driver cells fall in the target's select frames
@@ -244,7 +248,11 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     # (wire, line) measured until honoured twice, in different bases (the strict table's acceptance rule)
     done = {k for k, n in collections.Counter(k for e in res.values() for k, v in e.get("probes", {}).items()
                                                if v.get("honoured")).items() if n >= 2}
-    cand = plan(targets, tree, lg, anc, done)
+    used_src = collections.defaultdict(set)              # wire -> source LABs it was measured from
+    for e in res.values():
+        for en in e.get("entries", []):
+            used_src[en[5]].add((en[0], en[1]))
+    cand = plan(targets, tree, lg, anc, done, used_src)
     print({t: len(v) for t, v in cand.items()}, flush=True)
     bases = []
     for k in range(max((len(v) for v in cand.values()), default=0)):
