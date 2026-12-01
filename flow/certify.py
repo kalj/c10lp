@@ -17,6 +17,7 @@ build.  Exit 0 if certified.
 
   certify.py TOP            (after nextpnr/npnr_io.py; reads out/ypnr_TOP.rcf)
   certify.py --record TOP   (after an exact Quartus cross-check of TOP: add its hops to the ledger)
+  certify.py --strict TOP   (goal C: every hop a proven rule or a switch measured at this position)
 """
 from __future__ import annotations
 
@@ -219,7 +220,42 @@ def grade(top: str, m: S.Model | None = None) -> dict:
     return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells, "keys": keys}
 
 
+def strict(top: str, m: S.Model | None = None) -> dict:
+    """Goal C (criterion C1): by construction.  A hop counts only as a proven rule (r4r4, r4drv, lfb: die-wide, 0
+    contradictions; the clock tree and LAB control; the pin path library's hops, Quartus's own routes) or as a measured
+    switch at this very position (out/measured_sel.json, mapping/muxanalyse.py) whose measured cells are exactly the
+    ones the assembler sets.  Everything else is unmeasured: the design is refused."""
+    import json
+    m = m or S.Model()
+    p = os.path.join(HERE, "out", "measured_sel.json")
+    meas = json.load(open(p)) if os.path.exists(p) else {}
+    g = grade(top, m)
+    out = collections.Counter()
+    missing = []
+    for (u, v), tag in g["hops"].items():
+        t0 = str(tag).split(":")[-1].replace("+shift", "")
+        if tag in ("other", "iolib") or t0 in RULES:
+            out["rule"] += 1
+        elif f"{u}->{v}" in meas:
+            same = sorted(map(list, g["cells"].get((u, v)) or [])) == sorted(meas[f"{u}->{v}"]["cells"])
+            out["measured" if same else "measured, but the assembler's cells differ"] += 1
+            if not same:
+                missing.append((u, v, "cells differ"))
+        else:
+            out["unmeasured"] += 1
+            missing.append((u, v, tag))
+    return {"certified": not missing, "counts": out, "missing": missing}
+
+
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--strict":
+        r = strict(sys.argv[2])
+        print(f"hops: {dict(r['counts'])}")
+        for u, v, t in r["missing"][:10]:
+            print(f"  not measured: {u} -> {v} ({t})")
+        print("STRICT: certified by construction" if r["certified"] else
+              f"STRICT: refused, {len(r['missing'])} hops neither rule nor measured here")
+        return 0 if r["certified"] else 1
     if len(sys.argv) == 3 and sys.argv[1] == "--record":
         print(f"{record(sys.argv[2])} hops recorded as verified by {sys.argv[2]}")
         record_keys(sys.argv[2])
