@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 04:21. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-01 06:21. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -16,7 +16,7 @@ Vidor 4000), without Quartus. **About 97% there.**
   (94.8% of its core bits today).
 - **After the goal:** multipliers (M10), more pins and clocks (M11), RAM, Cyclone IV E.
 - **Waiting for you:** nothing.
-- **Running now:** M10 (multipliers): 1,000 placed-multiplier corpus builds; M7 parked at 94.8%.
+- **Running now:** M10: a multiply design (examples/mul.v) through the correction loop.
 
 ## Milestones
 
@@ -28,7 +28,7 @@ Vidor 4000), without Quartus. **About 97% there.**
 | M9 long wires (R24, C16) in the database | done 2026-11-30 |
 | M6 first build exact without the correction loop | done 2026-12-01: 115/120 fresh designs (96%) |
 | M7 baseline from models | 94.8% of core bits (parked: I/O tile cells, periphery) |
-| **M10 multipliers (DSP)** | **current: Yosys mapping done, corpus building** |
+| **M10 multipliers (DSP)** | **current: in the flow end to end; first design 37/37 branches, 5 cells off** |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
 ## Details
@@ -46,7 +46,7 @@ Vidor 4000), without Quartus. **About 97% there.**
 | Control signals | enable, async / sync clear; enable + sync clear in one LAB not yet | ~75% |
 | I/O | D1..D4, D5 as nextpnr cells over a pin path library; all 624 I/O slots classified | ~55% |
 | Memory (M9K) | ROM through the whole flow; RAM not yet | ~70% |
-| Multipliers (DSP) | decoded (data/dsp.json); not in the flow | ~10% |
+| Multipliers (DSP) | Yosys mapping, 999-build corpus, port mux (303 right / 0 wrong), taps, output selects; in the flow, not yet exact | ~45% |
 | nextpnr integration | uarch, database from our models (~4 min parallel build), `make design` | ~95% |
 | Timing model | from Quartus timing reports; nextpnr 11-16% above Quartus | ~65% |
 | Baseline from models | LAB pattern, M9K / multiplier / spine columns, I/O slot and pin-function rules: 94.8% of core bits | ~50% |
