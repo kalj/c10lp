@@ -2263,3 +2263,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   driver campaign here). 28 of the examples' 40 wanted keys remain unresolved: for them the base route is the wanted
   hop itself and the source reaches nothing else; next, sources placed two hops from the wanted wire (more reachable
   wires for anchors and references).
+- 15:30 Two-hop source placement (MUXENUM_TWOHOP=1): test round honoured 118 vs 93, anchored targets 41 vs
+  34, targets with 2+ lines 21 vs 8; r3-009 (worker) runs the examples' keys with it. Neighbour links: no anchor
+  reachable because the wires a neighbour source drives (e.g. R4_X8_Y8 I2, C4_X7_Y9 I0 for target X8Y8) have no
+  class codes yet (the class campaigns had no reason to measure them), not because of legality (0 reachable even
+  without the legality filter). Next: measure those keys as ordinary line selects, then they anchor the neighbour
+  probes.
