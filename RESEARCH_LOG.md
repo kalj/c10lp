@@ -2291,3 +2291,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   tables. Examples still mostly unmeasured: their particular keys aren't at 3 positions yet (corners: 7 accepted, 12
   peeled at the hop but short of positions, 27 not peeled, 5 bottom-edge turns without a window). Worker: r3-011,
   8,000 new corpus builds in the examples' region, peeled there.
+- 22:38 **R4: first strict-mode routing test.** Strict chip database (C10LP_STRICT=1, all 963 LABs at their own
+  position, 6 min): pins and lock don't route (nets between rows). Strict vs normal pips at X6Y6 / X4Y7: C4 drivers
+  7/87 and 7/90, neighbour links 0/28, R4 taps 54/164 and 25/133, C4 taps 90/154 and 30/153; LE-internal, LUT
+  inputs, R4 -> R4 complete; R4 drivers ~27/50, R4 -> C4 82-108/~185. The measurement now targets C4 drivers (driver
+  campaigns: r3-013 on the worker, 52 groups; one here).
