@@ -79,6 +79,8 @@ def main() -> int:
             r.setdefault(k, v)
     pp = os.path.join(OUT, "measured_sel.json")
     prev = json.load(open(pp)) if os.path.exists(pp) else {}   # the previous strict table (exact backgrounds)
+    pc_ = os.path.join(OUT, "measured_class.json")
+    prevc = json.load(open(pc_)) if os.path.exists(pc_) else {}  # ... and the previous class table
     res, codes, ex = collections.Counter(), collections.defaultdict(list), []
     absm = collections.defaultdict(list)                 # absolute hop -> [(code relative to the LAB, source LAB)]
     for e in r.values():
@@ -104,8 +106,17 @@ def main() -> int:
             # strict table (base area - that hop's measured code; codes shared with a probe stay in the probe's code)
             exact_bg = None
             an_ = e.get("anchor", {}).get(f"{t[0]},{t[1]}")
-            if an_ and prev.get(an_["hop"]):                  # the base's anchor fit (muxenum.py): an accepted hop
-                kc = {(f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in prev[an_["hop"]]["cells"]}
+            ak_ = None
+            if an_:                                       # the anchor's code: accepted here, or for the class
+                if prev.get(an_["hop"]):
+                    ak_ = {(f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in prev[an_["hop"]]["cells"]}
+                else:
+                    wa_, La_ = an_["hop"].split("->")
+                    ce_ = prevc.get(f"{relkey(wa_, La_)}|{pclass(*t)}")
+                    if ce_:
+                        ak_ = {tuple(c) for c in ce_["code"]}
+            if an_ and ak_ is not None:                   # the base's anchor fit (muxenum.py): an accepted hop
+                kc = ak_
                 exact_bg = frozenset(tuple(c) for c in an_["cells"] if not (lo <= c[1] <= hi and -12 <= c[0] <= 8)) - frozenset(kc)
             elif bs and bs["path"] and len(bs["path"]) >= 2 and prev.get(f"{bs['path'][-2]}->{bs['path'][-1]}"):
                 kc = {(f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in prev[f"{bs['path'][-2]}->{bs['path'][-1]}"]["cells"]}

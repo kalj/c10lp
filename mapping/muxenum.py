@@ -306,13 +306,22 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
         # area minus that hop's measured code is the base's exact background for every probe of the target
         acc = json.load(open(os.path.join(OUT, "measured_sel.json"))) if os.path.exists(
             os.path.join(OUT, "measured_sel.json")) else {}
+        clsacc = json.load(open(os.path.join(OUT, "measured_class.json"))) if os.path.exists(
+            os.path.join(OUT, "measured_class.json")) else {}
+        import muxanalyse as MA
         anc_probes = []
         for e, (s_, p_) in sig.items():
             buf = f"LE_BUFFER_X{e[0]}_Y{e[1]}_N0_I{e[6]}"
-            for h in acc:
+            # anchors: hops accepted at this very position, then codes accepted for the target's class, translated
+            here = [h for h in acc if h.split("->")[1].startswith(f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_")]
+            pc = MA.pclass(e[3], e[4])
+            for k_ in clsacc:
+                kind, idx, dx, dy, ln, c_ = k_.split("|")
+                if c_ == pc and kind in ("R4", "C4"):
+                    here.append(f"{kind}_X{e[3] + int(dx)}_Y{e[4] + int(dy)}_N0_I{idx}->"
+                                f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}")
+            for h in here:
                 w_a, L_a = h.split("->")
-                if not L_a.startswith(f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_"):
-                    continue
                 pre = [buf, w_a] if w_a in {x for x, _b in m.fanout(buf)} or w_a == e[5] else prefix(
                     m, lg, [buf], w_a, {x for pth in paths.values() for x in pth} - set(p_), depth=2)
                 if pre:
