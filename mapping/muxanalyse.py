@@ -190,7 +190,7 @@ def main() -> int:
         tx, ty = int(L.split("_X")[1].split("_")[0]), int(L.split("_Y")[1].split("_")[0])
         for c, _s, clean, ds_ in ms:
             bycls[f"{relkey(w, L)}|{pclass(tx, ty)}"].append((tuple(map(tuple, c)), h, clean, ds_))
-    cacc, crej, cdis = {}, collections.Counter(), {}
+    cacc, crej, cdis, crejk = {}, collections.Counter(), {}, {}
     for k, ms in bycls.items():
         ok = None
         for c, _n in collections.Counter(c for c, _h, _cl, _d in ms).most_common():
@@ -212,7 +212,9 @@ def main() -> int:
             crej[k_] += 1
             if k_ == "disagreement":
                 cdis[k] = sorted({(c, h.split("->")[1].split("_N0")[0][-8:] + f" N{d_}") for c, h, _cl, d_ in ms})
+            crejk[k] = k_
     json.dump(cacc, open(os.path.join(OUT, "measured_class.json"), "w"), separators=(",", ":"))
+    json.dump(crejk, open(os.path.join(OUT, "measured_class_rejected.json"), "w"), separators=(",", ":"))
     json.dump({k: [[list(map(list, c)), p_] for c, p_ in v] for k, v in cdis.items()},
               open(os.path.join(OUT, "measured_class_disagree.json"), "w"), indent=0)
     print(f"class table: {len(cacc)} codes accepted for their class, not yet: {dict(crej)} -> out/measured_class.json")

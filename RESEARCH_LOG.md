@@ -2236,3 +2236,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   source only ~5 legal first wires, none reaches a class-accepted wire within 3 hops): they need another background
   reference (e.g. a base variant feeding the target through a measured route). Corners: low yield (a target per
   probe next). certify --strict counts neighbour links by class too.
+- 12:41 **Targeted campaign for the examples' 40 unmeasured line-select keys: only 2 accepted.** 13 of them
+  were refused by Quartus (RCF error at the select hop) at the other positions of their class, though the examples
+  use them at their own positions in designs exact against Quartus: **switch legality varies within a position
+  class** (X mod 8, Y mod 4). Cell codes agree wherever a switch exists (no measured code contradicts the model or
+  another measurement of its class beyond the known strays), but existence doesn't follow the class. So strict
+  certification needs legality per position (a cheap, batched yes / no per hop), separate from the per-class codes.
+  3 keys never got a legal source placement; the rest are short of 3 positions. Class table 2,541.
