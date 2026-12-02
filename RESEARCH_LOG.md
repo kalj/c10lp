@@ -2256,3 +2256,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   destination port: a test round honoured 176 of 202 probes (87%). r3-008 (the examples' 40 keys, targeted) queued
   for the worker. Neighbour links: 2,219 of 2,295 target-bases had one honoured line (an LE reaches few lines of the
   adjacent LAB), so no background can be resolved; needs another design (e.g. a measured second input as reference).
+- 14:57 Yield analysis: 60% of all honoured line-select probes (66,543) were on the base route's own line, so no
+  background reference; 27% had the base line 5+ rows away. Planner now prefers lines far from the base line, and a
+  base build counts as an anchor when its own route's hop is accepted for its class: re-analysis alone took the class
+  table from 2,659 to **2,752** codes. r3-008 (worker, targeted, 5 sets) done; driver class table 114 (second
+  driver campaign here). 28 of the examples' 40 wanted keys remain unresolved: for them the base route is the wanted
+  hop itself and the source reaches nothing else; next, sources placed two hops from the wanted wire (more reachable
+  wires for anchors and references).

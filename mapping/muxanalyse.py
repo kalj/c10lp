@@ -41,6 +41,25 @@ def relkey(w: str, L: str) -> str:
             f"{int(w.split('_Y')[1].split('_')[0]) - ty}|{int(L.rsplit('_I', 1)[1])}")
 
 
+def line_bands(m, anc) -> dict:
+    """Each LAB line's select rows (from the switch model's codes into LAB lines at any position, relative to the LAB):
+    two lines whose row bands are 5+ rows apart can't share a select cell, so each can be the other's background."""
+    band = collections.defaultdict(set)
+    for h, e_ in json.load(open(os.path.join(OUT, "corpus_hops.json"))).items():
+        u, v = h.split("->")
+        if not v.startswith("LOCAL_INTERCONNECT") or e_["bad"] or not e_["ok"]:
+            continue
+        t_ = (int(v.split("_X")[1].split("_")[0]), int(v.split("_Y")[1].split("_")[0]))
+        b_ = m.bits(u, v) if t_ in anc else None
+        if b_:
+            band[int(v.rsplit("_I", 1)[1])] |= {i + lutpos.PLANE_START[p_] - anc[t_][1] for _f, i, p_ in b_}
+    return band
+
+
+def bands_apart(band: dict, l1: int, l2: int) -> bool:
+    return l1 != l2 and bool(band[l1]) and bool(band[l2]) and min(abs(a - b) for a in band[l1] for b in band[l2]) >= 5
+
+
 def main() -> int:
     m = S.Model()
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
@@ -51,20 +70,10 @@ def main() -> int:
         # the LUT's rows; an odd LE's input-mux cells sit 2 rows lower (flow/asm.py lut_input: col - 2 if odd)
         return min(rows) - (2 if (n // 2) % 2 else 0), max(rows)
 
-    # each line's select rows (from the switch model's codes into LAB lines at any position, relative to the LAB):
-    # two lines whose row bands are 5+ rows apart can't share a select cell, so each can be the other's background
-    band = collections.defaultdict(set)
-    for h, e_ in json.load(open(os.path.join(OUT, "corpus_hops.json"))).items():
-        u, v = h.split("->")
-        if not v.startswith("LOCAL_INTERCONNECT") or e_["bad"] or not e_["ok"]:
-            continue
-        t_ = (int(v.split("_X")[1].split("_")[0]), int(v.split("_Y")[1].split("_")[0]))
-        b_ = m.bits(u, v) if t_ in anc else None
-        if b_:
-            band[int(v.rsplit("_I", 1)[1])] |= {i + lutpos.PLANE_START[p_] - anc[t_][1] for _f, i, p_ in b_}
+    band = line_bands(m, anc)
 
     def apart(l1, l2):
-        return l1 != l2 and band[l1] and band[l2] and min(abs(a - b) for a in band[l1] for b in band[l2]) >= 5
+        return bands_apart(band, l1, l2)
 
     import time
     for _try in range(30):                               # a campaign may be mid-write (older, non-atomic writers)
@@ -118,9 +127,18 @@ def main() -> int:
             if an_ and ak_ is not None:                   # the base's anchor fit (muxenum.py): an accepted hop
                 kc = ak_
                 exact_bg = frozenset(tuple(c) for c in an_["cells"] if not (lo <= c[1] <= hi and -12 <= c[0] <= 8)) - frozenset(kc)
-            elif bs and bs["path"] and len(bs["path"]) >= 2 and prev.get(f"{bs['path'][-2]}->{bs['path'][-1]}"):
-                kc = {(f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in prev[f"{bs['path'][-2]}->{bs['path'][-1]}"]["cells"]}
-                exact_bg = smp[-1][1] - frozenset(kc)
+            elif bs and bs["path"] and len(bs["path"]) >= 2:
+                # the base build itself as the anchor: its own route's last hop accepted here or for its class
+                bh_ = f"{bs['path'][-2]}->{bs['path'][-1]}"
+                kc = None
+                if prev.get(bh_):
+                    kc = {(f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in prev[bh_]["cells"]}
+                elif bs["path"][-2].startswith(("R4", "C4")):
+                    ce_ = prevc.get(f"{relkey(bs['path'][-2], bs['path'][-1])}|{pclass(*t)}")
+                    if ce_:
+                        kc = {tuple(c) for c in ce_["code"]}
+                if kc is not None:
+                    exact_bg = smp[-1][1] - frozenset(kc)
             for w, L, s in ps:
                 ln = int(L.rsplit("_I", 1)[1])
                 others = [s2 for l2, s2 in smp if apart(ln, l2)]

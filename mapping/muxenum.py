@@ -40,7 +40,8 @@ ROOT = os.path.join(os.environ.get("CLAUDE_JOB_DIR", OUT), "tmp", "rcfmux")
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 SEL_F, SEL_R = (-19, 15), (-66, 3)
 _wf = os.environ.get("MUXENUM_WANT")
-WANT = set(open(_wf).read().split()) if _wf and os.path.exists(_wf) else set()   # keys to measure first                      # the line-select area relative to the LAB anchor
+WANT = set(open(_wf).read().split()) if _wf and os.path.exists(_wf) else set()   # keys to measure first
+BANDS = None                                             # each line's select rows (muxanalyse.line_bands), loaded once                      # the line-select area relative to the LAB anchor
 
 
 def save(res: dict) -> None:
@@ -311,6 +312,10 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
             rec["base"][f"{e[3]},{e[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, e[3], e[4], anc),
                                             "src_cells": area(pr.ident_rbf, zero, e[0], e[1], anc, DRV_F, DRV_R)}
         rec["dslot"] = dslot
+        import muxanalyse as MA
+        global BANDS
+        if BANDS is None:
+            BANDS = MA.line_bands(m, anc)
         # the target's destination port (physical) stays what the base chose; a line that can't reach it is refused
         # whether or not wire -> line exists (C4_X6_Y8 I8 -> line 4 refused into port D, honoured into B in cnt_sclr):
         # only lines the die-wide LUT input mux table (out/limux_dw.json) connects to that port
@@ -366,6 +371,7 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
         # the cells common to all of them, with nothing of a selection left in it)
         used = {x for pth in paths.values() for x in pth}
         lines = {}
+        base_ln = {e: int(sp[1][-1].rsplit("_I", 1)[1]) for e, sp in sig.items()}
         for e in sig:
             buf = f"LE_BUFFER_X{e[0]}_Y{e[1]}_N0_I{e[6]}"
             opts = []
@@ -377,14 +383,31 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                     L = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}"
                     if legal_here(lg, w2, L) and f"{w2}->{L}" not in done and reaches(sig[e][0], ln):
                         opts.append((w2, L, pre + [L]))
-                if WANT:                                 # wanted (wire, line) first
-                    import muxanalyse as MA
-                    pc_ = MA.pclass(e[3], e[4])
-                    opts.sort(key=lambda o_: f"{MA.relkey(o_[0], o_[1])}|{pc_}" not in WANT)
+                # first: lines 5+ select rows from the base route's own line (the base build is then the probe's
+                # background reference; 60% of earlier probes repeated the base's line and could never be resolved),
+                # wanted keys first among those
+                pc_ = MA.pclass(e[3], e[4])
+                opts.sort(key=lambda o_: (not MA.bands_apart(BANDS, base_ln[e], int(o_[1].rsplit("_I", 1)[1])),
+                                          f"{MA.relkey(o_[0], o_[1])}|{pc_}" not in WANT))
                 if len(opts) >= 16:
                     break
             # every option counts: muxanalyse.py takes the background from the base's own route on a distant line or
             # from the anchor fit (the old ">= 3 lines" rule left most targets without probes: r3-001 set 1, 0 probes)
+            # a reference: if no option's line is 5+ select rows from the first option's, add any reachable (wire,
+            # line) that is, so the analysis can resolve the base's background (muxanalyse.bands_apart)
+            if opts and not any(MA.bands_apart(BANDS, int(opts[0][1].rsplit("_I", 1)[1]), int(o_[1].rsplit("_I", 1)[1]))
+                                for o_ in opts[1:]):
+                l0_ = int(opts[0][1].rsplit("_I", 1)[1])
+                for w3, *_r in [(c[0],) for c in cand[(e[3], e[4])]][:80]:
+                    pre3 = prefix(m, lg, [buf], w3, used - set(sig[e][1]), depth=3)
+                    if not pre3:
+                        continue
+                    ref = next((ln for ln in range(38) if MA.bands_apart(BANDS, l0_, ln) and reaches(sig[e][0], ln)
+                                and legal_here(lg, w3, f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}")), None)
+                    if ref is not None:
+                        L3 = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ref}"
+                        opts.insert(1, (w3, L3, pre3 + [L3]))
+                        break
             lines[e] = opts
         for k in range(max((len(v) for v in lines.values()), default=0)):
             rd = []
