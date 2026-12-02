@@ -2243,3 +2243,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   another measurement of its class beyond the known strays), but existence doesn't follow the class. So strict
   certification needs legality per position (a cheap, batched yes / no per hop), separate from the per-class codes.
   3 keys never got a legal source placement; the rest are short of 3 positions. Class table 2,541.
+- 12:48 **Correction to the "legality varies within a class" entry above: not supported.** Re-running 12 refused
+  probes alone reproduced every refusal (so not batch conflicts), but the refused hop C4_X6_Y8_I8 ->
+  LOCAL_INTERCONNECT_X6_Y8_I4 is used at that very position by the cnt_sclr example (exact against Quartus) and by
+  Quartus's own corpus routes. So the switch exists; the refusals come from our probe's context (mechanism unknown:
+  perhaps which end / direction the C4 is driven from in the probe), and **a refusal in a probe is not evidence of
+  absence**. Legality evidence stays positive-only (honoured probes, Quartus's routes). Of the 40 wanted keys, the
+  refused ones need probes reaching the wire the way a working route does (e.g. the example's own prefix).

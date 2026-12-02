@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-02 12:41. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-02 12:48. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -25,8 +25,8 @@ Updated 2026-12-02 12:41. History and reasoning: RESEARCH_LOG.md.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
-- **Running now:** nothing heavy here; on the 5950X r3-007 (special columns X12 / X14). Finding of the day: switch
-  legality varies within a position class, so strict certification needs a per-position legality check (next).
+- **Running now:** both machines idle (the worker finished r3-007 at 11:32). Next: why some probes are refused at hops
+  Quartus itself uses (a probe-design issue, not legality), then probes that reach such wires the way working routes do.
 - **Second machine:** a Claude Code worker session on the 5950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`). About 9 h of measurement there overnight; it went down abruptly at ~01:55 (no error logged;
   power or PSU), nothing lost; heavy jobs now use at most 16 parallel fits.
@@ -63,8 +63,8 @@ A certified file is correct by construction. Every bit it sets comes from one of
 No bit rests on a pattern learnt from random designs and extrapolated to a new position. Strict mode builds
 nextpnr's database from measured switches only, so every route it finds is certifiable; a design that needs anything
 else is refused. What remains are three stated, tested assumptions: all positions of a class have the same codes
-(every new measurement must match its class's code; **but legality is not per class**: a switch can exist at one
-position of a class and not at another, found 2026-12-02, so whether a switch exists is checked per position),
+(every new measurement must match its class's code; legality evidence is positive only: a refusal in a probe
+doesn't show a switch is absent, 2026-12-02),
 separate muxes' settings are independent (SRAM configuration), and
 Quartus's forced build is the reference.
 
@@ -86,7 +86,7 @@ Done when all of these hold with frozen tables:
 |---|---|---|
 | R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: latest fresh runs small 57/60, bigger 27/40 certified, all exact; about 190 soft certificates, 1 false (rd1824, before the legality check) |
 | R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | done 2026-12-01 (LAB-line selects): 99% of checkable measured codes equal the model's, repeats identical; pitfalls designed out (shared mux cells, stray pairs, the target LE's own cells: codes must hold with both LE slots N0 / N14, contamination between probes); drivers with their own layout (isolated sources): 1,307 codes equal the model's |
-| R3 | **Measured classes:** LAB-line selects for every position class (3 positions each), then drivers, corners, continuations; class table and `certify.py --strict` on it | under way: about 30,000 forced fits so far (about 60% on the 5950X); class table 2,514 line-select codes, driver class table 69; anchors from class codes make clean measurements the rule (35/40 bases anchored); targeted mode for a design's missing keys. Open: neighbour links need a background reference, corners a target per probe Legality varies within a class (13 of the examples' 40 missing keys refused elsewhere in their class): per-position legality next |
+| R3 | **Measured classes:** LAB-line selects for every position class (3 positions each), then drivers, corners, continuations; class table and `certify.py --strict` on it | under way: about 30,000 forced fits so far (about 60% on the 5950X); class table 2,514 line-select codes, driver class table 69; anchors from class codes make clean measurements the rule (35/40 bases anchored); targeted mode for a design's missing keys. Open: neighbour links need a background reference, corners a target per probe Some probes are refused at hops Quartus itself uses at that position (probe context, not legality; 13 of the examples' 40 missing keys): next |
 | R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | |
 | R5 | **Decoder and equivalence:** decoder with unknown-bit report; decompile to a netlist and prove it equivalent to Yosys's (C5) | |
 | R6 | **Composition and validation:** C3 test set; 300 strict-certified fresh designs cross-checked (C4) | |
