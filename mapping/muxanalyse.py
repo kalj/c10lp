@@ -192,8 +192,12 @@ def main() -> int:
         if ok:
             cacc[k] = {"code": [list(x) for x in ok[0]], "positions": ok[1]}
         else:
+            codes_ = {c for c, _h, _cl, _d in ms}
+            mins = [c for c in codes_ if all(set(c) <= set(c2) for c2 in codes_)]   # one code inside all others
             k_ = ("fewer than 3 positions" if len({h for _c, h, _cl, _d in ms}) < 3 else
-                  "not with both LE slots" if len({d_ for *_x, d_ in ms}) < 2 else "disagreement")
+                  "not with both LE slots" if len({d_ for *_x, d_ in ms}) < 2 else
+                  "no subtraction-free measurement" if not any(cl for *_x, cl, _d in ms) else
+                  "strays only (one code inside all others)" if mins else "disagreement")
             crej[k_] += 1
             if k_ == "disagreement":
                 cdis[k] = sorted({(c, h.split("->")[1].split("_N0")[0][-8:] + f" N{d_}") for c, h, _cl, d_ in ms})
