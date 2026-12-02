@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01 16:21. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-02 11:56. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -10,7 +10,9 @@ Updated 2026-12-01 16:21. History and reasoning: RESEARCH_LOG.md.
   2026-12-01 (Quartus is now only the optional cross-check).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **Current goal**; done when every
-  criterion below holds (section "Goal C"). Milestones R1-R8 lead there.
+  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 30% done** (R1, R2 done; R3 under
+  way: measured switch tables growing; certifying real designs strictly needs neighbour links, corners and more
+  drivers measured).
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
@@ -23,7 +25,11 @@ Updated 2026-12-01 16:21. History and reasoning: RESEARCH_LOG.md.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
-- **Running now:** R3 class campaign 1 (8 new position classes). Second machine (5950X): Claude Code worker session set up, sanity-001 passed; nextpnr build there waits for dev packages.
+- **Running now:** here, a targeted campaign for the 40 line-select keys the examples use and haven't measured; on
+  the 5950X (half the machine, your go-ahead 2026-12-02 ~09:00), r3-007 (special columns X12 / X14, two rounds).
+- **Second machine:** a Claude Code worker session on the 5950X, through the private queue kalj/c10lp-queue
+  (`docs/WORKER.md`). About 9 h of measurement there overnight; it went down abruptly at ~01:55 (no error logged;
+  power or PSU), nothing lost; heavy jobs now use at most 16 parallel fits.
 
 ## Milestones
 
@@ -64,21 +70,21 @@ Done when all of these hold with frozen tables:
 
 | # | Criterion | Today |
 |---|---|---|
-| C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | soft grade only (statistical keys) |
-| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | none measured this way yet |
+| C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | `certify.py --strict` built on the class tables; examples: 25-41 hops rule-backed, 1-12 measured, 11-84 not yet measured (kinds not measured yet: neighbour links, corners; drivers thin) |
+| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | line selects: 2,514 codes accepted per class (all 32 classes + special columns measured); drivers: 69 per class; neighbour links measured, none accepted yet (no background reference); corners: mode written, low yield |
 | C3 | **Assumptions tested:** composition (designs combining many measured switches at once) exact against Quartus in every case of a test set | not started |
-| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | soft grade: 1 false in about 190 (none since the legality check) |
+| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | strict: none certified yet; soft grade: 1 false in about 190 (none since the legality check) |
 | C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | not built |
 | C6 | **Silicon:** at least 5 new strict-certified designs, never cross-checked, pass on the board | 0 |
-| C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical; regress 7/7 |
+| C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical (also on the 5950X: same chip database and tables fingerprint); regress 7/7 |
 
 ### Milestones toward C
 
 | # | Milestone | State |
 |---|---|---|
 | R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: latest fresh runs small 57/60, bigger 27/40 certified, all exact; about 190 soft certificates, 1 false (rd1824, before the legality check) |
-| R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | done for LAB-line selects 2026-12-01: 928 of 938 checkable measured codes equal the model's, repeats 311/315 identical, 77 switches the model lacks; strict table rule: two identical measurements in different bases, one with nothing subtracted (113 hops accepted so far). Next kinds: drivers (recorded in the same fits), corners, continuations |
-| R3 | **Measured classes:** LAB-line selects for every position class (3 positions each), then drivers, corners, continuations; class table and `certify.py --strict` on it | started: per-position pilot over 8 LABs (278 hops accepted, saturating); switching to classes, which also makes anchors plentiful |
+| R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | done 2026-12-01 (LAB-line selects): 99% of checkable measured codes equal the model's, repeats identical; pitfalls designed out (shared mux cells, stray pairs, the target LE's own cells: codes must hold with both LE slots N0 / N14, contamination between probes); drivers with their own layout (isolated sources): 1,307 codes equal the model's |
+| R3 | **Measured classes:** LAB-line selects for every position class (3 positions each), then drivers, corners, continuations; class table and `certify.py --strict` on it | under way: about 30,000 forced fits so far (about 60% on the 5950X); class table 2,514 line-select codes, driver class table 69; anchors from class codes make clean measurements the rule (35/40 bases anchored); targeted mode for a design's missing keys. Open: neighbour links need a background reference, corners a target per probe |
 | R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | |
 | R5 | **Decoder and equivalence:** decoder with unknown-bit report; decompile to a netlist and prove it equivalent to Yosys's (C5) | |
 | R6 | **Composition and validation:** C3 test set; 300 strict-certified fresh designs cross-checked (C4) | |
@@ -124,6 +130,7 @@ gate PASS, periphery identical before loading.
 | counter with enable / async clear / sync clear from D1 | `make npnr-cnt-en` / `-clr` / `-sclr` | all right |
 | combination lock on D1..D4 | `make npnr-lock` | 24/24 steps |
 | 16-word ROM, address from D1..D4 | `make design V=examples/rom.v TOP=rom` | 16/16 (twice) |
+| 8 x 8 multiply in an embedded multiplier, operands from D1..D4 | `make design V=examples/mul.v TOP=mul` | 16/16 (twice, two routes) |
 
 ### M6 in detail (done)
 
