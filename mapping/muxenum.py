@@ -311,6 +311,22 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
             rec["base"][f"{e[3]},{e[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, e[3], e[4], anc),
                                             "src_cells": area(pr.ident_rbf, zero, e[0], e[1], anc, DRV_F, DRV_R)}
         rec["dslot"] = dslot
+        # the target's destination port (physical) stays what the base chose; a line that can't reach it is refused
+        # whether or not wire -> line exists (C4_X6_Y8 I8 -> line 4 refused into port D, honoured into B in cnt_sclr):
+        # only lines the die-wide LUT input mux table (out/limux_dw.json) connects to that port
+        dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
+        dwk = {k for k in (dw.get("codes", dw) if isinstance(dw, dict) else dw) if k.startswith("LI|")}
+        phys = {"DATAC": 0, "DATAD": 1, "DATAB": 2, "DATAA": 3}      # as flow/asm.py PHYS
+        dport = {}
+        for s_, bl in F.branches(pr.base_rcf).items():
+            for _p, dst in bl:
+                dport[s_] = dst[2] if len(dst) > 2 else None
+        par = (dslot // 2) % 2
+
+        def reaches(sig_, ln):
+            pp = phys.get(dport.get(sig_) or "")
+            return pp is None or f"LI|{ln}|{pp}|{par}" in dwk
+
         # anchor fit: each target through a hop already accepted in the strict table (reachable from its source); its
         # area minus that hop's measured code is the base's exact background for every probe of the target
         acc = json.load(open(os.path.join(OUT, "measured_sel.json"))) if os.path.exists(
@@ -331,6 +347,8 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                                 f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}")
             for h in here:
                 w_a, L_a = h.split("->")
+                if not reaches(s_, int(L_a.rsplit("_I", 1)[1])):
+                    continue                             # the anchor's line must reach the destination port too
                 pre = [buf, w_a] if w_a in {x for x, _b in m.fanout(buf)} or w_a == e[5] else prefix(
                     m, lg, [buf], w_a, {x for pth in paths.values() for x in pth} - set(p_), depth=2)
                 if pre:
@@ -357,7 +375,7 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                     continue
                 for ln in range(38):
                     L = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}"
-                    if legal_here(lg, w2, L) and f"{w2}->{L}" not in done:
+                    if legal_here(lg, w2, L) and f"{w2}->{L}" not in done and reaches(sig[e][0], ln):
                         opts.append((w2, L, pre + [L]))
                 if WANT:                                 # wanted (wire, line) first
                     import muxanalyse as MA
