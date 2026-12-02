@@ -2227,3 +2227,12 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Next design: place each probe's target where the turned wire taps it directly (as run2 places sources). Worker:
   r3-006 (neighbours) and r3-005 (more class rounds) running at half the machine (10 parallel fits, user's go-ahead
   2026-12-02 ~09:00). Local: extra class sets for the examples' classes; class table 2,310 codes.
+- 11:25 Worker (half the machine, user's go-ahead ~09:00): r3-006 neighbour links done in 13 min (all probes
+  honoured), r3-005 two more class rounds done in 1.5 h (targets saturating, 7-9 min a set), r3-007 running. Class
+  table 2,514 codes (R4 1,491, C4 1,023); strict per-position 6,710. Anchors may now use codes accepted for the
+  target's class (35/40 bases anchored, was ~11%). Targeted mode (MUXENUM_WANT: a design's unmeasured keys first)
+  running here for the examples' 40 unmeasured line-select keys. Neighbour links: measured, but no accepted codes:
+  1-2 probes per target and base (a buffer reaches 1-2 neighbour lines) and no reachable anchor (from a neighbour
+  source only ~5 legal first wires, none reaches a class-accepted wire within 3 hops): they need another background
+  reference (e.g. a base variant feeding the target through a measured route). Corners: low yield (a target per
+  probe next). certify --strict counts neighbour links by class too.

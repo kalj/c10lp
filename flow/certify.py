@@ -259,8 +259,9 @@ def strict(top: str, m: S.Model | None = None) -> dict:
             continue
         pu, pv = S.parse(u), S.parse(v)
         key, lab, table = None, None, None
-        if pv and pv[0] == "LOCAL_INTERCONNECT" and pu and pu[0] in ("R4", "C4"):
-            lab, table = (pv[1], pv[2]), cls             # a line select: the target LAB's class
+        if pv and pv[0] == "LOCAL_INTERCONNECT" and pu and (pu[0] in ("R4", "C4") or (
+                pu[0] == "LE_BUFFER" and abs(pu[1] - pv[1]) == 1 and pu[2] == pv[2])):
+            lab, table = (pv[1], pv[2]), cls             # a line select or neighbour link: the target LAB's class
             key = f"{MA.relkey(u, v)}|{MA.pclass(*lab)}"
         elif pu and pu[0] == "LE_BUFFER" and pv and pv[0] in ("R4", "C4"):
             lab, table = (pu[1], pu[2]), dcls            # a driver: the source LAB's class

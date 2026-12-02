@@ -610,6 +610,33 @@ def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                "base": {}, "probes": {}}
         for en, (s, p) in sig.items():
             rec["base"][f"{en[3]},{en[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, en[3], en[4], anc)}
+        # anchor fit (as run2): each target through a line select accepted for its class, reached from the neighbour
+        # source over legal hops; its area minus that code is the exact background of the target's probes
+        import muxanalyse as MA
+        clsacc = json.load(open(os.path.join(OUT, "measured_class.json"))) if os.path.exists(
+            os.path.join(OUT, "measured_class.json")) else {}
+        used_ = {x for pth in paths.values() for x in pth}
+        anc_probes = []
+        for en, (s, p) in sig.items():
+            pc = MA.pclass(en[3], en[4])
+            for k_ in clsacc:
+                kind, idx, dx, dy, ln, c_ = k_.split("|")
+                if c_ != pc or kind not in ("R4", "C4"):
+                    continue
+                w_a = f"{kind}_X{en[3] + int(dx)}_Y{en[4] + int(dy)}_N0_I{idx}"
+                L_a = f"LOCAL_INTERCONNECT_X{en[3]}_Y{en[4]}_N0_I{ln}"
+                pre = prefix(m, lg, [f"LE_BUFFER_X{en[0]}_Y{en[1]}_N0_I{en[2] + j}" for j in (0, 1)], w_a,
+                             used_ - set(p), depth=2)
+                if pre:
+                    anc_probes.append((f"{w_a}->{L_a}", (s, p, pre + [L_a]), en))
+                    break
+        if anc_probes:
+            try:
+                fits, rbf = pr.force_batch([pb for _h, pb, _e in anc_probes], want_rbf=True)
+            except Exception:                            # noqa: BLE001
+                fits, rbf = [(False, "")] * len(anc_probes), None
+            rec["anchor"] = {f"{en[3]},{en[4]}": {"hop": h, "cells": area(rbf, zero, en[3], en[4], anc)}
+                             for (h, _pb, en), (ok, _msg) in zip(anc_probes, fits) if ok and rbf}
         opts = {}
         for en in sig:
             lst = []
