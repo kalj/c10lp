@@ -150,7 +150,9 @@ def main() -> int:
             lab = lambda b: tuple(map(int, re.match(r"X(\d+)Y(\d+)/", b).groups()))
             src = next((b for nm, b in ends.items() if mod["cells"][nm]["connections"].get("Q", [None])[0] == bit
                         or mod["cells"][nm]["connections"].get("F", [None])[0] == bit), None)
-            if src and re.search(r"/LE(\d+)_", src):
+            # (not in strict mode, goal C: the strict database holds measured switches only; probing would rebuild
+            # the normal one)
+            if src and re.search(r"/LE(\d+)_", src) and os.environ.get("C10LP_STRICT") != "1":
                 slot = 2 * int(re.search(r"/LE(\d+)_", src).group(1))
                 sx, sy = lab(src)
                 import random

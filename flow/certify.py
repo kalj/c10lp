@@ -220,67 +220,82 @@ def grade(top: str, m: S.Model | None = None) -> dict:
     return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells, "keys": keys}
 
 
-def strict(top: str, m: S.Model | None = None) -> dict:
-    """Goal C (criterion C1): by construction.  A hop counts only as a proven rule (r4r4, r4drv, lfb: die-wide, 0
-    contradictions; the clock tree and LAB control; the pin path library's hops, Quartus's own routes) or as a measured
-    switch at this very position (out/measured_sel.json, mapping/muxanalyse.py) whose measured cells are exactly the
-    ones the assembler sets.  Everything else is unmeasured: the design is refused."""
-    import json
-    sys.path.insert(0, os.path.join(HERE, "mapping"))
-    import basegen as B
-    import lutpos
-    import muxanalyse as MA
-    m = m or S.Model()
+class Strict:
+    """Goal C (criterion C1), per hop: a proven rule (r4r4, r4drv, lfb: die-wide, 0 contradictions; the clock tree,
+    LAB control and the pin path library are graded by the caller) or a switch measured at this very position
+    (out/measured_sel.json) or for its position class (line selects / neighbour links: the target LAB's class;
+    drivers: the source LAB's; corners: their driver LAB's), whose measured cells are exactly the assembler's.
+    Used by strict() for a routed design and by the strict chip database (nextpnr/c10lp_arch_gen.py, C10LP_STRICT)."""
 
-    def load(f):
-        p = os.path.join(HERE, "out", f)
-        return json.load(open(p)) if os.path.exists(p) else {}
-    meas, cls, dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
-    ccls = load("measured_corner_class.json")
-    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    def __init__(self, m: S.Model):
+        import json
+        sys.path.insert(0, os.path.join(HERE, "mapping"))
+        import basegen as B
+        import lutpos
+        self.m, self.lutpos = m, lutpos
 
-    def rel(cells, lab):
-        f0, l0 = anc[lab]
-        return sorted([f - f0, i + lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
+        def load(f):
+            p = os.path.join(HERE, "out", f)
+            return json.load(open(p)) if os.path.exists(p) else {}
+        self.meas, self.cls, self.dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
+        self.ccls = load("measured_corner_class.json")
+        self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
 
-    g = grade(top, m)
-    out = collections.Counter()
-    missing = []
-    for (u, v), tag in g["hops"].items():
+    def rel(self, cells, lab):
+        f0, l0 = self.anc[lab]
+        return sorted([f - f0, i + self.lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
+
+    def status(self, u: str, v: str, cells=None, tag=None) -> str:
+        """"rule", "measured here", "measured for its class", or a reason it isn't (starting with "not")."""
+        import muxanalyse as MA
+        if cells is None:
+            cells = self.m.bits(u, v)
+            tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
-        cells = g["cells"].get((u, v))
-        if tag in ("other", "iolib") or t0 in RULES:
-            out["rule"] += 1
-            continue
-        if f"{u}->{v}" in meas:                          # measured at this very position
-            ok = sorted(map(list, cells or [])) == sorted(meas[f"{u}->{v}"]["cells"])
-            out["measured here" if ok else "measured here, assembler's cells differ"] += 1
-            if not ok:
-                missing.append((u, v, "cells differ from the measurement"))
-            continue
+        if t0 in RULES:
+            return "rule"
+        if not cells:
+            return "not priced"
+        if f"{u}->{v}" in self.meas:
+            ok = sorted(map(list, cells)) == sorted(self.meas[f"{u}->{v}"]["cells"])
+            return "measured here" if ok else "not: cells differ from the measurement"
         pu, pv = S.parse(u), S.parse(v)
         key, lab, table = None, None, None
         if pv and pv[0] == "LOCAL_INTERCONNECT" and pu and (pu[0] in ("R4", "C4") or (
                 pu[0] == "LE_BUFFER" and abs(pu[1] - pv[1]) == 1 and pu[2] == pv[2])):
-            lab, table = (pv[1], pv[2]), cls             # a line select or neighbour link: the target LAB's class
+            lab, table = (pv[1], pv[2]), self.cls
             key = f"{MA.relkey(u, v)}|{MA.pclass(*lab)}"
         elif pu and pu[0] == "LE_BUFFER" and pv and pv[0] in ("R4", "C4"):
-            lab, table = (pu[1], pu[2]), dcls            # a driver: the source LAB's class
+            lab, table = (pu[1], pu[2]), self.dcls
             key = f"{pu[3]}|{pv[0]}|{pv[3]}|{pv[1] - pu[1]}|{pv[2] - pu[2]}|{MA.pclass(*lab)}"
         if key is None and pu and pv and (pu[0], pv[0]) in (("R4", "C4"), ("C4", "R4"), ("C4", "C4")):
-            import cornanalyse as CA                     # a turn: the corner class table (mapping/cornanalyse.py)
-            cn = CA.canon(u, v, anc)
+            import cornanalyse as CA
+            cn = CA.canon(u, v, self.anc)
             if cn:
                 key, lab = cn
-                table = ccls
-        if key and key in table and lab in anc and cells:
-            ok = rel(cells, lab) == sorted(table[key]["code"])
-            out["measured for its class" if ok else "measured for its class, assembler's cells differ"] += 1
-            if not ok:
-                missing.append((u, v, "cells differ from the class measurement"))
+                table = self.ccls
+        if key and key in table and lab in self.anc:
+            ok = self.rel(cells, lab) == sorted(table[key]["code"])
+            return "measured for its class" if ok else "not: cells differ from the class measurement"
+        return "not measured"
+
+
+def strict(top: str, m: S.Model | None = None) -> dict:
+    """Goal C (criterion C1): every hop of the routed design accepted by Strict (or graded "other" / "iolib" by grade():
+    the clock tree, LAB control, the pin path library).  Everything else is unmeasured: the design is refused."""
+    m = m or S.Model()
+    st = Strict(m)
+    g = grade(top, m)
+    out = collections.Counter()
+    missing = []
+    for (u, v), tag in g["hops"].items():
+        if tag in ("other", "iolib"):
+            out["rule"] += 1
             continue
-        out["unmeasured"] += 1
-        missing.append((u, v, tag))
+        r = st.status(u, v, g["cells"].get((u, v)), tag)
+        out["unmeasured" if r == "not measured" else r] += 1
+        if r.startswith("not"):
+            missing.append((u, v, tag if r == "not measured" else r))
     return {"certified": not missing, "counts": out, "missing": missing}
 
 

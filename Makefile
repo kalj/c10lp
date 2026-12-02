@@ -106,7 +106,7 @@ npnr-lock: out/lock.json out/lo_quartus_0000.rbf
 # your own design: make design V=path/to/file.v TOP=module  (ports K, A..D, Q; see flow/design.py)
 #   NOCHECK=1: no Quartus at all, but the file is then untested (the cross-check and gate need Quartus)
 design: out/lo_quartus_0000.rbf
-	python3 flow/design.py $(V) $(TOP) $(if $(NOCHECK),--no-check)
+	python3 flow/design.py $(V) $(TOP) $(if $(NOCHECK),--no-check) $(if $(STRICT),--strict)
 
 # every board-tested example through make design's full check (needs Quartus): after any table change
 regress: out/lo_quartus_0000.rbf

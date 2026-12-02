@@ -15,7 +15,8 @@ Steps 4-5 use Quartus (the cross-check); without them the file is untested.  --n
 Exit 0 only if every step passed; the last line says whether the file is safe to load (SRAM:
 openFPGALoader -c usb-blaster out/ypnr_TOP.rbf).
 
-  design.py FILE.v TOP [--no-check]
+  design.py FILE.v TOP [--no-check] [--strict]   (--strict, goal C: nextpnr with the strict database; the file is
+                                                  then certified by construction or the verdict lists what isn't)
 """
 from __future__ import annotations
 
@@ -60,8 +61,13 @@ def main() -> int:
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
     tries = [(g, k) for g in ("1", "0") for k in range(6)] if is_rom else [("1", 0)]
     out = None
+    strict = "--strict" in sys.argv
     for gen, skip in tries:
         env = dict(os.environ, C10LP_ROM_SKIP=str(skip), C10LP_M9K_GENERAL=gen)
+        if strict:
+            # goal C: nextpnr with the strict database (measured / proven-rule switches only), built by
+            # C10LP_STRICT=1 nextpnr/c10lp_arch_gen.py into ../nextpnr/build-strict
+            env.update(C10LP_STRICT="1", NEXTPNR=os.path.join(HERE, "..", "nextpnr", "build-strict", "nextpnr-himbaechel"))
         print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
                    "--out-le", "auto"], "netlist", env).strip().splitlines()[0 if is_rom else -1])
         last = (gen, skip) == tries[-1]
@@ -81,6 +87,9 @@ def main() -> int:
                                                        capture_output=True).returncode == 0:
                 h.update(fn.encode() + open(os.path.join(HERE, d, fn), "rb").read())
     print(f"tables: {h.hexdigest()[:16]}")
+    if strict:
+        r = subprocess.run([sys.executable, "flow/certify.py", "--strict", top], cwd=HERE, capture_output=True, text=True)
+        print("\n".join(r.stdout.strip().splitlines()[:1] + r.stdout.strip().splitlines()[-1:]))
     if "--no-check" in sys.argv:
         # no Quartus: certify.py grades every routing hop by its evidence (in testing: no wrong file certified so
         # far, but a statistical grade, not a proof)

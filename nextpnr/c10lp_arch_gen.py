@@ -77,6 +77,9 @@ def lab_at(x: int, y: int) -> bool:
         return False
 
 
+STRICT = os.environ.get("C10LP_STRICT") == "1"          # goal C: only proven-rule or measured routing pips
+
+
 def klass(x: int, y: int):
     return x % 8, (x + y) % 4
 
@@ -101,9 +104,11 @@ def representative(labs):
     return rep
 
 
-def tile_pips(m, dw, seen_nb, x, y):
-    """(src tile wire, dst tile wire) pips of the LAB tile at (x, y), from the models."""
+def tile_pips(m, dw, seen_nb, x, y, st=None):
+    """(src tile wire, dst tile wire) pips of the LAB tile at (x, y), from the models.  st (strict mode, goal C): a
+    certify.Strict; a routing pip is kept only if its absolute hop is a proven rule or measured (class tables)."""
     nm = lambda t, i, xx=x: f"{t}_X{xx}_Y{y}_N0_I{i}"
+    keep = (lambda u, v: True) if st is None else (lambda u, v: not st.status(u, v).startswith("not"))
     pips = []
     # LE-internal: LUT -> register, LUT / register -> buffers and local line, own register feedback on input 0
     for n in range(N_LE):
@@ -123,11 +128,13 @@ def tile_pips(m, dw, seen_nb, x, y):
     # local feedback and neighbour links onto this LAB's lines
     for b in range(N_BUF):
         for k in range(N_LINE):
-            if m.bits(nm("LE_BUFFER", b), nm("LOCAL_INTERCONNECT", k)) is not None:
+            if m.bits(nm("LE_BUFFER", b), nm("LOCAL_INTERCONNECT", k)) is not None and keep(
+                    nm("LE_BUFFER", b), nm("LOCAL_INTERCONNECT", k)):
                 pips.append((f"BUF{b}", f"LINE{k}"))
             # NBW<b>: buffer b of the LAB to the west (link dx = +1); NBE<b>: of the LAB to the east (dx = -1)
             for wname, sx, d in (("NBW", x - 1, 1), ("NBE", x + 1, -1)):
-                if (b, d, k) in seen_nb and m.bits(nm("LE_BUFFER", b, sx), nm("LOCAL_INTERCONNECT", k)) is not None:
+                if (b, d, k) in seen_nb and m.bits(nm("LE_BUFFER", b, sx), nm("LOCAL_INTERCONNECT", k)) is not None \
+                        and keep(nm("LE_BUFFER", b, sx), nm("LOCAL_INTERCONNECT", k)):
                     pips.append((f"{wname}{b}", f"LINE{k}"))
     # R4 drivers from this LAB's buffers
     for b in range(N_BUF):
@@ -135,7 +142,7 @@ def tile_pips(m, dw, seen_nb, x, y):
             pv = S.parse(v)
             if pv[0] == "R4" and pv[2] == y:
                 k = x - pv[1]
-                if (pv[3] in R4_LEFT and k in K_LEFT) or (pv[3] in R4_RIGHT and k in K_RIGHT):
+                if ((pv[3] in R4_LEFT and k in K_LEFT) or (pv[3] in R4_RIGHT and k in K_RIGHT)) and keep(nm("LE_BUFFER", b), v):
                     pips.append((f"BUF{b}", f"R4_{pv[3]}_{k}"))
     # R4 -> R4 continuations whose switch sits in this LAB, and R4 taps onto this LAB's lines
     import r4r4model as RR
@@ -147,27 +154,28 @@ def tile_pips(m, dw, seen_nb, x, y):
                 if RR.drive_lab(x - k, pv[1]) != x:
                     continue
                 k2 = x - pv[1]
-                if (pv[3] in R4_LEFT and k2 in K_LEFT) or (pv[3] in R4_RIGHT and k2 in K_RIGHT):
+                if ((pv[3] in R4_LEFT and k2 in K_LEFT) or (pv[3] in R4_RIGHT and k2 in K_RIGHT)) and keep(u, v):
                     pips.append((f"R4_{w}_{k}", f"R4_{pv[3]}_{k2}"))
-            elif pv[0] == "LOCAL_INTERCONNECT" and (pv[1], pv[2]) == (x, y):
+            elif pv[0] == "LOCAL_INTERCONNECT" and (pv[1], pv[2]) == (x, y) and keep(u, v):
                 pips.append((f"R4_{w}_{k}", f"LINE{pv[3]}"))
     # C4: drivers from this LAB's buffers, taps onto this LAB's lines
     for w, a, r in c4_wires():
         c4 = f"C4_X{x - a}_Y{y - r}_N0_I{w}"
         if r in (-1, 4):
             for b in range(N_BUF):
-                if m.bits(nm("LE_BUFFER", b), c4) is not None:
+                if m.bits(nm("LE_BUFFER", b), c4) is not None and keep(nm("LE_BUFFER", b), c4):
                     pips.append((f"BUF{b}", f"C4_{w}_{a}_{r}"))
         if 0 <= r <= 3:
             for k in range(N_LINE):
-                if m.bits(c4, nm("LOCAL_INTERCONNECT", k)) is not None:
+                if m.bits(c4, nm("LOCAL_INTERCONNECT", k)) is not None and keep(c4, nm("LOCAL_INTERCONNECT", k)):
                     pips.append((f"C4_{w}_{a}_{r}", f"LINE{k}"))
     # corner turns (mapping/corner.py), in the target wire's driver LAB: R4 -> a C4 driven from this LAB (r = -1 / 4),
     # and a C4 passing this LAB (r = 0..3) -> an R4 driven from this column (right-going k = -1, left-going k = 3)
     for w, k in r4_wires():
         r4 = f"R4_X{x - k}_Y{y}_N0_I{w}"
         for w2, a, r in c4_wires():
-            if r in (-1, 4) and m.bits(r4, f"C4_X{x - a}_Y{y - r}_N0_I{w2}") is not None:
+            if r in (-1, 4) and m.bits(r4, f"C4_X{x - a}_Y{y - r}_N0_I{w2}") is not None and keep(
+                    r4, f"C4_X{x - a}_Y{y - r}_N0_I{w2}"):
                 pips.append((f"R4_{w}_{k}", f"C4_{w2}_{a}_{r}"))
     for w2, a, r in c4_wires():
         # C4 -> R4 turns: 7 of the 10 corrections in the M6 measurement's first-build failures (legality varies by
@@ -175,14 +183,16 @@ def tile_pips(m, dw, seen_nb, x, y):
         if 0 <= r <= 3 and os.environ.get("C10LP_NO_C4R4") != "1":
             c4 = f"C4_X{x - a}_Y{y - r}_N0_I{w2}"
             for w, k in r4_wires():
-                if k == (-1 if w in R4_RIGHT else 3) and m.bits(c4, f"R4_X{x - k}_Y{y}_N0_I{w}") is not None:
+                if k == (-1 if w in R4_RIGHT else 3) and m.bits(c4, f"R4_X{x - k}_Y{y}_N0_I{w}") is not None \
+                        and keep(c4, f"R4_X{x - k}_Y{y}_N0_I{w}"):
                     pips.append((f"C4_{w2}_{a}_{r}", f"R4_{w}_{k}"))
     # C4 -> C4 continuations (corner.py "C4>C4"): a C4 passing this LAB (r = 0..3) -> a C4 driven from it (r = -1 / 4)
     for w1, a1, r1 in c4_wires():
         if 0 <= r1 <= 3:
             c4a = f"C4_X{x - a1}_Y{y - r1}_N0_I{w1}"
             for w2, a2, r2 in c4_wires():
-                if r2 in (-1, 4) and m.bits(c4a, f"C4_X{x - a2}_Y{y - r2}_N0_I{w2}") is not None:
+                if r2 in (-1, 4) and m.bits(c4a, f"C4_X{x - a2}_Y{y - r2}_N0_I{w2}") is not None and keep(
+                        c4a, f"C4_X{x - a2}_Y{y - r2}_N0_I{w2}"):
                     pips.append((f"C4_{w1}_{a1}_{r1}", f"C4_{w2}_{a2}_{r2}"))
     # M9: hops onto / off the long wires (longwire.json), in the tile at the target wire's start: the source's tile
     # wire here, the target's at offset 0
@@ -201,7 +211,7 @@ def tile_pips(m, dw, seen_nb, x, y):
             a, r = x - sx, y - sy
             return f"C16_{i}_{a}_{r}" if a in C16_A and r in C16_R and i in C16_IDX else None
         return None
-    for key in _lw:
+    for key in (_lw if st is None else ()):              # long wires: not measured, so not in a strict database
         ut, ui, vt, vi, dx, dy, ph, *xc = key.split("|")
         if int(ph) != (x + y) % 4 or (xc and int(xc[0]) != x % 8):
             continue
@@ -220,8 +230,13 @@ def _pips_worker(xy):
     """tile_pips in a worker process (main: the positions are independent; one model per process)."""
     global _W
     if _W is None:
-        _W = (S.Model(), json.load(open(os.path.join(OUT, "limux_dw.json"))), router.seen_neighbour_pairs())
-    return xy, tile_pips(*_W, *xy)
+        m_ = S.Model()
+        st = None
+        if STRICT:
+            import certify
+            st = certify.Strict(m_)
+        _W = (m_, json.load(open(os.path.join(OUT, "limux_dw.json"))), router.seen_neighbour_pairs(), st)
+    return xy, tile_pips(*_W[:3], *xy, st=_W[3])
 
 
 # Delays (M5): a pip costs the incremental delay of the element it enters, from Quartus's timing reports
@@ -331,6 +346,8 @@ def main() -> int:
             if pn:
                 near0 |= {(pn[1] + dx, pn[2] + dy) for dx in range(-4, 5) for dy in range(-5, 6)}
     import multiprocessing as mp
+    if STRICT:
+        near0 = set(labs)                                # strict: every LAB at its own position (own tile type)
     positions = sorted(set(rep.values()) | (near0 & labs))
     with mp.get_context("fork").Pool(int(os.environ.get("C10LP_DB_JOBS", "6"))) as pool:
         pipcache = dict(pool.map(_pips_worker, positions, chunksize=4))
@@ -576,6 +593,8 @@ def main() -> int:
             pn = S.parse(nd)
             if pn:
                 near |= {(pn[1] + dx, pn[2] + dy) for dx in range(-4, 5) for dy in range(-5, 6)}
+    if STRICT:
+        near = set(labs)
     for x, y in sorted(near & labs):
         c = klass(x, y)
         tt = ch.create_tile_type(f"LAB_{c[0]}_{c[1]}_X{x}Y{y}")
