@@ -226,24 +226,53 @@ def strict(top: str, m: S.Model | None = None) -> dict:
     switch at this very position (out/measured_sel.json, mapping/muxanalyse.py) whose measured cells are exactly the
     ones the assembler sets.  Everything else is unmeasured: the design is refused."""
     import json
+    sys.path.insert(0, os.path.join(HERE, "mapping"))
+    import basegen as B
+    import lutpos
+    import muxanalyse as MA
     m = m or S.Model()
-    p = os.path.join(HERE, "out", "measured_sel.json")
-    meas = json.load(open(p)) if os.path.exists(p) else {}
+
+    def load(f):
+        p = os.path.join(HERE, "out", f)
+        return json.load(open(p)) if os.path.exists(p) else {}
+    meas, cls, dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+
+    def rel(cells, lab):
+        f0, l0 = anc[lab]
+        return sorted([f - f0, i + lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
+
     g = grade(top, m)
     out = collections.Counter()
     missing = []
     for (u, v), tag in g["hops"].items():
         t0 = str(tag).split(":")[-1].replace("+shift", "")
+        cells = g["cells"].get((u, v))
         if tag in ("other", "iolib") or t0 in RULES:
             out["rule"] += 1
-        elif f"{u}->{v}" in meas:
-            same = sorted(map(list, g["cells"].get((u, v)) or [])) == sorted(meas[f"{u}->{v}"]["cells"])
-            out["measured" if same else "measured, but the assembler's cells differ"] += 1
-            if not same:
-                missing.append((u, v, "cells differ"))
-        else:
-            out["unmeasured"] += 1
-            missing.append((u, v, tag))
+            continue
+        if f"{u}->{v}" in meas:                          # measured at this very position
+            ok = sorted(map(list, cells or [])) == sorted(meas[f"{u}->{v}"]["cells"])
+            out["measured here" if ok else "measured here, assembler's cells differ"] += 1
+            if not ok:
+                missing.append((u, v, "cells differ from the measurement"))
+            continue
+        pu, pv = S.parse(u), S.parse(v)
+        key, lab, table = None, None, None
+        if pv and pv[0] == "LOCAL_INTERCONNECT" and pu and pu[0] in ("R4", "C4"):
+            lab, table = (pv[1], pv[2]), cls             # a line select: the target LAB's class
+            key = f"{MA.relkey(u, v)}|{MA.pclass(*lab)}"
+        elif pu and pu[0] == "LE_BUFFER" and pv and pv[0] in ("R4", "C4"):
+            lab, table = (pu[1], pu[2]), dcls            # a driver: the source LAB's class
+            key = f"{pu[3]}|{pv[0]}|{pv[3]}|{pv[1] - pu[1]}|{pv[2] - pu[2]}|{MA.pclass(*lab)}"
+        if key and key in table and lab in anc and cells:
+            ok = rel(cells, lab) == sorted(table[key]["code"])
+            out["measured for its class" if ok else "measured for its class, assembler's cells differ"] += 1
+            if not ok:
+                missing.append((u, v, "cells differ from the class measurement"))
+            continue
+        out["unmeasured"] += 1
+        missing.append((u, v, tag))
     return {"certified": not missing, "counts": out, "missing": missing}
 
 
