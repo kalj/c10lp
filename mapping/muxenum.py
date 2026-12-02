@@ -42,7 +42,8 @@ SEL_F, SEL_R = (-19, 15), (-66, 3)
 _wf = os.environ.get("MUXENUM_WANT")
 WANT = set(open(_wf).read().split()) if _wf and os.path.exists(_wf) else set()   # keys to measure first
 BANDS = None                                             # each line's select rows (muxanalyse.line_bands), loaded once
-TWOHOP = os.environ.get("MUXENUM_TWOHOP") == "1"         # sources two hops from the planned wire (plan())                      # the line-select area relative to the LAB anchor
+TWOHOP = os.environ.get("MUXENUM_TWOHOP") == "1"         # sources two hops from the planned wire (plan())
+COLLECT = os.environ.get("MUXENUM_COLLECT") == "1"       # a collector LE right of each target (xdev mprobe :c)                      # the line-select area relative to the LAB anchor
 
 
 def save(res: dict) -> None:
@@ -264,6 +265,7 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
                                       key=lambda o_: (pw[1] - o_[1], pw[2] - o_[2]) in (used_src or {}).get(w, set())):
                 sx, sy = pw[1] - ddx, pw[2] - ddy           # (an unused placement first; the same one is fine too)
                 if ((sx, sy) in anc and (sx, sy) not in tset and (sx, sy) not in ((tx - 1, ty), (tx + 1, ty))
+                        and (sx, sy) not in {(t2[0] + 1, t2[1]) for t2 in tset}    # not a collector's LAB either
                         and legal_here(lg, f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}", w)):
                     # not beside the target in its row: that LAB's driver cells fall in the target's select frames
                     ws[w] = (sx, sy, b)
@@ -319,7 +321,8 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     def work(ent):
         spec = "-".join(f"{sx}_{sy}_{n}_{tx}_{ty}" for sx, sy, n, tx, ty, _w, _b in ent)
         dslot = 14 * (bases.index(ent) % 2)            # the target LE alternates N0 / N14: its own cells move, the
-        job = xdev.Job("c10_016", f"mprobe:{spec}:{dslot}", (tree[0], tree[1], 0), "vidor")   # selects don't
+        job = xdev.Job("c10_016", f"mprobe:{spec}:{dslot}" + (":c" if COLLECT else ""),   # selects don't
+                       (tree[0], tree[1], 0), "vidor")
         try:
             pr = F.Project(job, ROOT)
         except (SystemExit, Exception) as e_:            # noqa: BLE001

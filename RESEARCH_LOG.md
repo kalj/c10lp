@@ -2269,3 +2269,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   class codes yet (the class campaigns had no reason to measure them), not because of legality (0 reachable even
   without the legality filter). Next: measure those keys as ordinary line selects, then they anchor the neighbour
   probes.
+- 17:48 Background analysis over 5,172 anchored targets: half empty; non-empty mostly one 2-cell pair in the
+  right band (frames +12..+15): the target LE's own output route leaving the target LAB through a driver. Collector
+  variant (mprobe :c, MUXENUM_COLLECT=1: a collector LE in the LAB to the right, so the output leaves by a direct
+  link): empty backgrounds 68% (was ~50%); the rest is a constant pair (13, 2) / (15, 2), the direct link's own
+  cells in the LAB it leaves. Neighbour-anchor keys: 1 of 384 accepted after sets 1-3 here. The targeted key-by-key
+  approach is slow (9 of the examples' 40 missing line-select keys accepted after r3-008 / r3-009).

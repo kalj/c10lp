@@ -429,12 +429,19 @@ endmodule
         p = PRIM[fam]
         tg = mprobe_targets(job)
         masks = ["6996", "9669", "A5A5", "3C3C", "0FF0", "5A5A", "C33C", "6969"]
+        collect = job.design.split(":")[-1] == "c"            # mprobe:SPEC:DSTSLOT:c
         cells, outs = [], []
         for i in range(len(tg)):
             cells.append(f"""  {p}_lcell_comb #(.lut_mask(16'h{masks[i]}), .sum_lutc_input("datac"), .dont_touch("on"))
     src{i} (.dataa(A), .datab(B), .datac(C), .datad(D), .combout(s[{i}]));
   {p}_lcell_comb #(.lut_mask(16'h5555), .sum_lutc_input("datac"), .dont_touch("on")) dst{i} (.dataa(s[{i}]), .combout(d[{i}]));""")
-            outs.append(f"d[{i}]")
+            if collect:
+                # a collector in the LAB to the right: dst's output leaves by a direct neighbour link, with no driver
+                # cells in the target LAB (they were most of the target's background, frames +12..+15)
+                cells.append(f"""  {p}_lcell_comb #(.lut_mask(16'h5555), .sum_lutc_input("datac"), .dont_touch("on")) col{i} (.dataa(d[{i}]), .combout(c[{i}]));""")
+                outs.append(f"c[{i}]")
+            else:
+                outs.append(f"d[{i}]")
         lvl, k = outs, 0
         while len(lvl) > 1:
             nxt = []
@@ -445,7 +452,7 @@ endmodule
                 nxt.append(f"x[{k}]")
                 k += 1
             lvl = nxt
-        return (f"module fuzz_top(input wire A, B, C, D, output wire Q);\n  wire [{len(tg) - 1}:0] s, d;\n"
+        return (f"module fuzz_top(input wire A, B, C, D, output wire Q);\n  wire [{len(tg) - 1}:0] s, d, c;\n"
                 f"  wire [{max(k, 1) - 1}:0] x;\n" + "\n".join(cells) + f"\n  assign Q = {lvl[0]};\nendmodule\n")
     if job.design.startswith(("xr:", "xr3:")):
         # xr:NS:DX:ND[:DY]: source LE (slot NS, pins A..D) in LAB (x, y); dst LE (slot ND) in LAB (x+DX, y)
@@ -1036,8 +1043,10 @@ def qsf(job: Job) -> str:
         own = all(len(t.split("_")) == 5 for t in job.design.split(":")[1].split("-"))
         for i, (sx_, sy_, sn_, tx, ty) in enumerate(mprobe_entries(job)):
             L.append(f'set_location_assignment LCCOMB_X{sx_}_Y{sy_}_N{sn_} -to "src{i}"')
-            dn = int(job.design.split(":")[2]) if len(job.design.split(":")) > 2 else 0   # mprobe:SPEC:DSTSLOT
+            dn = int(job.design.split(":")[2]) if len(job.design.split(":")) > 2 else 0   # mprobe:SPEC:DSTSLOT[:c]
             L.append(f'set_location_assignment LCCOMB_X{tx}_Y{ty}_N{dn} -to "dst{i}"')
+            if job.design.split(":")[-1] == "c":
+                L.append(f'set_location_assignment LCCOMB_X{tx + 1}_Y{ty}_N0 -to "col{i}"')
         nt, lv = 0, len(tg)                          # XOR-tree LEs, as verilog() builds them (4 inputs each)
         while lv > 1:
             lv = (lv + 3) // 4
