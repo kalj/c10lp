@@ -38,7 +38,9 @@ OUT = os.path.join(HERE, "out")
 RES = os.path.join(OUT, "muxenum.json")
 ROOT = os.path.join(os.environ.get("CLAUDE_JOB_DIR", OUT), "tmp", "rcfmux")
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
-SEL_F, SEL_R = (-19, 15), (-66, 3)                      # the line-select area relative to the LAB anchor
+SEL_F, SEL_R = (-19, 15), (-66, 3)
+_wf = os.environ.get("MUXENUM_WANT")
+WANT = set(open(_wf).read().split()) if _wf and os.path.exists(_wf) else set()   # keys to measure first                      # the line-select area relative to the LAB anchor
 
 
 def save(res: dict) -> None:
@@ -240,7 +242,14 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
                     # not beside the target in its row: that LAB's driver cells fall in the target's select frames
                     ws[w] = (sx, sy, b)
                     break
-        out[(tx, ty)] = [(w, *v) for w, v in ws.items() if not any(k.startswith(w + "->") for k in done)]
+        lst = [(w, *v) for w, v in ws.items() if not any(k.startswith(w + "->") for k in done)]
+        # wanted keys first (MUXENUM_WANT: a file of "relkey|class" lines, e.g. a design's unmeasured line selects)
+        if WANT:
+            import muxanalyse as MA
+            wk = {k_.rsplit("|", 2)[0].rsplit("|", 1)[0] for k_ in WANT if k_.endswith("|" + MA.pclass(tx, ty))}
+            lst.sort(key=lambda c: "|".join(MA.relkey(c[0], f"LOCAL_INTERCONNECT_X{tx}_Y{ty}_N0_I0").split("|")[:4])
+                     not in wk)
+        out[(tx, ty)] = lst
     return out
 
 
@@ -350,6 +359,10 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                     L = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}"
                     if legal_here(lg, w2, L) and f"{w2}->{L}" not in done:
                         opts.append((w2, L, pre + [L]))
+                if WANT:                                 # wanted (wire, line) first
+                    import muxanalyse as MA
+                    pc_ = MA.pclass(e[3], e[4])
+                    opts.sort(key=lambda o_: f"{MA.relkey(o_[0], o_[1])}|{pc_}" not in WANT)
                 if len(opts) >= 16:
                     break
             # every option counts: muxanalyse.py takes the background from the base's own route on a distant line or
