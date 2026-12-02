@@ -41,7 +41,8 @@ NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 SEL_F, SEL_R = (-19, 15), (-66, 3)
 _wf = os.environ.get("MUXENUM_WANT")
 WANT = set(open(_wf).read().split()) if _wf and os.path.exists(_wf) else set()   # keys to measure first
-BANDS = None                                             # each line's select rows (muxanalyse.line_bands), loaded once                      # the line-select area relative to the LAB anchor
+BANDS = None                                             # each line's select rows (muxanalyse.line_bands), loaded once
+TWOHOP = os.environ.get("MUXENUM_TWOHOP") == "1"         # sources two hops from the planned wire (plan())                      # the line-select area relative to the LAB anchor
 
 
 def save(res: dict) -> None:
@@ -223,6 +224,15 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
         if a and b and not e["bad"] and a[0] == "LE_BUFFER" and b[0] in ("R4", "C4"):
             drv[(b[0], b[3])].add((a[3], b[1] - a[1], b[2] - a[2]))
     _adj, rel = legal_graph()
+    # two-hop placement (MUXENUM_TWOHOP=1): the source drives an intermediate wire x that feeds w (a corpus hop
+    # pattern x -> w), so it reaches far more wires than w's own: anchors and background references for keys whose
+    # base route is otherwise the wanted hop itself
+    pred = collections.defaultdict(set)                  # (w kind, index) -> {(x kind, x index, dx, dy)}
+    if TWOHOP:
+        for h, e in H.items():
+            a, b = (parse(x) for x in h.split("->"))
+            if a and b and not e["bad"] and a[0] in ("R4", "C4") and b[0] in ("R4", "C4"):
+                pred[(b[0], b[3])].add((a[0], a[3], a[1] - b[1], a[2] - b[2]))
     out = {}
     tset = {tuple(t) for t in targets} | {tuple(tree)}
     for tx, ty in targets:
@@ -234,6 +244,21 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
             if w in ws or not legal_here(lg, w, f"LOCAL_INTERCONNECT_X{tx}_Y{ty}_N0_I{line}"):
                 continue
             pw = parse(w)
+            if TWOHOP:
+                for xk, xi, xdx, xdy in sorted(pred.get((kind, idx), ())):
+                    x = f"{xk}_X{pw[1] + xdx}_Y{pw[2] + xdy}_N0_I{xi}"
+                    px = parse(x)
+                    if not px or not legal_here(lg, x, w):
+                        continue
+                    for b, ddx, ddy in sorted(drv.get((xk, xi), ())):
+                        sx, sy = px[1] - ddx, px[2] - ddy
+                        if ((sx, sy) in anc and (sx, sy) not in tset and (sx, sy) not in ((tx - 1, ty), (tx + 1, ty))
+                                and legal_here(lg, f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}", x)):
+                            ws[w] = (sx, sy, b)
+                            break
+                    if w in ws:
+                        break
+                continue
             # a source placement this wire hasn't been measured from (the repeat must come from another one)
             for b, ddx, ddy in sorted(drv.get((kind, idx), ()),
                                       key=lambda o_: (pw[1] - o_[1], pw[2] - o_[2]) in (used_src or {}).get(w, set())):
@@ -376,7 +401,8 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
             buf = f"LE_BUFFER_X{e[0]}_Y{e[1]}_N0_I{e[6]}"
             opts = []
             for w2, *_rest in [(e[5],)] + [(c[0],) for c in cand[(e[3], e[4])] if c[0] != e[5]]:
-                pre = [buf, w2] if w2 == e[5] else prefix(m, lg, [buf], w2, used - set(sig[e][1]), depth=3)
+                pre = ([buf, w2] if w2 == e[5] and not TWOHOP else
+                       prefix(m, lg, [buf], w2, used - set(sig[e][1]), depth=3))
                 if not pre:
                     continue
                 for ln in range(38):
