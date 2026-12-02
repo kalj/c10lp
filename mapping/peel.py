@@ -28,6 +28,9 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "hwtests")]
 OUT = os.path.join(HERE, "out")
+# the corpus builds (RBF + route.json): a local copy when C10LP_CORPUS names one (e.g. ~/.cache/c10lp-corpus on the
+# local SSD; out/ is on NFS), else out/
+CORPUS = os.path.expanduser(os.environ.get("C10LP_CORPUS", OUT))
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 FRAMES = list(range(-19, -12)) + list(range(12, 16))
 ROWS = (-66, 3)
@@ -88,7 +91,7 @@ def work(names):
     stats = collections.Counter()
     for path in names:
         name = os.path.basename(path)[:-len(".route.json")]
-        rbfp = os.path.join(OUT, name + ".rbf")
+        rbfp = os.path.join(CORPUS, name + ".rbf")
         if not os.path.exists(rbfp):
             continue
         buf = open(rbfp, "rb").read()
@@ -289,7 +292,7 @@ def main() -> int:
     import concurrent.futures as cf
     a = sys.argv[1:]
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 6
-    files = sorted(glob.glob(os.path.join(OUT, "*.route.json")))
+    files = sorted(glob.glob(os.path.join(CORPUS, "*.route.json")))
     if "--limit" in a:
         files = files[:int(a[a.index("--limit") + 1])]
     chunks = [files[i::jobs * 4] for i in range(jobs * 4)]
