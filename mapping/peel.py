@@ -33,6 +33,8 @@ FRAMES = list(range(-19, -12)) + list(range(12, 16))
 ROWS = (-66, 3)
 RULES = ("r4r4", "r4drv", "lfb")
 VALIDATE = "--validate" in sys.argv
+DRIVERS = "--drivers" in sys.argv
+DFRAMES = list(range(-22, -12)) + list(range(13, 27))
 
 
 def parse(n):
@@ -81,6 +83,7 @@ def work(names):
         return None
 
     out = collections.defaultdict(list)
+    outd = collections.defaultdict(list)                 # drivers (DRIVERS)
     stats = collections.Counter()
     for path in names:
         name = os.path.basename(path)[:-len(".route.json")]
@@ -183,7 +186,55 @@ def work(names):
                 stats["peeled"] += 1
             if stray:
                 stats["LAB: leftover cells outside any unknown's band"] += 1
-    return out, stats
+        if DRIVERS:
+            # drivers: per source LAB, its driver area (frames -22..-13, +13..+26; rows -90..+3); exactly one unknown
+            # driver from it; every other hop's known cells there subtracted, unknown ones located by the model and
+            # required to stay 4+ rows away from the unknown driver's model rows (values stay measured)
+            drv = collections.defaultdict(list)
+            for h in hops:
+                pu_, pv_ = parse(h[0]), parse(h[1])
+                if pu_ and pv_ and pu_[0] == "LE_BUFFER" and pv_[0] in ("R4", "C4") and (pu_[1], pu_[2]) in anc:
+                    drv[(pu_[1], pu_[2])].append(h)
+            for lab, ds_ in drv.items():
+                unk = [h for h in ds_ if kc[h] is None]
+                if len(unk) != 1:
+                    stats["drivers: LAB not exactly one unknown driver"] += 1
+                    continue
+                h0 = unk[0]
+                m0 = m.bits(*h0)
+                if not m0:
+                    stats["drivers: no model location"] += 1
+                    continue
+                f0, l0 = anc[lab]
+                r0 = {c[1] for c in rel(m0, lab)}
+                area = set()
+                for f in DFRAMES:
+                    for r in range(-90, 4):
+                        c = G.cell_of(f0 + f, l0 + r)
+                        if c and buf[32 + c[0] * 255 + c[1]] >> c[2] & 1:
+                            area.add((f, r))
+                bad = False
+                for h in hops:
+                    if h == h0:
+                        continue
+                    cells = kc[h] if kc[h] is not None else m.bits(*h)
+                    if not cells:
+                        continue
+                    rc = {c for c in rel(cells, lab) if c[0] in DFRAMES and -90 <= c[1] <= 3}
+                    if kc[h] is None and any(min(abs(c[1] - r) for r in r0) <= 3 for c in rc):
+                        bad = True                       # an unknown hop's cells could be the driver's
+                        break
+                    area -= rc
+                if bad:
+                    stats["drivers: an unknown hop near the driver's rows"] += 1
+                    continue
+                code = {c for c in area if min(abs(c[1] - r) for r in r0) <= 3}
+                if not code:
+                    stats["drivers: nothing left"] += 1
+                    continue
+                outd[f"{h0[0]}->{h0[1]}"].append([sorted(code), name])
+                stats["drivers: peeled"] += 1
+    return out, stats, outd
 
 
 def main() -> int:
@@ -196,10 +247,16 @@ def main() -> int:
     chunks = [files[i::jobs * 4] for i in range(jobs * 4)]
     res, st = collections.defaultdict(list), collections.Counter()
     with cf.ProcessPoolExecutor(jobs) as ex:
-        for part, s in ex.map(work, chunks):
+        resd = collections.defaultdict(list)
+        for part, s, partd in ex.map(work, chunks):
             for k, v in part.items():
                 res[k] += v
+            for k, v in partd.items():
+                resd[k] += v
             st.update(s)
+    if DRIVERS:
+        json.dump(resd, open(os.path.join(OUT, "peeled_drv.json"), "w"), separators=(",", ":"))
+        print(f"{len(resd)} drivers peeled -> out/peeled_drv.json")
     pp = os.path.join(OUT, "peeled.json")                # accumulate over passes (a build peels the same each time)
     old = json.load(open(pp)) if os.path.exists(pp) and "--fresh" not in a else {}
     for k, v in res.items():
