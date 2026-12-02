@@ -2217,3 +2217,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   subtraction-free measurement yet, mostly X12 / X29, and strays). **Drivers** with the isolated-source layout:
   1,307 measured codes equal the model's, 29 the model's plus extras, 2 differ; repeats 189 / 212; driver class
   table (mapping/drvanalyse.py -> out/measured_drv_class.json): 69 codes at >= 3 positions.
+- 08:44 The 5950X went down abruptly between 01:52 and 01:57 (new boot 01:57:40), after ~9 h at 24 parallel
+  Quartus fits: no shutdown messages, no machine-check error, empty pstore. Power interruption or the PSU under
+  sustained load. Nothing lost (results pushed per set). Queued heavy tasks now use at most 16 parallel fits, clean
+  the probe work directories after each set (31 GB had accumulated), and need the user's go-ahead for a free window.
