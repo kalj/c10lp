@@ -622,6 +622,116 @@ def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     return 0
 
 
+def corner_windows(w1: str, w2: str) -> list:
+    """The candidate driver windows of a turn w1 -> w2 (mapping/corner.py keys): (LAB, frame range) where its cells
+    sit; rows: that LAB's own (-69..3)."""
+    import corner as CO
+    return [(lab, (min(fr), max(fr))) for _k, _key, lab, fr in CO.keys(w1, w2)]
+
+
+def run_corner(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
+    """Corners (R3): R4 -> C4, C4 -> R4, C4 -> C4 turns.  Sources far apart (driver_groups); a probe: the source's
+    buffer -> a first wire w1 (a driver) -> the turn onto w2 -> a continuation to a distant target.  Recorded per probe:
+    the turn's candidate driver windows (corner_windows) in the probe build and in the base build."""
+    import switchmodel as S
+    m = S.Model()
+    lg = json.load(open(os.path.join(OUT, "legality.json")))
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
+    res = json.load(open(RES)) if os.path.exists(RES) else {}
+    done = {k for e in res.values() for k, v in e.get("probes", {}).items() if v.get("honoured")}
+    sources = [t for t in sources if tuple(t) in anc]
+    labs = sorted(anc)
+
+    def turns(buf):
+        out = []
+        for w1 in next_hops(buf):
+            if not w1.startswith(("R4_", "C4_")) or not legal_here(lg, buf, w1) or not m.bits(buf, w1):
+                continue
+            for w2 in next_hops(w1):
+                kinds = (w1.split("_")[0], w2.split("_")[0])
+                if kinds not in (("R4", "C4"), ("C4", "R4"), ("C4", "C4")):
+                    continue
+                if f"{w1}->{w2}" in done or not legal_here(lg, w1, w2) or not m.bits(w1, w2):
+                    continue
+                if not [w for w in corner_windows(w1, w2) if w[0] in anc]:
+                    continue
+                out.append((w1, w2))
+        return out
+
+    bases = []
+    for k in range(16):                                  # one LE slot (buffer pair) of every source per base
+        ent = []
+        for sx, sy in sources:
+            cands = [t for t in labs if abs(t[0] - sx) >= 5 and abs(t[1] - sy) <= 4
+                     and all(abs(t[0] - s2[0]) >= 3 or abs(t[1] - s2[1]) >= 5 for s2 in sources)
+                     and all(abs(t[0] - e2[3]) >= 2 or abs(t[1] - e2[4]) >= 2 for e2 in ent) and t != tuple(tree)]
+            if cands:
+                tx, ty = min(cands, key=lambda t: (abs(t[0] - sx), abs(t[1] - sy)))
+                ent.append((sx, sy, 2 * k, tx, ty, 2 * k))
+        if ent:
+            bases.append(ent)
+    bases = bases[:maxbases]
+    print(f"{len(bases)} corner bases", flush=True)
+
+    def win_cells(buf, lab, fr):
+        f0, l0 = anc[lab]
+        return area(buf, zero, lab[0], lab[1], anc, fr, (-69, 3))
+
+    def work(ent):
+        spec = "-".join(f"{sx}_{sy}_{n}_{tx}_{ty}" for sx, sy, n, tx, ty, _b in ent)
+        job = xdev.Job("c10_016", f"mprobe:{spec}:0", (tree[0], tree[1], 0), "vidor")
+        try:
+            pr = F.Project(job, ROOT)
+        except (SystemExit, Exception) as e_:            # noqa: BLE001
+            return job.name, {"error": str(e_)[:200]}
+        paths = {s: [F.node_name(r) for r in p] for s, p in F.nets(pr.base_rcf).items()}
+        sig = {}
+        for s, p in paths.items():
+            if p and p[0].startswith("LE_BUFFER") and p[-1].startswith("LOCAL_INTERCONNECT"):
+                for en in ent:
+                    if p[0].startswith(f"LE_BUFFER_X{en[0]}_Y{en[1]}_"):
+                        sig[en] = (s, p)
+        rec = {"entries": [list(en) for en in ent], "mode": "corners", "probes": {}}
+        opts = {}
+        for en in sig:
+            lst = []
+            for bi in (en[2], en[2] + 1):
+                buf = f"LE_BUFFER_X{en[0]}_Y{en[1]}_N0_I{bi}"
+                for w1, w2 in turns(buf):
+                    rest = route_from(m, lg, w2, (en[3], en[4]), (en[0], en[1]), depth=3)
+                    if rest:
+                        lst.append((f"{w1}->{w2}", [buf, w1] + rest))
+                    if len(lst) >= 24:
+                        break
+            opts[en] = lst
+        for k in range(max((len(v) for v in opts.values()), default=0)):
+            rd = [(opts[en][k][0], (s, p, opts[en][k][1])) for en, (s, p) in sig.items() if k < len(opts[en])]
+            try:
+                fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
+            except Exception as e_:                      # noqa: BLE001
+                fits, rbf = [(False, f"fit failed: {str(e_)[:80]}")] * len(rd), None
+            for (key, pb), (ok, msg) in zip(rd, fits):
+                w1, w2 = key.split("->")
+                wins = [w for w in corner_windows(w1, w2) if w[0] in anc]
+                rec["probes"][key] = {"honoured": bool(ok), "msg": (msg or "")[:120], "path": pb[2],
+                                      "windows": [[list(lab), list(fr),
+                                                   win_cells(rbf, lab, fr) if ok and rbf else None,
+                                                   win_cells(pr.ident_rbf, lab, fr)] for lab, fr in wins]}
+        return job.name, rec
+
+    import concurrent.futures as cf
+    t0 = time.time()
+    with cf.ThreadPoolExecutor(workers) as ex:
+        for name, rec in ex.map(work, bases):
+            res[name] = rec
+            save(res)
+            pr_ = rec.get("probes", {})
+            print(f"{name[:60]}: {len(pr_)} probes, {sum(v['honoured'] for v in pr_.values())} honoured, "
+                  f"{time.time() - t0:.0f} s", flush=True)
+    return 0
+
+
 def driver_groups(want: int = 3, per: int = 8) -> list:
     """Driver campaign sources: for every position class, `want` source LABs, in groups of `per` that are 4+ columns or
     4+ rows apart (each source's driver area reaches the two LABs below), with a tree LAB far from all of them."""
@@ -659,6 +769,9 @@ def main() -> int:
     maxp = int(a[a.index("--max") + 1]) if "--max" in a else 1000
     workers = int(a[a.index("--workers") + 1]) if "--workers" in a else 5
     a = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
+    if a[0] == "corners":                               # corners TREEX,TREEY S1X,S1Y ... [--bases N]
+        mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 16
+        return run_corner([tuple(map(int, t.split(","))) for t in a[2:]], tuple(map(int, a[1].split(","))), workers, mb)
     if a[0] == "neighbours":                            # neighbours TREEX,TREEY T1X,T1Y ... [--bases N]
         mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 32
         return run_nb([tuple(map(int, t.split(","))) for t in a[2:]], tuple(map(int, a[1].split(","))), workers, mb)

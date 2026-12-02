@@ -2221,3 +2221,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Quartus fits: no shutdown messages, no machine-check error, empty pstore. Power interruption or the PSU under
   sustained load. Nothing lost (results pushed per set). Queued heavy tasks now use at most 16 parallel fits, clean
   the probe work directories after each set (31 GB had accumulated), and need the user's go-ahead for a free window.
+- 09:34 Corner mode (muxenum.py corners; experimental): source -> driver wire -> the turn -> continuation to
+  a fixed target, recording the turn's candidate driver windows in probe and base builds. Yield 1-2 probes per base:
+  a buffer has ~3 usable first wires, ~4 legal turns, and none reaches the base's fixed target within 4 hops.
+  Next design: place each probe's target where the turned wire taps it directly (as run2 places sources). Worker:
+  r3-006 (neighbours) and r3-005 (more class rounds) running at half the machine (10 parallel fits, user's go-ahead
+  2026-12-02 ~09:00). Local: extra class sets for the examples' classes; class table 2,310 codes.
