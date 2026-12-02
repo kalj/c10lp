@@ -799,7 +799,7 @@ def run_corner(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     return 0
 
 
-def driver_groups(want: int = 3, per: int = 8) -> list:
+def driver_groups(want: int = 3, per: int = 8, seed: int = 7) -> list:
     """Driver campaign sources: for every position class, `want` source LABs, in groups of `per` that are 4+ columns or
     4+ rows apart (each source's driver area reaches the two LABs below), with a tree LAB far from all of them."""
     import muxanalyse as MA
@@ -809,7 +809,7 @@ def driver_groups(want: int = 3, per: int = 8) -> list:
         if 3 <= x <= 38 and 5 <= y <= 26 and x not in MA.SPECIAL_X and y not in MA.SPECIAL_Y:
             pool[MA.pclass(x, y)].append((x, y))
     import random
-    rnd = random.Random(7)
+    rnd = random.Random(seed)
     picks = []
     for c in sorted(pool):
         rnd.shuffle(pool[c])

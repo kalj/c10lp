@@ -2250,3 +2250,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   perhaps which end / direction the C4 is driven from in the probe), and **a refusal in a probe is not evidence of
   absence**. Legality evidence stays positive-only (honoured probes, Quartus's routes). Of the 40 wanted keys, the
   refused ones need probes reaching the wire the way a working route does (e.g. the example's own prefix).
+- 13:02 **Probe refusals explained:** a probe keeps the base's destination port; each LE input port reaches
+  only some of the 38 lines (out/limux_dw.json): line 4 can't reach port D, so C4_X6_Y8 I8 -> line 4 was refused
+  into port D and honoured into port B (cnt_sclr). muxenum probes and anchors now use only lines that reach the
+  destination port: a test round honoured 176 of 202 probes (87%). r3-008 (the examples' 40 keys, targeted) queued
+  for the worker. Neighbour links: 2,219 of 2,295 target-bases had one honoured line (an LE reaches few lines of the
+  adjacent LAB), so no background can be resolved; needs another design (e.g. a measured second input as reference).
