@@ -544,6 +544,84 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     return 0
 
 
+def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
+    """Neighbour links (R3): LE buffer in the LAB beside the target -> a line of the target (no wire in between).
+    Per base and target: a source LE in the left or right neighbour LAB (alternating), probes = its two buffers x the
+    lines legal for them (out/legality.json); the target LE alternates N0 / N14 by base, as in run2."""
+    import switchmodel as S
+    m = S.Model()
+    lg = json.load(open(os.path.join(OUT, "legality.json")))
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
+    res = json.load(open(RES)) if os.path.exists(RES) else {}
+    done = {k for e in res.values() for k, v in e.get("probes", {}).items() if v.get("honoured")}
+    bases = []
+    for k in range(32):                                  # k: side (k % 2) and LE slot (k // 2) of the source
+        side, slot = (-1, 1)[k % 2], 2 * (k // 2)
+        ent = []
+        for tx, ty in targets:
+            sx = tx + side
+            if (sx, ty) in anc and all(abs(sx - t[0]) >= 2 or t[1] != ty for t in targets if t != (tx, ty)):
+                ent.append((sx, ty, slot, tx, ty, slot))
+        if ent:
+            bases.append(ent)
+    bases = bases[:maxbases]
+    print(f"{len(bases)} neighbour bases", flush=True)
+
+    def work(ent):
+        dslot = 14 * (bases.index(ent) % 2 if False else (ent[0][2] // 2) % 2)
+        spec = "-".join(f"{sx}_{sy}_{n}_{tx}_{ty}" for sx, sy, n, tx, ty, _b in ent)
+        job = xdev.Job("c10_016", f"mprobe:{spec}:{dslot}", (tree[0], tree[1], 0), "vidor")
+        try:
+            pr = F.Project(job, ROOT)
+        except (SystemExit, Exception) as e_:            # noqa: BLE001
+            return job.name, {"error": str(e_)[:200]}
+        paths = {s: [F.node_name(r) for r in p] for s, p in F.nets(pr.base_rcf).items()}
+        sig = {}
+        for s, p in paths.items():
+            if p and p[0].startswith("LE_BUFFER") and p[-1].startswith("LOCAL_INTERCONNECT"):
+                pv = parse(p[-1])
+                for en in ent:
+                    if (pv[1], pv[2]) == (en[3], en[4]) and p[0].startswith(f"LE_BUFFER_X{en[0]}_Y{en[1]}_"):
+                        sig[en] = (s, p)
+        rec = {"entries": [list(en[:5]) + ["", en[5]] for en in ent], "mode": "neighbour", "dslot": dslot,
+               "base": {}, "probes": {}}
+        for en, (s, p) in sig.items():
+            rec["base"][f"{en[3]},{en[4]}"] = {"path": p, "cells": area(pr.ident_rbf, zero, en[3], en[4], anc)}
+        opts = {}
+        for en in sig:
+            lst = []
+            for bi in (en[2], en[2] + 1):
+                buf = f"LE_BUFFER_X{en[0]}_Y{en[1]}_N0_I{bi}"
+                for ln in range(38):
+                    L = f"LOCAL_INTERCONNECT_X{en[3]}_Y{en[4]}_N0_I{ln}"
+                    if f"{buf}->{L}" not in done and legal_here(lg, buf, L):
+                        lst.append((f"{buf}->{L}", [buf, L]))
+            opts[en] = lst
+        for k in range(max((len(v) for v in opts.values()), default=0)):
+            rd = [(opts[en][k][0], (s, p, opts[en][k][1])) for en, (s, p) in sig.items() if k < len(opts[en])]
+            try:
+                fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
+            except Exception as e_:                      # noqa: BLE001
+                fits, rbf = [(False, f"fit failed: {str(e_)[:80]}")] * len(rd), None
+            for (key, pb), (ok, msg) in zip(rd, fits):
+                tx, ty = parse(pb[2][-1])[1:3]
+                rec["probes"][key] = {"honoured": bool(ok), "msg": (msg or "")[:120], "path": pb[2],
+                                      "cells": area(rbf, zero, tx, ty, anc) if ok and rbf else None}
+        return job.name, rec
+
+    import concurrent.futures as cf
+    t0 = time.time()
+    with cf.ThreadPoolExecutor(workers) as ex:
+        for name, rec in ex.map(work, bases):
+            res[name] = rec
+            save(res)
+            pr_ = rec.get("probes", {})
+            print(f"{name[:60]}: {len(pr_)} probes, {sum(v['honoured'] for v in pr_.values())} honoured, "
+                  f"{time.time() - t0:.0f} s", flush=True)
+    return 0
+
+
 def driver_groups(want: int = 3, per: int = 8) -> list:
     """Driver campaign sources: for every position class, `want` source LABs, in groups of `per` that are 4+ columns or
     4+ rows apart (each source's driver area reaches the two LABs below), with a tree LAB far from all of them."""
@@ -581,6 +659,9 @@ def main() -> int:
     maxp = int(a[a.index("--max") + 1]) if "--max" in a else 1000
     workers = int(a[a.index("--workers") + 1]) if "--workers" in a else 5
     a = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
+    if a[0] == "neighbours":                            # neighbours TREEX,TREEY T1X,T1Y ... [--bases N]
+        mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 32
+        return run_nb([tuple(map(int, t.split(","))) for t in a[2:]], tuple(map(int, a[1].split(","))), workers, mb)
     if a[0] == "drivers":                               # drivers TREEX,TREEY S1X,S1Y ... [--bases N]
         mb = int(sys.argv[sys.argv.index("--bases") + 1]) if "--bases" in sys.argv else 64
         return run_drv([tuple(map(int, t.split(","))) for t in a[2:]], tuple(map(int, a[1].split(","))), workers, mb)
