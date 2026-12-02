@@ -236,6 +236,7 @@ def strict(top: str, m: S.Model | None = None) -> dict:
         p = os.path.join(HERE, "out", f)
         return json.load(open(p)) if os.path.exists(p) else {}
     meas, cls, dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
+    ccls = load("measured_corner_class.json")
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
 
     def rel(cells, lab):
@@ -266,6 +267,12 @@ def strict(top: str, m: S.Model | None = None) -> dict:
         elif pu and pu[0] == "LE_BUFFER" and pv and pv[0] in ("R4", "C4"):
             lab, table = (pu[1], pu[2]), dcls            # a driver: the source LAB's class
             key = f"{pu[3]}|{pv[0]}|{pv[3]}|{pv[1] - pu[1]}|{pv[2] - pu[2]}|{MA.pclass(*lab)}"
+        if key is None and pu and pv and (pu[0], pv[0]) in (("R4", "C4"), ("C4", "R4"), ("C4", "C4")):
+            import cornanalyse as CA                     # a turn: the corner class table (mapping/cornanalyse.py)
+            cn = CA.canon(u, v, anc)
+            if cn:
+                key, lab = cn
+                table = ccls
         if key and key in table and lab in anc and cells:
             ok = rel(cells, lab) == sorted(table[key]["code"])
             out["measured for its class" if ok else "measured for its class, assembler's cells differ"] += 1

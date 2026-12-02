@@ -84,6 +84,7 @@ def work(names):
 
     out = collections.defaultdict(list)
     outd = collections.defaultdict(list)                 # drivers (DRIVERS)
+    outc = collections.defaultdict(list)                 # corners (DRIVERS)
     stats = collections.Counter()
     for path in names:
         name = os.path.basename(path)[:-len(".route.json")]
@@ -234,7 +235,54 @@ def work(names):
                     continue
                 outd[f"{h0[0]}->{h0[1]}"].append([sorted(code), name])
                 stats["drivers: peeled"] += 1
-    return out, stats, outd
+        if DRIVERS:
+            # corners (R4 -> C4, C4 -> R4, C4 -> C4): cells in the turn's candidate driver windows (mapping/corner.py
+            # keys: driver LAB, frames); peeled when it's the only unknown hop whose model cells reach those windows
+            import corner as CO
+            for h0 in hops:
+                k0 = (h0[0].split("_X")[0], h0[1].split("_X")[0])
+                if k0 not in (("R4", "C4"), ("C4", "R4"), ("C4", "C4")) or kc[h0] is not None:
+                    continue
+                wins = [(lab_, fr_) for _k, _key, lab_, fr_ in CO.keys(*h0) if lab_ in anc]
+                if not wins:
+                    continue
+                m0 = m.bits(*h0)
+                if not m0:
+                    stats["corners: no model location"] += 1
+                    continue
+                code, bad = set(), False
+                for lab_, fr_ in wins:
+                    f0, l0 = anc[lab_]
+                    area = set()
+                    for f in fr_:
+                        for r in range(-69, 4):
+                            c = G.cell_of(f0 + f, l0 + r)
+                            if c and buf[32 + c[0] * 255 + c[1]] >> c[2] & 1:
+                                area.add((f, r))
+                    r0 = {c[1] for c in rel(m0, lab_)}
+                    for h in hops:
+                        if h == h0:
+                            continue
+                        cells = kc[h] if kc[h] is not None else m.bits(*h)
+                        if not cells:
+                            continue
+                        rc = {c for c in rel(cells, lab_) if c[0] in fr_ and -69 <= c[1] <= 3}
+                        if kc[h] is None and r0 and any(min(abs(c[1] - r) for r in r0) <= 3 for c in rc):
+                            bad = True
+                            break
+                        area -= rc
+                    if bad:
+                        break
+                    code |= {(lab_, c) for c in area if r0 and min(abs(c[1] - r) for r in r0) <= 3}
+                if bad:
+                    stats["corners: an unknown hop near"] += 1
+                    continue
+                if not code:
+                    stats["corners: nothing left"] += 1
+                    continue
+                outc[f"{h0[0]}->{h0[1]}"].append([sorted([list(lab_), list(c)] for lab_, c in code), name])
+                stats["corners: peeled"] += 1
+    return out, stats, outd, outc
 
 
 def main() -> int:
@@ -248,14 +296,30 @@ def main() -> int:
     res, st = collections.defaultdict(list), collections.Counter()
     with cf.ProcessPoolExecutor(jobs) as ex:
         resd = collections.defaultdict(list)
-        for part, s, partd in ex.map(work, chunks):
+        resc = collections.defaultdict(list)
+        for part, s, partd, partc in ex.map(work, chunks):
+            for k, v in partc.items():
+                resc[k] += v
             for k, v in part.items():
                 res[k] += v
             for k, v in partd.items():
                 resd[k] += v
             st.update(s)
     if DRIVERS:
-        json.dump(resd, open(os.path.join(OUT, "peeled_drv.json"), "w"), separators=(",", ":"))
+        pd = os.path.join(OUT, "peeled_drv.json")        # accumulate over passes, as peeled.json
+        oldd = json.load(open(pd)) if os.path.exists(pd) and "--fresh" not in a else {}
+        for k, v in resd.items():
+            seen = {b for _c, b in oldd.get(k, [])}
+            oldd.setdefault(k, []).extend(x for x in v if x[1] not in seen)
+        resd = oldd
+        json.dump(resd, open(pd, "w"), separators=(",", ":"))
+        pc = os.path.join(OUT, "peeled_corner.json")
+        oldc = json.load(open(pc)) if os.path.exists(pc) and "--fresh" not in a else {}
+        for k, v in resc.items():
+            seen = {b for _c, b in oldc.get(k, [])}
+            oldc.setdefault(k, []).extend(x for x in v if x[1] not in seen)
+        json.dump(oldc, open(pc, "w"), separators=(",", ":"))
+        print(f"{len(oldc)} corners peeled -> out/peeled_corner.json")
         print(f"{len(resd)} drivers peeled -> out/peeled_drv.json")
     pp = os.path.join(OUT, "peeled.json")                # accumulate over passes (a build peels the same each time)
     old = json.load(open(pp)) if os.path.exists(pp) and "--fresh" not in a else {}

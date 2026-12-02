@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-02 18:15. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-02 18:51. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -25,9 +25,9 @@ Updated 2026-12-02 18:15. History and reasoning: RESEARCH_LOG.md.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
-- **Running now:** the peeling decoder (mapping/peel.py): codes read from Quartus's corpus builds where every other
-  hop in a LAB is already known; validated leave-one-out; class table 2,895 -> 3,195 in an hour. Next: peel drivers.
-  The 5950X runs r3-010 (line selects that will anchor neighbour links).
+- **Running now:** the 5950X (fully, at most 16 parallel builds) makes 8,000 new corpus builds in the examples'
+  region and peels them (r3-011); results merge here. The peeling decoder now covers line selects, drivers and
+  corners (class tables 3,269 / 275 / 1,738 codes).
 - **Second machine:** a Claude Code worker session on the 5950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`). About 9 h of measurement there overnight; it went down abruptly at ~01:55 (no error logged;
   power or PSU), nothing lost; heavy jobs now use at most 16 parallel fits.
@@ -74,7 +74,7 @@ Done when all of these hold with frozen tables:
 | # | Criterion | Today |
 |---|---|---|
 | C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | `certify.py --strict` built on the class tables; examples: 25-41 hops rule-backed, 1-12 measured, 11-84 not yet measured (kinds not measured yet: neighbour links, corners; drivers thin) |
-| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | line selects: 3,195 codes accepted per class (all 32 classes + special columns measured); drivers: 114 per class; neighbour links measured, none accepted yet (no background reference); corners: mode written, low yield |
+| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | line selects: 3,269 codes accepted per class; drivers: 275; corners: 1,738 (all from the peeling decoder plus probes); neighbour links: measured, none accepted yet |
 | C3 | **Assumptions tested:** composition (designs combining many measured switches at once) exact against Quartus in every case of a test set | not started |
 | C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | strict: none certified yet; soft grade: 1 false in about 190 (none since the legality check) |
 | C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | not built |

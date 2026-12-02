@@ -56,6 +56,17 @@ many = [v for v in codes.values() if len(v) > 1]
 print('driver codes measured more than once (same key and class):', len(many), 'identical:', sum(all(x == v[0] for x in v) for v in many))
 for x in ex: print(' ', x)
 
+# peeled driver codes (mapping/peel.py --drivers: read from Quartus's corpus builds) are measurements too
+import os as _os
+if _os.path.exists('out/peeled_drv.json'):
+    import muxanalyse as MA
+    for h, ms_ in json.load(open('out/peeled_drv.json')).items():
+        u_, v_ = h.split('->')
+        sx_, sy_ = int(u_.split('_X')[1].split('_')[0]), int(u_.split('_Y')[1].split('_')[0])
+        dk_ = (f"{int(u_.rsplit('_I', 1)[1])}|{v_.split('_X')[0]}|{int(v_.rsplit('_I', 1)[1])}|"
+               f"{int(v_.split('_X')[1].split('_')[0]) - sx_}|{int(v_.split('_Y')[1].split('_')[0]) - sy_}|{MA.pclass(sx_, sy_)}")
+        for code_, _b in ms_:
+            bycls[dk_].append((tuple(sorted(map(tuple, code_))), (sx_, sy_)))
 # the driver class table (goal C): a code identical at >= 3 source positions of the class, every other measurement of
 # the key a superset (a stray pair)
 acc, rej = {}, collections.Counter()

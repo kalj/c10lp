@@ -2284,3 +2284,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   acceptance as clean measurements: **class table 2,895 -> 3,195**. Neighbour links peel (40 hops), none at 3
   positions yet. Examples' strict coverage barely moved: their missing hops are mostly drivers, neighbour links and
   corners. Next: peel drivers.
+- 18:51 Peeling extended: **drivers** (peel.py --drivers: per source LAB's driver area, one unknown driver;
+  7,158 measurements from the corpus; driver class table 114 -> 275) and **corners** (the turn's candidate driver
+  windows from corner.py; 26,980 measurements; 811 of 813 checked equal the model's code, 2 the model's plus one
+  stray cell; mapping/cornanalyse.py: **corner class table 1,738 codes**). certify --strict uses all three class
+  tables. Examples still mostly unmeasured: their particular keys aren't at 3 positions yet (corners: 7 accepted, 12
+  peeled at the hop but short of positions, 27 not peeled, 5 bottom-edge turns without a window). Worker: r3-011,
+  8,000 new corpus builds in the examples' region, peeled there.
