@@ -62,8 +62,10 @@ A certified file is correct by construction. Every bit it sets comes from one of
 
 No bit rests on a pattern learnt from random designs and extrapolated to a new position. Strict mode builds
 nextpnr's database from measured switches only, so every route it finds is certifiable; a design that needs anything
-else is refused. What remains are three stated, tested assumptions: all positions of a class behave alike (every new
-measurement must match its class's code), separate muxes' settings are independent (SRAM configuration), and
+else is refused. What remains are three stated, tested assumptions: all positions of a class have the same codes
+(every new measurement must match its class's code; **but legality is not per class**: a switch can exist at one
+position of a class and not at another, found 2026-12-02, so whether a switch exists is checked per position),
+separate muxes' settings are independent (SRAM configuration), and
 Quartus's forced build is the reference.
 
 Done when all of these hold with frozen tables:
