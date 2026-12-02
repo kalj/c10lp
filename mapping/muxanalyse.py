@@ -173,6 +173,13 @@ def main() -> int:
     for x in ex:
         print("  ", x)
     json.dump(codes, open(os.path.join(OUT, "muxcodes.json"), "w"), separators=(",", ":"))
+    # peeled codes (mapping/peel.py: read from Quartus's corpus builds, every other hop in the LAB's area known) are
+    # clean measurements at their positions; the LE frames are left out by geometry and corpus LABs use their LEs in
+    # many ways, so they count for the both-slots condition ("p")
+    pp_ = os.path.join(OUT, "peeled.json")
+    for h, ms in (json.load(open(pp_)).items() if os.path.exists(pp_) else []):
+        for code, _b in ms:
+            absm[h].append((sorted(map(list, code)), None, True, "p"))
     # the strict table: a code accepted at this very position when two measurements in different bases agree, at
     # least one of them with an empty background (nothing subtracted: no cell can be missing), the other ruling out a
     # stray extra pair (it never repeats); every other measurement must be a superset
@@ -214,7 +221,8 @@ def main() -> int:
         for c, _n in collections.Counter(c for c, _h, _cl, _d in ms).most_common():
             pos = {h for c2, h, _cl, _d in ms if c2 == c}
             if (len(pos) >= 3 and any(cl for c2, _h, cl, _d in ms if c2 == c)
-                    and len({d_ for c2, _h, _cl, d_ in ms if c2 == c}) >= 2          # both LE slots (see above)
+                    and (len({d_ for c2, _h, _cl, d_ in ms if c2 == c}) >= 2          # both LE slots (see above),
+                         or "p" in {d_ for c2, _h, _cl, d_ in ms if c2 == c})       # or peeled
                     and all(set(c) <= set(c2) for c2, _h, _cl, _d in ms)):
                 ok = (c, sorted(pos))
                 break

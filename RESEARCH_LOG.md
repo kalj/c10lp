@@ -2275,3 +2275,12 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   link): empty backgrounds 68% (was ~50%); the rest is a constant pair (13, 2) / (15, 2), the direct link's own
   cells in the LAB it leaves. Neighbour-anchor keys: 1 of 384 accepted after sets 1-3 here. The targeted key-by-key
   approach is slow (9 of the examples' 40 missing line-select keys accepted after r3-008 / r3-009).
+- 18:15 **Peeling decoder (mapping/peel.py)**: codes read from Quartus's 12,611 corpus builds (routes known),
+  per LAB select area: every other hop known (class codes, driver class codes, die-wide rules), several unknown
+  selects attributed by line row band when 5+ rows apart, unknown drivers located by the model only (values stay
+  measured). Leave-one / two-out validation: 132 equal, 1 different (then 426 / 30 with neighbour links included:
+  every difference a superset, the same extra pair at several positions: a connection with two encodings, Quartus
+  choosing by context; the accepted code is Quartus's own forced encoding, so valid). Peeled codes join the class
+  acceptance as clean measurements: **class table 2,895 -> 3,195**. Neighbour links peel (40 hops), none at 3
+  positions yet. Examples' strict coverage barely moved: their missing hops are mostly drivers, neighbour links and
+  corners. Next: peel drivers.
