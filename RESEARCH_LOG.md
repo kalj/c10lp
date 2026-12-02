@@ -2209,3 +2209,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   strays, and R4 I20 -> line 31 with two codes at the same positions with both slots (two switches for the same
   connection?), not accepted. muxenum.py now writes atomically (the analysis read it mid-write); queued r3-003
   (drivers, own probe layout: sources far from targets) and r3-004 (special columns X12 / X14 / X29).
+- 02:59 Overnight results. Worker: r3-002 (10 sets, 16:52-23:27; one corrupt Quartus file ended a round:
+  enumerator hardened), r3-003 drivers (208 bases, 1,734 probes, 972 honoured), r3-004 special columns X12 / X14 /
+  X29 (5 sets, to 01:54); r3-005 (two more rounds on r3-002's sets) running until 07:30. Local: special columns
+  X2 / X17 / X19 (5 sets, to 02:57), two more rounds running. **Class table: 1,966 switch codes accepted for their
+  class** (LAB-line selects); 14 real disagreements (the label "disagreement" had also counted 319 codes without a
+  subtraction-free measurement yet, mostly X12 / X29, and strays). **Drivers** with the isolated-source layout:
+  1,307 measured codes equal the model's, 29 the model's plus extras, 2 differ; repeats 189 / 212; driver class
+  table (mapping/drvanalyse.py -> out/measured_drv_class.json): 69 codes at >= 3 positions.

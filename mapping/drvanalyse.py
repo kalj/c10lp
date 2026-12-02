@@ -13,7 +13,7 @@ def le_zone(t, n):
     return min(rows) - (2 if (n // 2) % 2 else 0), max(rows)
 r = {}
 for f in ['out/muxenum.json'] + glob.glob('out/muxenum_*.json'): r.update(json.load(open(f)))
-res = collections.Counter(); ex = []; codes = collections.defaultdict(list)
+res = collections.Counter(); ex = []; codes = collections.defaultdict(list); bycls = collections.defaultdict(list)
 for e in r.values():
     nsrc = collections.Counter((en[0], en[1]) for en in e.get('entries', []))
     for en in e.get('entries', []):
@@ -46,8 +46,29 @@ for e in r.values():
             k = 'no model code' if pred is None else 'exactly the model' if pred == code else 'model within measured' if pred <= code else 'differs'
             res[k] += 1
             codes[(h[0].split('_X')[0], h[1].split('_X')[0], int(h[0].rsplit('_I',1)[1]), int(h[1].rsplit('_I',1)[1]), int(h[1].split('_X')[1].split('_')[0]) - sx, int(h[1].split('_Y')[1].split('_')[0]) - sy, sx % 8, (sx + sy) % 4)].append(code)
+            import muxanalyse as MA
+            dk = (f"{int(h[0].rsplit('_I', 1)[1])}|{h[1].split('_X')[0]}|{int(h[1].rsplit('_I', 1)[1])}|"
+                  f"{int(h[1].split('_X')[1].split('_')[0]) - sx}|{int(h[1].split('_Y')[1].split('_')[0]) - sy}|{MA.pclass(sx, sy)}")
+            bycls[dk].append((tuple(sorted(code)), (sx, sy)))
             if k in ('differs', 'model within measured') and len(ex) < 6: ex.append((h, m.why.get(h), sorted(code - pred), 'missing', sorted(pred - code)))
 print(dict(res))
 many = [v for v in codes.values() if len(v) > 1]
 print('driver codes measured more than once (same key and class):', len(many), 'identical:', sum(all(x == v[0] for x in v) for v in many))
 for x in ex: print(' ', x)
+
+# the driver class table (goal C): a code identical at >= 3 source positions of the class, every other measurement of
+# the key a superset (a stray pair)
+acc, rej = {}, collections.Counter()
+for k, ms in bycls.items():
+    ok = None
+    for c, _n in collections.Counter(c for c, _p in ms).most_common():
+        pos = {p_ for c2, p_ in ms if c2 == c}
+        if len(pos) >= 3 and all(set(c) <= set(c2) for c2, _p in ms):
+            ok = (c, sorted(pos))
+            break
+    if ok:
+        acc[k] = {"code": [list(x) for x in ok[0]], "positions": ok[1]}
+    else:
+        rej["fewer than 3 positions" if len({p_ for _c, p_ in ms}) < 3 else "disagreement"] += 1
+json.dump(acc, open('out/measured_drv_class.json', 'w'), separators=(',', ':'))
+print(f"driver class table: {len(acc)} codes accepted, not yet: {dict(rej)} -> out/measured_drv_class.json")
