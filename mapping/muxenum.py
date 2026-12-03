@@ -682,7 +682,8 @@ def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
     res = json.load(open(RES)) if os.path.exists(RES) else {}
-    done = {k for e in res.values() for k, v in e.get("probes", {}).items() if v.get("honoured")}
+    # (per target LE slot: a hop measured with N0 only is measured again with N14)
+    done = {(k, e.get("dslot", 0)) for e in res.values() for k, v in e.get("probes", {}).items() if v.get("honoured")}
     # MUXENUM_NB_COMBOS (a JSON file {class: [[side, slot], ...]}): only the source sides / LE slots from which an
     # accepted line select of the target's class is reachable (the anchor fit, below: an exact background; neighbour
     # sources reach only 1-2 lines of the target, so without it no probe has a reference). The same per class.
@@ -701,11 +702,16 @@ def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                 ent.append((sx, ty, slot, tx, ty, slot))
         if ent:
             bases.append(ent)
+    # the target LE slot (N0 / N14) by source slot; with anchored combos only (few source slots per class) each base
+    # twice, once per target slot, so a key is measured with both (the both-slots condition of muxanalyse.py)
+    bases = [(ent, 14 * ((ent[0][2] // 2) % 2)) for ent in bases]
+    if combos is not None:
+        bases = [(ent, ds) for ent, ds0 in bases for ds in (ds0, 14 - ds0)]
     bases = bases[:maxbases]
     print(f"{len(bases)} neighbour bases", flush=True)
 
-    def work(ent):
-        dslot = 14 * (bases.index(ent) % 2 if False else (ent[0][2] // 2) % 2)
+    def work(b_):
+        ent, dslot = b_
         spec = "-".join(f"{sx}_{sy}_{n}_{tx}_{ty}" for sx, sy, n, tx, ty, _b in ent)
         job = xdev.Job("c10_016", f"mprobe:{spec}:{dslot}", (tree[0], tree[1], 0), "vidor")
         try:
@@ -758,7 +764,7 @@ def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                 buf = f"LE_BUFFER_X{en[0]}_Y{en[1]}_N0_I{bi}"
                 for ln in range(38):
                     L = f"LOCAL_INTERCONNECT_X{en[3]}_Y{en[4]}_N0_I{ln}"
-                    if f"{buf}->{L}" not in done and legal_here(lg, buf, L):
+                    if (f"{buf}->{L}", dslot) not in done and legal_here(lg, buf, L):
                         lst.append((f"{buf}->{L}", [buf, L]))
             opts[en] = lst
         for k in range(max((len(v) for v in opts.values()), default=0)):
