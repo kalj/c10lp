@@ -460,7 +460,7 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     import concurrent.futures as cf
     t0 = time.time()
     with cf.ThreadPoolExecutor(workers) as ex:
-        for name, rec in ex.map(work, bases):
+        for name, rec in ex.map(staggered(work, workers), bases):
             res[name] = rec
             save(res)
             pr_ = rec.get("probes", {})
@@ -663,13 +663,30 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     import concurrent.futures as cf
     t0 = time.time()
     with cf.ThreadPoolExecutor(workers) as ex:
-        for name, rec in ex.map(work, bases):
+        for name, rec in ex.map(staggered(work, workers), bases):
             res[name] = rec
             save(res)
             pr_ = rec.get("probes", {})
             print(f"{name[:60]}: {len(pr_)} probes, {sum(v['honoured'] for v in pr_.values())} honoured, "
                   f"{time.time() - t0:.0f} s", flush=True)
     return 0
+
+
+def staggered(fn, workers: int):
+    """fn for a thread pool whose first `workers` calls start MUXENUM_STAGGER seconds apart (default 0): a run's
+    Quartus fits otherwise all start at once (the second machine reset twice ~15 s after such a load step)."""
+    import threading
+    gap = float(os.environ.get("MUXENUM_STAGGER", "0"))
+    lock, n = threading.Lock(), [0]
+
+    def wrap(x):
+        with lock:
+            k = n[0]
+            n[0] += 1
+        if gap and k < workers:
+            time.sleep(k * gap)
+        return fn(x)
+    return wrap
 
 
 def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
@@ -782,7 +799,7 @@ def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     import concurrent.futures as cf
     t0 = time.time()
     with cf.ThreadPoolExecutor(workers) as ex:
-        for name, rec in ex.map(work, bases):
+        for name, rec in ex.map(staggered(work, workers), bases):
             res[name] = rec
             save(res)
             pr_ = rec.get("probes", {})
@@ -892,7 +909,7 @@ def run_corner(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     import concurrent.futures as cf
     t0 = time.time()
     with cf.ThreadPoolExecutor(workers) as ex:
-        for name, rec in ex.map(work, bases):
+        for name, rec in ex.map(staggered(work, workers), bases):
             res[name] = rec
             save(res)
             pr_ = rec.get("probes", {})
