@@ -2309,3 +2309,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (an accepted driver of the same entry and base: its background exactly; shared cells stay in the code), and the
   targeted planner picks the target first, then anchors / distant drivers that route to it. Table 292 -> 299 (every
   earlier entry unchanged); the examples' 39 driver keys: 5 in so far, round 4 running.
+- 2026-12-03 10:02 **Driver reference distance 5 -> 3 rows: driver class table 303 -> 1,461.** Checked
+  before adopting: all 303 earlier entries reproduced exactly; of 1,154 new entries 1,142 equal the switch model's
+  code, 12 contain it, none misses a model cell. At 1 row also clean (1,512); at 0 rows a code came out empty
+  (5|R4|22|-4|0|x6y2), the failure mode the distance guards against. Also: the base's own route as a sample.

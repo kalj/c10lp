@@ -607,7 +607,7 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
                                          f"{MA.pclass(sx, sy)}")
                     for b_, w in sorted(ref_src[(sx, sy)], key=lambda r_: dk_(*r_) not in DRV_ACC):
                         if b_ - b_ % 2 == bi and (dk_(b_, w) in DRV_ACC or all(
-                                min(abs(a - c) for a in rows(b_, w) for c in r_) >= 5 for r_ in rw)) \
+                                min(abs(a - c) for a in rows(b_, w) for c in r_) >= 3 for r_ in rw)) \
                                 and route_from(m, lg, w, (tx, ty), (sx, sy)):
                             sel.append((b_, w))
                             if len(sel) - len(rw) == 2:

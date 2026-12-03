@@ -49,8 +49,10 @@ for e in r.values():
             return {i + lutpos.PLANE_START[p] - l0 for f, i, p in b_} if b_ else set()
         for h, s in smp:
             rh = rows(h)
+            # a reference first hop 3+ model rows away (was 5: checked 2026-12-03, every earlier entry reproduced
+            # and none of 1,154 new entries misses a model cell; at 0 rows a code came out empty)
             others = [s2 for h2, s2 in smp if h2[1] != h[1] and rh and rows(h2)
-                      and min(abs(a - b_) for a in rh for b_ in rows(h2)) >= 5]
+                      and min(abs(a - b_) for a in rh for b_ in rows(h2)) >= 3]
             if others:
                 code = s - frozenset.intersection(s, *others)
             else:
