@@ -2358,3 +2358,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   in a regular class is that code or a superset. 533 keys; all 2,122 per-class entries in regular classes equal their
   pooled code; 458 keys backed by 6+ classes. Watched: a pooled key later contradicted is dropped and logged in
   out/corner_pooled_broken.json ("RULE BROKEN" in the output). Reversible: certify.Strict reads the file separately.
+- 2026-12-03 18:55 **After pooling corners:** 400 sampled core connections 28.5% strictly routable (was 10.5%), 43.5% need 1 more switch, 20% 2; missing by kind: drivers 141, line selects 158, turns 98 (was 279), neighbour links 9. Examples' hops 74% certifiable (was 66%). pins / lock / cnt_clr still don't route strictly.

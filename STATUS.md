@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-03 16:18. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-03 18:55. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -73,8 +73,8 @@ Done when all of these hold with frozen tables:
 
 | # | Criterion | Today |
 |---|---|---|
-| C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | examples (pins, lock, three counters): 236 of 359 hops (66%) certifiable from rule or class table, up from about 60%; none of the five fully certified yet |
-| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | line selects: 3,370 codes accepted per class; drivers: 1,772; corners: 2,809; neighbour links: 76 (5 more held out: they disagree with the switch model); strict mode: 0 designs route yet; 400 sampled core connections: 10.5% strictly routable, 70% need 1-2 more switches |
+| C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | examples (pins, lock, three counters): 266 of 359 hops (74%) certifiable from rule or class table, up from about 60%; none of the five fully certified yet |
+| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | line selects: 3,370 codes accepted per class; drivers: 1,772; corners: 2,809; neighbour links: 76 (5 more held out: they disagree with the switch model); corners pooled over the regular classes (2026-12-03, docs/DECISIONS.md): 533 keys; strict mode: 0 designs route yet; 400 sampled core connections: 28.5% strictly routable (10.5% before pooling), 64% need 1-2 more switches |
 | C3 | **Assumptions tested:** composition (designs combining many measured switches at once) exact against Quartus in every case of a test set | not started |
 | C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | strict: none certified yet; soft grade: 1 false in about 190 (none since the legality check) |
 | C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | not built |
