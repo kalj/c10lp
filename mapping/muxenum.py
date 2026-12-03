@@ -575,13 +575,19 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
             bis = sorted({bi - bi % 2 for bi, _w in opts})  # LE slots (buffer pairs 2n, 2n + 1)
             if k < len(bis):
                 bi = bis[k]
-                # a target 4+ columns away, same row band, not near any source or other target
-                cands = [t for t in labs if abs(t[0] - sx) >= 4 and abs(t[1] - sy) <= 3
-                         and all(abs(t[0] - s2[0]) >= 3 or abs(t[1] - s2[1]) >= 4 for s2 in sources)
-                         and all(abs(t[0] - e2[3]) >= 2 or abs(t[1] - e2[4]) >= 2 for e2 in ent) and t != tuple(tree)]
-                if not cands:
+                # a target 4+ columns away in the same row band, or (C4 drivers) 3+ rows away near the column, not
+                # near any source or other target; of the nearest candidates the one most of this LE slot's drivers
+                # route on to (the same-row target alone left most C4 drivers without a route: 2026-12-03)
+                ok_ = lambda t: (all(abs(t[0] - s2[0]) >= 3 or abs(t[1] - s2[1]) >= 4 for s2 in sources)
+                                 and all(abs(t[0] - e2[3]) >= 2 or abs(t[1] - e2[4]) >= 2 for e2 in ent) and t != tuple(tree))
+                row = sorted((t for t in labs if abs(t[0] - sx) >= 4 and abs(t[1] - sy) <= 3 and ok_(t)),
+                             key=lambda t: (abs(t[0] - sx), abs(t[1] - sy)))[:4]
+                col = sorted((t for t in labs if abs(t[0] - sx) <= 2 and 3 <= abs(t[1] - sy) <= 6 and ok_(t)),
+                             key=lambda t: (abs(t[1] - sy), abs(t[0] - sx)))[:6]
+                if not row + col:
                     continue
-                tx, ty = min(cands, key=lambda t: (abs(t[0] - sx), abs(t[1] - sy)))
+                mine = [w for b_, w in opts if b_ - b_ % 2 == bi]
+                tx, ty = max(row + col, key=lambda t: sum(bool(route_from(m, lg, w, t, (sx, sy))) for w in mine))
                 ent.append((sx, sy, bi - bi % 2, tx, ty, bi))
         if ent:
             bases.append(ent)
