@@ -2376,3 +2376,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   ("iolib") as proven, but the library proves a path exists, not the bits of its hops. Fixed: iolib hops are checked
   like any hop; pins is now refused (17 unmeasured long-wire hops of the pin paths). Next: measured codes for the pin
   paths' hops.
+- 2026-12-03 21:33 **Long-wire hops by correlation (mapping/iomatch.py, X-Ray's segmatch).** First run: 1,270
+  hop codes, but against the cross-check corrections (hopfix.json) 4 equal, 1 different: a 14-cell code where a
+  cross-check proved 1 cell (the rest of the pin path always came along, and random negatives don't use it). The
+  uncleaned table was never committed; it was in out/ for ~20 min while a placement search ran (nothing routed).
+  Fixed as X-Ray does: negatives that route the accompanying hops but not the measured one; a hop whose companion
+  is in every positive and never seen alone gets no code. Re-check: the false certificate's hop again exactly
+  Quartus's one cell; the 14-cell hop now refused as inseparable. Full rerun under way.
