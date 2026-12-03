@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Long-wire hop codes by correlation over the corpus (goal C: the pin paths' hops), Project X-Ray's method.
+
+X-Ray's segmatch: many designs, each with known "tags" (here: the hops Quartus routed, from the build's route.json);
+a tag's bits are those set in every design that uses it and in none of the designs that don't.  Here, for a hop
+u -> v whose source is a long wire or an I/O input (IO_DATAIN, C16, R24): positives are the corpus builds that route
+it, negatives the builds that route nothing into v (another source into v would set v's shared mux cells).  Its code
+is the cells set (against the all-zero design) in every positive and in no negative, within a window around v; the
+positives are split in two halves whose codes must agree.  Absolute positions: the pin paths are fixed.
+
+  iomatch.py [--hops FILE] [--max-pos N] [--neg N] [--check U->V]
+Output: out/measured_iopath.json {"u->v": {"cells": [[frame, index, plane]], "pos": n, "neg": n}}.
+"""
+from __future__ import annotations
+
+import collections
+import glob
+import json
+import os
+import random
+import re
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+import basegen as B  # noqa: E402
+import lutpos  # noqa: E402
+
+OUT = os.path.join(HERE, "out")
+CORPUS = os.path.expanduser(os.environ.get("C10LP_CORPUS", OUT))
+NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
+SRC = ("IO_DATAIN", "C16", "R24")
+
+
+def build_hops(route: dict) -> set:
+    out = set()
+    for path in route.get("paths", {}).values():
+        nodes = [n[0] for n in path if isinstance(n, list) and n and isinstance(n[0], str)]
+        out |= set(zip(nodes, nodes[1:]))
+    return out
+
+
+class Cells:
+    """Set cells (against the all-zero design) of a build, as absolute (frame, row) pairs, row = index + plane start."""
+
+    def __init__(self):
+        self.zero = np.frombuffer(open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read(), dtype=np.uint8)
+        self.cache = {}
+
+    def __call__(self, rbfp: str) -> frozenset:
+        if rbfp not in self.cache:
+            if len(self.cache) > 2500:                   # bounded (memory: ~0.5 MB a build)
+                self.cache.pop(next(iter(self.cache)))
+            a = np.frombuffer(open(rbfp, "rb").read(), dtype=np.uint8)
+            d = a & ~self.zero
+            out = []
+            for o in np.nonzero(d)[0]:
+                if o < 32:
+                    continue
+                f, i = divmod(int(o) - 32, 255)
+                for p in range(8):
+                    if d[o] >> p & 1 and p in lutpos.PLANE_START:
+                        out.append((f, i + lutpos.PLANE_START[p]))
+            self.cache[rbfp] = frozenset(out)
+        return self.cache[rbfp]
+
+
+def window(v: str, anc: dict):
+    """(frame range, row range) around wire v's tile: LAB areas of tiles within 4 columns / rows."""
+    m = NODE.match(v)
+    x, y = int(m[2]), int(m[3])
+    near = [a for (xx, yy), a in anc.items() if abs(xx - x) <= 4 and abs(yy - y) <= 4]
+    if not near:
+        return None
+    return ((min(f for f, _l in near) - 22, max(f for f, _l in near) + 26),
+            (min(l for _f, l in near) - 90, max(l for _f, l in near) + 3))
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    maxpos = int(a[a.index("--max-pos") + 1]) if "--max-pos" in a else 40
+    nneg = int(a[a.index("--neg") + 1]) if "--neg" in a else 200
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    files = sorted(glob.glob(os.path.join(CORPUS, "*.route.json")))
+    builds = []
+    for f in files:
+        rbfp = f.replace(".route.json", ".rbf")
+        if os.path.exists(rbfp):
+            builds.append((rbfp, build_hops(json.load(open(f)))))
+    print(f"{len(builds)} corpus builds", flush=True)
+    into = collections.defaultdict(set)                  # v -> builds routing anything into it
+    users = collections.defaultdict(list)                # hop -> builds routing it
+    for i, (_r, hs) in enumerate(builds):
+        for u, v in hs:
+            into[v].add(i)
+            mu, mv = NODE.match(u), NODE.match(v)
+            # long-wire hops: from an I/O input, C16 or R24; onto a C16 / R24; into a line of the I/O row (Y0)
+            if mu and mv and (mu[1] in SRC or mv[1] in ("C16", "R24") or
+                              (mv[1] == "LOCAL_INTERCONNECT" and mv[3] == "0")):
+                users[(u, v)].append(i)
+    if "--check" in a:
+        want = [tuple(a[a.index("--check") + 1].split("->"))]
+    elif "--hops" in a:
+        want = [tuple(l.split("->")) for l in open(a[a.index("--hops") + 1]).read().split()]
+    else:
+        want = sorted(users)
+    cells = Cells()
+    rnd = random.Random(1)
+    res, st = {}, collections.Counter()
+    for n_, (u, v) in enumerate(want):
+        pos = users.get((u, v), [])
+        if len(pos) < 6:
+            st["fewer than 6 builds"] += 1
+            continue
+        w = window(v, anc)
+        if w is None:
+            st["no window"] += 1
+            continue
+        (f0, f1), (r0, r1) = w
+        inw = lambda s: frozenset(c for c in s if f0 <= c[0] <= f1 and r0 <= c[1] <= r1)
+        pos = rnd.sample(pos, min(maxpos, len(pos)))
+        neg = [i for i in rnd.sample(range(len(builds)), min(len(builds), 4 * nneg)) if i not in into[v]][:nneg]
+        bg = frozenset().union(*(inw(cells(builds[i][0])) for i in neg)) if neg else frozenset()
+        halves = [pos[0::2], pos[1::2]]
+        codes = [frozenset.intersection(*(inw(cells(builds[i][0])) for i in h)) - bg for h in halves]
+        if codes[0] != codes[1]:
+            st["halves disagree"] += 1
+            if "--check" in a:
+                print("halves:", sorted(codes[0]), sorted(codes[1]))
+            continue
+        if not codes[0]:
+            st["empty code"] += 1
+            continue
+        res[f"{u}->{v}"] = {"cells": sorted(map(list, codes[0])), "pos": len(pos), "neg": len(neg)}
+        st["accepted"] += 1
+        if "--check" in a:
+            print(f"{u}->{v}: code (frame, row) {sorted(codes[0])} from {len(pos)} builds, {len(neg)} negatives")
+        if n_ % 50 == 0:
+            print(f"  {n_}/{len(want)} {dict(st)}", flush=True)
+    if "--check" not in a:
+        json.dump(res, open(os.path.join(OUT, "measured_iopath.json"), "w"), separators=(",", ":"))
+    print(f"long-wire hops: {dict(st)} -> out/measured_iopath.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
