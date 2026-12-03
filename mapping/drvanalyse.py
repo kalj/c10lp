@@ -13,6 +13,13 @@ def le_zone(t, n):
     return min(rows) - (2 if (n // 2) % 2 else 0), max(rows)
 r = {}
 for f in ['out/muxenum.json'] + glob.glob('out/muxenum_*.json'): r.update(json.load(open(f)))
+import os as _os
+import muxanalyse as MA
+# anchors: driver codes already accepted (the previous table; run again until it stops growing)
+prev = json.load(open('out/measured_drv_class.json')) if _os.path.exists('out/measured_drv_class.json') else {}
+def dkey(h, sx, sy):
+    return (f"{int(h[0].rsplit('_I', 1)[1])}|{h[1].split('_X')[0]}|{int(h[1].rsplit('_I', 1)[1])}|"
+            f"{int(h[1].split('_X')[1].split('_')[0]) - sx}|{int(h[1].split('_Y')[1].split('_')[0]) - sy}|{MA.pclass(sx, sy)}")
 res = collections.Counter(); ex = []; codes = collections.defaultdict(list); bycls = collections.defaultdict(list)
 for e in r.values():
     nsrc = collections.Counter((en[0], en[1]) for en in e.get('entries', []))
@@ -38,17 +45,24 @@ for e in r.values():
             rh = rows(h)
             others = [s2 for h2, s2 in smp if h2[1] != h[1] and rh and rows(h2)
                       and min(abs(a - b_) for a in rh for b_ in rows(h2)) >= 5]
-            if not others:
-                res['no distant reference'] += 1; continue
-            code = s - frozenset.intersection(s, *others)
+            if others:
+                code = s - frozenset.intersection(s, *others)
+            else:
+                # a slot's drivers sit within a few rows (and a driver mux belongs to the wire, so other slots'
+                # drivers onto it share cells): then an anchor, another first hop of this entry (same base, same
+                # background) whose code is accepted: its background is its sample minus that code, exactly
+                bgs = [s2 - frozenset(map(tuple, prev[dkey(h2, sx, sy)]['code'])) for h2, s2 in smp
+                       if h2 != h and dkey(h2, sx, sy) in prev and frozenset(map(tuple, prev[dkey(h2, sx, sy)]['code'])) <= s2]
+                if not bgs:
+                    res['no distant reference'] += 1; continue
+                res['anchor reference'] += 1
+                code = s - frozenset.intersection(*bgs)
             b = m.bits(*h)
             pred = frozenset((f - f0, i + lutpos.PLANE_START[p] - l0) for f, i, p in b) if b else None
             k = 'no model code' if pred is None else 'exactly the model' if pred == code else 'model within measured' if pred <= code else 'differs'
             res[k] += 1
             codes[(h[0].split('_X')[0], h[1].split('_X')[0], int(h[0].rsplit('_I',1)[1]), int(h[1].rsplit('_I',1)[1]), int(h[1].split('_X')[1].split('_')[0]) - sx, int(h[1].split('_Y')[1].split('_')[0]) - sy, sx % 8, (sx + sy) % 4)].append(code)
-            import muxanalyse as MA
-            dk = (f"{int(h[0].rsplit('_I', 1)[1])}|{h[1].split('_X')[0]}|{int(h[1].rsplit('_I', 1)[1])}|"
-                  f"{int(h[1].split('_X')[1].split('_')[0]) - sx}|{int(h[1].split('_Y')[1].split('_')[0]) - sy}|{MA.pclass(sx, sy)}")
+            dk = dkey(h, sx, sy)
             bycls[dk].append((tuple(sorted(code)), (sx, sy)))
             if k in ('differs', 'model within measured') and len(ex) < 6: ex.append((h, m.why.get(h), sorted(code - pred), 'missing', sorted(pred - code)))
 print(dict(res))
@@ -57,9 +71,7 @@ print('driver codes measured more than once (same key and class):', len(many), '
 for x in ex: print(' ', x)
 
 # peeled driver codes (mapping/peel.py --drivers: read from Quartus's corpus builds) are measurements too
-import os as _os
 if _os.path.exists('out/peeled_drv.json'):
-    import muxanalyse as MA
     for h, ms_ in json.load(open('out/peeled_drv.json')).items():
         u_, v_ = h.split('->')
         sx_, sy_ = int(u_.split('_X')[1].split('_')[0]), int(u_.split('_Y')[1].split('_')[0])

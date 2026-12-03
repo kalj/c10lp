@@ -554,6 +554,8 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     import muxanalyse as MA
     import lutpos
     per_src, ref_src, chosen = {}, {}, {}
+    _p = os.path.join(OUT, "measured_drv_class.json")
+    DRV_ACC = json.load(open(_p)) if os.path.exists(_p) else {}
     for sx, sy in sources:
         opts, refs = [], []
         for bi in range(32):
@@ -599,9 +601,13 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
                     # LE slot in the same base whose model rows are 5+ away: up to 2 such references, routable to
                     # this target (without them most targeted measurements had none: 2026-12-03)
                     rows = lambda b_, w: {i_ + lutpos.PLANE_START[p_] for _f, i_, p_ in m.bits(f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b_}", w)}
+                    # or an anchor: a driver of the slot whose code is accepted (drvanalyse: its background exactly)
                     rw = [rows(b_, w) for b_, w in sel]
-                    for b_, w in ref_src[(sx, sy)]:
-                        if b_ - b_ % 2 == bi and all(min(abs(a - c) for a in rows(b_, w) for c in r_) >= 5 for r_ in rw) \
+                    dk_ = lambda b_, w: (f"{b_}|{parse(w)[0]}|{parse(w)[3]}|{parse(w)[1] - sx}|{parse(w)[2] - sy}|"
+                                         f"{MA.pclass(sx, sy)}")
+                    for b_, w in sorted(ref_src[(sx, sy)], key=lambda r_: dk_(*r_) not in DRV_ACC):
+                        if b_ - b_ % 2 == bi and (dk_(b_, w) in DRV_ACC or all(
+                                min(abs(a - c) for a in rows(b_, w) for c in r_) >= 5 for r_ in rw)) \
                                 and route_from(m, lg, w, (tx, ty), (sx, sy)):
                             sel.append((b_, w))
                             if len(sel) - len(rw) == 2:
