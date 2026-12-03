@@ -80,6 +80,17 @@ def window(v: str, anc: dict):
             (min(l for _f, l in near) - 90, max(l for _f, l in near) + 3))
 
 
+def local(code, anc) -> bool:
+    """A switch's cells lie together: all within one LAB's area (frames -22..+26, rows -90..+3 of its anchor; the
+    periphery frames, an I/O block's, apart).  Every strictly accepted table code is (spans <= 40 frames); a code
+    spanning several LABs holds another hop's cells (lock's regress, 2026-12-03: a line select 140 frames off at the
+    R4's far end, where Quartus always continued it)."""
+    core = [c for c in code if c[0] > PERIPH]
+    if not core:
+        return True
+    return any(all(f0 - 22 <= f <= f0 + 26 and l0 - 90 <= r <= l0 + 3 for f, r in core) for f0, l0 in anc.values())
+
+
 def window_has(h, fr, rr, anc) -> bool:
     """Whether hop h's target wire lies near the window (its cells could fall into it)."""
     m = NODE.match(h[1])
@@ -175,6 +186,9 @@ def main() -> int:
             continue
         if not codes[0]:
             st["empty code"] += 1
+            continue
+        if not local(codes[0], anc):
+            st["cells not within one LAB area (another hop's)"] += 1
             continue
         res[f"{u}->{v}"] = {"cells": sorted(map(list, codes[0])), "pos": len(pos), "neg": len(neg)}
         st["accepted"] += 1
