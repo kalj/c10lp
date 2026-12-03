@@ -2313,3 +2313,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   before adopting: all 303 earlier entries reproduced exactly; of 1,154 new entries 1,142 equal the switch model's
   code, 12 contain it, none misses a model cell. At 1 row also clean (1,512); at 0 rows a code came out empty
   (5|R4|22|-4|0|x6y2), the failure mode the distance guards against. Also: the base's own route as a sample.
+- 2026-12-03 10:14 **Strict database with 1,461 drivers: pins / lock still don't route** (lock fails on a
+  later net, n25 instead of n11). mapping/strictgap.py (0-1 search over the normal routing graph, accepted pips cost
+  0): lock's X6Y7 -> X5Y7 / X6Y7 connections need 1 unmeasured switch each (a neighbour link, a local feedback);
+  pins' X4Y7 slot 0 -> X6Y6 has no path in a 12x13 window even in the normal graph (R4 taps are sparse per
+  position), so the strict placement itself is the problem there: the normal flow places pins elsewhere and routes
+  over C16 / R24 from the pins (not in the strict database).
