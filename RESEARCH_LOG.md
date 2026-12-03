@@ -2319,3 +2319,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   pins' X4Y7 slot 0 -> X6Y6 has no path in a 12x13 window even in the normal graph (R4 taps are sparse per
   position), so the strict placement itself is the problem there: the normal flow places pins elsewhere and routes
   over C16 / R24 from the pins (not in the strict database).
+- 2026-12-03 11:39 **Neighbour links: why none were accepted.** None of the 320 neighbour records had an
+  anchor fit (the anchor code came after the worker's runs, and at that time no anchor was reachable); only 40 keys
+  were measured at all. Anchor paths now: they depend on the source side and LE slot, identically for every target
+  of a class (mapping/nbcombos.py -> out/nb_combos.json: 26 of 36 interior classes, ~5 of 32 combos each). Neighbour
+  mode now uses only anchored combos (MUXENUM_NB_COMBOS). Campaign over 91 targets running. Also: local corner batch
+  (1,500 builds): tables 3,317 / 1,631 / 2,809; peeled codes vs accepted class codes 886 equal, 6 stray, 0 conflicts.
