@@ -36,6 +36,12 @@ for e in r.values():
             if v.get('honoured') and v.get('src_cells') is not None and v.get('path') and len(v['path']) == 3 and v['path'][0].startswith(f"LE_BUFFER_X{sx}_Y{sy}_"):
                 s = frozenset(tuple(c) for c in v['src_cells'] if not -12 <= c[0] <= 12)
                 smp.append(((v['path'][0], v['path'][1]), s))
+        # the base's own route: the same design (background) with its own first hop, recorded too
+        bs = e.get('base', {}).get(f"{sx},{sy}")
+        if bs and bs.get('src_cells') is not None and len(bs.get('path', [])) == 3 and bs['path'][0].startswith(f"LE_BUFFER_X{sx}_Y{sy}_"):
+            hb = (bs['path'][0], bs['path'][1])
+            if all(h_ != hb for h_, _ in smp):
+                smp.append((hb, frozenset(tuple(c) for c in bs['src_cells'] if not -12 <= c[0] <= 12)))
         if len({h for h, _ in smp}) < 2: res['fewer than 2 first hops'] += len(smp); continue
         f0, l0 = anc[(sx, sy)]
         def rows(h):
