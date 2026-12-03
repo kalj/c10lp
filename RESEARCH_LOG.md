@@ -2301,3 +2301,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   positions. Scattered campaigns rarely complete a key. The examples' strict gaps: 37 LE -> C4, 6 LE -> R4, 30
   corners, 26 neighbour links, 36 taps; their 39 driver keys (7 classes) are now measured directly (MUXENUM_WANT
   with driver keys, 4 fresh positions per class, 28 sources).
+- 2026-12-03 09:53 **Why driver keys stall at < 3 positions.** drvanalyse needs a reference first hop of
+  the same LE slot and base 5+ rows away, but a slot's drivers sit within a few rows (X30Y11: slots 0, 2, 14 have
+  none). Cross-base references (other slots of the source) were tried and **rejected**: a driver mux belongs to the
+  wire, so other slots' drivers share its cells, and true code cells were removed (1|R4|20|-4|0|x6y3 came out empty,
+  30|R4|31|-4|0|X12y2 lost two cells at 3 positions: a false certificate in the making). Now: **anchor references**
+  (an accepted driver of the same entry and base: its background exactly; shared cells stay in the code), and the
+  targeted planner picks the target first, then anchors / distant drivers that route to it. Table 292 -> 299 (every
+  earlier entry unchanged); the examples' 39 driver keys: 5 in so far, round 4 running.
