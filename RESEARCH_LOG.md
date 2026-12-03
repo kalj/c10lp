@@ -2392,3 +2392,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   and the periphery frames as window; a wire-name pattern required _N0_ and missed the X3Y0 I/O block's inputs
   (N1, N2, N4), so pins P3 / R3 / T3 had no measured first hop. Now certifiable: input paths N3 63, P3 175, R3 83,
   T3 50; output 26. The false certificate's R24 -> R4 hop recorded in hopfix.json (cross-check evidence).
+- 2026-12-03 22:37 **First strictly certified design that survives the Quartus cross-check.** pins
+  (examples/pins.v), region X19Y13-X20Y14 (C10LP_REGIONS), strict database with only certifiable pin paths:
+  `certify.py --strict`: certified by construction; 33 hops: 12 proven rules, 14 measured here by correlation
+  (the pin paths' long-wire hops), 3 measured here (position table), 2 measured for their class, 2 pooled corners.
+  ycheck (Quartus with our placement and routing forced): 13 / 13 branches honoured, timing PASS, core bits differing
+  only the RCF-mode bit, periphery 0: **bit-identical**. RBF sha256 b1ce3c419a64c1ad. C1: first data point; C4: 1 of 1
+  strict certificates cross-checked correct since the pin path fix (the one before it was false and led to the fix).

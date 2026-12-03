@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-03 20:52. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-03 22:37. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -10,7 +10,7 @@ Updated 2026-12-03 20:52. History and reasoning: RESEARCH_LOG.md.
   2026-12-01 (Quartus is now only the optional cross-check).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **Current goal**; done when every
-  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 35% done** (R1, R2 done; R3 ~60%: measured switch
+  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 40% done** (R1, R2 done; R3 ~60%: measured switch
   tables 3,309 line selects, 1,461 drivers, 2,803 corners; R4 started: the strict database works, but no design routes
   in it yet; the examples' hops 66% certifiable, missing mostly neighbour links, C4 drivers, corners and taps).
 
@@ -74,10 +74,10 @@ Done when all of these hold with frozen tables:
 
 | # | Criterion | Today |
 |---|---|---|
-| C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | examples (pins, lock, three counters): 266 of 359 hops (74%) certifiable from rule or class table, up from about 60%; none of the five fully certified yet |
+| C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | **first strictly certified design: pins (2026-12-03)**, every hop a proven rule or measured (14 pin path hops by correlation, X-Ray's method); examples' hops otherwise 74% certifiable; lock / counters not yet |
 | C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | line selects: 3,370 codes accepted per class; drivers: 1,772; corners: 2,809; neighbour links: 76 (5 more held out: they disagree with the switch model); corners pooled over the regular classes (2026-12-03, docs/DECISIONS.md): 533 keys; strict mode: 0 designs route yet; 400 sampled core connections: 28.5% strictly routable (10.5% before pooling), 64% need 1-2 more switches |
 | C3 | **Assumptions tested:** composition (designs combining many measured switches at once) exact against Quartus in every case of a test set | not started |
-| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | strict: none certified yet; soft grade: 1 false in about 190 (none since the legality check) |
+| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | strict: 2 certificates cross-checked: the first false (pin path hops had been counted as proven; fixed), the second (pins) bit-identical to Quartus; soft grade: 1 false in about 190 |
 | C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | not built |
 | C6 | **Silicon:** at least 5 new strict-certified designs, never cross-checked, pass on the board | 0 |
 | C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical (also on the 7950X: same chip database and tables fingerprint); regress 7/7 |
@@ -89,7 +89,7 @@ Done when all of these hold with frozen tables:
 | R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: latest fresh runs small 57/60, bigger 27/40 certified, all exact; about 190 soft certificates, 1 false (rd1824, before the legality check) |
 | R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | done 2026-12-01 (LAB-line selects): 99% of checkable measured codes equal the model's, repeats identical; pitfalls designed out (shared mux cells, stray pairs, the target LE's own cells: codes must hold with both LE slots N0 / N14, contamination between probes); drivers with their own layout (isolated sources): 1,307 codes equal the model's |
 | R3 | **Measured classes:** LAB-line selects for every position class (3 positions each), then drivers, corners, continuations; class table and `certify.py --strict` on it | under way (~60%): class tables 3,309 line selects, 1,461 drivers, 2,803 corners (peeling decoder + probes, ~45,000 forced fits and ~33,000 corpus builds). Driver keys were stuck below 3 positions for want of references (a slot's drivers sit within a few rows): anchors, the base route and a 3-row distance fixed that (cross-base references rejected: they removed true cells). Open: neighbour links (anchors next), corners for specific gaps |
-| R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | started 2026-12-02 (~15%): strict database and `make design STRICT=1` work; nothing routes yet. Tools: strictgap.py (fewest missing switches per connection), strictgap_sample.py (which switches open most routes: a long tail of ~615 class keys). Compact placement (C10LP_REGIONS, LE13 / LE15 left out: no local feedback in hardware, per the corpus) is the most promising route for small designs; lock in two LABs still too tight (output LE almost always LE15, pin-fed cells, LAB-control rules) |
+| R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | started 2026-12-02 (~30%): **pins routes and certifies strictly and matches Quartus bit for bit** (region X19Y13-X20Y14). Pin paths measured by correlation (1,208 long-wire codes); strict database offers only certifiable pin paths; LE13 / LE15 left out (no local feedback); placement search (strictsearch.py) for lock / counters running (worker r3-020, cnt_sclr here); next obstacle there: enable / control signals inside a LAB |
 | R5 | **Decoder and equivalence:** decoder with unknown-bit report; decompile to a netlist and prove it equivalent to Yosys's (C5) | started 2026-12-03 (~5%): flow/decode.py step 1, line selects from the bitstream alone; exact where the tables are complete; 194 false decodes on Quartus builds where the real source isn't tabled (so the decoder must know every switch kind before its unknown-bit report is meaningful) |
 | R6 | **Composition and validation:** C3 test set; 300 strict-certified fresh designs cross-checked (C4) | |
 | R7 | **Wider coverage:** the region extended for bigger designs; M9K and multiplier ports, pin paths, clock measured (C2 complete) | |
