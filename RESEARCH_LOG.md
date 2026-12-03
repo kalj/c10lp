@@ -2359,3 +2359,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   pooled code; 458 keys backed by 6+ classes. Watched: a pooled key later contradicted is dropped and logged in
   out/corner_pooled_broken.json ("RULE BROKEN" in the output). Reversible: certify.Strict reads the file separately.
 - 2026-12-03 18:55 **After pooling corners:** 400 sampled core connections 28.5% strictly routable (was 10.5%), 43.5% need 1 more switch, 20% 2; missing by kind: drivers 141, line selects 158, turns 98 (was 279), neighbour links 9. Examples' hops 74% certifiable (was 66%). pins / lock / cnt_clr still don't route strictly.
+- 2026-12-03 19:25 **R5 started: flow/decode.py, step 1 (LAB-line selects from the bitstream alone).** On
+  300 corpus builds: 586 decoded selects Quartus routed, **194 decoded that it did not** (its real source wasn't in
+  the tables, and that source's cells contained a tabled code of the same line); 2,958 routed selects not in the
+  class tables (local feedback etc. are rules, not table entries). In the 4 LABs whose every routed select is
+  tabled, decoding was exact. Lessons: (1) decoding Quartus's files needs complete tables per area, as X-Ray /
+  Trellis have per tile type; (2) for our own strict files (every bit from a table code) the risk is only tabled codes
+  confusable with each other; (3) the unknown-bit report needs every switch kind the assembler sets (rules, drivers,
+  corners and LE cells share the select area). Next: rule codes, drivers, corners, then nets and equivalence.
