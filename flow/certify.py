@@ -239,6 +239,10 @@ class Strict:
             return json.load(open(p)) if os.path.exists(p) else {}
         self.meas, self.cls, self.dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
         self.ccls = load("measured_corner_class.json")
+        # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
+        # the switch model, until checked directly)
+        for k in load("measured_class_hold.json"):
+            self.cls.pop(k, None)
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
 
     def rel(self, cells, lab):
