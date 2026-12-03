@@ -551,6 +551,7 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
         if a and b and not e["bad"] and a[0] == "LE_BUFFER" and b[0] in ("R4", "C4"):
             drv[a[3]].add((b[0], b[3], b[1] - a[1], b[2] - a[2]))
     sources = [t for t in sources if tuple(t) in anc]   # LABs only (the grid has holes: X1-X9, Y15-Y19)
+    import muxanalyse as MA
     per_src = {}
     for sx, sy in sources:
         opts = []
@@ -558,6 +559,10 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
             buf = f"LE_BUFFER_X{sx}_Y{sy}_N0_I{bi}"
             for k, i, dx, dy in sorted(drv[bi]):
                 w = f"{k}_X{sx + dx}_Y{sy + dy}_N0_I{i}"
+                # MUXENUM_WANT with driver keys ("buf|kind|idx|dx|dy|class", e.g. a design's unmeasured drivers):
+                # only those
+                if WANT and f"{bi}|{k}|{i}|{dx}|{dy}|{MA.pclass(sx, sy)}" not in WANT:
+                    continue
                 if legal_here(lg, buf, w) and m.bits(buf, w) and f"{buf}->{w}" not in {d.split("|")[0] for d in done}:
                     opts.append((bi, w))
         per_src[(sx, sy)] = opts
@@ -851,9 +856,10 @@ def run_corner(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     return 0
 
 
-def driver_groups(want: int = 3, per: int = 8, seed: int = 7) -> list:
-    """Driver campaign sources: for every position class, `want` source LABs, in groups of `per` that are 4+ columns or
-    4+ rows apart (each source's driver area reaches the two LABs below), with a tree LAB far from all of them."""
+def driver_groups(want: int = 3, per: int = 8, seed: int = 7, classes=None) -> list:
+    """Driver campaign sources: for every position class (or those in `classes`), `want` source LABs, in groups of
+    `per` that are 4+ columns or 4+ rows apart (each source's driver area reaches the two LABs below), with a tree LAB
+    far from all of them."""
     import muxanalyse as MA
     anc = {(x, y) for (x, y), _f, _l in B.labs()}
     pool = collections.defaultdict(list)
@@ -864,6 +870,8 @@ def driver_groups(want: int = 3, per: int = 8, seed: int = 7) -> list:
     rnd = random.Random(seed)
     picks = []
     for c in sorted(pool):
+        if classes is not None and c not in classes:
+            continue
         rnd.shuffle(pool[c])
         picks += pool[c][:want]
     groups = []
