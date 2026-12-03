@@ -79,6 +79,15 @@ def window(v: str, anc: dict):
             (min(l for _f, l in near) - 90, max(l for _f, l in near) + 3))
 
 
+def window_has(h, fr, rr, anc) -> bool:
+    """Whether hop h's target wire lies near the window (its cells could fall into it)."""
+    m = NODE.match(h[1])
+    if not m:
+        return False
+    w = window(h[1], anc)
+    return w is not None and not (w[0][1] < fr[0] or w[0][0] > fr[1] or w[1][1] < rr[0] or w[1][0] > rr[1])
+
+
 def main() -> int:
     a = sys.argv[1:]
     maxpos = int(a[a.index("--max-pos") + 1]) if "--max-pos" in a else 40
@@ -93,9 +102,11 @@ def main() -> int:
     print(f"{len(builds)} corpus builds", flush=True)
     into = collections.defaultdict(set)                  # v -> builds routing anything into it
     users = collections.defaultdict(list)                # hop -> builds routing it
+    every = collections.defaultdict(list)                # any hop -> builds routing it (targeted negatives)
     for i, (_r, hs) in enumerate(builds):
         for u, v in hs:
             into[v].add(i)
+            every[(u, v)].append(i)
             mu, mv = NODE.match(u), NODE.match(v)
             # long-wire hops: from an I/O input, C16 or R24; onto a C16 / R24; into a line of the I/O row (Y0)
             if mu and mv and (mu[1] in SRC or mv[1] in ("C16", "R24") or
@@ -122,7 +133,32 @@ def main() -> int:
         (f0, f1), (r0, r1) = w
         inw = lambda s: frozenset(c for c in s if f0 <= c[0] <= f1 and r0 <= c[1] <= r1)
         pos = rnd.sample(pos, min(maxpos, len(pos)))
-        neg = [i for i in rnd.sample(range(len(builds)), min(len(builds), 4 * nneg)) if i not in into[v]][:nneg]
+        # negatives that discriminate: builds routing a hop that often accompanies this one (the rest of a pin path)
+        # but nothing into v, so cells of companions can't pass as this hop's (X-Ray's segmatch needs the same);
+        # a companion never seen without this hop can't be separated: then no code
+        # (not the hops out of v: they can't occur without v driven; the intersection over the positives removes
+        # their cells where the continuations vary)
+        cooc = collections.Counter(h for i in pos for h in builds[i][1] if h[1] != v and h[0] != v)
+        neg, insep = [], False
+        for h2, k2 in cooc.most_common():
+            if k2 < 0.3 * len(pos):
+                break
+            if not window_has(h2, (f0, f1), (r0, r1), anc):
+                continue
+            alt = [i for i in every[h2] if i not in into[v]]
+            if not alt:
+                if k2 < len(pos):
+                    continue                     # absent from some positives: the intersection removes its cells
+                insep = True
+                if "--check" in sys.argv:
+                    print("inseparable from", h2, f"({k2} of {len(pos)} positives)")
+                break
+            neg += rnd.sample(alt, min(20, len(alt)))
+        if insep:
+            st["a companion hop never seen without it"] += 1
+            continue
+        neg = list(dict.fromkeys(neg))[:nneg] + [i for i in rnd.sample(range(len(builds)), min(len(builds), 400))
+                                                 if i not in into[v]][:100]
         bg = frozenset().union(*(inw(cells(builds[i][0])) for i in neg)) if neg else frozenset()
         halves = [pos[0::2], pos[1::2]]
         codes = [frozenset.intersection(*(inw(cells(builds[i][0])) for i in h)) - bg for h in halves]
