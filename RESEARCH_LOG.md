@@ -2332,3 +2332,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   apart): 10.5% strictly routable already, 35% need 1 unmeasured switch, 35% need 2, 15% 3+, 4% no path. The missing
   switches are a long tail: 615 class keys (174 drivers, 212 line selects, 229 corners); the top 200 cover 39%.
   Targeted campaigns for the drivers and line selects running here.
+- 2026-12-03 15:37 **Targeted gap campaigns: low yield** (drivers 4 of 174, line selects 2 of 212 into the
+  tables): long-tail keys; 125 of the selects never got a usable probe, most others < 3 positions. **Compact strict
+  placement** instead (C10LP_REGIONS, passed to the netlist step as --out-region): 27 LABs are reached from all four
+  input pins and drive D5 (pin path library). lock (15 LUTs, 4 registers) doesn't fit one LAB; in two adjacent LABs
+  it still fails, at X3Y6 / X12Y9 on a net inside one LAB: **LE13 and LE15 have no local feedback in the switch model
+  (any LAB; the other 14 LEs do)**, so from them only their local line reaches inputs 0 / 3 of other LEs. A model gap
+  (normal flow too), not strictness.

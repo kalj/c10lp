@@ -28,6 +28,9 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 OUT = os.path.join(HERE, "out")
 REGIONS = "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10"
+# C10LP_REGIONS overrides the placement regions ("x0,y0,x1,y1;..." tried in turn), e.g. one LAB for a strict build
+# (goal C: inside a LAB every connection is a proven rule)
+REGIONS = os.environ.get("C10LP_REGIONS", REGIONS)
 
 
 def run(cmd, what, env=None, fail=True):
@@ -69,7 +72,8 @@ def main() -> int:
             # C10LP_STRICT=1 nextpnr/c10lp_arch_gen.py into ../nextpnr/build-strict
             env.update(C10LP_STRICT="1", NEXTPNR=os.path.join(HERE, "..", "nextpnr", "build-strict", "nextpnr-himbaechel"))
         print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
-                   "--out-le", "auto"], "netlist", env).strip().splitlines()[0 if is_rom else -1])
+                   "--out-le", "auto"] + (["--out-region", REGIONS.split(";")[0]] if "C10LP_REGIONS" in os.environ else []),
+                  "netlist", env).strip().splitlines()[0 if is_rom else -1])
         last = (gen, skip) == tries[-1]
         out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
                    "--region", REGIONS, "--seeds", "20" if not is_rom else "8", "--rounds", "12" if not is_rom else "3"],
