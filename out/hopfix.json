@@ -2991,5 +2991,42 @@
  "C4_X3_Y5_N0_I5->R4_X4_Y5_N0_I4": {
   "refused": true,
   "evidence": "RCF error in the rd2015 cross-check"
+ },
+ "R24_X3_Y13_N0_I0->R4_X20_Y13_N0_I23": {
+  "cells": [
+   [
+    1123,
+    156,
+    4
+   ]
+  ],
+  "dropped": [
+   [
+    985,
+    144,
+    4
+   ],
+   [
+    986,
+    144,
+    4
+   ],
+   [
+    987,
+    129,
+    4
+   ],
+   [
+    990,
+    130,
+    4
+   ],
+   [
+    1018,
+    145,
+    4
+   ]
+  ],
+  "evidence": "pins strict build 2026-12-03 (region X20Y13-X20Y14): Quartus with our routing forced (13/13 honoured) set (1123,156,4) and none of our 5 model cells; correlation over 29 corpus builds gives the same single cell"
  }
 }

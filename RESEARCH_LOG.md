@@ -2383,3 +2383,12 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Fixed as X-Ray does: negatives that route the accompanying hops but not the measured one; a hop whose companion
   is in every positive and never seen alone gets no code. Re-check: the false certificate's hop again exactly
   Quartus's one cell; the 14-cell hop now refused as inseparable. Full rerun under way.
+- 2026-12-03 22:24 **Pin paths certifiable.** Long-wire codes by correlation: 1,208 installed
+  (out/measured_iopath.json), 14 held out (out/measured_iopath_hold.json: measured and model codes differ both ways);
+  every overlap with the cross-check corrections equal. The switch model uses them (override like hopfix.json), the
+  certifier grades pin path hops by the model's own tag (so R4 -> R4 continuations count as the r4r4 rule), and the
+  strict database keeps only pin paths whose every hop is accepted (the pin's own pad / input buffer excluded: fixed
+  per pin). Two fixes on the way: the edge hops (from the pins, onto rows 0-1) need every row of the nearby columns
+  and the periphery frames as window; a wire-name pattern required _N0_ and missed the X3Y0 I/O block's inputs
+  (N1, N2, N4), so pins P3 / R3 / T3 had no measured first hop. Now certifiable: input paths N3 63, P3 175, R3 83,
+  T3 50; output 26. The false certificate's R24 -> R4 hop recorded in hopfix.json (cross-check evidence).

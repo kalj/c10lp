@@ -305,6 +305,7 @@ class Model:
         self._exact_io = None                            # and of hops into an I/O block's lines (row 0)
         self._exact_edge = None                          # and of hops onto / off the bottom edge's C4s
         self._fix = None                                 # cross-check corrections (hopfix.json)
+        self._iop = None                                 # long-wire hops by correlation (measured_iopath.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
         self._longwire = None                            # hops onto / off R24 and C16 (longwire.json)
         self._bad_keys = None                            # C4 -> R4 keys refused somewhere
@@ -463,6 +464,19 @@ class Model:
         if self._fix is None:
             pf = os.path.join(OUT, "hopfix.json")
             self._fix = {k: v_ for k, v_ in json.load(open(pf)).items() if not k.startswith("_")} if os.path.exists(pf) else {}
+        # long-wire hops measured by correlation over the corpus (mapping/iomatch.py, X-Ray's method): exact cells
+        if self._iop is None:
+            pi = os.path.join(OUT, "measured_iopath.json")
+            self._iop = {}
+            for k, e in (json.load(open(pi)).items() if os.path.exists(pi) else []):
+                cs = []
+                for f, row in e["cells"]:
+                    p = max((pl for pl, st in lutpos.PLANE_START.items() if st <= row), key=lambda pl: lutpos.PLANE_START[pl])
+                    cs.append((f, row - lutpos.PLANE_START[p], p))
+                self._iop[k] = cs
+        if f"{u}->{v}" in self._iop:
+            self._w = "corr"
+            return list(self._iop[f"{u}->{v}"])
         if f"{u}->{v}" in self._fix:
             e = self._fix[f"{u}->{v}"]
             # refused by Quartus: no hop.  Except where a Quartus route of the corpus uses the hop (the pin path

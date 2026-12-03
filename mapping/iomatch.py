@@ -31,8 +31,9 @@ import lutpos  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 CORPUS = os.path.expanduser(os.environ.get("C10LP_CORPUS", OUT))
-NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
+NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")     # (N: the I/O blocks' inputs, e.g. IO_DATAIN_X3_Y0_N2_I1)
 SRC = ("IO_DATAIN", "C16", "R24")
+PERIPH = 36                                              # periphery frames (1..36: I/O configuration)
 
 
 def build_hops(route: dict) -> set:
@@ -72,7 +73,7 @@ def window(v: str, anc: dict):
     """(frame range, row range) around wire v's tile: LAB areas of tiles within 4 columns / rows."""
     m = NODE.match(v)
     x, y = int(m[2]), int(m[3])
-    near = [a for (xx, yy), a in anc.items() if abs(xx - x) <= 4 and abs(yy - y) <= 4]
+    near = [a for (xx, yy), a in anc.items() if abs(xx - x) <= 4 and abs(yy - y) <= max(4, 5 - y)]
     if not near:
         return None
     return ((min(f for f, _l in near) - 22, max(f for f, _l in near) + 26),
@@ -131,7 +132,12 @@ def main() -> int:
             st["no window"] += 1
             continue
         (f0, f1), (r0, r1) = w
-        inw = lambda s: frozenset(c for c in s if f0 <= c[0] <= f1 and r0 <= c[1] <= r1)
+        # at the bottom edge (an I/O input, or a target in rows 0-1: the pins' C16s, D5's line): the I/O row and
+        # periphery hold the cells, outside the LAB areas: every row of the nearby columns, and the periphery frames
+        edge = u.startswith("IO_DATAIN") or int(NODE.match(v)[3]) <= 1
+        if edge:
+            r0, r1 = -10**6, 10**6
+        inw = lambda s: frozenset(c for c in s if (f0 <= c[0] <= f1 and r0 <= c[1] <= r1) or (edge and c[0] <= PERIPH))
         pos = rnd.sample(pos, min(maxpos, len(pos)))
         # negatives that discriminate: builds routing a hop that often accompanies this one (the rest of a pin path)
         # but nothing into v, so cells of companions can't pass as this hop's (X-Ray's segmatch needs the same);

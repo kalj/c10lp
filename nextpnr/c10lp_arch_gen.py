@@ -394,9 +394,25 @@ def main() -> int:
     pips = collections.defaultdict(set)
     pw = collections.defaultdict(set)                   # node name -> pad tiles holding a PW wire for it
     n_in = n_out = 0
+    # strict mode (goal C): only pin paths whose every hop is a proven rule or measured (certify.Strict; the pin path
+    # library proves a path is legal, not its bits: 2026-12-03), so the router can't pick an uncertifiable one
+    st_io = None
+    if STRICT:
+        import certify
+        st_io = certify.Strict(m)
+
+    def path_ok(nodes):
+        # (not the pin's own I/O cell, pad -> input buffer -> IO_DATAIN: fixed per pin, as certify.grade skips it)
+        return st_io is None or all(not st_io.status(a, b).startswith("not")
+                                    for a, b in zip(nodes, nodes[1:]) if S.parse(a) and S.parse(b) and a != b
+                                    and not a.startswith(("IOPAD", "IOIBUF")))
+    n_skip = 0
     for key, path in lib["input"].items():
         pin, line = key.split("|")
         pin = pin[4:]
+        if not path_ok(path):
+            n_skip += 1
+            continue
         mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", line)
         lx, ly, k = map(int, mm.groups())
         if (lx, ly) not in labs or pin not in IN_PINS:
@@ -413,6 +429,9 @@ def main() -> int:
         mm = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)$", buf)
         bx, by, b_ = map(int, mm.groups())
         if (bx, by) not in labs:
+            continue
+        if not path_ok([buf] + path):
+            n_skip += 1
             continue
         ob[(bx, by, b_)] = f"PW_{buf}"
         chain = [f"PW_{nd}" for nd in path] + ["D5_I"]

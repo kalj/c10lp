@@ -311,7 +311,11 @@ def strict(top: str, m: S.Model | None = None) -> dict:
         if tag == "other":
             out["rule"] += 1
             continue
-        r = st.status(u, v, g["cells"].get((u, v)) if tag != "iolib" else m.bits(u, v), tag)
+        if tag == "iolib":                               # its bits and evidence tag as the assembler prices it
+            cells_, tag = m.bits(u, v), m.why.get((u, v))
+        else:
+            cells_ = g["cells"].get((u, v))
+        r = st.status(u, v, cells_, tag)
         out["unmeasured" if r == "not measured" else r] += 1
         if r.startswith("not"):
             missing.append((u, v, tag if r == "not measured" else r))
