@@ -219,6 +219,19 @@ def main() -> int:
                            and ox0 <= int(m_[1]) <= ox1 and oy0 <= int(m_[2]) <= oy1})
             oi_ = next(i for i, d in design.items() if d["net"] == out_net or (d["registered"] and d["q"] == out_net))
             regions[oi_] = [list(c) for c in cand]
+            # all the output LE's candidates in one LAB (a small --out-region, e.g. a strict build): the LAB control rule
+            # then needs the same avoidance as a fixed output LE (above), or a differently enabled register placed
+            # there first leaves no room for the output register (lock in X20Y13-X21Y13, 2026-12-03)
+            olabs = {(c[0], c[1]) for c in cand}
+            if len(olabs) == 1 and design[oi_]["registered"]:
+                (lx, ly), = olabs
+                octl_ = (design[oi_].get("ena"), design[oi_].get("sclr"))
+                av = [i for i, d in design.items() if d["registered"] and i != oi_
+                      and (d.get("ena"), d.get("sclr")) != octl_]
+                for i in av:
+                    if i in regions:
+                        regions[i] = [l for l in regions[i] if tuple(l[:2]) != (lx, ly)] or regions[i]
+                regions["_avoid"] = {"labs": [[lx, ly]], "cells": [i for i in av if i not in regions]}
         if roms:
             # M8: the ROM's site, from the M9K path library (m9kpaths.json): its address routes start at LE buffers
             # of certain LABs and its data routes end at lines of others, so the cells driving the address must sit
