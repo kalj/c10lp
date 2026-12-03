@@ -554,17 +554,31 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     import muxanalyse as MA
     per_src = {}
     for sx, sy in sources:
-        opts = []
+        opts, refs = [], []
         for bi in range(32):
             buf = f"LE_BUFFER_X{sx}_Y{sy}_N0_I{bi}"
             for k, i, dx, dy in sorted(drv[bi]):
                 w = f"{k}_X{sx + dx}_Y{sy + dy}_N0_I{i}"
-                # MUXENUM_WANT with driver keys ("buf|kind|idx|dx|dy|class", e.g. a design's unmeasured drivers):
-                # only those
-                if WANT and f"{bi}|{k}|{i}|{dx}|{dy}|{MA.pclass(sx, sy)}" not in WANT:
+                if not (legal_here(lg, buf, w) and m.bits(buf, w)):
                     continue
-                if legal_here(lg, buf, w) and m.bits(buf, w) and f"{buf}->{w}" not in {d.split("|")[0] for d in done}:
+                # MUXENUM_WANT with driver keys ("buf|kind|idx|dx|dy|class", e.g. a design's unmeasured drivers):
+                # only those, plus references below
+                if WANT and f"{bi}|{k}|{i}|{dx}|{dy}|{MA.pclass(sx, sy)}" not in WANT:
+                    refs.append((bi, w))
+                    continue
+                if f"{buf}->{w}" not in {d.split("|")[0] for d in done}:
                     opts.append((bi, w))
+        if WANT:
+            # drvanalyse separates a driver's code from the background with another first hop of the same LE slot
+            # in the same base whose model rows are 5+ away: up to 2 such references per slot with a wanted driver
+            # (without them 78 of 92 targeted measurements had none: 2026-12-03)
+            import lutpos
+            rows = lambda bi, w: {i_ + lutpos.PLANE_START[p_] for _f, i_, p_ in m.bits(f"LE_BUFFER_X{sx}_Y{sy}_N0_I{bi}", w)}
+            for sl in sorted({bi - bi % 2 for bi, _w in opts}):
+                mine = [rows(bi, w) for bi, w in opts if bi - bi % 2 == sl]
+                far = [(bi, w) for bi, w in refs if bi - bi % 2 == sl
+                       and all(min(abs(a - b) for a in rows(bi, w) for b in r_) >= 5 for r_ in mine)]
+                opts += far[:2]
         per_src[(sx, sy)] = opts
     print({s_: len(v) for s_, v in per_src.items()}, flush=True)
     # one base per group of up to 8 buffers' worth: each source gets one LE slot (its buffer pair) per base
