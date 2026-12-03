@@ -28,7 +28,7 @@ Updated 2026-12-03 10:48. History and reasoning: RESEARCH_LOG.md.
 - **Running now:** R4. The examples' strict gaps are listed (37 LE -> C4 drivers, 30 corners, 26 neighbour links, 36
   taps); their 39 driver keys are measured directly here (targeted campaign, 4 fresh positions per class). The worker
   is paused after its third abrupt reset (likely power: 15 s after a load step).
-- **Second machine:** a Claude Code worker session on the 5950X, through the private queue kalj/c10lp-queue
+- **Second machine:** a Claude Code worker session on the 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`). About 9 h of measurement there overnight; it went down abruptly at ~01:55 (no error logged;
   power or PSU), nothing lost; heavy jobs now use at most 16 parallel fits.
 
@@ -79,7 +79,7 @@ Done when all of these hold with frozen tables:
 | C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | strict: none certified yet; soft grade: 1 false in about 190 (none since the legality check) |
 | C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | not built |
 | C6 | **Silicon:** at least 5 new strict-certified designs, never cross-checked, pass on the board | 0 |
-| C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical (also on the 5950X: same chip database and tables fingerprint); regress 7/7 |
+| C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical (also on the 7950X: same chip database and tables fingerprint); regress 7/7 |
 
 ### Milestones toward C
 

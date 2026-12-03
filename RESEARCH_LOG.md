@@ -2325,3 +2325,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   of a class (mapping/nbcombos.py -> out/nb_combos.json: 26 of 36 interior classes, ~5 of 32 combos each). Neighbour
   mode now uses only anchored combos (MUXENUM_NB_COMBOS). Campaign over 91 targets running. Also: local corner batch
   (1,500 builds): tables 3,317 / 1,631 / 2,809; peeled codes vs accepted class codes 886 equal, 6 stray, 0 conflicts.
+- 2026-12-03 13:16 **Correction:** the second machine is a Ryzen 9 **7950X** (Zen 4, AM5, DDR5), not a 5950X as written above; STATUS.md and the queue instructions fixed.
