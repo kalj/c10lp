@@ -2412,3 +2412,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   accepted table code satisfies it (spans <= 40 frames); 77 correlation codes fail it and are rejected (1,131
   remain). cnt_sclr's failure was a file collision with a parallel search of the same design. The two strict
   certificates (pins, lock) matched Quartus bit for bit, so the codes they used were right. Regress rerunning alone.
+- 2026-12-03 23:47 **Regress 7 / 7 again** with the locality rule (1,131 correlation codes in the normal flow too): every example 0 cells off against Quartus.

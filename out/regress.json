@@ -1,0 +1,51 @@
+{
+ "pins": {
+  "pass": true,
+  "differing": 0,
+  "certified": true,
+  "tables": "bc005da53859d7af",
+  "seconds": 291
+ },
+ "cnt_en": {
+  "pass": true,
+  "differing": 0,
+  "certified": true,
+  "tables": "bc005da53859d7af",
+  "seconds": 293
+ },
+ "cnt_clr": {
+  "pass": true,
+  "differing": 0,
+  "certified": true,
+  "tables": "bc005da53859d7af",
+  "seconds": 306
+ },
+ "cnt_sclr": {
+  "pass": true,
+  "differing": 0,
+  "certified": true,
+  "tables": "bc005da53859d7af",
+  "seconds": 292
+ },
+ "lock": {
+  "pass": true,
+  "differing": 0,
+  "certified": true,
+  "tables": "002d502840d83212",
+  "seconds": 247
+ },
+ "rom": {
+  "pass": true,
+  "differing": 0,
+  "certified": false,
+  "tables": "002d502840d83212",
+  "seconds": 238
+ },
+ "mul": {
+  "pass": true,
+  "differing": 0,
+  "certified": false,
+  "tables": "002d502840d83212",
+  "seconds": 245
+ }
+}
