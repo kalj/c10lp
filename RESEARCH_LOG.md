@@ -2399,3 +2399,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   ycheck (Quartus with our placement and routing forced): 13 / 13 branches honoured, timing PASS, core bits differing
   only the RCF-mode bit, periphery 0: **bit-identical**. RBF sha256 b1ce3c419a64c1ad. C1: first data point; C4: 1 of 1
   strict certificates cross-checked correct since the pin path fix (the one before it was false and led to the fix).
+- 2026-12-03 22:58 **lock strictly certified, bit-identical to Quartus.** Region X15Y13-X16Y14 (found routable
+  by the worker's search, r3-020), strict database with only certifiable pin paths: certified by construction
+  (hops: {'measured for its class': 25, 'rule': 29, 'measured (pooled corner)': 16, 'measured here': 1, 'measured here (correlation)': 19}); ycheck: 63 / 63 branches honoured, timing PASS, core bits differing only the RCF-mode bit, periphery 0.
+  RBF sha256 3ad8071d502a7966. Strict certificates cross-checked so far: 3 (1 false before the pin path fix, then pins and lock
+  both bit-identical).
