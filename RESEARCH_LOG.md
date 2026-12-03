@@ -2326,3 +2326,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   mode now uses only anchored combos (MUXENUM_NB_COMBOS). Campaign over 91 targets running. Also: local corner batch
   (1,500 builds): tables 3,317 / 1,631 / 2,809; peeled codes vs accepted class codes 886 equal, 6 stray, 0 conflicts.
 - 2026-12-03 13:16 **Correction:** the second machine is a Ryzen 9 **7950X** (Zen 4, AM5, DDR5), not a 5950X as written above; STATUS.md and the queue instructions fixed.
+- 2026-12-03 14:18 **Neighbour links: 76 accepted** (anchored combos, both target slots); 71 equal the switch
+  model, 5 differ by shifted cells and are held out of strict use (out/measured_class_hold.json) until checked.
+  **Strict routing, coverage view** (mapping/strictgap_sample.py, 400 random connections in X4-22 Y3-14 up to 5 LABs
+  apart): 10.5% strictly routable already, 35% need 1 unmeasured switch, 35% need 2, 15% 3+, 4% no path. The missing
+  switches are a long tail: 615 class keys (174 drivers, 212 line selects, 229 corners); the top 200 cover 39%.
+  Targeted campaigns for the drivers and line selects running here.
