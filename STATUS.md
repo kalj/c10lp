@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-03 18:55. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-03 20:52. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -25,9 +25,10 @@ Updated 2026-12-03 18:55. History and reasoning: RESEARCH_LOG.md.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
-- **Running now:** R4. The examples' strict gaps are listed (37 LE -> C4 drivers, 30 corners, 26 neighbour links, 36
-  taps); their 39 driver keys are measured directly here (targeted campaign, 4 fresh positions per class). The worker
-  is paused after its third abrupt reset (likely power: 15 s after a load step).
+- **Running now:** plan (2026-12-03 evening, agreed): broad corpus measurement has reached diminishing returns, so (1)
+  get a first design to route and certify strictly by searching placement regions (mapping/strictsearch.py: pins
+  here, lock and cnt_clr on the worker, r3-020), then (2) continue R5, the decoder (flow/decode.py). This machine at
+  50% while the user uses it; the worker at 75% (ECO mode, no reset since).
 - **Second machine:** a Claude Code worker session on the 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`). About 9 h of measurement there overnight; it went down abruptly at ~01:55 (no error logged;
   power or PSU), nothing lost; heavy jobs now use at most 16 parallel fits.
