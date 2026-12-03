@@ -2296,3 +2296,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   7/87 and 7/90, neighbour links 0/28, R4 taps 54/164 and 25/133, C4 taps 90/154 and 30/153; LE-internal, LUT
   inputs, R4 -> R4 complete; R4 drivers ~27/50, R4 -> C4 82-108/~185. The measurement now targets C4 drivers (driver
   campaigns: r3-013 on the worker, 52 groups; one here).
+- 2026-12-03 09:22 **Driver campaigns retargeted.** r3-013 runs 1-20 (worker rebooted at 23:26, third time,
+  15 s after a 1 -> 16 fit load step; temperatures normal): driver class table still 285, 1,868 keys at < 3
+  positions. Scattered campaigns rarely complete a key. The examples' strict gaps: 37 LE -> C4, 6 LE -> R4, 30
+  corners, 26 neighbour links, 36 taps; their 39 driver keys (7 classes) are now measured directly (MUXENUM_WANT
+  with driver keys, 4 fresh positions per class, 28 sources).
