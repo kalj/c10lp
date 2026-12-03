@@ -5,7 +5,29 @@
 import json
 import os
 x0, y0, x1, y1 = map(int, os.environ.get("C10LP_REGION", "1,3,12,3").split(","))
-ctx.createRectangularRegion("c10lp_region", x0, y0, x1, y1)
+# strict mode (goal C): LE13 and LE15 left out of every region: they have no local feedback onto their LAB's lines
+# (none in ~33,000 Quartus corpus builds; each other LE has its own line), so a net inside their LAB can't be routed
+# from them over proven hops.  Regions are then bel sets from an empty tile (X0Y29) up.
+STRICT = os.environ.get("C10LP_STRICT") == "1"
+LES = [n for n in range(16) if not (STRICT and n in (13, 15))]
+
+
+def add_lab(region, x, y, les=LES):
+    for n in les:
+        for k in ("LUT", "FF"):
+            try:
+                ctx.addBelToRegion(region, f"X{x}Y{y}/LE{n}_{k}")      # bels by name in the Python API
+            except Exception:
+                return                               # not a LAB (memory / multiplier column)
+
+
+if STRICT:
+    ctx.createRectangularRegion("c10lp_region", 0, 29, 0, 29)
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            add_lab("c10lp_region", x, y)
+else:
+    ctx.createRectangularRegion("c10lp_region", x0, y0, x1, y1)
 per = json.load(open(os.environ["C10LP_CELL_REGIONS"])) if os.environ.get("C10LP_CELL_REGIONS") else {}
 # cells that must stay out of some LABs (c10lp_netlist.py "_avoid": registers whose controls differ from the output
 # register's): without a set of their own, the global rectangle minus those LABs
@@ -20,20 +42,14 @@ for i, (c, labs) in enumerate(sorted(per.items())):
     # (no createRegion in the Python API: a one-LAB rectangle, then the other LABs' bels; a region is a bel set).  An
     # entry [x, y, n] is one LE only (the output LE's candidates: LEs whose buffer reaches D5); such a region starts
     # from an empty tile (X0Y29)
-    if any(len(e) == 3 for e in labs):
+    if any(len(e) == 3 for e in labs) or STRICT:
         ctx.createRectangularRegion(names[c], 0, 29, 0, 29)
         rest = labs
     else:
         ctx.createRectangularRegion(names[c], labs[0][0], labs[0][1], labs[0][0], labs[0][1])
         rest = labs[1:]
     for e in rest:
-        x, y = e[0], e[1]
-        for n in ([e[2]] if len(e) == 3 else range(16)):
-            for k in ("LUT", "FF"):
-                try:
-                    ctx.addBelToRegion(names[c], f"X{x}Y{y}/LE{n}_{k}")     # bels by name in the Python API
-                except Exception:
-                    break                            # not a LAB (memory / multiplier column)
+        add_lab(names[c], e[0], e[1], [e[2]] if len(e) == 3 else LES)
 for name, cell in ctx.cells:
     if cell.type in ("LUT4", "DFF"):
         own = name[2:] if name.startswith("r_") else name

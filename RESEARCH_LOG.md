@@ -2339,3 +2339,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   it still fails, at X3Y6 / X12Y9 on a net inside one LAB: **LE13 and LE15 have no local feedback in the switch model
   (any LAB; the other 14 LEs do)**, so from them only their local line reaches inputs 0 / 3 of other LEs. A model gap
   (normal flow too), not strictness.
+- 2026-12-03 16:17 **LE13 / LE15 local feedback: absent in the corpus** (0 of ~5,000 local-feedback uses in
+  ~33,000 Quartus builds; each other LE feeds its own line: LE0 -> 15, LE2 -> 1, ... LE14 -> 37), so most likely a
+  hardware constraint, not a measurement gap. Strict placement now leaves LE13 / LE15 out (region_row.py; removing
+  their bels crashed the uarch, which indexes LEs by z). lock in two-LAB regions: placement still too tight (the D5
+  output LE is almost always LE15: 132 of 213 output paths; pin-fed cells have fixed LABs; LAB-control rules), and
+  where it places, an inter-LAB net lacks a measured switch. Targeted drivers: 10 of 174 gap keys after two rounds.
