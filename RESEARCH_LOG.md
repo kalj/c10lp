@@ -2404,3 +2404,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (hops: {'measured for its class': 25, 'rule': 29, 'measured (pooled corner)': 16, 'measured here': 1, 'measured here (correlation)': 19}); ycheck: 63 / 63 branches honoured, timing PASS, core bits differing only the RCF-mode bit, periphery 0.
   RBF sha256 3ad8071d502a7966. Strict certificates cross-checked so far: 3 (1 false before the pin path fix, then pins and lock
   both bit-identical).
+- 2026-12-03 23:10 **Regress after the correlation codes: 3 / 7** (was 7 / 7). lock, rom, mul: 1 cell off each.
+  lock's: (313,150,6), from the correlation code of C16_X3_Y1_I7 -> R4_X4_Y6_I10 (2 cells; the real one at frame
+  173 in X3Y6's driver area, the extra 140 frames away at the R4's far end X8, where Quartus always continued the
+  wire into the same line: a fixed continuation out of the wire isn't separated by negatives). Rule added: a code's
+  cells must lie within one LAB area (frames -22..+26, rows -90..+3 of an anchor; periphery apart). Every strictly
+  accepted table code satisfies it (spans <= 40 frames); 77 correlation codes fail it and are rejected (1,131
+  remain). cnt_sclr's failure was a file collision with a parallel search of the same design. The two strict
+  certificates (pins, lock) matched Quartus bit for bit, so the codes they used were right. Regress rerunning alone.
