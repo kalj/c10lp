@@ -2352,3 +2352,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   99% (463 of 467; the 4 exceptions all in column X29, shifted 4 frames, as the model's X29 driver shift). Pooling
   corners over the 35 regular classes (special columns stay per class): 534 keys accepted, each valid in all regular
   classes (~18,700 class entries vs 2,100 today), 1 disagreement. A change to the acceptance rule: for the user.
+- 2026-12-03 18:28 **Corners pooled over the regular classes (the user's decision).** cornanalyse.py writes
+  out/measured_corner_pooled.json: a turn accepted for every regular class (x mod 8, y mod 4; special columns and
+  edge rows stay per class) when identical at >= 3 positions in >= 2 regular classes and every measurement of the key
+  in a regular class is that code or a superset. 533 keys; all 2,122 per-class entries in regular classes equal their
+  pooled code; 458 keys backed by 6+ classes. Watched: a pooled key later contradicted is dropped and logged in
+  out/corner_pooled_broken.json ("RULE BROKEN" in the output). Reversible: certify.Strict reads the file separately.
