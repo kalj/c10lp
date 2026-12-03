@@ -2345,3 +2345,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   their bels crashed the uarch, which indexes LEs by z). lock in two-LAB regions: placement still too tight (the D5
   output LE is almost always LE15: 132 of 213 output paths; pin-fed cells have fixed LABs; LAB-control rules), and
   where it places, an inter-LAB net lacks a measured switch. Targeted drivers: 10 of 174 gap keys after two rounds.
+- 2026-12-03 16:47 **Why the long tail stalls.** Targeted drivers (third round: 11 of 174 gap keys): of 475
+  probes of wanted drivers 226 refused by Quartus, 189 without a second sample, 42 longer than 3 hops, 18 usable.
+  Corners: 74,049 peeled measurements over 7,080 class keys, most at 1-2 positions per class. **Do codes depend on
+  the class?** Keys accepted in 2+ classes, same code in all: line selects 36% (yes, they do), drivers 83%, corners
+  99% (463 of 467; the 4 exceptions all in column X29, shifted 4 frames, as the model's X29 driver shift). Pooling
+  corners over the 35 regular classes (special columns stay per class): 534 keys accepted, each valid in all regular
+  classes (~18,700 class entries vs 2,100 today), 1 disagreement. A change to the acceptance rule: for the user.
