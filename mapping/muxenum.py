@@ -683,12 +683,20 @@ def run_nb(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
     zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
     res = json.load(open(RES)) if os.path.exists(RES) else {}
     done = {k for e in res.values() for k, v in e.get("probes", {}).items() if v.get("honoured")}
+    # MUXENUM_NB_COMBOS (a JSON file {class: [[side, slot], ...]}): only the source sides / LE slots from which an
+    # accepted line select of the target's class is reachable (the anchor fit, below: an exact background; neighbour
+    # sources reach only 1-2 lines of the target, so without it no probe has a reference). The same per class.
+    import muxanalyse as MA
+    _cf = os.environ.get("MUXENUM_NB_COMBOS")
+    combos = {c: {tuple(x) for x in v} for c, v in json.load(open(_cf)).items()} if _cf else None
     bases = []
     for k in range(32):                                  # k: side (k % 2) and LE slot (k // 2) of the source
         side, slot = (-1, 1)[k % 2], 2 * (k // 2)
         ent = []
         for tx, ty in targets:
             sx = tx + side
+            if combos is not None and (side, slot) not in combos.get(MA.pclass(tx, ty), ()):
+                continue
             if (sx, ty) in anc and all(abs(sx - t[0]) >= 2 or t[1] != ty for t in targets if t != (tx, ty)):
                 ent.append((sx, ty, slot, tx, ty, slot))
         if ent:
