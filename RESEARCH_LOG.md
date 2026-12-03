@@ -2367,3 +2367,12 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Trellis have per tile type; (2) for our own strict files (every bit from a table code) the risk is only tabled codes
   confusable with each other; (3) the unknown-bit report needs every switch kind the assembler sets (rules, drivers,
   corners and LE cells share the select area). Next: rule codes, drivers, corners, then nets and equivalence.
+- 2026-12-03 20:58 **First strict certificate, and it was false: caught by the Quartus cross-check.**
+  strictsearch.py: pins in region X20Y13-X20Y14 routed in the strict database and certify.py --strict said
+  "certified by construction". ycheck (Quartus with our placement and routing forced: 13 / 13 branches honoured,
+  timing PASS) differed in 6 core bits besides the RCF-mode bit: 5 extra cells of ours in X20Y13's select area and 1
+  missing at X23Y13. All 6 belong to the pin path of input D: the model's code for its R24_X3_Y13_I0 -> R4_X20_Y13_I23
+  hop (9 cells, 5 of them other hops' cells; the real one missing). Root cause: certify counted pin path library hops
+  ("iolib") as proven, but the library proves a path exists, not the bits of its hops. Fixed: iolib hops are checked
+  like any hop; pins is now refused (17 unmeasured long-wire hops of the pin paths). Next: measured codes for the pin
+  paths' hops.

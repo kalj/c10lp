@@ -300,10 +300,13 @@ def strict(top: str, m: S.Model | None = None) -> dict:
     out = collections.Counter()
     missing = []
     for (u, v), tag in g["hops"].items():
-        if tag in ("other", "iolib"):
+        # the pin path library ("iolib") proves a path exists (Quartus routed it), not the bits of its hops: those are
+        # checked like any hop (2026-12-03: pins "certified" with a pin path whose R24 -> R4 model code was wrong,
+        # 5 cells extra and 1 missing against Quartus's build of the same routing)
+        if tag == "other":
             out["rule"] += 1
             continue
-        r = st.status(u, v, g["cells"].get((u, v)), tag)
+        r = st.status(u, v, g["cells"].get((u, v)) if tag != "iolib" else m.bits(u, v), tag)
         out["unmeasured" if r == "not measured" else r] += 1
         if r.startswith("not"):
             missing.append((u, v, tag if r == "not measured" else r))

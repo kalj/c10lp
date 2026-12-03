@@ -62,9 +62,12 @@ def main() -> int:
             continue
         t0 = time.time()
         env = dict(os.environ, C10LP_REGIONS=r)
-        p = subprocess.run(["make", "design", f"V={v}", f"TOP={top}", "STRICT=1", "NOCHECK=1"], cwd=HERE, env=env,
-                           capture_output=True, text=True, timeout=2400)
-        txt = p.stdout + p.stderr
+        try:
+            p = subprocess.run(["make", "design", f"V={v}", f"TOP={top}", "STRICT=1", "NOCHECK=1"], cwd=HERE, env=env,
+                               capture_output=True, text=True, timeout=2400)
+            txt = p.stdout + p.stderr
+        except subprocess.TimeoutExpired:
+            txt = "FAILED: timeout (2400 s)"
         ok = "FAILED" not in txt
         last = [l for l in txt.splitlines() if re.search(r"round|FAILED|hops|certif", l)][-1:]
         log[r] = {"routed": ok, "s": round(time.time() - t0), "last": (last[0] if last else "")[:200]}
