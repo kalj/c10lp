@@ -552,7 +552,8 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
             drv[a[3]].add((b[0], b[3], b[1] - a[1], b[2] - a[2]))
     sources = [t for t in sources if tuple(t) in anc]   # LABs only (the grid has holes: X1-X9, Y15-Y19)
     import muxanalyse as MA
-    per_src = {}
+    import lutpos
+    per_src, ref_src, chosen = {}, {}, {}
     for sx, sy in sources:
         opts, refs = [], []
         for bi in range(32):
@@ -568,18 +569,8 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
                     continue
                 if f"{buf}->{w}" not in {d.split("|")[0] for d in done}:
                     opts.append((bi, w))
-        if WANT:
-            # drvanalyse separates a driver's code from the background with another first hop of the same LE slot
-            # in the same base whose model rows are 5+ away: up to 2 such references per slot with a wanted driver
-            # (without them 78 of 92 targeted measurements had none: 2026-12-03)
-            import lutpos
-            rows = lambda bi, w: {i_ + lutpos.PLANE_START[p_] for _f, i_, p_ in m.bits(f"LE_BUFFER_X{sx}_Y{sy}_N0_I{bi}", w)}
-            for sl in sorted({bi - bi % 2 for bi, _w in opts}):
-                mine = [rows(bi, w) for bi, w in opts if bi - bi % 2 == sl]
-                far = [(bi, w) for bi, w in refs if bi - bi % 2 == sl
-                       and all(min(abs(a - b) for a in rows(bi, w) for b in r_) >= 5 for r_ in mine)]
-                opts += far[:2]
         per_src[(sx, sy)] = opts
+        ref_src[(sx, sy)] = refs if WANT else []
     print({s_: len(v) for s_, v in per_src.items()}, flush=True)
     # one base per group of up to 8 buffers' worth: each source gets one LE slot (its buffer pair) per base
     bases = []
@@ -602,6 +593,20 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
                     continue
                 mine = [w for b_, w in opts if b_ - b_ % 2 == bi]
                 tx, ty = max(row + col, key=lambda t: sum(bool(route_from(m, lg, w, t, (sx, sy))) for w in mine))
+                sel = [(b_, w) for b_, w in opts if b_ - b_ % 2 == bi]
+                if ref_src[(sx, sy)]:
+                    # drvanalyse separates a driver's code from the background with another first hop of the same
+                    # LE slot in the same base whose model rows are 5+ away: up to 2 such references, routable to
+                    # this target (without them most targeted measurements had none: 2026-12-03)
+                    rows = lambda b_, w: {i_ + lutpos.PLANE_START[p_] for _f, i_, p_ in m.bits(f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b_}", w)}
+                    rw = [rows(b_, w) for b_, w in sel]
+                    for b_, w in ref_src[(sx, sy)]:
+                        if b_ - b_ % 2 == bi and all(min(abs(a - c) for a in rows(b_, w) for c in r_) >= 5 for r_ in rw) \
+                                and route_from(m, lg, w, (tx, ty), (sx, sy)):
+                            sel.append((b_, w))
+                            if len(sel) - len(rw) == 2:
+                                break
+                chosen[(sx, sy, bi - bi % 2)] = sel
                 ent.append((sx, sy, bi - bi % 2, tx, ty, bi))
         if ent:
             bases.append(ent)
@@ -629,7 +634,7 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
         opts = {}
         for en, (s, p) in sig.items():
             lst = []
-            for bi, w in per_src[(en[0], en[1])]:
+            for bi, w in chosen.get((en[0], en[1], en[2]), per_src[(en[0], en[1])]):
                 if bi - bi % 2 != en[2]:
                     continue                             # this base's LE slot: its two buffers
                 buf = f"LE_BUFFER_X{en[0]}_Y{en[1]}_N0_I{bi}"
