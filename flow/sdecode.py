@@ -151,25 +151,31 @@ class Decoder:
         if newer:
             raise SystemExit(f"out/strict_switches.json is older than {', '.join(newer)}: run sdecode.py build first")
         self.sw = {tuple(k.split("->")): frozenset(map(tuple, v)) for k, v in json.load(open(CACHE)).items()}
-        labs0 = {(x, y) for (x, y), _f, _l in B.labs()}
-        for k, c in rule_bundles(labs0).items():       # rule bundles: their own "destination" each, except a LUT
-            dst = ("rule",) + (k[:5] if k[0] == "lutin" else          # input (one source per input), a control
-                               k[:3] + (k[3].split("|")[1],) if k[0] == "ctlmux" else k)   # slot (one line)
-            self.sw[(k, dst)] = c
-        import lutpos
-        self.lutcells = set()                            # every LUT's 16 cells (the mask: data, not configuration)
-        for (x, y) in labs0:
-            for n in range(0, 32, 2):
-                try:
-                    self.lutcells |= {tuple(c) for c in lutpos._predict_phys(x, y, n)}
-                except (ValueError, KeyError):
-                    pass
         self.zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
         self.byfirst = collections.defaultdict(list)     # a cell -> the switches whose code contains it
         for k, c in self.sw.items():
             for cell in c:
                 self.byfirst[cell].append(k)
+        self.lutcells = set()
+
+    def add_labs(self, labs) -> None:
+        """Rule bundles and LUT cells for these LABs only (all 963 at once took several GB per process: three
+        parallel decodes ran the machine out of memory, 2026-12-04)."""
+        import lutpos
+        for k, c in rule_bundles(labs).items():          # rule bundles: their own "destination" each, except a LUT
+            dst = ("rule",) + (k[:5] if k[0] == "lutin" else          # input (one source per input), a control
+                               k[:3] + (k[3].split("|")[1],) if k[0] == "ctlmux" else k)   # slot (one line)
+            if (k, dst) not in self.sw:
+                self.sw[(k, dst)] = c
+                for cell in c:
+                    self.byfirst[cell].append((k, dst))
+        for (x, y) in labs:                              # every LUT's 16 cells (the mask: data, not configuration)
+            for n in range(0, 32, 2):
+                try:
+                    self.lutcells |= {tuple(c) for c in lutpos._predict_phys(x, y, n)}
+                except (ValueError, KeyError):
+                    pass
 
     def cells(self, rbf: bytes) -> set:
         out = set()
@@ -198,7 +204,13 @@ class Decoder:
         return "routing" if best is not None else "other"
 
     def decode(self, rbf: bytes) -> dict:
+        import lutpos
         s = self.cells(rbf)
+        # the LABs with any set cell in their area (and their neighbours: drivers and turns reach across)
+        rows = {(f, i + lutpos.PLANE_START[p]) for f, i, p in s}
+        used = {xy for xy, (f0, l0) in self.anc.items()
+                if any(f0 - 22 <= f <= f0 + 26 and l0 - 90 <= r <= l0 + 3 for f, r in rows)}
+        self.add_labs({(x + dx, y + dy) for x, y in used for dx in (-1, 0, 1) for dy in (-1, 0, 1)} & set(self.anc))
         cand = {k for c in s for k in self.byfirst.get(c, ()) if self.sw[k] <= s}
         bydst = collections.defaultdict(list)
         for u, v in cand:
