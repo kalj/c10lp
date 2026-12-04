@@ -2490,3 +2490,12 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-04 15:27 **All three certified designs decompiled and proven equivalent:** pins, lock and cnt_en
   (flow/snetlist.py against Yosys's synthesized netlists). pins first failed only because the decoder's switch cache
   predated a released pin path code; sdecode.py now refuses a cache older than its source tables.
+- 2026-12-04 18:46 **Validation pipeline (R6) first results, and false certificates.** mapping/strictval.py on
+  the worker (r3-027, commit of 15:xx): after 49 fresh random designs, 18 certified (36%, C2), 12 of them bit-identical
+  to Quartus, **6 false** (rd6000, rd6022, rd6030, rd6031, rd6037, rd6045): all in region X5Y13-X7Y14, each with one
+  route branch Quartus refused (n-1 of n honoured) and the same 158 core bits different; most likely a hop on D5's
+  output path from that region (locally, with newer tables, rd6000's output net doesn't route there at all). Also 3
+  false alarms the other way: decompiled netlist "not equivalent" while the file is bit-identical (decoder bugs).
+  Asked the worker for the refusal lines (r3-028). Memory: one strict build peaks at ~23 GB (nextpnr with the strict
+  database; a table analysis 2.5 GB); two local runs were stopped for low memory; validation now 1 design at a time
+  here, 2 on the worker.
