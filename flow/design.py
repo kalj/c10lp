@@ -100,7 +100,16 @@ def main() -> int:
             c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=HERE, capture_output=True,
                                text=True)
             if "older than" in c.stdout + c.stderr:
-                subprocess.run([sys.executable, "flow/sdecode.py", "build"], cwd=HERE, capture_output=True, text=True)
+                # one rebuild at a time (several parallel strict builds each started an 8-process rebuild and ran the
+                # machine out of memory, 2026-12-04): a lock, and 4 processes
+                import fcntl
+                with open(os.path.join(HERE, "out", ".sdecode_build.lock"), "w") as lk:
+                    fcntl.flock(lk, fcntl.LOCK_EX)
+                    c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=HERE,
+                                       capture_output=True, text=True)
+                    if "older than" in c.stdout + c.stderr:
+                        subprocess.run([sys.executable, "flow/sdecode.py", "build"], cwd=HERE, capture_output=True,
+                                       text=True, env=dict(os.environ, JOBS="4"))
                 c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=HERE,
                                    capture_output=True, text=True)
             print("decode: " + (c.stdout.strip().splitlines() or ["(failed)"])[0])
