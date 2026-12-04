@@ -2539,3 +2539,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   for a recheck.
 - 2026-12-05 01:05 **C5 regression check:** all 87 round-3 certificates built here rerun with the new proof: 87 / 87
   proven equivalent (none that passed before fails now).
+- 2026-12-05 01:20 **Round 3 complete: 1,900 unique fresh designs, 356 certified (19%), 356 / 356 bit-identical to
+  Quartus, 0 false (C4); all 356 proven equivalent after decompiling (C5 for the validation set).** The worker's
+  recheck (r3-033): its 34 false alarms all proven with the deeper proof; with the 9 here (2 shared) every one of the
+  41 is resolved. Merged: out/strictval_r3_all.json.
