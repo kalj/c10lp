@@ -448,7 +448,9 @@ def main() -> int:
     refused = {k for k, e in _fx.items() if isinstance(e, dict) and e.get("refused")}   # M8 / M10 pips skip these
     n_m9k = 0
     m9p = os.path.join(OUT, "m9kpaths.json")
-    if os.path.exists(m9p) and os.environ.get("C10LP_M9K", "1") == "1":
+    # (not in strict mode: the M9K and multiplier libraries' hops aren't measured, and their PW wires join ordinary
+    # R4 / C4 nodes, so the router could borrow an unmeasured hop through them: cnt_sclr, 2026-12-04)
+    if os.path.exists(m9p) and os.environ.get("C10LP_M9K", "1") == "1" and not STRICT:
         mlib = json.load(open(m9p))
         maddr = json.load(open(os.path.join(OUT, "m9k_addr.json")))
         sites = sorted({k.split("|")[0] for k in mlib["address"]} & {k.split("|")[0] for k in mlib["data"]})
@@ -535,7 +537,7 @@ def main() -> int:
     # own lines DL<l> through the port mux (dsp_port.json), learnt taps from R4 / C4 (dsp_taps.json) and output
     # selects Q0..3 -> R4 / C4 (dsp_drv.json), over PW_ wires joined to those nodes, as the M9K's general access
     n_dsp = 0
-    if os.path.exists(os.path.join(OUT, "dsp_taps.json")) and os.environ.get("C10LP_DSP", "1") == "1":
+    if os.path.exists(os.path.join(OUT, "dsp_taps.json")) and os.environ.get("C10LP_DSP", "1") == "1" and not STRICT:
         dtaps = json.load(open(os.path.join(OUT, "dsp_taps.json")))["taps"]
         ddrv = json.load(open(os.path.join(OUT, "dsp_drv.json")))
         dport = json.load(open(os.path.join(OUT, "dsp_port.json")))
