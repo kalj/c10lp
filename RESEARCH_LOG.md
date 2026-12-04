@@ -2537,3 +2537,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   of the 16 bits of a LUT flipped, rd9645 and rd9945): both methods reject exactly the mutants on reachable LUT
   entries (4 each; the other 12 sit behind inputs tied to 1 and can't change behaviour). The worker's 26 are queued
   for a recheck.
+- 2026-12-05 01:05 **C5 regression check:** all 87 round-3 certificates built here rerun with the new proof: 87 / 87
+  proven equivalent (none that passed before fails now).
