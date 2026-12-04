@@ -148,12 +148,15 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> s
     decl = ", ".join(f"output wire {p_}" if p_ == "Q" else f"input wire {p_}" for p_ in ports)
     extra = [f"  wire {p_} = 1'b0;" for p_ in ("A", "B", "C", "D") if p_ not in ports]
     # registers under the design's names (vectors rebuilt from name[i]), so the proof can pair them with the source's
-    alias, width = [], {}
-    esc = lambda nm: nm if re.match(r"[A-Za-z_]\w*$", nm) else f"\\{nm} "
+    # one single-bit wire per decoded register, named as the gold's bit after splitnets (name[i]); vectors aren't
+    # declared, so bits we don't decode (a vector bit that is another net, e.g. r[0] = Q) aren't left undriven
+    alias, decl_alias = [], []
     for (x, y, n), (nm, i, w) in (names or {}).items():
-        width[nm] = w
-        alias.append(f"  assign {esc(nm)}[{i}] = q_{x}_{y}_{n};" if w > 1 else f"  assign {esc(nm)} = q_{x}_{y}_{n};")
-    decl_alias = [f"  wire [{w - 1}:0] {esc(b)};" if w > 1 else f"  wire {esc(b)};" for b, w in width.items() if b not in ports]
+        if nm in ports:                                  # a register named after a port (Q): the D5 trace drives it
+            continue
+        bit = f"\\{nm}[{i}] " if w > 1 else (nm if re.match(r"[A-Za-z_]\w*$", nm) else f"\\{nm} ")
+        decl_alias.append(f"  wire {bit};")
+        alias.append(f"  assign {bit} = q_{x}_{y}_{n};")
     src = f"module decoded({decl});\n"
     src += "\n".join(extra + lines + regs + decl_alias + alias) + f"\n  assign Q = {q or "1'b0"};\nendmodule\n"
     return src, problems, len(used)
@@ -177,7 +180,7 @@ def main() -> int:
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
     ys = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; hierarchy -top {top}; proc; "
-          f"flatten; opt_clean; rename {top} gold; "
+          f"flatten; opt_clean; splitnets; rename {top} gold; "
           f"read_verilog {path}; rename decoded gate; proc; opt_clean; "
           f"equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 2; "
           f"equiv_induct -seq 2; equiv_status -assert")

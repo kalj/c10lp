@@ -150,7 +150,12 @@ class Decoder:
                  and os.path.getmtime(os.path.join(OUT, f)) > os.path.getmtime(CACHE)]
         if newer:
             raise SystemExit(f"out/strict_switches.json is older than {', '.join(newer)}: run sdecode.py build first")
-        self.sw = {tuple(k.split("->")): frozenset(map(tuple, v)) for k, v in json.load(open(CACHE)).items()}
+        # codes normalised as asm.finish writes them (a cell in byte 0 / 1 of a frame wraps to the top of the frame,
+        # one plane up: (173, 1, 4) is written as (173, 252, 5); un-normalised, such switches never matched)
+        import lutpos
+        import routegraph as G
+        norm = lambda cells: frozenset(G.cell_of(f, b + lutpos.PLANE_START[p]) or (f, b, p) for f, b, p in cells)
+        self.sw = {tuple(k.split("->")): norm(v) for k, v in json.load(open(CACHE)).items()}
         self.zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
         self.byfirst = collections.defaultdict(list)     # a cell -> the switches whose code contains it

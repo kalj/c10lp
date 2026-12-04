@@ -2512,3 +2512,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   and proven equivalent 99 / 123 (the rest decoder false alarms: those files are bit-identical). Here so far: 39
   designs, 13 certified, 13 / 13 identical. Total round 2: **136 certificates, 0 false**. C4 needs 300: r3-030 (500 more
   designs) queued.
+- 2026-12-04 20:34 **Decoder fixes and a cost of the hole fix.** Decoder: cached switch codes now normalised
+  like asm.finish (byte 0 / 1 cells wrap to the top of the frame, one plane up: rd5505's pin path hop C16_X3_Y1_I7 ->
+  R4_X4_Y11_I10 never matched); the proof uses a combinational LUT model (Yosys's cyclone10lp_lcell_comb model infers
+  a latch in some configurations) and single-bit register names (splitnets on the gold). rd5505: connectivity 12 / 12,
+  one equivalence point (Q) still unproven: being looked at. After the hole fix pins still certifies and proves
+  equivalent; lock and cnt_en no longer route in their regions (pin paths and regions next to the hole).
