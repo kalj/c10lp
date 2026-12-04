@@ -290,7 +290,8 @@ class Strict:
         if key and table is self.ccls and lab in self.anc:
             import cornanalyse as CA
             base, cl = key.rsplit("|", 1)
-            if CA.regular(cl) and base in self.cpool:     # a corner pooled over the regular classes
+            if CA.regular(cl) and base in self.cpool and cl in self.cpool[base].get("exists_in", ()):
+                # a corner pooled over the regular classes, in a class where it exists (Quartus routed it there)
                 ok = self.rel(cells, lab) == sorted(self.cpool[base]["code"])
                 return "measured (pooled corner)" if ok else "not: cells differ from the pooled corner"
         return "not measured"

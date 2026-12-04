@@ -2423,3 +2423,13 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   region's missing hops occur in fewer than 6 of ~24,000 builds: Quartus almost never routes them. So pick regions
   by what is measured: mapping/regionscore.py ranks the candidate boxes (certifiable pin paths for all pins and D5)
   by the share of LAB-to-LAB connections (all LE slots) with a fully accepted path. Running.
+- 2026-12-04 03:08 **cnt_en strictly certified, bit-identical to Quartus** (region X5Y13-X6Y14, picked by
+  regionscore.py; 93 hops: 32 rules, 37 class, 17 pooled corners, 7 correlation; 134 / 134 branches honoured, timing
+  PASS, only the RCF-mode bit differs). **cnt_sclr certified but the cross-check failed**: Quartus refused one branch
+  (134 / 135) at the pooled corner C4_X5_Y9_I19 -> C4_X5_Y7_I23. **The pooled-corner rule broke on existence, not
+  codes**: that turn was accepted only for x3y1 / x7y1; pooling offered it in x5y3, where Quartus never routes it
+  (0 corpus uses; the shape only from rows = 3 mod 4). Fix (X-Ray: the set of pips is per tile type): pooled codes
+  apply only in classes where the turn exists (corpus or measurement), out/measured_corner_pooled.json "exists_in";
+  3,670 usable entries (key x regular class) instead of ~18,700. Logged in out/corner_pooled_broken.json.
+  Strict certificates cross-checked: 5 (pins x2, lock, cnt_en, cnt_sclr): 3 bit-identical, 2 failed (the pin path
+  hole, the pooled-corner existence hole), each leading to a fix.

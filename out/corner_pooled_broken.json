@@ -1,0 +1,9 @@
+[
+ {
+  "key": "C4>C4|19|2|0|23|0|4|0",
+  "time": "2026-12-04 03:10",
+  "kind": "existence (not the code)",
+  "what": "cnt_sclr strict certificate (region X5Y13-X7Y14): Quartus refused C4_X5_Y9_N0_I19 -> C4_X5_Y7_N0_I23 in the RCF cross-check (134/135 branches). The turn was accepted only for classes x3y1 / x7y1; pooling offered its code in x5y3, where Quartus never routes it (0 corpus uses at that position; the shape only with source rows = 3 mod 4).",
+  "fix": "pooled codes apply only in classes where the turn exists (Quartus routed it there, corpus or measurement): exists_in in measured_corner_pooled.json"
+ }
+]

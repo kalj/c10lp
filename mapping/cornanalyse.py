@@ -101,8 +101,29 @@ def pooled(bycls: dict) -> None:
             odd = sorted({(c, p, cl) for c, p, cl in ms if not set(map(tuple, prev[base]["code"])) <= set(c)})
             broken.append({"key": base, "time": time.strftime("%Y-%m-%d %H:%M"), "accepted code": prev[base]["code"],
                            "contradicting": [[list(map(list, c)), list(p), cl] for c, p, cl in odd]})
+    # where each turn exists: the classes Quartus routed it in (corpus) or it was measured in.  A pooled code applies
+    # only there (2026-12-03: a pooled C4 -> C4 code, measured in x3y1 / x7y1, was offered in x5y3, where Quartus
+    # never routes that turn; it refused it in cnt_sclr's cross-check: existence varies by class, codes don't)
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    seen = collections.defaultdict(set)
+    for k in bycls:
+        b_, cl_ = k.rsplit("|", 1)
+        seen[b_].add(cl_)
+    ch = os.path.join(OUT, "corpus_hops.json")
+    for h, e in (json.load(open(ch)).items() if os.path.exists(ch) else []):
+        if e.get("bad"):
+            continue
+        u, v = h.split("->")
+        if not (u.startswith(("R4_", "C4_")) and v.startswith(("R4_", "C4_"))):
+            continue
+        c = canon(u, v, anc)
+        if c:
+            b_, cl_ = c[0].rsplit("|", 1)
+            seen[b_].add(cl_)
+    for b_ in acc:
+        acc[b_]["exists_in"] = sorted(seen[b_])
     json.dump(acc, open(pp, "w"), separators=(",", ":"))
-    print(f"corner pooled table: {len(acc)} keys accepted for every regular class, not yet: {dict(rej)} -> "
+    print(f"corner pooled table: {len(acc)} keys accepted for the regular classes they exist in, not yet: {dict(rej)} -> "
           f"out/measured_corner_pooled.json")
     if broken:
         bp = os.path.join(OUT, "corner_pooled_broken.json")
