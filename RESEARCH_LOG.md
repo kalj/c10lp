@@ -2518,3 +2518,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   a latch in some configurations) and single-bit register names (splitnets on the gold). rd5505: connectivity 12 / 12,
   one equivalence point (Q) still unproven: being looked at. After the hole fix pins still certifies and proves
   equivalent; lock and cnt_en no longer route in their regions (pin paths and regions next to the hole).
+- 2026-12-04 21:29 **Round 2: one false certificate, a wrong "proven" rule.** rd5591 (local), region
+  X5Y13-X7Y14: all 31 branches honoured, one cell different: Quartus also sets (452,105,5), next to the r4r4 rule's
+  single cell for R4_X8_Y9_I11 -> R4_X12_Y9_I10. The continuation rule isn't complete where the target R4 starts
+  beside the clock spine (X12; the model already shifts driver frames there). Fixed: r4r4 doesn't count as proven for
+  targets starting at X12 / X13 / X29 / X30 (3,612 of 33,371 strict R4 -> R4 switches). Round 2 totals: 161
+  certificates (worker 123 + 25, here 36 incl. this one), 160 bit-identical. Round 3 starts on the new commit.

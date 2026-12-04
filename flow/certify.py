@@ -258,7 +258,11 @@ class Strict:
             cells = self.m.bits(u, v)
             tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
-        if t0 in RULES:
+        if t0 == "r4r4" and re.match(r"R4_X(12|13|29|30)_Y", v):
+            # the R4 -> R4 rule isn't proven where the target starts beside the clock spine (X12 / X29 and the next
+            # column): validation 2026-12-04, rd5591: R4_X8_Y9_I11 -> R4_X12_Y9_I10 lacked one of Quartus's cells
+            pass
+        elif t0 in RULES:
             return "rule"
         if not cells:
             return "not priced"
