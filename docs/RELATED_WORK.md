@@ -68,3 +68,22 @@ Its existence does tell us that a complete static switch table exists in Quartus
   nextpnr arch as a structural reference.
 - **People:** 14sea (EP4CE6, quiet since September), Siroco's author (early-stage, same goal), and Mistral's maintainer
   (active, knows how an Intel family enters nextpnr).
+
+## Project U-Ray, mithro's fork (read 2026-12-04, README and commit list only)
+
+[mithro/prjuray](https://github.com/mithro/prjuray), a fork of f4pga/prjuray (Xilinx UltraScale / UltraScale+, the
+sibling of Project X-Ray), rebuilds the database with a `generic/` flow: "random designs and feature correlation, with
+no per tile type code", 29 dies / 102 devices (Vivado 2025.2 / 2026.1; status of 2026-09-28). Every visible commit is
+co-authored by "claude". What we take from it:
+- **The method** is our correlation method (`mapping/iomatch.py`): a feature's bits are those set whenever it is used.
+  Acceptance: "a set bit is documented when it is a default bit of its tile or a bit of a feature whose bits all
+  match"; defaults per tile type (`defaults_<type>.db`), `!bit` for default bits a feature clears.
+- **Validation on held-out designs:** each database is checked against designs not used to build it (`check.py`),
+  reporting the **median number of undocumented bits per design** per die (UltraScale+ large dies 44-110, Series 7
+  2-45) and unowned bits. We adopt this as R5's progress measure (the decoder on held-out Quartus builds).
+- **CI on numbers:** `ci.sh` compares summaries on three small dies against goldens; changes that move a number come
+  with before/after tables.
+- **Parked muxes:** undriven interconnect muxes have a parked default setting (URAY_GPARK); likely relevant to our
+  defaults table and a decoder's leftover bits.
+- Self-described gaps: mux groups not in the database yet; "no independent review of the databases has been done yet".
+- Jobs run in memory-capped systemd scopes (`vrun.sh`), so an out-of-memory kill takes only that job.
