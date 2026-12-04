@@ -2413,3 +2413,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   remain). cnt_sclr's failure was a file collision with a parallel search of the same design. The two strict
   certificates (pins, lock) matched Quartus bit for bit, so the codes they used were right. Regress rerunning alone.
 - 2026-12-03 23:47 **Regress 7 / 7 again** with the locality rule (1,131 correlation codes in the normal flow too): every example 0 cells off against Quartus.
+- 2026-12-04 02:11 **Counters: what's missing.** Worker r3-021 (cleaned commit): lock certifies again in
+  X15Y13-X16Y14; cnt_clr (70 regions) / cnt_en (96) / cnt_sclr (102, here) route nowhere. In X15Y13-X16Y14 a
+  cnt_clr net fails between three LABs; strictgap: every connection 0-2 switches short. All slots x LAB pairs of the
+  region: 64 driver keys, 18 line selects, 22 neighbour links, 11 other hops (4 position classes: x0y1, x0y2, x7y1,
+  x7y2). Targeted campaigns for the drivers and selects running (6 positions per class).
