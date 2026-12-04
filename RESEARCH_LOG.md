@@ -2433,3 +2433,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   3,670 usable entries (key x regular class) instead of ~18,700. Logged in out/corner_pooled_broken.json.
   Strict certificates cross-checked: 5 (pins x2, lock, cnt_en, cnt_sclr): 3 bit-identical, 2 failed (the pin path
   hole, the pooled-corner existence hole), each leading to a fix.
+- 2026-12-04 04:23 **Strict database leak closed; counters with a clear don't route yet.** cnt_sclr in
+  X5Y13-X7Y14 routed over a hop the certifier refused (R4_X9_Y5_I23 -> C4_X10_Y6_I5): it came through the M9K path
+  library (PW wires join R4 / C4 nodes; only the pin path library was filtered in strict mode). The certifier caught
+  it (it checks every hop itself). Strict database now without the M9K / multiplier libraries. Retried in the 10 best
+  regions (regionscore.py): cnt_sclr and cnt_clr route nowhere; cnt_en (enable, no clear) certifies. A clear must
+  reach a LAB-control mux in every LAB with registers, over certain lines only. strictsearch --scored (regions in
+  score order); worker r3-021 restarted with it; cnt_sclr over all 32 scored regions here.
