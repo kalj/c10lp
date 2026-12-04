@@ -3,9 +3,11 @@
 Turn Verilog into a working bitstream for the Intel/Altera Cyclone 10 LP 10CL016 on the Arduino MKR Vidor 4000, with
 open tools only: Yosys, nextpnr and our own assembler. No Quartus is needed to build a design.
 
-The bitstream format isn't documented. This project maps it from the outside: it compiles small designs with
-Quartus Prime Lite, compares the resulting bitstreams, models what changes, and checks the models on the board. It
-extends [14sea/Cyclone_CRAM_Mapper](https://github.com/14sea/Cyclone_CRAM_Mapper) (EP4CE6) to the Vidor's chip.
+The bitstream format isn't documented, so this project maps it from the outside and checks the models on the board.
+It began as an extension of [14sea/Cyclone_CRAM_Mapper](https://github.com/14sea/Cyclone_CRAM_Mapper) (EP4CE6) and
+uses its method: compile small designs with Quartus Prime Lite, compare the bitstreams, model what changes. It has
+since grown into a separate toolchain for the Vidor's 10CL016; the upstream's EP4CE6 mapping remains the reference
+for the smaller die.
 
 ## At a glance
 
