@@ -2499,3 +2499,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Asked the worker for the refusal lines (r3-028). Memory: one strict build peaks at ~23 GB (nextpnr with the strict
   database; a table analysis 2.5 GB); two local runs were stopped for low memory; validation now 1 design at a time
   here, 2 on the worker.
+- 2026-12-04 19:17 **The validation's false certificates: the LAB grid's hole.** r3-028 (worker): all six are
+  the same refused branch, D5's output path from X5Y13 (a long detour), refused at R4_X6_Y23_I31 -> C4_X6_Y19_I22: a
+  turn accepted by the **per-class** rule (class x6y3, identical at 4 positions), never routed by Quartus at this
+  position, onto a C4 that reaches into the hole in the LAB grid (X1-X9, Y15-Y19). Position classes don't capture
+  the hole. Fixed: class codes don't apply to hops with an end within a row of the hole (codes measured at the exact
+  position still do). Also: my "23 GB per strict build" was a measurement error (it included a stale-cache rebuild
+  with 8 processes); the worker's state log showed ~4 GB at 6 parallel designs; cache rebuilds in make design are now
+  serialised (lock, 4 processes). Validation restarts on fresh results files and new seeds.

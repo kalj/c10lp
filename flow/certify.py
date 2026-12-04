@@ -270,6 +270,11 @@ class Strict:
             ok = sorted(map(list, cells)) == sorted(self.meas[f"{u}->{v}"]["cells"])
             return "measured here" if ok else "not: cells differ from the measurement"
         pu, pv = S.parse(u), S.parse(v)
+        # the hole in the LAB grid (X1-X9, Y15-Y19) isn't a position class: a wire reaching into or along it has its
+        # own structure there (2026-12-04: a class-accepted R4 -> C4 turn onto C4_X6_Y19 was refused by Quartus in
+        # six validation designs), so class codes don't apply to hops with an end within a row of it
+        if any(p_ and 1 <= p_[1] <= 9 and 14 <= p_[2] <= 20 for p_ in (pu, pv)):
+            return "not: next to the LAB grid's hole (class codes don't apply)"
         key, lab, table = None, None, None
         if pv and pv[0] == "LOCAL_INTERCONNECT" and pu and (pu[0] in ("R4", "C4") or (
                 pu[0] == "LE_BUFFER" and abs(pu[1] - pv[1]) == 1 and pu[2] == pv[2])):
