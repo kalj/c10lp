@@ -2507,3 +2507,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   position still do). Also: my "23 GB per strict build" was a measurement error (it included a stale-cache rebuild
   with 8 processes); the worker's state log showed ~4 GB at 6 parallel designs; cache rebuilds in make design are now
   serialised (lock, 4 processes). Validation restarts on fresh results files and new seeds.
+- 2026-12-04 20:18 **Validation round 2 (after the hole fix): 0 false certificates.** Worker r3-029: 300 fresh
+  designs in 20 min (16 in parallel): 123 certified (41%), **123 / 123 bit-identical to Quartus, 0 false**; decompiled
+  and proven equivalent 99 / 123 (the rest decoder false alarms: those files are bit-identical). Here so far: 39
+  designs, 13 certified, 13 / 13 identical. Total round 2: **136 certificates, 0 false**. C4 needs 300: r3-030 (500 more
+  designs) queued.
