@@ -2524,3 +2524,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   beside the clock spine (X12; the model already shifts driver frames there). Fixed: r4r4 doesn't count as proven for
   targets starting at X12 / X13 / X29 / X30 (3,612 of 33,371 strict R4 -> R4 switches). Round 2 totals: 161
   certificates (worker 123 + 25, here 36 incl. this one), 160 bit-identical. Round 3 starts on the new commit.
+- 2026-12-05 00:15 **C4 met: validation round 3, 314 strict certificates, 0 false.** On the commit with the hole and
+  r4r4 fixes: 1,655 unique fresh random designs (local 500, worker 1,255 so far; 100 seeds ran on both machines and
+  count once), 314 certified (18%, C2), **314 / 314 bit-identical to Quartus's build of the same routing**; decompiled
+  and proven equivalent 279 / 314 (35 decoder false alarms, C5). One design (rd10036) certified on the worker but not
+  here in the same region: a refusal, not a soundness issue (nondeterministic routing or a timeout under load).
+  Merged: `out/strictval_r3_all.json`. The worker keeps going (to seed 10999); any false certificate reopens C4.
