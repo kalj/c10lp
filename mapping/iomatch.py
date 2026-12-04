@@ -112,6 +112,9 @@ def main() -> int:
         if os.path.exists(rbfp):
             builds.append((rbfp, build_hops(json.load(open(f)))))
     print(f"{len(builds)} corpus builds", flush=True)
+    listed = {tuple(l.split("->")) for l in open(a[a.index("--hops") + 1]).read().split()} if "--hops" in a else set()
+    if "--check" in a:
+        listed.add(tuple(a[a.index("--check") + 1].split("->")))
     into = collections.defaultdict(set)                  # v -> builds routing anything into it
     users = collections.defaultdict(list)                # hop -> builds routing it
     every = collections.defaultdict(list)                # any hop -> builds routing it (targeted negatives)
@@ -120,8 +123,9 @@ def main() -> int:
             into[v].add(i)
             every[(u, v)].append(i)
             mu, mv = NODE.match(u), NODE.match(v)
-            # long-wire hops: from an I/O input, C16 or R24; onto a C16 / R24; into a line of the I/O row (Y0)
-            if mu and mv and (mu[1] in SRC or mv[1] in ("C16", "R24") or
+            # long-wire hops: from an I/O input, C16 or R24; onto a C16 / R24; into a line of the I/O row (Y0);
+            # with --hops, any hop of the list (e.g. a region's missing line selects and drivers)
+            if mu and mv and ((u, v) in listed or mu[1] in SRC or mv[1] in ("C16", "R24") or
                               (mv[1] == "LOCAL_INTERCONNECT" and mv[3] == "0")):
                 users[(u, v)].append(i)
     if "--check" in a:

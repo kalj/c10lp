@@ -2418,3 +2418,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   cnt_clr net fails between three LABs; strictgap: every connection 0-2 switches short. All slots x LAB pairs of the
   region: 64 driver keys, 18 line selects, 22 neighbour links, 11 other hops (4 position classes: x0y1, x0y2, x7y1,
   x7y2). Targeted campaigns for the drivers and selects running (6 positions per class).
+- 2026-12-04 02:43 **The counter region's missing hops are rare in the corpus.** Targeted probing: 7 of 64
+  drivers, 0 of 18 line selects. Correlation over the corpus (iomatch.py now takes any listed hop): all 108 of the
+  region's missing hops occur in fewer than 6 of ~24,000 builds: Quartus almost never routes them. So pick regions
+  by what is measured: mapping/regionscore.py ranks the candidate boxes (certifiable pin paths for all pins and D5)
+  by the share of LAB-to-LAB connections (all LE slots) with a fully accepted path. Running.
