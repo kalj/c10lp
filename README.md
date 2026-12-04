@@ -6,7 +6,8 @@ Arduino MKR Vidor 4000. The method is the same: compile tiny designs with Quartu
 the uncompressed RBFs, and model what changes. Nothing here reads Quartus binaries or databases (Quartus's text reports, e.g. timing reports,
 are ordinary output and may be used).
 
-**Status (2026-12-01): both goals reached.**
+**Status (2026-12-04): goals A and B reached; goal C (full reliability without Quartus) about 40% done, with the
+first three designs certified by construction and confirmed bit for bit by Quartus.**
 - **(A) A Quartus-free blinky** (2026-11-25): `make blinky` goes from Verilog to running silicon through our own
   packer, placer, router and assembler (`ynet.py`, `ypnr.py`, `router.py`, `asm.py`). D5 toggles at 2.8608 Hz
   against 48 MHz / 2²⁴ = 2.8610 Hz predicted.
@@ -24,9 +25,18 @@ are ordinary output and may be used).
   files; see "Reproducing"), and it remains an optional cross-check: `make design` without `NOCHECK=1` builds the
   same netlist in Quartus with our placement and routing forced and must get the same file (except one RCF-mode
   bit), checks timing, and runs the safety gate.
-- **Next: verified output without Quartus.** Today a file built without the cross-check is best effort. The goal
-  is a conservative flow that either certifies a file as exact from the evidence behind every bit, or refuses it
-  (`flow/certify.py`, in testing; see `STATUS.md`).
+- **(C) Full reliability without Quartus** (current goal): a file the flow certifies is correct by construction,
+  every bit it sets either a proven rule or a measured switch code, never inferred from statistics; anything else is
+  refused. Strict mode builds nextpnr's database from such switches only, so every route it finds is certifiable.
+  - Three examples are strictly certified: `pins` (all four inputs and D5), `lock` (the combination lock) and
+    `cnt_en` (a 24-bit counter with enable). Quartus, forced to the same placement and routing, builds bit-identical
+    files (except the RCF-mode bit). The two counters with a clear don't route in strict mode yet.
+  - Switch codes come from forced-route probes (the RCF oracle), from a peeling decoder over ~28,000 Quartus corpus
+    builds, and, for the pin paths' long wires, from correlation over that corpus (Project X-Ray's method). Every
+    trade-off (acceptance per position class, pooling, thresholds) is in [`docs/DECISIONS.md`](docs/DECISIONS.md),
+    with how X-Ray, Trellis and IceStorm handle the same question.
+  - Every strict certificate has been cross-checked with Quartus: 3 of 5 were bit-identical; the 2 that weren't
+    exposed holes in the method (now closed). Criteria and milestones: `STATUS.md`.
 - **Earlier results**, all still valid:
   - Die identity: the 10CL016 is the EP4CE15 die, the 10CL006 the EP4CE6 die.
   - The header checksum is decoded (the chip doesn't check it).
@@ -96,6 +106,23 @@ same placement and routing on the first build. The cross-check (`flow/ycheck.py`
 them (`make design ... NOCHECK=1`, no Quartus anywhere) the file is untested: `python3 flow/certify.py TOP` then
 grades every routing hop by its evidence (in testing, not yet a guarantee). Named examples: `make npnr-pins`, `npnr-lock`, `npnr-cnt-en`, `npnr-cnt-clr`,
 `npnr-cnt-sclr`, `npnr-rom` (all tested on the board).
+
+### Certified without Quartus (strict mode, goal C, in progress)
+
+```bash
+C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py ../nextpnr out/chipdb-strict.bba   # strict database (~6 min),
+../nextpnr/build/bba/bbasm --l out/chipdb-strict.bba \                               # into ../nextpnr/build-strict
+    ../nextpnr/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin               # (a copy of the nextpnr binary)
+C10LP_REGIONS=15,13,16,14 make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1   # ends with the verdict:
+                                              # "STRICT: certified by construction" or the hops it can't certify
+python3 flow/certify.py --strict lock         # the source of every hop: proven rule or measured switch
+```
+
+Strict mode only uses switches whose codes are measured or proven, so placement matters: `mapping/regionscore.py`
+ranks small regions by how many of their LAB-to-LAB connections are certifiable, and `mapping/strictsearch.py` tries a
+design in them (`--scored`). Certified so far: `pins` (region 19,13,20,14), `lock` (15,13,16,14), `cnt_en`
+(5,13,6,14). A certificate is the claim; the Quartus cross-check (`make design` without `NOCHECK=1`) remains the
+independent test of it.
 
 ## Quick start
 
