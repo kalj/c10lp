@@ -143,7 +143,8 @@ class Decoder:
         self.sw = {tuple(k.split("->")): frozenset(map(tuple, v)) for k, v in json.load(open(CACHE)).items()}
         labs0 = {(x, y) for (x, y), _f, _l in B.labs()}
         for k, c in rule_bundles(labs0).items():       # rule bundles: their own "destination" each, except a LUT
-            dst = ("rule",) + (k[:5] if k[0] == "lutin" else k)        # input (one source per input)
+            dst = ("rule",) + (k[:5] if k[0] == "lutin" else          # input (one source per input), a control
+                               k[:3] + (k[3].split("|")[1],) if k[0] == "ctlmux" else k)   # slot (one line)
             self.sw[(k, dst)] = c
         import lutpos
         self.lutcells = set()                            # every LUT's 16 cells (the mask: data, not configuration)

@@ -2476,3 +2476,14 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   register over the hard-wired input 0, seen as its frame -1 feedback cell) and compared with nextpnr's routed design
   (each net's driver, and the LUT-input permutation pips): **cnt_en: 106 of 106 LUT inputs, same source LE or pin**.
   Next: LUT functions and registers (output selects: F or Q), then a netlist and Yosys equivalence.
+- 2026-12-04 14:47 **R5 / C5: a certified bitstream decompiled and proven equivalent.** flow/snetlist.py builds a
+  netlist from the bitstream alone (sdecode.py's switches and rule bundles): each placed LE a LUT4 with the mask from
+  its cells (minterm bit j = physical input j), a register where its pair-select cell is set (clock enable from the
+  LAB control mux's enable line), inputs traced with their output path (direct line / buffer, output select 1 =
+  combinational), the own register over input 0, pins by their pin path, D5 from the output path. Yosys proves it
+  equivalent to Yosys's synthesized netlist (out/TOP.json with the cyclone10lp cell models; dffeas through a
+  one-async-input model, data/dffeas_equiv.v): equiv_make / equiv_simple / equiv_induct, registers paired through the
+  synthesized netlist's names (nextpnr's net nB = Yosys bit B) and the pairing proven. **cnt_en: EQUIVALENT.**
+  Negative control: one LUT mask bit flipped in the decoded netlist -> not equivalent. Fixed on the way: the control
+  mux resolved per slot like a routing mux (two candidate lines per enable slot had matched). The anchor: IceStorm's
+  icebox_vlog + Yosys equivalence.

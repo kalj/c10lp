@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Decoder (goal C, R5), step 4: a netlist from the bitstream alone, proven equivalent to the source (criterion C5).
+
+From the decoded switches and rule bundles (flow/sdecode.py): every placed LE (its "used" cell) becomes a LUT4 with
+the mask in its 16 cells (minterm bit j = physical input j) and, where its register pair-select cell is set, a
+register on K (D = the LUT output; clock enable from the LAB control mux's enable line, traced like any LUT input).
+Each LUT input is traced to its source as in flow/sconnect.py, keeping the path: an LE's direct (local) line or one
+of its buffers (second path), whose output select says combinational (1) or registered (0) (le_output_select.json);
+an LE's own register over the hard-wired input 0; or a pin (D1..D4 = A..D, by the pin path it starts on).  D5 is
+the LE output driving the output path.  The netlist is written as Verilog and Yosys proves it equivalent to the
+source (miter, SAT with temporal induction from all-zero registers).
+
+  snetlist.py V TOP [RBF]       (default RBF: out/ypnr_TOP.rbf)
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
+OUT = os.path.join(HERE, "out")
+NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
+PINS = {"PIN_N3": "A", "PIN_P3": "B", "PIN_R3": "C", "PIN_T3": "D"}
+
+
+def reg_names_yosys(top: str) -> dict:
+    """(x, y, slot n) -> the register's net in Yosys's synthesized netlist (out/TOP.json), as name[index]: nextpnr's
+    net nB is Yosys's bit B (c10lp_netlist.py), and the DFF at a bel drives its Q net."""
+    r = json.load(open(os.path.join(OUT, f"npnr_{top}_routed.json")))
+    mod = next(iter(r["modules"].values()))
+    bitname = {}
+    for nm, net in mod["netnames"].items():
+        for b in net["bits"]:
+            bitname[b] = nm
+    y = json.load(open(os.path.join(OUT, f"{top}.json")))
+    ym = y["modules"][top]
+    yname = {}
+    for nm, net in ym["netnames"].items():
+        for i, b in enumerate(net["bits"]):
+            if isinstance(b, int) and (b not in yname or nm.startswith("$") < yname[b][0].startswith("$")):
+                yname[b] = (nm, i, len(net["bits"]))
+    out = {}
+    for _c, cell in mod["cells"].items():
+        m = re.match(r"X(\d+)Y(\d+)/LE(\d+)_FF$", cell.get("attributes", {}).get("NEXTPNR_BEL", ""))
+        if not (m and cell["connections"].get("Q")):
+            continue
+        nn = bitname.get(cell["connections"]["Q"][0], "")
+        if re.match(r"n(\d+)$", nn) and int(nn[1:]) in yname:
+            nm, i, w = yname[int(nn[1:])]
+            out[(int(m[1]), int(m[2]), 2 * int(m[3]))] = (nm, i, w)
+    return out
+
+
+def reg_names(top: str) -> dict:
+    """(x, y, slot n) -> the source design's name of the register placed there (nextpnr's routed design: the DFF at
+    that bel, its Q net's name): a hint for the equivalence proof, which checks it (a wrong one fails the proof)."""
+    r = json.load(open(os.path.join(OUT, f"npnr_{top}_routed.json")))
+    mod = next(iter(r["modules"].values()))
+    name_of = {}
+    for nm, net in mod["netnames"].items():
+        for i, b in enumerate(net["bits"]):
+            if not nm.startswith("$") and (b not in name_of or "$" in name_of[b]):
+                name_of[b] = f"{nm}[{i}]" if len(net["bits"]) > 1 else nm
+    out = {}
+    for _c, cell in mod["cells"].items():
+        m = re.match(r"X(\d+)Y(\d+)/LE(\d+)_FF$", cell.get("attributes", {}).get("NEXTPNR_BEL", ""))
+        if m and cell["connections"].get("Q"):
+            nm = name_of.get(cell["connections"]["Q"][0])
+            if nm:
+                out[(int(m[1]), int(m[2]), 2 * int(m[3]))] = nm
+    return out
+
+
+def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> str:
+    import lutpos
+    import sdecode as SD
+    d = SD.Decoder()
+    r = d.decode(rbf)
+    rules = {k for (k, _v) in r["switches"] if isinstance(k, tuple)}
+    back = {v: u for (u, v) in r["switches"] if isinstance(u, str)}
+    lib = json.load(open(os.path.join(OUT, "iopaths.json")))
+    pin_of = {}                                          # a pin path's nodes -> its pin
+    for key, path in lib["input"].items():
+        for nd in path:
+            pin_of.setdefault(nd, key.split("|")[0])
+    used = sorted((k[1], k[2], k[3]) for k in rules if k[0] == "used")
+
+    def le_sig(x, y, n, path):
+        """The signal an LE drives on `path` ('direct' or buffer parity 0 / 1): its LUT (F) or register (Q)."""
+        key = ("osel", x, y, n, "direct_line") if path == "direct" else ("osel2", x, y, n, path)
+        return f"f_{x}_{y}_{n}" if key in rules else f"q_{x}_{y}_{n}"
+
+    def trace(w):
+        seen = set()
+        while w in back and w not in seen:
+            seen.add(w)
+            w = back[w]
+        m = NODE.match(w)
+        if m and m[1] == "LE_BUFFER":
+            b = int(m[5])
+            return le_sig(int(m[2]), int(m[3]), 2 * (b // 2), b % 2)
+        for nd in (w,) + tuple(seen):
+            if nd in pin_of and pin_of[nd] in PINS:
+                return PINS[pin_of[nd]]
+        return None
+
+    lines, inputs, problems = [], {}, []
+    for (k) in rules:
+        if k[0] == "feedback":
+            inputs[(k[1], k[2], k[3], 0)] = f"q_{k[1]}_{k[2]}_{k[3]}"
+        elif k[0] == "lutin":
+            _t, x, y, n, inp, kind, src = k
+            if kind == "LL":
+                s = le_sig(x, y, 2 * int(src), "direct")
+            else:
+                s = trace(f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{src}")
+            if s is None:
+                problems.append(f"LE X{x}Y{y} N{n} input {inp}: source not traced")
+            inputs[(x, y, n, int(inp))] = s or "1'b1"
+    # clock enables per LAB: the control mux's slot-2 line (ctlmux "k|2") when the LAB uses ENA
+    ena = {}
+    for k in rules:
+        if k[0] == "ctlmux" and k[3].endswith("|2") and ("ctlport", k[1], k[2], "ENA") in rules:
+            ena[(k[1], k[2])] = trace(f"LOCAL_INTERCONNECT_X{k[1]}_Y{k[2]}_N0_I{k[3].split('|')[0]}") or "1'b1"
+    regs = []
+    for x, y, n in used:
+        cells = lutpos._predict_phys(x, y, n)
+        mask = sum(1 << i for i, (f, b, p) in enumerate(cells) if rbf[32 + f * 255 + b] >> p & 1)
+        ins = [inputs.get((x, y, n, j), "1'b1") for j in range(4)]
+        lines.append(f"  wire f_{x}_{y}_{n}; wire [15:0] m_{x}_{y}_{n} = 16'h{mask:04x};")
+        lines.append(f"  assign f_{x}_{y}_{n} = m_{x}_{y}_{n}[{{{ins[3]}, {ins[2]}, {ins[1]}, {ins[0]}}}];")
+        if ("pair", x, y, n) in rules:
+            en = ena.get((x, y), "1'b1")
+            regs.append(f"  reg q_{x}_{y}_{n} = 1'b0;\n  always @(posedge K) if ({en}) q_{x}_{y}_{n} <= f_{x}_{y}_{n};")
+        else:
+            lines.append(f"  wire q_{x}_{y}_{n} = 1'b0;")
+    # D5: the output path's line in the I/O block at X6Y0, traced back
+    q = None
+    for v in back:
+        if v.startswith("LOCAL_INTERCONNECT_X6_Y0_"):
+            q = trace(v)
+    if q is None:
+        problems.append("D5's driver not traced")
+    # the source module's ports (the miter needs the same interface); a pin the source lacks reads 0
+    decl = ", ".join(f"output wire {p_}" if p_ == "Q" else f"input wire {p_}" for p_ in ports)
+    extra = [f"  wire {p_} = 1'b0;" for p_ in ("A", "B", "C", "D") if p_ not in ports]
+    # registers under the design's names (vectors rebuilt from name[i]), so the proof can pair them with the source's
+    alias, width = [], {}
+    esc = lambda nm: nm if re.match(r"[A-Za-z_]\w*$", nm) else f"\\{nm} "
+    for (x, y, n), (nm, i, w) in (names or {}).items():
+        width[nm] = w
+        alias.append(f"  assign {esc(nm)}[{i}] = q_{x}_{y}_{n};" if w > 1 else f"  assign {esc(nm)} = q_{x}_{y}_{n};")
+    decl_alias = [f"  wire [{w - 1}:0] {esc(b)};" if w > 1 else f"  wire {esc(b)};" for b, w in width.items() if b not in ports]
+    src = f"module decoded({decl});\n"
+    src += "\n".join(extra + lines + regs + decl_alias + alias) + f"\n  assign Q = {q or '1b0'};\nendmodule\n"
+    return src, problems, len(used)
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    if len(a) < 2:
+        raise SystemExit(__doc__)
+    v, top = a[0], a[1]
+    os.chdir(HERE)
+    rbf = open(a[2] if len(a) > 2 else os.path.join(OUT, f"ypnr_{top}.rbf"), "rb").read()
+    hdr = re.search(r"module\s+" + re.escape(top) + r"\s*\((.*?)\);", open(v).read(), re.S)
+    ports = tuple(re.findall(r"\b([A-Z])\b(?=\s*[,)]|\s*$)", hdr.group(1) + ")")) if hdr else ("K", "A", "B", "C", "D", "Q")
+    src, problems, n = decompile(rbf, ports, reg_names_yosys(top) if "--no-hints" not in a else None)
+    path = os.path.join(OUT, f"decoded_{top}.v")
+    open(path, "w").write(src)
+    print(f"{top}: {n} LEs decompiled -> {path}" + (f"; {len(problems)} problems" if problems else ""))
+    for p in problems[:8]:
+        print("  ", p)
+    # gold: the source with unused ports padded to the decoded module's interface
+    # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
+    ys = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; hierarchy -top {top}; proc; "
+          f"flatten; opt_clean; rename {top} gold; "
+          f"read_verilog {path}; rename decoded gate; proc; opt_clean; "
+          f"equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 2; "
+          f"equiv_induct -seq 2; equiv_status -assert")
+    p = subprocess.run(["yosys", "-q", "-p", ys], capture_output=True, text=True)
+    ok = p.returncode == 0
+    print("EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)" if ok else "NOT PROVEN EQUIVALENT")
+    if not ok:
+        print("\n".join((p.stdout + p.stderr).strip().splitlines()[-8:]))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
