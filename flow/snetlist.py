@@ -38,9 +38,13 @@ def reg_names_yosys(top: str) -> dict:
     y = json.load(open(os.path.join(OUT, f"{top}.json")))
     ym = y["modules"][top]
     yname = {}
+    ports = set(ym.get("ports", {}))
+
+    def rank(nm):                                        # prefer a plain register name over a port's (Q) or a $ name
+        return (nm.startswith("$"), nm in ports)
     for nm, net in ym["netnames"].items():
         for i, b in enumerate(net["bits"]):
-            if isinstance(b, int) and (b not in yname or nm.startswith("$") < yname[b][0].startswith("$")):
+            if isinstance(b, int) and (b not in yname or rank(nm) < rank(yname[b][0])):
                 yname[b] = (nm, i, len(net["bits"]))
     out = {}
     for _c, cell in mod["cells"].items():
@@ -179,14 +183,23 @@ def main() -> int:
         print("  ", p)
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
-    ys = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; hierarchy -top {top}; proc; "
-          f"flatten; opt_clean; splitnets; rename {top} gold; "
-          f"read_verilog {path}; rename decoded gate; proc; opt_clean; "
-          f"equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 2; "
-          f"equiv_induct -seq 2; equiv_status -assert")
-    p = subprocess.run(["yosys", "-q", "-p", ys], capture_output=True, text=True)
-    ok = p.returncode == 0
-    print("EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)" if ok else "NOT PROVEN EQUIVALENT")
+    load = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; hierarchy -top {top}; proc; "
+            f"flatten; opt_clean; splitnets; rename {top} gold; "
+            f"read_verilog {path}; rename decoded gate; proc; opt_clean; ")
+    # 1) registers paired by name, the pairing proven (induction depth 5: depth 2 left true points unproven, rd9645);
+    # 2) else a miter of the outputs, SAT with temporal induction from all-zero registers (both power up 0)
+    tries = [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
+              "equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 5; equiv_induct -seq 5; "
+              "equiv_status -assert"),
+             ("miter of the outputs, SAT with temporal induction from all-zero registers",
+              "miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
+              "sat -verify -tempinduct -prove trigger 0 -set-init-zero -maxsteps 40 miter")]
+    for how, cmd in tries:
+        p = subprocess.run(["yosys", "-q", "-p", load + cmd], capture_output=True, text=True)
+        ok = p.returncode == 0
+        if ok:
+            break
+    print(f"EQUIVALENT (Yosys: {how})" if ok else "NOT PROVEN EQUIVALENT")
     if not ok:
         print("\n".join((p.stdout + p.stderr).strip().splitlines()[-8:]))
     return 0 if ok else 1

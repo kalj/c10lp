@@ -2530,3 +2530,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   and proven equivalent 279 / 314 (35 decoder false alarms, C5). One design (rd10036) certified on the worker but not
   here in the same region: a refusal, not a soundness issue (nondeterministic routing or a timeout under load).
   Merged: `out/strictval_r3_all.json`. The worker keeps going (to seed 10999); any false certificate reopens C4.
+- 2026-12-05 00:40 **Decoder false alarms (C5): the proof was too shallow.** All 9 local ones (round 3) were points
+  left unproven at induction depth 2, plus a register whose name hint was the port Q (r[0] = Q, so unpaired). Fixed in
+  flow/snetlist.py: hints prefer the register's own name over a port's; induction depth 5; fallback a miter of the
+  outputs with SAT temporal induction from all-zero registers. **9 / 9 now proven equivalent.** Mutation check (each
+  of the 16 bits of a LUT flipped, rd9645 and rd9945): both methods reject exactly the mutants on reachable LUT
+  entries (4 each; the other 12 sit behind inputs tied to 1 and can't change behaviour). The worker's 26 are queued
+  for a recheck.
