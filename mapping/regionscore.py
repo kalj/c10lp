@@ -27,7 +27,11 @@ def _tile(xy):
     if _G is None:
         _G = True
     out = []
-    for s, d in SG.A.tile_pips(SG.m, SG.dw, SG.nb, *xy):
+    try:
+        pips = SG.A.tile_pips(SG.m, SG.dw, SG.nb, *xy)
+    except Exception:                                    # noqa: BLE001  (a LAB the generator can't price here)
+        return None
+    for s, d in pips:
         u, v = SG.absn(s, *xy), SG.absn(d, *xy)
         if u and v:
             out.append((u, v, 0 if not SG.st.status(u, v).startswith("not") else 1))
@@ -69,9 +73,14 @@ def main() -> int:
     print(f"{len(boxes)} candidate boxes; routing graph over {len(need)} LABs", flush=True)
     g = collections.defaultdict(list)
     with ProcessPoolExecutor(int(os.environ.get("JOBS", "12"))) as ex:
+        skipped = 0
         for pips in ex.map(_tile, need, chunksize=4):
+            if pips is None:
+                skipped += 1
+                continue
             for u, v, c in pips:
                 g[u].append((v, c))
+    print(f"  {skipped} LABs skipped (no tile pips)", flush=True)
     res = []
     for box in boxes:
         ok = tot = 0
