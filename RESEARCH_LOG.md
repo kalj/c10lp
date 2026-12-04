@@ -2471,3 +2471,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   columns 22 (the fixed bundles, by position), **unknown 0**. Caveats: small LE bundles (1-2 cells) could match by
   coincidence; the netlist-and-equivalence step checks them. Recorded in DECISIONS: the two fixed bundles (D5 mux
   codes, 34 global clock cells) as measured configuration.
+- 2026-12-04 11:29 **R5 step 3: connectivity read back from the bitstream** (flow/sconnect.py). Every LUT input
+  traced through the decoded switches (LUT-input mux -> LAB line -> routing -> an LE buffer or pin path; an LE's own
+  register over the hard-wired input 0, seen as its frame -1 feedback cell) and compared with nextpnr's routed design
+  (each net's driver, and the LUT-input permutation pips): **cnt_en: 106 of 106 LUT inputs, same source LE or pin**.
+  Next: LUT functions and registers (output selects: F or Q), then a netlist and Yosys equivalence.
