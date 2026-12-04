@@ -84,6 +84,8 @@ def rule_bundles(labs) -> dict:
     import asm
     out = {}
     ctl = json.load(open(os.path.join(OUT, "ctlmux.json")))
+    osel = json.load(open(os.path.join(HERE, "data", "le_output_select.json")))
+    dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
     ffc = json.load(open(os.path.join(HERE, "data", "ff_control.json")))
     for y in sorted({y for _x, y in labs}):            # row clock selects (one per clock region and row)
         low, plane = lutpos.ROW[y]
@@ -103,13 +105,36 @@ def rule_bundles(labs) -> dict:
             out[("ctlmux", x, y, key)] = {G.cell_of(f0 + f, l0 + r) for f, r in code}
         for port, (lab, _own) in asm.Asm.CONTROL.items():   # a control port used (LAB-wide cells)
             out[("ctlport", x, y, port)] = {G.cell_of(f0 + f, l0 + r) for (f, r), v in lab.items() if v}
-        for n in range(16):                            # per-register sync / async-clear enables
-            out[("sclr_en", x, y, n)] = {(f0 + ffc["frame_offset"], lo + ffc["sync_enable"][n // 2] if n // 2 < len(ffc["sync_enable"]) else lo, bit)}
-            out[("aclr_en", x, y, n)] = {(f0 + ffc["aclr_frame_offset"], lo + ffc["aclr_enable"][n // 2] if n // 2 < len(ffc["aclr_enable"]) else lo, bit)}
+        for n in range(0, 32, 2):                      # per LE (slot n = N0, N2, ...; asm.py's LE configuration)
+            k = n // 2
+            out[("sclr_en", x, y, n)] = {(f0 + ffc["frame_offset"], lo + ffc["sync_enable"][k], bit)}
+            out[("aclr_en", x, y, n)] = {(f0 + ffc["aclr_frame_offset"], lo + ffc["aclr_enable"][k], bit)}
+            out[("pair", x, y, n)] = {(f0 + ffc["frame_offset"], lo + ffc["pair_select_predicted"][k], bit)}
+            try:
+                c = lutpos._predict_phys(x, y, n)
+            except (ValueError, KeyError):
+                continue
+            g0, glo, gbit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+            odd = k % 2
+            out[("used", x, y, n)] = {(g0 - 1, glo + (1 if odd else 0), gbit)}
+            out[("feedback", x, y, n)] = {(g0 - 1, glo + (0 if odd else 1), gbit)}
+            for which, fr in osel["frames"].items():   # LE output selects
+                out[("osel", x, y, n, which)] = {(g0 + fr, glo + odd, gbit)}
+            for bpar in (0, 1):
+                out[("osel2", x, y, n, bpar)] = {(g0 + 8, glo + (odd ^ bpar), gbit)}
+            for key, e in dw.items():                  # LUT-input muxes: die-wide codes (source, input, parity)
+                if key.startswith("_"):
+                    continue
+                kind, src, inp, par = key.split("|")
+                if int(par) == odd:
+                    out[("lutin", x, y, n, inp, kind, src)] = {(g0 + df, glo + (col - 2 if odd else col), gbit)
+                                                                for df, col in e}
         cf, rl = R._col_frame(x), R._row_index(y)       # the LAB's clock through a line / straight from the buffer
         out[("clk_line", x, y)] = {G.cell_of(cf + f, rl + l) for f, l in asm.Asm.CLK_VIA_LINE}
         out[("clk_direct", x, y)] = {G.cell_of(cf + asm.Asm.CLK_DIRECT[0], rl + asm.Asm.CLK_DIRECT[1])}
-    return {k: frozenset(c for c in v if c) for k, v in out.items() if v and None not in v}
+    # normalised as asm.finish does (an LE-relative byte offset can cross a plane boundary)
+    norm = lambda cells: {G.cell_of(f, b + lutpos.PLANE_START[p]) or (f, b, p) for f, b, p in cells}
+    return {k: frozenset(norm(v)) for k, v in out.items() if v and None not in v}
 
 
 class Decoder:
@@ -117,8 +142,17 @@ class Decoder:
         import basegen as B
         self.sw = {tuple(k.split("->")): frozenset(map(tuple, v)) for k, v in json.load(open(CACHE)).items()}
         labs0 = {(x, y) for (x, y), _f, _l in B.labs()}
-        for k, c in rule_bundles(labs0).items():       # rule bundles: their own "destination" each
-            self.sw[(k, ("rule",) + k)] = c
+        for k, c in rule_bundles(labs0).items():       # rule bundles: their own "destination" each, except a LUT
+            dst = ("rule",) + (k[:5] if k[0] == "lutin" else k)        # input (one source per input)
+            self.sw[(k, dst)] = c
+        import lutpos
+        self.lutcells = set()                            # every LUT's 16 cells (the mask: data, not configuration)
+        for (x, y) in labs0:
+            for n in range(0, 32, 2):
+                try:
+                    self.lutcells |= {tuple(c) for c in lutpos._predict_phys(x, y, n)}
+                except (ValueError, KeyError):
+                    pass
         self.zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
         self.byfirst = collections.defaultdict(list)     # a cell -> the switches whose code contains it
@@ -172,10 +206,15 @@ class Decoder:
             if c in explained:
                 cat["routing"] += 1
                 continue
+            if c in self.lutcells:
+                cat["lut mask"] += 1
+                continue
             z = self.zone(c)
-            if z == "routing":
+            if z in ("routing", "le"):
                 unknown.append(c)
-            cat[z if z != "routing" else "unknown"] += 1
+                cat["unknown (" + z + " area)"] += 1
+            else:
+                cat[z] += 1
         return {"switches": chosen, "ambiguous": amb, "cells": cat, "unknown": sorted(unknown)}
 
 

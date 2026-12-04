@@ -2464,3 +2464,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (C4_X6_Y8_I18 -> C16_X6_Y0_I0: a wider-window run had added a stray cell); regress 7 / 7. lock no longer routes in
   its region (placement now needs neighbour links that aren't accepted there); retrying neighbouring regions.
 - 2026-12-04 10:49 lock certifies again in 16,13,17,14 (bit-identical to Quartus: 63 / 63 branches, only the RCF-mode bit); with today's tables pins, lock and cnt_en all certify and match.
+- 2026-12-04 11:08 **R5: cnt_en decodes with every set bit explained.** sdecode.py now also knows the LE
+  configuration the assembler writes (LUT-input muxes from limux_dw.json, output selects, register pair select, the
+  frame -1 used / feedback cells, enables) and the LUT cells. cnt_en (strict, certified): 290 entries decoded (all 89
+  routed switches among them, 0 ambiguous); set cells: routing and rule bundles 437, LUT masks 209, periphery / clock
+  columns 22 (the fixed bundles, by position), **unknown 0**. Caveats: small LE bundles (1-2 cells) could match by
+  coincidence; the netlist-and-equivalence step checks them. Recorded in DECISIONS: the two fixed bundles (D5 mux
+  codes, 34 global clock cells) as measured configuration.
