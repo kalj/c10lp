@@ -155,7 +155,7 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> s
         alias.append(f"  assign {esc(nm)}[{i}] = q_{x}_{y}_{n};" if w > 1 else f"  assign {esc(nm)} = q_{x}_{y}_{n};")
     decl_alias = [f"  wire [{w - 1}:0] {esc(b)};" if w > 1 else f"  wire {esc(b)};" for b, w in width.items() if b not in ports]
     src = f"module decoded({decl});\n"
-    src += "\n".join(extra + lines + regs + decl_alias + alias) + f"\n  assign Q = {q or '1b0'};\nendmodule\n"
+    src += "\n".join(extra + lines + regs + decl_alias + alias) + f"\n  assign Q = {q or "1'b0"};\nendmodule\n"
     return src, problems, len(used)
 
 

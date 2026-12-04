@@ -2487,3 +2487,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Negative control: one LUT mask bit flipped in the decoded netlist -> not equivalent. Fixed on the way: the control
   mux resolved per slot like a routing mux (two candidate lines per enable slot had matched). The anchor: IceStorm's
   icebox_vlog + Yosys equivalence.
+- 2026-12-04 15:27 **All three certified designs decompiled and proven equivalent:** pins, lock and cnt_en
+  (flow/snetlist.py against Yosys's synthesized netlists). pins first failed only because the decoder's switch cache
+  predated a released pin path code; sdecode.py now refuses a cache older than its source tables.

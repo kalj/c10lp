@@ -137,9 +137,19 @@ def rule_bundles(labs) -> dict:
     return {k: frozenset(norm(v)) for k, v in out.items() if v and None not in v}
 
 
+SOURCES = ("measured_class.json", "measured_class_hold.json", "measured_drv_class.json", "measured_corner_class.json",
+           "measured_corner_pooled.json", "measured_sel.json", "measured_iopath.json", "hopfix.json", "iopaths.json")
+
+
 class Decoder:
     def __init__(self):
         import basegen as B
+        # the cache must be newer than the tables it was built from (a code released after it went missing: pins,
+        # 2026-12-04)
+        newer = [f for f in SOURCES if os.path.exists(os.path.join(OUT, f))
+                 and os.path.getmtime(os.path.join(OUT, f)) > os.path.getmtime(CACHE)]
+        if newer:
+            raise SystemExit(f"out/strict_switches.json is older than {', '.join(newer)}: run sdecode.py build first")
         self.sw = {tuple(k.split("->")): frozenset(map(tuple, v)) for k, v in json.load(open(CACHE)).items()}
         labs0 = {(x, y) for (x, y), _f, _l in B.labs()}
         for k, c in rule_bundles(labs0).items():       # rule bundles: their own "destination" each, except a LUT
