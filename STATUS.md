@@ -26,6 +26,9 @@ Updated 2026-12-04 07:07. History and reasoning: RESEARCH_LOG.md.
   Quartus's); `make design ... NOCHECK=1` runs with no Quartus at all.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
+- **Later, for bigger designs** (user 2026-12-04: after goal C): carry chains in the flow (arithmetic mode is mapped
+  and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
+  the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing.
 - **Running now:** corpus builds + peeling on both machines overnight (tables, correlation samples). Next: the
   clear counters (control-line-aware placement or measuring their specific hops), then R5 (decoder).
