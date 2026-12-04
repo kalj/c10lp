@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-04 07:07. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-04 15:54. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -10,18 +10,20 @@ Updated 2026-12-04 07:07. History and reasoning: RESEARCH_LOG.md.
   2026-12-01 (Quartus is now only the optional cross-check).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **Current goal**; done when every
-  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 40% done**: R1, R2 done; R3 ~65%; R4 ~35%, **three designs (pins, lock,
-  cnt_en) strictly certified and bit-identical to Quartus's build of the same routing**; R5 started. Open: counters
-  with a clear, then the decoder (R5) and validation at scale (R6).
+  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 45% done**: R1, R2 done; R3 ~65%; R4 ~35%; R5 ~45%. **Three designs (pins,
+  lock, cnt_en) pass every check: certified by construction, bit-identical to Quartus's build of the same routing,
+  every set bit explained by the decoder, and decompiled to a netlist proven equivalent to the design.** Open: counters
+  with a clear (strict routing), the held-out unknown-bit measure (R5), validation at scale (R6).
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
   on the board, among them a combination lock, a ROM and a multiply.
 - **How reliable:** strict certification (goal C, `make design ... STRICT=1`, `certify.py --strict`): pins, lock
-  and cnt_en certified by construction and bit-identical to Quartus; 5 strict certificates cross-checked so far, 3
-  identical, 2 failed and each closed a hole (pin path hops trusted without measured bits; pooled corners offered where
-  the turn doesn't exist). The soft grade (statistical) remains for everything else: 100/100 exact on the first build,
-  57/60 small and 27/40 bigger designs certified, no false certificate since the legality check.
+  and cnt_en certified by construction; 8 strict certificates cross-checked with Quartus so far, 6 bit-identical, 2
+  failed and each closed a hole (pin path hops trusted without measured bits; pooled corners offered where the turn
+  doesn't exist). Independently, the decoder explains every bit of the three files and their decompiled netlists are
+  proven equivalent (`flow/sdecode.py`, `flow/snetlist.py`). The soft grade (statistical) remains for everything
+  else: 100/100 exact on the first build, 57/60 small and 27/40 bigger designs certified.
 - **No Quartus needed:** `make baseline` generates the empty design (rules + a defaults table, byte-identical to
   Quartus's); `make design ... NOCHECK=1` runs with no Quartus at all.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
@@ -30,12 +32,13 @@ Updated 2026-12-04 07:07. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing.
-- **Running now:** corpus builds + peeling on both machines overnight (tables, correlation samples). Next: the
-  clear counters (control-line-aware placement or measuring their specific hops), then R5 (decoder).
+- **Running now:** corpus builds + peeling on both machines (tables, correlation samples). Next: the held-out
+  unknown-bit measure (the decoder on Quartus builds not used in the tables), the counters with a clear.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
-  (`docs/WORKER.md`), at 75% (12 parallel builds). Four abrupt resets under load on 2026-12-02/03 (power transients
-  likely; the PSU is an old Corsair RM1000); with ECO mode 105 W and a new BIOS, none since (about 18 h). It restarts
-  its session itself after a reset and stops after two within 2 h.
+  (`docs/WORKER.md`); today at 25% (3 parallel builds) while the user uses it, 75% at other times when allowed. Four
+  abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
+  105 W and a new BIOS, none since (about 28 h). It restarts its session itself after a reset and stops after two
+  within 2 h.
 
 ## Milestones
 
@@ -86,9 +89,9 @@ Done when all of these hold with frozen tables:
 | # | Criterion | Today |
 |---|---|---|
 | C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | **strictly certified and bit-identical to Quartus: pins, lock, cnt_en (2026-12-03/04)**; cnt_clr / cnt_sclr not yet |
-| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | line selects 3,441 per class; neighbour links 86 (5 held out); drivers 1,797; corners 2,891 per class plus 533 pooled keys (3,674 key x class entries where the turn exists); pin path long-wire hops 1,131 by correlation (90 held out or rejected); 400 sampled core connections 28.5% strictly routable (2026-12-03); the best placement regions ~60% of their LAB-to-LAB connections (mapping/regionscore.py) |
+| C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | line selects 3,479 per class; neighbour links 86 (5 held out); drivers 1,812; corners 2,913 per class plus 534 pooled keys (3,686 key x class entries where the turn exists); pin path long-wire hops 1,138 by correlation (83 held out or rejected); 400 sampled core connections 28.5% strictly routable (2026-12-03); the best placement regions ~60% of their LAB-to-LAB connections (mapping/regionscore.py) |
 | C3 | **Assumptions tested:** composition (designs combining many measured switches at once) exact against Quartus in every case of a test set | not started |
-| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | strict: 5 certificates cross-checked: 3 bit-identical (pins, lock, cnt_en), 2 failed, each closing a hole (pin path hops counted as proven; pooled corners offered where the turn doesn't exist); soft grade: 1 false in about 190 |
+| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | strict: 8 certificates cross-checked: 6 bit-identical (pins x2, lock x2, cnt_en x2, one of them on the second machine), 2 failed, each closing a hole (pin path hops counted as proven; pooled corners offered where the turn doesn't exist); soft grade: 1 false in about 190 |
 | C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | **pins, lock and cnt_en (2026-12-04): each certified bitstream decodes with every set bit explained (0 unknown) and decompiles to a netlist Yosys proves equivalent to its synthesized netlist** (flow/sdecode.py, flow/snetlist.py; a one-bit-flipped control fails) |
 | C6 | **Silicon:** at least 5 new strict-certified designs, never cross-checked, pass on the board | 0 |
 | C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | clone build byte-identical (also on the 7950X: same chip database and tables fingerprint); regress 7/7 |
