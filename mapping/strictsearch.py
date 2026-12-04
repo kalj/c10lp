@@ -7,7 +7,7 @@ D5 is driven from (pin path library, out/iopaths.json), nearest the die centre f
 `make design STRICT=1 NOCHECK=1` (C10LP_REGIONS); the first that routes is certified (certify.py --strict).
 Results appended to out/strictsearch_<top>.json.
 
-  strictsearch.py V TOP [--max N] [--blocks] [--part K/N]   (--part: every N-th candidate from K, for parallel runs)
+  strictsearch.py V TOP [--max N] [--blocks | --scored] [--part K/N]   (--scored: out/regionscore.json's order)   (--part: every N-th candidate from K, for parallel runs)
 """
 import json
 import os
@@ -49,7 +49,10 @@ def main() -> int:
     a = sys.argv[1:]
     v, top = a[0], a[1]
     mx = int(a[a.index("--max") + 1]) if "--max" in a else 200
-    regs = candidates("--blocks" in a)[:mx]
+    if "--scored" in a:                                  # the regions ranked by mapping/regionscore.py, best first
+        regs = [r["box"] for r in json.load(open(os.path.join(OUT, "regionscore.json")))][:mx]
+    else:
+        regs = candidates("--blocks" in a)[:mx]
     part = ""
     if "--part" in a:
         k, n = map(int, a[a.index("--part") + 1].split("/"))
