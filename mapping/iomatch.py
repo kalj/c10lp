@@ -80,12 +80,18 @@ def window(v: str, anc: dict):
             (min(l for _f, l in near) - 90, max(l for _f, l in near) + 3))
 
 
-def local(code, anc) -> bool:
+def local(code, anc, edge=False) -> bool:
     """A switch's cells lie together: all within one LAB's area (frames -22..+26, rows -90..+3 of its anchor; the
     periphery frames, an I/O block's, apart).  Every strictly accepted table code is (spans <= 40 frames); a code
     spanning several LABs holds another hop's cells (lock's regress, 2026-12-03: a line select 140 frames off at the
     R4's far end, where Quartus always continued it)."""
     core = [c for c in code if c[0] > PERIPH]
+    if edge:
+        # a hop at the bottom edge (from a pin, or onto row 0-1): the I/O row's cells lie outside every LAB area,
+        # like the periphery; the cells inside LAB areas must still lie in one (pins' output path: 25 edge codes
+        # were rejected without this, among them hops of a certificate Quartus confirmed bit for bit)
+        core = [c for c in core if any(f0 - 22 <= c[0] <= f0 + 26 and l0 - 90 <= c[1] <= l0 + 3
+                                       for f0, l0 in anc.values())]
     if not core:
         return True
     return any(all(f0 - 22 <= f <= f0 + 26 and l0 - 90 <= r <= l0 + 3 for f, r in core) for f0, l0 in anc.values())
@@ -191,7 +197,7 @@ def main() -> int:
         if not codes[0]:
             st["empty code"] += 1
             continue
-        if not local(codes[0], anc):
+        if not local(codes[0], anc, edge):
             st["cells not within one LAB area (another hop's)"] += 1
             continue
         res[f"{u}->{v}"] = {"cells": sorted(map(list, codes[0])), "pos": len(pos), "neg": len(neg)}

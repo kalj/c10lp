@@ -2446,3 +2446,12 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   from pin D1 and must enter every register LAB on one of 12 sync-clear lines; D1 reaches such a line certifiably in
   23 LABs; in all 21 regions with two of them and a D5 LAB the counter still fails on other connections between its
   LABs (the long tail). Machines on corpus builds + peeling (worker r3-022, 12 builds; here 6).
+- 2026-12-04 08:57 **R5 step 2: flow/sdecode.py decodes a bitstream with the strict switch set** (201,196
+  switches with their codes, out/strict_switches.json). cnt_en (certified, rebuilt): **88 of 88 routed switches
+  decoded from the bitstream alone, 0 extra, 0 ambiguous**; set cells: routing 164, LE areas 472, other 16, unknown 7
+  (after skipping frame CRC bytes 253-254). The 7: 4 in clock-spine frame 488 (row clock selects) and 3 in LAB-control
+  select columns: fixed bundles the assembler writes from its clock / control tables, not yet loaded by the decoder.
+  **The locality rule was too strict at the die's edge**: the I/O row has no LAB anchors, so 25 edge codes (pins,
+  row 0-1) were rejected; pins no longer routed its D5 path. Now the I/O row counts like the periphery for edge hops;
+  6 re-admitted. Regress, strict rebuild and pins retry running. Related work: mithro's prjuray fork
+  (docs/RELATED_WORK.md); its held-out "undocumented bits per design" becomes R5's measure.
