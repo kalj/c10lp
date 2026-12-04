@@ -94,6 +94,18 @@ def main() -> int:
     if strict:
         r = subprocess.run([sys.executable, "flow/certify.py", "--strict", top], cwd=HERE, capture_output=True, text=True)
         print("\n".join(r.stdout.strip().splitlines()[:1] + r.stdout.strip().splitlines()[-1:]))
+        if "certified by construction" in r.stdout:
+            # the independent check (C5): decode the file from its bits alone, decompile it and prove the netlist
+            # equivalent to Yosys's (flow/snetlist.py); the decoder's switch cache is rebuilt first if a table changed
+            c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=HERE, capture_output=True,
+                               text=True)
+            if "older than" in c.stdout + c.stderr:
+                subprocess.run([sys.executable, "flow/sdecode.py", "build"], cwd=HERE, capture_output=True, text=True)
+                c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=HERE,
+                                   capture_output=True, text=True)
+            print("decode: " + (c.stdout.strip().splitlines() or ["(failed)"])[0])
+            e = subprocess.run([sys.executable, "flow/snetlist.py", src, top], cwd=HERE, capture_output=True, text=True)
+            print("decompile: " + (e.stdout.strip().splitlines() or ["(failed)"])[-1])
     if "--no-check" in sys.argv:
         # no Quartus: certify.py grades every routing hop by its evidence (in testing: no wrong file certified so
         # far, but a statistical grade, not a proof)

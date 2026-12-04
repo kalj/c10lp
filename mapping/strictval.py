@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Goal C validation (R6; criteria C2, C4, C5): fresh random designs through the strict flow, each certificate
+checked twice more.
+
+Per design (mapping/designcheck.py's generator: 3-8 registers, random logic of D1..D4 and the registers, sometimes a
+clock enable from a pin): `make design STRICT=1 NOCHECK=1` in the best-scoring regions (mapping/regionscore.py) until
+it certifies; for a certified file the flow's own independent check (decode every bit, decompile, prove equivalent:
+flow/sdecode.py, flow/snetlist.py) and then the Quartus cross-check (flow/ycheck.py: Quartus with our placement and
+routing forced must give the same file except the RCF-mode bit).  A certified file that isn't bit-identical is a
+false certificate (C4 allows none).
+Output: out/strictval.json {design: {...}} and a summary: certified share (C2), equivalence (C5), false
+certificates (C4).
+
+  strictval.py [N] [SEED0] [--jobs J] [--regions K]      (J designs in parallel, default 3; K regions tried, default 6)
+  strictval.py --summary
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("mapping", "lib", "flow")]
+OUT = os.path.join(HERE, "out")
+RES = os.environ.get("SV_RES", os.path.join(OUT, "strictval.json"))
+
+
+def one(seed: int, regions: list) -> dict:
+    import designcheck as DC
+    top = f"rd{seed}"
+    v = os.path.join(OUT, f"{top}.v")
+    open(v, "w").write(DC.design(seed))
+    rec = {"tried": []}
+    for r in regions:
+        env = dict(os.environ, C10LP_REGIONS=r, NPNR_PAR=os.environ.get("NPNR_PAR", "2"))
+        try:
+            p = subprocess.run(["make", "design", f"V={v}", f"TOP={top}", "STRICT=1", "NOCHECK=1"], cwd=HERE, env=env,
+                               capture_output=True, text=True, timeout=2400)
+            txt = p.stdout + p.stderr
+        except subprocess.TimeoutExpired:
+            txt = "FAILED: timeout"
+        rec["tried"].append(r)
+        if "certified by construction" in txt:
+            rec["region"] = r
+            rec["certified"] = True
+            rec["decode"] = next((l for l in txt.splitlines() if l.startswith("decode:")), "")
+            rec["equivalent"] = "EQUIVALENT" in next((l for l in txt.splitlines() if l.startswith("decompile:")), "")
+            break
+    else:
+        rec["certified"] = False
+        return rec
+    # the Quartus cross-check of the certified file
+    p = subprocess.run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, "--timing", "--fresh"], cwd=HERE,
+                       capture_output=True, text=True, timeout=3600)
+    t = p.stdout
+    m = re.search(r"branches honoured (\d+) / (\d+)", t)
+    d = re.search(r"core bits differing (\d+)", t)
+    per = re.search(r"periphery bytes differing: (\d+)", t)
+    rec["xcheck"] = {"honoured": m and [int(m[1]), int(m[2])], "core_differing": d and int(d[1]),
+                     "periphery": per and int(per[1]), "timing": "PASS" if "timing: PASS" in t else "FAIL?"}
+    identical = (m and m[1] == m[2]) and (d and int(d[1]) <= 1) and (per and int(per[1]) == 0)
+    rec["identical"] = bool(identical)
+    rec["false_certificate"] = not identical
+    return rec
+
+
+def summary(res: dict) -> str:
+    n = len(res)
+    cert = [k for k, v in res.items() if v.get("certified")]
+    eq = [k for k in cert if res[k].get("equivalent")]
+    ident = [k for k in cert if res[k].get("identical")]
+    false = [k for k in cert if res[k].get("false_certificate")]
+    return (f"{n} fresh designs: {len(cert)} certified ({100 * len(cert) // max(n, 1)}%, C2); decompiled and proven "
+            f"equivalent {len(eq)}/{len(cert)} (C5); Quartus cross-check bit-identical {len(ident)}/{len(cert)}; "
+            f"false certificates {len(false)} (C4){': ' + ', '.join(false) if false else ''}")
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    res = json.load(open(RES)) if os.path.exists(RES) else {}
+    if "--summary" in a:
+        print(summary(res))
+        return 0
+    jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 3
+    k = int(a[a.index("--regions") + 1]) if "--regions" in a else 6
+    a = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
+    n, seed0 = (int(a[0]) if a else 20), (int(a[1]) if len(a) > 1 else 5000)
+    regions = [r["box"] for r in json.load(open(os.path.join(OUT, "regionscore.json")))][:k]
+    seeds = [s for s in range(seed0, seed0 + n) if f"rd{s}" not in res]
+    with ThreadPoolExecutor(jobs) as ex:
+        for s, rec in zip(seeds, ex.map(lambda s_: one(s_, regions), seeds)):
+            res[f"rd{s}"] = rec
+            json.dump(res, open(RES + ".tmp", "w"), indent=0)
+            os.replace(RES + ".tmp", RES)
+            x = rec.get("xcheck", {})
+            print(f"rd{s}: " + (f"certified in {rec['region']}, equivalent {rec['equivalent']}, cross-check "
+                                f"{'IDENTICAL' if rec['identical'] else 'DIFFERENT ' + str(x)}" if rec["certified"]
+                                else f"not certified ({len(rec['tried'])} regions)"), flush=True)
+    print(summary(res))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
