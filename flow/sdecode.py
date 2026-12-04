@@ -74,10 +74,51 @@ def build() -> int:
     return 0
 
 
+def rule_bundles(labs) -> dict:
+    """The clock and LAB-control cells the assembler writes from its rule tables (flow/asm.py clock_hop,
+    control_port), for every position, as pseudo-switches {(kind, position): cells} (set cells only; the cells these
+    rules clear against the baseline aren't set cells)."""
+    import lutpos
+    import routegraph as G
+    import routemap as R
+    import asm
+    out = {}
+    ctl = json.load(open(os.path.join(OUT, "ctlmux.json")))
+    ffc = json.load(open(os.path.join(HERE, "data", "ff_control.json")))
+    for y in sorted({y for _x, y in labs}):            # row clock selects (one per clock region and row)
+        low, plane = lutpos.ROW[y]
+        L = low + lutpos.PLANE_START[plane]
+        for xv, f in asm.Asm.ROWSEL_FRAME.items():
+            out[("rowclock", xv, y)] = {G.cell_of(f, L - 57), G.cell_of(f, L - 54)}
+    for x, y in labs:
+        try:
+            c0 = lutpos._predict_phys(x, y, 0)
+        except (ValueError, KeyError):
+            continue
+        f0, lo, bit = min(c[0] for c in c0), min(c[1] for c in c0), c0[0][2]
+        l0 = lo + lutpos.PLANE_START[bit]
+        for key, code in ctl.items():                  # a LAB line into a control slot
+            if key.startswith("_") or not (isinstance(code, list) and all(isinstance(c, list) for c in code)):
+                continue
+            out[("ctlmux", x, y, key)] = {G.cell_of(f0 + f, l0 + r) for f, r in code}
+        for port, (lab, _own) in asm.Asm.CONTROL.items():   # a control port used (LAB-wide cells)
+            out[("ctlport", x, y, port)] = {G.cell_of(f0 + f, l0 + r) for (f, r), v in lab.items() if v}
+        for n in range(16):                            # per-register sync / async-clear enables
+            out[("sclr_en", x, y, n)] = {(f0 + ffc["frame_offset"], lo + ffc["sync_enable"][n // 2] if n // 2 < len(ffc["sync_enable"]) else lo, bit)}
+            out[("aclr_en", x, y, n)] = {(f0 + ffc["aclr_frame_offset"], lo + ffc["aclr_enable"][n // 2] if n // 2 < len(ffc["aclr_enable"]) else lo, bit)}
+        cf, rl = R._col_frame(x), R._row_index(y)       # the LAB's clock through a line / straight from the buffer
+        out[("clk_line", x, y)] = {G.cell_of(cf + f, rl + l) for f, l in asm.Asm.CLK_VIA_LINE}
+        out[("clk_direct", x, y)] = {G.cell_of(cf + asm.Asm.CLK_DIRECT[0], rl + asm.Asm.CLK_DIRECT[1])}
+    return {k: frozenset(c for c in v if c) for k, v in out.items() if v and None not in v}
+
+
 class Decoder:
     def __init__(self):
         import basegen as B
         self.sw = {tuple(k.split("->")): frozenset(map(tuple, v)) for k, v in json.load(open(CACHE)).items()}
+        labs0 = {(x, y) for (x, y), _f, _l in B.labs()}
+        for k, c in rule_bundles(labs0).items():       # rule bundles: their own "destination" each
+            self.sw[(k, ("rule",) + k)] = c
         self.zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
         self.byfirst = collections.defaultdict(list)     # a cell -> the switches whose code contains it

@@ -3028,5 +3028,20 @@
    ]
   ],
   "evidence": "pins strict build 2026-12-03 (region X20Y13-X20Y14): Quartus with our routing forced (13/13 honoured) set (1123,156,4) and none of our 5 model cells; correlation over 29 corpus builds gives the same single cell"
+ },
+ "C4_X6_Y8_N0_I18->C16_X6_Y0_N0_I0": {
+  "cells": [
+   [
+    273,
+    222,
+    5
+   ],
+   [
+    275,
+    188,
+    5
+   ]
+  ],
+  "evidence": "pins strict certificate 2026-12-03 (region X19Y13-X20Y14) used this 2-cell code (correlation, 40 builds, first edge run); Quartus with the same routing forced was bit-identical. A later wider-window run added a third cell 100 rows away (contamination)."
  }
 }

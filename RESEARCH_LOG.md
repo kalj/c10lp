@@ -2455,3 +2455,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   row 0-1) were rejected; pins no longer routed its D5 path. Now the I/O row counts like the periphery for edge hops;
   6 re-admitted. Regress, strict rebuild and pins retry running. Related work: mithro's prjuray fork
   (docs/RELATED_WORK.md); its held-out "undocumented bits per design" becomes R5's measure.
+- 2026-12-04 10:44 **R5: a certified file decodes with 0 unknown routing-area bits.** sdecode.py now also
+  knows the clock and LAB-control rule bundles the assembler writes (row clock selects, control-mux codes from
+  ctlmux.json, control-port and per-register enable cells, LAB clock via a line / direct). cnt_en (strict,
+  rebuilt in 5,13,6,14, certified): all 89 routed switches decoded from the bitstream alone, 0 ambiguous; set cells:
+  routing 181, other 22 (periphery / clock columns), LE areas 465 (next: LUT masks and LE settings), unknown 0.
+  Also: pins certifies again (bit-identical to Quartus) after one cross-check-confirmed pin path code was released
+  (C4_X6_Y8_I18 -> C16_X6_Y0_I0: a wider-window run had added a stray cell); regress 7 / 7. lock no longer routes in
+  its region (placement now needs neighbour links that aren't accepted there); retrying neighbouring regions.
