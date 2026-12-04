@@ -2463,3 +2463,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Also: pins certifies again (bit-identical to Quartus) after one cross-check-confirmed pin path code was released
   (C4_X6_Y8_I18 -> C16_X6_Y0_I0: a wider-window run had added a stray cell); regress 7 / 7. lock no longer routes in
   its region (placement now needs neighbour links that aren't accepted there); retrying neighbouring regions.
+- 2026-12-04 10:49 lock certifies again in 16,13,17,14 (bit-identical to Quartus: 63 / 63 branches, only the RCF-mode bit); with today's tables pins, lock and cnt_en all certify and match.

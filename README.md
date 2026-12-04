@@ -89,14 +89,14 @@ make regress                                  # the examples against Quartus (al
 C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py ../nextpnr out/chipdb-strict.bba   # strict database (~6 min)
 ../nextpnr/build/bba/bbasm --l out/chipdb-strict.bba \
     ../nextpnr/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin               # (next to a copy of nextpnr)
-C10LP_REGIONS=15,13,16,14 make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1
+C10LP_REGIONS=16,13,17,14 make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1
 python3 flow/certify.py --strict lock         # the evidence behind every hop
 ```
 
 The last line of `make design` is either "STRICT: certified by construction" or the hops it can't certify. Strict
 mode only uses measured switches, so placement matters: `mapping/regionscore.py` ranks small regions by how many of
 their connections are certifiable, and `mapping/strictsearch.py --scored` tries a design in them. Certified so far:
-`pins` (region 19,13,20,14), `lock` (15,13,16,14), `cnt_en` (5,13,6,14). A certificate is the claim; the Quartus
+`pins` (region 19,13,20,14), `lock` (16,13,17,14), `cnt_en` (5,13,6,14). A certificate is the claim; the Quartus
 cross-check remains the independent test of it, and every certificate so far has been put through it.
 
 ## Status
