@@ -2440,3 +2440,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   regions (regionscore.py): cnt_sclr and cnt_clr route nowhere; cnt_en (enable, no clear) certifies. A clear must
   reach a LAB-control mux in every LAB with registers, over certain lines only. strictsearch --scored (regions in
   score order); worker r3-021 restarted with it; cnt_sclr over all 32 scored regions here.
+- 2026-12-04 05:17 **Night summary.** Worker r3-021 (scored order) reproduced cnt_en's certificate
+  independently (5,13,6,14; 136 / 136 branches, bit-identical). cnt_clr: 32 scored regions, none. lock: the 32 scored
+  boxes fail at placement within seconds (it certifies in X15Y13-X16Y14, not among them). cnt_sclr: its clear comes
+  from pin D1 and must enter every register LAB on one of 12 sync-clear lines; D1 reaches such a line certifiably in
+  23 LABs; in all 21 regions with two of them and a D5 LAB the counter still fails on other connections between its
+  LABs (the long tail). Machines on corpus builds + peeling (worker r3-022, 12 builds; here 6).

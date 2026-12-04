@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-03 22:37. History and reasoning: RESEARCH_LOG.md.
+Updated 2026-12-04 05:17. History and reasoning: RESEARCH_LOG.md.
 
 ## Summary
 
@@ -25,10 +25,8 @@ Updated 2026-12-03 22:37. History and reasoning: RESEARCH_LOG.md.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
   shapes, pins) wait until then. Criteria and milestones below.
 - **Waiting for you:** nothing.
-- **Running now:** plan (2026-12-03 evening, agreed): broad corpus measurement has reached diminishing returns, so (1)
-  get a first design to route and certify strictly by searching placement regions (mapping/strictsearch.py: pins
-  here, lock and cnt_clr on the worker, r3-020), then (2) continue R5, the decoder (flow/decode.py). This machine at
-  50% while the user uses it; the worker at 75% (ECO mode, no reset since).
+- **Running now:** corpus builds + peeling on both machines overnight (tables, correlation samples). Next: the
+  clear counters (control-line-aware placement or measuring their specific hops), then R5 (decoder).
 - **Second machine:** a Claude Code worker session on the 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`). About 9 h of measurement there overnight; it went down abruptly at ~01:55 (no error logged;
   power or PSU), nothing lost; heavy jobs now use at most 16 parallel fits.
@@ -89,7 +87,7 @@ Done when all of these hold with frozen tables:
 | R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: latest fresh runs small 57/60, bigger 27/40 certified, all exact; about 190 soft certificates, 1 false (rd1824, before the legality check) |
 | R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | done 2026-12-01 (LAB-line selects): 99% of checkable measured codes equal the model's, repeats identical; pitfalls designed out (shared mux cells, stray pairs, the target LE's own cells: codes must hold with both LE slots N0 / N14, contamination between probes); drivers with their own layout (isolated sources): 1,307 codes equal the model's |
 | R3 | **Measured classes:** LAB-line selects for every position class (3 positions each), then drivers, corners, continuations; class table and `certify.py --strict` on it | under way (~60%): class tables 3,309 line selects, 1,461 drivers, 2,803 corners (peeling decoder + probes, ~45,000 forced fits and ~33,000 corpus builds). Driver keys were stuck below 3 positions for want of references (a slot's drivers sit within a few rows): anchors, the base route and a 3-row distance fixed that (cross-base references rejected: they removed true cells). Open: neighbour links (anchors next), corners for specific gaps |
-| R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | started 2026-12-02 (~30%): **pins routes and certifies strictly and matches Quartus bit for bit** (region X19Y13-X20Y14). Pin paths measured by correlation (1,208 long-wire codes); strict database offers only certifiable pin paths; LE13 / LE15 left out (no local feedback); placement search (strictsearch.py) for lock / counters running (worker r3-020, cnt_sclr here); next obstacle there: enable / control signals inside a LAB |
+| R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | started 2026-12-02 (~35%): **pins, lock, cnt_en strictly certified and bit-identical to Quartus** (cnt_en reproduced on the second machine). Pin paths measured by correlation; regions chosen by strict connectivity (regionscore.py); strict database without the M9K / multiplier libraries. Open: the counters with a clear (cnt_clr, cnt_sclr): the clear must enter every register LAB on certain lines, and their other inter-LAB connections hit the long tail |
 | R5 | **Decoder and equivalence:** decoder with unknown-bit report; decompile to a netlist and prove it equivalent to Yosys's (C5) | started 2026-12-03 (~5%): flow/decode.py step 1, line selects from the bitstream alone; exact where the tables are complete; 194 false decodes on Quartus builds where the real source isn't tabled (so the decoder must know every switch kind before its unknown-bit report is meaningful) |
 | R6 | **Composition and validation:** C3 test set; 300 strict-certified fresh designs cross-checked (C4) | |
 | R7 | **Wider coverage:** the region extended for bigger designs; M9K and multiplier ports, pin paths, clock measured (C2 complete) | |
