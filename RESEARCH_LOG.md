@@ -2627,3 +2627,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-05 23:55 **Worker r3-040 final: 511 / 1,000 certified (51%), all bit-identical and proven equivalent.** Round
   5: 633 certificates, 0 false. Worker: r3-041 (1,000 more, seeds 17000-). Here: correlation for the top boxes' hops
   lost to the spine rule.
+- 2026-12-06 00:10 **Rate recovery, first pass:** the top 10 boxes now route 57% of LE -> LAB pairs strictly; 642 hops on
+  the cheapest paths of the rest. Correlation: 42 codes, all equal to the switch model (27 LE -> C4, 10 C4 -> line, 5
+  LE -> R4); 593 hops occur in fewer than 6 corpus builds (too rare for correlation: they need direct measurement at
+  their position). The 42 merge after r5a finishes; then rebuild and r5b (300, seeds 16300-).
