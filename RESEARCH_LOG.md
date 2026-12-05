@@ -2593,3 +2593,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   regions. The cheapest paths lack mostly LE -> C4 drivers (99), C4 -> line taps (34), neighbour links (25), LE -> R4
   (21). Next: the same rule as D5's paths, correlation per exact position accepted only where it equals the switch
   model, on the 917 unmeasured hops of the cheapest paths in the top 10 boxes (running).
+- 2026-12-05 14:10 **Region hops by correlation: 248 codes, 246 equal the switch model** (107 LE -> C4, 100 C4 ->
+  line, 38 LE -> R4, 1 R4 -> C4): accepted; 2 held out. Inside the core the agreement is near-total, unlike the bottom
+  edge's wide window (47 / 68). measured_iopath.json 1,431 codes. Rescoring, rebuilding, validation r4d (300, seeds
+  11900-12199).
