@@ -2597,3 +2597,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   line, 38 LE -> R4, 1 R4 -> C4): accepted; 2 held out. Inside the core the agreement is near-total, unlike the bottom
   edge's wide window (47 / 68). measured_iopath.json 1,431 codes. Rescoring, rebuilding, validation r4d (300, seeds
   11900-12199).
+- 2026-12-05 14:50 **Worker r3-037 (output paths + region line selects): 471 / 1,000 certified (47%), all bit-identical and
+  proven equivalent.** C4 on this method: 1,344, 0 false. r4d here (with the region correlation codes) 32 / 57 (56%)
+  so far. Queued r3-038: 1,000 designs on the newest tables (seeds 14000-14999).
