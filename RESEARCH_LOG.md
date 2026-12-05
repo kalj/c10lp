@@ -2556,3 +2556,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   path and record which input pins have strict paths into them (139 boxes); strictval picks, per design, the best
   boxes covering the pins it reads. Certification itself is unchanged. Measuring the effect: 300 fresh designs
   (seeds 11000-11299, out/strictval_r4a.json).
+- 2026-12-05 04:10 **Per-design regions: 24% certify (was 19%).** 300 fresh designs (seeds 11000-11299): 72 certified,
+  72 / 72 bit-identical to Quartus and proven equivalent, 0 false (C4 total on this method: 428). Certificates now
+  come from 7 boxes (top: 5,12,6,13 with 34). The worker reset at ~02:14 during r3-035 part A (group 3 of 8; first
+  reset in about two days, at light load); it waits for the user. Part B (drivers) runs here instead (10 fits).
