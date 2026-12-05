@@ -2565,3 +2565,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   honoured. Class line-select table 3,479 -> 3,604. Region connectivity (strict share of LE -> LAB pairs) up 1-4
   points in the best boxes (5,12,6,13: 0.399 -> 0.417): modest. Strict database and switch cache rebuilt; validation
   batch r4b (300, seeds 11300-11599) measures the effect.
+- 2026-12-05 07:45 **r4b on the rebuilt database: 68 / 300 certified (22%), 68 / 68 bit-identical and proven
+  equivalent.** Within noise of r4a (24%): the night's new codes (54 drivers, ~125 line selects) don't move the rate
+  yet. C4 on this method: 496 certificates, 0 false. The worker reset again at ~06:23 (16 min after resuming, light
+  load); r3-035 part A's remaining groups (A4-A8) run here (10 fits).
