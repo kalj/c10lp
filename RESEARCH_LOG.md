@@ -2585,3 +2585,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-05 11:55 **Worker r3-036 done: 210 / 1,000 certified (21%, previous commit), 210 / 210 bit-identical and
   proven equivalent.** r4c here 101 / 210 (48%). C4 on this method: 807, 0 false. Queued r3-037: 1,000 designs on the
   new tables (seeds 13000-13999).
+- 2026-12-05 12:45 **r4c final: 135 / 300 certified (45%), 135 / 135 bit-identical and proven equivalent.** 123 of
+  them in one box (5,12,6,13). C4 on this method: 841, 0 false. Next: strict database rebuilt with the region line
+  selects, then the refusal breakdown again on 60 of r4c's refused designs (per-design regions).
