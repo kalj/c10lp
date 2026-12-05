@@ -2582,3 +2582,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   table 12,753 -> 13,021. Driver analysis already converged (1,817). Of the 231 wanted drivers: 54 accepted, 109 with
   no separable measurement (no distant reference or anchor in their bases), 67 at 1-2 positions, 1 disagreement:
   the driver bases need more reference hops per slot rather than more runs.
+- 2026-12-05 11:55 **Worker r3-036 done: 210 / 1,000 certified (21%, previous commit), 210 / 210 bit-identical and
+  proven equivalent.** r4c here 101 / 210 (48%). C4 on this method: 807, 0 false. Queued r3-037: 1,000 designs on the
+  new tables (seeds 13000-13999).
