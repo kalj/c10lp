@@ -2543,3 +2543,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Quartus, 0 false (C4); all 356 proven equivalent after decompiling (C5 for the validation set).** The worker's
   recheck (r3-033): its 34 false alarms all proven with the deeper proof; with the 9 here (2 shared) every one of the
   41 is resolved. Merged: out/strictval_r3_all.json.
+- 2026-12-05 02:00 **Why designs are refused (C2).** 80 refused round-3 designs rerun in all 6 regions (480 runs):
+  51% a LAB-to-LAB net inside the region with no strict route, 26% D5's output path from the region, 22% placement
+  (the region too small for the design under the strict constraints). Gap analysis (mapping/strictgap.py, all LE ->
+  LAB pairs inside the 6 regions): 28% route strictly today; the cheapest paths of 52% more lack 1-2 switches, mostly
+  an LE driving a C4 (BUF -> C4) and a C4 tapping into a LAB line. Wanted: 284 line selects and 231 drivers. Also
+  fixed: muxenum's wanted line selects were compared on 3 fields against 4 and never prioritised. Queued r3-035 on
+  the worker (both kinds, targets the region LABs plus same-class positions).

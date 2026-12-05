@@ -32,8 +32,9 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing.
-- **Running now:** nothing; round 3 is complete. Next: the certify rate (C2, 19%), then the held-out unknown-bit
-  measure (R5).
+- **Running now:** the certify rate (C2, 19%): half the refusals are LAB-to-LAB nets inside the placement regions
+  without a strict route; the worker measures the 284 line selects and 231 drivers they lack (r3-035). Then the D5
+  output path from the regions, and the held-out unknown-bit measure (R5).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
