@@ -25,14 +25,28 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("mapping", "lib", "flow")]
 OUT = os.path.join(HERE, "out")
+K = 6
 RES = os.environ.get("SV_RES", os.path.join(OUT, "strictval.json"))
+
+
+def used_pins(src: str) -> set:
+    """The input pins (A..D) a design reads, outside its module header."""
+    body = src.split(");", 1)[1] if ");" in src else src
+    return {p for p in "ABCD" if re.search(r"\b" + p + r"\b", body)}
+
+
+def pick(regions: list, pins: set, k: int) -> list:
+    """The k best-scoring regions whose certifiable pin paths cover the pins the design uses."""
+    return [r["box"] for r in regions if pins <= set(r.get("pins", "ABCD"))][:k]
 
 
 def one(seed: int, regions: list) -> dict:
     import designcheck as DC
     top = f"rd{seed}"
     v = os.path.join(OUT, f"{top}.v")
-    open(v, "w").write(DC.design(seed))
+    src = DC.design(seed)
+    open(v, "w").write(src)
+    regions = pick(regions, used_pins(src), K)
     rec = {"tried": []}
     for r in regions:
         env = dict(os.environ, C10LP_REGIONS=r, NPNR_PAR=os.environ.get("NPNR_PAR", "2"))
@@ -88,7 +102,9 @@ def main() -> int:
     k = int(a[a.index("--regions") + 1]) if "--regions" in a else 6
     a = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or not a[i - 1].startswith("--"))]
     n, seed0 = (int(a[0]) if a else 20), (int(a[1]) if len(a) > 1 else 5000)
-    regions = [r["box"] for r in json.load(open(os.path.join(OUT, "regionscore.json")))][:k]
+    global K
+    K = k
+    regions = json.load(open(os.path.join(OUT, "regionscore.json")))
     seeds = [s for s in range(seed0, seed0 + n) if f"rd{s}" not in res]
     with ThreadPoolExecutor(jobs) as ex:
         for s, rec in zip(seeds, ex.map(lambda s_: one(s_, regions), seeds)):

@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Goal C (R4): rank placement regions by strict connectivity before running nextpnr.
 
-For each candidate region (2 x 2 and 3 x 2 LAB boxes where every input pin and D5 have certifiable pin paths,
+For each candidate region (2 x 2, 3 x 2 and 2 x 3 LAB boxes where D5 has a certifiable output path; "pins": the
+input pins with a certifiable pin path into the box, for choosing regions per design;
 mapping/strictsearch.py candidates on the strict pin path set), the share of (source LAB, LE slot, target LAB)
 connections inside it that have a path of accepted switches only (mapping/strictgap.py, cost 0).  The normal routing
 graph is built once over the die (tile pips of every LAB, in parallel).
@@ -38,6 +39,9 @@ def _tile(xy):
     return out
 
 
+PINS = {"PIN_N3": "A", "PIN_P3": "B", "PIN_R3": "C", "PIN_T3": "D"}
+
+
 def certifiable_boxes():
     import strictgap as SG
     S, st = SG.S, SG.st
@@ -59,8 +63,8 @@ def certifiable_boxes():
         for x in range(1, 40):
             for y in range(1, 28):
                 box = {(x + i, y + j) for i in range(w) for j in range(h)}
-                if len(labs) == 4 and all(labs[p] & box for p in labs) and dl & box:
-                    out.append(sorted(box))
+                if dl & box:                         # D5 needs an output path; the pins a design uses are
+                    out.append((sorted(box), sorted(PINS[p] for p in labs if labs[p] & box)))   # checked per design
     return out
 
 
@@ -68,7 +72,7 @@ def main() -> int:
     import collections
     import strictgap as SG
     boxes = certifiable_boxes()
-    need = sorted({t for b in boxes for t in b} | {(x + dx, y + dy) for b in boxes for x, y in b
+    need = sorted({t for b, _p in boxes for t in b} | {(x + dx, y + dy) for b, _p in boxes for x, y in b
                                                    for dx in range(-4, 5) for dy in range(-4, 5)} & SG.labs)
     print(f"{len(boxes)} candidate boxes; routing graph over {len(need)} LABs", flush=True)
     g = collections.defaultdict(list)
@@ -82,7 +86,7 @@ def main() -> int:
                 g[u].append((v, c))
     print(f"  {skipped} LABs skipped (no tile pips)", flush=True)
     res = []
-    for box in boxes:
+    for box, pins in boxes:
         ok = tot = 0
         for s in box:
             for slot in range(0, 32, 2):
@@ -95,7 +99,7 @@ def main() -> int:
                     tot += 1
                     ok += r is not None and r[0] == 0
         res.append({"box": f"{box[0][0]},{box[0][1]},{box[-1][0]},{box[-1][1]}", "certifiable": ok, "of": tot,
-                    "share": round(ok / tot, 3)})
+                    "share": round(ok / tot, 3), "pins": "".join(pins)})
     res.sort(key=lambda r: -r["share"])
     json.dump(res, open(os.path.join(OUT, "regionscore.json"), "w"), indent=0)
     for r in res[:10]:
