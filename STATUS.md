@@ -32,10 +32,11 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** **six false certificates found (2026-12-05 evening), all in one placement box (5,11,6,13)**:
-  Quartus refuses the wire C4_X5_Y9_I22 on D5's output path from X6Y13 when the net also uses that wire otherwise
-  (one case: a tap into X6Y11 accepted from far-away class positions). Being traced (worker r3-039: the routes);
-  the C4 count on the current method restarts after the fix. Certify rate with today's codes: ~59% (r4d 178 / 300).
+- **Running now:** validation round 5 after a fix. Seven false certificates (2026-12-05, r4d and r3-038; 762
+  certificates on that method) all came from one tap, C4_X5_Y9_I22 -> X6Y11 line 28: a class code accepted at X22,
+  X22 and X30 (a clock-spine column), refused by Quartus here. Fixed: the tap recorded as refused, and spine-column
+  positions no longer count toward a class code's 3 (443 codes drop out). The seven designs are rechecked here; the
+  worker runs 1,000 fresh designs (r3-040); the C4 count restarts. Certify rate before the fix: 58% (r3-038).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
