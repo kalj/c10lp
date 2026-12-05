@@ -2619,3 +2619,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (X12 / X13, X29 / X30) no longer count toward a class code's 3 (DECISIONS.md): 243 line-select, 129 driver, 71
   corner codes drop out. Next: rebuild, rerun the seven designs with the cross-check, then validation round 5 (the C4
   count restarts).
+- 2026-12-05 20:15 **The seven rechecked after the fix (box 5,11,6,13, rebuilt database):** five certify and are bit-identical
+  to Quartus (all branches honoured, only the RCF-mode bit), two are refused; none false. Round 5 runs: worker r3-040
+  (1,000, seeds 15000-) and here r5a (300, seeds 16000-).
