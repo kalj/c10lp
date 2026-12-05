@@ -2600,3 +2600,13 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-05 14:50 **Worker r3-037 (output paths + region line selects): 471 / 1,000 certified (47%), all bit-identical and
   proven equivalent.** C4 on this method: 1,344, 0 false. r4d here (with the region correlation codes) 32 / 57 (56%)
   so far. Queued r3-038: 1,000 designs on the newest tables (seeds 14000-14999).
+- 2026-12-05 18:40 **Six false certificates (first since round 3), all in box 5,11,6,13.** r4d here: 178 / 300 certified
+  (59%), 1 false (rd12003); worker r3-038 so far 403 certified, 5 false (rd14075, rd14337, rd14348, rd14398, rd14660).
+  All six: Quartus refuses the wire C4_X5_Y9_I22 ("RCF errors: C4:X5Y9S0I22") on D5's output path from
+  LE_BUFFER_X6_Y13_I30 (-> C4_X5_Y9_I22 -> C4_X5_Y7_I23 -> C16_X5_Y0_I7 -> X6Y0 line -> D5), and reroutes the net.
+  The same path without anything else on that C4 was used by 251 earlier certificates here, all bit-identical. In
+  rd12003 the net also taps C4_X5_Y9_I22 into X6Y11 (LINE28), a class code from three far positions (X22 / X30, rows
+  19-23), never routed by Quartus from this wire (its corpus uses: 43 x on to C4_X5_Y7_I23, once into X5Y10). No hop
+  of today's correlation codes is involved; they made routes into row 11 from X6Y13 more common. Box 5,11,6,13: 60
+  certificates today, 6 false; every other box 0 false in 800+. Asked the worker for the routes (r3-039): two cases
+  show no tap branch. The C4 count on the current method restarts once the cause is fixed.

@@ -10,7 +10,7 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   2026-12-01 (Quartus is now only the optional cross-check).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **Current goal**; done when every
-  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 50% done**: R1, R2 done; R3 ~65%; R4 ~40%; R5 ~60%; R6 ~40% **C4 met 2026-12-05: 1,344 strict certificates from fresh random designs, all bit-identical to Quartus's build of
+  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 50% done**: R1, R2 done; R3 ~65%; R4 ~40%; R5 ~60%; R6 ~40% **C4 met 2026-12-05 (round 3 method; reopened the same evening: 6 false certificates with the newest codes, all in one box, being traced): 1,344 strict certificates from fresh random designs, all bit-identical to Quartus's build of
   the same routing, 0 false; every one decompiled and proven equivalent to the design (C5 on the validation set).**
   Open: the certify rate (C2: **~45% of small fresh designs since D5's output paths were measured**, target 90%), the held-out unknown-bit measure (R5), the C3
   composition test set, silicon (C6, needs your OK), bigger designs (R7).
@@ -32,10 +32,10 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** the certify rate (C2). With D5's output paths measured: 47% (worker, 471 / 1,000, all correct).
-  Then 246 region hops (LE -> C4 / R4 drivers, C4 -> line taps) by correlation, equal to the switch model: batch r4d
-  here 32 / 57 so far (56%); the worker checks it on 1,000 more (r3-038). Next: the placement refusals (regions too
-  small), the held-out unknown-bit measure (R5).
+- **Running now:** **six false certificates found (2026-12-05 evening), all in one placement box (5,11,6,13)**:
+  Quartus refuses the wire C4_X5_Y9_I22 on D5's output path from X6Y13 when the net also uses that wire otherwise
+  (one case: a tap into X6Y11 accepted from far-away class positions). Being traced (worker r3-039: the routes);
+  the C4 count on the current method restarts after the fix. Certify rate with today's codes: ~59% (r4d 178 / 300).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
