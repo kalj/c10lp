@@ -2578,3 +2578,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-05 10:35 **The certify rate doubles: r4c (new output paths) 50 of the first 99 designs certified (50%), all
   bit-identical and proven equivalent.** Worker r3-036 (previous commit) 55 / 295 (18%). C4 on this method: 601, 0
   false.
+- 2026-12-05 11:00 **Region line selects done (r3-035 part A, A4-A8 here):** class table 3,604 -> 3,681, exact-position
+  table 12,753 -> 13,021. Driver analysis already converged (1,817). Of the 231 wanted drivers: 54 accepted, 109 with
+  no separable measurement (no distant reference or anchor in their bases), 67 at 1-2 positions, 1 disagreement:
+  the driver bases need more reference hops per slot rather than more runs.
