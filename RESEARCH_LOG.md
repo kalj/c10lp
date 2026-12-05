@@ -2569,3 +2569,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   equivalent.** Within noise of r4a (24%): the night's new codes (54 drivers, ~125 line selects) don't move the rate
   yet. C4 on this method: 496 certificates, 0 false. The worker reset again at ~06:23 (16 min after resuming, light
   load); r3-035 part A's remaining groups (A4-A8) run here (10 fits).
+- 2026-12-05 08:55 **D5 output paths: 10 -> 61 usable.** The 203 unmeasured hops along the 213 fixed output paths,
+  by correlation over the corpus (mapping/iomatch.py --hops, new --out): 68 codes (rejected: 45 fewer than 6 builds,
+  31 not local, 24 halves disagree, 22 inseparable, 13 empty). Accepted only the 47 that equal the switch model's
+  code (two independent sources); 21 held out (7 lack a model cell: correlation's background subtraction is weakest
+  in the wide bottom-edge window). DECISIONS.md row added. Strict output paths now start in 55 LABs (was 10).
+  Regions rescored, strict database rebuilding; validation r4c (300, seeds 11600-11899) follows.

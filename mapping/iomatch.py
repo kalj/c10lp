@@ -9,7 +9,7 @@ it, negatives the builds that route nothing into v (another source into v would 
 is the cells set (against the all-zero design) in every positive and in no negative, within a window around v; the
 positives are split in two halves whose codes must agree.  Absolute positions: the pin paths are fixed.
 
-  iomatch.py [--hops FILE] [--max-pos N] [--neg N] [--check U->V]
+  iomatch.py [--hops FILE] [--max-pos N] [--neg N] [--check U->V] [--out FILE]   (default out/measured_iopath.json)
 Output: out/measured_iopath.json {"u->v": {"cells": [[frame, index, plane]], "pos": n, "neg": n}}.
 """
 from __future__ import annotations
@@ -207,7 +207,8 @@ def main() -> int:
         if n_ % 50 == 0:
             print(f"  {n_}/{len(want)} {dict(st)}", flush=True)
     if "--check" not in a:
-        json.dump(res, open(os.path.join(OUT, "measured_iopath.json"), "w"), separators=(",", ":"))
+        dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "measured_iopath.json")
+        json.dump(res, open(dst, "w"), separators=(",", ":"))
     print(f"long-wire hops: {dict(st)} -> out/measured_iopath.json")
     return 0
 
