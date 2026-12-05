@@ -2610,3 +2610,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   of today's correlation codes is involved; they made routes into row 11 from X6Y13 more common. Box 5,11,6,13: 60
   certificates today, 6 false; every other box 0 false in 800+. Asked the worker for the routes (r3-039): two cases
   show no tap branch. The C4 count on the current method restarts once the cause is fixed.
+- 2026-12-05 19:30 **Worker r3-038 final: 584 / 1,000 certified (58%), 578 bit-identical, 6 false (one more: rd14811), all
+  six in box 5,11,6,13.** With r4d: 7 false of 762 on the current method, every one in that box (60+ certificates
+  there; 0 false in every other box).
