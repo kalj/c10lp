@@ -2550,3 +2550,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   an LE driving a C4 (BUF -> C4) and a C4 tapping into a LAB line. Wanted: 284 line selects and 231 drivers. Also
   fixed: muxenum's wanted line selects were compared on 3 fields against 4 and never prioritised. Queued r3-035 on
   the worker (both kinds, targets the region LABs plus same-class positions).
+- 2026-12-05 02:40 **The D5 refusals: a stale region ranking.** Only 10 of 213 output paths are strictly usable since
+  the hole / spine fixes, none from the X22 regions, yet regionscore.json (older) still ranked three X22 boxes first:
+  0 of the 356 round-3 certificates came from them (275 from 5,13,7,14). Boxes now need only a strict D5 output
+  path and record which input pins have strict paths into them (139 boxes); strictval picks, per design, the best
+  boxes covering the pins it reads. Certification itself is unchanged. Measuring the effect: 300 fresh designs
+  (seeds 11000-11299, out/strictval_r4a.json).
