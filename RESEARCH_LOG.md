@@ -2575,3 +2575,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   code (two independent sources); 21 held out (7 lack a model cell: correlation's background subtraction is weakest
   in the wide bottom-edge window). DECISIONS.md row added. Strict output paths now start in 55 LABs (was 10).
   Regions rescored, strict database rebuilding; validation r4c (300, seeds 11600-11899) follows.
+- 2026-12-05 10:35 **The certify rate doubles: r4c (new output paths) 50 of the first 99 designs certified (50%), all
+  bit-identical and proven equivalent.** Worker r3-036 (previous commit) 55 / 295 (18%). C4 on this method: 601, 0
+  false.
