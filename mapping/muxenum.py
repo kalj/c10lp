@@ -274,7 +274,7 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
         # wanted keys first (MUXENUM_WANT: a file of "relkey|class" lines, e.g. a design's unmeasured line selects)
         if WANT:
             import muxanalyse as MA
-            wk = {k_.rsplit("|", 2)[0].rsplit("|", 1)[0] for k_ in WANT if k_.endswith("|" + MA.pclass(tx, ty))}
+            wk = {k_.rsplit("|", 2)[0] for k_ in WANT if k_.endswith("|" + MA.pclass(tx, ty))}
             lst.sort(key=lambda c: "|".join(MA.relkey(c[0], f"LOCAL_INTERCONNECT_X{tx}_Y{ty}_N0_I0").split("|")[:4])
                      not in wk)
         out[(tx, ty)] = lst
