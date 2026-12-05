@@ -2560,3 +2560,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   72 / 72 bit-identical to Quartus and proven equivalent, 0 false (C4 total on this method: 428). Certificates now
   come from 7 boxes (top: 5,12,6,13 with 34). The worker reset at ~02:14 during r3-035 part A (group 3 of 8; first
   reset in about two days, at light load); it waits for the user. Part B (drivers) runs here instead (10 fits).
+- 2026-12-05 05:05 **Region drivers measured here (r3-035 part B), line selects from the worker's 2.5 groups.** Of the
+  231 wanted drivers 54 now accepted; 34 more were honoured at 4 positions but not accepted (to look at), 79 never
+  honoured. Class line-select table 3,479 -> 3,604. Region connectivity (strict share of LE -> LAB pairs) up 1-4
+  points in the best boxes (5,12,6,13: 0.399 -> 0.417): modest. Strict database and switch cache rebuilt; validation
+  batch r4b (300, seeds 11300-11599) measures the effect.
