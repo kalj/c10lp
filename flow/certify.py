@@ -220,6 +220,9 @@ def grade(top: str, m: S.Model | None = None) -> dict:
     return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells, "keys": keys}
 
 
+SPINE_X = {12, 13, 29, 30}
+
+
 class Strict:
     """Goal C (criterion C1), per hop: a proven rule (r4r4, r4drv, lfb: die-wide, 0 contradictions; the clock tree,
     LAB control and the pin path library are graded by the caller) or a switch measured at this very position
@@ -245,6 +248,18 @@ class Strict:
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
             self.cls.pop(k, None)
+        # positions in the clock-spine columns (X12 / X13, X29 / X30) don't count toward a class code's 3: those
+        # columns differ (the r4r4 rule fails there, 2026-12-04); seven false certificates on 2026-12-05 came from a
+        # line-select code accepted at X22, X22 and X30 (C4_X5_Y9_I22 -> X6Y11 line 28, refused by Quartus)
+        def _x(p_):
+            if isinstance(p_, str):
+                import re as _re
+                mm = _re.search(r"_X(\d+)_Y", p_.split("->")[-1])
+                return int(mm[1]) if mm else None
+            return p_[0]
+        for tab in (self.cls, self.dcls, self.ccls, self.cpool):
+            for k in [k for k, e in tab.items() if sum(_x(p_) not in SPINE_X for p_ in e.get("positions", [])) < 3]:
+                tab.pop(k)
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
 
     def rel(self, cells, lab):

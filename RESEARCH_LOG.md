@@ -2613,3 +2613,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-05 19:30 **Worker r3-038 final: 584 / 1,000 certified (58%), 578 bit-identical, 6 false (one more: rd14811), all
   six in box 5,11,6,13.** With r4d: 7 false of 762 on the current method, every one in that box (60+ certificates
   there; 0 false in every other box).
+- 2026-12-05 20:00 **Cause of the seven false certificates: one tap.** All seven (and no correct certificate) use
+  C4_X5_Y9_I22 -> LINE28 at X6Y11, a line-select class code (x6y3) accepted at X22, X22 and X30; Quartus refuses
+  the wire in that use. Fix: the tap recorded as refused (hopfix.json), and positions in the clock-spine columns
+  (X12 / X13, X29 / X30) no longer count toward a class code's 3 (DECISIONS.md): 243 line-select, 129 driver, 71
+  corner codes drop out. Next: rebuild, rerun the seven designs with the cross-check, then validation round 5 (the C4
+  count restarts).
