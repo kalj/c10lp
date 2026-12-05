@@ -2624,3 +2624,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (1,000, seeds 15000-) and here r5a (300, seeds 16000-).
 - 2026-12-05 21:50 **Round 5 (fixed method): 309 certificates, 0 false, all proven equivalent: C4 met again.** Certify
   rate ~50% (worker 267 / 531, here 42 / 86); the spine-column rule cost ~8 points (58% before).
+- 2026-12-05 23:55 **Worker r3-040 final: 511 / 1,000 certified (51%), all bit-identical and proven equivalent.** Round
+  5: 633 certificates, 0 false. Worker: r3-041 (1,000 more, seeds 17000-). Here: correlation for the top boxes' hops
+  lost to the spine rule.
