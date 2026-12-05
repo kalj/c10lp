@@ -31,7 +31,7 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
 - **Later, for bigger designs** (user 2026-12-04: after goal C): carry chains in the flow (arithmetic mode is mapped
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
-- **Waiting for you:** the worker (benny) reset twice this morning at light load; it waits for your go-ahead.
+- **Waiting for you:** nothing (a new PSU for the worker is on order).
 - **Running now:** the certify rate (C2, ~25%). Refusals: 51% LAB-to-LAB nets inside the region without a strict
   route, 26% D5's output path (only 10 of 213 output paths strictly usable), 22% placement. Rebuilt database with
   the night's new codes: r4b 68 / 300 certified (22%, within noise of 24%: no measurable gain yet), all correct. The
@@ -40,7 +40,7 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
-  105 W and a new BIOS, none for about two days, then two more on 2026-12-05 (~02:14 and ~06:23, 16 min after the user resumed it), both at light load: **waiting for you**. It restarts its session itself after a reset and stops after two
+  105 W and a new BIOS, none for about two days, then two more on 2026-12-05 (~02:14 and ~06:23, 16 min after the user resumed it), both at light load; resumed, and a new PSU is on order (user, 2026-12-05). It restarts its session itself after a reset and stops after two
   within 2 h.
 
 ## Milestones
