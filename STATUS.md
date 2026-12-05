@@ -10,7 +10,7 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   2026-12-01 (Quartus is now only the optional cross-check).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **Current goal**; done when every
-  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 50% done**: R1, R2 done; R3 ~65%; R4 ~40%; R5 ~60%; R6 ~40% **C4 met 2026-12-05 (round 3 method; reopened the same evening: 6 false certificates with the newest codes, all in one box, being traced): 1,344 strict certificates from fresh random designs, all bit-identical to Quartus's build of
+  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 50% done**: R1, R2 done; R3 ~65%; R4 ~40%; R5 ~60%; R6 ~40% **C4 met 2026-12-05 (round 3 method), reopened the same evening (7 false certificates from one tap; fixed), met again by round 5 (309 so far, 0 false). Before: 1,344 strict certificates from fresh random designs, all bit-identical to Quartus's build of
   the same routing, 0 false; every one decompiled and proven equivalent to the design (C5 on the validation set).**
   Open: the certify rate (C2: **~45% of small fresh designs since D5's output paths were measured**, target 90%), the held-out unknown-bit measure (R5), the C3
   composition test set, silicon (C6, needs your OK), bigger designs (R7).
@@ -32,11 +32,9 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** validation round 5 after a fix. Seven false certificates (2026-12-05, r4d and r3-038; 762
-  certificates on that method) all came from one tap, C4_X5_Y9_I22 -> X6Y11 line 28: a class code accepted at X22,
-  X22 and X30 (a clock-spine column), refused by Quartus here. Fixed: the tap recorded as refused, and spine-column
-  positions no longer count toward a class code's 3 (443 codes drop out). The seven designs are rechecked here; the
-  worker runs 1,000 fresh designs (r3-040); the C4 count restarts. Certify rate before the fix: 58% (r3-038).
+- **Running now:** validation round 5 after the fix of 2026-12-05 (the refused tap; spine-column positions don't
+  count toward class codes). So far **309 certificates, all bit-identical and proven equivalent, 0 false: C4 met
+  again on the fixed method**; certify rate ~50% (worker r3-040 267 / 531, here r5a 42 / 86). Both batches continue.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode

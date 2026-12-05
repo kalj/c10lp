@@ -2622,3 +2622,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-05 20:15 **The seven rechecked after the fix (box 5,11,6,13, rebuilt database):** five certify and are bit-identical
   to Quartus (all branches honoured, only the RCF-mode bit), two are refused; none false. Round 5 runs: worker r3-040
   (1,000, seeds 15000-) and here r5a (300, seeds 16000-).
+- 2026-12-05 21:50 **Round 5 (fixed method): 309 certificates, 0 false, all proven equivalent: C4 met again.** Certify
+  rate ~50% (worker 267 / 531, here 42 / 86); the spine-column rule cost ~8 points (58% before).
