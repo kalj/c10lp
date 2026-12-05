@@ -2588,3 +2588,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-05 12:45 **r4c final: 135 / 300 certified (45%), 135 / 135 bit-identical and proven equivalent.** 123 of
   them in one box (5,12,6,13). C4 on this method: 841, 0 false. Next: strict database rebuilt with the region line
   selects, then the refusal breakdown again on 60 of r4c's refused designs (per-design regions).
+- 2026-12-05 13:30 **Refusals after the output paths (60 r4c refusals, per-design regions, 360 runs, new database):**
+  62% LAB-to-LAB, 21% placement, 14% routing with LABs exhausted, D5 only 3% (was 26%); none certifies in any of its
+  regions. The cheapest paths lack mostly LE -> C4 drivers (99), C4 -> line taps (34), neighbour links (25), LE -> R4
+  (21). Next: the same rule as D5's paths, correlation per exact position accepted only where it equals the switch
+  model, on the 917 unmeasured hops of the cheapest paths in the top 10 boxes (running).
