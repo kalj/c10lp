@@ -2690,3 +2690,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   cell (16, -40) at many positions for buffer 17 -> R4 index 6 (125 measurements); certify.Strict already refuses
   those hops (r4drv_right isn't a proven rule; "cells differ from the class measurement"), so no wrong file can come
   from it. Next: redesign the driver bases (targets outside the driver area, references per slot). Worker: r3-047.
+- 2026-12-06 19:00 **Worker r3-047: 547 / 1,000 certified (54%), all bit-identical and proven equivalent, 1 h 36 min**
+  (was ~4 h; restarted at 17:11 with results saved as they finish and a 15-min cap per region). Per design: certified
+  median 24 s (90%: 42 s), refused median 53 s (90%: 382 s); refused designs take 72% of the time. Current tables:
+  722 certificates, 0 false.

@@ -32,10 +32,10 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** validation round 6 (RCF writer fixed, r4r4 exclusion widened, spine-column class rule reverted):
-  **432 certificates, all bit-identical and proven equivalent, 0 false: C4 met on the current method**; certify rate
-  ~57% (worker r3-044 314 / 563, here r6a 118 / 194). Builds are ~20x faster since the fingerprint fix (one git call).
-  Next: direct measurement of the ~600 region switches too rare for correlation; placement refusals.
+- **Running now:** nothing heavy. On the current tables: **722 certificates (r7a 175 / 300, worker r3-047 547 / 1,000),
+  all bit-identical and proven equivalent, 0 false**; certify rate ~55% (77% at 3 registers, 26% at 8). Validation is
+  ~2.5x faster (1,000 designs in 1 h 36 min; certified median 24 s incl. the Quartus check; refused designs now 72% of
+  the time). Next: redesign the driver measurement (the main gap: LE -> C4 drivers never probed or discarded).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
