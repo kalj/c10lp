@@ -10,7 +10,7 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   2026-12-01 (Quartus is now only the optional cross-check).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **Current goal**; done when every
-  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 50% done**: R1, R2 done; R3 ~65%; R4 ~40%; R5 ~60%; R6 ~40% **C4 met 2026-12-05 (round 3 method), reopened the same evening (7 false certificates from one tap; fixed), met again by round 5 (633 so far, 0 false). Before: 1,344 strict certificates from fresh random designs, all bit-identical to Quartus's build of
+  criterion below holds (section "Goal C"). Milestones R1-R8 lead there. **About 50% done**: R1, R2 done; R3 ~65%; R4 ~40%; R5 ~60%; R6 ~40% **C4 met (round 3, 2026-12-05); reopened by false certificates that turned out to be a cross-check artifact plus one real r4r4 gap (fixed); met again by round 6 (2026-12-06: 432 so far, 0 false). Before: 1,344 strict certificates from fresh random designs, all bit-identical to Quartus's build of
   the same routing, 0 false; every one decompiled and proven equivalent to the design (C5 on the validation set).**
   Open: the certify rate (C2: **~45% of small fresh designs since D5's output paths were measured**, target 90%), the held-out unknown-bit measure (R5), the C3
   composition test set, silicon (C6, needs your OK), bigger designs (R7).
@@ -32,11 +32,10 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** validation round 6. Round 5's flagged certificates were traced: (1) the evening-of-12-05 ones and
-  rd16365 were a bug in the cross-check's RCF writer (a shared C4 listed twice, so Quartus rerouted): rechecked
-  bit-identical; the rule built on them (spine columns in class codes) is reverted; (2) rd17007 was real: the r4r4
-  rule lacks a cell for targets starting just past the clock spine (X31): exclusion widened to X11-X14 / X28-X31.
-  Round 6 on this commit: worker 1,000 designs (r3-044), here 300 (r6a). Certify rate before: ~52%.
+- **Running now:** validation round 6 (RCF writer fixed, r4r4 exclusion widened, spine-column class rule reverted):
+  **432 certificates, all bit-identical and proven equivalent, 0 false: C4 met on the current method**; certify rate
+  ~57% (worker r3-044 314 / 563, here r6a 118 / 194). Builds are ~20x faster since the fingerprint fix (one git call).
+  Next: direct measurement of the ~600 region switches too rare for correlation; placement refusals.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode

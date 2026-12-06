@@ -2660,3 +2660,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-06 07:45 **Validation speed: 360 s -> 16 s per certified build.** design.py's table fingerprint ran one git ls-files
   per JSON file in out/ (120,192 files, ~4 ms each: ~6 min); now one call, same fingerprint (94e785191d5627f9).
   Nextpnr, certify, decode and decompile together take ~15 s; a refused region attempt ~5 s.
+- 2026-12-06 08:50 **Round 6: 432 certificates, 0 false, all proven equivalent: C4 met on the current method.** Certify
+  rate ~57% (worker 314 / 563, here 118 / 194). Worker throughput ~440 designs / h after the speedup (was ~120).
