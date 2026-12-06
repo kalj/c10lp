@@ -2631,3 +2631,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   the cheapest paths of the rest. Correlation: 42 codes, all equal to the switch model (27 LE -> C4, 10 C4 -> line, 5
   LE -> R4); 593 hops occur in fewer than 6 corpus builds (too rare for correlation: they need direct measurement at
   their position). The 42 merge after r5a finishes; then rebuild and r5b (300, seeds 16300-).
+- 2026-12-06 04:40 **The C4:X..Y9S0I22 refusals were the cross-check's RCF, not the bitstream.** rd16365 (r5b): the D5
+  branch was written from the LE buffer and listed the shared C4 (and R4) a second time (flow/ypnr.py: it branched
+  only from the buffer's label); Quartus rejects a resource listed twice and rerouted the net. Fixed (branch from the
+  last shared resource): the same bitstream (sha256 296b5a7c...), RCF errors 0, 26 / 26 honoured, bit-identical. The
+  seven earlier ones had the same signature: rechecking six of them from the worker's routes with the fixed writer.
+  If they come out identical, yesterday's tap refusal and spine-column rule rested on a misdiagnosis. Separately:
+  rd17007 (worker r3-041, box 6,12,8,13): all 25 branches honoured, 2 bits differ: a wrong code; files requested.

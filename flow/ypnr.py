@@ -303,10 +303,16 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
         # from its label (a resource listed twice is an RCF error: cnt_en, buffer 31)
         b0 = rcf.index(head)
         i = rcf.index("\n}", b0)
-        lab = f"label = Label_{F.rcf_name(path_[0])},"
-        if lab in rcf[b0:i]:
-            branch = (f"\tbranch_point = Label_{F.rcf_name(path_[0])};\n"
-                      + "".join(f"\t{F.rcf_name(n)};\n" for n in path_[1:]) + "\tdest = ( Q~output, I );\n")
+        # branch from the last resource of the D5 path's prefix already written in this block (not just its buffer:
+        # a branch sharing the buffer and the next C4 listed that C4 twice, an RCF error that made Quartus reroute
+        # the net: 2026-12-05/06, C4:X5Y9S0I22 and C4:X4Y9S0I22, eight cross-checks)
+        blk = rcf[b0:i]
+        share = 0
+        while share < len(path_) and f"label = Label_{F.rcf_name(path_[share])}," in blk:
+            share += 1
+        if share:
+            branch = (f"\tbranch_point = Label_{F.rcf_name(path_[share - 1])};\n"
+                      + "".join(f"\t{F.rcf_name(n)};\n" for n in path_[share:]) + "\tdest = ( Q~output, I );\n")
         rcf = rcf[:i] + "\n\n" + branch.rstrip("\n") + rcf[i:]
     else:
         rcf += head + branch + "}\n"
