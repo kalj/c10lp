@@ -505,7 +505,7 @@ def next_targets(n: int = 8, want: int = 3) -> list:
 _TAP_OK = None
 
 
-def route_from(m, lg, w: str, target: tuple, avoid_lab: tuple, depth: int = 4):
+def route_from(m, lg, w: str, target: tuple, avoid_lab: tuple, depth: int = 4, lines=None):
     """A legal path from wire w to any line of LAB `target` (corpus hop patterns, legal here, priced), avoiding wires
     that start in the source LAB's driver area (column avoid_lab[0] +-1, rows avoid_lab[1] - 3 .. + 1)."""
     tx, ty = target
@@ -523,7 +523,7 @@ def route_from(m, lg, w: str, target: tuple, avoid_lab: tuple, depth: int = 4):
         for u in frontier:
             pu = parse(u)
             # onto a line of the target LAB from here?
-            for ln in range(38):
+            for ln in (range(38) if lines is None else sorted(lines)):
                 L = f"LOCAL_INTERCONNECT_X{tx}_Y{ty}_N0_I{ln}"
                 if legal_here(lg, u, L) and m.bits(u, L):
                     path = [L, u]
@@ -676,14 +676,25 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
         for en, (s, p) in sig.items():
             rec["base"][f"{en[0]},{en[1]}"] = {"path": p,
                                                "src_cells": area(pr.ident_rbf, zero, en[0], en[1], anc, DRV_F, DRV_R)}
+        # the target LE's destination port (physical) stays what the base chose: only lines the die-wide LUT input
+        # mux table connects to it (as run2; without this 60% of driver probes were refused at the tap, 2026-12-06)
+        dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
+        dwk = {k_ for k_ in (dw.get("codes", dw) if isinstance(dw, dict) else dw) if k_.startswith("LI|")}
+        phys = {"DATAC": 0, "DATAD": 1, "DATAB": 2, "DATAA": 3}
+        dport = {}
+        for s_, bl in F.branches(pr.base_rcf).items():
+            for _p, dst in bl:
+                dport[s_] = dst[2] if len(dst) > 2 else None
         opts = {}
         for en, (s, p) in sig.items():
+            pp = phys.get(dport.get(s) or "")
+            ok_lines = None if pp is None else {ln for ln in range(38) if f"LI|{ln}|{pp}|0" in dwk}
             lst = []
             for bi, w in chosen.get((en[0], en[1], en[2], en[3], en[4]), []):
                 if bi - bi % 2 != en[2]:
                     continue                             # this base's LE slot: its two buffers
                 buf = f"LE_BUFFER_X{en[0]}_Y{en[1]}_N0_I{bi}"
-                rest = route_from(m, lg, w, (en[3], en[4]), (en[0], en[1]))
+                rest = route_from(m, lg, w, (en[3], en[4]), (en[0], en[1]), lines=ok_lines)
                 if rest:
                     lst.append((f"{buf}->{w}", [buf] + rest))
             opts[en] = lst
