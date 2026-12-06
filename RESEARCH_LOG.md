@@ -2638,3 +2638,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   seven earlier ones had the same signature: rechecking six of them from the worker's routes with the fixed writer.
   If they come out identical, yesterday's tap refusal and spine-column rule rested on a misdiagnosis. Separately:
   rd17007 (worker r3-041, box 6,12,8,13): all 25 branches honoured, 2 bits differ: a wrong code; files requested.
+- 2026-12-06 05:00 **Recheck of the evening's false certificates with the fixed RCF writer (worker routes, rebuilt
+  netlists):** rd14075, rd14337, rd14398: RCF errors 0, all branches honoured, bit-identical: cross-check artifacts,
+  not wrong bitstreams. rd14348 / rd14660 / rd14811 couldn't be tested validly here (netlist rebuilt with another
+  Yosys version: placement mismatch). With rd16365: 4 of 4 valid rechecks are artifacts. So the 2026-12-05 tap
+  refusal and spine-column rule rest on a misdiagnosis; whether to revert them is decided together with rd17007 (a
+  genuine 2-bit difference, all branches honoured), whose files the worker is sending.
