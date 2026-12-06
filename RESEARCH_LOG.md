@@ -2694,3 +2694,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (was ~4 h; restarted at 17:11 with results saved as they finish and a 15-min cap per region). Per design: certified
   median 24 s (90%: 42 s), refused median 53 s (90%: 382 s); refused designs take 72% of the time. Current tables:
   722 certificates, 0 false.
+- 2026-12-06 19:30 **Driver measurement, first fix:** the planner gave each LE slot one target LAB and silently dropped the
+  slot's drivers that couldn't route on to it (BUF_X5_Y13_I0 -> C4_X5_Y9_I12: the slot's R4 driver took the row
+  target). Now a queue per source: drivers left over get later bases with other targets. Dry run (MUXENUM_DRYRUN=1,
+  no Quartus): 27 / 27 planned drivers route on (was 24 / 28). Also: 'done' now counts every machine's measurement
+  files. Re-measuring the 16 box LABs' wanted drivers here.
