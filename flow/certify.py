@@ -239,6 +239,7 @@ class Strict:
             return json.load(open(p)) if os.path.exists(p) else {}
         self.meas, self.cls, self.dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
         self.ccls = load("measured_corner_class.json")
+        self.dhere = load("measured_drv_here.json")          # drivers measured twice identically at their position
         self.cpool = load("measured_corner_pooled.json")     # corners pooled over the regular classes (cornanalyse)
         self.iop = load("measured_iopath.json")              # long-wire hops by correlation (mapping/iomatch.py)
         # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
@@ -275,6 +276,9 @@ class Strict:
             ok = sorted(map(list, cells)) == sorted(self.meas[f"{u}->{v}"]["cells"])
             return "measured here" if ok else "not: cells differ from the measurement"
         pu, pv = S.parse(u), S.parse(v)
+        if f"{u}->{v}" in self.dhere and pu and (pu[1], pu[2]) in self.anc:
+            ok = self.rel(cells, (pu[1], pu[2])) == sorted(self.dhere[f"{u}->{v}"]["code"])
+            return "measured here (driver)" if ok else "not: cells differ from the driver measurement"
         # the hole in the LAB grid (X1-X9, Y15-Y19) isn't a position class: a wire reaching into or along it has its
         # own structure there (2026-12-04: a class-accepted R4 -> C4 turn onto C4_X6_Y19 was refused by Quartus in
         # six validation designs), so class codes don't apply to hops with an end within a row of it

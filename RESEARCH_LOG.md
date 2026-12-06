@@ -2705,3 +2705,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   that position (corpus, never refused); legality-table taps only as fallback. Rerunning. Still open: driver codes
   are accepted only per class (3 positions); an exact-position rule (2 identical measurements at the position, as for
   line selects) would be needed for the box LABs' rare drivers.
+- 2026-12-06 20:40 **Driver measurement fixed and an exact-position rule for drivers.** Third run (taps only onto lines
+  reaching the target LE's input port, as run2): 56 / 56 probes honoured (was ~40%). New: drivers accepted at their
+  own position after >= 2 identical separable measurements there (equal to the switch model, none differing), as line
+  selects already are (DECISIONS.md). From the existing measurements 6,218 drivers qualify (135 differ, not accepted).
+  muxenum MUXENUM_REPEAT=2 keeps a driver wanted until measured twice. Rebuilding; validation r7b next.

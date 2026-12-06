@@ -556,9 +556,11 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
     res = json.load(open(RES)) if os.path.exists(RES) else {}
     import glob as _glob
-    done = {k for f_ in [RES] + _glob.glob(os.path.join(OUT, "muxenum_*.json")) if os.path.exists(f_)
-            for e in (res if f_ == RES else json.load(open(f_))).values()
-            for k, v in e.get("probes", {}).items() if v.get("honoured")}   # (also other machines' files)
+    _hon = collections.Counter(k for f_ in [RES] + _glob.glob(os.path.join(OUT, "muxenum_*.json")) if os.path.exists(f_)
+                               for e in (res if f_ == RES else json.load(open(f_))).values()
+                               for k, v in e.get("probes", {}).items() if v.get("honoured"))   # (every machine's files)
+    # MUXENUM_REPEAT=N: a driver counts as done after N honoured measurements (the exact-position rule needs 2)
+    done = {k for k, n in _hon.items() if n >= int(os.environ.get("MUXENUM_REPEAT", "1"))}
     labs = sorted(anc)
     # per source: its drivers (buffer b -> wire w, legal here) not yet measured, and a distant target for each base
     drv = collections.defaultdict(set)
