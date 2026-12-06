@@ -27,6 +27,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("mapping", "lib", "flow")]
 OUT = os.path.join(HERE, "out")
 K = 6
+# one region attempt at most this long (SV_REGION_TIMEOUT, s): a successful one takes ~16 s, but a nearly routable
+# design ran up to 12 rounds x 20 nextpnr seeds per region (was 2400 s: hours per design over 6 regions)
+REGION_TIMEOUT = int(os.environ.get("SV_REGION_TIMEOUT", "900"))
 RES = os.environ.get("SV_RES", os.path.join(OUT, "strictval.json"))
 
 
@@ -65,7 +68,10 @@ def stash(top: str, res: str = None) -> int:
 
 
 def one(seed: int, regions: list) -> dict:
+    import time
+    t0 = time.time()
     rec = _one(seed, regions)
+    rec["seconds"] = round(time.time() - t0)
     stash(f"rd{seed}")
     return rec
 
@@ -80,11 +86,15 @@ def _one(seed: int, regions: list) -> dict:
     rec = {"tried": []}
     for r in regions:
         env = dict(os.environ, C10LP_REGIONS=r, NPNR_PAR=os.environ.get("NPNR_PAR", "2"))
+        # its own process group, killed whole on timeout (a plain timeout killed make only; nextpnr kept running)
+        import signal
+        p = subprocess.Popen(["make", "design", f"V={v}", f"TOP={top}", "STRICT=1", "NOCHECK=1"], cwd=HERE, env=env,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
         try:
-            p = subprocess.run(["make", "design", f"V={v}", f"TOP={top}", "STRICT=1", "NOCHECK=1"], cwd=HERE, env=env,
-                               capture_output=True, text=True, timeout=2400)
-            txt = p.stdout + p.stderr
+            txt = p.communicate(timeout=REGION_TIMEOUT)[0]
         except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.communicate()
             txt = "FAILED: timeout"
         rec["tried"].append(r)
         if "certified by construction" in txt:
@@ -138,15 +148,20 @@ def main() -> int:
     K = k
     regions = json.load(open(os.path.join(OUT, "regionscore.json")))
     seeds = [s for s in range(seed0, seed0 + n) if f"rd{s}" not in res]
+    from concurrent.futures import as_completed
     with ThreadPoolExecutor(jobs) as ex:
-        for s, rec in zip(seeds, ex.map(lambda s_: one(s_, regions), seeds)):
+        # results saved and printed as each design finishes (ex.map returned them in seed order: one slow design
+        # held back every later result)
+        futs = {ex.submit(one, s_, regions): s_ for s_ in seeds}
+        for fu in as_completed(futs):
+            s, rec = futs[fu], fu.result()
             res[f"rd{s}"] = rec
             json.dump(res, open(RES + ".tmp", "w"), indent=0)
             os.replace(RES + ".tmp", RES)
             x = rec.get("xcheck", {})
             print(f"rd{s}: " + (f"certified in {rec['region']}, equivalent {rec['equivalent']}, cross-check "
                                 f"{'IDENTICAL' if rec['identical'] else 'DIFFERENT ' + str(x)}" if rec["certified"]
-                                else f"not certified ({len(rec['tried'])} regions)"), flush=True)
+                                else f"not certified ({len(rec['tried'])} regions)") + f", {rec['seconds']} s", flush=True)
     print(summary(res))
     return 0
 
