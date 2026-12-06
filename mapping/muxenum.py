@@ -576,12 +576,17 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     print({s_: len(v) for s_, v in per_src.items()}, flush=True)
     # one base per group of up to 8 buffers' worth: each source gets one LE slot (its buffer pair) per base
     bases = []
+    # per source a queue of (LE slot, its drivers still to cover): a base takes the next item and one target; drivers
+    # that don't route on to that target but reach another candidate go back into the queue for a later base with
+    # another target (one target per slot dropped wanted drivers silently: BUF_X5_Y13_I0 -> C4_X5_Y9_I12 never
+    # probed while its slot's R4 driver took the row target, 2026-12-06)
+    todo = {s_: [(bi_, [o for o in opts_ if o[0] - o[0] % 2 == bi_]) for bi_ in sorted({o[0] - o[0] % 2 for o in opts_})]
+            for s_, opts_ in per_src.items()}
     for k in range(64):
         ent = []
-        for (sx, sy), opts in per_src.items():
-            bis = sorted({bi - bi % 2 for bi, _w in opts})  # LE slots (buffer pairs 2n, 2n + 1)
-            if k < len(bis):
-                bi = bis[k]
+        for (sx, sy), _opts_all in per_src.items():
+            if todo[(sx, sy)]:
+                bi, opts = todo[(sx, sy)].pop(0)
                 # a target 4+ columns away in the same row band, or (C4 drivers) 3+ rows away near the column, not
                 # near any source or other target; of the nearest candidates the one most of this LE slot's drivers
                 # route on to (the same-row target alone left most C4 drivers without a route: 2026-12-03)
@@ -595,7 +600,13 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
                     continue
                 mine = [w for b_, w in opts if b_ - b_ % 2 == bi]
                 tx, ty = max(row + col, key=lambda t: sum(bool(route_from(m, lg, w, t, (sx, sy))) for w in mine))
-                sel = [(b_, w) for b_, w in opts if b_ - b_ % 2 == bi]
+                sel = [(b_, w) for b_, w in opts if b_ - b_ % 2 == bi and route_from(m, lg, w, (tx, ty), (sx, sy))]
+                left = [(b_, w) for b_, w in opts if (b_, w) not in sel
+                        and any(route_from(m, lg, w, t, (sx, sy)) for t in row + col if t != (tx, ty))]
+                if left:
+                    todo[(sx, sy)].append((bi, left))
+                if not sel:
+                    continue
                 if ref_src[(sx, sy)]:
                     # drvanalyse separates a driver's code from the background with another first hop of the same
                     # LE slot in the same base whose model rows are 5+ away: up to 2 such references, routable to
@@ -612,12 +623,24 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
                             sel.append((b_, w))
                             if len(sel) - len(rw) == 2:
                                 break
-                chosen[(sx, sy, bi - bi % 2)] = sel
+                chosen[(sx, sy, bi - bi % 2, tx, ty)] = sel
                 ent.append((sx, sy, bi - bi % 2, tx, ty, bi))
         if ent:
             bases.append(ent)
     bases = bases[:maxbases]
     print(f"{len(bases)} driver bases", flush=True)
+
+    if os.environ.get("MUXENUM_DRYRUN") == "1":
+        # planning only (no Quartus): per entry, its slot's drivers and how many route on to the base's target
+        tot = rt = 0
+        for ent in bases:
+            for en in ent:
+                sel = [(bi, w) for bi, w in chosen.get((en[0], en[1], en[2], en[3], en[4]), []) if bi - bi % 2 == en[2]]
+                ok = [w for bi, w in sel if route_from(m, lg, w, (en[3], en[4]), (en[0], en[1]))]
+                tot += len(sel); rt += len(ok)
+                print(f"  src X{en[0]}Y{en[1]} slot {en[2]} -> target X{en[3]}Y{en[4]}: {len(ok)} of {len(sel)} drivers route on", flush=True)
+        print(f"dry run: {rt} of {tot} planned drivers route on to their base's target", flush=True)
+        return 0
 
     def work(ent):
         spec = "-".join(f"{sx}_{sy}_{n}_{tx}_{ty}" for sx, sy, n, tx, ty, _b in ent)
@@ -640,7 +663,7 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
         opts = {}
         for en, (s, p) in sig.items():
             lst = []
-            for bi, w in chosen.get((en[0], en[1], en[2]), per_src[(en[0], en[1])]):
+            for bi, w in chosen.get((en[0], en[1], en[2], en[3], en[4]), []):
                 if bi - bi % 2 != en[2]:
                     continue                             # this base's LE slot: its two buffers
                 buf = f"LE_BUFFER_X{en[0]}_Y{en[1]}_N0_I{bi}"
