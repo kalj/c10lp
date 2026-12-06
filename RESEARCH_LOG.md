@@ -2699,3 +2699,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   target). Now a queue per source: drivers left over get later bases with other targets. Dry run (MUXENUM_DRYRUN=1,
   no Quartus): 27 / 27 planned drivers route on (was 24 / 28). Also: 'done' now counts every machine's measurement
   files. Re-measuring the 16 box LABs' wanted drivers here.
+- 2026-12-06 19:55 **Driver measurement, second fix.** First run with the queue planner: 138 probes, 55 honoured (40%), 4 of 207
+  wanted drivers accepted. The refusals (83) are not the drivers: Quartus refuses the measurement route's last hop,
+  the tap into the target LAB (40 C4 -> line, 25 R4 -> line). route_from now prefers taps Quartus itself routed at
+  that position (corpus, never refused); legality-table taps only as fallback. Rerunning. Still open: driver codes
+  are accepted only per class (3 positions); an exact-position rule (2 identical measurements at the position, as for
+  line selects) would be needed for the box LABs' rare drivers.
