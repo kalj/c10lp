@@ -39,9 +39,15 @@ def used_pins(src: str) -> set:
     return {p for p in "ABCD" if re.search(r"\b" + p + r"\b", body)}
 
 
-def pick(regions: list, pins: set, k: int) -> list:
-    """The k best-scoring regions whose certifiable pin paths cover the pins the design uses."""
-    return [r["box"] for r in regions if pins <= set(r.get("pins", "ABCD"))][:k]
+def pick(regions: list, pins: set, k: int, big: int = 2) -> list:
+    """The k best-scoring small regions (up to 3 x 2 LABs) whose certifiable pin paths cover the pins the design uses,
+    then the `big` best bigger ones (3 x 3, 4 x 3, 3 x 4): ranked by share alone those never came up, yet they
+    certified 15 of 48 designs the small ones refused (2026-12-07)."""
+    def size(r):
+        x0, y0, x1, y1 = map(int, r["box"].split(","))
+        return (x1 - x0 + 1) * (y1 - y0 + 1)
+    ok = [r for r in regions if pins <= set(r.get("pins", "ABCD"))]
+    return [r["box"] for r in ok if size(r) <= 6][:k] + [r["box"] for r in ok if size(r) > 6][:big]
 
 
 def batch_dir(res: str = None) -> str:

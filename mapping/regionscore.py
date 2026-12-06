@@ -59,7 +59,7 @@ def certifiable_boxes():
     dl = {tuple(map(int, re.match(r"LE_BUFFER_X(\d+)_Y(\d+)", b).groups())) for b, p in d["output"].items()
           if not bad([b] + p)}
     out = []
-    for w, h in ((2, 2), (3, 2), (2, 3)):
+    for w, h in ((2, 2), (3, 2), (2, 3), (3, 3), (4, 3), (3, 4)):   # big boxes: a fallback for designs the small ones refuse
         for x in range(1, 40):
             for y in range(1, 28):
                 box = {(x + i, y + j) for i in range(w) for j in range(h)}

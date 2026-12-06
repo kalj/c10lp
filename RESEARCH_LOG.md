@@ -2722,3 +2722,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   equivalent.** Strict switches 191,747 -> 197,859, rate still flat (~58%). Hypothesis: per-connection gaps are no
   longer the limit; routing all nets at once in 2x2 / 3x2 boxes is (rate falls with size). Experiment: 48 refused
   r8a designs in bigger boxes (3x3, 4x3, 4x4 around X4-X8, Y10-Y13).
+- 2026-12-07 00:40 **Bigger boxes: 15 of 48 refused r8a designs certify in a 3x3 / 4x3 box** (not yet cross-checked).
+  regionscore.py now also scores 3x3 / 4x3 / 3x4 boxes; strictval tries the 6 best small boxes, then the 2 best big
+  ones covering the design's pins. Found on the way: my rebuild scripts piped regionscore.py into 'head -1', which
+  killed it (SIGPIPE) before it wrote out/regionscore.json: the ranking used here since 2026-12-05 was stale (the
+  worker used the committed file). Fixed in the scripts; scoring the 1,033 boxes now.
