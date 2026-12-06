@@ -32,10 +32,11 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** validation round 5 (the fixed method): **633 certificates, all bit-identical and proven
-  equivalent, 0 false** (worker r3-040: 511 / 1,000, 51%; here r5a 122 / 239 so far); the worker runs 1,000 more
-  (r3-041). Here: recovering the certify rate lost to the spine rule (~8 points) by correlation at exact positions in
-  the top regions (accepted only where equal to the switch model).
+- **Running now:** validation round 6. Round 5's flagged certificates were traced: (1) the evening-of-12-05 ones and
+  rd16365 were a bug in the cross-check's RCF writer (a shared C4 listed twice, so Quartus rerouted): rechecked
+  bit-identical; the rule built on them (spine columns in class codes) is reverted; (2) rd17007 was real: the r4r4
+  rule lacks a cell for targets starting just past the clock spine (X31): exclusion widened to X11-X14 / X28-X31.
+  Round 6 on this commit: worker 1,000 designs (r3-044), here 300 (r6a). Certify rate before: ~52%.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
