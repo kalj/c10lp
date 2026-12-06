@@ -2718,3 +2718,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   position-accepted drivers as anchors. Class-accepted drivers 1,828 -> 2,468, accepted at their position 6,221 ->
   8,323. Contamination signs grew (model within measured 1.4% -> 2.6%, differs 9 -> 70) but cannot pass: both tables
   need repeated identical codes and Strict needs equality with the switch model. Round 8 next (here and worker).
+- 2026-12-07 00:00 **Round 8 (more drivers): r8a 175 / 300 (58%), worker so far 426 / 704 (60%), all bit-identical and proven
+  equivalent.** Strict switches 191,747 -> 197,859, rate still flat (~58%). Hypothesis: per-connection gaps are no
+  longer the limit; routing all nets at once in 2x2 / 3x2 boxes is (rate falls with size). Experiment: 48 refused
+  r8a designs in bigger boxes (3x3, 4x3, 4x4 around X4-X8, Y10-Y13).
