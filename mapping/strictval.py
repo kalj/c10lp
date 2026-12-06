@@ -97,14 +97,16 @@ def _one(seed: int, regions: list) -> dict:
         rec["certified"] = False
         return rec
     # the Quartus cross-check of the certified file
-    p = subprocess.run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, "--timing", "--fresh"], cwd=HERE,
+    # (timing analysis only with SV_TIMING=1: C4 asks for bit-identity, and quartus_sta was ~20-30% of the check)
+    tim = ["--timing"] if os.environ.get("SV_TIMING") == "1" else []
+    p = subprocess.run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, *tim, "--fresh"], cwd=HERE,
                        capture_output=True, text=True, timeout=3600)
     t = p.stdout
     m = re.search(r"branches honoured (\d+) / (\d+)", t)
     d = re.search(r"core bits differing (\d+)", t)
     per = re.search(r"periphery bytes differing: (\d+)", t)
     rec["xcheck"] = {"honoured": m and [int(m[1]), int(m[2])], "core_differing": d and int(d[1]),
-                     "periphery": per and int(per[1]), "timing": "PASS" if "timing: PASS" in t else "FAIL?"}
+                     "periphery": per and int(per[1]), "timing": ("PASS" if "timing: PASS" in t else "FAIL?") if tim else "not run"}
     identical = (m and m[1] == m[2]) and (d and int(d[1]) <= 1) and (per and int(per[1]) == 0)
     rec["identical"] = bool(identical)
     rec["false_certificate"] = not identical
