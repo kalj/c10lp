@@ -2674,3 +2674,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-06 11:20 Note: muxenum.py's corner measurements ('corners' mode) have no analysis yet; the corner class table
   comes only from corners peeled out of the corpus (cornanalyse.py). r3-046's data needs a corner analysis (like
   drvanalyse.py) before it can enter the tables: to write when the data is in.
+- 2026-12-06 12:45 **Worker r3-046 (corners out of the 16 box LABs): 104 probes, 43 honoured, only 2 of the 102 missing
+  corner / continuation switches among them (one measurement each).** muxenum's corner mode measures whatever turns
+  it reaches, with no wanted list; not worth an analysis now. To target the missing ones: add MUXENUM_WANT support to
+  run_corner first (later).
