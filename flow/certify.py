@@ -220,9 +220,6 @@ def grade(top: str, m: S.Model | None = None) -> dict:
     return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells, "keys": keys}
 
 
-SPINE_X = {12, 13, 29, 30}
-
-
 class Strict:
     """Goal C (criterion C1), per hop: a proven rule (r4r4, r4drv, lfb: die-wide, 0 contradictions; the clock tree,
     LAB control and the pin path library are graded by the caller) or a switch measured at this very position
@@ -248,18 +245,6 @@ class Strict:
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
             self.cls.pop(k, None)
-        # positions in the clock-spine columns (X12 / X13, X29 / X30) don't count toward a class code's 3: those
-        # columns differ (the r4r4 rule fails there, 2026-12-04); seven false certificates on 2026-12-05 came from a
-        # line-select code accepted at X22, X22 and X30 (C4_X5_Y9_I22 -> X6Y11 line 28, refused by Quartus)
-        def _x(p_):
-            if isinstance(p_, str):
-                import re as _re
-                mm = _re.search(r"_X(\d+)_Y", p_.split("->")[-1])
-                return int(mm[1]) if mm else None
-            return p_[0]
-        for tab in (self.cls, self.dcls, self.ccls, self.cpool):
-            for k in [k for k, e in tab.items() if sum(_x(p_) not in SPINE_X for p_ in e.get("positions", [])) < 3]:
-                tab.pop(k)
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
 
     def rel(self, cells, lab):
@@ -273,9 +258,10 @@ class Strict:
             cells = self.m.bits(u, v)
             tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
-        if t0 == "r4r4" and re.match(r"R4_X(12|13|29|30)_Y", v):
-            # the R4 -> R4 rule isn't proven where the target starts beside the clock spine (X12 / X29 and the next
-            # column): validation 2026-12-04, rd5591: R4_X8_Y9_I11 -> R4_X12_Y9_I10 lacked one of Quartus's cells
+        if t0 == "r4r4" and re.match(r"R4_X(11|12|13|14|28|29|30|31)_Y", v):
+            # the R4 -> R4 rule isn't proven where the target starts at the clock spine or the column on either side
+            # (X11-X14, X28-X31): rd5591 (2026-12-04): R4_X8_Y9_I11 -> R4_X12_Y9_I10 lacked one of Quartus's cells;
+            # rd17007 (2026-12-06): R4_X27_Y18_I11 -> R4_X31_Y18_I10 lacked (1631, 232, 3), in X30's frames
             pass
         elif t0 in RULES:
             return "rule"

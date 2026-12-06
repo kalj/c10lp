@@ -2651,3 +2651,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   clock over the X12 spine); never set in 2,000 corpus builds, 0 in the empty design. Not one of our codes being
   wrong in a used LAB; possibly a cell Quartus inserts itself (e.g. a constant generator). Worker r3-043: rerun twice
   (reproducible?) and what Quartus's back-annotated routing puts at X30Y17 (ycheck --save-got, new).
+- 2026-12-06 06:40 **rd17007 explained: the r4r4 rule beside the spine again.** R4_X27_Y18_I11 -> R4_X31_Y18_I10 (pin A's
+  detour) took the rule's single cell (1633, 231, 3); Quartus also sets (1631, 232, 3), in X30's frames. The
+  2026-12-04 exclusion covered targets starting at X12 / X13 / X29 / X30, not X31. Extended to X11-X14 / X28-X31
+  (3,589 more r4r4 switches need a measured code). **Reverted** the 2026-12-05 spine-column rule for class codes and
+  the tap refusal: their only evidence was the RCF artifact (4 of 4 valid rechecks bit-identical, 3 of them through
+  the tap). DECISIONS.md updated. Round 6 starts on this commit.

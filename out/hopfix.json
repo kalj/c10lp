@@ -3043,9 +3043,5 @@
 ]
 ],
 "evidence": "pins strict certificate 2026-12-03 (region X19Y13-X20Y14) used this 2-cell code (correlation, 40 builds, first edge run); Quartus with the same routing forced was bit-identical. A later wider-window run added a third cell 100 rows away (contamination)."
-},
-"C4_X5_Y9_N0_I22->LOCAL_INTERCONNECT_X6_Y11_N0_I28": {
-"refused": true,
-"evidence": "RCF error in 7 cross-checks (rd12003, rd14075, rd14337, rd14348, rd14398, rd14660, rd14811: 'C4:X5Y9S0I22'), 2026-12-05; class code x6y3 from X22 / X30 positions"
 }
 }
