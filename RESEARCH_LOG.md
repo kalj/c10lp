@@ -2678,3 +2678,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   corner / continuation switches among them (one measurement each).** muxenum's corner mode measures whatever turns
   it reaches, with no wanted list; not worth an analysis now. To target the missing ones: add MUXENUM_WANT support to
   run_corner first (later).
+- 2026-12-06 15:40 **r7a (tables with the best boxes' rare switches measured directly): 175 / 300 certified (58%), all
+  bit-identical and proven equivalent, 0 false.** C4 on the current tables: 917, 0 false. No measurable rate gain
+  (round 6: 57-61%): line selects at exact positions 13,021 -> 13,203, driver class codes 1,817 -> 1,825. 300 designs
+  in 1 h 20 min (10 jobs; was 2 h 45 min). Refusal breakdown on r7a's refused designs running.
