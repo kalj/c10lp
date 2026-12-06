@@ -502,11 +502,22 @@ def next_targets(n: int = 8, want: int = 3) -> list:
     return out
 
 
+_TAP_OK = None
+
+
 def route_from(m, lg, w: str, target: tuple, avoid_lab: tuple, depth: int = 4):
     """A legal path from wire w to any line of LAB `target` (corpus hop patterns, legal here, priced), avoiding wires
     that start in the source LAB's driver area (column avoid_lab[0] +-1, rows avoid_lab[1] - 3 .. + 1)."""
     tx, ty = target
     prev, frontier = {w: None}, [w]
+    fallback = None
+    # the tap into the target LAB: first one Quartus itself routed at this very position (corpus, never refused);
+    # a tap allowed only by the legality table is the fallback (60% of driver probes were refused at that tap:
+    # e.g. C4_X7_Y8_I12 -> X7Y8 line 0, 2026-12-06)
+    global _TAP_OK
+    if _TAP_OK is None:
+        _TAP_OK = {h for h, e in json.load(open(os.path.join(OUT, "corpus_hops.json"))).items()
+                   if e.get("ok", 0) > 0 and not e.get("bad", 0) and "->LOCAL_INTERCONNECT_" in h}
     for _ in range(depth):
         nxt = []
         for u in frontier:
@@ -518,7 +529,9 @@ def route_from(m, lg, w: str, target: tuple, avoid_lab: tuple, depth: int = 4):
                     path = [L, u]
                     while prev[path[-1]] is not None:
                         path.append(prev[path[-1]])
-                    return path[::-1]
+                    if f"{u}->{L}" in _TAP_OK:
+                        return path[::-1]
+                    fallback = fallback or path[::-1]
             for v in next_hops(u):
                 pv = parse(v)
                 if pv is None:
@@ -529,7 +542,7 @@ def route_from(m, lg, w: str, target: tuple, avoid_lab: tuple, depth: int = 4):
                 prev[v] = u
                 nxt.append(v)
         frontier = nxt
-    return None
+    return fallback
 
 
 def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
