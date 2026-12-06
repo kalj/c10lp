@@ -2668,3 +2668,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   run2 / drivers / neighbours on the 16 LABs of the best boxes, ~6-7 h).
 - 2026-12-06 09:35 **Worker r3-044 final: 559 / 1,000 certified (55%), all bit-identical and proven equivalent. Round 6: 742
   certificates, 0 false.** Worker now r3-045: the best boxes' drivers and neighbour links (16 fits); line selects here.
+- 2026-12-06 11:10 **Worker r3-045 done (drivers and neighbour links of the 16 box LABs, ~1 h; 1-3 probes per base).**
+  Results here as out/muxenum_r45.json. Worker now r3-046: corners out of the same LABs. Line selects here: group 6
+  of 11.
