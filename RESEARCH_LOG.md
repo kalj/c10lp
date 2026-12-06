@@ -2671,3 +2671,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-06 11:10 **Worker r3-045 done (drivers and neighbour links of the 16 box LABs, ~1 h; 1-3 probes per base).**
   Results here as out/muxenum_r45.json. Worker now r3-046: corners out of the same LABs. Line selects here: group 6
   of 11.
+- 2026-12-06 11:20 Note: muxenum.py's corner measurements ('corners' mode) have no analysis yet; the corner class table
+  comes only from corners peeled out of the corpus (cornanalyse.py). r3-046's data needs a corner analysis (like
+  drvanalyse.py) before it can enter the tables: to write when the data is in.
