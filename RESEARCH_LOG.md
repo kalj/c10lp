@@ -2682,3 +2682,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   bit-identical and proven equivalent, 0 false.** C4 on the current tables: 917, 0 false. No measurable rate gain
   (round 6: 57-61%): line selects at exact positions 13,021 -> 13,203, driver class codes 1,817 -> 1,825. 300 designs
   in 1 h 20 min (10 jobs; was 2 h 45 min). Refusal breakdown on r7a's refused designs running.
+- 2026-12-06 16:30 **What blocks now (r7a refusals, 60 designs, 360 runs):** 61% LAB-to-LAB without a strict route, 20%
+  routing with LABs exhausted, 15% placement; certify rate falls with size (3 registers 77%, 8 registers 26%). The
+  cheapest paths lack mostly LE -> C4 drivers again. The driver measurement is the bottleneck: wanted drivers often
+  never get probed (BUF_X5_Y13_I0 -> C4_X5_Y9_I12: 0 probes), and drvanalyse discards most samples (55,403 "target
+  inside the driver area", 42,633 "fewer than 2 first hops"). Checked on the way: r4drv_right (switch model) drops a
+  cell (16, -40) at many positions for buffer 17 -> R4 index 6 (125 measurements); certify.Strict already refuses
+  those hops (r4drv_right isn't a proven rule; "cells differ from the class measurement"), so no wrong file can come
+  from it. Next: redesign the driver bases (targets outside the driver area, references per slot). Worker: r3-047.
