@@ -9,6 +9,7 @@ it certifies; for a certified file the flow's own independent check (decode ever
 flow/sdecode.py, flow/snetlist.py) and then the Quartus cross-check (flow/ycheck.py: Quartus with our placement and
 routing forced must give the same file except the RCF-mode bit).  A certified file that isn't bit-identical is a
 false certificate (C4 allows none).
+Each finished design's intermediates move to out/sv/<batch>/ (stash()).
 Output: out/strictval.json {design: {...}} and a summary: certified share (C2), equivalence (C5), false
 certificates (C4).
 
@@ -40,7 +41,36 @@ def pick(regions: list, pins: set, k: int) -> list:
     return [r["box"] for r in regions if pins <= set(r.get("pins", "ABCD"))][:k]
 
 
+def batch_dir(res: str = None) -> str:
+    """out/sv/<batch>/ for a results file out/strictval_<batch>.json (out/sv/default/ for out/strictval.json)."""
+    b = os.path.basename(res or RES)[:-5].replace("strictval", "").lstrip("_") or "default"
+    return os.path.join(OUT, "sv", b)
+
+
+def stash(top: str, res: str = None) -> int:
+    """Move a finished design's intermediates (out/<top>.v / .json, npnr_<top>*, ypnr_<top>*, decoded_<top>.v, ...) into
+    out/sv/<batch>/, so out/ doesn't fill with them (120,000 files slowed every listing).  For a recheck, copy them
+    back to out/."""
+    import glob
+    import shutil
+    d = batch_dir(res)
+    os.makedirs(d, exist_ok=True)
+    n = 0
+    for f in glob.glob(os.path.join(OUT, f"*{top}.*")) + glob.glob(os.path.join(OUT, f"*{top}_*")):
+        b = os.path.basename(f)
+        if re.fullmatch(rf"(npnr_|ypnr_|decoded_)?{top}([._].*)?", b) and os.path.isfile(f):
+            shutil.move(f, os.path.join(d, b))
+            n += 1
+    return n
+
+
 def one(seed: int, regions: list) -> dict:
+    rec = _one(seed, regions)
+    stash(f"rd{seed}")
+    return rec
+
+
+def _one(seed: int, regions: list) -> dict:
     import designcheck as DC
     top = f"rd{seed}"
     v = os.path.join(OUT, f"{top}.v")
