@@ -2644,3 +2644,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Yosys version: placement mismatch). With rd16365: 4 of 4 valid rechecks are artifacts. So the 2026-12-05 tap
   refusal and spine-column rule rest on a misdiagnosis; whether to revert them is decided together with rd17007 (a
   genuine 2-bit difference, all branches honoured), whose files the worker is sending.
+- 2026-12-06 05:40 **r5b final: 157 / 300 certified (52%)**; its one flagged certificate (rd16365) is the RCF artifact,
+  rechecked bit-identical. Round 5: 1,342 certificates, at most one genuine false (rd17007, being traced).
