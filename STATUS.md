@@ -32,10 +32,11 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** nothing heavy. On the current tables: **722 certificates (r7a 175 / 300, worker r3-047 547 / 1,000),
-  all bit-identical and proven equivalent, 0 false**; certify rate ~55% (77% at 3 registers, 26% at 8). Validation is
-  ~2.5x faster (1,000 designs in 1 h 36 min; certified median 24 s incl. the Quartus check; refused designs now 72% of
-  the time). Next: redesign the driver measurement (the main gap: LE -> C4 drivers never probed or discarded).
+- **Running now:** validation round 7 with drivers accepted at their own position (2 identical measurements, equal
+  to the switch model; DECISIONS.md): so far **575 certificates, 0 false** (here r7b 165 / 300, worker 410 / 692);
+  certify rate ~55-59%, no clear gain yet (most of the 6,218 drivers were already class-accepted). Driver
+  measurement fixed (queue of targets per slot; taps onto lines reaching the LE's port: 56 / 56 honoured). Next: the
+  refusal breakdown after r7b.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode

@@ -2710,3 +2710,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   own position after >= 2 identical separable measurements there (equal to the switch model, none differing), as line
   selects already are (DECISIONS.md). From the existing measurements 6,218 drivers qualify (135 differ, not accepted).
   muxenum MUXENUM_REPEAT=2 keeps a driver wanted until measured twice. Rebuilding; validation r7b next.
+- 2026-12-06 21:50 **r7b (drivers at their own position): 165 / 300 (55%), all bit-identical and proven equivalent.**
+  Worker r3-048 so far 410 / 692 (59%). Round 7: 575 certificates, 0 false. Strict switches 190,681 -> 191,747 (most of
+  the 6,218 drivers were class-accepted already): no clear rate gain. Refusal breakdown on r7b running.
