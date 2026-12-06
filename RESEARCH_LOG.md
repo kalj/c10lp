@@ -2662,3 +2662,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Nextpnr, certify, decode and decompile together take ~15 s; a refused region attempt ~5 s.
 - 2026-12-06 08:50 **Round 6: 432 certificates, 0 false, all proven equivalent: C4 met on the current method.** Certify
   rate ~57% (worker 314 / 563, here 118 / 194). Worker throughput ~440 designs / h after the speedup (was ~120).
+- 2026-12-06 09:25 **r6a final: 183 / 300 certified (61%), all bit-identical and proven equivalent.** Round 6: 497
+  certificates, 0 false. Next lever for C2: the top boxes' switches too rare for correlation (142 line selects, 207
+  drivers, 122 neighbour links, ~100 corners / continuations), measured directly at their positions here (muxenum
+  run2 / drivers / neighbours on the 16 LABs of the best boxes, ~6-7 h).
