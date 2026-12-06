@@ -2657,3 +2657,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (3,589 more r4r4 switches need a measured code). **Reverted** the 2026-12-05 spine-column rule for class codes and
   the tap refusal: their only evidence was the RCF artifact (4 of 4 valid rechecks bit-identical, 3 of them through
   the tap). DECISIONS.md updated. Round 6 starts on this commit.
+- 2026-12-06 07:45 **Validation speed: 360 s -> 16 s per certified build.** design.py's table fingerprint ran one git ls-files
+  per JSON file in out/ (120,192 files, ~4 ms each: ~6 min); now one call, same fingerprint (94e785191d5627f9).
+  Nextpnr, certify, decode and decompile together take ~15 s; a refused region attempt ~5 s.

@@ -85,11 +85,12 @@ def main() -> int:
     # the tables this build used (git-tracked out/*.json, data/): the same fingerprint and input give the same file
     import hashlib
     h = hashlib.sha256()
+    # one git call for the tracked files (a call per file took ~6 min once out/ held 120,000 JSON files)
+    tracked = set(subprocess.run(["git", "ls-files", "--", "out/*.json", "data/*.json"], cwd=HERE, capture_output=True,
+                                 text=True).stdout.split())
     for d in ("out", "data"):
-        for fn in sorted(os.listdir(os.path.join(HERE, d))):
-            if fn.endswith(".json") and subprocess.run(["git", "ls-files", "--error-unmatch", f"{d}/{fn}"], cwd=HERE,
-                                                       capture_output=True).returncode == 0:
-                h.update(fn.encode() + open(os.path.join(HERE, d, fn), "rb").read())
+        for fn in sorted(f_ for f_ in os.listdir(os.path.join(HERE, d)) if f"{d}/{f_}" in tracked):
+            h.update(fn.encode() + open(os.path.join(HERE, d, fn), "rb").read())
     print(f"tables: {h.hexdigest()[:16]}")
     if strict:
         r = subprocess.run([sys.executable, "flow/certify.py", "--strict", top], cwd=HERE, capture_output=True, text=True)
