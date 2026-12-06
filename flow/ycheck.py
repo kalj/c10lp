@@ -117,6 +117,8 @@ def main() -> int:
             timing(pr.work)
         F.run(pr.work, "--back_annotate=routing")
         got = open(pr.work + "/fuzz.rcf").read()
+        if "--save-got" in sys.argv:                    # Quartus's back-annotated routing, for diagnosis (not committed)
+            open(sys.argv[sys.argv.index("--save-got") + 1], "w").write(got)
     finally:
         pr._qsf(False)
         shutil.copy(pr.work + "/base.rcf", pr.work + "/fuzz.rcf")
