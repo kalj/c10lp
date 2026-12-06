@@ -2713,3 +2713,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-06 21:50 **r7b (drivers at their own position): 165 / 300 (55%), all bit-identical and proven equivalent.**
   Worker r3-048 so far 410 / 692 (59%). Round 7: 575 certificates, 0 false. Strict switches 190,681 -> 191,747 (most of
   the 6,218 drivers were class-accepted already): no clear rate gain. Refusal breakdown on r7b running.
+- 2026-12-06 23:05 **Driver analysis: probes with longer paths count.** drvanalyse used a probe only if its path was
+  exactly buffer -> wire -> line (route_from now often continues over another wire, outside the driver area); also
+  position-accepted drivers as anchors. Class-accepted drivers 1,828 -> 2,468, accepted at their position 6,221 ->
+  8,323. Contamination signs grew (model within measured 1.4% -> 2.6%, differs 9 -> 70) but cannot pass: both tables
+  need repeated identical codes and Strict needs equality with the switch model. Round 8 next (here and worker).

@@ -17,6 +17,13 @@ import os as _os
 import muxanalyse as MA
 # anchors: driver codes already accepted (the previous table; run again until it stops growing)
 prev = json.load(open('out/measured_drv_class.json')) if _os.path.exists('out/measured_drv_class.json') else {}
+# anchors also from drivers accepted at their own position (out/measured_drv_here.json, 2026-12-06)
+prev_here = json.load(open('out/measured_drv_here.json')) if _os.path.exists('out/measured_drv_here.json') else {}
+def anchor(h2, sx, sy):
+    k_ = dkey(h2, sx, sy)
+    if k_ in prev: return frozenset(map(tuple, prev[k_]['code']))
+    if f'{h2[0]}->{h2[1]}' in prev_here: return frozenset(map(tuple, prev_here[f'{h2[0]}->{h2[1]}']['code']))
+    return None
 def dkey(h, sx, sy):
     return (f"{int(h[0].rsplit('_I', 1)[1])}|{h[1].split('_X')[0]}|{int(h[1].rsplit('_I', 1)[1])}|"
             f"{int(h[1].split('_X')[1].split('_')[0]) - sx}|{int(h[1].split('_Y')[1].split('_')[0]) - sy}|{MA.pclass(sx, sy)}")
@@ -34,7 +41,7 @@ for e in r.values():
         lo, hi = le_zone((sx, sy), n)
         smp = []
         for k, v in e.get('probes', {}).items():
-            if v.get('honoured') and v.get('src_cells') is not None and v.get('path') and len(v['path']) == 3 and v['path'][0].startswith(f"LE_BUFFER_X{sx}_Y{sy}_"):
+            if v.get('honoured') and v.get('src_cells') is not None and v.get('path') and len(v['path']) >= 3 and v['path'][0].startswith(f"LE_BUFFER_X{sx}_Y{sy}_"):
                 s = frozenset(tuple(c) for c in v['src_cells'] if not -12 <= c[0] <= 12)
                 smp.append(((v['path'][0], v['path'][1]), s))
         # the base's own route: the same design (background) with its own first hop, recorded too
@@ -60,8 +67,8 @@ for e in r.values():
                 # a slot's drivers sit within a few rows (and a driver mux belongs to the wire, so other slots'
                 # drivers onto it share cells): then an anchor, another first hop of this entry (same base, same
                 # background) whose code is accepted: its background is its sample minus that code, exactly
-                bgs = [s2 - frozenset(map(tuple, prev[dkey(h2, sx, sy)]['code'])) for h2, s2 in smp
-                       if h2 != h and dkey(h2, sx, sy) in prev and frozenset(map(tuple, prev[dkey(h2, sx, sy)]['code'])) <= s2]
+                bgs = [s2 - anchor(h2, sx, sy) for h2, s2 in smp
+                       if h2 != h and anchor(h2, sx, sy) is not None and anchor(h2, sx, sy) <= s2]
                 if not bgs:
                     res['no distant reference'] += 1; continue
                 res['anchor reference'] += 1
