@@ -32,11 +32,10 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** validation round 7 with drivers accepted at their own position (2 identical measurements, equal
-  to the switch model; DECISIONS.md): so far **575 certificates, 0 false** (here r7b 165 / 300, worker 410 / 692);
-  certify rate ~55-59%, no clear gain yet (most of the 6,218 drivers were already class-accepted). Driver
-  measurement fixed (queue of targets per slot; taps onto lines reaching the LE's port: 56 / 56 honoured). Next: the
-  refusal breakdown after r7b.
+- **Running now:** validation with big fallback boxes (3x3 / 4x3 / 3x4 after the 6 best small ones): worker r3-050
+  (1,000, until 08:00) and here r8b (300). Rounds 7-8 (drivers accepted at their own position, longer probe paths):
+  **1,536 certificates, 0 false**, rate flat at ~58-60%; a test put 15 of 48 refused designs through in bigger boxes.
+  Driver measurement fixed today (targets per slot, taps by input port, longer paths: 8,323 drivers at their position).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode

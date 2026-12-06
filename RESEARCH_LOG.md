@@ -2727,3 +2727,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   ones covering the design's pins. Found on the way: my rebuild scripts piped regionscore.py into 'head -1', which
   killed it (SIGPIPE) before it wrote out/regionscore.json: the ranking used here since 2026-12-05 was stale (the
   worker used the committed file). Fixed in the scripts; scoring the 1,033 boxes now.
+- 2026-12-07 01:00 **Worker r3-049 final: 607 / 1,000 (60%), all bit-identical and proven equivalent; round 8: 782, 0
+  false.** Big-box validation started: worker r3-050 (seeds 25000-, until 08:00), here r8b (seeds 26000-).
