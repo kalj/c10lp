@@ -2646,3 +2646,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   genuine 2-bit difference, all branches honoured), whose files the worker is sending.
 - 2026-12-06 05:40 **r5b final: 157 / 300 certified (52%)**; its one flagged certificate (rd16365) is the RCF artifact,
   rechecked bit-identical. Round 5: 1,342 certificates, at most one genuine false (rd17007, being traced).
+- 2026-12-06 06:10 **rd17007 (the one genuine difference):** RCF errors 0, 25 / 25 branches honoured; one cell differs,
+  set by Quartus only: (1631, 232, 3), inside LAB X30Y17, which the design doesn't use (it sits in X7Y13 / X8Y12;
+  clock over the X12 spine); never set in 2,000 corpus builds, 0 in the empty design. Not one of our codes being
+  wrong in a used LAB; possibly a cell Quartus inserts itself (e.g. a constant generator). Worker r3-043: rerun twice
+  (reproducible?) and what Quartus's back-annotated routing puts at X30Y17 (ycheck --save-got, new).
