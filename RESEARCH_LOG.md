@@ -2666,3 +2666,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   certificates, 0 false. Next lever for C2: the top boxes' switches too rare for correlation (142 line selects, 207
   drivers, 122 neighbour links, ~100 corners / continuations), measured directly at their positions here (muxenum
   run2 / drivers / neighbours on the 16 LABs of the best boxes, ~6-7 h).
+- 2026-12-06 09:35 **Worker r3-044 final: 559 / 1,000 certified (55%), all bit-identical and proven equivalent. Round 6: 742
+  certificates, 0 false.** Worker now r3-045: the best boxes' drivers and neighbour links (16 fits); line selects here.
