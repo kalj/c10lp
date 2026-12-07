@@ -559,6 +559,11 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     _hon = collections.Counter(k for f_ in [RES] + _glob.glob(os.path.join(OUT, "muxenum_*.json")) if os.path.exists(f_)
                                for e in (res if f_ == RES else json.load(open(f_))).values()
                                for k, v in e.get("probes", {}).items() if v.get("honoured"))   # (every machine's files)
+    # (source, slot, target) combinations already used for a base: a repeat measurement takes another target, so it is
+    # another base (same plan = same job name: the repeat overwrote the first record, r3-054's note, 2026-12-07)
+    _used_tg = {tuple(en[:5]) for f_ in [RES] + _glob.glob(os.path.join(OUT, "muxenum_*.json")) if os.path.exists(f_)
+                for e in (res if f_ == RES else json.load(open(f_))).values() if e.get("mode") == "drivers"
+                for en in e.get("entries", [])}
     # MUXENUM_REPEAT=N: a driver counts as done after N honoured measurements (the exact-position rule needs 2)
     done = {k for k, n in _hon.items() if n >= int(os.environ.get("MUXENUM_REPEAT", "1"))}
     labs = sorted(anc)
@@ -617,7 +622,8 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
                 if not row + col:
                     continue
                 mine = [w for b_, w in opts if b_ - b_ % 2 == bi]
-                tx, ty = max(row + col, key=lambda t: sum(bool(route_from(m, lg, w, t, (sx, sy))) for w in mine))
+                fresh_ = [t for t in row + col if (sx, sy, bi - bi % 2, t[0], t[1]) not in _used_tg] or row + col
+                tx, ty = max(fresh_, key=lambda t: sum(bool(route_from(m, lg, w, t, (sx, sy))) for w in mine))
                 sel = [(b_, w) for b_, w in opts if b_ - b_ % 2 == bi and route_from(m, lg, w, (tx, ty), (sx, sy))]
                 left = [(b_, w) for b_, w in opts if (b_, w) not in sel
                         and any(route_from(m, lg, w, t, (sx, sy)) for t in row + col if t != (tx, ty))]
