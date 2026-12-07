@@ -2785,3 +2785,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (same job names), and its records overwrote the first run's; every driver ended up measured once (also this
   morning's local 'twice each'). No soundness issue (an overwritten record can't count twice). Fixed: a repeat takes a
   target not used before for that source and slot. Worker applies it from its next command.
+- 2026-12-07 23:45 **big3a (bigger designs, with the 1,403 area codes): 19 / 100 certified, all bit-identical and proven
+  equivalent;** 10-15 registers 10 / 15, 16-25: 8 / 35 (was 2-15%), 26-37: 1 / 50. 38 designs hit the 20-min budget:
+  too tight for bigger designs (big-box attempts are slower); next validation with a larger budget, after r3-054.
