@@ -386,7 +386,7 @@ class Model:
             f0 = min(v[0] for v in lutpos._predict_phys(x, y, 0))
         except ValueError:
             return None
-        sf0, lo, bit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+        sf0, lo, bit = lutpos.le_base(c)
         # (the source LE's frame-8 output-select bit is LE configuration: set for a combinational output only)
         # dx -1: the table lists only the frame -22 cell; the driver is a pair with frame -20 on the same byte
         # (nb4 probes at slots 0, 2, 18, 30 from X15Y10: 4/4; without it the Yosys blinky's X9 N18 -> X8 link is

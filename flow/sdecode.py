@@ -97,7 +97,7 @@ def rule_bundles(labs) -> dict:
             c0 = lutpos._predict_phys(x, y, 0)
         except (ValueError, KeyError):
             continue
-        f0, lo, bit = min(c[0] for c in c0), min(c[1] for c in c0), c0[0][2]
+        f0, lo, bit = lutpos.le_base(c0)
         l0 = lo + lutpos.PLANE_START[bit]
         for key, code in ctl.items():                  # a LAB line into a control slot
             if key.startswith("_") or not (isinstance(code, list) and all(isinstance(c, list) for c in code)):
@@ -114,7 +114,7 @@ def rule_bundles(labs) -> dict:
                 c = lutpos._predict_phys(x, y, n)
             except (ValueError, KeyError):
                 continue
-            g0, glo, gbit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+            g0, glo, gbit = lutpos.le_base(c)
             odd = k % 2
             out[("used", x, y, n)] = {(g0 - 1, glo + (1 if odd else 0), gbit)}
             out[("feedback", x, y, n)] = {(g0 - 1, glo + (0 if odd else 1), gbit)}

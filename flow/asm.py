@@ -111,7 +111,7 @@ class Asm:
                 self.unknown["no die-wide code"] += 1
                 return
             c = lutpos._predict_phys(x, y, n)
-            f0, lo, bit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+            f0, lo, bit = lutpos.le_base(c)
             odd = (n // 2) % 2
             self.set |= {(f0 + df, lo + (col - 2 if odd else col), bit) for df, col in e}
             self.used_dw += 1
@@ -119,7 +119,7 @@ class Asm:
         key = f"{x}|{y}|{n}|{PHYS[port]}|{src}"
         if self.posmux is not None and key in self.posmux:
             c = lutpos._predict_phys(x, y, n)
-            f0, lo, bit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+            f0, lo, bit = lutpos.le_base(c)
             odd = (n // 2) % 2
             self.set |= {(f0 + df, lo + (col - 2 if odd else col), bit) for df, col in self.posmux[key]}
             self.used_posmux += 1
@@ -132,7 +132,7 @@ class Asm:
                 self.unknown["local line -> input"] += 1
                 return
             c = lutpos._predict_phys(x, y, n)
-            f0, lo, bit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+            f0, lo, bit = lutpos.le_base(c)
             odd = (n // 2) % 2
             self.set |= {(f0 + df, lo + (col - 2 if odd else col), bit) for df, col in e}
             return
@@ -210,7 +210,7 @@ class Asm:
         """Register (x, y, slot n)'s control port `port` is driven through the LAB control mux."""
         lab, own = self.CONTROL[port]
         c0 = lutpos._predict_phys(x, y, 0)
-        f0, lo, bit = min(c[0] for c in c0), min(c[1] for c in c0), c0[0][2]
+        f0, lo, bit = lutpos.le_base(c0)
         l0 = lo + lutpos.PLANE_START[bit]
         for (f, r), val in lab.items():
             (self.set if val else self.clear).add(G.cell_of(f0 + f, l0 + r))
@@ -231,7 +231,7 @@ class Asm:
     def output_select(self, x, y, n, which):
         """Set the combinational select of LE output `which` ('direct_line' = local line, 'second_path')."""
         c = lutpos._predict_phys(x, y, n)
-        f0, lo, bit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+        f0, lo, bit = lutpos.le_base(c)
         if isinstance(which, tuple):
             # second path: the +8 select is at byte (LE parity) XOR (buffer parity) of the LE's low byte (sp probes:
             # 16/16 slots of X14Y10; it explains why buffer parity alone looked random)
@@ -327,7 +327,7 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
         if inst in loc_of and d.get("registered"):
             x, y, n = loc_of[inst]
             c0 = lutpos._predict_phys(x, y, 0)
-            f00, lo0, bit0 = min(v[0] for v in c0), min(v[1] for v in c0), c0[0][2]
+            f00, lo0, bit0 = lutpos.le_base(c0)
             a.set.add((f00 + ff["frame_offset"], lo0 + ff["pair_select_predicted"][n // 2], bit0))
     # Frame -1 occupancy cells: every placed LE sets a "used" cell, and an LE whose register feeds its own LUT over the
     # hard-wired path (physical input 0) a "feedback" cell, at the LE's low byte +0 / +1 (even LEs) or +1 / +0 (odd).
@@ -346,7 +346,7 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
         x, y, n = loc_of[inst]
         per_lab[(x, y)] += 1
         c = lutpos._predict_phys(x, y, n)
-        f0, lo, bit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+        f0, lo, bit = lutpos.le_base(c)
         odd = (n // 2) % 2
         a.set.add((f0 - 1, lo + (1 if odd else 0), bit))
         own = d.get("registered") and d["q"] in d["inputs"].values()
@@ -380,7 +380,7 @@ def finish(a, name: str, les: dict, outpath_cells: set, placement: dict, sp_meas
         mux_region = set()
         for inst, (x, y, n) in les.items():
             c = lutpos._predict_phys(x, y, n)
-            f0, lo, bit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+            f0, lo, bit = lutpos.le_base(c)
             mux_region |= {(f0 + df, lo + k, bit) for df in range(-12, -1) for k in range(-2, 4)}
         decided |= mux_region
     pl_set = {c for c, v in placement.items() if v and c not in decided}

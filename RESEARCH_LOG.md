@@ -2750,3 +2750,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   cells differ, each of ours one byte and one plane above Quartus's, all at a frame's byte edges (2-3 / 250-252); in no
   routing switch's code (LUT / LE configuration or a rule bundle?). Doesn't certify here (placement differs); worker
   r3-053 sends the files. The C4 count on the current method is reopened until it's explained.
+- 2026-12-07 16:30 **rd30051 explained and fixed: LEs whose LUT cells straddle a plane boundary.** The 5 cells were the LE
+  configuration of X6Y11 N18 ("used" cell, two local-line LUT-input selects). Its LUT cells lie half in plane 5 byte
+  252, half in plane 4 byte 2; the assembler (and decoder) counted LE offsets from the lowest *byte* (2, plane 4) with
+  the first cell's *plane* (5): every LE-relative cell 250 rows off. 99 LE positions straddle (Y11 N18, Y18 N14, Y22
+  N24, every column); small designs rarely used them. Fix: lutpos.le_base() (lowest row's byte and plane) in asm.py,
+  sdecode.py, posmux.py, switchmodel.py. rd30051 reassembled from the worker's routes: Quartus's 5 cells, not ours.
+  Regression: 30 certified r9a designs reassembled, 30 / 30 byte-identical. The C4 count restarts on the fixed code.

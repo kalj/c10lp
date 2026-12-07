@@ -82,7 +82,7 @@ def routing_cells(names: list[str]) -> set:
             if mm:
                 x, y, n = map(int, mm.groups())
                 c = lutpos._predict_phys(x, y, n)
-                f0, lo, bit = min(v[0] for v in c), min(v[1] for v in c), c[0][2]
+                f0, lo, bit = lutpos.le_base(c)
                 out |= {(f0 + fo, lo + k, bit) for fo in (8, 9) for k in range(-2, 4)}
     return out
 

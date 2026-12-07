@@ -119,6 +119,17 @@ def _predict_phys(x: int, y: int, n: int) -> list[tuple[int, int, int]]:
     return res
 
 
+
+def le_base(cells) -> tuple[int, int, int]:
+    """(frame, byte, plane) an LE's configuration offsets are counted from: its lowest frame, and the byte and plane of
+    its lowest row (byte + PLANE_START[plane]).  Callers add (frame, byte) offsets and normalise through row space
+    (routegraph.cell_of), so an offset may cross a plane.  (Was: the lowest byte with the first cell's plane, wrong for
+    the 99 LEs whose LUT cells straddle a plane boundary (Y11 N18, Y18 N14, Y22 N24): rd30051's X6Y11 N18 cells came
+    out 250 rows off, a false certificate, 2026-12-07.)"""
+    f0 = min(v[0] for v in cells)
+    _row, lo, bit = min((v[1] + PLANE_START[v[2]], v[1], v[2]) for v in cells)
+    return f0, lo, bit
+
 def check(out: str) -> int:
     sys.path[:0] = [os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), d) for d in ("lib", "flow", "mapping", "hwtests")]
     import rbfgeom
