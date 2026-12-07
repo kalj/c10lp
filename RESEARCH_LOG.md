@@ -2738,3 +2738,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   27% placement, 20% LABs exhausted, 5% D5. Top gap still LE0 -> C4 four rows down (0|C4|12|0|-4) and taps from such
   C4s. Fresh wanted lists for the current top boxes (X4-X7, Y9-Y11; 71% of LE -> LAB pairs route strictly): 69 line
   selects, 74 drivers at 11 LABs; measuring here (drivers twice each for the position rule).
+- 2026-12-07 09:20 Worker stopped 08:33 by the user to install the new PSU (r3-051: 167 / 201 certified, all correct). Here:
+  the top boxes' drivers measured, 128 / 128 probes honoured (each twice); line selects half done.
