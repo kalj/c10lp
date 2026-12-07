@@ -13,7 +13,7 @@ Each finished design's intermediates move to out/sv/<batch>/ (stash()).
 Output: out/strictval.json {design: {...}} and a summary: certified share (C2), equivalence (C5), false
 certificates (C4).
 
-  strictval.py [N] [SEED0] [--jobs J] [--regions K]      (J designs in parallel, default 3; K regions tried, default 6)
+  [SV_MAXREG=37] strictval.py [N] [SEED0] [--jobs J] [--regions K]      (J designs in parallel, default 3; K regions tried, default 6)
   strictval.py --summary
 """
 import json
@@ -86,7 +86,8 @@ def _one(seed: int, regions: list) -> dict:
     import designcheck as DC
     top = f"rd{seed}"
     v = os.path.join(OUT, f"{top}.v")
-    src = DC.design(seed)
+    # SV_MAXREG > 8: the bigger class (10..SV_MAXREG registers; C2's 70% target for 10-37)
+    src = DC.design(seed, int(os.environ.get("SV_MAXREG", "8")))
     open(v, "w").write(src)
     regions = pick(regions, used_pins(src), K)
     rec = {"tried": []}
