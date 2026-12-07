@@ -2767,3 +2767,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   strictly (8,028 / 24,108), 44% more need one switch; 5,214 distinct switches missing (~2,550 line selects, ~990
   drivers, corners / continuations; ~1,800 refused only next to the LAB grid's hole, which row Y14 borders).
   Correlation over the corpus on all of them running (accepted only where equal to the switch model).
+- 2026-12-07 20:05 **Area correlation: 1,424 codes, 1,403 equal to the switch model (accepted), 21 held out;** 3,672 of the
+  5,213 missing switches occur in fewer than 6 corpus builds (need direct measurement). measured_iopath.json 2,876
+  codes. Rebuilding; validation big3a (100 bigger designs) here.
