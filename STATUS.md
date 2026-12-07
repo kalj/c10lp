@@ -32,10 +32,10 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** worker r3-051 (current method, 742 / 903 so far, 82%), then r3-052: the bigger design class (10-37
-  registers, C2's 70% target; first measurement). **Certify rate 85%** with the top boxes' drivers and line selects
-  (here r9a 255 / 300: 100% at 3 registers, 88-96% at 4-6, 78% at 7, 58% at 8), all bit-identical and proven
-  equivalent, 0 false. Since 2026-12-05 evening: well over 3,000 certificates on the current methods, 0 false.
+- **Running now:** **a false certificate in the first bigger-design batch (rd30051, 30 registers): being traced**
+  (all branches honoured; 5 cells differ by one byte / one plane at a frame's byte edges, not routing codes). Bigger
+  designs (10-37 registers) certify only ~20% so far (C2 target 70%). Small designs: 85% (r9a), worker r3-051 813 /
+  1,000 on the previous tables, all correct.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode

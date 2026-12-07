@@ -2744,3 +2744,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-07 14:20 **r9a (top boxes' drivers twice each, line selects): 255 / 300 certified (85%), all bit-identical and
   proven equivalent.** By size: 3 registers 57 / 57, 4: 46 / 51, 5: 44 / 48, 6: 43 / 49, 7: 39 / 50, 8: 26 / 45.
   SV_MAXREG added to strictval (the bigger class); worker r3-052 queued (300 designs of 10-37 registers).
+- 2026-12-07 15:45 **Bigger designs (10-37 registers), first read: ~20% certify** (here 10 / 51, worker 11 / 46; 10-15
+  registers 5 / 11, 16-25: 5 / 21, 26-37: 0 / 19; median ~14 min per design). C2's target there is 70%.
+  **A false certificate: rd30051** (worker, box 6,10,7,12, 30 registers): all 90 branches honoured, RCF errors 0, 5
+  cells differ, each of ours one byte and one plane above Quartus's, all at a frame's byte edges (2-3 / 250-252); in no
+  routing switch's code (LUT / LE configuration or a rule bundle?). Doesn't certify here (placement differs); worker
+  r3-053 sends the files. The C4 count on the current method is reopened until it's explained.
