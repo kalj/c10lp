@@ -32,10 +32,11 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** **a false certificate in the first bigger-design batch (rd30051, 30 registers): being traced**
-  (all branches honoured; 5 cells differ by one byte / one plane at a frame's byte edges, not routing codes). Bigger
-  designs (10-37 registers) certify only ~20% so far (C2 target 70%). Small designs: 85% (r9a), worker r3-051 813 /
-  1,000 on the previous tables, all correct.
+- **Running now:** the bigger design class (10-37 registers, C2's 70% target) on the fixed code: worker 300 (r3-052,
+  big2), here 100 (big2a). **The false certificate rd30051 is explained and fixed:** LEs whose LUT cells straddle a
+  plane boundary (99 positions: Y11 N18, Y18 N14, Y22 N24) had their configuration cells written 250 rows off;
+  reassembled with the fix, rd30051 has Quartus's cells; 30 / 30 earlier certificates reassemble byte-identically. The
+  C4 count restarts on this code. Bigger designs so far ~20% (target 70%); small designs 85%.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
