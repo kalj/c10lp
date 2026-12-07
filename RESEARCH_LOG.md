@@ -2780,3 +2780,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   result loop (worker: 3 times; the user approved a local one-line workaround there; here big3a stalled). The
   summaries were right (false certificates counted among certified designs only: 0). Fixed (e38bb8e): a budget stop
   returns as refused. big3a restarted on it.
+- 2026-12-07 21:45 Worker at 100% overnight (the user), for r3-054.
