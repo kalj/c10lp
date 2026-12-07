@@ -2741,3 +2741,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-07 09:20 Worker stopped 08:33 by the user to install the new PSU (r3-051: 167 / 201 certified, all correct). Here:
   the top boxes' drivers measured, 128 / 128 probes honoured (each twice); line selects half done.
 - 2026-12-07 09:50 **Worker: new PSU installed**, resumed r3-051 at 75% (12 parallel fits).
+- 2026-12-07 14:20 **r9a (top boxes' drivers twice each, line selects): 255 / 300 certified (85%), all bit-identical and
+  proven equivalent.** By size: 3 registers 57 / 57, 4: 46 / 51, 5: 44 / 48, 6: 43 / 49, 7: 39 / 50, 8: 26 / 45.
+  SV_MAXREG added to strictval (the bigger class); worker r3-052 queued (300 designs of 10-37 registers).
