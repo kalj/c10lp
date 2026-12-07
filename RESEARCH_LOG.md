@@ -2740,3 +2740,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   selects, 74 drivers at 11 LABs; measuring here (drivers twice each for the position rule).
 - 2026-12-07 09:20 Worker stopped 08:33 by the user to install the new PSU (r3-051: 167 / 201 certified, all correct). Here:
   the top boxes' drivers measured, 128 / 128 probes honoured (each twice); line selects half done.
+- 2026-12-07 09:50 **Worker: new PSU installed**, resumed r3-051 at 75% (12 parallel fits).

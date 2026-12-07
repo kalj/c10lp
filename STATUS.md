@@ -39,7 +39,7 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
-  105 W and a new BIOS, none for about two days, then two more on 2026-12-05 (~02:14 and ~06:23, 16 min after the user resumed it), both at light load; resumed, and a new PSU is on order (user, 2026-12-05). It restarts its session itself after a reset and stops after two
+  105 W and a new BIOS, none for about two days, then two more on 2026-12-05 (~02:14 and ~06:23, 16 min after the user resumed it), both at light load; resumed, and a new PSU is on order (user, 2026-12-05). **New PSU installed 2026-12-07** (resumed at 75%). It restarts its session itself after a reset and stops after two
   within 2 h.
 
 ## Milestones
