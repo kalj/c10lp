@@ -2757,3 +2757,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   N24, every column); small designs rarely used them. Fix: lutpos.le_base() (lowest row's byte and plane) in asm.py,
   sdecode.py, posmux.py, switchmodel.py. rd30051 reassembled from the worker's routes: Quartus's 5 cells, not ours.
   Regression: 30 certified r9a designs reassembled, 30 / 30 byte-identical. The C4 count restarts on the fixed code.
+- 2026-12-07 16:40 Worker ramped to 100% by the user (stress test of the new PSU).
