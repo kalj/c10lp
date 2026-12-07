@@ -2734,3 +2734,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   The main step: the freshly scored ranking (stale here since 2026-12-05) reflecting the driver tables.
 - 2026-12-07 05:40 **Worker r3-050 final: 820 / 1,000 certified (82%), all bit-identical and proven equivalent.** Current
   method: 1,063 certificates, 0 false. The worker's weekend allowance ends 08:00; no new task queued.
+- 2026-12-07 07:00 **The remaining 18%:** rate by size 95% (3 registers), 91% (4), 83%, 80%, 73%, 67% (8). Refusals: 43% LAB-to-LAB,
+  27% placement, 20% LABs exhausted, 5% D5. Top gap still LE0 -> C4 four rows down (0|C4|12|0|-4) and taps from such
+  C4s. Fresh wanted lists for the current top boxes (X4-X7, Y9-Y11; 71% of LE -> LAB pairs route strictly): 69 line
+  selects, 74 drivers at 11 LABs; measuring here (drivers twice each for the position rule).
