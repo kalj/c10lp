@@ -32,10 +32,10 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** validation with big fallback boxes (3x3 / 4x3 / 3x4 after the 6 best small ones): worker r3-050
-  (1,000, until 08:00) and here r8b (300). Rounds 7-8 (drivers accepted at their own position, longer probe paths):
-  **1,536 certificates, 0 false**, rate flat at ~58-60%; a test put 15 of 48 refused designs through in bigger boxes.
-  Driver measurement fixed today (targets per slot, taps by input port, longer paths: 8,323 drivers at their position).
+- **Running now:** worker r3-050 (big fallback boxes, until 08:00). **Certify rate ~82%** (here r8b 243 / 300, worker
+  383 / 467 so far), all bit-identical and proven equivalent, 0 false. Most of the jump came from a freshly scored
+  region ranking (the local one was stale since 2026-12-05: the scoring was killed by a pipe in my scripts) after the
+  day's driver work; big boxes add ~5 points. Target C2: 90% of small designs.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
