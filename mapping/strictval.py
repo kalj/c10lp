@@ -30,6 +30,7 @@ K = 6
 # one region attempt at most this long (SV_REGION_TIMEOUT, s): a successful one takes ~16 s, but a nearly routable
 # design ran up to 12 rounds x 20 nextpnr seeds per region (was 2400 s: hours per design over 6 regions)
 REGION_TIMEOUT = int(os.environ.get("SV_REGION_TIMEOUT", "900"))
+DESIGN_BUDGET = int(os.environ.get("SV_DESIGN_BUDGET", "1200"))   # all region attempts of one design together
 RES = os.environ.get("SV_RES", os.path.join(OUT, "strictval.json"))
 
 
@@ -39,7 +40,7 @@ def used_pins(src: str) -> set:
     return {p for p in "ABCD" if re.search(r"\b" + p + r"\b", body)}
 
 
-def pick(regions: list, pins: set, k: int, big: int = 2) -> list:
+def pick(regions: list, pins: set, k: int, big: int = 2, nreg: int = 0) -> list:
     """The k best-scoring small regions (up to 3 x 2 LABs) whose certifiable pin paths cover the pins the design uses,
     then the `big` best bigger ones (3 x 3, 4 x 3, 3 x 4): ranked by share alone those never came up, yet they
     certified 15 of 48 designs the small ones refused (2026-12-07)."""
@@ -47,7 +48,9 @@ def pick(regions: list, pins: set, k: int, big: int = 2) -> list:
         x0, y0, x1, y1 = map(int, r["box"].split(","))
         return (x1 - x0 + 1) * (y1 - y0 + 1)
     ok = [r for r in regions if pins <= set(r.get("pins", "ABCD"))]
-    return [r["box"] for r in ok if size(r) <= 6][:k] + [r["box"] for r in ok if size(r) > 6][:big]
+    small, bigs = [r["box"] for r in ok if size(r) <= 6][:k], [r["box"] for r in ok if size(r) > 6][:big]
+    # designs with more than 15 registers never certified in a small box (big2a: 1 / 88): big boxes first
+    return bigs + small if nreg > 15 else small + bigs
 
 
 def batch_dir(res: str = None) -> str:
@@ -89,16 +92,23 @@ def _one(seed: int, regions: list) -> dict:
     # SV_MAXREG > 8: the bigger class (10..SV_MAXREG registers; C2's 70% target for 10-37)
     src = DC.design(seed, int(os.environ.get("SV_MAXREG", "8")))
     open(v, "w").write(src)
-    regions = pick(regions, used_pins(src), K)
+    regions = pick(regions, used_pins(src), K, nreg=len(re.findall(r"always @", src)))
+    import time as _time
+    t_start = _time.time()
     rec = {"tried": []}
     for r in regions:
+        # a time budget per design (SV_DESIGN_BUDGET, s): refused designs took 97% of a bigger-design batch's time
+        left = DESIGN_BUDGET - (_time.time() - t_start)
+        if left <= 30:
+            rec["budget"] = True                         # stopped by the budget: counted as refused
+            break
         env = dict(os.environ, C10LP_REGIONS=r, NPNR_PAR=os.environ.get("NPNR_PAR", "2"))
         # its own process group, killed whole on timeout (a plain timeout killed make only; nextpnr kept running)
         import signal
         p = subprocess.Popen(["make", "design", f"V={v}", f"TOP={top}", "STRICT=1", "NOCHECK=1"], cwd=HERE, env=env,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
         try:
-            txt = p.communicate(timeout=REGION_TIMEOUT)[0]
+            txt = p.communicate(timeout=min(REGION_TIMEOUT, left))[0]
         except subprocess.TimeoutExpired:
             os.killpg(p.pid, signal.SIGKILL)
             p.communicate()

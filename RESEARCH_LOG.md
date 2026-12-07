@@ -2758,3 +2758,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   sdecode.py, posmux.py, switchmodel.py. rd30051 reassembled from the worker's routes: Quartus's 5 cells, not ours.
   Regression: 30 certified r9a designs reassembled, 30 / 30 byte-identical. The C4 count restarts on the fixed code.
 - 2026-12-07 16:40 Worker ramped to 100% by the user (stress test of the new PSU).
+- 2026-12-07 20:00 **Validation speed for bigger designs.** Refused designs took 97% of big2a's time (median ~17 min). A
+  smaller nextpnr budget loses real certificates: 4 seeds / 3 rounds lost 15 of 70 certified designs (seeds name a
+  routable placement), 20 seeds / 3 rounds still lost 4 of 15: the budget stays. Instead (strictval): designs with
+  more than 15 registers try the big boxes first (big2a: 1 of 88 such designs certified in a small box), and a time
+  budget per design (SV_DESIGN_BUDGET, 1,200 s; a design stopped by it counts as refused, rec "budget").
