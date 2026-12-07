@@ -2732,3 +2732,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-07 04:10 **Certify rate ~82%.** r8b (fresh region ranking, big fallback boxes, round-8 tables): 243 / 300 (81%),
   all bit-identical and proven equivalent; 229 in small boxes, 14 in big ones. Worker r3-050 so far 383 / 467 (82%).
   The main step: the freshly scored ranking (stale here since 2026-12-05) reflecting the driver tables.
+- 2026-12-07 05:40 **Worker r3-050 final: 820 / 1,000 certified (82%), all bit-identical and proven equivalent.** Current
+  method: 1,063 certificates, 0 false. The worker's weekend allowance ends 08:00; no new task queued.
