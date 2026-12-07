@@ -76,7 +76,8 @@ def main() -> int:
                   "netlist", env).strip().splitlines()[0 if is_rom else -1])
         last = (gen, skip) == tries[-1]
         out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
-                   "--region", REGIONS, "--seeds", "20" if not is_rom else "8", "--rounds", "12" if not is_rom else "3"],
+                   "--region", REGIONS, "--seeds", os.environ.get("C10LP_SEEDS", "20" if not is_rom else "8"),
+                   "--rounds", os.environ.get("C10LP_ROUNDS", "12" if not is_rom else "3")],
                   "nextpnr place / route, assemble", env, fail=last)
         if out is not None:
             break
