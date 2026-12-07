@@ -100,8 +100,9 @@ def _one(seed: int, regions: list) -> dict:
         # a time budget per design (SV_DESIGN_BUDGET, s): refused designs took 97% of a bigger-design batch's time
         left = DESIGN_BUDGET - (_time.time() - t_start)
         if left <= 30:
-            rec["budget"] = True                         # stopped by the budget: counted as refused
-            break
+            rec["budget"] = True                         # stopped by the budget: counted as refused (and no
+            rec["certified"] = False                     # cross-check: there is no certified file; the break skipped
+            return rec                                   # the loop's else and crashed the result loop, 2026-12-07)
         env = dict(os.environ, C10LP_REGIONS=r, NPNR_PAR=os.environ.get("NPNR_PAR", "2"))
         # its own process group, killed whole on timeout (a plain timeout killed make only; nextpnr kept running)
         import signal
@@ -177,8 +178,8 @@ def main() -> int:
             os.replace(RES + ".tmp", RES)
             x = rec.get("xcheck", {})
             print(f"rd{s}: " + (f"certified in {rec['region']}, equivalent {rec['equivalent']}, cross-check "
-                                f"{'IDENTICAL' if rec['identical'] else 'DIFFERENT ' + str(x)}" if rec["certified"]
-                                else f"not certified ({len(rec['tried'])} regions)") + f", {rec['seconds']} s", flush=True)
+                                f"{'IDENTICAL' if rec['identical'] else 'DIFFERENT ' + str(x)}" if rec.get("certified")
+                                else f"not certified ({len(rec['tried'])} regions{', budget' if rec.get('budget') else ''})") + f", {rec['seconds']} s", flush=True)
     print(summary(res))
     return 0
 
