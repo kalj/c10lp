@@ -2763,3 +2763,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   routable placement), 20 seeds / 3 rounds still lost 4 of 15: the budget stays. Instead (strictval): designs with
   more than 15 registers try the big boxes first (big2a: 1 of 88 such designs certified in a small box), and a time
   budget per design (SV_DESIGN_BUDGET, 1,200 s; a design stopped by it counts as refused, rec "budget").
+- 2026-12-07 19:45 **Gap map of a larger area for bigger designs (X4-X9, Y8-Y14, 42 LABs):** 33% of LE -> LAB pairs route
+  strictly (8,028 / 24,108), 44% more need one switch; 5,214 distinct switches missing (~2,550 line selects, ~990
+  drivers, corners / continuations; ~1,800 refused only next to the LAB grid's hole, which row Y14 borders).
+  Correlation over the corpus on all of them running (accepted only where equal to the switch model).
