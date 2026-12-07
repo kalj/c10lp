@@ -2781,3 +2781,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   summaries were right (false certificates counted among certified designs only: 0). Fixed (e38bb8e): a budget stop
   returns as refused. big3a restarted on it.
 - 2026-12-07 21:45 Worker at 100% overnight (the user), for r3-054.
+- 2026-12-07 22:00 **Driver repeat measurements were no-ops** (the worker's note on r3-054): the repeat planned the same bases
+  (same job names), and its records overwrote the first run's; every driver ended up measured once (also this
+  morning's local 'twice each'). No soundness issue (an overwritten record can't count twice). Fixed: a repeat takes a
+  target not used before for that source and slot. Worker applies it from its next command.
