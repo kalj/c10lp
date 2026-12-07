@@ -2774,3 +2774,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   equivalent;** 10-15 registers 35 / 62, 16-25: 17 / 117, 26-37: 1 / 121. Ran at 100% (28 jobs, the user's PSU test),
   ~4.5 h, no reset. Queued r3-054 (overnight, up to 75%): the larger area's remaining 1,573 line-select and 769
   driver keys, measured directly at its 42 LABs (16 groups).
+- 2026-12-07 21:35 **Bug in yesterday evening's per-design budget (strictval, 6ccb886), found by the worker:** a budget stop
+  left the region loop with 'break', skipping the loop's else; the design went to the Quartus cross-check with no
+  certified file, got a spurious false_certificate flag, and the record had no 'certified' key, which crashed the
+  result loop (worker: 3 times; the user approved a local one-line workaround there; here big3a stalled). The
+  summaries were right (false certificates counted among certified designs only: 0). Fixed (e38bb8e): a budget stop
+  returns as refused. big3a restarted on it.
