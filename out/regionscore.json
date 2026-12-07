@@ -1,360 +1,773 @@
 [
 {
-"box": "5,9,6,11",
-"certifiable": 328,
+"box": "5,8,6,10",
+"certifiable": 347,
 "of": 420,
-"share": 0.781,
-"pins": "BC"
+"share": 0.826,
+"pins": "ABCD"
 },
 {
 "box": "5,9,6,10",
-"certifiable": 131,
+"certifiable": 138,
 "of": 168,
-"share": 0.78,
+"share": 0.821,
 "pins": "BC"
 },
 {
-"box": "5,10,6,11",
-"certifiable": 126,
-"of": 168,
-"share": 0.75,
-"pins": "BC"
-},
-{
-"box": "6,10,7,11",
-"certifiable": 126,
-"of": 168,
-"share": 0.75,
-"pins": "BC"
-},
-{
-"box": "5,10,7,11",
-"certifiable": 304,
+"box": "5,9,6,11",
+"certifiable": 343,
 "of": 420,
-"share": 0.724,
-"pins": "BC"
-},
-{
-"box": "4,10,5,11",
-"certifiable": 121,
-"of": 168,
-"share": 0.72,
-"pins": "B"
-},
-{
-"box": "5,9,7,10",
-"certifiable": 298,
-"of": 420,
-"share": 0.71,
-"pins": "BC"
-},
-{
-"box": "4,10,6,11",
-"certifiable": 297,
-"of": 420,
-"share": 0.707,
-"pins": "BC"
-},
-{
-"box": "5,9,7,11",
-"certifiable": 712,
-"of": 1008,
-"share": 0.706,
+"share": 0.817,
 "pins": "BC"
 },
 {
 "box": "6,9,7,11",
-"certifiable": 290,
+"certifiable": 337,
 "of": 420,
-"share": 0.69,
+"share": 0.802,
 "pins": "BC"
 },
 {
-"box": "6,9,7,10",
-"certifiable": 109,
-"of": 168,
-"share": 0.649,
-"pins": "BC"
-},
-{
-"box": "5,10,6,12",
-"certifiable": 269,
+"box": "4,8,5,10",
+"certifiable": 336,
 "of": 420,
-"share": 0.64,
-"pins": "ABCD"
-},
-{
-"box": "4,9,6,10",
-"certifiable": 267,
-"of": 420,
-"share": 0.636,
-"pins": "BC"
-},
-{
-"box": "5,8,6,10",
-"certifiable": 266,
-"of": 420,
-"share": 0.633,
-"pins": "ABCD"
-},
-{
-"box": "5,9,7,12",
-"certifiable": 1170,
-"of": 1848,
-"share": 0.633,
-"pins": "ABCD"
-},
-{
-"box": "4,9,6,11",
-"certifiable": 633,
-"of": 1008,
-"share": 0.628,
-"pins": "BC"
-},
-{
-"box": "6,10,7,12",
-"certifiable": 263,
-"of": 420,
-"share": 0.626,
-"pins": "ABCD"
-},
-{
-"box": "4,9,7,11",
-"certifiable": 1155,
-"of": 1848,
-"share": 0.625,
-"pins": "BC"
-},
-{
-"box": "6,10,8,11",
-"certifiable": 262,
-"of": 420,
-"share": 0.624,
-"pins": "BC"
-},
-{
-"box": "6,9,8,10",
-"certifiable": 261,
-"of": 420,
-"share": 0.621,
-"pins": "BC"
-},
-{
-"box": "5,9,8,11",
-"certifiable": 1143,
-"of": 1848,
-"share": 0.619,
-"pins": "BC"
+"share": 0.8,
+"pins": "BCD"
 },
 {
 "box": "5,8,7,11",
-"certifiable": 1114,
+"certifiable": 1462,
 "of": 1848,
-"share": 0.603,
+"share": 0.791,
 "pins": "ABCD"
 },
 {
-"box": "5,10,7,12",
-"certifiable": 606,
-"of": 1008,
-"share": 0.601,
-"pins": "ABCD"
-},
-{
-"box": "5,10,7,13",
-"certifiable": 1107,
-"of": 1848,
-"share": 0.599,
-"pins": "ABCD"
-},
-{
-"box": "6,9,8,11",
-"certifiable": 595,
-"of": 1008,
-"share": 0.59,
+"box": "5,9,7,10",
+"certifiable": 331,
+"of": 420,
+"share": 0.788,
 "pins": "BC"
 },
 {
-"box": "4,9,5,11",
-"certifiable": 240,
+"box": "5,9,7,11",
+"certifiable": 794,
+"of": 1008,
+"share": 0.788,
+"pins": "BC"
+},
+{
+"box": "6,10,7,11",
+"certifiable": 132,
+"of": 168,
+"share": 0.786,
+"pins": "BC"
+},
+{
+"box": "6,8,7,10",
+"certifiable": 330,
 "of": 420,
-"share": 0.571,
-"pins": "B"
+"share": 0.786,
+"pins": "ABCD"
+},
+{
+"box": "4,8,6,10",
+"certifiable": 790,
+"of": 1008,
+"share": 0.784,
+"pins": "ABCD"
+},
+{
+"box": "7,9,8,11",
+"certifiable": 327,
+"of": 420,
+"share": 0.779,
+"pins": "BC"
 },
 {
 "box": "5,8,7,10",
-"certifiable": 569,
+"certifiable": 783,
 "of": 1008,
-"share": 0.564,
-"pins": "ABCD"
-},
-{
-"box": "4,10,6,12",
-"certifiable": 560,
-"of": 1008,
-"share": 0.556,
-"pins": "ABCD"
-},
-{
-"box": "5,12,6,13",
-"certifiable": 93,
-"of": 168,
-"share": 0.554,
-"pins": "ABCD"
-},
-{
-"box": "7,9,8,10",
-"certifiable": 93,
-"of": 168,
-"share": 0.554,
-"pins": "BC"
-},
-{
-"box": "4,10,7,12",
-"certifiable": 1024,
-"of": 1848,
-"share": 0.554,
+"share": 0.777,
 "pins": "ABCD"
 },
 {
 "box": "4,8,6,11",
-"certifiable": 1016,
+"certifiable": 1436,
 "of": 1848,
+"share": 0.777,
+"pins": "ABCD"
+},
+{
+"box": "6,8,8,11",
+"certifiable": 1435,
+"of": 1848,
+"share": 0.777,
+"pins": "ABCD"
+},
+{
+"box": "6,9,7,10",
+"certifiable": 130,
+"of": 168,
+"share": 0.774,
+"pins": "BC"
+},
+{
+"box": "4,9,6,10",
+"certifiable": 325,
+"of": 420,
+"share": 0.774,
+"pins": "BC"
+},
+{
+"box": "6,9,8,11",
+"certifiable": 778,
+"of": 1008,
+"share": 0.772,
+"pins": "BC"
+},
+{
+"box": "4,9,5,11",
+"certifiable": 322,
+"of": 420,
+"share": 0.767,
+"pins": "B"
+},
+{
+"box": "4,8,7,10",
+"certifiable": 1415,
+"of": 1848,
+"share": 0.766,
+"pins": "ABCD"
+},
+{
+"box": "5,10,6,11",
+"certifiable": 128,
+"of": 168,
+"share": 0.762,
+"pins": "BC"
+},
+{
+"box": "8,8,9,10",
+"certifiable": 318,
+"of": 420,
+"share": 0.757,
+"pins": "BCD"
+},
+{
+"box": "5,9,8,11",
+"certifiable": 1397,
+"of": 1848,
+"share": 0.756,
+"pins": "BC"
+},
+{
+"box": "7,8,8,10",
+"certifiable": 317,
+"of": 420,
+"share": 0.755,
+"pins": "BCD"
+},
+{
+"box": "5,10,7,11",
+"certifiable": 316,
+"of": 420,
+"share": 0.752,
+"pins": "BC"
+},
+{
+"box": "4,9,6,11",
+"certifiable": 757,
+"of": 1008,
+"share": 0.751,
+"pins": "BC"
+},
+{
+"box": "4,10,5,11",
+"certifiable": 126,
+"of": 168,
+"share": 0.75,
+"pins": "B"
+},
+{
+"box": "6,8,8,10",
+"certifiable": 756,
+"of": 1008,
+"share": 0.75,
+"pins": "ABCD"
+},
+{
+"box": "4,9,7,11",
+"certifiable": 1386,
+"of": 1848,
+"share": 0.75,
+"pins": "BC"
+},
+{
+"box": "6,9,8,10",
+"certifiable": 314,
+"of": 420,
+"share": 0.748,
+"pins": "BC"
+},
+{
+"box": "5,8,8,10",
+"certifiable": 1379,
+"of": 1848,
+"share": 0.746,
+"pins": "ABCD"
+},
+{
+"box": "5,8,6,9",
+"certifiable": 125,
+"of": 168,
+"share": 0.744,
+"pins": "ABCD"
+},
+{
+"box": "6,10,8,11",
+"certifiable": 312,
+"of": 420,
+"share": 0.743,
+"pins": "BC"
+},
+{
+"box": "5,9,7,12",
+"certifiable": 1360,
+"of": 1848,
+"share": 0.736,
+"pins": "ABCD"
+},
+{
+"box": "7,8,9,11",
+"certifiable": 1352,
+"of": 1848,
+"share": 0.732,
+"pins": "BCD"
+},
+{
+"box": "6,9,9,11",
+"certifiable": 1347,
+"of": 1848,
+"share": 0.729,
+"pins": "BC"
+},
+{
+"box": "7,9,8,10",
+"certifiable": 122,
+"of": 168,
+"share": 0.726,
+"pins": "BC"
+},
+{
+"box": "4,10,6,11",
+"certifiable": 305,
+"of": 420,
+"share": 0.726,
+"pins": "BC"
+},
+{
+"box": "6,9,8,12",
+"certifiable": 1338,
+"of": 1848,
+"share": 0.724,
+"pins": "ABCD"
+},
+{
+"box": "6,8,9,10",
+"certifiable": 1332,
+"of": 1848,
+"share": 0.721,
+"pins": "ABCD"
+},
+{
+"box": "7,10,8,11",
+"certifiable": 121,
+"of": 168,
+"share": 0.72,
+"pins": "BC"
+},
+{
+"box": "5,10,6,12",
+"certifiable": 302,
+"of": 420,
+"share": 0.719,
+"pins": "ABCD"
+},
+{
+"box": "7,9,9,11",
+"certifiable": 720,
+"of": 1008,
+"share": 0.714,
+"pins": "BC"
+},
+{
+"box": "4,9,6,12",
+"certifiable": 1318,
+"of": 1848,
+"share": 0.713,
+"pins": "ABCD"
+},
+{
+"box": "8,9,9,11",
+"certifiable": 299,
+"of": 420,
+"share": 0.712,
+"pins": "C"
+},
+{
+"box": "6,10,7,12",
+"certifiable": 297,
+"of": 420,
+"share": 0.707,
+"pins": "ABCD"
+},
+{
+"box": "7,8,9,10",
+"certifiable": 710,
+"of": 1008,
+"share": 0.704,
+"pins": "BCD"
+},
+{
+"box": "5,8,7,9",
+"certifiable": 289,
+"of": 420,
+"share": 0.688,
+"pins": "ABCD"
+},
+{
+"box": "7,9,9,10",
+"certifiable": 289,
+"of": 420,
+"share": 0.688,
+"pins": "BC"
+},
+{
+"box": "4,8,6,9",
+"certifiable": 288,
+"of": 420,
+"share": 0.686,
+"pins": "ABCD"
+},
+{
+"box": "5,10,7,12",
+"certifiable": 688,
+"of": 1008,
+"share": 0.683,
+"pins": "ABCD"
+},
+{
+"box": "6,10,8,12",
+"certifiable": 680,
+"of": 1008,
+"share": 0.675,
+"pins": "ABCD"
+},
+{
+"box": "4,10,6,12",
+"certifiable": 679,
+"of": 1008,
+"share": 0.674,
+"pins": "ABCD"
+},
+{
+"box": "6,8,7,9",
+"certifiable": 113,
+"of": 168,
+"share": 0.673,
+"pins": "ABD"
+},
+{
+"box": "5,10,7,13",
+"certifiable": 1236,
+"of": 1848,
+"share": 0.669,
+"pins": "ABCD"
+},
+{
+"box": "7,8,8,9",
+"certifiable": 112,
+"of": 168,
+"share": 0.667,
+"pins": "BD"
+},
+{
+"box": "4,10,7,12",
+"certifiable": 1224,
+"of": 1848,
+"share": 0.662,
+"pins": "ABCD"
+},
+{
+"box": "4,8,5,9",
+"certifiable": 111,
+"of": 168,
+"share": 0.661,
+"pins": "BCD"
+},
+{
+"box": "5,10,8,12",
+"certifiable": 1219,
+"of": 1848,
+"share": 0.66,
+"pins": "ABCD"
+},
+{
+"box": "7,10,8,12",
+"certifiable": 275,
+"of": 420,
+"share": 0.655,
+"pins": "ABC"
+},
+{
+"box": "6,8,8,9",
+"certifiable": 274,
+"of": 420,
+"share": 0.652,
+"pins": "ABD"
+},
+{
+"box": "4,10,6,13",
+"certifiable": 1199,
+"of": 1848,
+"share": 0.649,
+"pins": "ABCD"
+},
+{
+"box": "7,9,9,12",
+"certifiable": 1196,
+"of": 1848,
+"share": 0.647,
+"pins": "ABC"
+},
+{
+"box": "7,10,9,11",
+"certifiable": 271,
+"of": 420,
+"share": 0.645,
+"pins": "BC"
+},
+{
+"box": "4,10,5,12",
+"certifiable": 271,
+"of": 420,
+"share": 0.645,
+"pins": "BC"
+},
+{
+"box": "8,8,9,9",
+"certifiable": 108,
+"of": 168,
+"share": 0.643,
+"pins": "BD"
+},
+{
+"box": "6,10,8,13",
+"certifiable": 1183,
+"of": 1848,
+"share": 0.64,
+"pins": "ABCD"
+},
+{
+"box": "6,10,9,12",
+"certifiable": 1160,
+"of": 1848,
+"share": 0.628,
+"pins": "ABCD"
+},
+{
+"box": "6,7,8,10",
+"certifiable": 1131,
+"of": 1848,
+"share": 0.612,
+"pins": "ABCD"
+},
+{
+"box": "5,7,7,10",
+"certifiable": 1127,
+"of": 1848,
+"share": 0.61,
+"pins": "ABCD"
+},
+{
+"box": "7,8,9,9",
+"certifiable": 254,
+"of": 420,
+"share": 0.605,
+"pins": "BD"
+},
+{
+"box": "4,7,6,10",
+"certifiable": 1109,
+"of": 1848,
+"share": 0.6,
+"pins": "ABCD"
+},
+{
+"box": "5,11,6,13",
+"certifiable": 251,
+"of": 420,
+"share": 0.598,
+"pins": "ABCD"
+},
+{
+"box": "3,8,6,10",
+"certifiable": 1094,
+"of": 1848,
+"share": 0.592,
+"pins": "ABCD"
+},
+{
+"box": "5,12,6,13",
+"certifiable": 98,
+"of": 168,
+"share": 0.583,
+"pins": "ABCD"
+},
+{
+"box": "6,11,7,12",
+"certifiable": 98,
+"of": 168,
+"share": 0.583,
+"pins": "ABD"
+},
+{
+"box": "8,10,9,11",
+"certifiable": 98,
+"of": 168,
+"share": 0.583,
+"pins": "C"
+},
+{
+"box": "7,10,9,12",
+"certifiable": 584,
+"of": 1008,
+"share": 0.579,
+"pins": "ABC"
+},
+{
+"box": "3,9,6,11",
+"certifiable": 1068,
+"of": 1848,
+"share": 0.578,
+"pins": "BC"
+},
+{
+"box": "7,8,10,10",
+"certifiable": 1067,
+"of": 1848,
+"share": 0.577,
+"pins": "BCD"
+},
+{
+"box": "5,11,7,13",
+"certifiable": 573,
+"of": 1008,
+"share": 0.568,
+"pins": "ABCD"
+},
+{
+"box": "6,11,7,13",
+"certifiable": 238,
+"of": 420,
+"share": 0.567,
+"pins": "ABD"
+},
+{
+"box": "5,11,6,12",
+"certifiable": 95,
+"of": 168,
+"share": 0.565,
+"pins": "ABCD"
+},
+{
+"box": "7,10,9,13",
+"certifiable": 1038,
+"of": 1848,
+"share": 0.562,
+"pins": "ABC"
+},
+{
+"box": "6,11,8,12",
+"certifiable": 235,
+"of": 420,
+"share": 0.56,
+"pins": "ABCD"
+},
+{
+"box": "8,10,9,12",
+"certifiable": 234,
+"of": 420,
+"share": 0.557,
+"pins": "ABC"
+},
+{
+"box": "4,11,6,13",
+"certifiable": 556,
+"of": 1008,
+"share": 0.552,
+"pins": "ABCD"
+},
+{
+"box": "5,11,8,13",
+"certifiable": 1018,
+"of": 1848,
+"share": 0.551,
+"pins": "ABCD"
+},
+{
+"box": "5,11,7,12",
+"certifiable": 231,
+"of": 420,
 "share": 0.55,
 "pins": "ABCD"
 },
 {
-"box": "5,10,8,12",
-"certifiable": 1015,
+"box": "7,9,10,11",
+"certifiable": 1017,
 "of": 1848,
-"share": 0.549,
+"share": 0.55,
+"pins": "BC"
+},
+{
+"box": "8,8,10,10",
+"certifiable": 552,
+"of": 1008,
+"share": 0.548,
+"pins": "BCD"
+},
+{
+"box": "4,11,6,12",
+"certifiable": 229,
+"of": 420,
+"share": 0.545,
 "pins": "ABCD"
 },
 {
-"box": "4,9,6,12",
-"certifiable": 1014,
-"of": 1848,
-"share": 0.549,
-"pins": "ABCD"
-},
-{
-"box": "6,9,8,12",
+"box": "4,11,7,13",
 "certifiable": 1006,
 "of": 1848,
 "share": 0.544,
 "pins": "ABCD"
 },
 {
-"box": "6,10,8,13",
-"certifiable": 1004,
-"of": 1848,
-"share": 0.543,
-"pins": "ABCD"
-},
-{
-"box": "6,10,8,12",
+"box": "6,11,8,13",
 "certifiable": 546,
 "of": 1008,
 "share": 0.542,
 "pins": "ABCD"
 },
 {
-"box": "6,8,7,10",
+"box": "5,12,7,13",
 "certifiable": 227,
 "of": 420,
 "share": 0.54,
 "pins": "ABCD"
 },
 {
-"box": "4,10,6,13",
-"certifiable": 973,
+"box": "3,8,5,11",
+"certifiable": 996,
 "of": 1848,
-"share": 0.527,
-"pins": "ABCD"
+"share": 0.539,
+"pins": "BCD"
 },
 {
-"box": "5,8,8,10",
-"certifiable": 967,
-"of": 1848,
-"share": 0.523,
-"pins": "ABCD"
+"box": "3,9,5,10",
+"certifiable": 225,
+"of": 420,
+"share": 0.536,
+"pins": "B"
 },
 {
-"box": "4,8,6,10",
-"certifiable": 526,
+"box": "7,7,9,10",
+"certifiable": 990,
+"of": 1848,
+"share": 0.536,
+"pins": "BCD"
+},
+{
+"box": "3,8,5,10",
+"certifiable": 536,
 "of": 1008,
+"share": 0.532,
+"pins": "BCD"
+},
+{
+"box": "3,10,5,11",
+"certifiable": 222,
+"of": 420,
+"share": 0.529,
+"pins": "B"
+},
+{
+"box": "3,9,5,11",
+"certifiable": 532,
+"of": 1008,
+"share": 0.528,
+"pins": "B"
+},
+{
+"box": "4,12,6,13",
+"certifiable": 220,
+"of": 420,
+"share": 0.524,
+"pins": "ABCD"
+},
+{
+"box": "3,10,6,12",
+"certifiable": 965,
+"of": 1848,
 "share": 0.522,
 "pins": "ABCD"
 },
 {
-"box": "6,11,7,13",
-"certifiable": 218,
-"of": 420,
-"share": 0.519,
-"pins": "ABD"
-},
-{
-"box": "3,10,5,11",
-"certifiable": 217,
-"of": 420,
-"share": 0.517,
-"pins": "B"
-},
-{
-"box": "5,12,7,13",
-"certifiable": 216,
-"of": 420,
-"share": 0.514,
-"pins": "ABCD"
-},
-{
-"box": "6,8,8,11",
-"certifiable": 943,
+"box": "8,8,10,11",
+"certifiable": 963,
 "of": 1848,
+"share": 0.521,
+"pins": "BCD"
+},
+{
+"box": "4,11,5,13",
+"certifiable": 214,
+"of": 420,
 "share": 0.51,
-"pins": "ABCD"
-},
-{
-"box": "4,8,7,10",
-"certifiable": 938,
-"of": 1848,
-"share": 0.508,
-"pins": "ABCD"
-},
-{
-"box": "6,11,7,12",
-"certifiable": 85,
-"of": 168,
-"share": 0.506,
-"pins": "ABD"
-},
-{
-"box": "6,8,8,10",
-"certifiable": 503,
-"of": 1008,
-"share": 0.499,
-"pins": "ABCD"
-},
-{
-"box": "3,9,6,11",
-"certifiable": 922,
-"of": 1848,
-"share": 0.499,
 "pins": "BC"
 },
 {
-"box": "5,11,6,13",
-"certifiable": 209,
+"box": "5,7,6,9",
+"certifiable": 213,
 "of": 420,
-"share": 0.498,
+"share": 0.507,
 "pins": "ABCD"
 },
 {
-"box": "5,11,7,13",
-"certifiable": 502,
-"of": 1008,
-"share": 0.498,
+"box": "6,11,9,13",
+"certifiable": 934,
+"of": 1848,
+"share": 0.505,
 "pins": "ABCD"
+},
+{
+"box": "4,6,6,9",
+"certifiable": 930,
+"of": 1848,
+"share": 0.503,
+"pins": "ABCD"
+},
+{
+"box": "5,6,7,9",
+"certifiable": 918,
+"of": 1848,
+"share": 0.497,
+"pins": "ABCD"
+},
+{
+"box": "6,6,8,9",
+"certifiable": 914,
+"of": 1848,
+"share": 0.495,
+"pins": "ABD"
 },
 {
 "box": "5,5,6,6",
@@ -364,11 +777,11 @@
 "pins": "BC"
 },
 {
-"box": "7,10,8,11",
+"box": "7,11,8,12",
 "certifiable": 83,
 "of": 168,
 "share": 0.494,
-"pins": "BC"
+"pins": "ABC"
 },
 {
 "box": "15,13,16,14",
@@ -385,18 +798,60 @@
 "pins": "BC"
 },
 {
-"box": "7,9,8,11",
+"box": "7,11,8,13",
+"certifiable": 207,
+"of": 420,
+"share": 0.493,
+"pins": "ABC"
+},
+{
+"box": "8,8,11,10",
+"certifiable": 904,
+"of": 1848,
+"share": 0.489,
+"pins": "BCD"
+},
+{
+"box": "6,7,7,9",
 "certifiable": 205,
 "of": 420,
 "share": 0.488,
+"pins": "ABD"
+},
+{
+"box": "8,9,10,11",
+"certifiable": 491,
+"of": 1008,
+"share": 0.487,
 "pins": "BC"
 },
 {
-"box": "5,8,6,9",
+"box": "6,12,7,13",
 "certifiable": 81,
 "of": 168,
 "share": 0.482,
-"pins": "ABCD"
+"pins": "ABD"
+},
+{
+"box": "3,9,5,12",
+"certifiable": 885,
+"of": 1848,
+"share": 0.479,
+"pins": "BC"
+},
+{
+"box": "7,10,10,12",
+"certifiable": 882,
+"of": 1848,
+"share": 0.477,
+"pins": "ABC"
+},
+{
+"box": "4,11,5,12",
+"certifiable": 80,
+"of": 168,
+"share": 0.476,
+"pins": "BC"
 },
 {
 "box": "6,5,7,6",
@@ -406,11 +861,46 @@
 "pins": "C"
 },
 {
-"box": "5,7,7,10",
-"certifiable": 879,
-"of": 1848,
+"box": "4,7,6,9",
+"certifiable": 480,
+"of": 1008,
 "share": 0.476,
 "pins": "ABCD"
+},
+{
+"box": "5,7,7,9",
+"certifiable": 480,
+"of": 1008,
+"share": 0.476,
+"pins": "ABCD"
+},
+{
+"box": "4,7,7,9",
+"certifiable": 878,
+"of": 1848,
+"share": 0.475,
+"pins": "ABCD"
+},
+{
+"box": "6,12,8,13",
+"certifiable": 199,
+"of": 420,
+"share": 0.474,
+"pins": "ABCD"
+},
+{
+"box": "6,7,8,9",
+"certifiable": 478,
+"of": 1008,
+"share": 0.474,
+"pins": "ABD"
+},
+{
+"box": "8,9,10,12",
+"certifiable": 876,
+"of": 1848,
+"share": 0.474,
+"pins": "ABC"
 },
 {
 "box": "6,5,8,6",
@@ -420,20 +910,6 @@
 "pins": "C"
 },
 {
-"box": "4,10,5,12",
-"certifiable": 198,
-"of": 420,
-"share": 0.471,
-"pins": "BC"
-},
-{
-"box": "6,9,9,11",
-"certifiable": 870,
-"of": 1848,
-"share": 0.471,
-"pins": "BC"
-},
-{
 "box": "7,5,8,6",
 "certifiable": 79,
 "of": 168,
@@ -441,80 +917,108 @@
 "pins": ""
 },
 {
-"box": "5,11,8,13",
-"certifiable": 858,
-"of": 1848,
-"share": 0.464,
-"pins": "ABCD"
-},
-{
-"box": "6,11,8,13",
-"certifiable": 462,
-"of": 1008,
-"share": 0.458,
-"pins": "ABCD"
-},
-{
-"box": "5,11,7,12",
-"certifiable": 192,
+"box": "8,8,10,9",
+"certifiable": 197,
 "of": 420,
-"share": 0.457,
+"share": 0.469,
+"pins": "BD"
+},
+{
+"box": "5,7,8,9",
+"certifiable": 866,
+"of": 1848,
+"share": 0.469,
 "pins": "ABCD"
 },
 {
-"box": "6,12,7,13",
-"certifiable": 76,
+"box": "3,9,4,11",
+"certifiable": 196,
+"of": 420,
+"share": 0.467,
+"pins": "B"
+},
+{
+"box": "3,10,4,11",
+"certifiable": 78,
 "of": 168,
-"share": 0.452,
+"share": 0.464,
+"pins": ""
+},
+{
+"box": "4,12,5,13",
+"certifiable": 78,
+"of": 168,
+"share": 0.464,
+"pins": "BC"
+},
+{
+"box": "3,9,4,10",
+"certifiable": 77,
+"of": 168,
+"share": 0.458,
+"pins": "B"
+},
+{
+"box": "7,11,9,13",
+"certifiable": 460,
+"of": 1008,
+"share": 0.456,
+"pins": "ABC"
+},
+{
+"box": "6,7,9,9",
+"certifiable": 842,
+"of": 1848,
+"share": 0.456,
 "pins": "ABD"
 },
 {
-"box": "6,7,8,10",
-"certifiable": 832,
-"of": 1848,
-"share": 0.45,
-"pins": "ABCD"
+"box": "9,8,10,10",
+"certifiable": 191,
+"of": 420,
+"share": 0.455,
+"pins": "B"
 },
 {
-"box": "3,10,6,12",
+"box": "3,10,5,13",
+"certifiable": 837,
+"of": 1848,
+"share": 0.453,
+"pins": "BC"
+},
+{
+"box": "3,10,5,12",
+"certifiable": 455,
+"of": 1008,
+"share": 0.451,
+"pins": "BC"
+},
+{
+"box": "3,11,6,13",
 "certifiable": 829,
 "of": 1848,
 "share": 0.449,
 "pins": "ABCD"
 },
 {
-"box": "6,12,8,13",
-"certifiable": 188,
-"of": 420,
-"share": 0.448,
-"pins": "ABCD"
+"box": "8,9,11,11",
+"certifiable": 829,
+"of": 1848,
+"share": 0.449,
+"pins": "BCD"
 },
 {
-"box": "3,10,4,11",
-"certifiable": 75,
-"of": 168,
-"share": 0.446,
-"pins": ""
+"box": "8,11,9,13",
+"certifiable": 187,
+"of": 420,
+"share": 0.445,
+"pins": "ABC"
 },
 {
-"box": "4,12,6,13",
-"certifiable": 186,
-"of": 420,
+"box": "4,6,6,8",
+"certifiable": 447,
+"of": 1008,
 "share": 0.443,
-"pins": "ABCD"
-},
-{
-"box": "5,8,7,9",
-"certifiable": 186,
-"of": 420,
-"share": 0.443,
-"pins": "ABCD"
-},
-{
-"box": "5,11,6,12",
-"certifiable": 74,
-"of": 168,
-"share": 0.44,
 "pins": "ABCD"
 },
 {
@@ -525,10 +1029,38 @@
 "pins": "BC"
 },
 {
-"box": "6,10,9,12",
-"certifiable": 814,
+"box": "5,11,7,14",
+"certifiable": 813,
 "of": 1848,
 "share": 0.44,
+"pins": "ABCD"
+},
+{
+"box": "5,5,7,8",
+"certifiable": 812,
+"of": 1848,
+"share": 0.439,
+"pins": "ABCD"
+},
+{
+"box": "7,11,9,12",
+"certifiable": 184,
+"of": 420,
+"share": 0.438,
+"pins": "ABC"
+},
+{
+"box": "3,8,4,10",
+"certifiable": 184,
+"of": 420,
+"share": 0.438,
+"pins": "BC"
+},
+{
+"box": "5,6,6,8",
+"certifiable": 184,
+"of": 420,
+"share": 0.438,
 "pins": "ABCD"
 },
 {
@@ -539,67 +1071,39 @@
 "pins": "BC"
 },
 {
-"box": "6,11,8,12",
-"certifiable": 183,
-"of": 420,
-"share": 0.436,
-"pins": "ABCD"
-},
-{
-"box": "4,8,5,10",
+"box": "3,8,5,9",
 "certifiable": 183,
 "of": 420,
 "share": 0.436,
 "pins": "BCD"
 },
 {
-"box": "6,8,9,10",
+"box": "4,6,7,8",
 "certifiable": 806,
 "of": 1848,
 "share": 0.436,
 "pins": "ABCD"
 },
 {
-"box": "6,8,7,9",
-"certifiable": 73,
-"of": 168,
-"share": 0.435,
-"pins": "ABD"
-},
-{
-"box": "7,10,8,12",
-"certifiable": 181,
-"of": 420,
+"box": "6,5,8,8",
+"certifiable": 797,
+"of": 1848,
 "share": 0.431,
-"pins": "BC"
-},
-{
-"box": "4,11,7,13",
-"certifiable": 795,
-"of": 1848,
-"share": 0.43,
 "pins": "ABCD"
 },
 {
-"box": "4,7,6,10",
-"certifiable": 794,
-"of": 1848,
-"share": 0.43,
-"pins": "ABCD"
-},
-{
-"box": "3,9,5,10",
+"box": "6,6,7,8",
 "certifiable": 180,
 "of": 420,
 "share": 0.429,
-"pins": "B"
+"pins": "ABD"
 },
 {
-"box": "3,9,5,11",
-"certifiable": 431,
-"of": 1008,
-"share": 0.428,
-"pins": "B"
+"box": "7,7,8,9",
+"certifiable": 180,
+"of": 420,
+"share": 0.429,
+"pins": "BD"
 },
 {
 "box": "4,6,6,7",
@@ -607,13 +1111,6 @@
 "of": 420,
 "share": 0.426,
 "pins": "B"
-},
-{
-"box": "3,8,6,10",
-"certifiable": 787,
-"of": 1848,
-"share": 0.426,
-"pins": "ABCD"
 },
 {
 "box": "6,5,8,7",
@@ -630,11 +1127,39 @@
 "pins": "BC"
 },
 {
-"box": "7,9,9,10",
-"certifiable": 178,
-"of": 420,
-"share": 0.424,
-"pins": "BC"
+"box": "6,6,8,8",
+"certifiable": 426,
+"of": 1008,
+"share": 0.423,
+"pins": "ABD"
+},
+{
+"box": "4,11,6,14",
+"certifiable": 777,
+"of": 1848,
+"share": 0.42,
+"pins": "ABCD"
+},
+{
+"box": "4,5,6,8",
+"certifiable": 774,
+"of": 1848,
+"share": 0.419,
+"pins": "ABCD"
+},
+{
+"box": "8,10,10,12",
+"certifiable": 421,
+"of": 1008,
+"share": 0.418,
+"pins": "ABC"
+},
+{
+"box": "8,11,9,12",
+"certifiable": 70,
+"of": 168,
+"share": 0.417,
+"pins": "ABC"
 },
 {
 "box": "6,4,7,6",
@@ -651,6 +1176,20 @@
 "pins": "BC"
 },
 {
+"box": "5,6,7,8",
+"certifiable": 419,
+"of": 1008,
+"share": 0.416,
+"pins": "ABCD"
+},
+{
+"box": "3,7,5,10",
+"certifiable": 763,
+"of": 1848,
+"share": 0.413,
+"pins": "BCD"
+},
+{
 "box": "6,6,8,7",
 "certifiable": 173,
 "of": 420,
@@ -658,7 +1197,28 @@
 "pins": "B"
 },
 {
+"box": "4,7,5,9",
+"certifiable": 173,
+"of": 420,
+"share": 0.412,
+"pins": "BCD"
+},
+{
+"box": "5,6,8,8",
+"certifiable": 762,
+"of": 1848,
+"share": 0.412,
+"pins": "ABCD"
+},
+{
 "box": "5,6,6,7",
+"certifiable": 69,
+"of": 168,
+"share": 0.411,
+"pins": "B"
+},
+{
+"box": "9,8,10,9",
 "certifiable": 69,
 "of": 168,
 "share": 0.411,
@@ -679,11 +1239,46 @@
 "pins": "BC"
 },
 {
-"box": "4,11,6,13",
+"box": "8,12,9,13",
+"certifiable": 68,
+"of": 168,
+"share": 0.405,
+"pins": "ABC"
+},
+{
+"box": "6,11,8,14",
+"certifiable": 748,
+"of": 1848,
+"share": 0.405,
+"pins": "ABCD"
+},
+{
+"box": "8,10,10,11",
+"certifiable": 169,
+"of": 420,
+"share": 0.402,
+"pins": "C"
+},
+{
+"box": "7,6,9,9",
+"certifiable": 743,
+"of": 1848,
+"share": 0.402,
+"pins": "BD"
+},
+{
+"box": "7,7,9,9",
 "certifiable": 403,
 "of": 1008,
 "share": 0.4,
-"pins": "ABCD"
+"pins": "BD"
+},
+{
+"box": "8,10,10,13",
+"certifiable": 740,
+"of": 1848,
+"share": 0.4,
+"pins": "ABC"
 },
 {
 "box": "6,6,7,7",
@@ -693,25 +1288,11 @@
 "pins": "B"
 },
 {
-"box": "6,11,9,13",
-"certifiable": 738,
-"of": 1848,
-"share": 0.399,
-"pins": "ABCD"
-},
-{
 "box": "5,4,8,6",
 "certifiable": 735,
 "of": 1848,
 "share": 0.398,
 "pins": "BC"
-},
-{
-"box": "6,6,8,9",
-"certifiable": 733,
-"of": 1848,
-"share": 0.397,
-"pins": "ABD"
 },
 {
 "box": "5,5,8,7",
@@ -721,18 +1302,18 @@
 "pins": "BC"
 },
 {
-"box": "5,6,7,9",
-"certifiable": 732,
-"of": 1848,
-"share": 0.396,
+"box": "5,12,6,14",
+"certifiable": 166,
+"of": 420,
+"share": 0.395,
 "pins": "ABCD"
 },
 {
-"box": "5,5,7,8",
+"box": "8,7,10,10",
 "certifiable": 730,
 "of": 1848,
 "share": 0.395,
-"pins": "ABCD"
+"pins": "BCD"
 },
 {
 "box": "6,4,8,6",
@@ -740,6 +1321,20 @@
 "of": 1008,
 "share": 0.392,
 "pins": "C"
+},
+{
+"box": "3,11,5,13",
+"certifiable": 394,
+"of": 1008,
+"share": 0.391,
+"pins": "BC"
+},
+{
+"box": "8,10,11,12",
+"certifiable": 723,
+"of": 1848,
+"share": 0.391,
+"pins": "ABC"
 },
 {
 "box": "7,5,8,7",
@@ -756,18 +1351,18 @@
 "pins": "BC"
 },
 {
+"box": "9,8,11,10",
+"certifiable": 392,
+"of": 1008,
+"share": 0.389,
+"pins": "BCD"
+},
+{
 "box": "4,5,7,7",
 "certifiable": 718,
 "of": 1848,
 "share": 0.389,
 "pins": "BC"
-},
-{
-"box": "6,5,8,8",
-"certifiable": 719,
-"of": 1848,
-"share": 0.389,
-"pins": "ABCD"
 },
 {
 "box": "15,13,16,15",
@@ -777,11 +1372,25 @@
 "pins": "ABCD"
 },
 {
-"box": "7,8,8,10",
-"certifiable": 162,
-"of": 420,
-"share": 0.386,
-"pins": "BCD"
+"box": "6,6,9,8",
+"certifiable": 717,
+"of": 1848,
+"share": 0.388,
+"pins": "ABD"
+},
+{
+"box": "7,12,8,13",
+"certifiable": 65,
+"of": 168,
+"share": 0.387,
+"pins": "ABC"
+},
+{
+"box": "3,7,6,9",
+"certifiable": 715,
+"of": 1848,
+"share": 0.387,
+"pins": "ABCD"
 },
 {
 "box": "6,4,8,7",
@@ -791,11 +1400,18 @@
 "pins": "BC"
 },
 {
-"box": "5,6,6,8",
+"box": "3,10,4,12",
 "certifiable": 161,
 "of": 420,
 "share": 0.383,
-"pins": "ABCD"
+"pins": "B"
+},
+{
+"box": "9,9,10,11",
+"certifiable": 161,
+"of": 420,
+"share": 0.383,
+"pins": "B"
 },
 {
 "box": "5,6,7,7",
@@ -805,25 +1421,53 @@
 "pins": "B"
 },
 {
-"box": "6,8,8,9",
+"box": "7,12,9,13",
 "certifiable": 160,
 "of": 420,
 "share": 0.381,
-"pins": "ABD"
+"pins": "ABC"
 },
 {
-"box": "5,7,6,9",
-"certifiable": 160,
-"of": 420,
-"share": 0.381,
+"box": "2,8,5,10",
+"certifiable": 698,
+"of": 1848,
+"share": 0.378,
+"pins": "BCD"
+},
+{
+"box": "7,11,10,13",
+"certifiable": 699,
+"of": 1848,
+"share": 0.378,
+"pins": "ABC"
+},
+{
+"box": "3,6,6,8",
+"certifiable": 697,
+"of": 1848,
+"share": 0.377,
 "pins": "ABCD"
 },
 {
-"box": "7,11,8,13",
+"box": "9,8,11,11",
+"certifiable": 697,
+"of": 1848,
+"share": 0.377,
+"pins": "BCD"
+},
+{
+"box": "6,7,8,8",
+"certifiable": 158,
+"of": 420,
+"share": 0.376,
+"pins": "ABD"
+},
+{
+"box": "4,7,6,8",
 "certifiable": 157,
 "of": 420,
 "share": 0.374,
-"pins": "BC"
+"pins": "ABCD"
 },
 {
 "box": "4,5,6,7",
@@ -833,32 +1477,39 @@
 "pins": "BC"
 },
 {
-"box": "6,6,7,8",
-"certifiable": 155,
+"box": "3,12,5,13",
+"certifiable": 156,
 "of": 420,
+"share": 0.371,
+"pins": "BC"
+},
+{
+"box": "5,7,6,8",
+"certifiable": 62,
+"of": 168,
+"share": 0.369,
+"pins": "ABCD"
+},
+{
+"box": "6,7,7,8",
+"certifiable": 62,
+"of": 168,
 "share": 0.369,
 "pins": "ABD"
 },
 {
-"box": "7,10,9,13",
-"certifiable": 680,
-"of": 1848,
-"share": 0.368,
-"pins": "BC"
+"box": "8,7,9,9",
+"certifiable": 155,
+"of": 420,
+"share": 0.369,
+"pins": "BD"
 },
 {
-"box": "4,8,6,9",
+"box": "4,6,5,8",
 "certifiable": 154,
 "of": 420,
 "share": 0.367,
-"pins": "ABCD"
-},
-{
-"box": "4,11,6,12",
-"certifiable": 154,
-"of": 420,
-"share": 0.367,
-"pins": "ABCD"
+"pins": "BCD"
 },
 {
 "box": "4,4,7,6",
@@ -868,46 +1519,18 @@
 "pins": "BC"
 },
 {
-"box": "3,8,5,11",
-"certifiable": 675,
-"of": 1848,
-"share": 0.365,
-"pins": "BCD"
-},
-{
-"box": "6,7,7,9",
+"box": "5,7,7,8",
 "certifiable": 153,
 "of": 420,
 "share": 0.364,
-"pins": "ABD"
-},
-{
-"box": "3,10,5,12",
-"certifiable": 367,
-"of": 1008,
-"share": 0.364,
-"pins": "BC"
-},
-{
-"box": "7,9,9,11",
-"certifiable": 367,
-"of": 1008,
-"share": 0.364,
-"pins": "BC"
-},
-{
-"box": "4,12,5,13",
-"certifiable": 61,
-"of": 168,
-"share": 0.363,
-"pins": "C"
-},
-{
-"box": "4,6,6,9",
-"certifiable": 671,
-"of": 1848,
-"share": 0.363,
 "pins": "ABCD"
+},
+{
+"box": "9,8,11,9",
+"certifiable": 153,
+"of": 420,
+"share": 0.364,
+"pins": "BCD"
 },
 {
 "box": "15,13,17,14",
@@ -917,14 +1540,14 @@
 "pins": "ABCD"
 },
 {
-"box": "6,6,8,8",
+"box": "9,9,11,11",
 "certifiable": 365,
 "of": 1008,
 "share": 0.362,
-"pins": "ABD"
+"pins": "BCD"
 },
 {
-"box": "7,10,9,11",
+"box": "3,11,5,12",
 "certifiable": 151,
 "of": 420,
 "share": 0.36,
@@ -938,32 +1561,18 @@
 "pins": "BC"
 },
 {
-"box": "3,10,5,13",
-"certifiable": 662,
-"of": 1848,
-"share": 0.358,
-"pins": "BC"
-},
-{
-"box": "4,5,6,8",
-"certifiable": 662,
-"of": 1848,
-"share": 0.358,
-"pins": "ABCD"
-},
-{
-"box": "7,12,8,13",
-"certifiable": 60,
-"of": 168,
-"share": 0.357,
-"pins": "BC"
-},
-{
 "box": "6,5,9,7",
 "certifiable": 659,
 "of": 1848,
 "share": 0.357,
 "pins": "BC"
+},
+{
+"box": "2,9,5,11",
+"certifiable": 657,
+"of": 1848,
+"share": 0.356,
+"pins": "B"
 },
 {
 "box": "7,5,9,6",
@@ -987,11 +1596,11 @@
 "pins": "C"
 },
 {
-"box": "3,9,5,12",
-"certifiable": 653,
-"of": 1848,
-"share": 0.353,
-"pins": "BC"
+"box": "7,6,8,8",
+"certifiable": 148,
+"of": 420,
+"share": 0.352,
+"pins": "BD"
 },
 {
 "box": "15,12,16,14",
@@ -1001,17 +1610,10 @@
 "pins": "ABCD"
 },
 {
-"box": "8,12,9,13",
-"certifiable": 59,
-"of": 168,
-"share": 0.351,
-"pins": "BC"
-},
-{
-"box": "4,6,6,8",
-"certifiable": 354,
+"box": "5,12,7,14",
+"certifiable": 355,
 "of": 1008,
-"share": 0.351,
+"share": 0.352,
 "pins": "ABCD"
 },
 {
@@ -1022,18 +1624,11 @@
 "pins": "BC"
 },
 {
-"box": "3,11,6,13",
-"certifiable": 645,
+"box": "9,9,11,12",
+"certifiable": 649,
 "of": 1848,
-"share": 0.349,
-"pins": "ABCD"
-},
-{
-"box": "5,7,7,9",
-"certifiable": 350,
-"of": 1008,
-"share": 0.347,
-"pins": "ABCD"
+"share": 0.351,
+"pins": "BCD"
 },
 {
 "box": "6,4,9,6",
@@ -1043,6 +1638,20 @@
 "pins": "C"
 },
 {
+"box": "8,11,11,13",
+"certifiable": 642,
+"of": 1848,
+"share": 0.347,
+"pins": "ABC"
+},
+{
+"box": "3,6,5,9",
+"certifiable": 639,
+"of": 1848,
+"share": 0.346,
+"pins": "BCD"
+},
+{
 "box": "4,4,6,7",
 "certifiable": 639,
 "of": 1848,
@@ -1050,39 +1659,18 @@
 "pins": "BC"
 },
 {
-"box": "5,6,7,8",
-"certifiable": 348,
-"of": 1008,
+"box": "7,7,10,9",
+"certifiable": 638,
+"of": 1848,
 "share": 0.345,
-"pins": "ABCD"
+"pins": "BD"
 },
 {
-"box": "5,6,8,8",
-"certifiable": 636,
+"box": "7,11,9,14",
+"certifiable": 630,
 "of": 1848,
-"share": 0.344,
-"pins": "ABCD"
-},
-{
-"box": "3,9,4,11",
-"certifiable": 144,
-"of": 420,
-"share": 0.343,
-"pins": "B"
-},
-{
-"box": "4,6,7,8",
-"certifiable": 632,
-"of": 1848,
-"share": 0.342,
-"pins": "ABCD"
-},
-{
-"box": "3,8,5,10",
-"certifiable": 343,
-"of": 1008,
-"share": 0.34,
-"pins": "BCD"
+"share": 0.341,
+"pins": "ABC"
 },
 {
 "box": "7,6,8,7",
@@ -1099,39 +1687,46 @@
 "pins": ""
 },
 {
-"box": "7,9,9,12",
-"certifiable": 624,
-"of": 1848,
-"share": 0.338,
-"pins": "BC"
-},
-{
-"box": "7,12,9,13",
+"box": "3,11,4,13",
 "certifiable": 141,
 "of": 420,
 "share": 0.336,
+"pins": "B"
+},
+{
+"box": "8,11,10,13",
+"certifiable": 337,
+"of": 1008,
+"share": 0.334,
+"pins": "ABC"
+},
+{
+"box": "3,8,4,9",
+"certifiable": 56,
+"of": 168,
+"share": 0.333,
 "pins": "BC"
 },
 {
-"box": "5,11,7,14",
+"box": "4,12,6,14",
+"certifiable": 336,
+"of": 1008,
+"share": 0.333,
+"pins": "ABCD"
+},
+{
+"box": "5,12,8,14",
 "certifiable": 616,
 "of": 1848,
 "share": 0.333,
 "pins": "ABCD"
 },
 {
-"box": "6,7,8,9",
-"certifiable": 334,
-"of": 1008,
+"box": "8,12,10,13",
+"certifiable": 139,
+"of": 420,
 "share": 0.331,
-"pins": "ABD"
-},
-{
-"box": "7,8,9,10",
-"certifiable": 333,
-"of": 1008,
-"share": 0.33,
-"pins": "BCD"
+"pins": "ABC"
 },
 {
 "box": "15,8,16,10",
@@ -1141,74 +1736,67 @@
 "pins": "ABCD"
 },
 {
-"box": "5,7,8,9",
-"certifiable": 608,
+"box": "3,5,6,7",
+"certifiable": 606,
 "of": 1848,
-"share": 0.329,
+"share": 0.328,
+"pins": "BC"
+},
+{
+"box": "4,12,7,14",
+"certifiable": 604,
+"of": 1848,
+"share": 0.327,
 "pins": "ABCD"
 },
 {
-"box": "6,6,9,8",
-"certifiable": 608,
+"box": "2,10,5,12",
+"certifiable": 603,
 "of": 1848,
-"share": 0.329,
-"pins": "ABD"
+"share": 0.326,
+"pins": "BC"
 },
 {
-"box": "3,9,4,10",
-"certifiable": 55,
-"of": 168,
-"share": 0.327,
+"box": "9,12,11,13",
+"certifiable": 135,
+"of": 420,
+"share": 0.321,
 "pins": "B"
 },
 {
-"box": "5,12,6,14",
-"certifiable": 136,
-"of": 420,
-"share": 0.324,
-"pins": "ABCD"
-},
-{
-"box": "3,5,6,7",
-"certifiable": 598,
-"of": 1848,
-"share": 0.324,
-"pins": "BC"
-},
-{
-"box": "7,10,9,12",
-"certifiable": 325,
-"of": 1008,
-"share": 0.322,
-"pins": "BC"
-},
-{
 "box": "3,4,6,6",
-"certifiable": 587,
+"certifiable": 589,
 "of": 1848,
-"share": 0.318,
+"share": 0.319,
 "pins": "BC"
 },
 {
-"box": "7,8,9,11",
-"certifiable": 587,
-"of": 1848,
+"box": "3,7,5,9",
+"certifiable": 321,
+"of": 1008,
 "share": 0.318,
 "pins": "BCD"
 },
 {
-"box": "7,11,9,13",
-"certifiable": 319,
-"of": 1008,
-"share": 0.316,
-"pins": "BC"
+"box": "9,10,10,12",
+"certifiable": 133,
+"of": 420,
+"share": 0.317,
+"pins": ""
 },
 {
-"box": "7,11,8,12",
+"box": "3,11,4,12",
 "certifiable": 53,
 "of": 168,
 "share": 0.315,
-"pins": "BC"
+"pins": "B"
+},
+{
+"box": "5,13,6,14",
+"certifiable": 53,
+"of": 168,
+"share": 0.315,
+"pins": "AB"
 },
 {
 "box": "5,4,7,5",
@@ -1218,18 +1806,18 @@
 "pins": "C"
 },
 {
-"box": "3,6,6,8",
-"certifiable": 581,
-"of": 1848,
+"box": "8,11,10,12",
+"certifiable": 132,
+"of": 420,
 "share": 0.314,
-"pins": "ABCD"
+"pins": "ABC"
 },
 {
-"box": "7,8,10,10",
-"certifiable": 579,
-"of": 1848,
-"share": 0.313,
-"pins": "BCD"
+"box": "9,10,11,12",
+"certifiable": 313,
+"of": 1008,
+"share": 0.311,
+"pins": "B"
 },
 {
 "box": "5,4,6,5",
@@ -1239,53 +1827,25 @@
 "pins": "C"
 },
 {
-"box": "3,10,4,12",
+"box": "3,6,5,7",
 "certifiable": 130,
 "of": 420,
 "share": 0.31,
 "pins": "B"
 },
 {
-"box": "6,7,9,9",
-"certifiable": 569,
-"of": 1848,
-"share": 0.308,
-"pins": "ABD"
+"box": "7,6,9,8",
+"certifiable": 311,
+"of": 1008,
+"share": 0.309,
+"pins": "BD"
 },
 {
-"box": "3,6,5,7",
-"certifiable": 129,
-"of": 420,
+"box": "3,6,5,8",
+"certifiable": 309,
+"of": 1008,
 "share": 0.307,
-"pins": "B"
-},
-{
-"box": "4,11,5,13",
-"certifiable": 129,
-"of": 420,
-"share": 0.307,
-"pins": "BC"
-},
-{
-"box": "4,7,7,9",
-"certifiable": 566,
-"of": 1848,
-"share": 0.306,
-"pins": "ABCD"
-},
-{
-"box": "7,9,10,11",
-"certifiable": 566,
-"of": 1848,
-"share": 0.306,
-"pins": "BC"
-},
-{
-"box": "3,12,5,13",
-"certifiable": 128,
-"of": 420,
-"share": 0.305,
-"pins": "BC"
+"pins": "BCD"
 },
 {
 "box": "7,6,9,7",
@@ -1309,6 +1869,41 @@
 "pins": "BC"
 },
 {
+"box": "7,5,9,8",
+"certifiable": 564,
+"of": 1848,
+"share": 0.305,
+"pins": "BD"
+},
+{
+"box": "9,10,11,13",
+"certifiable": 564,
+"of": 1848,
+"share": 0.305,
+"pins": "B"
+},
+{
+"box": "9,10,10,11",
+"certifiable": 51,
+"of": 168,
+"share": 0.304,
+"pins": ""
+},
+{
+"box": "9,12,10,13",
+"certifiable": 51,
+"of": 168,
+"share": 0.304,
+"pins": ""
+},
+{
+"box": "9,11,11,13",
+"certifiable": 306,
+"of": 1008,
+"share": 0.304,
+"pins": "B"
+},
+{
 "box": "3,5,5,6",
 "certifiable": 127,
 "of": 420,
@@ -1316,67 +1911,67 @@
 "pins": "B"
 },
 {
-"box": "5,12,7,14",
-"certifiable": 304,
-"of": 1008,
+"box": "9,11,11,12",
+"certifiable": 127,
+"of": 420,
 "share": 0.302,
-"pins": "ABCD"
-},
-{
-"box": "7,10,10,12",
-"certifiable": 555,
-"of": 1848,
-"share": 0.3,
-"pins": "BC"
-},
-{
-"box": "8,8,11,10",
-"certifiable": 555,
-"of": 1848,
-"share": 0.3,
-"pins": "BCD"
-},
-{
-"box": "4,7,6,9",
-"certifiable": 301,
-"of": 1008,
-"share": 0.299,
-"pins": "ABCD"
-},
-{
-"box": "2,9,5,11",
-"certifiable": 553,
-"of": 1848,
-"share": 0.299,
 "pins": "B"
 },
 {
-"box": "5,7,6,8",
+"box": "8,6,10,9",
+"certifiable": 556,
+"of": 1848,
+"share": 0.301,
+"pins": "BD"
+},
+{
+"box": "3,12,4,13",
 "certifiable": 50,
 "of": 168,
 "share": 0.298,
-"pins": "ABCD"
-},
-{
-"box": "9,12,11,13",
-"certifiable": 125,
-"of": 420,
-"share": 0.298,
 "pins": "B"
 },
 {
-"box": "7,7,9,10",
-"certifiable": 549,
+"box": "8,7,11,9",
+"certifiable": 551,
+"of": 1848,
+"share": 0.298,
+"pins": "BCD"
+},
+{
+"box": "9,8,12,10",
+"certifiable": 548,
 "of": 1848,
 "share": 0.297,
 "pins": "BCD"
 },
 {
-"box": "6,11,8,14",
+"box": "4,12,5,14",
+"certifiable": 124,
+"of": 420,
+"share": 0.295,
+"pins": "BC"
+},
+{
+"box": "6,12,7,14",
+"certifiable": 124,
+"of": 420,
+"share": 0.295,
+"pins": "ABD"
+},
+{
+"box": "8,7,10,9",
+"certifiable": 297,
+"of": 1008,
+"share": 0.295,
+"pins": "BD"
+},
+{
+"box": "7,6,10,8",
 "certifiable": 545,
 "of": 1848,
 "share": 0.295,
-"pins": "ABCD"
+"pins": "BD"
 },
 {
 "box": "15,12,17,14",
@@ -1386,11 +1981,25 @@
 "pins": "ABCD"
 },
 {
-"box": "8,12,10,13",
+"box": "9,10,11,11",
 "certifiable": 123,
 "of": 420,
 "share": 0.293,
-"pins": "BC"
+"pins": "B"
+},
+{
+"box": "6,12,8,14",
+"certifiable": 295,
+"of": 1008,
+"share": 0.293,
+"pins": "ABCD"
+},
+{
+"box": "9,7,11,10",
+"certifiable": 542,
+"of": 1848,
+"share": 0.293,
+"pins": "BCD"
 },
 {
 "box": "6,4,7,5",
@@ -1407,11 +2016,11 @@
 "pins": "ABCD"
 },
 {
-"box": "8,8,9,10",
+"box": "2,9,4,10",
 "certifiable": 122,
 "of": 420,
 "share": 0.29,
-"pins": "BCD"
+"pins": "B"
 },
 {
 "box": "15,4,16,6",
@@ -1421,25 +2030,11 @@
 "pins": "ABC"
 },
 {
-"box": "3,7,5,10",
-"certifiable": 532,
-"of": 1848,
-"share": 0.288,
-"pins": "BCD"
-},
-{
-"box": "6,7,7,8",
+"box": "7,7,8,8",
 "certifiable": 48,
 "of": 168,
 "share": 0.286,
-"pins": "ABD"
-},
-{
-"box": "6,7,8,8",
-"certifiable": 119,
-"of": 420,
-"share": 0.283,
-"pins": "ABD"
+"pins": "BD"
 },
 {
 "box": "7,4,9,6",
@@ -1449,6 +2044,20 @@
 "pins": ""
 },
 {
+"box": "3,5,5,8",
+"certifiable": 522,
+"of": 1848,
+"share": 0.282,
+"pins": "BCD"
+},
+{
+"box": "7,7,9,8",
+"certifiable": 118,
+"of": 420,
+"share": 0.281,
+"pins": "BD"
+},
+{
 "box": "14,5,16,6",
 "certifiable": 118,
 "of": 420,
@@ -1456,53 +2065,53 @@
 "pins": "ABC"
 },
 {
-"box": "7,11,10,13",
-"certifiable": 519,
+"box": "3,11,5,14",
+"certifiable": 517,
 "of": 1848,
-"share": 0.281,
+"share": 0.28,
 "pins": "BC"
 },
 {
-"box": "7,6,9,9",
-"certifiable": 519,
-"of": 1848,
-"share": 0.281,
-"pins": "BD"
-},
-{
-"box": "5,7,7,8",
+"box": "3,7,4,9",
 "certifiable": 117,
 "of": 420,
 "share": 0.279,
-"pins": "ABCD"
-},
-{
-"box": "3,11,5,13",
-"certifiable": 279,
-"of": 1008,
-"share": 0.277,
 "pins": "BC"
 },
 {
-"box": "5,12,8,14",
-"certifiable": 510,
-"of": 1848,
+"box": "5,13,7,14",
+"certifiable": 116,
+"of": 420,
 "share": 0.276,
-"pins": "ABCD"
+"pins": "AB"
 },
 {
-"box": "8,8,10,10",
-"certifiable": 277,
-"of": 1008,
-"share": 0.275,
-"pins": "BCD"
+"box": "3,6,4,8",
+"certifiable": 116,
+"of": 420,
+"share": 0.276,
+"pins": "BC"
 },
 {
-"box": "2,10,5,12",
-"certifiable": 508,
+"box": "2,11,5,13",
+"certifiable": 509,
 "of": 1848,
 "share": 0.275,
 "pins": "BC"
+},
+{
+"box": "3,6,4,7",
+"certifiable": 46,
+"of": 168,
+"share": 0.274,
+"pins": "B"
+},
+{
+"box": "4,7,5,8",
+"certifiable": 46,
+"of": 168,
+"share": 0.274,
+"pins": "BCD"
 },
 {
 "box": "4,4,5,6",
@@ -1512,39 +2121,53 @@
 "pins": "B"
 },
 {
-"box": "7,6,8,8",
-"certifiable": 114,
+"box": "9,11,10,13",
+"certifiable": 115,
 "of": 420,
-"share": 0.271,
-"pins": "BD"
+"share": 0.274,
+"pins": ""
 },
 {
-"box": "3,7,6,9",
-"certifiable": 499,
+"box": "6,12,9,14",
+"certifiable": 503,
 "of": 1848,
-"share": 0.27,
+"share": 0.272,
 "pins": "ABCD"
 },
 {
-"box": "6,12,7,14",
-"certifiable": 113,
+"box": "9,9,12,11",
+"certifiable": 502,
+"of": 1848,
+"share": 0.272,
+"pins": "BCD"
+},
+{
+"box": "2,8,4,10",
+"certifiable": 273,
+"of": 1008,
+"share": 0.271,
+"pins": "BC"
+},
+{
+"box": "2,10,4,11",
+"certifiable": 112,
 "of": 420,
-"share": 0.269,
-"pins": "ABD"
+"share": 0.267,
+"pins": ""
 },
 {
-"box": "3,6,4,7",
-"certifiable": 45,
-"of": 168,
-"share": 0.268,
-"pins": "B"
-},
-{
-"box": "2,8,5,10",
+"box": "8,12,11,14",
 "certifiable": 494,
 "of": 1848,
 "share": 0.267,
-"pins": "BCD"
+"pins": "ABC"
+},
+{
+"box": "8,11,10,14",
+"certifiable": 494,
+"of": 1848,
+"share": 0.267,
+"pins": "ABC"
 },
 {
 "box": "15,8,17,10",
@@ -1554,18 +2177,18 @@
 "pins": "ABCD"
 },
 {
+"box": "2,8,4,11",
+"certifiable": 489,
+"of": 1848,
+"share": 0.265,
+"pins": "BC"
+},
+{
 "box": "7,4,9,7",
 "certifiable": 489,
 "of": 1848,
 "share": 0.265,
 "pins": "B"
-},
-{
-"box": "9,8,11,9",
-"certifiable": 111,
-"of": 420,
-"share": 0.264,
-"pins": "BCD"
 },
 {
 "box": "14,13,16,15",
@@ -1575,13 +2198,6 @@
 "pins": "ABCD"
 },
 {
-"box": "9,12,10,13",
-"certifiable": 44,
-"of": 168,
-"share": 0.262,
-"pins": ""
-},
-{
 "box": "16,13,17,14",
 "certifiable": 44,
 "of": 168,
@@ -1589,18 +2205,11 @@
 "pins": "BCD"
 },
 {
-"box": "4,11,6,14",
-"certifiable": 483,
-"of": 1848,
+"box": "2,9,4,11",
+"certifiable": 263,
+"of": 1008,
 "share": 0.261,
-"pins": "ABCD"
-},
-{
-"box": "2,10,4,11",
-"certifiable": 109,
-"of": 420,
-"share": 0.26,
-"pins": ""
+"pins": "B"
 },
 {
 "box": "6,4,8,5",
@@ -1610,25 +2219,18 @@
 "pins": "C"
 },
 {
-"box": "7,11,9,12",
-"certifiable": 109,
-"of": 420,
-"share": 0.26,
-"pins": "BC"
-},
-{
-"box": "3,8,4,10",
-"certifiable": 109,
-"of": 420,
-"share": 0.26,
-"pins": "B"
-},
-{
 "box": "10,8,11,10",
 "certifiable": 109,
 "of": 420,
 "share": 0.26,
 "pins": "BCD"
+},
+{
+"box": "3,5,5,7",
+"certifiable": 262,
+"of": 1008,
+"share": 0.26,
+"pins": "B"
 },
 {
 "box": "14,12,16,14",
@@ -1638,11 +2240,18 @@
 "pins": "ABCD"
 },
 {
-"box": "3,5,5,7",
-"certifiable": 260,
+"box": "3,12,6,14",
+"certifiable": 479,
+"of": 1848,
+"share": 0.259,
+"pins": "ABCD"
+},
+{
+"box": "9,7,11,9",
+"certifiable": 259,
 "of": 1008,
-"share": 0.258,
-"pins": "B"
+"share": 0.257,
+"pins": "BCD"
 },
 {
 "box": "7,5,10,7",
@@ -1650,13 +2259,6 @@
 "of": 1848,
 "share": 0.257,
 "pins": "B"
-},
-{
-"box": "8,11,11,13",
-"certifiable": 475,
-"of": 1848,
-"share": 0.257,
-"pins": "BC"
 },
 {
 "box": "15,12,17,15",
@@ -1680,53 +2282,32 @@
 "pins": "BCD"
 },
 {
-"box": "7,5,9,8",
-"certifiable": 474,
+"box": "9,11,11,14",
+"certifiable": 473,
 "of": 1848,
 "share": 0.256,
-"pins": "BD"
-},
-{
-"box": "4,7,6,8",
-"certifiable": 107,
-"of": 420,
-"share": 0.255,
-"pins": "ABCD"
-},
-{
-"box": "7,8,9,9",
-"certifiable": 107,
-"of": 420,
-"share": 0.255,
-"pins": "BD"
-},
-{
-"box": "9,8,11,10",
-"certifiable": 254,
-"of": 1008,
-"share": 0.252,
-"pins": "BCD"
-},
-{
-"box": "3,4,5,6",
-"certifiable": 253,
-"of": 1008,
-"share": 0.251,
 "pins": "B"
 },
 {
-"box": "6,12,8,14",
-"certifiable": 253,
-"of": 1008,
-"share": 0.251,
-"pins": "ABCD"
+"box": "4,13,6,14",
+"certifiable": 107,
+"of": 420,
+"share": 0.255,
+"pins": "AB"
 },
 {
-"box": "4,12,7,14",
-"certifiable": 463,
+"box": "3,4,5,6",
+"certifiable": 255,
+"of": 1008,
+"share": 0.253,
+"pins": "B"
+},
+{
+"box": "8,6,11,8",
+"certifiable": 468,
 "of": 1848,
-"share": 0.251,
-"pins": "ABCD"
+"share": 0.253,
+"pins": "BCD"
 },
 {
 "box": "15,13,17,16",
@@ -1734,6 +2315,13 @@
 "of": 1848,
 "share": 0.251,
 "pins": "ABCD"
+},
+{
+"box": "9,11,10,12",
+"certifiable": 42,
+"of": 168,
+"share": 0.25,
+"pins": ""
 },
 {
 "box": "4,4,6,5",
@@ -1755,6 +2343,13 @@
 "of": 1848,
 "share": 0.25,
 "pins": "ABCD"
+},
+{
+"box": "3,7,5,8",
+"certifiable": 104,
+"of": 420,
+"share": 0.248,
+"pins": "BCD"
 },
 {
 "box": "15,10,16,12",
@@ -1785,6 +2380,13 @@
 "pins": ""
 },
 {
+"box": "9,7,10,9",
+"certifiable": 103,
+"of": 420,
+"share": 0.245,
+"pins": "B"
+},
+{
 "box": "16,12,17,14",
 "certifiable": 103,
 "of": 420,
@@ -1792,81 +2394,60 @@
 "pins": "BCD"
 },
 {
-"box": "4,12,6,14",
-"certifiable": 247,
+"box": "4,13,5,14",
+"certifiable": 41,
+"of": 168,
+"share": 0.244,
+"pins": "B"
+},
+{
+"box": "9,12,11,14",
+"certifiable": 245,
 "of": 1008,
-"share": 0.245,
-"pins": "ABCD"
+"share": 0.243,
+"pins": "B"
 },
 {
-"box": "5,13,6,14",
-"certifiable": 41,
-"of": 168,
-"share": 0.244,
-"pins": "AB"
+"box": "2,9,4,12",
+"certifiable": 448,
+"of": 1848,
+"share": 0.242,
+"pins": "B"
 },
 {
-"box": "8,8,9,9",
-"certifiable": 41,
-"of": 168,
-"share": 0.244,
+"box": "3,4,5,7",
+"certifiable": 448,
+"of": 1848,
+"share": 0.242,
+"pins": "B"
+},
+{
+"box": "8,6,10,8",
+"certifiable": 243,
+"of": 1008,
+"share": 0.241,
 "pins": "BD"
 },
 {
-"box": "8,10,11,12",
-"certifiable": 450,
-"of": 1848,
-"share": 0.244,
-"pins": "BC"
-},
-{
-"box": "3,6,5,9",
+"box": "9,11,12,13",
 "certifiable": 446,
 "of": 1848,
 "share": 0.241,
 "pins": "BCD"
 },
 {
-"box": "3,11,5,12",
+"box": "8,6,9,8",
 "certifiable": 101,
 "of": 420,
 "share": 0.24,
-"pins": "BC"
+"pins": "BD"
 },
 {
-"box": "3,4,5,7",
+"box": "9,6,11,9",
 "certifiable": 444,
 "of": 1848,
 "share": 0.24,
-"pins": "B"
-},
-{
-"box": "7,6,9,8",
-"certifiable": 241,
-"of": 1008,
-"share": 0.239,
-"pins": "BD"
-},
-{
-"box": "7,6,10,8",
-"certifiable": 442,
-"of": 1848,
-"share": 0.239,
-"pins": "BD"
-},
-{
-"box": "4,8,5,9",
-"certifiable": 40,
-"of": 168,
-"share": 0.238,
 "pins": "BCD"
-},
-{
-"box": "7,8,8,9",
-"certifiable": 40,
-"of": 168,
-"share": 0.238,
-"pins": "BD"
 },
 {
 "box": "14,5,15,6",
@@ -1876,32 +2457,32 @@
 "pins": "ABC"
 },
 {
-"box": "8,11,9,13",
+"box": "3,5,4,7",
 "certifiable": 100,
 "of": 420,
 "share": 0.238,
-"pins": "BC"
-},
-{
-"box": "8,10,10,13",
-"certifiable": 439,
-"of": 1848,
-"share": 0.238,
-"pins": "BC"
-},
-{
-"box": "9,11,11,13",
-"certifiable": 239,
-"of": 1008,
-"share": 0.237,
 "pins": "B"
 },
 {
-"box": "4,6,5,8",
+"box": "8,12,9,14",
+"certifiable": 100,
+"of": 420,
+"share": 0.238,
+"pins": "ABC"
+},
+{
+"box": "2,10,4,12",
+"certifiable": 240,
+"of": 1008,
+"share": 0.238,
+"pins": "B"
+},
+{
+"box": "7,12,8,14",
 "certifiable": 99,
 "of": 420,
 "share": 0.236,
-"pins": "BCD"
+"pins": "ABC"
 },
 {
 "box": "14,8,16,10",
@@ -1911,39 +2492,11 @@
 "pins": "ABCD"
 },
 {
-"box": "8,9,11,11",
-"certifiable": 436,
-"of": 1848,
-"share": 0.236,
-"pins": "BCD"
-},
-{
-"box": "3,5,5,8",
-"certifiable": 435,
-"of": 1848,
-"share": 0.235,
-"pins": "BCD"
-},
-{
 "box": "14,13,17,15",
 "certifiable": 432,
 "of": 1848,
 "share": 0.234,
 "pins": "ABCD"
-},
-{
-"box": "9,11,11,12",
-"certifiable": 98,
-"of": 420,
-"share": 0.233,
-"pins": "B"
-},
-{
-"box": "3,5,4,7",
-"certifiable": 98,
-"of": 420,
-"share": 0.233,
-"pins": "B"
 },
 {
 "box": "6,3,7,5",
@@ -1953,18 +2506,18 @@
 "pins": "C"
 },
 {
+"box": "2,7,5,9",
+"certifiable": 430,
+"of": 1848,
+"share": 0.233,
+"pins": "BCD"
+},
+{
 "box": "3,5,4,6",
 "certifiable": 39,
 "of": 168,
 "share": 0.232,
 "pins": "B"
-},
-{
-"box": "4,11,5,12",
-"certifiable": 39,
-"of": 168,
-"share": 0.232,
-"pins": "BC"
 },
 {
 "box": "5,3,6,4",
@@ -1974,25 +2527,11 @@
 "pins": ""
 },
 {
-"box": "3,6,5,8",
-"certifiable": 234,
-"of": 1008,
-"share": 0.232,
-"pins": "BCD"
-},
-{
-"box": "6,12,9,14",
-"certifiable": 428,
+"box": "9,10,12,12",
+"certifiable": 429,
 "of": 1848,
 "share": 0.232,
-"pins": "ABCD"
-},
-{
-"box": "2,9,4,10",
-"certifiable": 97,
-"of": 420,
-"share": 0.231,
-"pins": "B"
+"pins": "BD"
 },
 {
 "box": "8,4,9,6",
@@ -2002,7 +2541,7 @@
 "pins": ""
 },
 {
-"box": "8,6,11,8",
+"box": "2,6,5,8",
 "certifiable": 425,
 "of": 1848,
 "share": 0.23,
@@ -2023,6 +2562,20 @@
 "pins": "C"
 },
 {
+"box": "7,12,10,14",
+"certifiable": 424,
+"of": 1848,
+"share": 0.229,
+"pins": "ABC"
+},
+{
+"box": "2,10,4,13",
+"certifiable": 424,
+"of": 1848,
+"share": 0.229,
+"pins": "B"
+},
+{
 "box": "15,4,17,6",
 "certifiable": 230,
 "of": 1008,
@@ -2037,7 +2590,7 @@
 "pins": "ABCD"
 },
 {
-"box": "8,9,10,12",
+"box": "2,7,4,10",
 "certifiable": 421,
 "of": 1848,
 "share": 0.228,
@@ -2056,13 +2609,6 @@
 "of": 1848,
 "share": 0.227,
 "pins": "C"
-},
-{
-"box": "8,8,10,9",
-"certifiable": 95,
-"of": 420,
-"share": 0.226,
-"pins": "BD"
 },
 {
 "box": "6,3,8,5",
@@ -2086,39 +2632,11 @@
 "pins": "CD"
 },
 {
-"box": "5,13,7,14",
-"certifiable": 94,
-"of": 420,
-"share": 0.224,
-"pins": "AB"
-},
-{
-"box": "3,11,4,13",
-"certifiable": 94,
-"of": 420,
-"share": 0.224,
-"pins": "B"
-},
-{
-"box": "8,7,10,10",
-"certifiable": 414,
-"of": 1848,
-"share": 0.224,
-"pins": "BCD"
-},
-{
-"box": "8,6,10,9",
-"certifiable": 413,
-"of": 1848,
+"box": "7,12,9,14",
+"certifiable": 225,
+"of": 1008,
 "share": 0.223,
-"pins": "BD"
-},
-{
-"box": "9,9,11,12",
-"certifiable": 412,
-"of": 1848,
-"share": 0.223,
-"pins": "BCD"
+"pins": "ABC"
 },
 {
 "box": "15,9,17,12",
@@ -2126,6 +2644,13 @@
 "of": 1848,
 "share": 0.223,
 "pins": "ABCD"
+},
+{
+"box": "8,12,10,14",
+"certifiable": 224,
+"of": 1008,
+"share": 0.222,
+"pins": "ABC"
 },
 {
 "box": "8,5,10,6",
@@ -2142,32 +2667,18 @@
 "pins": "BCD"
 },
 {
-"box": "7,7,8,9",
-"certifiable": 93,
-"of": 420,
-"share": 0.221,
-"pins": "BD"
-},
-{
-"box": "9,12,11,14",
-"certifiable": 223,
-"of": 1008,
-"share": 0.221,
-"pins": "B"
-},
-{
-"box": "3,12,4,13",
+"box": "3,7,4,8",
 "certifiable": 37,
 "of": 168,
 "share": 0.22,
-"pins": "B"
+"pins": "BC"
 },
 {
-"box": "8,12,11,14",
-"certifiable": 407,
+"box": "3,3,5,6",
+"certifiable": 406,
 "of": 1848,
 "share": 0.22,
-"pins": "BC"
+"pins": "B"
 },
 {
 "box": "15,10,17,13",
@@ -2184,32 +2695,11 @@
 "pins": "BCD"
 },
 {
-"box": "3,3,5,6",
-"certifiable": 404,
-"of": 1848,
-"share": 0.219,
-"pins": "B"
-},
-{
-"box": "9,8,11,11",
+"box": "2,4,5,6",
 "certifiable": 402,
 "of": 1848,
 "share": 0.218,
-"pins": "BCD"
-},
-{
-"box": "2,4,5,6",
-"certifiable": 399,
-"of": 1848,
-"share": 0.216,
 "pins": "B"
-},
-{
-"box": "8,8,10,11",
-"certifiable": 398,
-"of": 1848,
-"share": 0.215,
-"pins": "BCD"
 },
 {
 "box": "14,13,16,16",
@@ -2233,11 +2723,39 @@
 "pins": "B"
 },
 {
+"box": "2,8,4,9",
+"certifiable": 90,
+"of": 420,
+"share": 0.214,
+"pins": "BC"
+},
+{
+"box": "2,12,4,13",
+"certifiable": 90,
+"of": 420,
+"share": 0.214,
+"pins": "B"
+},
+{
+"box": "9,7,11,8",
+"certifiable": 90,
+"of": 420,
+"share": 0.214,
+"pins": "BC"
+},
+{
 "box": "14,11,16,14",
 "certifiable": 396,
 "of": 1848,
 "share": 0.214,
 "pins": "ABCD"
+},
+{
+"box": "3,12,5,14",
+"certifiable": 215,
+"of": 1008,
+"share": 0.213,
+"pins": "BC"
 },
 {
 "box": "15,10,17,12",
@@ -2247,52 +2765,24 @@
 "pins": "ABC"
 },
 {
-"box": "9,10,11,13",
-"certifiable": 394,
-"of": 1848,
-"share": 0.213,
-"pins": "B"
-},
-{
-"box": "3,8,5,9",
+"box": "9,13,11,14",
 "certifiable": 89,
 "of": 420,
 "share": 0.212,
-"pins": "BCD"
+"pins": "B"
 },
 {
-"box": "8,11,10,13",
+"box": "9,6,11,8",
 "certifiable": 214,
 "of": 1008,
 "share": 0.212,
 "pins": "BC"
 },
 {
-"box": "7,7,9,9",
-"certifiable": 213,
-"of": 1008,
-"share": 0.211,
-"pins": "BD"
-},
-{
-"box": "8,9,9,11",
-"certifiable": 88,
-"of": 420,
-"share": 0.21,
-"pins": "C"
-},
-{
-"box": "2,11,5,13",
-"certifiable": 388,
+"box": "8,5,10,8",
+"certifiable": 390,
 "of": 1848,
-"share": 0.21,
-"pins": "BC"
-},
-{
-"box": "8,6,10,8",
-"certifiable": 211,
-"of": 1008,
-"share": 0.209,
+"share": 0.211,
 "pins": "BD"
 },
 {
@@ -2303,20 +2793,6 @@
 "pins": "ABC"
 },
 {
-"box": "3,11,4,12",
-"certifiable": 35,
-"of": 168,
-"share": 0.208,
-"pins": "B"
-},
-{
-"box": "9,8,10,9",
-"certifiable": 35,
-"of": 168,
-"share": 0.208,
-"pins": "B"
-},
-{
 "box": "4,3,7,5",
 "certifiable": 385,
 "of": 1848,
@@ -2324,38 +2800,10 @@
 "pins": "C"
 },
 {
-"box": "8,7,11,9",
-"certifiable": 384,
-"of": 1848,
-"share": 0.208,
-"pins": "BCD"
-},
-{
-"box": "3,6,4,8",
-"certifiable": 87,
-"of": 420,
-"share": 0.207,
-"pins": "B"
-},
-{
-"box": "7,11,9,14",
+"box": "2,5,5,7",
 "certifiable": 383,
 "of": 1848,
 "share": 0.207,
-"pins": "BC"
-},
-{
-"box": "2,9,4,11",
-"certifiable": 208,
-"of": 1008,
-"share": 0.206,
-"pins": "B"
-},
-{
-"box": "2,5,5,7",
-"certifiable": 380,
-"of": 1848,
-"share": 0.206,
 "pins": "B"
 },
 {
@@ -2366,13 +2814,6 @@
 "pins": "C"
 },
 {
-"box": "7,7,10,9",
-"certifiable": 381,
-"of": 1848,
-"share": 0.206,
-"pins": "BD"
-},
-{
 "box": "15,3,17,6",
 "certifiable": 380,
 "of": 1848,
@@ -2380,14 +2821,14 @@
 "pins": "ABC"
 },
 {
-"box": "8,6,10,7",
+"box": "2,11,4,12",
 "certifiable": 86,
 "of": 420,
 "share": 0.205,
 "pins": "B"
 },
 {
-"box": "9,8,10,10",
+"box": "8,6,10,7",
 "certifiable": 86,
 "of": 420,
 "share": 0.205,
@@ -2401,13 +2842,6 @@
 "pins": "B"
 },
 {
-"box": "8,10,10,12",
-"certifiable": 207,
-"of": 1008,
-"share": 0.205,
-"pins": "BC"
-},
-{
 "box": "14,5,16,7",
 "certifiable": 207,
 "of": 1008,
@@ -2415,7 +2849,14 @@
 "pins": "ABC"
 },
 {
-"box": "9,8,12,10",
+"box": "9,12,12,14",
+"certifiable": 379,
+"of": 1848,
+"share": 0.205,
+"pins": "BCD"
+},
+{
+"box": "9,7,12,9",
 "certifiable": 377,
 "of": 1848,
 "share": 0.204,
@@ -2429,17 +2870,10 @@
 "pins": "ABC"
 },
 {
-"box": "9,7,11,10",
-"certifiable": 375,
-"of": 1848,
-"share": 0.203,
-"pins": "BCD"
-},
-{
-"box": "9,11,11,14",
-"certifiable": 375,
-"of": 1848,
-"share": 0.203,
+"box": "2,6,4,7",
+"certifiable": 85,
+"of": 420,
+"share": 0.202,
 "pins": "B"
 },
 {
@@ -2448,27 +2882,6 @@
 "of": 420,
 "share": 0.202,
 "pins": "BCD"
-},
-{
-"box": "9,6,11,9",
-"certifiable": 374,
-"of": 1848,
-"share": 0.202,
-"pins": "BCD"
-},
-{
-"box": "2,10,4,12",
-"certifiable": 203,
-"of": 1008,
-"share": 0.201,
-"pins": "B"
-},
-{
-"box": "3,12,6,14",
-"certifiable": 371,
-"of": 1848,
-"share": 0.201,
-"pins": "ABCD"
 },
 {
 "box": "8,5,11,7",
@@ -2492,16 +2905,16 @@
 "pins": "ABC"
 },
 {
-"box": "2,6,4,7",
+"box": "10,10,11,12",
 "certifiable": 84,
 "of": 420,
 "share": 0.2,
 "pins": "B"
 },
 {
-"box": "10,10,11,12",
-"certifiable": 84,
-"of": 420,
+"box": "2,11,4,13",
+"certifiable": 202,
+"of": 1008,
 "share": 0.2,
 "pins": "B"
 },
@@ -2511,13 +2924,6 @@
 "of": 1008,
 "share": 0.2,
 "pins": "C"
-},
-{
-"box": "9,7,11,9",
-"certifiable": 202,
-"of": 1008,
-"share": 0.2,
-"pins": "BCD"
 },
 {
 "box": "14,8,16,11",
@@ -2534,18 +2940,18 @@
 "pins": ""
 },
 {
+"box": "8,7,10,8",
+"certifiable": 83,
+"of": 420,
+"share": 0.198,
+"pins": "BD"
+},
+{
 "box": "14,6,16,7",
 "certifiable": 83,
 "of": 420,
 "share": 0.198,
 "pins": "ABC"
-},
-{
-"box": "8,6,9,8",
-"certifiable": 83,
-"of": 420,
-"share": 0.198,
-"pins": "BD"
 },
 {
 "box": "10,11,11,13",
@@ -2569,32 +2975,25 @@
 "pins": ""
 },
 {
+"box": "8,7,9,8",
+"certifiable": 33,
+"of": 168,
+"share": 0.196,
+"pins": "BD"
+},
+{
+"box": "3,3,6,5",
+"certifiable": 362,
+"of": 1848,
+"share": 0.196,
+"pins": "BC"
+},
+{
 "box": "5,3,7,4",
 "certifiable": 82,
 "of": 420,
 "share": 0.195,
 "pins": ""
-},
-{
-"box": "3,3,6,5",
-"certifiable": 361,
-"of": 1848,
-"share": 0.195,
-"pins": "BC"
-},
-{
-"box": "9,10,11,12",
-"certifiable": 196,
-"of": 1008,
-"share": 0.194,
-"pins": "B"
-},
-{
-"box": "9,11,12,13",
-"certifiable": 358,
-"of": 1848,
-"share": 0.194,
-"pins": "BCD"
 },
 {
 "box": "3,4,4,6",
@@ -2604,32 +3003,39 @@
 "pins": "B"
 },
 {
-"box": "4,12,5,14",
+"box": "9,6,10,8",
 "certifiable": 81,
 "of": 420,
 "share": 0.193,
-"pins": "C"
+"pins": "B"
 },
 {
-"box": "8,10,9,12",
+"box": "9,12,10,14",
 "certifiable": 81,
 "of": 420,
 "share": 0.193,
-"pins": "BC"
+"pins": "B"
 },
 {
-"box": "9,9,11,11",
-"certifiable": 195,
-"of": 1008,
-"share": 0.193,
+"box": "5,12,7,15",
+"certifiable": 355,
+"of": 1848,
+"share": 0.192,
+"pins": "ABCD"
+},
+{
+"box": "9,5,11,8",
+"certifiable": 355,
+"of": 1848,
+"share": 0.192,
 "pins": "BCD"
 },
 {
-"box": "8,9,10,11",
-"certifiable": 194,
-"of": 1008,
+"box": "9,12,11,15",
+"certifiable": 354,
+"of": 1848,
 "share": 0.192,
-"pins": "BC"
+"pins": "B"
 },
 {
 "box": "8,6,9,7",
@@ -2646,46 +3052,11 @@
 "pins": ""
 },
 {
-"box": "9,7,11,8",
-"certifiable": 80,
-"of": 420,
-"share": 0.19,
-"pins": "BC"
-},
-{
-"box": "3,7,5,9",
-"certifiable": 192,
-"of": 1008,
-"share": 0.19,
-"pins": "BCD"
-},
-{
-"box": "9,6,11,8",
-"certifiable": 192,
-"of": 1008,
-"share": 0.19,
-"pins": "BC"
-},
-{
 "box": "14,5,17,7",
 "certifiable": 351,
 "of": 1848,
 "share": 0.19,
 "pins": "ABC"
-},
-{
-"box": "8,5,10,8",
-"certifiable": 352,
-"of": 1848,
-"share": 0.19,
-"pins": "BD"
-},
-{
-"box": "2,8,4,10",
-"certifiable": 191,
-"of": 1008,
-"share": 0.189,
-"pins": "B"
 },
 {
 "box": "2,5,4,6",
@@ -2702,27 +3073,6 @@
 "pins": "BC"
 },
 {
-"box": "9,13,11,14",
-"certifiable": 79,
-"of": 420,
-"share": 0.188,
-"pins": "B"
-},
-{
-"box": "4,7,5,9",
-"certifiable": 79,
-"of": 420,
-"share": 0.188,
-"pins": "BCD"
-},
-{
-"box": "7,12,8,14",
-"certifiable": 79,
-"of": 420,
-"share": 0.188,
-"pins": "BC"
-},
-{
 "box": "10,7,11,9",
 "certifiable": 79,
 "of": 420,
@@ -2730,18 +3080,18 @@
 "pins": "BCD"
 },
 {
-"box": "2,10,4,13",
-"certifiable": 347,
-"of": 1848,
-"share": 0.188,
-"pins": "B"
-},
-{
 "box": "10,8,12,10",
 "certifiable": 188,
 "of": 1008,
 "share": 0.187,
 "pins": "BCD"
+},
+{
+"box": "2,6,4,9",
+"certifiable": 346,
+"of": 1848,
+"share": 0.187,
+"pins": "BC"
 },
 {
 "box": "14,3,16,6",
@@ -2772,13 +3122,6 @@
 "pins": "BCD"
 },
 {
-"box": "2,6,5,8",
-"certifiable": 344,
-"of": 1848,
-"share": 0.186,
-"pins": "BCD"
-},
-{
 "box": "14,9,16,12",
 "certifiable": 343,
 "of": 1848,
@@ -2800,25 +3143,11 @@
 "pins": "BCD"
 },
 {
-"box": "2,8,4,11",
-"certifiable": 342,
-"of": 1848,
-"share": 0.185,
-"pins": "B"
-},
-{
 "box": "8,3,10,6",
 "certifiable": 342,
 "of": 1848,
 "share": 0.185,
 "pins": ""
-},
-{
-"box": "9,12,12,14",
-"certifiable": 340,
-"of": 1848,
-"share": 0.184,
-"pins": "BCD"
 },
 {
 "box": "8,5,9,7",
@@ -2835,11 +3164,11 @@
 "pins": "BCD"
 },
 {
-"box": "7,12,10,14",
-"certifiable": 339,
+"box": "4,12,6,15",
+"certifiable": 336,
 "of": 1848,
-"share": 0.183,
-"pins": "BC"
+"share": 0.182,
+"pins": "ABCD"
 },
 {
 "box": "15,12,17,13",
@@ -2849,7 +3178,7 @@
 "pins": "ABC"
 },
 {
-"box": "7,12,9,14",
+"box": "2,6,4,8",
 "certifiable": 181,
 "of": 1008,
 "share": 0.18,
@@ -2868,6 +3197,13 @@
 "of": 1848,
 "share": 0.18,
 "pins": "ABC"
+},
+{
+"box": "9,7,10,8",
+"certifiable": 30,
+"of": 168,
+"share": 0.179,
+"pins": "B"
 },
 {
 "box": "15,8,16,9",
@@ -2898,25 +3234,11 @@
 "pins": "ABC"
 },
 {
-"box": "2,9,4,12",
-"certifiable": 331,
-"of": 1848,
-"share": 0.179,
-"pins": "B"
-},
-{
 "box": "8,4,10,7",
 "certifiable": 331,
 "of": 1848,
 "share": 0.179,
 "pins": "B"
-},
-{
-"box": "9,5,11,8",
-"certifiable": 331,
-"of": 1848,
-"share": 0.179,
-"pins": "BCD"
 },
 {
 "box": "14,10,16,13",
@@ -2926,9 +3248,9 @@
 "pins": "ABC"
 },
 {
-"box": "8,12,9,14",
-"certifiable": 74,
-"of": 420,
+"box": "2,12,5,14",
+"certifiable": 326,
+"of": 1848,
 "share": 0.176,
 "pins": "BC"
 },
@@ -2938,27 +3260,6 @@
 "of": 1848,
 "share": 0.175,
 "pins": "BCD"
-},
-{
-"box": "2,12,4,13",
-"certifiable": 73,
-"of": 420,
-"share": 0.174,
-"pins": "B"
-},
-{
-"box": "4,13,6,14",
-"certifiable": 73,
-"of": 420,
-"share": 0.174,
-"pins": "AB"
-},
-{
-"box": "8,7,9,9",
-"certifiable": 73,
-"of": 420,
-"share": 0.174,
-"pins": "BD"
 },
 {
 "box": "14,4,15,6",
@@ -2975,25 +3276,18 @@
 "pins": "C"
 },
 {
+"box": "2,7,4,9",
+"certifiable": 174,
+"of": 1008,
+"share": 0.173,
+"pins": "BC"
+},
+{
 "box": "14,10,16,12",
 "certifiable": 174,
 "of": 1008,
 "share": 0.173,
 "pins": "ABC"
-},
-{
-"box": "9,12,11,15",
-"certifiable": 320,
-"of": 1848,
-"share": 0.173,
-"pins": "B"
-},
-{
-"box": "2,7,4,10",
-"certifiable": 317,
-"of": 1848,
-"share": 0.172,
-"pins": "B"
 },
 {
 "box": "7,4,9,5",
@@ -3006,13 +3300,6 @@
 "box": "10,6,11,8",
 "certifiable": 72,
 "of": 420,
-"share": 0.171,
-"pins": "BC"
-},
-{
-"box": "3,11,5,14",
-"certifiable": 316,
-"of": 1848,
 "share": 0.171,
 "pins": "BC"
 },
@@ -3031,46 +3318,25 @@
 "pins": "ABC"
 },
 {
-"box": "7,7,9,8",
+"box": "6,13,8,14",
 "certifiable": 71,
 "of": 420,
 "share": 0.169,
-"pins": "BD"
+"pins": "AB"
 },
 {
-"box": "8,11,10,12",
-"certifiable": 71,
-"of": 420,
-"share": 0.169,
-"pins": "BC"
-},
-{
-"box": "9,11,10,13",
-"certifiable": 71,
-"of": 420,
-"share": 0.169,
-"pins": ""
-},
-{
-"box": "8,7,10,9",
+"box": "2,5,4,7",
 "certifiable": 170,
 "of": 1008,
 "share": 0.169,
-"pins": "BD"
+"pins": "B"
 },
 {
-"box": "8,12,10,14",
-"certifiable": 169,
-"of": 1008,
-"share": 0.168,
-"pins": "BC"
-},
-{
-"box": "9,7,12,9",
-"certifiable": 311,
+"box": "1,8,4,10",
+"certifiable": 313,
 "of": 1848,
-"share": 0.168,
-"pins": "BCD"
+"share": 0.169,
+"pins": "BC"
 },
 {
 "box": "9,6,10,7",
@@ -3080,13 +3346,6 @@
 "pins": "B"
 },
 {
-"box": "3,7,5,8",
-"certifiable": 70,
-"of": 420,
-"share": 0.167,
-"pins": "BCD"
-},
-{
 "box": "11,8,12,10",
 "certifiable": 70,
 "of": 420,
@@ -3094,18 +3353,11 @@
 "pins": "BCD"
 },
 {
-"box": "2,5,4,7",
-"certifiable": 167,
-"of": 1008,
-"share": 0.166,
+"box": "3,4,5,5",
+"certifiable": 69,
+"of": 420,
+"share": 0.164,
 "pins": "B"
-},
-{
-"box": "5,12,7,15",
-"certifiable": 304,
-"of": 1848,
-"share": 0.165,
-"pins": "ABCD"
 },
 {
 "box": "14,12,16,13",
@@ -3113,6 +3365,13 @@
 "of": 420,
 "share": 0.164,
 "pins": "ABC"
+},
+{
+"box": "2,5,4,8",
+"certifiable": 302,
+"of": 1848,
+"share": 0.163,
+"pins": "BC"
 },
 {
 "box": "9,3,11,6",
@@ -3129,13 +3388,6 @@
 "pins": "ABC"
 },
 {
-"box": "3,4,5,5",
-"certifiable": 68,
-"of": 420,
-"share": 0.162,
-"pins": "B"
-},
-{
 "box": "10,11,12,12",
 "certifiable": 68,
 "of": 420,
@@ -3148,13 +3400,6 @@
 "of": 420,
 "share": 0.162,
 "pins": "ABCD"
-},
-{
-"box": "3,7,4,9",
-"certifiable": 68,
-"of": 420,
-"share": 0.162,
-"pins": "B"
 },
 {
 "box": "14,5,15,7",
@@ -3171,6 +3416,20 @@
 "pins": "BCD"
 },
 {
+"box": "9,6,12,8",
+"certifiable": 299,
+"of": 1848,
+"share": 0.162,
+"pins": "BC"
+},
+{
+"box": "2,6,3,7",
+"certifiable": 27,
+"of": 168,
+"share": 0.161,
+"pins": "B"
+},
+{
 "box": "6,3,7,4",
 "certifiable": 27,
 "of": 168,
@@ -3185,18 +3444,11 @@
 "pins": ""
 },
 {
-"box": "7,7,8,8",
+"box": "8,13,9,14",
 "certifiable": 27,
 "of": 168,
 "share": 0.161,
-"pins": "BD"
-},
-{
-"box": "8,11,9,12",
-"certifiable": 27,
-"of": 168,
-"share": 0.161,
-"pins": "BC"
+"pins": ""
 },
 {
 "box": "10,7,11,8",
@@ -3220,13 +3472,6 @@
 "pins": "BCD"
 },
 {
-"box": "9,6,10,8",
-"certifiable": 67,
-"of": 420,
-"share": 0.16,
-"pins": "B"
-},
-{
 "box": "15,11,16,13",
 "certifiable": 67,
 "of": 420,
@@ -3234,8 +3479,22 @@
 "pins": "ABC"
 },
 {
+"box": "1,9,4,11",
+"certifiable": 296,
+"of": 1848,
+"share": 0.16,
+"pins": "B"
+},
+{
 "box": "15,12,18,14",
 "certifiable": 296,
+"of": 1848,
+"share": 0.16,
+"pins": "ABCD"
+},
+{
+"box": "6,12,8,15",
+"certifiable": 295,
 "of": 1848,
 "share": 0.16,
 "pins": "ABCD"
@@ -3255,6 +3514,20 @@
 "pins": "B"
 },
 {
+"box": "2,7,4,8",
+"certifiable": 66,
+"of": 420,
+"share": 0.157,
+"pins": "BC"
+},
+{
+"box": "3,13,5,14",
+"certifiable": 66,
+"of": 420,
+"share": 0.157,
+"pins": "B"
+},
+{
 "box": "9,3,11,4",
 "certifiable": 66,
 "of": 420,
@@ -3269,25 +3542,11 @@
 "pins": "ABCD"
 },
 {
-"box": "9,12,10,14",
-"certifiable": 66,
-"of": 420,
-"share": 0.157,
-"pins": "B"
-},
-{
 "box": "15,7,16,9",
 "certifiable": 66,
 "of": 420,
 "share": 0.157,
 "pins": "ABCD"
-},
-{
-"box": "9,9,12,11",
-"certifiable": 290,
-"of": 1848,
-"share": 0.157,
-"pins": "BCD"
 },
 {
 "box": "10,8,12,11",
@@ -3304,17 +3563,10 @@
 "pins": "BCD"
 },
 {
-"box": "2,7,5,9",
+"box": "2,4,4,7",
 "certifiable": 289,
 "of": 1848,
 "share": 0.156,
-"pins": "BCD"
-},
-{
-"box": "2,6,3,7",
-"certifiable": 26,
-"of": 168,
-"share": 0.155,
 "pins": "B"
 },
 {
@@ -3325,11 +3577,25 @@
 "pins": ""
 },
 {
+"box": "9,13,10,14",
+"certifiable": 26,
+"of": 168,
+"share": 0.155,
+"pins": "B"
+},
+{
 "box": "11,13,12,14",
 "certifiable": 26,
 "of": 168,
 "share": 0.155,
 "pins": "BC"
+},
+{
+"box": "8,13,10,14",
+"certifiable": 65,
+"of": 420,
+"share": 0.155,
+"pins": "B"
 },
 {
 "box": "10,11,12,13",
@@ -3339,32 +3605,11 @@
 "pins": "BCD"
 },
 {
-"box": "2,4,4,7",
-"certifiable": 286,
-"of": 1848,
-"share": 0.155,
-"pins": "B"
-},
-{
 "box": "14,6,16,9",
 "certifiable": 287,
 "of": 1848,
 "share": 0.155,
 "pins": "ABCD"
-},
-{
-"box": "3,12,5,14",
-"certifiable": 154,
-"of": 1008,
-"share": 0.153,
-"pins": "BC"
-},
-{
-"box": "9,10,12,12",
-"certifiable": 282,
-"of": 1848,
-"share": 0.153,
-"pins": "BD"
 },
 {
 "box": "14,6,17,8",
@@ -3374,45 +3619,17 @@
 "pins": "ABC"
 },
 {
-"box": "2,11,4,12",
-"certifiable": 64,
-"of": 420,
-"share": 0.152,
-"pins": "B"
-},
-{
-"box": "8,11,10,14",
-"certifiable": 280,
-"of": 1848,
-"share": 0.152,
-"pins": "BC"
-},
-{
-"box": "8,10,10,11",
+"box": "3,12,4,14",
 "certifiable": 63,
 "of": 420,
 "share": 0.15,
-"pins": "C"
+"pins": "B"
 },
 {
 "box": "10,13,11,15",
 "certifiable": 63,
 "of": 420,
 "share": 0.15,
-"pins": "B"
-},
-{
-"box": "3,7,4,8",
-"certifiable": 25,
-"of": 168,
-"share": 0.149,
-"pins": "B"
-},
-{
-"box": "3,8,4,9",
-"certifiable": 25,
-"of": 168,
-"share": 0.149,
 "pins": "B"
 },
 {
@@ -3423,18 +3640,18 @@
 "pins": "B"
 },
 {
+"box": "9,13,11,15",
+"certifiable": 150,
+"of": 1008,
+"share": 0.149,
+"pins": "B"
+},
+{
 "box": "15,11,17,13",
 "certifiable": 150,
 "of": 1008,
 "share": 0.149,
 "pins": "ABC"
-},
-{
-"box": "9,6,12,8",
-"certifiable": 275,
-"of": 1848,
-"share": 0.149,
-"pins": "BC"
 },
 {
 "box": "14,4,16,5",
@@ -3451,20 +3668,6 @@
 "pins": "CD"
 },
 {
-"box": "2,11,4,13",
-"certifiable": 149,
-"of": 1008,
-"share": 0.148,
-"pins": "B"
-},
-{
-"box": "2,6,4,8",
-"certifiable": 148,
-"of": 1008,
-"share": 0.147,
-"pins": "B"
-},
-{
 "box": "10,7,12,9",
 "certifiable": 148,
 "of": 1008,
@@ -3479,11 +3682,11 @@
 "pins": ""
 },
 {
-"box": "8,7,10,8",
+"box": "7,13,9,14",
 "certifiable": 61,
 "of": 420,
 "share": 0.145,
-"pins": "BD"
+"pins": ""
 },
 {
 "box": "15,4,17,5",
@@ -3528,6 +3731,27 @@
 "pins": "B"
 },
 {
+"box": "8,12,10,15",
+"certifiable": 266,
+"of": 1848,
+"share": 0.144,
+"pins": "ABC"
+},
+{
+"box": "6,13,7,14",
+"certifiable": 24,
+"of": 168,
+"share": 0.143,
+"pins": "AB"
+},
+{
+"box": "7,13,8,14",
+"certifiable": 24,
+"of": 168,
+"share": 0.143,
+"pins": ""
+},
+{
 "box": "10,14,11,15",
 "certifiable": 24,
 "of": 168,
@@ -3540,13 +3764,6 @@
 "of": 168,
 "share": 0.143,
 "pins": "C"
-},
-{
-"box": "9,7,10,9",
-"certifiable": 60,
-"of": 420,
-"share": 0.143,
-"pins": "B"
 },
 {
 "box": "9,4,12,6",
@@ -3563,10 +3780,17 @@
 "pins": "ABCD"
 },
 {
-"box": "2,5,4,8",
-"certifiable": 263,
+"box": "1,10,4,12",
+"certifiable": 262,
 "of": 1848,
 "share": 0.142,
+"pins": "B"
+},
+{
+"box": "3,3,5,5",
+"certifiable": 142,
+"of": 1008,
+"share": 0.141,
 "pins": "B"
 },
 {
@@ -3577,32 +3801,11 @@
 "pins": "ABCD"
 },
 {
-"box": "2,6,4,9",
-"certifiable": 260,
-"of": 1848,
-"share": 0.141,
-"pins": "B"
-},
-{
 "box": "9,4,11,5",
 "certifiable": 59,
 "of": 420,
 "share": 0.14,
 "pins": "CD"
-},
-{
-"box": "9,10,11,11",
-"certifiable": 59,
-"of": 420,
-"share": 0.14,
-"pins": "B"
-},
-{
-"box": "3,3,5,5",
-"certifiable": 141,
-"of": 1008,
-"share": 0.14,
-"pins": "B"
 },
 {
 "box": "8,3,11,5",
@@ -3612,11 +3815,11 @@
 "pins": "CD"
 },
 {
-"box": "2,12,5,14",
-"certifiable": 256,
+"box": "2,11,4,14",
+"certifiable": 259,
 "of": 1848,
-"share": 0.139,
-"pins": "BC"
+"share": 0.14,
+"pins": "B"
 },
 {
 "box": "10,7,12,10",
@@ -3640,20 +3843,6 @@
 "pins": "BCD"
 },
 {
-"box": "8,10,9,11",
-"certifiable": 23,
-"of": 168,
-"share": 0.137,
-"pins": "C"
-},
-{
-"box": "9,11,10,12",
-"certifiable": 23,
-"of": 168,
-"share": 0.137,
-"pins": ""
-},
-{
 "box": "10,6,11,7",
 "certifiable": 23,
 "of": 168,
@@ -3673,13 +3862,6 @@
 "of": 1848,
 "share": 0.137,
 "pins": "C"
-},
-{
-"box": "6,12,8,15",
-"certifiable": 253,
-"of": 1848,
-"share": 0.137,
-"pins": "ABCD"
 },
 {
 "box": "10,10,12,13",
@@ -3703,6 +3885,13 @@
 "pins": "BCD"
 },
 {
+"box": "8,13,11,15",
+"certifiable": 251,
+"of": 1848,
+"share": 0.136,
+"pins": "B"
+},
+{
 "box": "14,11,17,13",
 "certifiable": 252,
 "of": 1848,
@@ -3724,11 +3913,11 @@
 "pins": "ABCD"
 },
 {
-"box": "4,12,6,15",
-"certifiable": 247,
+"box": "2,3,5,5",
+"certifiable": 248,
 "of": 1848,
 "share": 0.134,
-"pins": "ABCD"
+"pins": "B"
 },
 {
 "box": "6,2,8,5",
@@ -3738,74 +3927,11 @@
 "pins": "C"
 },
 {
-"box": "9,10,10,12",
-"certifiable": 56,
-"of": 420,
-"share": 0.133,
-"pins": ""
-},
-{
-"box": "9,13,11,15",
-"certifiable": 134,
-"of": 1008,
-"share": 0.133,
-"pins": "B"
-},
-{
-"box": "2,3,5,5",
-"certifiable": 246,
-"of": 1848,
-"share": 0.133,
-"pins": "B"
-},
-{
 "box": "9,3,11,5",
 "certifiable": 133,
 "of": 1008,
 "share": 0.132,
 "pins": "CD"
-},
-{
-"box": "4,7,5,8",
-"certifiable": 22,
-"of": 168,
-"share": 0.131,
-"pins": "BCD"
-},
-{
-"box": "4,13,5,14",
-"certifiable": 22,
-"of": 168,
-"share": 0.131,
-"pins": ""
-},
-{
-"box": "8,7,9,8",
-"certifiable": 22,
-"of": 168,
-"share": 0.131,
-"pins": "BD"
-},
-{
-"box": "9,7,10,8",
-"certifiable": 22,
-"of": 168,
-"share": 0.131,
-"pins": "B"
-},
-{
-"box": "2,8,4,9",
-"certifiable": 55,
-"of": 420,
-"share": 0.131,
-"pins": "B"
-},
-{
-"box": "6,13,8,14",
-"certifiable": 55,
-"of": 420,
-"share": 0.131,
-"pins": "AB"
 },
 {
 "box": "10,7,12,8",
@@ -3850,18 +3976,18 @@
 "pins": "ABC"
 },
 {
-"box": "1,9,4,11",
-"certifiable": 237,
-"of": 1848,
-"share": 0.128,
-"pins": "B"
-},
-{
 "box": "14,7,17,9",
 "certifiable": 235,
 "of": 1848,
 "share": 0.127,
 "pins": "ABCD"
+},
+{
+"box": "5,13,6,15",
+"certifiable": 53,
+"of": 420,
+"share": 0.126,
+"pins": "AB"
 },
 {
 "box": "9,4,10,6",
@@ -3883,13 +4009,6 @@
 "of": 168,
 "share": 0.125,
 "pins": "B"
-},
-{
-"box": "6,13,7,14",
-"certifiable": 21,
-"of": 168,
-"share": 0.125,
-"pins": "AB"
 },
 {
 "box": "8,4,9,5",
@@ -3920,6 +4039,13 @@
 "pins": ""
 },
 {
+"box": "2,5,3,7",
+"certifiable": 52,
+"of": 420,
+"share": 0.124,
+"pins": "B"
+},
+{
 "box": "15,4,18,6",
 "certifiable": 230,
 "of": 1848,
@@ -3941,11 +4067,11 @@
 "pins": "ABC"
 },
 {
-"box": "2,7,4,8",
-"certifiable": 51,
-"of": 420,
-"share": 0.121,
-"pins": "B"
+"box": "7,12,9,15",
+"certifiable": 225,
+"of": 1848,
+"share": 0.122,
+"pins": "ABC"
 },
 {
 "box": "11,13,12,15",
@@ -3955,18 +4081,11 @@
 "pins": "BC"
 },
 {
-"box": "1,8,4,10",
-"certifiable": 223,
+"box": "9,13,12,15",
+"certifiable": 222,
 "of": 1848,
-"share": 0.121,
-"pins": "B"
-},
-{
-"box": "1,10,4,12",
-"certifiable": 223,
-"of": 1848,
-"share": 0.121,
-"pins": "B"
+"share": 0.12,
+"pins": "BC"
 },
 {
 "box": "16,12,19,14",
@@ -3983,13 +4102,6 @@
 "pins": ""
 },
 {
-"box": "9,13,10,14",
-"certifiable": 20,
-"of": 168,
-"share": 0.119,
-"pins": "B"
-},
-{
 "box": "16,8,17,9",
 "certifiable": 20,
 "of": 168,
@@ -4002,13 +4114,6 @@
 "of": 420,
 "share": 0.119,
 "pins": ""
-},
-{
-"box": "9,9,10,11",
-"certifiable": 50,
-"of": 420,
-"share": 0.119,
-"pins": "B"
 },
 {
 "box": "16,11,17,13",
@@ -4032,6 +4137,20 @@
 "pins": "C"
 },
 {
+"box": "2,12,4,14",
+"certifiable": 119,
+"of": 1008,
+"share": 0.118,
+"pins": "B"
+},
+{
+"box": "1,11,4,13",
+"certifiable": 218,
+"of": 1848,
+"share": 0.118,
+"pins": "B"
+},
+{
 "box": "10,13,12,14",
 "certifiable": 49,
 "of": 420,
@@ -4053,25 +4172,11 @@
 "pins": ""
 },
 {
-"box": "2,5,3,7",
-"certifiable": 49,
-"of": 420,
-"share": 0.117,
-"pins": "B"
-},
-{
 "box": "5,2,6,4",
 "certifiable": 49,
 "of": 420,
 "share": 0.117,
 "pins": ""
-},
-{
-"box": "2,7,4,9",
-"certifiable": 118,
-"of": 1008,
-"share": 0.117,
-"pins": "B"
 },
 {
 "box": "9,3,12,5",
@@ -4086,6 +4191,27 @@
 "of": 1848,
 "share": 0.116,
 "pins": "ABC"
+},
+{
+"box": "3,12,5,15",
+"certifiable": 215,
+"of": 1848,
+"share": 0.116,
+"pins": "BC"
+},
+{
+"box": "9,13,11,16",
+"certifiable": 215,
+"of": 1848,
+"share": 0.116,
+"pins": "BD"
+},
+{
+"box": "5,13,7,15",
+"certifiable": 116,
+"of": 1008,
+"share": 0.115,
+"pins": "AB"
 },
 {
 "box": "2,8,3,10",
@@ -4179,6 +4305,13 @@
 "pins": "BC"
 },
 {
+"box": "1,6,4,8",
+"certifiable": 207,
+"of": 1848,
+"share": 0.112,
+"pins": "BC"
+},
+{
 "box": "13,5,16,7",
 "certifiable": 207,
 "of": 1848,
@@ -4215,9 +4348,9 @@
 },
 {
 "box": "1,5,4,7",
-"certifiable": 201,
+"certifiable": 204,
 "of": 1848,
-"share": 0.109,
+"share": 0.11,
 "pins": "B"
 },
 {
@@ -4228,14 +4361,7 @@
 "pins": "ABCD"
 },
 {
-"box": "8,12,10,15",
-"certifiable": 201,
-"of": 1848,
-"share": 0.109,
-"pins": "BC"
-},
-{
-"box": "9,13,12,15",
+"box": "1,7,4,9",
 "certifiable": 199,
 "of": 1848,
 "share": 0.108,
@@ -4277,6 +4403,20 @@
 "pins": "BCD"
 },
 {
+"box": "4,13,6,15",
+"certifiable": 107,
+"of": 1008,
+"share": 0.106,
+"pins": "AB"
+},
+{
+"box": "9,14,11,15",
+"certifiable": 44,
+"of": 420,
+"share": 0.105,
+"pins": "B"
+},
+{
 "box": "16,13,18,14",
 "certifiable": 44,
 "of": 420,
@@ -4305,25 +4445,18 @@
 "pins": "C"
 },
 {
-"box": "9,13,11,16",
+"box": "4,13,7,15",
 "certifiable": 193,
 "of": 1848,
 "share": 0.104,
-"pins": "BD"
+"pins": "AB"
 },
 {
-"box": "8,13,11,15",
-"certifiable": 190,
+"box": "5,13,8,15",
+"certifiable": 192,
 "of": 1848,
-"share": 0.103,
-"pins": "B"
-},
-{
-"box": "3,13,5,14",
-"certifiable": 43,
-"of": 420,
-"share": 0.102,
-"pins": "B"
+"share": 0.104,
+"pins": "AB"
 },
 {
 "box": "2,4,3,6",
@@ -4361,13 +4494,6 @@
 "pins": ""
 },
 {
-"box": "7,13,8,14",
-"certifiable": 17,
-"of": 168,
-"share": 0.101,
-"pins": ""
-},
-{
 "box": "8,3,10,5",
 "certifiable": 102,
 "of": 1008,
@@ -4396,7 +4522,7 @@
 "pins": ""
 },
 {
-"box": "3,12,4,14",
+"box": "2,6,3,8",
 "certifiable": 42,
 "of": 420,
 "share": 0.1,
@@ -4417,39 +4543,11 @@
 "pins": "B"
 },
 {
-"box": "7,13,9,14",
-"certifiable": 41,
-"of": 420,
-"share": 0.098,
-"pins": ""
-},
-{
-"box": "8,13,10,14",
+"box": "4,13,5,15",
 "certifiable": 41,
 "of": 420,
 "share": 0.098,
 "pins": "B"
-},
-{
-"box": "2,6,3,8",
-"certifiable": 41,
-"of": 420,
-"share": 0.098,
-"pins": "B"
-},
-{
-"box": "5,13,6,15",
-"certifiable": 41,
-"of": 420,
-"share": 0.098,
-"pins": "AB"
-},
-{
-"box": "7,12,9,15",
-"certifiable": 181,
-"of": 1848,
-"share": 0.098,
-"pins": "BC"
 },
 {
 "box": "3,2,6,4",
@@ -4536,18 +4634,18 @@
 "pins": ""
 },
 {
+"box": "9,13,10,15",
+"certifiable": 40,
+"of": 420,
+"share": 0.095,
+"pins": "B"
+},
+{
 "box": "16,7,17,9",
 "certifiable": 40,
 "of": 420,
 "share": 0.095,
 "pins": "BCD"
-},
-{
-"box": "2,11,4,14",
-"certifiable": 176,
-"of": 1848,
-"share": 0.095,
-"pins": "B"
 },
 {
 "box": "10,3,12,6",
@@ -4578,25 +4676,11 @@
 "pins": "B"
 },
 {
-"box": "5,13,7,15",
-"certifiable": 94,
-"of": 1008,
-"share": 0.093,
-"pins": "AB"
-},
-{
 "box": "6,2,8,4",
 "certifiable": 94,
 "of": 1008,
 "share": 0.093,
 "pins": ""
-},
-{
-"box": "1,6,4,8",
-"certifiable": 172,
-"of": 1848,
-"share": 0.093,
-"pins": "B"
 },
 {
 "box": "11,8,14,10",
@@ -4620,13 +4704,6 @@
 "pins": "C"
 },
 {
-"box": "2,12,4,14",
-"certifiable": 92,
-"of": 1008,
-"share": 0.091,
-"pins": "B"
-},
-{
 "box": "16,8,18,10",
 "certifiable": 92,
 "of": 1008,
@@ -4646,20 +4723,6 @@
 "of": 1848,
 "share": 0.09,
 "pins": ""
-},
-{
-"box": "8,13,9,14",
-"certifiable": 15,
-"of": 168,
-"share": 0.089,
-"pins": ""
-},
-{
-"box": "1,11,4,13",
-"certifiable": 165,
-"of": 1848,
-"share": 0.089,
-"pins": "B"
 },
 {
 "box": "12,13,15,15",
@@ -4704,6 +4767,13 @@
 "pins": "ABCD"
 },
 {
+"box": "7,13,10,15",
+"certifiable": 160,
+"of": 1848,
+"share": 0.087,
+"pins": "B"
+},
+{
 "box": "16,12,18,15",
 "certifiable": 160,
 "of": 1848,
@@ -4711,7 +4781,7 @@
 "pins": "BCD"
 },
 {
-"box": "9,14,11,15",
+"box": "2,13,4,14",
 "certifiable": 36,
 "of": 420,
 "share": 0.086,
@@ -4725,6 +4795,13 @@
 "pins": "ABC"
 },
 {
+"box": "8,13,10,15",
+"certifiable": 87,
+"of": 1008,
+"share": 0.086,
+"pins": "B"
+},
+{
 "box": "10,3,12,5",
 "certifiable": 87,
 "of": 1008,
@@ -4733,7 +4810,7 @@
 },
 {
 "box": "3,2,5,5",
-"certifiable": 157,
+"certifiable": 158,
 "of": 1848,
 "share": 0.085,
 "pins": "B"
@@ -4772,13 +4849,6 @@
 "of": 420,
 "share": 0.083,
 "pins": "B"
-},
-{
-"box": "3,12,5,15",
-"certifiable": 154,
-"of": 1848,
-"share": 0.083,
-"pins": "BC"
 },
 {
 "box": "2,11,3,13",
@@ -4823,7 +4893,7 @@
 "pins": "C"
 },
 {
-"box": "5,13,8,15",
+"box": "3,13,6,15",
 "certifiable": 146,
 "of": 1848,
 "share": 0.079,
@@ -4879,32 +4949,11 @@
 "pins": ""
 },
 {
-"box": "9,13,10,15",
-"certifiable": 32,
-"of": 420,
-"share": 0.076,
-"pins": "B"
-},
-{
 "box": "11,12,13,14",
 "certifiable": 77,
 "of": 1008,
 "share": 0.076,
 "pins": "BCD"
-},
-{
-"box": "1,7,4,9",
-"certifiable": 140,
-"of": 1848,
-"share": 0.076,
-"pins": "B"
-},
-{
-"box": "4,13,7,15",
-"certifiable": 140,
-"of": 1848,
-"share": 0.076,
-"pins": "AB"
 },
 {
 "box": "9,2,11,5",
@@ -4928,6 +4977,13 @@
 "pins": "BCD"
 },
 {
+"box": "9,14,11,16",
+"certifiable": 76,
+"of": 1008,
+"share": 0.075,
+"pins": "BD"
+},
+{
 "box": "15,2,17,5",
 "certifiable": 138,
 "of": 1848,
@@ -4940,6 +4996,13 @@
 "of": 1848,
 "share": 0.075,
 "pins": "BCD"
+},
+{
+"box": "1,6,3,7",
+"certifiable": 31,
+"of": 420,
+"share": 0.074,
+"pins": "B"
 },
 {
 "box": "10,5,12,6",
@@ -4998,13 +5061,6 @@
 "pins": "ABC"
 },
 {
-"box": "4,13,6,15",
-"certifiable": 73,
-"of": 1008,
-"share": 0.072,
-"pins": "AB"
-},
-{
 "box": "13,4,15,6",
 "certifiable": 73,
 "of": 1008,
@@ -5040,18 +5096,18 @@
 "pins": ""
 },
 {
-"box": "1,6,3,7",
-"certifiable": 30,
-"of": 420,
-"share": 0.071,
-"pins": "B"
-},
-{
 "box": "14,6,15,8",
 "certifiable": 30,
 "of": 420,
 "share": 0.071,
 "pins": "ABC"
+},
+{
+"box": "1,12,4,14",
+"certifiable": 131,
+"of": 1848,
+"share": 0.071,
+"pins": "B"
 },
 {
 "box": "10,10,13,12",
@@ -5073,6 +5129,13 @@
 "of": 1008,
 "share": 0.07,
 "pins": ""
+},
+{
+"box": "6,13,8,15",
+"certifiable": 71,
+"of": 1008,
+"share": 0.07,
+"pins": "AB"
 },
 {
 "box": "11,5,14,7",
@@ -5103,13 +5166,6 @@
 "pins": "BCD"
 },
 {
-"box": "2,13,4,14",
-"certifiable": 29,
-"of": 420,
-"share": 0.069,
-"pins": "B"
-},
-{
 "box": "10,6,12,7",
 "certifiable": 29,
 "of": 420,
@@ -5136,6 +5192,13 @@
 "of": 1008,
 "share": 0.069,
 "pins": "BCD"
+},
+{
+"box": "6,13,9,15",
+"certifiable": 127,
+"of": 1848,
+"share": 0.069,
+"pins": "AB"
 },
 {
 "box": "1,5,3,6",
@@ -5243,11 +5306,18 @@
 "pins": ""
 },
 {
-"box": "9,10,10,11",
-"certifiable": 11,
-"of": 168,
+"box": "1,5,3,7",
+"certifiable": 66,
+"of": 1008,
 "share": 0.065,
-"pins": ""
+"pins": "B"
+},
+{
+"box": "3,13,5,15",
+"certifiable": 66,
+"of": 1008,
+"share": 0.065,
+"pins": "B"
 },
 {
 "box": "10,14,12,16",
@@ -5292,11 +5362,25 @@
 "pins": ""
 },
 {
+"box": "8,13,10,16",
+"certifiable": 121,
+"of": 1848,
+"share": 0.065,
+"pins": "B"
+},
+{
 "box": "16,4,18,7",
 "certifiable": 121,
 "of": 1848,
 "share": 0.065,
 "pins": "ABC"
+},
+{
+"box": "8,13,9,15",
+"certifiable": 27,
+"of": 420,
+"share": 0.064,
+"pins": ""
 },
 {
 "box": "11,3,12,5",
@@ -5313,6 +5397,20 @@
 "pins": "ABC"
 },
 {
+"box": "2,12,4,15",
+"certifiable": 119,
+"of": 1848,
+"share": 0.064,
+"pins": "B"
+},
+{
+"box": "9,14,11,17",
+"certifiable": 119,
+"of": 1848,
+"share": 0.064,
+"pins": "BCD"
+},
+{
 "box": "13,3,15,6",
 "certifiable": 118,
 "of": 1848,
@@ -5325,6 +5423,13 @@
 "of": 1848,
 "share": 0.063,
 "pins": "B"
+},
+{
+"box": "5,13,7,16",
+"certifiable": 116,
+"of": 1848,
+"share": 0.063,
+"pins": "AB"
 },
 {
 "box": "6,1,8,4",
@@ -5348,25 +5453,11 @@
 "pins": "BC"
 },
 {
-"box": "1,5,3,7",
-"certifiable": 63,
-"of": 1008,
-"share": 0.062,
-"pins": "B"
-},
-{
 "box": "1,8,3,10",
 "certifiable": 62,
 "of": 1008,
 "share": 0.062,
 "pins": "B"
-},
-{
-"box": "9,14,11,16",
-"certifiable": 62,
-"of": 1008,
-"share": 0.062,
-"pins": "BD"
 },
 {
 "box": "10,6,13,8",
@@ -5376,6 +5467,13 @@
 "pins": "BC"
 },
 {
+"box": "1,4,3,7",
+"certifiable": 115,
+"of": 1848,
+"share": 0.062,
+"pins": "B"
+},
+{
 "box": "16,6,18,9",
 "certifiable": 115,
 "of": 1848,
@@ -5383,18 +5481,18 @@
 "pins": "ABCD"
 },
 {
-"box": "7,13,10,15",
+"box": "7,13,9,15",
+"certifiable": 61,
+"of": 1008,
+"share": 0.061,
+"pins": ""
+},
+{
+"box": "8,14,11,16",
 "certifiable": 113,
 "of": 1848,
 "share": 0.061,
-"pins": "B"
-},
-{
-"box": "1,4,3,7",
-"certifiable": 112,
-"of": 1848,
-"share": 0.061,
-"pins": "B"
+"pins": "BD"
 },
 {
 "box": "1,8,3,11",
@@ -5418,6 +5516,13 @@
 "pins": "ABC"
 },
 {
+"box": "2,13,5,15",
+"certifiable": 110,
+"of": 1848,
+"share": 0.06,
+"pins": "B"
+},
+{
 "box": "7,2,10,4",
 "certifiable": 111,
 "of": 1848,
@@ -5439,18 +5544,18 @@
 "pins": ""
 },
 {
-"box": "3,13,6,15",
-"certifiable": 107,
-"of": 1848,
-"share": 0.058,
-"pins": "AB"
-},
-{
 "box": "4,1,6,4",
 "certifiable": 107,
 "of": 1848,
 "share": 0.058,
 "pins": ""
+},
+{
+"box": "4,13,6,16",
+"certifiable": 107,
+"of": 1848,
+"share": 0.058,
+"pins": "AB"
 },
 {
 "box": "1,10,3,11",
@@ -5467,11 +5572,18 @@
 "pins": "C"
 },
 {
-"box": "8,13,10,15",
-"certifiable": 57,
-"of": 1008,
+"box": "6,13,7,15",
+"certifiable": 24,
+"of": 420,
 "share": 0.057,
-"pins": "B"
+"pins": "AB"
+},
+{
+"box": "7,13,8,15",
+"certifiable": 24,
+"of": 420,
+"share": 0.057,
+"pins": ""
 },
 {
 "box": "11,7,13,9",
@@ -5488,18 +5600,18 @@
 "pins": "B"
 },
 {
+"box": "9,14,12,16",
+"certifiable": 105,
+"of": 1848,
+"share": 0.057,
+"pins": "BD"
+},
+{
 "box": "8,2,10,5",
 "certifiable": 105,
 "of": 1848,
 "share": 0.057,
 "pins": ""
-},
-{
-"box": "9,14,11,17",
-"certifiable": 105,
-"of": 1848,
-"share": 0.057,
-"pins": "BCD"
 },
 {
 "box": "1,9,3,11",
@@ -5542,20 +5654,6 @@
 "of": 420,
 "share": 0.055,
 "pins": ""
-},
-{
-"box": "6,13,8,15",
-"certifiable": 55,
-"of": 1008,
-"share": 0.055,
-"pins": "AB"
-},
-{
-"box": "1,12,4,14",
-"certifiable": 102,
-"of": 1848,
-"share": 0.055,
-"pins": "B"
 },
 {
 "box": "10,13,13,15",
@@ -5621,13 +5719,6 @@
 "pins": ""
 },
 {
-"box": "4,13,5,15",
-"certifiable": 22,
-"of": 420,
-"share": 0.052,
-"pins": ""
-},
-{
 "box": "15,2,16,4",
 "certifiable": 22,
 "of": 420,
@@ -5663,6 +5754,13 @@
 "pins": "BCD"
 },
 {
+"box": "1,6,3,8",
+"certifiable": 51,
+"of": 1008,
+"share": 0.051,
+"pins": "B"
+},
+{
 "box": "10,2,12,4",
 "certifiable": 51,
 "of": 1008,
@@ -5677,13 +5775,6 @@
 "pins": "BC"
 },
 {
-"box": "6,13,9,15",
-"certifiable": 95,
-"of": 1848,
-"share": 0.051,
-"pins": "AB"
-},
-{
 "box": "1,9,3,12",
 "certifiable": 95,
 "of": 1848,
@@ -5691,32 +5782,11 @@
 "pins": "B"
 },
 {
-"box": "5,13,7,16",
-"certifiable": 94,
-"of": 1848,
-"share": 0.051,
-"pins": "AB"
-},
-{
 "box": "12,6,14,7",
 "certifiable": 21,
 "of": 420,
 "share": 0.05,
 "pins": ""
-},
-{
-"box": "6,13,7,15",
-"certifiable": 21,
-"of": 420,
-"share": 0.05,
-"pins": "AB"
-},
-{
-"box": "1,6,3,8",
-"certifiable": 50,
-"of": 1008,
-"share": 0.05,
-"pins": "B"
 },
 {
 "box": "16,11,18,13",
@@ -5733,7 +5803,14 @@
 "pins": "BCD"
 },
 {
-"box": "2,12,4,15",
+"box": "1,5,3,8",
+"certifiable": 93,
+"of": 1848,
+"share": 0.05,
+"pins": "B"
+},
+{
+"box": "1,6,3,9",
 "certifiable": 92,
 "of": 1848,
 "share": 0.05,
@@ -5750,20 +5827,6 @@
 "box": "1,10,3,12",
 "certifiable": 49,
 "of": 1008,
-"share": 0.049,
-"pins": "B"
-},
-{
-"box": "1,5,3,8",
-"certifiable": 90,
-"of": 1848,
-"share": 0.049,
-"pins": "B"
-},
-{
-"box": "1,6,3,9",
-"certifiable": 91,
-"of": 1848,
 "share": 0.049,
 "pins": "B"
 },
@@ -5810,13 +5873,6 @@
 "pins": ""
 },
 {
-"box": "9,14,12,16",
-"certifiable": 89,
-"of": 1848,
-"share": 0.048,
-"pins": "BD"
-},
-{
 "box": "1,3,3,6",
 "certifiable": 89,
 "of": 1848,
@@ -5838,14 +5894,14 @@
 "pins": "BCD"
 },
 {
-"box": "2,13,5,15",
-"certifiable": 85,
-"of": 1848,
-"share": 0.046,
+"box": "1,8,3,9",
+"certifiable": 19,
+"of": 420,
+"share": 0.045,
 "pins": "B"
 },
 {
-"box": "1,8,3,9",
+"box": "5,14,7,15",
 "certifiable": 19,
 "of": 420,
 "share": 0.045,
@@ -5901,13 +5957,6 @@
 "pins": ""
 },
 {
-"box": "3,13,5,15",
-"certifiable": 43,
-"of": 1008,
-"share": 0.043,
-"pins": "B"
-},
-{
 "box": "8,2,10,4",
 "certifiable": 43,
 "of": 1008,
@@ -5920,13 +5969,6 @@
 "of": 1848,
 "share": 0.043,
 "pins": ""
-},
-{
-"box": "8,13,10,16",
-"certifiable": 80,
-"of": 1848,
-"share": 0.043,
-"pins": "B"
 },
 {
 "box": "11,13,13,16",
@@ -5950,6 +5992,13 @@
 "pins": ""
 },
 {
+"box": "5,14,6,15",
+"certifiable": 7,
+"of": 168,
+"share": 0.042,
+"pins": "B"
+},
+{
 "box": "9,2,10,3",
 "certifiable": 7,
 "of": 168,
@@ -5971,13 +6020,6 @@
 "pins": "ABC"
 },
 {
-"box": "7,13,9,15",
-"certifiable": 41,
-"of": 1008,
-"share": 0.041,
-"pins": ""
-},
-{
 "box": "9,1,11,4",
 "certifiable": 76,
 "of": 1848,
@@ -5990,13 +6032,6 @@
 "of": 420,
 "share": 0.04,
 "pins": "B"
-},
-{
-"box": "7,13,8,15",
-"certifiable": 17,
-"of": 420,
-"share": 0.04,
-"pins": ""
 },
 {
 "box": "1,11,3,13",
@@ -6013,13 +6048,6 @@
 "pins": "BCD"
 },
 {
-"box": "4,13,6,16",
-"certifiable": 73,
-"of": 1848,
-"share": 0.04,
-"pins": "AB"
-},
-{
 "box": "12,13,14,15",
 "certifiable": 39,
 "of": 1008,
@@ -6027,11 +6055,11 @@
 "pins": "C"
 },
 {
-"box": "5,14,7,15",
+"box": "8,14,10,15",
 "certifiable": 16,
 "of": 420,
 "share": 0.038,
-"pins": ""
+"pins": "B"
 },
 {
 "box": "11,14,13,15",
@@ -6048,6 +6076,13 @@
 "pins": "ABD"
 },
 {
+"box": "6,13,8,16",
+"certifiable": 71,
+"of": 1848,
+"share": 0.038,
+"pins": "AB"
+},
+{
 "box": "12,12,14,14",
 "certifiable": 37,
 "of": 1008,
@@ -6055,28 +6090,21 @@
 "pins": "CD"
 },
 {
-"box": "8,14,11,16",
-"certifiable": 68,
-"of": 1848,
-"share": 0.037,
-"pins": "BD"
-},
-{
-"box": "5,14,6,15",
+"box": "9,14,10,15",
 "certifiable": 6,
 "of": 168,
 "share": 0.036,
-"pins": ""
-},
-{
-"box": "8,13,9,15",
-"certifiable": 15,
-"of": 420,
-"share": 0.036,
-"pins": ""
+"pins": "B"
 },
 {
 "box": "1,7,3,9",
+"certifiable": 36,
+"of": 1008,
+"share": 0.036,
+"pins": "B"
+},
+{
+"box": "2,13,4,15",
 "certifiable": 36,
 "of": 1008,
 "share": 0.036,
@@ -6102,6 +6130,13 @@
 "of": 1848,
 "share": 0.036,
 "pins": "BD"
+},
+{
+"box": "3,13,5,16",
+"certifiable": 66,
+"of": 1848,
+"share": 0.036,
+"pins": "B"
 },
 {
 "box": "2,1,4,4",
@@ -6132,11 +6167,25 @@
 "pins": ""
 },
 {
+"box": "9,14,10,16",
+"certifiable": 14,
+"of": 420,
+"share": 0.033,
+"pins": "B"
+},
+{
 "box": "1,3,3,5",
 "certifiable": 33,
 "of": 1008,
 "share": 0.033,
 "pins": "B"
+},
+{
+"box": "7,13,9,16",
+"certifiable": 61,
+"of": 1848,
+"share": 0.033,
+"pins": ""
 },
 {
 "box": "12,12,14,15",
@@ -6191,6 +6240,13 @@
 "box": "16,2,17,4",
 "certifiable": 13,
 "of": 420,
+"share": 0.031,
+"pins": "B"
+},
+{
+"box": "8,14,10,16",
+"certifiable": 31,
+"of": 1008,
 "share": 0.031,
 "pins": "B"
 },
@@ -6251,13 +6307,6 @@
 "pins": "ABCD"
 },
 {
-"box": "6,13,8,16",
-"certifiable": 55,
-"of": 1848,
-"share": 0.03,
-"pins": "AB"
-},
-{
 "box": "1,11,3,12",
 "certifiable": 12,
 "of": 420,
@@ -6279,18 +6328,18 @@
 "pins": ""
 },
 {
-"box": "2,13,4,15",
-"certifiable": 29,
-"of": 1008,
-"share": 0.029,
-"pins": "B"
-},
-{
 "box": "11,14,13,16",
 "certifiable": 29,
 "of": 1008,
 "share": 0.029,
 "pins": "BD"
+},
+{
+"box": "7,14,10,16",
+"certifiable": 53,
+"of": 1848,
+"share": 0.029,
+"pins": "B"
 },
 {
 "box": "15,2,18,4",
@@ -6440,11 +6489,25 @@
 "pins": "BD"
 },
 {
+"box": "4,14,6,15",
+"certifiable": 10,
+"of": 420,
+"share": 0.024,
+"pins": "B"
+},
+{
 "box": "12,8,14,9",
 "certifiable": 10,
 "of": 420,
 "share": 0.024,
 "pins": "BCD"
+},
+{
+"box": "1,13,4,15",
+"certifiable": 45,
+"of": 1848,
+"share": 0.024,
+"pins": "B"
 },
 {
 "box": "2,1,5,3",
@@ -6475,13 +6538,6 @@
 "pins": "B"
 },
 {
-"box": "3,13,5,16",
-"certifiable": 43,
-"of": 1848,
-"share": 0.023,
-"pins": "B"
-},
-{
 "box": "12,3,14,6",
 "certifiable": 42,
 "of": 1848,
@@ -6499,13 +6555,6 @@
 "box": "2,1,4,3",
 "certifiable": 22,
 "of": 1008,
-"share": 0.022,
-"pins": ""
-},
-{
-"box": "7,13,9,16",
-"certifiable": 41,
-"of": 1848,
 "share": 0.022,
 "pins": ""
 },
@@ -6531,6 +6580,13 @@
 "pins": ""
 },
 {
+"box": "8,14,10,17",
+"certifiable": 38,
+"of": 1848,
+"share": 0.021,
+"pins": "B"
+},
+{
 "box": "11,2,13,5",
 "certifiable": 37,
 "of": 1848,
@@ -6545,7 +6601,14 @@
 "pins": ""
 },
 {
-"box": "1,13,4,15",
+"box": "5,14,7,16",
+"certifiable": 19,
+"of": 1008,
+"share": 0.019,
+"pins": "B"
+},
+{
+"box": "2,13,4,16",
 "certifiable": 36,
 "of": 1848,
 "share": 0.019,
@@ -6571,13 +6634,6 @@
 "of": 168,
 "share": 0.018,
 "pins": ""
-},
-{
-"box": "9,14,10,15",
-"certifiable": 3,
-"of": 168,
-"share": 0.018,
-"pins": "B"
 },
 {
 "box": "10,2,11,3",
@@ -6608,21 +6664,7 @@
 "pins": "B"
 },
 {
-"box": "4,14,6,15",
-"certifiable": 7,
-"of": 420,
-"share": 0.017,
-"pins": ""
-},
-{
-"box": "8,14,10,15",
-"certifiable": 7,
-"of": 420,
-"share": 0.017,
-"pins": "B"
-},
-{
-"box": "9,14,10,16",
+"box": "5,14,6,16",
 "certifiable": 7,
 "of": 420,
 "share": 0.017,
@@ -6633,13 +6675,6 @@
 "certifiable": 7,
 "of": 420,
 "share": 0.017,
-"pins": ""
-},
-{
-"box": "5,14,7,16",
-"certifiable": 16,
-"of": 1008,
-"share": 0.016,
 "pins": ""
 },
 {
@@ -6657,25 +6692,11 @@
 "pins": "BCD"
 },
 {
-"box": "2,13,4,16",
-"certifiable": 29,
-"of": 1848,
-"share": 0.016,
-"pins": "B"
-},
-{
 "box": "1,1,4,3",
 "certifiable": 28,
 "of": 1848,
 "share": 0.015,
 "pins": ""
-},
-{
-"box": "7,14,10,16",
-"certifiable": 27,
-"of": 1848,
-"share": 0.015,
-"pins": "B"
 },
 {
 "box": "1,12,3,15",
@@ -6697,13 +6718,6 @@
 "of": 420,
 "share": 0.014,
 "pins": "C"
-},
-{
-"box": "5,14,6,16",
-"certifiable": 6,
-"of": 420,
-"share": 0.014,
-"pins": ""
 },
 {
 "box": "12,12,13,14",
@@ -6731,6 +6745,13 @@
 "certifiable": 13,
 "of": 1008,
 "share": 0.013,
+"pins": "B"
+},
+{
+"box": "4,14,5,15",
+"certifiable": 2,
+"of": 168,
+"share": 0.012,
 "pins": "B"
 },
 {
@@ -6769,9 +6790,16 @@
 "pins": "BCD"
 },
 {
-"box": "8,14,10,16",
-"certifiable": 12,
-"of": 1008,
+"box": "4,14,7,16",
+"certifiable": 22,
+"of": 1848,
+"share": 0.012,
+"pins": "B"
+},
+{
+"box": "5,14,8,16",
+"certifiable": 23,
+"of": 1848,
 "share": 0.012,
 "pins": "B"
 },
@@ -6811,35 +6839,28 @@
 "pins": ""
 },
 {
-"box": "8,14,10,17",
-"certifiable": 18,
+"box": "4,14,6,16",
+"certifiable": 10,
+"of": 1008,
+"share": 0.01,
+"pins": "B"
+},
+{
+"box": "5,14,7,17",
+"certifiable": 19,
 "of": 1848,
 "share": 0.01,
 "pins": "B"
 },
 {
-"box": "4,14,7,16",
-"certifiable": 17,
-"of": 1848,
-"share": 0.009,
-"pins": ""
-},
-{
-"box": "5,14,8,16",
-"certifiable": 17,
-"of": 1848,
-"share": 0.009,
-"pins": ""
-},
-{
-"box": "10,1,13,3",
+"box": "2,14,5,16",
 "certifiable": 16,
 "of": 1848,
 "share": 0.009,
-"pins": ""
+"pins": "B"
 },
 {
-"box": "5,14,7,17",
+"box": "10,1,13,3",
 "certifiable": 16,
 "of": 1848,
 "share": 0.009,
@@ -6902,23 +6923,9 @@
 "pins": "B"
 },
 {
-"box": "4,14,6,16",
-"certifiable": 7,
-"of": 1008,
-"share": 0.007,
-"pins": ""
-},
-{
 "box": "11,1,13,3",
 "certifiable": 7,
 "of": 1008,
-"share": 0.007,
-"pins": ""
-},
-{
-"box": "2,14,5,16",
-"certifiable": 13,
-"of": 1848,
 "share": 0.007,
 "pins": ""
 },
@@ -6937,7 +6944,7 @@
 "pins": ""
 },
 {
-"box": "4,14,5,15",
+"box": "6,14,7,15",
 "certifiable": 1,
 "of": 168,
 "share": 0.006,
@@ -6956,6 +6963,34 @@
 "of": 1008,
 "share": 0.006,
 "pins": ""
+},
+{
+"box": "6,14,9,16",
+"certifiable": 12,
+"of": 1848,
+"share": 0.006,
+"pins": ""
+},
+{
+"box": "3,14,5,15",
+"certifiable": 2,
+"of": 420,
+"share": 0.005,
+"pins": "B"
+},
+{
+"box": "6,14,8,15",
+"certifiable": 2,
+"of": 420,
+"share": 0.005,
+"pins": ""
+},
+{
+"box": "4,14,5,16",
+"certifiable": 2,
+"of": 420,
+"share": 0.005,
+"pins": "B"
 },
 {
 "box": "12,6,13,8",
@@ -6979,18 +7014,18 @@
 "pins": ""
 },
 {
-"box": "6,14,9,16",
-"certifiable": 9,
+"box": "3,14,6,16",
+"certifiable": 10,
 "of": 1848,
 "share": 0.005,
-"pins": ""
+"pins": "B"
 },
 {
-"box": "3,14,6,16",
-"certifiable": 7,
+"box": "4,14,6,17",
+"certifiable": 10,
 "of": 1848,
-"share": 0.004,
-"pins": ""
+"share": 0.005,
+"pins": "B"
 },
 {
 "box": "1,13,3,16",
@@ -7000,24 +7035,10 @@
 "pins": "B"
 },
 {
-"box": "4,14,6,17",
-"certifiable": 7,
-"of": 1848,
-"share": 0.004,
-"pins": ""
-},
-{
 "box": "7,14,9,17",
 "certifiable": 6,
 "of": 1848,
 "share": 0.003,
-"pins": ""
-},
-{
-"box": "3,14,5,15",
-"certifiable": 1,
-"of": 420,
-"share": 0.002,
 "pins": ""
 },
 {
@@ -7056,7 +7077,7 @@
 "pins": ""
 },
 {
-"box": "4,14,5,16",
+"box": "6,14,7,16",
 "certifiable": 1,
 "of": 420,
 "share": 0.002,
@@ -7064,14 +7085,28 @@
 },
 {
 "box": "3,14,5,16",
-"certifiable": 1,
+"certifiable": 2,
 "of": 1008,
-"share": 0.001,
+"share": 0.002,
+"pins": "B"
+},
+{
+"box": "6,14,8,16",
+"certifiable": 2,
+"of": 1008,
+"share": 0.002,
 "pins": ""
 },
 {
 "box": "3,14,5,17",
-"certifiable": 1,
+"certifiable": 2,
+"of": 1848,
+"share": 0.001,
+"pins": "B"
+},
+{
+"box": "6,14,8,17",
+"certifiable": 2,
 "of": 1848,
 "share": 0.001,
 "pins": ""
@@ -7103,13 +7138,6 @@
 "of": 168,
 "share": 0.0,
 "pins": "B"
-},
-{
-"box": "6,14,7,15",
-"certifiable": 0,
-"of": 168,
-"share": 0.0,
-"pins": ""
 },
 {
 "box": "7,14,8,15",
@@ -7154,13 +7182,6 @@
 "pins": ""
 },
 {
-"box": "6,14,8,15",
-"certifiable": 0,
-"of": 420,
-"share": 0.0,
-"pins": ""
-},
-{
 "box": "8,1,10,2",
 "certifiable": 0,
 "of": 420,
@@ -7189,13 +7210,6 @@
 "pins": "B"
 },
 {
-"box": "6,14,7,16",
-"certifiable": 0,
-"of": 420,
-"share": 0.0,
-"pins": ""
-},
-{
 "box": "7,14,8,16",
 "certifiable": 0,
 "of": 420,
@@ -7213,20 +7227,6 @@
 "box": "13,6,14,8",
 "certifiable": 0,
 "of": 420,
-"share": 0.0,
-"pins": ""
-},
-{
-"box": "6,14,8,16",
-"certifiable": 0,
-"of": 1008,
-"share": 0.0,
-"pins": ""
-},
-{
-"box": "6,14,8,17",
-"certifiable": 0,
-"of": 1848,
 "share": 0.0,
 "pins": ""
 }

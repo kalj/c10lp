@@ -2770,3 +2770,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-07 20:05 **Area correlation: 1,424 codes, 1,403 equal to the switch model (accepted), 21 held out;** 3,672 of the
   5,213 missing switches occur in fewer than 6 corpus builds (need direct measurement). measured_iopath.json 2,876
   codes. Rebuilding; validation big3a (100 bigger designs) here.
+- 2026-12-07 21:25 **Worker r3-052 (bigger designs, before the area codes): 53 / 300 (17%), all bit-identical and proven
+  equivalent;** 10-15 registers 35 / 62, 16-25: 17 / 117, 26-37: 1 / 121. Ran at 100% (28 jobs, the user's PSU test),
+  ~4.5 h, no reset. Queued r3-054 (overnight, up to 75%): the larger area's remaining 1,573 line-select and 769
+  driver keys, measured directly at its 42 LABs (16 groups).
