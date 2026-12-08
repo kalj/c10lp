@@ -260,7 +260,10 @@ class Strict:
                     self._r4bad.add((int(mm[2]), int(mm[4]), int(mm[3]) - int(mm[1])))
         mu = re.match(r"R4_X(\d+)_Y\d+_N0_I(\d+)$", u)
         mv = re.match(r"R4_X(\d+)_Y\d+_N0_I(\d+)$", v)
-        return bool(mu and mv and (int(mu[2]), int(mv[2]), int(mv[1]) - int(mu[1])) in self._r4bad)
+        k = (int(mu[2]), int(mv[2]), int(mv[1]) - int(mu[1])) if mu and mv else None
+        # a key corrected consistently (switchmodel.r4r4_corrections: same second cell at >= 3 cross-checked positions,
+        # no refusal) is a rule again, with the corrected code
+        return bool(k and k in self._r4bad and k not in self.m.r4r4_corrections())
 
     def rel(self, cells, lab):
         f0, l0 = self.anc[lab]

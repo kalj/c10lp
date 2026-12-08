@@ -458,6 +458,37 @@ class Model:
         out = [G.cell_of(an[0] + f, an[1] + r) for f, r in lc]
         return None if None in out else out
 
+    @staticmethod
+    def _r4key(u: str, v: str):
+        mu = re.match(r"R4_X(\d+)_Y\d+_N0_I(\d+)$", u)
+        mv = re.match(r"R4_X(\d+)_Y\d+_N0_I(\d+)$", v)
+        return (int(mu[2]), int(mv[2]), int(mv[1]) - int(mu[1])) if mu and mv else None
+
+    def r4r4_corrections(self) -> dict:
+        """r4r4 keys whose Quartus corrections (hopfix.json) all have the same shape at >= 3 positions and none refuses
+        the hop: key -> (frame offset, row offset) of the second cell relative to the rule's one (I11 -> I10 / I9, +4:
+        (-2, +1) at 7 positions each, 2026-12-08).  The rule then sets both cells there and everywhere else."""
+        if getattr(self, "_r4c", None) is None:
+            import collections as _c
+            pf = os.path.join(OUT, "hopfix.json")
+            fx = json.load(open(pf)) if os.path.exists(pf) else {}
+            shapes, refused = _c.defaultdict(_c.Counter), set()
+            for h, e in fx.items():
+                if h.startswith("_") or not isinstance(e, dict):
+                    continue
+                k = self._r4key(*h.split("->")) if "->" in h else None
+                if not k:
+                    continue
+                if e.get("refused"):
+                    refused.add(k)
+                    continue
+                cs = sorted(((f, b + lutpos.PLANE_START[p]) for f, b, p in e["cells"]), reverse=True)
+                if len(cs) == 2:
+                    shapes[k][(cs[1][0] - cs[0][0], cs[1][1] - cs[0][1])] += 1
+            self._r4c = {k: sh.most_common(1)[0][0] for k, sh in shapes.items()
+                         if k not in refused and len(sh) == 1 and sum(sh.values()) >= 3}
+        return self._r4c
+
     def _bits(self, u: str, v: str, min_inst: int = 2):
         # corrections proved by a Quartus cross-check (flow/ycheck.py: Quartus honoured our route, and its build
         # differs from ours in a cell only this hop's entry claims): exact cells for that node pair
@@ -552,7 +583,17 @@ class Model:
             return [tuple(c) for c in e[2]] if e else None
         if key[0] == "R4" and key[2] == "R4" and key[5] == 0:
             self._w, self._wk = "r4r4", "rule"
-            return self._r4r4(u, v)
+            b_ = self._r4r4(u, v)
+            corr = self.r4r4_corrections().get(self._r4key(u, v))
+            if b_ and corr and len(b_) == 1:
+                # the rule's cell plus the second cell Quartus sets (identical at >= 3 cross-checked positions)
+                import routegraph as _G
+                f, i, p_ = b_[0]
+                c2 = _G.cell_of(f + corr[0], i + lutpos.PLANE_START[p_] + corr[1])
+                if c2:
+                    self._w = "r4r4"
+                    return [tuple(b_[0]), tuple(c2)]
+            return b_
         if key[0] == "LE_BUFFER" and key[2] == "R4" and key[4:6] == (1, 0):
             # right-going drivers (r4drv_right.py): legal per (buffer, phase); a bit pair at frames +16/+18 of the
             # buffer's LAB per (buffer, wire, phase)

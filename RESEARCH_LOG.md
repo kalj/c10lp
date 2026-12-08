@@ -2841,3 +2841,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   re-attributed (DECISIONS.md). Strict database rebuilt; the worker restarts on the fix.
 - 2026-12-08 19:40 Yosys versions differ (benny 0.52, here 0.66): netlists differ, so placements and routes (rd38148). The user
   will build upstream v0.66 on benny (2026-12-09); then a lock.json hash comparison. Toolchain pinning is needed for C7.
+- 2026-12-08 21:30 **Contradicted r4r4 keys corrected where the evidence agrees:** I11 -> I10 / I9 (+4), 7 Quartus corrections
+  each, all the rule's cell plus (-2, +1): the rule now sets both cells everywhere (switchmodel.r4r4_corrections) and
+  counts as proven again; reproduces Quartus for rd38148 / rd17007; 50 / 50 earlier certificates reassemble
+  byte-identically. I11 -> I14 (1 correction) stays refused. Rebuilding; the worker's batch continues on the stricter
+  code (both valid).
