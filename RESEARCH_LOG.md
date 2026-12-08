@@ -2796,3 +2796,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-08 09:30 **big4a (larger area measured, 40-min budget): 31 / 100 certified (was 19%), all bit-identical and proven
   equivalent;** 10-15 registers 18 / 25 (72%), 16-25: 13 / 38 (34%), 26-37: 0 / 37; 11 budget stops. Worker r3-055 so
   far 42 / 135 (31%). Experiment: 10 refused 26-37-register designs in a 6x5 / 6x7 box (the whole measured area).
+- 2026-12-08 10:40 **Connectivity-aware placement (started).** 0 of 10 refused 26-37-register designs certified even in
+  6x5 / 6x7 boxes: placement, not box size. mapping/labconn.py: per LAB and LE slot of the measured area, the LABs
+  reached over strictly accepted switches (out/labconn.json: 42 LABs, each slot reaches 22.9 of 41 on average).
+  nextpnr/strictplace.py: simulated annealing over exact LEs so every net's source LE reaches each sink's LAB;
+  written as one-LE sets into the regions file nextpnr reads (design.py, C10LP_STRICTPLACE=1, off by default).
+  rd32044 (36 LUTs): LAB-level assignment had 0 unreachable pairs but nextpnr's slot choice broke a net; LE-level
+  assignment: 0 without a strict path; nextpnr routing it now.

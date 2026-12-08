@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Goal C (C2, bigger designs): connectivity-aware LAB assignment before nextpnr, in strict mode.
+
+nextpnr places for wire length and timing; in strict mode only measured or proven switches exist, and for designs of
+16+ registers almost every placement had one LAB-to-LAB net without a measured path (0 of 10 refused 26-37-register
+designs certified even in a 6 x 7 box, 2026-12-08).  This assigns every LUT (its register follows it) a LAB so that
+each net's source LAB reaches each sink's LAB over strictly accepted switches (out/labconn.json: per LAB and LE slot,
+the LABs reached; mapping/labconn.py), and writes the assignment as one-LAB sets into the netlist's regions file
+(nextpnr/region_row.py reads it; nextpnr then picks slots and routes).  Constraints: at most 14 LEs per LAB (LE13 /
+LE15 are left out in strict mode), pin-fed LUTs within their pin path LABs (the regions file c10lp_netlist.py
+wrote), the LUT driving D5 in a LAB with a strict output path.  Simulated annealing; cost per (net, sink LAB):
+0 if a majority of the source LAB's slots reach it, more as fewer do, 10 if none.
+
+  strictplace.py NETLIST.json BOX [--seed S]      (BOX x0,y0,x1,y1; the regions file is NETLIST with _regions.json)
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import random
+import re
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
+OUT = os.path.join(HERE, "out")
+CAP = 14
+
+
+def output_labs() -> set:
+    """LABs holding an LE buffer whose D5 output path is strictly certifiable (as mapping/regionscore.py)."""
+    import strictgap as SG
+    d = json.load(open(os.path.join(OUT, "iopaths.json")))
+    bad = lambda nodes: any(SG.S.parse(a) and SG.S.parse(b) and a != b and not a.startswith(("IOPAD", "IOIBUF"))
+                            and SG.st.status(a, b).startswith("not") for a, b in zip(nodes, nodes[1:]))
+    return {tuple(map(int, re.match(r"LE_BUFFER_X(\d+)_Y(\d+)", b).groups())) for b, p in d["output"].items()
+            if not bad([b] + p)}
+
+
+def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
+    mod = next(iter(json.load(open(netlist))["modules"].values()))
+    cells = mod["cells"]
+    lc = json.load(open(os.path.join(OUT, "labconn.json")))
+    bx = lc["box"]
+    reach = {}
+    for k, v in lc["reach"].items():
+        x, y, _s = map(int, k.split(","))
+        for t in v:
+            reach[((x, y), tuple(t))] = reach.get(((x, y), tuple(t)), 0) + 1
+    labs = sorted({(int(k.split(",")[0]), int(k.split(",")[1])) for k in lc["reach"]})
+    x0, y0, x1, y1 = box
+    labs = [l for l in labs if x0 <= l[0] <= x1 and y0 <= l[1] <= y1]
+    if not labs:
+        raise SystemExit(f"box {box} outside the connectivity table's box {bx}")
+    rpath = netlist.replace(".json", "_regions.json")
+    regions = json.load(open(rpath)) if os.path.exists(rpath) else {}
+    luts = sorted(k for k, c in cells.items() if c["type"] == "LUT4")
+    f_of = {cells[k]["connections"]["F"][0]: k for k in luts}
+    reg_of = {}                                          # DFF -> its LUT (D = the LUT's output)
+    for k, c in cells.items():
+        if c["type"] == "DFF" and c["connections"]["D"][0] in f_of:
+            reg_of[k] = f_of[c["connections"]["D"][0]]
+    drv = {}                                             # net -> unit driving it
+    for k in luts:
+        drv[cells[k]["connections"]["F"][0]] = k
+    for k, u in reg_of.items():
+        drv[cells[k]["connections"]["Q"][0]] = u
+    sinks = {}
+    out_unit = None
+    for k, c in cells.items():
+        if c["type"] == "LUT4":
+            for p, v in c["connections"].items():
+                if p.startswith("I[") and v[0] in drv and drv[v[0]] != k:
+                    sinks.setdefault(v[0], set()).add(k)
+        if c["type"] == "OBUF" and c["connections"]["I"][0] in drv:
+            out_unit = drv[c["connections"]["I"][0]]
+    nets = [(drv[n], sorted(s)) for n, s in sinks.items()]
+    les = [n for n in range(16) if n not in (13, 15)]   # strict mode: LE13 / LE15 left out (region_row.py)
+    rset = {}                                            # (x, y, LE) -> LABs its slot reaches strictly
+    for k, v in lc["reach"].items():
+        x, y, sl = map(int, k.split(","))
+        rset[(x, y, sl // 2)] = {tuple(t) for t in v}
+    ol = outlabs if outlabs is not None else output_labs()
+    allowed = {}
+    for u in luts:
+        # entries are LABs [x, y] or LEs [x, y, LE] (the output LUT: LEs with a strict D5 path)
+        ent = regions.get(u, [])
+        if any(len(e) == 3 for e in ent):
+            a = [(e[0], e[1], e[2]) for e in ent if len(e) == 3]
+        else:
+            la = sorted({(e[0], e[1]) for e in ent}) or labs
+            a = [(x, y, n) for x, y in la for n in les]
+        a = [p_ for p_ in a if (p_[0], p_[1]) in labs and p_[2] in les]
+        if u == out_unit:
+            a = [p_ for p_ in a if (p_[0], p_[1]) in ol]
+        if not a:
+            raise SystemExit(f"{u}: no allowed LE in the box")
+        allowed[u] = a
+
+    def edge(p_, lab):
+        if (p_[0], p_[1]) == lab:
+            return 0.0                                   # within the LAB: the LE's own local line
+        return 0.0 if lab in rset.get(p_, ()) else 10.0
+
+    touch = {u: [] for u in luts}
+    for i, (d, ss) in enumerate(nets):
+        touch[d].append(i)
+        for s_ in ss:
+            touch[s_].append(i)
+
+    def net_cost(i, pos):
+        d, ss = nets[i]
+        return sum(edge(pos[d], b) for b in {(pos[s_][0], pos[s_][1]) for s_ in ss})
+
+    rnd = random.Random(seed)
+    pos, occ = {}, {}
+    for u in sorted(luts, key=lambda u_: len(allowed[u_])):
+        free = [p_ for p_ in allowed[u] if p_ not in occ]
+        if not free:
+            raise SystemExit(f"{u}: no free LE")
+        pos[u] = rnd.choice(free)
+        occ[pos[u]] = u
+    cost = sum(net_cost(i, pos) for i in range(len(nets)))
+    t, steps = 3.0, 60000 + 1500 * len(luts)
+    for it in range(steps):
+        u = rnd.choice(luts)
+        a, b = pos[u], rnd.choice(allowed[u])
+        if a == b:
+            continue
+        v = occ.get(b)
+        if v is not None and a not in allowed[v]:
+            continue
+        aff = set(touch[u]) | (set(touch[v]) if v else set())
+        before = sum(net_cost(i, pos) for i in aff)
+        pos[u] = b
+        if v:
+            pos[v] = a
+        after = sum(net_cost(i, pos) for i in aff)
+        dlt = after - before
+        if dlt <= 0 or rnd.random() < math.exp(-dlt / max(t, 1e-3)):
+            cost += dlt
+            occ[b] = u
+            if v:
+                occ[a] = v
+            else:
+                occ.pop(a, None)
+        else:
+            pos[u] = a
+            if v:
+                pos[v] = b
+        t = 3.0 * (1 - it / steps) + 0.01
+    bad = sum(1 for d, ss in nets for lab in {(pos[s_][0], pos[s_][1]) for s_ in ss} if edge(pos[d], lab) > 0)
+    return {"pos": pos, "cost": round(cost, 2), "unreachable": bad, "weak": 0,
+            "labs": len({(p_[0], p_[1]) for p_ in pos.values()}), "regions": regions, "rpath": rpath}
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    netlist, box = a[0], tuple(map(int, a[1].split(",")))
+    seed = int(a[a.index("--seed") + 1]) if "--seed" in a else 1
+    best = None
+    ol = output_labs()
+    for s in range(seed, seed + 4):                      # a few restarts, the best kept
+        r = place(netlist, box, s, ol)
+        if best is None or (r["unreachable"], r["cost"]) < (best["unreachable"], best["cost"]):
+            best = r
+    regions = best["regions"]
+    for u, p_ in best["pos"].items():
+        regions[u] = [list(p_)]                          # one LE: [x, y, LE]
+    json.dump(regions, open(best["rpath"], "w"))
+    print(f"strictplace: {len(best['pos'])} LUTs on LEs in {best['labs']} LABs; LAB-to-LAB sinks without a strict path "
+          f"{best['unreachable']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
