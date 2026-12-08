@@ -2856,3 +2856,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   the newer code, flagged R4_X5_Y8_I22 -> R4_X2_Y8_I23 as unexplained because key (22 -> 23, -3) lost its proven
   status this evening (one hopfix refusal); its file is bit-identical to Quartus. A certificate holds for the tables
   it was made with (the 'tables' fingerprint).
+- 2026-12-09 00:45 **Worker r3-059 (corrected r4r4, area only above 15 registers, 16 placer seeds): 173 / 300 (58%), all bit-identical,
+  0 false;** 10-15: 51 / 66, 16-25: 64 / 104, 26-37: 58 / 130; budget stops 12 (was 102), no reset. Here big10a (same
+  tables, all boxes, 8 seeds): 43 / 60 (72%). Together ~61%. The machines differ (58% vs 72%): Yosys 0.52 vs 0.66 is the
+  prime suspect; with 0.66 on both (planned today), a same-settings comparison decides the region policy.
