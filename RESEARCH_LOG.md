@@ -2788,3 +2788,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-07 23:45 **big3a (bigger designs, with the 1,403 area codes): 19 / 100 certified, all bit-identical and proven
   equivalent;** 10-15 registers 10 / 15, 16-25: 8 / 35 (was 2-15%), 26-37: 1 / 50. 38 designs hit the 20-min budget:
   too tight for bigger designs (big-box attempts are slower); next validation with a larger budget, after r3-054.
+- 2026-12-08 05:00 Worker reset ~03:51 (first with the new PSU) during r3-054 command 62 / 66, at low load like most earlier
+  resets; resumed by the user 04:54. Suggested BIOS 'Power Supply Idle Control: Typical Current Idle'.
