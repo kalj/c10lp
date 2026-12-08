@@ -32,11 +32,10 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** the connectivity-aware placement (nextpnr/strictplace.py, mapping/labconn.py): every net's source LE
-  reaches its sinks over measured switches on distinct lines and LUT inputs; several placer seeds, router2.
-  **Bigger designs (10-37 registers, C2 target 70%): 67% (27 / 40, was ~30%), 26-37 registers 10 / 15 (was 0%)**,
-  all bit-identical and proven equivalent. Batches with the area first for every design: 60 bigger, 100 small.
-  Worker: 1,000 small designs on the current code (r3-056, 50%).
+- **Running now:** **C2 for small designs reached: 94.7% certified (worker r3-056: 947 / 1,000 fresh 3-8-register designs,
+  all bit-identical and proven equivalent, 0 false; target 90%).** Bigger designs (10-37 registers, target 70%): 67%
+  with the connectivity-aware placement (27 / 40; was ~30%); a larger batch with the area first for every design runs
+  here, then 100 small designs with the placer.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode

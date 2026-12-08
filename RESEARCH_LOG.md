@@ -2824,3 +2824,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-08 14:15 **big6a final: 27 / 40 (67%), all bit-identical and proven equivalent;** 10-15 registers 10 / 15, 16-25: 7 / 10,
   26-37: 10 / 15; 13 budget stops: 10-15-register designs tried the area last and ran out of budget. Now the area
   first for every design; batches big7a (60 bigger) and r10a (100 small) with the placer.
+- 2026-12-08 14:15 **C2 small-design target reached: worker r3-056, 947 / 1,000 certified (94.7%), all bit-identical and proven
+  equivalent, 0 false** (current code: plane-straddle fix, r3-054 tables; no placer).
