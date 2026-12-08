@@ -2846,3 +2846,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   counts as proven again; reproduces Quartus for rd38148 / rd17007; 50 / 50 earlier certificates reassemble
   byte-identically. I11 -> I14 (1 correction) stays refused. Rebuilding; the worker's batch continues on the stricter
   code (both valid).
+- 2026-12-08 22:20 **Worker big9 (fixed r4r4 handling, stricter): 179 / 300 bigger designs (60%), all bit-identical, 0 false;** 10-15
+  registers 44 / 59, 16-25: 72 / 123, 26-37: 63 / 118; 102 budget stops; ~3.7 h at 100%, no reset. Two decompile
+  false alarms (C5: rd38208, rd39251; bit-identical files). Changes: designs above 15 registers try only the area,
+  with 16 placer seeds (SV_BIG_SEEDS). Worker: r3-059 (300 bigger, corrected r4r4, these settings), r3-060 (the
+  false alarms' netlists).
