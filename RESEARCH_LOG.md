@@ -2819,3 +2819,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   proven equivalent, **Quartus cross-check bit-identical (142 / 142 branches)**. Flow: design.py C10LP_STRICTPLACE=1
   tries 8 placer seeds, each with one router2 attempt; strictval SV_AREA=x0,y0,x1,y1 puts the area first for designs
   above 15 registers.
+- 2026-12-08 13:10 **Bigger designs with the connectivity-aware placement: 16 of the first 19 certified (84%), all bit-identical and
+  proven equivalent**; 10-15 registers 7 / 7, 16-25: 3 / 4, **26-37: 6 / 8 (was 0%)**; 8 in the whole-area box.
