@@ -248,6 +248,20 @@ class Strict:
             self.cls.pop(k, None)
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
 
+    def _r4r4_contradicted(self, u: str, v: str) -> bool:
+        if not hasattr(self, "_r4bad"):
+            import json as _j
+            p = os.path.join(HERE, "out", "hopfix.json")
+            fx = _j.load(open(p)) if os.path.exists(p) else {}
+            self._r4bad = set()
+            for h in fx:
+                mm = re.match(r"R4_X(\d+)_Y\d+_N0_I(\d+)->R4_X(\d+)_Y\d+_N0_I(\d+)$", h)
+                if mm:
+                    self._r4bad.add((int(mm[2]), int(mm[4]), int(mm[3]) - int(mm[1])))
+        mu = re.match(r"R4_X(\d+)_Y\d+_N0_I(\d+)$", u)
+        mv = re.match(r"R4_X(\d+)_Y\d+_N0_I(\d+)$", v)
+        return bool(mu and mv and (int(mu[2]), int(mv[2]), int(mv[1]) - int(mu[1])) in self._r4bad)
+
     def rel(self, cells, lab):
         f0, l0 = self.anc[lab]
         return sorted([f - f0, i + self.lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
@@ -259,7 +273,12 @@ class Strict:
             cells = self.m.bits(u, v)
             tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
-        if t0 == "r4r4" and re.match(r"R4_X(11|12|13|14|28|29|30|31)_Y", v):
+        if t0 == "r4r4" and self._r4r4_contradicted(u, v):
+            # an r4r4 key with any Quartus correction anywhere (hopfix.json: cells or a refusal) is no proven rule
+            # (I11 -> I10 / I9, +4: 7 corrections each, all with a second cell the rule lacks; the rule was still
+            # used elsewhere: rd17007 and rd38148, 2026-12-08)
+            pass
+        elif t0 == "r4r4" and re.match(r"R4_X(11|12|13|14|28|29|30|31)_Y", v):
             # the R4 -> R4 rule isn't proven where the target starts at the clock spine or the column on either side
             # (X11-X14, X28-X31): rd5591 (2026-12-04): R4_X8_Y9_I11 -> R4_X12_Y9_I10 lacked one of Quartus's cells;
             # rd17007 (2026-12-06): R4_X27_Y18_I11 -> R4_X31_Y18_I10 lacked (1631, 232, 3), in X30's frames

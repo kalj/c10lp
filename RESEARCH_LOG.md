@@ -2832,3 +2832,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   4,8,9,14): 139 / 139 branches honoured, one cell differs (Quartus sets (347, 35, 5), LAB X8Y8's area, frame +16, row
   -47). Rebuilt here (same commit, same placer seeds; sha256 b030d595...): **bit-identical** to Quartus. The worker's
   build or its cross-check differs; r3-058 asks for its routes and a repeat cross-check.
+- 2026-12-08 19:00 **rd38148 explained: a contradicted r4r4 key.** The worker's build (different placement / routing from
+  the one here, which was bit-identical) used R4_X5_Y8_I11 -> R4_X9_Y8_I10, priced by the r4r4 rule as one cell;
+  Quartus also sets (16, -47) relative to the LAB before the target. rd17007 (2026-12-06) was the same key (X27 ->
+  X31), not the spine as I concluded then. hopfix.json held 7 corrections for this key (and 7 for I11 -> I9), each with
+  that second cell, yet the rule stayed "proven" at other positions. Fix: an r4r4 key with any Quartus correction is
+  no proven rule (14 keys). The spine-column widening of 2026-12-06 is kept (conservative) but its evidence is
+  re-attributed (DECISIONS.md). Strict database rebuilt; the worker restarts on the fix.
