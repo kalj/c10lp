@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
 OUT = os.path.join(HERE, "out")
 CAP = 14
+EXC = int(os.environ.get("C10LP_SP_EXC", "1"))   # allowed path excursion beyond a net's box (LABs)
 
 
 def output_labs() -> set:
@@ -99,20 +100,76 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             raise SystemExit(f"{u}: no allowed LE in the box")
         allowed[u] = a
 
-    def edge(p_, lab):
-        if (p_[0], p_[1]) == lab:
-            return 0.0                                   # within the LAB: the LE's own local line
-        return 0.0 if lab in rset.get(p_, ()) else 10.0
+    # per LE: the LE inputs a net can arrive on (LAB lines the source reaches -> this LE's inputs; same LAB: the source
+    # LE's local line); a LUT's incoming nets need distinct inputs (each line feeds ~16 of 38 into each input)
+    lines = {tuple(map(int, k.split(","))): v for k, v in lc["lines"].items()}
+    rlines = {}
+    for k, v in lc["reach"].items():
+        x, y, sl = map(int, k.split(","))
+        # lines whose path stays within EXC LABs of the source / sink box (nextpnr's routers search near the net)
+        rlines[(x, y, sl // 2)] = {tuple(map(int, t.split(","))): {int(ln) for ln, e in ls.items() if e <= EXC}
+                                   for t, ls in v.items()}
+    pin_nets = {c["connections"]["O"][0] for c in cells.values() if c["type"] == "IBUF"}
+    ins, npin = {u: [] for u in luts}, {u: 0 for u in luts}
+    for k in luts:
+        seen_ = set()
+        for p_, v in cells[k]["connections"].items():
+            if not p_.startswith("I[") or v[0] in seen_:
+                continue
+            seen_.add(v[0])
+            if v[0] in pin_nets:
+                npin[k] += 1
+            elif v[0] in drv and drv[v[0]] != k:
+                ins[k].append(drv[v[0]])
+    fans = {u: [] for u in luts}
+    for u in luts:
+        for d in ins[u]:
+            fans[d].append(u)
 
-    touch = {u: [] for u in luts}
-    for i, (d, ss) in enumerate(nets):
-        touch[d].append(i)
-        for s_ in ss:
-            touch[s_].append(i)
+    def cands(src, dst):
+        """The inputs (0-3) of the LE at dst a net from the LE at src can arrive on."""
+        lab = (dst[0], dst[1])
+        ld = lines.get(lab, {"LINE": {}, "LL": {}})
+        if (src[0], src[1]) == lab:
+            feeds = ld["LL"].get(str(src[2]), [])
+        else:
+            feeds = [f for ln in rlines.get(src, {}).get(lab, ()) for f in ld["LINE"].get(str(ln), [])]
+        return {j for le, j in feeds if le == dst[2]}
 
-    def net_cost(i, pos):
-        d, ss = nets[i]
-        return sum(edge(pos[d], b) for b in {(pos[s_][0], pos[s_][1]) for s_ in ss})
+    def unmatched(u, pos):
+        cs = sorted((cands(pos[d], pos[u]) for d in ins[u]), key=len)
+        best = len(cs) + max(0, npin[u])
+
+        def go(k, used):
+            nonlocal best
+            if k == len(cs):
+                miss = max(0, npin[u] - (4 - len(used)))
+                best = min(best, miss)
+                return
+            for j in cs[k] - used:
+                go(k + 1, used | {j})
+            if best:                                     # leave this net out (counts as unmatched) only if needed
+                pass
+        go(0, frozenset())
+        if best:                                         # partial matching: greedy count of nets with no free input
+            used, miss = set(), 0
+            for c in cs:
+                f = sorted(c - used)
+                if f:
+                    used.add(f[0])
+                else:
+                    miss += 1
+            best = min(best, miss + max(0, npin[u] - (4 - len(used))))
+        return best
+
+    def aff_of(us):
+        a = set(us)
+        for u in us:
+            a.update(fans[u])
+        return a
+
+    def cost_of(aff, pos):
+        return 10.0 * sum(unmatched(x, pos) for x in aff)
 
     rnd = random.Random(seed)
     pos, occ = {}, {}
@@ -122,9 +179,11 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             raise SystemExit(f"{u}: no free LE")
         pos[u] = rnd.choice(free)
         occ[pos[u]] = u
-    cost = sum(net_cost(i, pos) for i in range(len(nets)))
+    cost = cost_of(luts, pos)
     t, steps = 3.0, 60000 + 1500 * len(luts)
     for it in range(steps):
+        if cost == 0:
+            break
         u = rnd.choice(luts)
         a, b = pos[u], rnd.choice(allowed[u])
         if a == b:
@@ -132,12 +191,12 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
         v = occ.get(b)
         if v is not None and a not in allowed[v]:
             continue
-        aff = set(touch[u]) | (set(touch[v]) if v else set())
-        before = sum(net_cost(i, pos) for i in aff)
+        aff = aff_of([u] + ([v] if v else []))
+        before = cost_of(aff, pos)
         pos[u] = b
         if v:
             pos[v] = a
-        after = sum(net_cost(i, pos) for i in aff)
+        after = cost_of(aff, pos)
         dlt = after - before
         if dlt <= 0 or rnd.random() < math.exp(-dlt / max(t, 1e-3)):
             cost += dlt
@@ -151,7 +210,7 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             if v:
                 pos[v] = b
         t = 3.0 * (1 - it / steps) + 0.01
-    bad = sum(1 for d, ss in nets for lab in {(pos[s_][0], pos[s_][1]) for s_ in ss} if edge(pos[d], lab) > 0)
+    bad = sum(unmatched(x, pos) for x in luts)
     return {"pos": pos, "cost": round(cost, 2), "unreachable": bad, "weak": 0,
             "labs": len({(p_[0], p_[1]) for p_ in pos.values()}), "regions": regions, "rpath": rpath}
 
@@ -170,7 +229,7 @@ def main() -> int:
     for u, p_ in best["pos"].items():
         regions[u] = [list(p_)]                          # one LE: [x, y, LE]
     json.dump(regions, open(best["rpath"], "w"))
-    print(f"strictplace: {len(best['pos'])} LUTs on LEs in {best['labs']} LABs; LAB-to-LAB sinks without a strict path "
+    print(f"strictplace: {len(best['pos'])} LUTs on LEs in {best['labs']} LABs; LUT inputs without a strict path "
           f"{best['unreachable']}")
     return 0
 

@@ -7,11 +7,12 @@ For every LAB in the window and every LE slot (both buffers of the slot), a sear
 (mapping/strictgap.py: tile pips made absolute) using only pips certify.Strict accepts; a LAB counts as reached when
 one of its LAB lines is.  Within the source LAB itself the LE's own local line always reaches (not listed).
   labconn.py [X0,Y0,X1,Y1]        (default the measured area 4,8,9,14) -> out/labconn.json
-Output: {"x,y,slot": [[tx, ty], ...]} (slot = LE slot n = 0, 2, ..., 30; LE13 / LE15 left out as in strict mode).
+Output: {"reach": {"x,y,slot": {"tx,ty": {line: excursion beyond the source / sink box, in LABs}}}, "lines": {"x,y": {"LINE": {k: [[LE, IN]]}, "LL": {...}}}} (slot = LE slot n = 0, 2, ..., 30; LE13 / LE15 left out as in strict mode).
 """
 import collections
 import json
 import os
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -45,20 +46,40 @@ def main() -> int:
             if slot // 2 in (13, 15):
                 continue
             start = [f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}" for b in (slot, slot + 1)]
-            seen, todo, reach = set(start), list(start), set()
+            # breadth-first (fewest hops), each node with the extent of its path so far; a reached LAB line keeps the
+            # path's excursion beyond the source / sink bounding box (nextpnr's routers search near the net's box:
+            # a reachable line over a far detour isn't routable for them, rd32044 2026-12-08)
+            ext = {b_: (sx, sx, sy, sy) for b_ in start}
+            todo, reach = collections.deque(start), {}
             while todo:
-                u = todo.pop()
+                u = todo.popleft()
                 pu = SG.S.parse(u)
+                x0_, x1_, y0_, y1_ = ext[u]
                 if pu and pu[0] == "LOCAL_INTERCONNECT":
-                    if (pu[1], pu[2]) in inbox and (pu[1], pu[2]) != (sx, sy):
-                        reach.add((pu[1], pu[2]))
+                    tx, ty = pu[1], pu[2]
+                    if (tx, ty) in inbox and (tx, ty) != (sx, sy):
+                        exc = max(0, min(sx, tx) - x0_, x1_ - max(sx, tx), min(sy, ty) - y0_, y1_ - max(sy, ty))
+                        d = reach.setdefault(f"{tx},{ty}", {})
+                        d[pu[3]] = min(d.get(pu[3], 99), exc)
                     continue                             # a LAB line feeds LUT inputs only
                 for v in g.get(u, ()):
-                    if v not in seen:
-                        seen.add(v)
+                    if v not in ext:
+                        pv = SG.S.parse(v)
+                        ext[v] = (min(x0_, pv[1]), max(x1_, pv[1]), min(y0_, pv[2]), max(y1_, pv[2])) if pv else ext[u]
                         todo.append(v)
-            out[f"{sx},{sy},{slot}"] = sorted(reach)
-    json.dump({"box": list(box), "reach": out}, open(os.path.join(OUT, "labconn.json"), "w"))
+            out[f"{sx},{sy},{slot}"] = {k: {str(ln): e for ln, e in sorted(v.items())} for k, v in sorted(reach.items())}
+    # per LAB: which LE inputs each LAB line and each LE's local line feed (tile pips LINEk / LLk -> LEn_INj)
+    lin = {}
+    for x, y in labs:
+        pips = _tile((x, y)) and SG.A.tile_pips(SG.m, SG.dw, SG.nb, x, y)
+        d = {"LINE": {}, "LL": {}}
+        for s_, d_ in pips or ():
+            mm = re.match(r"(LINE|LL)(\d+)$", s_)
+            mi = re.match(r"LE(\d+)_IN(\d+)$", d_)
+            if mm and mi:
+                d[mm[1]].setdefault(mm[2], []).append([int(mi[1]), int(mi[2])])
+        lin[f"{x},{y}"] = d
+    json.dump({"box": list(box), "reach": out, "lines": lin}, open(os.path.join(OUT, "labconn.json"), "w"))
     n = [len(v) for v in out.values()]
     print(f"{len(labs)} LABs, {len(out)} LE slots: reach {sum(n) / max(len(n), 1):.1f} of {len(labs) - 1} other LABs "
           f"on average -> out/labconn.json")

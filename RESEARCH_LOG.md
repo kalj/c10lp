@@ -2803,3 +2803,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   written as one-LE sets into the regions file nextpnr reads (design.py, C10LP_STRICTPLACE=1, off by default).
   rd32044 (36 LUTs): LAB-level assignment had 0 unreachable pairs but nextpnr's slot choice broke a net; LE-level
   assignment: 0 without a strict path; nextpnr routing it now.
+- 2026-12-08 12:00 **Placer, refinements from rd32044:** (1) LAB-level assignment: nextpnr's slot choice broke a net -> exact
+  LEs; (2) arc into a LUT input unroutable: a LAB line feeds only some LE inputs (each input ~16 of 38 lines; LE input
+  to LUT pin is a full crossbar) -> labconn records the lines reached, strictplace matches each LUT's incoming nets to
+  distinct inputs; (3) a far detour (R4 from X1) invisible to nextpnr's routers, which search near the net's box ->
+  labconn records each line's path excursion, the placer uses excursion <= 1 (C10LP_SP_EXC). Now: no arc is
+  unroutable alone; router2 negotiates congestion.
