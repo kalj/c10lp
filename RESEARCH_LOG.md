@@ -2827,3 +2827,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-08 14:15 **C2 small-design target reached: worker r3-056, 947 / 1,000 certified (94.7%), all bit-identical and proven
   equivalent, 0 false** (current code: plane-straddle fix, r3-054 tables; no placer).
 - 2026-12-08 14:30 Worker: the user sets BIOS 'Power Supply Idle Control: Typical Current Idle' (resets came at low load).
+- 2026-12-08 14:40 Worker: 'Typical Current Idle' set; resumed r3-057. Reset history from here on tells whether it helped.
