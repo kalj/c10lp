@@ -2809,3 +2809,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   distinct inputs; (3) a far detour (R4 from X1) invisible to nextpnr's routers, which search near the net's box ->
   labconn records each line's path excursion, the placer uses excursion <= 1 (C10LP_SP_EXC). Now: no arc is
   unroutable alone; router2 negotiates congestion.
+- 2026-12-08 12:30 **Placer: congestion.** Per-LAB line matching and a fan-in cost added; the D5 driver restricted to the exact
+  LEs whose buffer starts a strict output path. router2 then gets down to one overused wire (71,000+ iterations):
+  the heatmap puts it at X8 Y6, outside the box: a C4 shared by two nets' paths (net n60, X7Y8 -> X6Y10). The
+  placer sees lines, not the R4 / C4 wires behind them. Trying several placer seeds per design (each with router2,
+  90 s); if that's not enough, a small negotiated router inside the placer.

@@ -27,17 +27,23 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
 OUT = os.path.join(HERE, "out")
 CAP = 14
-EXC = int(os.environ.get("C10LP_SP_EXC", "1"))   # allowed path excursion beyond a net's box (LABs)
+EXC = int(os.environ.get("C10LP_SP_EXC", "1"))     # allowed path excursion beyond a net's box (LABs)
+FANIN = int(os.environ.get("C10LP_SP_FANIN", "4"))   # external nets into one LAB before a congestion cost
 
 
 def output_labs() -> set:
-    """LABs holding an LE buffer whose D5 output path is strictly certifiable (as mapping/regionscore.py)."""
+    """LEs (x, y, LE) whose buffer starts a strictly certifiable D5 output path (as mapping/regionscore.py; a path
+    starts at one buffer, so the LE matters, not just the LAB)."""
     import strictgap as SG
     d = json.load(open(os.path.join(OUT, "iopaths.json")))
     bad = lambda nodes: any(SG.S.parse(a) and SG.S.parse(b) and a != b and not a.startswith(("IOPAD", "IOIBUF"))
                             and SG.st.status(a, b).startswith("not") for a, b in zip(nodes, nodes[1:]))
-    return {tuple(map(int, re.match(r"LE_BUFFER_X(\d+)_Y(\d+)", b).groups())) for b, p in d["output"].items()
-            if not bad([b] + p)}
+    out = set()
+    for b, p in d["output"].items():
+        if not bad([b] + p):
+            mm = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)", b)
+            out.add((int(mm[1]), int(mm[2]), int(mm[3]) // 2))
+    return out
 
 
 def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
@@ -95,7 +101,7 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             a = [(x, y, n) for x, y in la for n in les]
         a = [p_ for p_ in a if (p_[0], p_[1]) in labs and p_[2] in les]
         if u == out_unit:
-            a = [p_ for p_ in a if (p_[0], p_[1]) in ol]
+            a = [p_ for p_ in a if p_ in ol]
         if not a:
             raise SystemExit(f"{u}: no allowed LE in the box")
         allowed[u] = a
@@ -162,6 +168,32 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             best = min(best, miss + max(0, npin[u] - (4 - len(used))))
         return best
 
+    # per LAB: the nets entering it from other LABs need distinct LAB lines (a line carries one signal; router2
+    # stalled on one overused wire otherwise, rd32044): a maximum bipartite matching nets -> reachable lines
+    def lab_unmatched(lab, pos):
+        need = {}
+        for u in luts:
+            if (pos[u][0], pos[u][1]) != lab:
+                continue
+            for d in ins[u]:
+                if (pos[d][0], pos[d][1]) != lab:
+                    need[d] = rlines.get(pos[d], {}).get(lab, set())
+        match = {}
+
+        def aug(d, seen):
+            for ln in need[d]:
+                if ln in seen:
+                    continue
+                seen.add(ln)
+                if ln not in match or aug(match[ln], seen):
+                    match[ln] = d
+                    return True
+            return False
+        miss = sum(1 for d in sorted(need, key=lambda d_: len(need[d_])) if not aug(d, set()))
+        # spread: the wires feeding a LAB's lines are few; many external nets into one LAB congest them (router2 stalled
+        # on X7Y11 / X7Y12 receiving nets from many sources, rd32044): beyond FANIN external nets, each costs 0.3
+        return miss + 0.3 * max(0, len(need) - FANIN)
+
     def aff_of(us):
         a = set(us)
         for u in us:
@@ -169,7 +201,8 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
         return a
 
     def cost_of(aff, pos):
-        return 10.0 * sum(unmatched(x, pos) for x in aff)
+        labs_ = {(pos[x][0], pos[x][1]) for x in aff}
+        return 10.0 * sum(unmatched(x, pos) for x in aff) + 10.0 * sum(lab_unmatched(l, pos) for l in labs_)
 
     rnd = random.Random(seed)
     pos, occ = {}, {}
@@ -210,7 +243,7 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             if v:
                 pos[v] = b
         t = 3.0 * (1 - it / steps) + 0.01
-    bad = sum(unmatched(x, pos) for x in luts)
+    bad = sum(unmatched(x, pos) for x in luts) + sum(int(lab_unmatched(l, pos)) for l in {(p_[0], p_[1]) for p_ in pos.values()})
     return {"pos": pos, "cost": round(cost, 2), "unreachable": bad, "weak": 0,
             "labs": len({(p_[0], p_[1]) for p_ in pos.values()}), "regions": regions, "rpath": rpath}
 
@@ -229,7 +262,7 @@ def main() -> int:
     for u, p_ in best["pos"].items():
         regions[u] = [list(p_)]                          # one LE: [x, y, LE]
     json.dump(regions, open(best["rpath"], "w"))
-    print(f"strictplace: {len(best['pos'])} LUTs on LEs in {best['labs']} LABs; LUT inputs without a strict path "
+    print(f"strictplace: {len(best['pos'])} LUTs on LEs in {best['labs']} LABs; LUT inputs or LAB lines without a strict path "
           f"{best['unreachable']}")
     return 0
 
