@@ -186,10 +186,10 @@ def main() -> int:
     load = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; hierarchy -top {top}; proc; "
             f"flatten; opt_clean; splitnets; rename {top} gold; "
             f"read_verilog {path}; rename decoded gate; proc; opt_clean; ")
-    # 1) registers paired by name, the pairing proven (induction depth 5: depth 2 left true points unproven, rd9645);
+    # 1) registers paired by name, the pairing proven (induction depth 10: depth 2 left true points unproven, rd9645; depth 5 in a 25-LE design, rd39251);
     # 2) else a miter of the outputs, SAT with temporal induction from all-zero registers (both power up 0)
     tries = [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
-              "equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 5; equiv_induct -seq 5; "
+              "equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 10; equiv_induct -seq 10; "
               "equiv_status -assert"),
              ("miter of the outputs, SAT with temporal induction from all-zero registers",
               "miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
