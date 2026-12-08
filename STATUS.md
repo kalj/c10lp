@@ -32,10 +32,9 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** bigger designs (10-37 registers; C2 target 70%): so far ~17% (worker 53 / 300: 56% at 10-15
-  registers, 15% at 16-25, 1% at 26-37), all correct. Building a larger measured area (X4-X9, Y8-Y14): 1,403
-  switches by correlation (here, validation big3a running), the remaining 2,342 keys measured directly on the worker
-  overnight (r3-054). Small designs: 85%. Worker: new PSU, 4.5 h at 100% without a reset.
+- **Running now:** bigger designs (10-37 registers; C2 target 70%) on the larger measured area (X4-X9, Y8-Y14):
+  **31%** (here big4a 31 / 100: 72% at 10-15 registers, 34% at 16-25, 0% at 26-37; worker r3-055 42 / 135 so far),
+  all correct. Small designs: 85%. Testing whole-area boxes for the largest designs.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode

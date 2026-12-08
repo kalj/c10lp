@@ -2793,3 +2793,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-08 05:35 Merged r3-054: drivers at their position 8,637, class 2,542; line selects class 3,863, at their position
   13,484. Here: rebuild and big4a (100 bigger designs, 40-min budget). Worker (the user: use it when useful): r3-055,
   300 bigger designs on the same tables, up to 75%.
+- 2026-12-08 09:30 **big4a (larger area measured, 40-min budget): 31 / 100 certified (was 19%), all bit-identical and proven
+  equivalent;** 10-15 registers 18 / 25 (72%), 16-25: 13 / 38 (34%), 26-37: 0 / 37; 11 budget stops. Worker r3-055 so
+  far 42 / 135 (31%). Experiment: 10 refused 26-37-register designs in a 6x5 / 6x7 box (the whole measured area).
