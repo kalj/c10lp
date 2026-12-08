@@ -2790,3 +2790,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   too tight for bigger designs (big-box attempts are slower); next validation with a larger budget, after r3-054.
 - 2026-12-08 05:00 Worker reset ~03:51 (first with the new PSU) during r3-054 command 62 / 66, at low load like most earlier
   resets; resumed by the user 04:54. Suggested BIOS 'Power Supply Idle Control: Typical Current Idle'.
+- 2026-12-08 05:35 Merged r3-054: drivers at their position 8,637, class 2,542; line selects class 3,863, at their position
+  13,484. Here: rebuild and big4a (100 bigger designs, 40-min budget). Worker (the user: use it when useful): r3-055,
+  300 bigger designs on the same tables, up to 75%.
