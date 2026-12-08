@@ -2839,3 +2839,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   that second cell, yet the rule stayed "proven" at other positions. Fix: an r4r4 key with any Quartus correction is
   no proven rule (14 keys). The spine-column widening of 2026-12-06 is kept (conservative) but its evidence is
   re-attributed (DECISIONS.md). Strict database rebuilt; the worker restarts on the fix.
+- 2026-12-08 19:40 Yosys versions differ (benny 0.52, here 0.66): netlists differ, so placements and routes (rd38148). The user
+  will build upstream v0.66 on benny (2026-12-09); then a lock.json hash comparison. Toolchain pinning is needed for C7.
