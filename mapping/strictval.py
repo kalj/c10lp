@@ -54,6 +54,10 @@ def pick(regions: list, pins: set, k: int, big: int = 2, nreg: int = 0) -> list:
     # for designs above 15 registers (rd32044, 36 registers: certified there and bit-identical, 2026-12-08)
     area = [os.environ["SV_AREA"]] if os.environ.get("SV_AREA") else []
     # (first for every design: tried last, designs of 10-15 registers ran out of their budget before reaching it)
+    # above 15 registers only the area (1 of 88 such designs ever certified in a small box; trying them took a third of
+    # the bigger designs past their budget, r3-057): its time goes to more placer seeds instead (SV_BIG_SEEDS)
+    if area and nreg > 15:
+        return area
     return area + (bigs + small if nreg > 15 else small + bigs)
 
 
@@ -108,6 +112,8 @@ def _one(seed: int, regions: list) -> dict:
             rec["certified"] = False                     # cross-check: there is no certified file; the break skipped
             return rec                                   # the loop's else and crashed the result loop, 2026-12-07)
         env = dict(os.environ, C10LP_REGIONS=r, NPNR_PAR=os.environ.get("NPNR_PAR", "2"))
+        if os.environ.get("SV_AREA") == r and os.environ.get("SV_BIG_SEEDS"):
+            env["C10LP_SP_SEEDS"] = os.environ["SV_BIG_SEEDS"]   # placer seeds in the area (design.py)
         # its own process group, killed whole on timeout (a plain timeout killed make only; nextpnr kept running)
         import signal
         p = subprocess.Popen(["make", "design", f"V={v}", f"TOP={top}", "STRICT=1", "NOCHECK=1"], cwd=HERE, env=env,

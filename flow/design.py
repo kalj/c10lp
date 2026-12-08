@@ -81,7 +81,7 @@ def main() -> int:
             rp = f"out/npnr_{top}_regions.json"
             orig = open(os.path.join(HERE, rp)).read()
             out = None
-            for psd in (1, 11, 21, 31, 41, 51, 61, 71):
+            for psd in range(1, 10 * int(os.environ.get("C10LP_SP_SEEDS", "8")), 10):
                 open(os.path.join(HERE, rp), "w").write(orig)
                 sp = subprocess.run([sys.executable, "nextpnr/strictplace.py", f"out/npnr_{top}.json", REGIONS.split(";")[0],
                                      "--seed", str(psd)], cwd=HERE, capture_output=True, text=True)
