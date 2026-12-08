@@ -2851,3 +2851,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   false alarms (C5: rd38208, rd39251; bit-identical files). Changes: designs above 15 registers try only the area,
   with 16 placer seeds (SV_BIG_SEEDS). Worker: r3-059 (300 bigger, corrected r4r4, these settings), r3-060 (the
   false alarms' netlists).
+- 2026-12-08 23:30 **The two decompile false alarms (C5): proof depth.** rd39251 proven at induction depth 10 (was 5); snetlist now
+  uses 10. rd38208: originally fully decoded (no unknown cells at certification); its re-decode for the diagnosis, on
+  the newer code, flagged R4_X5_Y8_I22 -> R4_X2_Y8_I23 as unexplained because key (22 -> 23, -3) lost its proven
+  status this evening (one hopfix refusal); its file is bit-identical to Quartus. A certificate holds for the tables
+  it was made with (the 'tables' fingerprint).
