@@ -2828,3 +2828,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   equivalent, 0 false** (current code: plane-straddle fix, r3-054 tables; no placer).
 - 2026-12-08 14:30 Worker: the user sets BIOS 'Power Supply Idle Control: Typical Current Idle' (resets came at low load).
 - 2026-12-08 14:40 Worker: 'Typical Current Idle' set; resumed r3-057. Reset history from here on tells whether it helped.
+- 2026-12-08 18:10 **Worker r3-057 (bigger designs with the placer) so far 98 / 144 (68%); one false certificate, rd38148** (box
+  4,8,9,14): 139 / 139 branches honoured, one cell differs (Quartus sets (347, 35, 5), LAB X8Y8's area, frame +16, row
+  -47). Rebuilt here (same commit, same placer seeds; sha256 b030d595...): **bit-identical** to Quartus. The worker's
+  build or its cross-check differs; r3-058 asks for its routes and a repeat cross-check.
