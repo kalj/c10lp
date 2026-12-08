@@ -2821,3 +2821,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   above 15 registers.
 - 2026-12-08 13:10 **Bigger designs with the connectivity-aware placement: 16 of the first 19 certified (84%), all bit-identical and
   proven equivalent**; 10-15 registers 7 / 7, 16-25: 3 / 4, **26-37: 6 / 8 (was 0%)**; 8 in the whole-area box.
+- 2026-12-08 14:15 **big6a final: 27 / 40 (67%), all bit-identical and proven equivalent;** 10-15 registers 10 / 15, 16-25: 7 / 10,
+  26-37: 10 / 15; 13 budget stops: 10-15-register designs tried the area last and ran out of budget. Now the area
+  first for every design; batches big7a (60 bigger) and r10a (100 small) with the placer.
