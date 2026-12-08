@@ -64,7 +64,7 @@ def main() -> int:
         for b0 in range(1, seeds + 1, par):
             batch = list(range(b0, min(b0 + par, seeds + 1)))
             with cf.ThreadPoolExecutor(len(batch)) as ex:
-                rcs = list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", "router1", "--write",
+                rcs = list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", os.environ.get("C10LP_ROUTER", "router1"), "--write",
                                                          f"{routed}.s{sd}"], f"{log}.s{sd}", env), batch))
             ok = [sd for sd, rc in zip(batch, rcs) if rc == 0]
             for sd in batch:

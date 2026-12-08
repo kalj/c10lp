@@ -2814,3 +2814,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   the heatmap puts it at X8 Y6, outside the box: a C4 shared by two nets' paths (net n60, X7Y8 -> X6Y10). The
   placer sees lines, not the R4 / C4 wires behind them. Trying several placer seeds per design (each with router2,
   90 s); if that's not enough, a small negotiated router inside the placer.
+- 2026-12-08 12:50 **First large design certified with the connectivity-aware placement: rd32044 (36 registers, 36 LUTs)** in the
+  measured area (4,8,9,14): 2nd... placer seed 1 routed (router2), certified by construction, every bit decoded,
+  proven equivalent, **Quartus cross-check bit-identical (142 / 142 branches)**. Flow: design.py C10LP_STRICTPLACE=1
+  tries 8 placer seeds, each with one router2 attempt; strictval SV_AREA=x0,y0,x1,y1 puts the area first for designs
+  above 15 registers.

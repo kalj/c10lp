@@ -75,10 +75,28 @@ def main() -> int:
                    "--out-le", "auto"] + (["--out-region", REGIONS.split(";")[0]] if "C10LP_REGIONS" in os.environ else []),
                   "netlist", env).strip().splitlines()[0 if is_rom else -1])
         if strict and os.environ.get("C10LP_STRICTPLACE") == "1":
-            # connectivity-aware LAB assignment (nextpnr/strictplace.py) into the regions file nextpnr reads
-            sp = subprocess.run([sys.executable, "nextpnr/strictplace.py", f"out/npnr_{top}.json", REGIONS.split(";")[0]],
-                                cwd=HERE, capture_output=True, text=True)
-            print((sp.stdout + sp.stderr).strip().splitlines()[-1] if (sp.stdout + sp.stderr).strip() else "strictplace: no output")
+            # connectivity-aware LE assignment (nextpnr/strictplace.py) into the regions file nextpnr reads; several
+            # placer seeds, each with one quick router2 attempt (the remaining conflicts are shared R4 / C4 wires the
+            # placer doesn't see: rd32044 routed with the 2nd seed, 2026-12-08)
+            rp = f"out/npnr_{top}_regions.json"
+            orig = open(os.path.join(HERE, rp)).read()
+            out = None
+            for psd in (1, 11, 21, 31, 41, 51, 61, 71):
+                open(os.path.join(HERE, rp), "w").write(orig)
+                sp = subprocess.run([sys.executable, "nextpnr/strictplace.py", f"out/npnr_{top}.json", REGIONS.split(";")[0],
+                                     "--seed", str(psd)], cwd=HERE, capture_output=True, text=True)
+                msg = (sp.stdout + sp.stderr).strip().splitlines()
+                print(f"placer seed {psd}: " + (msg[-1] if msg else "no output"))
+                if sp.returncode:
+                    break
+                env2 = dict(env, C10LP_ROUTER="router2", C10LP_SEEDS="1", C10LP_ROUNDS="1")
+                out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
+                           "--region", REGIONS.split(";")[0], "--seeds", "1", "--rounds", "1"], "nextpnr (placed)", env2,
+                          fail=False)
+                if out is not None:
+                    break
+            if out is not None:
+                break
         last = (gen, skip) == tries[-1]
         out = run([sys.executable, "nextpnr/npnr_io.py", f"out/npnr_{top}.json", f"out/npnr_{top}_side.json", top,
                    "--region", REGIONS, "--seeds", os.environ.get("C10LP_SEEDS", "20" if not is_rom else "8"),

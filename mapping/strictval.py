@@ -50,7 +50,10 @@ def pick(regions: list, pins: set, k: int, big: int = 2, nreg: int = 0) -> list:
     ok = [r for r in regions if pins <= set(r.get("pins", "ABCD"))]
     small, bigs = [r["box"] for r in ok if size(r) <= 6][:k], [r["box"] for r in ok if size(r) > 6][:big]
     # designs with more than 15 registers never certified in a small box (big2a: 1 / 88): big boxes first
-    return bigs + small if nreg > 15 else small + bigs
+    # SV_AREA: the measured area for connectivity-aware placement (C10LP_STRICTPLACE=1, nextpnr/strictplace.py): first
+    # for designs above 15 registers (rd32044, 36 registers: certified there and bit-identical, 2026-12-08)
+    area = [os.environ["SV_AREA"]] if os.environ.get("SV_AREA") else []
+    return area + bigs + small if nreg > 15 else small + bigs + area
 
 
 def batch_dir(res: str = None) -> str:
