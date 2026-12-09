@@ -27,11 +27,24 @@ OUT = os.path.join(HERE, "out")
 NPNR = os.environ.get("NEXTPNR", os.path.join(HERE, "..", "nextpnr", "build", "nextpnr-himbaechel"))
 
 
-def run(cmd, log, env, timeout=120):    # router1 can churn on congested designs (rd410: 36,000 iterations in 60 s)
+# Deterministic stops (C7): both routers give up after a fixed amount of work (nextpnr/route-caps.patch), not after a
+# wall-clock time, so a result never depends on the machine's load.  Successful routes need at most 139 router2
+# iterations and 321 router1 arc routes (~360 routes of 2026-12-09); a router1 attempt that churns ran to tens of
+# thousands (rd410: 36,000 in 60 s).
+R2_MAX_ITER = int(os.environ.get("C10LP_R2_MAXITER", "1000"))
+R1_MAX_ARCS = int(os.environ.get("C10LP_R1_MAXARCS", "5000"))
+CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]
+
+
+def run(cmd, log, env, timeout=900):
+    """One nextpnr run.  The timeout is only a safety net (the caps stop a run within seconds); if it ever fires the
+    result depended on the clock, so it is reported loudly."""
     with open(log, "w") as f:
         try:
-            return subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, timeout=timeout, env=env).returncode
+            return subprocess.run(cmd + CAPS, stdout=f, stderr=subprocess.STDOUT, timeout=timeout, env=env).returncode
         except subprocess.TimeoutExpired:
+            print(f"WARNING: nextpnr hit the {timeout} s safety timeout ({os.path.basename(log)}): this result depends "
+                  f"on the machine's speed (C7)", file=sys.stderr, flush=True)
             return 124
 
 
