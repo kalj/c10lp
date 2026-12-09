@@ -2897,3 +2897,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Yosys 0.66):** same outcome for 99 / 100 shared seeds, 71 / 73 shared certificates byte-identical; the 2 others
   certified in different regions after a region failed on one machine only: nextpnr's per-seed time limit (120 s)
   makes borderline routings load-dependent. C7 will need a deterministic flow (no wall-clock limits deciding results).
+- 2026-12-09 18:45 **Most refused bigger designs ran out of time:** of 108 refused (big12a + big13), 73 hit the 40-min budget. Test: the
+  budget-stopped designs rerun with a 2-h budget, 30 here and the worker's 73 (r3-066).
