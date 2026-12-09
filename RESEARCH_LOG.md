@@ -2863,3 +2863,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-09 01:00 Until the Yosys upgrade (~08:30): worker r3-062 (100%): the area's remaining 1,203 line-select and 713 driver keys,
   measured directly (repeats now independent); here big10b: the same 60 designs as big10a (72%) with the worker's
   settings (area only, 16 seeds), to separate the region policy from the Yosys version.
+- 2026-12-09 05:05 **Region policy settled:** the same 60 bigger designs: area first then all boxes, 8 placer seeds: 43 (72%); area only, 16
+  seeds: 38 (63%), a subset (5 certified only in a big box after the area). 'Area only' reverted. It explains much of
+  the worker's lower rate (r3-059: 58%); the rest may be Yosys 0.52 vs 0.66.

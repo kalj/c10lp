@@ -54,10 +54,8 @@ def pick(regions: list, pins: set, k: int, big: int = 2, nreg: int = 0) -> list:
     # for designs above 15 registers (rd32044, 36 registers: certified there and bit-identical, 2026-12-08)
     area = [os.environ["SV_AREA"]] if os.environ.get("SV_AREA") else []
     # (first for every design: tried last, designs of 10-15 registers ran out of their budget before reaching it)
-    # above 15 registers only the area (1 of 88 such designs ever certified in a small box; trying them took a third of
-    # the bigger designs past their budget, r3-057): its time goes to more placer seeds instead (SV_BIG_SEEDS)
-    if area and nreg > 15:
-        return area
+    # (not the area alone for designs above 15 registers: tried 2026-12-08, same 60 designs: 38 certified against 43 with
+    # the other boxes after the area; 5 certified only in a big box)
     return area + (bigs + small if nreg > 15 else small + bigs)
 
 
