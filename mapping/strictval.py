@@ -93,10 +93,14 @@ def one(seed: int, regions: list) -> dict:
 
 def _one(seed: int, regions: list) -> dict:
     import designcheck as DC
-    top = f"rd{seed}"
-    v = os.path.join(OUT, f"{top}.v")
     # SV_MAXREG > 8: the bigger class (10..SV_MAXREG registers; C2's 70% target for 10-37)
-    src = DC.design(seed, int(os.environ.get("SV_MAXREG", "8")))
+    return run_design(f"rd{seed}", DC.design(seed, int(os.environ.get("SV_MAXREG", "8"))), regions)
+
+
+def run_design(top: str, src: str, regions: list) -> dict:
+    """Any design (Verilog source, module `top`): strict build over the picked regions, then Quartus's cross-check of
+    a certified file (also used by mapping/c3set.py, the C3 composition test set)."""
+    v = os.path.join(OUT, f"{top}.v")
     open(v, "w").write(src)
     regions = pick(regions, used_pins(src), K, nreg=len(re.findall(r"always @", src)))
     import time as _time

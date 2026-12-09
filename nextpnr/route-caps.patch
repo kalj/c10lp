@@ -1,0 +1,76 @@
+diff --git a/common/kernel/command.cc b/common/kernel/command.cc
+index 056baa3..d588b22 100644
+--- a/common/kernel/command.cc
++++ b/common/kernel/command.cc
+@@ -397,6 +397,8 @@ po::options_description CommandHandler::getGeneralOptions()
+                           "enable experimental timing-driven ripup in router (deprecated; use --tmg-ripup instead)");
+ 
+     general.add_options()("router2-alt-weights", "use alternate router2 weights");
++    general.add_options()("router2-max-iter", po::value<int>(), "router2: give up after N iterations (0: no limit)");
++    general.add_options()("router1-max-arcs", po::value<int>(), "router1: give up after N arc routes (0: no limit)");
+ 
+     general.add_options()("report", po::value<std::string>(),
+                           "write timing and utilization report in JSON format to file");
+@@ -530,6 +532,10 @@ void CommandHandler::setupContext(Context *ctx)
+ 
+     if (vm.count("router2-alt-weights"))
+         ctx->settings[ctx->id("router2/alt-weights")] = true;
++    if (vm.count("router2-max-iter"))
++        ctx->settings[ctx->id("router2/maxIter")] = vm["router2-max-iter"].as<int>();
++    if (vm.count("router1-max-arcs"))
++        ctx->settings[ctx->id("router1/maxArcRoutes")] = vm["router1-max-arcs"].as<int>();
+ 
+     if (vm.count("static-dump-density"))
+         ctx->settings[ctx->id("static/dump_density")] = true;
+diff --git a/common/route/router1.cc b/common/route/router1.cc
+index ba804ef..f6725f2 100644
+--- a/common/route/router1.cc
++++ b/common/route/router1.cc
+@@ -1187,7 +1187,13 @@ bool router1(Context *ctx, const Router1Cfg &cfg)
+         log_info("   IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|\n");
+ 
+         auto prev_time = rstart;
++        const int max_arcs = ctx->setting<int>("router1/maxArcRoutes", 0);
++        int64_t arc_routes = 0;
+         while (!router.arc_queue.empty()) {
++            if (max_arcs > 0 && ++arc_routes > max_arcs) {
++                log_warning("Router1 gave up after %d arc routes (--router1-max-arcs).\n", max_arcs);
++                return false;
++            }
+             if (++iter_cnt % 1000 == 0) {
+                 auto curr_time = std::chrono::high_resolution_clock::now();
+                 log_info("%10d | %8d %10d | %4d %5d | %9d| %10.02f %10.02f|\n", iter_cnt, router.arcs_with_ripup,
+diff --git a/common/route/router2.cc b/common/route/router2.cc
+index 88d47d0..7728382 100644
+--- a/common/route/router2.cc
++++ b/common/route/router2.cc
+@@ -1803,6 +1803,8 @@ struct Router2
+                          overused_wires, total_wire_overuse, resource_str.c_str(),
+                          (overused_wires > 0 || tmgfail > 0) ? "NA" : std::to_string(arch_fail).c_str());
+             ++iter;
++            if (cfg.max_iter > 0 && iter > cfg.max_iter && !failed_nets.empty())
++                log_error("Router2 gave up after %d iterations (--router2-max-iter)\n", cfg.max_iter);
+             if (curr_cong_weight < 1e9)
+                 curr_cong_weight += cfg.curr_cong_mult;
+         } while (!failed_nets.empty());
+@@ -1850,6 +1852,7 @@ void router2(Context *ctx, const Router2Cfg &cfg)
+ 
+ Router2Cfg::Router2Cfg(Context *ctx)
+ {
++    max_iter = ctx->setting<int>("router2/maxIter", 0);
+     backwards_max_iter = ctx->setting<int>("router2/bwdMaxIter", 20);
+     global_backwards_max_iter = ctx->setting<int>("router2/glbBwdMaxIter", 200);
+     bb_margin_x = ctx->setting<int>("router2/bbMargin/x", 3);
+diff --git a/common/route/router2.h b/common/route/router2.h
+index 629453c..aa318db 100644
+--- a/common/route/router2.h
++++ b/common/route/router2.h
+@@ -32,6 +32,8 @@ struct Router2Cfg
+ {
+     Router2Cfg(Context *ctx);
+ 
++    // Give up after this many rip-up iterations (0: no limit); a deterministic stop instead of a wall-clock one
++    int max_iter;
+     // Maximum iterations for backwards routing attempt
+     int backwards_max_iter;
+     // Maximum iterations for backwards routing attempt for global nets

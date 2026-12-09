@@ -36,17 +36,26 @@ def main() -> int:
     import tpatch
     import xdev
     import ycheck
-    tpl, _extra = ycheck.fresh_template(TOP)
-    if not os.path.isdir(os.path.join(HERE, "templates", tpl)):
-        raise SystemExit(f"STOP: no template {tpl}: run flow/ycheck.py out/{TOP}.json {TOP} --timing --fresh first")
-    ref = F.Project(tpatch.job(tpl, [m for _, m in xdev.tpl_luts(tpl)]), E.ROOT).base_rbf
     fname = f"ypnr_{TOP}.rbf"
-    ours = open(os.path.join(OUT, fname), "rb").read()
-    cells = sorted(E.core_diff(ref, ours))
-    errs = gate.check(ref, ours, [], extra_cells=cells)
-    if errs:
-        raise SystemExit(f"STOP: gate refuses {fname}: {errs}")
-    print(f"{fname}: {len(cells)} core cells differ from Quartus's build of the same netlist, gate PASS")
+    if "--c6" in sys.argv:
+        # goal C, C6: a strict-certified file never compared to Quartus (lib/hwtest.c6_check)
+        errs = hwtest.c6_check(TOP)
+        if errs:
+            raise SystemExit(f"STOP: C6 checks refuse {fname}: {errs}")
+        print(f"{fname}: C6 checks PASS (strict certificate, fully decoded, proven equivalent, periphery as the "
+              f"cross-checked build); no comparison with Quartus")
+    else:
+        tpl, _extra = ycheck.fresh_template(TOP)
+        if not os.path.isdir(os.path.join(HERE, "templates", tpl)):
+            raise SystemExit(f"STOP: no template {tpl}: run flow/ycheck.py out/{TOP}.json {TOP} --timing --fresh first")
+        ref = F.Project(tpatch.job(tpl, [m for _, m in xdev.tpl_luts(tpl)]), E.ROOT).base_rbf
+        fname = f"ypnr_{TOP}.rbf"
+        ours = open(os.path.join(OUT, fname), "rb").read()
+        cells = sorted(E.core_diff(ref, ours))
+        errs = gate.check(ref, ours, [], extra_cells=cells)
+        if errs:
+            raise SystemExit(f"STOP: gate refuses {fname}: {errs}")
+        print(f"{fname}: {len(cells)} core cells differ from Quartus's build of the same netlist, gate PASS")
     bench = hwtest.Bench("/dev/ttyACM0")
     bench.cmd("I")
 

@@ -307,3 +307,31 @@ def summary(res: dict, path: str) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def c6_check(top: str) -> list:
+    """Goal C's C6 (silicon, never cross-checked): instead of the Quartus gate, the file must be strict-certified by
+    construction, decode with no unexplained cell, decompile to a netlist proven equivalent to the design, and keep
+    its periphery identical to the same design's earlier Quartus-cross-checked build (out/c6ref/, saved 2026-12-09).
+    User's OK for C6 2026-12-09 (an exception to board rule 2, for these files only)."""
+    import subprocess as _sp
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    errs = []
+    r = _sp.run([sys.executable, "flow/certify.py", "--strict", top], cwd=here, capture_output=True, text=True)
+    if "certified by construction" not in r.stdout:
+        errs.append("not strict-certified")
+    r = _sp.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=here, capture_output=True, text=True)
+    if "unknown" in r.stdout or not r.stdout.strip():
+        errs.append(f"decode: {r.stdout.strip()[:120]}")
+    r = _sp.run([sys.executable, "flow/snetlist.py", f"examples/{top}.v", top], cwd=here, capture_output=True, text=True)
+    if "EQUIVALENT (" not in r.stdout:
+        errs.append("decompiled netlist not proven equivalent")
+    ref = os.path.join(here, "out", "c6ref", f"ypnr_{top}.rbf")
+    if not os.path.exists(ref):
+        errs.append("no periphery reference")
+    else:
+        import explain as _E
+        n = _E.periph_diff(open(ref, "rb").read(), open(os.path.join(here, "out", f"ypnr_{top}.rbf"), "rb").read())
+        if n:
+            errs.append(f"periphery differs from the cross-checked build in {n} bits")
+    return errs
