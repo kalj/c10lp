@@ -2899,3 +2899,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   makes borderline routings load-dependent. C7 will need a deterministic flow (no wall-clock limits deciding results).
 - 2026-12-09 18:45 **Most refused bigger designs ran out of time:** of 108 refused (big12a + big13), 73 hit the 40-min budget. Test: the
   budget-stopped designs rerun with a 2-h budget, 30 here and the worker's 73 (r3-066).
+- 2026-12-09 23:35 **Decompiler (C5) gaps found by the C6 preparation:** (1) a one-bit register net that Yosys 0.66 keeps
+  as name[0] (cnt_en's c[0]: "c_dffeas_q_6_d_$lut_Y.A[0]") was never paired, so the whole counter's carry stayed
+  unproven: aliases for both spellings. (2) The decompiler modelled clock enables but no clears: async clear (CLRN,
+  control slot 0) and sync clear (SCLR, slot 2) now decompiled from the decoded LAB control bits and per-register
+  enables, with data/dffeas_equiv.v's semantics. cnt_en / cnt_clr / cnt_sclr / pins / lock: all five strict-certified
+  in the area box and proven equivalent; negative control (one register's clear removed): refused. The validation
+  designs use no clears, so earlier C5 results are unaffected.

@@ -129,6 +129,15 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> s
     for k in rules:
         if k[0] == "ctlmux" and k[3].endswith("|2") and ("ctlport", k[1], k[2], "ENA") in rules:
             ena[(k[1], k[2])] = trace(f"LOCAL_INTERCONNECT_X{k[1]}_Y{k[2]}_N0_I{k[3].split('|')[0]}") or "1'b1"
+    # clears per LAB (asm.py Asm.CONTROL): CLRN through the control mux's slot 0, SCLR through slot 2, each register
+    # using one only when its own enable bit (aclr_en / sclr_en) is set; semantics as data/dffeas_equiv.v (the gold's
+    # model): asynchronous clear (active low), then a synchronous clear (active high) under the clock enable
+    clrn, sclr = {}, {}
+    for k in rules:
+        if k[0] == "ctlmux" and k[3].endswith("|0") and ("ctlport", k[1], k[2], "CLRN") in rules:
+            clrn[(k[1], k[2])] = trace(f"LOCAL_INTERCONNECT_X{k[1]}_Y{k[2]}_N0_I{k[3].split('|')[0]}")
+        if k[0] == "ctlmux" and k[3].endswith("|2") and ("ctlport", k[1], k[2], "SCLR") in rules:
+            sclr[(k[1], k[2])] = trace(f"LOCAL_INTERCONNECT_X{k[1]}_Y{k[2]}_N0_I{k[3].split('|')[0]}")
     regs = []
     for x, y, n in used:
         cells = lutpos._predict_phys(x, y, n)
@@ -138,7 +147,18 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> s
         lines.append(f"  assign f_{x}_{y}_{n} = m_{x}_{y}_{n}[{{{ins[3]}, {ins[2]}, {ins[1]}, {ins[0]}}}];")
         if ("pair", x, y, n) in rules:
             en = ena.get((x, y), "1'b1")
-            regs.append(f"  reg q_{x}_{y}_{n} = 1'b0;\n  always @(posedge K) if ({en}) q_{x}_{y}_{n} <= f_{x}_{y}_{n};")
+            q_, f_ = f"q_{x}_{y}_{n}", f"f_{x}_{y}_{n}"
+            cl = clrn.get((x, y)) if ("aclr_en", x, y, n) in rules else None
+            sc = sclr.get((x, y)) if ("sclr_en", x, y, n) in rules else None
+            for kind, sig in (("aclr_en", cl), ("sclr_en", sc)):
+                if (kind, x, y, n) in rules and sig is None:
+                    problems.append(f"LE X{x}Y{y} N{n}: {kind} set but its LAB's control line not traced")
+            nxt = f"({sc}) ? 1'b0 : {f_}" if sc else f_
+            if cl:
+                regs.append(f"  reg {q_} = 1'b0;\n  always @(posedge K or negedge {cl}) if (!{cl}) {q_} <= 1'b0; "
+                            f"else if ({en}) {q_} <= {nxt};")
+            else:
+                regs.append(f"  reg {q_} = 1'b0;\n  always @(posedge K) if ({en}) {q_} <= {nxt};")
         else:
             lines.append(f"  wire q_{x}_{y}_{n} = 1'b0;")
     # D5: the output path's line in the I/O block at X6Y0, traced back
@@ -161,6 +181,11 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> s
         bit = f"\\{nm}[{i}] " if w > 1 else (nm if re.match(r"[A-Za-z_]\w*$", nm) else f"\\{nm} ")
         decl_alias.append(f"  wire {bit};")
         alias.append(f"  assign {bit} = q_{x}_{y}_{n};")
+        if w == 1:
+            # the gold may keep a one-bit net as name[0] (cnt_en under Yosys 0.66: "c_dffeas_q_6_d_$lut_Y.A[0]"); an
+            # alias for both spellings, the unmatched one is ignored by equiv_make (bit 0 unpaired left all 24 unproven)
+            decl_alias.append(f"  wire \\{nm}[0] ;")
+            alias.append(f"  assign \\{nm}[0]  = q_{x}_{y}_{n};")
     src = f"module decoded({decl});\n"
     src += "\n".join(extra + lines + regs + decl_alias + alias) + f"\n  assign Q = {q or "1'b0"};\nendmodule\n"
     return src, problems, len(used)
