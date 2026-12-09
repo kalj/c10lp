@@ -2906,3 +2906,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   enables, with data/dffeas_equiv.v's semantics. cnt_en / cnt_clr / cnt_sclr / pins / lock: all five strict-certified
   in the area box and proven equivalent; negative control (one register's clear removed): refused. The validation
   designs use no clears, so earlier C5 results are unaffected.
+- 2026-12-09 23:36 **C6 met: five strict-certified designs, never compared to Quartus, pass on the board** (the user's OK
+  for C6 today): pins 16 / 16, lock 24 / 24, cnt_en / cnt_clr / cnt_sclr counting at 2.865 Hz (predicted 2.861) with
+  the enable, async clear and sync clear holding. Before each load: strict certificate, every set cell decoded,
+  decompiled netlist proven equivalent, periphery identical to the earlier cross-checked build (`--c6` in pinstest /
+  locktest / cntentest). All-zero control before and after each: D5 low. Hashes: data/c6_sha256.txt.
