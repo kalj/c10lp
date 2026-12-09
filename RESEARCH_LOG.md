@@ -2860,3 +2860,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   0 false;** 10-15: 51 / 66, 16-25: 64 / 104, 26-37: 58 / 130; budget stops 12 (was 102), no reset. Here big10a (same
   tables, all boxes, 8 seeds): 43 / 60 (72%). Together ~61%. The machines differ (58% vs 72%): Yosys 0.52 vs 0.66 is the
   prime suspect; with 0.66 on both (planned today), a same-settings comparison decides the region policy.
+- 2026-12-09 01:00 Until the Yosys upgrade (~08:30): worker r3-062 (100%): the area's remaining 1,203 line-select and 713 driver keys,
+  measured directly (repeats now independent); here big10b: the same 60 designs as big10a (72%) with the worker's
+  settings (area only, 16 seeds), to separate the region policy from the Yosys version.
