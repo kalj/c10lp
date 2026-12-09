@@ -13,7 +13,7 @@ Updated 2026-12-09 23:30.
   Met: C1 (by construction), C6 (silicon: 5 / 5 strict-certified designs pass on the board), C4 (0 false certificates; ~550 on the current code, each cross-checked by Quartus), C5
   (every certified file decoded and proven equivalent). C2: small designs **95%** (met), bigger designs **66.5%**
   (target 70%; connectivity-aware placement and the measured area X4-X9 / Y8-Y14). Open: C3 (composition test set),
-  C7 (determinism: nextpnr's wall-clock limits), memory and multipliers moved out of goal C (the user,
+  C7 (determinism: route caps in, byte-identical under load here; cross-machine test and fresh-clone test open), memory and multipliers moved out of goal C (the user,
   2026-12-09: after goal C, with carry chains and RAM). Milestones: R1, R2 done; R3 ~80%; R4 ~80%; R5 ~90%; R6 ~60%; R7 ~30%; R8 not started.
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with

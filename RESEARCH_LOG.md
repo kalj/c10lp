@@ -2911,3 +2911,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   the enable, async clear and sync clear holding. Before each load: strict certificate, every set cell decoded,
   decompiled netlist proven equivalent, periphery identical to the earlier cross-checked build (`--c6` in pinstest /
   locktest / cntentest). All-zero control before and after each: D5 low. Hashes: data/c6_sha256.txt.
+- 2026-12-09 23:57 **C7: nextpnr made deterministic.** Neither router had a working iteration limit (router1 reads
+  router1/maxIterCnt but never uses it; router2 loops until routed), so the 120 s wall-clock timeout decided borderline
+  attempts, and its outcome depended on load (2 of 73 shared certificates differed between the machines). Patched
+  (nextpnr/route-caps.patch, on the pinned commit c54af70): --router2-max-iter 1000 and --router1-max-arcs 5000
+  (successful routes need at most 139 / 321 over ~360 routes); the timeout is now a reported 900 s safety net. The
+  five C6 designs rebuild byte-identical to their silicon-passed files on an idle machine and at load average 15.
+  Cross-machine test queued on the worker (r3-067).
