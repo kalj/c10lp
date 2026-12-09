@@ -2868,3 +2868,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   the worker's lower rate (r3-059: 58%); the rest may be Yosys 0.52 vs 0.66.
 - 2026-12-09 08:35 Worker resets at ~04:41 and ~08:20 (low load) despite 'Typical Current Idle'; r3-062 stopped at 29 of 64 commands
   (results kept: out/muxenum_r62.json). Suggested next: disable Global C-State Control; then a memory test.
+- 2026-12-09 08:50 Worker: Global C-State Control disabled, Yosys 0.66 installed (the user). r3-063: lock.json hash check, then
+  r3-062's remaining 35 commands (75%).
