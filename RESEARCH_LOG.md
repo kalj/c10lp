@@ -2923,3 +2923,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   beside random logic): 17 strict-certified, all 17 bit-identical to Quartus's build of the same routing and proven
   equivalent; 0 differing.** 2 refused (c3_ctl2, c3_mix1: the 40-min budget). The examples' builds in this run were
   again byte-identical to the silicon-passed files (data/c6_sha256.txt): a third deterministic rebuild.
+- 2026-12-10 01:00 **C7 fresh-clone test passes (flow/clonetest.sh):** a clone of the committed HEAD and of nextpnr at
+  c54af70 with route-caps.patch, Quartus and the Quartus corpus unreachable: nextpnr and the strict chip database built
+  in the clone (database identical to the local one, 58337dbd...), and pins / lock / cnt_en / cnt_clr / cnt_sclr
+  certified and byte-identical to their silicon-passed files: 5 / 5. ~13 minutes in all.
