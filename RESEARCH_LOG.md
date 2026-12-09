@@ -2866,3 +2866,5 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-09 05:05 **Region policy settled:** the same 60 bigger designs: area first then all boxes, 8 placer seeds: 43 (72%); area only, 16
   seeds: 38 (63%), a subset (5 certified only in a big box after the area). 'Area only' reverted. It explains much of
   the worker's lower rate (r3-059: 58%); the rest may be Yosys 0.52 vs 0.66.
+- 2026-12-09 08:35 Worker resets at ~04:41 and ~08:20 (low load) despite 'Typical Current Idle'; r3-062 stopped at 29 of 64 commands
+  (results kept: out/muxenum_r62.json). Suggested next: disable Global C-State Control; then a memory test.
