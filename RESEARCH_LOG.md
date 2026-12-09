@@ -2870,3 +2870,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (results kept: out/muxenum_r62.json). Suggested next: disable Global C-State Control; then a memory test.
 - 2026-12-09 08:50 Worker: Global C-State Control disabled, Yosys 0.66 installed (the user). r3-063: lock.json hash check, then
   r3-062's remaining 35 commands (75%).
+- 2026-12-09 09:15 **big11a (100 bigger designs, area first then all boxes): 51 / 100;** with big10a: 94 / 160 (59%), all bit-identical
+  and proven equivalent (10-15 registers 82%, 16-25: 55%, 26-37: 55%). Bigger designs ~60% (target 70%).
+  New mapping/unknownbits.py (R5, X-Ray style): Quartus's own corpus builds decoded with the strict decoder, the
+  unexplained set cells counted; first build: 35 of 388 unexplained (routing area). Running on 300 builds.
