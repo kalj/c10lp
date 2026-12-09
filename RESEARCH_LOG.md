@@ -2878,3 +2878,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (10,093 routing area, 783 LE area, of 106,102); median 36 per build, 1 build fully explained. The corpus spreads over
   the die, our measurements concentrate on X4-X9: mostly routing outside the measured area. The LE-area cells: features
   Quartus uses and our designs don't (carry, register options?), to look at.
+- 2026-12-09 11:35 **Yosys aligned:** benny's 0.66 (source build) gives the same lock.json as here (0.66, Debian package) once the
+  creator line and src paths are dropped (2bf9018cb97bc525 both). Worker r3-063 done: area measurements merged (line
+  selects at position 13,484 -> 13,832, class 3,863 -> 3,892; drivers at position 8,637 -> 8,706); ~2.5 h without a
+  reset since the C-states were disabled.
