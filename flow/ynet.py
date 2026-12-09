@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import collections
 import json
+import re
 import sys
 
 PORT = {"dataa": "DATAA", "datab": "DATAB", "datac": "DATAC", "datad": "DATAD"}
@@ -107,7 +108,10 @@ def pack(luts: dict, regs: dict):
     for k, rn in enumerate(sorted(left)):
         r = regs[rn]
         inst = f"pt{k}"
-        design[inst] = dict(mask=0xAAAA, inputs={"DATAA": r["d"]}, net=f"{r['d']}_pt{k}", registered=True, q=r["q"],
+        # (the net name as a Verilog identifier: a register fed by a constant gave "1'b1_pt0", which Quartus rejects in
+        # the cross-check's netlist, rd45093)
+        design[inst] = dict(mask=0xAAAA, inputs={"DATAA": r["d"]}, net="pt_" + re.sub(r"\W", "_", f"{r['d']}_{k}"),
+                            registered=True, q=r["q"],
                             src=rn)
         for ctl in ("ena", "clrn", "sclr"):
             if ctl in r:

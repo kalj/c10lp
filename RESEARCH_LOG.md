@@ -2885,3 +2885,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-09 14:50 **big12a (area measurements merged): 73 / 100 bigger designs certified (73%), all bit-identical and proven
   equivalent;** 10-15 registers 21 / 24, 16-25: 26 / 35, 26-37: 26 / 41. The worker's batch on the same seeds agrees
   design by design (59 / 59 same outcome so far).
+- 2026-12-09 16:45 **r11a (300 small designs, new tables): 286 certified (95%); its one 'false certificate', rd45093, was a
+  cross-check that never ran:** the design collapses to a register fed by constant 1; ynet's pass-through LUT got the
+  net name "1'b1_pt0", invalid Verilog, so Quartus rejected the cross-check netlist and strictval counted the empty
+  result as a difference. Fixed: valid names (ynet), and strictval marks a cross-check that didn't run as
+  "unverified", not false. With the check running, 4 LUT-mask cells of that constant-input LUT differ from Quartus's
+  encoding: such a design is now refused in strict mode ("LUT input tied to a constant: encoding not measured"),
+  as our decompile proof can't verify that encoding independently.

@@ -356,6 +356,15 @@ def strict(top: str, m: S.Model | None = None) -> dict:
         out["unmeasured" if r == "not measured" else r] += 1
         if r.startswith("not"):
             missing.append((u, v, tag if r == "not measured" else r))
+    # a LUT input tied to a constant (a register fed by a constant: a pass-through LUT on 1'b1 / 1'b0): its encoding
+    # isn't measured (rd45093, 2026-12-09: Quartus encodes that LUT differently), so such a design isn't certified
+    sp = os.path.join(HERE, "out", f"npnr_{top}_side.json")
+    if os.path.exists(sp):
+        import json as _j
+        for inst, d in _j.load(open(sp)).get("design", {}).items():
+            for port, src in (d.get("inputs") or {}).items():
+                if isinstance(src, str) and src.startswith(("1'b", "1\'b")):
+                    missing.append((f"{inst}.{port}", src, "LUT input tied to a constant (encoding not measured)"))
     return {"certified": not missing, "counts": out, "missing": missing}
 
 

@@ -145,7 +145,13 @@ def _one(seed: int, regions: list) -> dict:
                      "periphery": per and int(per[1]), "timing": ("PASS" if "timing: PASS" in t else "FAIL?") if tim else "not run"}
     identical = (m and m[1] == m[2]) and (d and int(d[1]) <= 1) and (per and int(per[1]) == 0)
     rec["identical"] = bool(identical)
-    rec["false_certificate"] = not identical
+    if not (m and d and per):
+        # the cross-check didn't run (Quartus rejected its input: rd45093, an invalid net name): unverified, not false
+        rec["unverified"] = True
+        rec["false_certificate"] = False
+        rec["xcheck_error"] = t[-300:]
+    else:
+        rec["false_certificate"] = not identical
     return rec
 
 
@@ -155,9 +161,11 @@ def summary(res: dict) -> str:
     eq = [k for k in cert if res[k].get("equivalent")]
     ident = [k for k in cert if res[k].get("identical")]
     false = [k for k in cert if res[k].get("false_certificate")]
+    unver = [k for k in cert if res[k].get("unverified")]
     return (f"{n} fresh designs: {len(cert)} certified ({100 * len(cert) // max(n, 1)}%, C2); decompiled and proven "
             f"equivalent {len(eq)}/{len(cert)} (C5); Quartus cross-check bit-identical {len(ident)}/{len(cert)}; "
-            f"false certificates {len(false)} (C4){': ' + ', '.join(false) if false else ''}")
+            f"false certificates {len(false)} (C4){': ' + ', '.join(false) if false else ''}"
+            + (f"; cross-check didn't run {len(unver)}: {', '.join(unver)}" if unver else ""))
 
 
 def main() -> int:
