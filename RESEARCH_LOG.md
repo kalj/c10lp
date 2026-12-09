@@ -2892,3 +2892,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   "unverified", not false. With the check running, 4 LUT-mask cells of that constant-input LUT differ from Quartus's
   encoding: such a design is now refused in strict mode ("LUT input tied to a constant: encoding not measured"),
   as our decompile proof can't verify that encoding independently.
+- 2026-12-09 18:30 **Worker r3-065 (bigger designs, new tables): 192 / 300 (64%), all bit-identical and proven equivalent, 0 false;**
+  10-15: 48 / 53, 16-25: 64 / 105, 26-37: 80 / 142. With big12a: 266 / 400 (66.5%). **Reproducibility (both machines
+  Yosys 0.66):** same outcome for 99 / 100 shared seeds, 71 / 73 shared certificates byte-identical; the 2 others
+  certified in different regions after a region failed on one machine only: nextpnr's per-seed time limit (120 s)
+  makes borderline routings load-dependent. C7 will need a deterministic flow (no wall-clock limits deciding results).
