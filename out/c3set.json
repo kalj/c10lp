@@ -1,0 +1,368 @@
+{
+ "pins": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 33 switches decoded, 0 ambiguous destinations; cells: {'routing': 45, 'other': 16, 'lut mask': 24}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    13,
+    13
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "lock": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 191 switches decoded, 0 ambiguous destinations; cells: {'routing': 278, 'other': 19, 'lut mask': 57}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    64,
+    64
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "cnt_en": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 376 switches decoded, 0 ambiguous destinations; cells: {'routing': 572, 'other': 15, 'lut mask': 209}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    139,
+    139
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "cnt_clr": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 357 switches decoded, 0 ambiguous destinations; cells: {'routing': 507, 'lut mask': 209, 'other': 21}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    140,
+    140
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "cnt_sclr": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 398 switches decoded, 0 ambiguous destinations; cells: {'routing': 586, 'lut mask': 209, 'other': 19}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    136,
+    136
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_dense1": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 263 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 200, 'routing': 424, 'other': 18}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    104,
+    104
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_dense2": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 273 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 200, 'routing': 444, 'other': 19}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    104,
+    104
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_dense3": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 283 switches decoded, 0 ambiguous destinations; cells: {'routing': 460, 'lut mask': 200, 'other': 20}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    104,
+    104
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_fanout1": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 75 switches decoded, 0 ambiguous destinations; cells: {'routing': 114, 'lut mask': 92, 'other': 18}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    36,
+    36
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_fanout2": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 71 switches decoded, 0 ambiguous destinations; cells: {'routing': 103, 'lut mask': 64, 'other': 18}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    30,
+    30
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_chain1": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 220 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 264, 'routing': 318, 'other': 16}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    72,
+    72
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_chain2": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 232 switches decoded, 0 ambiguous destinations; cells: {'routing': 347, 'lut mask': 264, 'other': 17}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    73,
+    73
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_ctl1": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11"
+  ],
+  "region": "5,8,7,11",
+  "certified": true,
+  "decode": "decode: 180 switches decoded, 0 ambiguous destinations; cells: {'routing': 271, 'lut mask': 152, 'other': 18}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    79,
+    79
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_ctl2": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "6,8,7,10",
+   "5,8,6,9",
+   "5,10,6,12",
+   "6,10,7,12"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "c3_xbar1": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 410 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 272, 'routing': 625, 'other': 21}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    130,
+    130
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_xbar2": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 434 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 296, 'routing': 662, 'other': 19}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    140,
+    140
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_xbar3": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "certified": true,
+  "decode": "decode: 447 switches decoded, 0 ambiguous destinations; cells: {'routing': 663, 'lut mask': 300, 'other': 19}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    139,
+    139
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "c3_mix1": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,6,10",
+   "6,8,7,10",
+   "5,8,6,9"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "c3_mix2": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,6,10"
+  ],
+  "region": "5,8,6,10",
+  "certified": true,
+  "decode": "decode: 276 switches decoded, 0 ambiguous destinations; cells: {'routing': 418, 'lut mask': 197, 'other': 18}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    106,
+    106
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ }
+}

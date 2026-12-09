@@ -2918,3 +2918,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (successful routes need at most 139 / 321 over ~360 routes); the timeout is now a reported 900 s safety net. The
   five C6 designs rebuild byte-identical to their silicon-passed files on an idle machine and at load average 15.
   Cross-machine test queued on the worker (r3-067).
+- 2026-12-10 00:45 **C3 met: the composition test set (mapping/c3set.py, 19 fixed designs: the five examples plus
+  dense LAB-line sharing, 24-sink fan-out, 32-stage chains, three control sets side by side, crossing routes, a counter
+  beside random logic): 17 strict-certified, all 17 bit-identical to Quartus's build of the same routing and proven
+  equivalent; 0 differing.** 2 refused (c3_ctl2, c3_mix1: the 40-min budget). The examples' builds in this run were
+  again byte-identical to the silicon-passed files (data/c6_sha256.txt): a third deterministic rebuild.
