@@ -2874,3 +2874,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   and proven equivalent (10-15 registers 82%, 16-25: 55%, 26-37: 55%). Bigger designs ~60% (target 70%).
   New mapping/unknownbits.py (R5, X-Ray style): Quartus's own corpus builds decoded with the strict decoder, the
   unexplained set cells counted; first build: 35 of 388 unexplained (routing area). Running on 300 builds.
+- 2026-12-09 09:40 **Unknown-bit measure (R5), first: 300 Quartus corpus builds decoded strictly: 10.3% of their set cells unexplained**
+  (10,093 routing area, 783 LE area, of 106,102); median 36 per build, 1 build fully explained. The corpus spreads over
+  the die, our measurements concentrate on X4-X9: mostly routing outside the measured area. The LE-area cells: features
+  Quartus uses and our designs don't (carry, register options?), to look at.

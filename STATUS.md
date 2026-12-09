@@ -32,10 +32,10 @@ Updated 2026-12-04 21:30. History and reasoning: RESEARCH_LOG.md.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** nothing heavy overnight. C2: small designs **94.7%** (target 90%, met); bigger designs **~61%** (target
-  70%) with the connectivity-aware placement, all certificates bit-identical and proven equivalent (one decompile
-  case at depth 5, fixed: depth 10). Next: Yosys 0.66 on the worker (the machines differ: 58% vs 72%), then a
-  same-settings comparison of the region policy; more placer seeds; the area's rare switches.
+- **Running now:** C2: small designs **94.7%** (met); bigger designs **~60%** (94 / 160 here, all bit-identical; target
+  70%). Worker (Yosys 0.66 now, Global C-states off): the measured area's remaining switches (r3-063). R5's held-out
+  unknown-bit measure (mapping/unknownbits.py): **89.7% of the set cells in 300 Quartus builds explained** by the strict
+  database (10.3% unexplained, mostly routing outside the measured area).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
