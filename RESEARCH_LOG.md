@@ -2882,3 +2882,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   creator line and src paths are dropped (2bf9018cb97bc525 both). Worker r3-063 done: area measurements merged (line
   selects at position 13,484 -> 13,832, class 3,863 -> 3,892; drivers at position 8,637 -> 8,706); ~2.5 h without a
   reset since the C-states were disabled.
+- 2026-12-09 14:50 **big12a (area measurements merged): 73 / 100 bigger designs certified (73%), all bit-identical and proven
+  equivalent;** 10-15 registers 21 / 24, 16-25: 26 / 35, 26-37: 26 / 41. The worker's batch on the same seeds agrees
+  design by design (59 / 59 same outcome so far).
