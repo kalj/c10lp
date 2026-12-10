@@ -2989,3 +2989,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   area LABs (was 1). A third pass running. Planner fixes on the way: forced wires get a direct driver first, are skipped
   only when their own hop is done, may ask for a destination port the line feeds (RCF route_port), and a repeat pass
   (MUXENUM_REP=1) measures on the other slot instead of overwriting the first records.
+- 2026-12-10 21:00 **Option A's outcome: the D2 enable now reaches 14 area LABs, but D2-enabled designs with their enables
+  kept in registers still certify 20% (5 / 25, 0 false; stopped early, the user agreed).** A third forced pass brought
+  the accepted taps to 15 of 34 (31 probed, all honoured by Quartus). The limit is structural: a LAB has one enable line,
+  so enabled and free-running registers can't share a LAB (pin A, with 25 enable LABs, likewise reached only 34%);
+  enables as logic (option B) avoids it and stays the way bigger designs certify (98-100%). Release tables: the
+  committed ones plus the 15 enable taps and the new drivers (r3-068 / r3-069); the incidental line selects of the
+  measurement rounds are left out (with them lock failed in the measured area again, as with last night's round).
