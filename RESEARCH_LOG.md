@@ -2927,3 +2927,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   c54af70 with route-caps.patch, Quartus and the Quartus corpus unreachable: nextpnr and the strict chip database built
   in the clone (database identical to the local one, 58337dbd...), and pins / lock / cnt_en / cnt_clr / cnt_sclr
   certified and byte-identical to their silicon-passed files: 5 / 5. ~13 minutes in all.
+- 2026-12-10 01:20 **make regress 7 / 7 (0 cells off; rom / mul exact, not certified: outside goal C now). C7 met.**
