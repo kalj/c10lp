@@ -2934,3 +2934,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   to the LAB grid's hole, where only an exact-position code could apply, and corners have no such rule yet). Measuring
   the drivers (worker r3-068, 711 keys) and line selects (here, 1,400 keys); corners at their own position later if
   the rate is still short. The 2-h budget test here: 3 / 27 certified (time isn't the lever).
+- 2026-12-10 02:00 **Worker r3-066 (73 budget-stopped bigger designs, 2-h budget): 4 certified, all bit-identical and equivalent.** With here: 7 / 100 (time isn't the lever, confirmed). Next on the worker: r3-067, r3-068.
