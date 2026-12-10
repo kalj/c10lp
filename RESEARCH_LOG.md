@@ -2962,3 +2962,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   -ce-only before the register mapping: rd47015 24 -> 32 LUTs, 0 enables); then A) pin paths onto enable lines in
   more LABs; C) last night's line-select tables not committed (records kept in out/aside_r68/); the committed tables
   restored: chip database 58337dbd... again, the five examples byte-identical to the silicon-passed files.
+- 2026-12-10 13:10 **Worker r3-069 (drivers, planner fixed): 216 records (r3-068: 32), +25 drivers accepted at their position (8,755).** Not rebuilt yet (the enables-as-logic test uses the current database).
