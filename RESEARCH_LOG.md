@@ -2968,3 +2968,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   cross-checks first didn't run: the Quartus project directory is named after the template's LUT masks, and with the
   extra LUTs the name passed 255 bytes; xdev.Job.name now ends long names in a hash (names that fit unchanged, so the
   build cache still matches). With it the three are bit-identical. On these seeds big15a becomes 99 / 100.
+- 2026-12-10 14:30 **C2 met for bigger designs: worker r3-070, 200 fresh bigger designs (seeds 48000-) with clock enables
+  as logic when the area attempt fails: 196 certified (98%; 10-15 registers 34 / 34, 16-25 72 / 73, 26-37 90 / 93), all
+  196 bit-identical to Quartus's build of the same routing and proven equivalent, 0 false.** 86 certified with enables
+  as logic. 7 cross-checks first hit the long-name limit (r3-070 ran before the xdev fix); r3-071 reran them: all 7
+  differ only in the RCF-mode bit, periphery identical. No safety-timeout hit. **With this every criterion of goal C
+  holds (C1-C7; scope: logic, registers, clock, I/O).**
