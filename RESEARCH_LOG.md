@@ -2996,3 +2996,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   enables as logic (option B) avoids it and stays the way bigger designs certify (98-100%). Release tables: the
   committed ones plus the 15 enable taps and the new drivers (r3-068 / r3-069); the incidental line selects of the
   measurement rounds are left out (with them lock failed in the measured area again, as with last night's round).
+- 2026-12-10 22:40 **Release on the validated tables (option 1, the user).** Lock also failed in the measured area with
+  only A's 15 enable taps and the drivers added (placements fully measured on all 8 placer seeds, the router fails on
+  one net): lock barely routes in the area, so any table change re-rolls it. Released instead: the tables of chip
+  database 58337dbd..., on which r3-070 (196 / 200), r3-072 (300 / 300 small, 99 / 100 bigger), C3 and the morning's
+  clone test ran. A's results (15 enable taps, D2's 72 composed routes, ~45 drivers) kept in out/aside_A/ for a later
+  release. Correction: the 13:04 log commit had swept in r3-069's driver tables (git commit -a); reverted to the 12:35
+  state (the worker's database never included them, so the validations ran on 58337dbd... as stated).
