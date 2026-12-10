@@ -442,7 +442,15 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                 for ln in range(38):
                     L = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}"
                     if legal_here(lg, w2, L) and f"{w2}->{L}" not in done and reaches(sig[e][0], ln):
-                        opts.append((w2, L, pre + [L]))
+                        opts.append((w2, L, pre + [L], None))
+                    elif f"{w2}->{L}" in FORCE and f"{w2}->{L}" not in done:
+                        # a forced tap whose line can't feed the port the base chose: ask for a port it feeds at this
+                        # slot's parity (the RCF dest's route_port; the fit decides, the LE's own input-mux cells move
+                        # with the slot as for any probe)
+                        pn = {0: "DATAC", 1: "DATAD", 2: "DATAB", 3: "DATAA"}
+                        alt = [q for q in range(4) if f"LI|{ln}|{q}|{par}" in dwk]
+                        if alt:
+                            opts.append((w2, L, pre + [L], pn[alt[0]]))
                 # first: lines 5+ select rows from the base route's own line (the base build is then the probe's
                 # background reference; 60% of earlier probes repeated the base's line and could never be resolved),
                 # wanted keys first among those
@@ -466,7 +474,7 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
                                 and legal_here(lg, w3, f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ln}")), None)
                     if ref is not None:
                         L3 = f"LOCAL_INTERCONNECT_X{e[3]}_Y{e[4]}_N0_I{ref}"
-                        opts.insert(1, (w3, L3, pre3 + [L3]))
+                        opts.insert(1, (w3, L3, pre3 + [L3], None))
                         break
             lines[e] = opts
         for k in range(max((len(v) for v in lines.values()), default=0)):
@@ -474,8 +482,8 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
             for e, (s, p) in sig.items():
                 if k >= len(lines[e]):
                     continue
-                w2, L, newp = lines[e][k]
-                rd.append((f"{w2}->{L}", (s, p, newp)))
+                w2, L, newp, rp = lines[e][k]
+                rd.append((f"{w2}->{L}", (s, p, newp) + ((rp,) if rp else ())))
             try:
                 fits, rbf = pr.force_batch([pb for _k, pb in rd], want_rbf=True)
             except Exception as e_:                      # noqa: BLE001  (a corrupt Quartus file: r3-002 set 10)

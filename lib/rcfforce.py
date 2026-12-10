@@ -173,9 +173,11 @@ class Project:
         mixes probes (honoured probes are re-run alone for their bits, see scan_batched).  want_rbf: also assemble and
         return (results, rbf) - for probes whose bits sit in disjoint areas (muxenum.py: one selection per LAB)."""
         rcf = self.base_rcf
-        assert len({sg for sg, _o, _n in probes}) == len(probes), "one probe per signal in a batch"
+        assert len({pb[0] for pb in probes}) == len(probes), "one probe per signal in a batch"
         text = rcf
-        for sg, old, new in probes:
+        for pb in probes:
+            sg, old, new = pb[:3]
+            rp = pb[3] if len(pb) > 3 else None          # a physical destination port to ask for (route_port)
             blk0 = text.index(f"signal_name = {sg} {{")
             blk1 = text.index("\n}", blk0)
             o = "".join(f"\t{rcf_name(x)};\n" for x in old)
@@ -183,8 +185,11 @@ class Project:
             blk = text[blk0:blk1 + 1]
             if o not in blk:
                 raise ValueError(f"{old} not in {sg}'s path")
-            text = text[:blk0] + blk.replace(o, nn, 1) + text[blk1 + 1:]
-        first = {sg: text[:text.index(f"signal_name = {sg} {{")].count("\n") + 1 for sg, _o, _n in probes}
+            blk = blk.replace(o, nn, 1)
+            if rp:
+                blk = re.sub(r"route_port = \w+;", f"route_port = {rp};", blk)
+            text = text[:blk0] + blk + text[blk1 + 1:]
+        first = {pb[0]: text[:text.index(f"signal_name = {pb[0]} {{")].count("\n") + 1 for pb in probes}
         open(os.path.join(self.work, "fuzz.rcf"), "w").write(text)
         self._qsf(True)
         try:
@@ -198,7 +203,8 @@ class Project:
             run(self.work, "--back_annotate=routing")
             got = nets(open(os.path.join(self.work, "fuzz.rcf")).read())
             res = []
-            for sg, old, new in probes:
+            for pb in probes:
+                sg, old, new = pb[:3]
                 sl = first[sg]
                 mine = [e for e in errs if e > sl and (e - sl - 1) < len(new) + 64 and
                         not any(first[o] > sl and e > first[o] for o in first if o != sg)]
