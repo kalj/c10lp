@@ -2935,3 +2935,12 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   the drivers (worker r3-068, 711 keys) and line selects (here, 1,400 keys); corners at their own position later if
   the rate is still short. The 2-h budget test here: 3 / 27 certified (time isn't the lever).
 - 2026-12-10 02:00 **Worker r3-066 (73 budget-stopped bigger designs, 2-h budget): 4 certified, all bit-identical and equivalent.** With here: 7 / 100 (time isn't the lever, confirmed). Next on the worker: r3-067, r3-068.
+- 2026-12-10 08:00 **C7 cross-machine: the worker's patched nextpnr builds all five examples byte-identical to the
+  coordinator's (r3-067).** Bigger designs with the route caps (worker, seeds 46000-, tables as r3-065): 67 / 88 so far
+  (76%), budget stops 3 (r3-065: 73 of 300), median 71 s per certified design. Here big15a (100 fresh seeds 47000-,
+  caps on, the same tables): 61 / 100, all bit-identical and equivalent; seed sets of 100 vary 61-73% on one set of
+  tables, so the caps' effect on the rate needs the full batch.
+- 2026-12-10 08:00 **Line-select round here (32 commands, 960 records, 2.5 h): +151 accepted at their position
+  (13,832 -> 13,983), +14 class codes;** most new records wait for a second identical measurement or the other LE slot.
+  (A first merge ran with the analyses failing on a missing out/muxenum.json, which I had moved aside; the tables
+  didn't change then: that run became the baseline big15a.) Same seeds rerun on the new tables: big15b.
