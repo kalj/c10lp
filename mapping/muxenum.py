@@ -297,7 +297,11 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
                     # not beside the target in its row: that LAB's driver cells fall in the target's select frames
                     ws[w] = (sx, sy, b)
                     break
-        lst = [(w, *v) for w, v in ws.items() if not any(k.startswith(w + "->") for k in done)]
+        fw = {h.split("->")[0]: h for h in FORCE if h.split("->")[1].startswith(f"LOCAL_INTERCONNECT_X{tx}_Y{ty}_N0_")}
+        # a wire with some tap done is skipped, a forced wire only when its forced hop is done (it is a common wire
+        # with many accepted taps: the forced ones were never planned otherwise)
+        lst = [(w, *v) for w, v in ws.items()
+               if ((fw[w] not in done) if w in fw else not any(k.startswith(w + "->") for k in done))]
         # wanted keys first (MUXENUM_WANT: a file of "relkey|class" lines, e.g. a design's unmeasured line selects)
         if WANT:
             import muxanalyse as MA
