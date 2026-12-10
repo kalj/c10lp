@@ -2979,3 +2979,13 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   synthesis-made names, e.g. r_dffeas_q_9, belong to different registers in the two runs: pairing them left 207 points
   unproven). rd47015: 27 / 27 proven; negative control (one LUT inverted): refused; a flipped don't-care mask bit
   (datad tied high) correctly not. A failed proof fails the build, so no certificate.
+- 2026-12-10 18:35 **Worker r3-072, validation of today's flow (enables-as-logic retry with its equivalence proof, the
+  long-name fix): small designs 300 / 300 certified (100%; was 95%), bigger designs 99 / 100;** all 399 bit-identical
+  to Quartus and proven equivalent, 0 false, no skipped cross-check, no failed enable proof, no safety timeout.
+- 2026-12-10 18:35 **Option A (pin D2 / "B" enables): MUXENUM_FORCE probes the 34 wanted taps from D2's library route
+  wires onto LAB control lines (Quartus never routed them; legality left to the RCF fit): 31 probed, every one honoured
+  (none refused); after a repeat pass on the other LE slot 13 accepted** (the rest: measured once 7, no record 7, no
+  empty background 4, disagreement 3). With them D2's composed routes (mapping/enapaths.py) reach enable lines in 14
+  area LABs (was 1). A third pass running. Planner fixes on the way: forced wires get a direct driver first, are skipped
+  only when their own hop is done, may ask for a destination port the line feeds (RCF route_port), and a repeat pass
+  (MUXENUM_REP=1) measures on the other slot instead of overwriting the first records.

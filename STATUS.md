@@ -10,7 +10,7 @@ Updated 2026-12-09 23:30.
   2026-12-01 (Quartus is now only the optional cross-check).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **All criteria met (2026-12-10).**
-  C1 by construction; C2 coverage: small designs 95%, bigger designs 98% (196 / 200 fresh); C3 composition set 17 / 17
+  C1 by construction; C2 coverage: small designs 100% (300 / 300, r3-072), bigger designs 98-99% (196 / 200, 99 / 100); C3 composition set 17 / 17
   exact; C4 0 false certificates (~800 on the current code, each cross-checked by Quartus); C5 every certified file
   decoded and proven equivalent; C6 5 / 5 strict-certified designs pass on the board without any Quartus comparison;
   C7 fresh clone with Quartus unreachable byte-identical, deterministic routing, same files on both machines, regress
