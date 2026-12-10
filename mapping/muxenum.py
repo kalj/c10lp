@@ -258,7 +258,9 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
         for kind, idx, dx, dy, line in forced:
             w = f"{kind}_X{tx + dx}_Y{ty + dy}_N0_I{idx}"
             pw = parse(w)
-            for b, ddx, ddy in sorted(drv.get((kind, idx), ())):
+            # (a source placement this wire hasn't been measured from first: the repeat is an independent measurement)
+            for b, ddx, ddy in sorted(drv.get((kind, idx), ()),
+                                      key=lambda o_: (pw[1] - o_[1], pw[2] - o_[2]) in (used_src or {}).get(w, set())):
                 sx, sy = pw[1] - ddx, pw[2] - ddy
                 if ((sx, sy) in anc and (sx, sy) not in tset and (sx, sy) not in ((tx - 1, ty), (tx + 1, ty))
                         and (sx, sy) not in {(t2[0] + 1, t2[1]) for t2 in tset}
@@ -351,7 +353,9 @@ def run2(targets: list, tree: tuple, workers: int, maxbases: int) -> int:
 
     def work(ent):
         spec = "-".join(f"{sx}_{sy}_{n}_{tx}_{ty}" for sx, sy, n, tx, ty, _w, _b in ent)
-        dslot = 14 * (bases.index(ent) % 2)            # the target LE alternates N0 / N14: its own cells move, the
+        # MUXENUM_REP=1 (a repeat pass): the other slot for each base, so a repeat of the same plan is another build
+        # (another job name: the first pass's records aren't overwritten) and both slots get measured
+        dslot = 14 * ((bases.index(ent) + int(os.environ.get("MUXENUM_REP", "0"))) % 2)   # target LE N0 / N14: its own cells move, the
         job = xdev.Job("c10_016", f"mprobe:{spec}:{dslot}" + (":c" if COLLECT else ""),   # selects don't
                        (tree[0], tree[1], 0), "vidor")
         try:
