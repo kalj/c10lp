@@ -79,7 +79,13 @@ def main() -> int:
             if mm and mi:
                 d[mm[1]].setdefault(mm[2], []).append([int(mi[1]), int(mi[2])])
         lin[f"{x},{y}"] = d
-    json.dump({"box": list(box), "reach": out, "lines": lin}, open(os.path.join(OUT, "labconn.json"), "w"))
+    # the LEs with a strict D5 output path, for nextpnr/strictplace.py (computed once here, not in every placer run),
+    # with the hash of the tables they were computed from
+    import strictplace as SP
+    ol = sorted(SP.output_labs_compute())
+    json.dump({"box": list(box), "reach": out, "lines": lin, "outles": [list(t) for t in ol], "outles_fp": SP.tables_fp()},
+              open(os.path.join(OUT, "labconn.json.tmp"), "w"))
+    os.replace(os.path.join(OUT, "labconn.json.tmp"), os.path.join(OUT, "labconn.json"))   # placer runs read it meanwhile
     n = [len(v) for v in out.values()]
     print(f"{len(labs)} LABs, {len(out)} LE slots: reach {sum(n) / max(len(n), 1):.1f} of {len(labs) - 1} other LABs "
           f"on average -> out/labconn.json")

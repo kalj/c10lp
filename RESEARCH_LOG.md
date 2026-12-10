@@ -2944,3 +2944,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (13,832 -> 13,983), +14 class codes;** most new records wait for a second identical measurement or the other LE slot.
   (A first merge ran with the analyses failing on a missing out/muxenum.json, which I had moved aside; the tables
   didn't change then: that run became the baseline big15a.) Same seeds rerun on the new tables: big15b.
+- 2026-12-10 09:50 **Toolchain speed vs Quartus (cnt_en, both at load ~11):** Quartus 17 s (map 10.2, fit 4.9, asm 1.6);
+  ours 142 s: Yosys 0.14 s, connectivity-aware placer ~110 s, nextpnr routing 5 s, assembly 2 s, certification 4 s,
+  decode 8 s, equivalence proof 10 s. The placer: (1) ~11-14 s per run spent loading the switch model to find the LEs
+  with a strict D5 output path: now computed once by mapping/labconn.py, stored in out/labconn.json with a content
+  hash of the tables (used only when it matches); (2) the annealing re-solved the LUT-input and LAB-line matchings
+  millions of times: memoised, plus a LAB -> LUTs index. Placements identical on cnt_en, lock and three bigger
+  designs (byte-identical regions files); placer ~100 s -> ~45 s at this load, 0.4 s setup.

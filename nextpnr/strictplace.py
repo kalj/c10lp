@@ -31,9 +31,35 @@ EXC = int(os.environ.get("C10LP_SP_EXC", "1"))     # allowed path excursion beyo
 FANIN = int(os.environ.get("C10LP_SP_FANIN", "4"))   # external nets into one LAB before a congestion cost
 
 
+# the tables certify.Strict reads (sdecode.SOURCES and the drivers accepted at their position): a content hash, so a
+# cached derived result is used only with the tables it was computed from (file times aren't kept by a clone)
+TABLES = ("measured_class.json", "measured_class_hold.json", "measured_drv_class.json", "measured_corner_class.json",
+          "measured_corner_pooled.json", "measured_sel.json", "measured_iopath.json", "hopfix.json", "iopaths.json",
+          "measured_drv_here.json")
+
+
+def tables_fp() -> str:
+    import hashlib
+    h = hashlib.sha256()
+    for f in TABLES:
+        p = os.path.join(OUT, f)
+        h.update(f.encode() + (open(p, "rb").read() if os.path.exists(p) else b"-"))
+    return h.hexdigest()[:16]
+
+
 def output_labs() -> set:
     """LEs (x, y, LE) whose buffer starts a strictly certifiable D5 output path (as mapping/regionscore.py; a path
-    starts at one buffer, so the LE matters, not just the LAB)."""
+    starts at one buffer, so the LE matters, not just the LAB).  Read from out/labconn.json when mapping/labconn.py
+    computed it from the current tables (loading the switch model for it took ~14 s of every placer run)."""
+    lc = os.path.join(OUT, "labconn.json")
+    if os.path.exists(lc):
+        c = json.load(open(lc))
+        if c.get("outles_fp") == tables_fp() and "outles" in c:
+            return {tuple(t) for t in c["outles"]}
+    return output_labs_compute()
+
+
+def output_labs_compute() -> set:
     import strictgap as SG
     d = json.load(open(os.path.join(OUT, "iopaths.json")))
     bad = lambda nodes: any(SG.S.parse(a) and SG.S.parse(b) and a != b and not a.startswith(("IOPAD", "IOIBUF"))
@@ -132,7 +158,17 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
         for d in ins[u]:
             fans[d].append(u)
 
+    # memo tables: cands / unmatched / lab_unmatched are pure functions of a few positions, evaluated millions of
+    # times by the annealing (98 + 57 of 169 s for cnt_en, 2026-12-10); the memoised results are the same
+    _mc, _mu, _ml = {}, {}, {}
+
     def cands(src, dst):
+        r = _mc.get((src, dst))
+        if r is None:
+            r = _mc[(src, dst)] = _cands(src, dst)
+        return r
+
+    def _cands(src, dst):
         """The inputs (0-3) of the LE at dst a net from the LE at src can arrive on."""
         lab = (dst[0], dst[1])
         ld = lines.get(lab, {"LINE": {}, "LL": {}})
@@ -143,6 +179,13 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
         return {j for le, j in feeds if le == dst[2]}
 
     def unmatched(u, pos):
+        k = (u, pos[u], tuple(pos[d] for d in ins[u]))
+        r = _mu.get(k)
+        if r is None:
+            r = _mu[k] = _unmatched(u, pos)
+        return r
+
+    def _unmatched(u, pos):
         cs = sorted((cands(pos[d], pos[u]) for d in ins[u]), key=len)
         best = len(cs) + max(0, npin[u])
 
@@ -170,14 +213,29 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
 
     # per LAB: the nets entering it from other LABs need distinct LAB lines (a line carries one signal; router2
     # stalled on one overused wire otherwise, rd32044): a maximum bipartite matching nets -> reachable lines
+    inlab = {}                                           # LAB -> the LUTs placed in it (kept with pos)
+
+    def setpos(x, p_):
+        old = pos.get(x)
+        if old is not None:
+            inlab[(old[0], old[1])].discard(x)
+        pos[x] = p_
+        inlab.setdefault((p_[0], p_[1]), set()).add(x)
+
     def lab_unmatched(lab, pos):
         need = {}
-        for u in luts:
-            if (pos[u][0], pos[u][1]) != lab:
-                continue
+        for u in inlab.get(lab, ()):
             for d in ins[u]:
                 if (pos[d][0], pos[d][1]) != lab:
-                    need[d] = rlines.get(pos[d], {}).get(lab, set())
+                    need[d] = pos[d]
+        # the matching's size depends only on which nets enter and from where (a maximum matching: order-free)
+        k = (lab, frozenset(need.items()))
+        r = _ml.get(k)
+        if r is None:
+            r = _ml[k] = _lab_unmatched(lab, {d: rlines.get(p_, {}).get(lab, set()) for d, p_ in need.items()})
+        return r
+
+    def _lab_unmatched(lab, need):
         match = {}
 
         def aug(d, seen):
@@ -210,7 +268,7 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
         free = [p_ for p_ in allowed[u] if p_ not in occ]
         if not free:
             raise SystemExit(f"{u}: no free LE")
-        pos[u] = rnd.choice(free)
+        setpos(u, rnd.choice(free))
         occ[pos[u]] = u
     cost = cost_of(luts, pos)
     t, steps = 3.0, 60000 + 1500 * len(luts)
@@ -226,9 +284,9 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             continue
         aff = aff_of([u] + ([v] if v else []))
         before = cost_of(aff, pos)
-        pos[u] = b
+        setpos(u, b)
         if v:
-            pos[v] = a
+            setpos(v, a)
         after = cost_of(aff, pos)
         dlt = after - before
         if dlt <= 0 or rnd.random() < math.exp(-dlt / max(t, 1e-3)):
@@ -239,9 +297,9 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             else:
                 occ.pop(a, None)
         else:
-            pos[u] = a
+            setpos(u, a)
             if v:
-                pos[v] = b
+                setpos(v, b)
         t = 3.0 * (1 - it / steps) + 0.01
     bad = sum(unmatched(x, pos) for x in luts) + sum(int(lab_unmatched(l, pos)) for l in {(p_[0], p_[1]) for p_ in pos.values()})
     return {"pos": pos, "cost": round(cost, 2), "unreachable": bad, "weak": 0,
