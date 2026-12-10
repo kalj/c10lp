@@ -85,19 +85,30 @@ make regress                                  # the examples against Quartus (al
 
 ### Strict mode (certified by construction)
 
+Strict mode only uses switches measured on this chip (each code seen identically at its own position twice, or for
+its position class at three positions) or proven rules; a file it certifies has every set bit accounted for, and
+anything else is refused. Setup once (nextpnr pinned at c54af70 with `nextpnr/route-caps.patch`, see
+[nextpnr/README.md](nextpnr/README.md)):
+
 ```bash
-C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py ../nextpnr out/chipdb-strict.bba   # strict database (~6 min)
+C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py ../nextpnr out/chipdb-strict.bba   # strict database (~4 min)
 ../nextpnr/build/bba/bbasm --l out/chipdb-strict.bba \
     ../nextpnr/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin               # (next to a copy of nextpnr)
-C10LP_REGIONS=16,13,17,14 make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1
-python3 flow/certify.py --strict lock         # the evidence behind every hop
+C10LP_REGIONS=4,8,9,14 C10LP_STRICTPLACE=1 make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1
 ```
 
-The last line of `make design` is either "STRICT: certified by construction" or the hops it can't certify. Strict
-mode only uses measured switches, so placement matters: `mapping/regionscore.py` ranks small regions by how many of
-their connections are certifiable, and `mapping/strictsearch.py --scored` tries a design in them. Certified so far:
-`pins` (region 19,13,20,14), `lock` (16,13,17,14), `cnt_en` (5,13,6,14). A certificate is the claim; the Quartus
-cross-check remains the independent test of it, and every certificate so far has been put through it.
+`C10LP_REGIONS=4,8,9,14` is the measured area (X4-X9, Y8-Y14) and `C10LP_STRICTPLACE=1` the connectivity-aware placer
+(each net's source LAB must reach its sinks over measured switches). A design whose clock enable can't reach the
+area's LABs can be built with `C10LP_NO_ENA=1`: enables become logic (the register's LUT feeds back its output), and
+that netlist is proven equivalent to the normal synthesis before anything else happens.
+
+Each strict build prints, after the bitstream: "STRICT: certified by construction" (or the hops it can't certify),
+the decode of the file (every set cell explained, no unknown bits) and the decompiled netlist's equivalence proof
+against Yosys's. Validation (`mapping/strictval.py`, fresh random designs, each certificate cross-checked by Quartus
+afterwards): small designs 95% certified, bigger ones (10-37 registers) 98%, 0 false certificates in ~800;
+the composition test set (`mapping/c3set.py`) 17 / 17 exact; five strict-certified files passed on the board without
+any Quartus comparison. `flow/clonetest.sh` rebuilds the examples in a fresh clone with Quartus unreachable and
+compares them byte for byte with `data/examples_sha256.txt`.
 
 ## Status
 
