@@ -184,6 +184,7 @@ def main() -> int:
     # least one of them with an empty background (nothing subtracted: no cell can be missing), the other ruling out a
     # stray extra pair (it never repeats); every other measurement must be a superset
     acc, rej = {}, collections.Counter()
+    WHY = {}                                             # per refused hop (MUXANALYSE_WHY=FILE writes it)
     for h, ms in absm.items():
         ok = None
         for c, _n in collections.Counter(tuple(map(tuple, c)) for c, _s, _e, _d in ms).most_common():
@@ -195,8 +196,10 @@ def main() -> int:
                 ok = c
                 break
         if ok is None:
-            rej["measured once" if len(ms) < 2 else "no empty-background measurement" if not any(e_ for _c, _s, e_, _d in ms)
-                else "not with both LE slots" if len({d_ for *_x, d_ in ms}) < 2 else "disagreement"] += 1
+            why_ = ("measured once" if len(ms) < 2 else "no empty-background measurement" if not any(e_ for _c, _s, e_, _d in ms)
+                    else "not with both LE slots" if len({d_ for *_x, d_ in ms}) < 2 else "disagreement")
+            rej[why_] += 1
+            WHY[h] = why_
             continue
         t = (int(h.split("->")[1].split("_X")[1].split("_")[0]), int(h.split("->")[1].split("_Y")[1].split("_")[0]))
         f0, l0 = anc[t]
@@ -245,6 +248,8 @@ def main() -> int:
               open(os.path.join(OUT, "measured_class_disagree.json"), "w"), indent=0)
     print(f"class table: {len(cacc)} codes accepted for their class, not yet: {dict(crej)} -> out/measured_class.json")
     print(f"strict table: {len(acc)} hops accepted at their position, not yet: {dict(rej)} -> out/measured_sel.json")
+    if os.environ.get("MUXANALYSE_WHY"):
+        json.dump(WHY, open(os.environ["MUXANALYSE_WHY"], "w"))
     return 0
 
 
