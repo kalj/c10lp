@@ -106,7 +106,14 @@ def run_design(top: str, src: str, regions: list) -> dict:
     import time as _time
     t_start = _time.time()
     rec = {"tried": []}
-    for r in regions:
+    # a design with a clock enable: in the measured area, also with the enables as logic (C10LP_NO_ENA, design.py),
+    # right after the normal attempt there (SV_NOENA=0 turns it off)
+    noena = os.environ.get("SV_NOENA", "1") == "1" and re.search(r"if \(", src) is not None
+    att = [(r, False) for r in regions]
+    if noena and os.environ.get("SV_AREA") in regions:
+        i = regions.index(os.environ["SV_AREA"])
+        att.insert(i + 1, (os.environ["SV_AREA"], True))
+    for r, ne in att:
         # a time budget per design (SV_DESIGN_BUDGET, s): refused designs took 97% of a bigger-design batch's time
         left = DESIGN_BUDGET - (_time.time() - t_start)
         if left <= 30:
@@ -114,6 +121,8 @@ def run_design(top: str, src: str, regions: list) -> dict:
             rec["certified"] = False                     # cross-check: there is no certified file; the break skipped
             return rec                                   # the loop's else and crashed the result loop, 2026-12-07)
         env = dict(os.environ, C10LP_REGIONS=r, NPNR_PAR=os.environ.get("NPNR_PAR", "2"))
+        if ne:
+            env["C10LP_NO_ENA"] = "1"
         if os.environ.get("SV_AREA") == r and os.environ.get("SV_BIG_SEEDS"):
             env["C10LP_SP_SEEDS"] = os.environ["SV_BIG_SEEDS"]   # placer seeds in the area (design.py)
         # its own process group, killed whole on timeout (a plain timeout killed make only; nextpnr kept running)
@@ -126,9 +135,10 @@ def run_design(top: str, src: str, regions: list) -> dict:
             os.killpg(p.pid, signal.SIGKILL)
             p.communicate()
             txt = "FAILED: timeout"
-        rec["tried"].append(r)
+        rec["tried"].append(r + (" noena" if ne else ""))
         if "certified by construction" in txt:
             rec["region"] = r
+            rec["noena"] = ne
             rec["certified"] = True
             rec["decode"] = next((l for l in txt.splitlines() if l.startswith("decode:")), "")
             rec["equivalent"] = "EQUIVALENT" in next((l for l in txt.splitlines() if l.startswith("decompile:")), "")

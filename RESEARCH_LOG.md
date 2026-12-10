@@ -2951,3 +2951,14 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   hash of the tables (used only when it matches); (2) the annealing re-solved the LUT-input and LAB-line matchings
   millions of times: memoised, plus a LAB -> LUTs index. Placements identical on cnt_en, lock and three bigger
   designs (byte-identical regions files); placer ~100 s -> ~45 s at this load, 0.4 s setup.
+- 2026-12-10 12:40 **The bigger-design gap is the clock enable.** Over five batches (900 designs): without an enable 416 /
+  416 certify (100%); with an enable from pin A 56 / 164 (34%), from pin B 32 / 162 (20%). All 39 refused designs of
+  big15a use an enable (25 the placer finds no fully measured placement, 13 the router fails on one). Cause: an enabled
+  register's LAB must receive the pin through a line feeding the LAB control mux's slot 2; the pin path library reaches
+  such a line for pin B (PIN_P3) in one area LAB (X9Y14), for pin A in 24; and a LAB's single ENA keeps enabled and
+  free-running registers apart. The line-select round (+151, big15b 55 / 100 vs 61 on the same seeds) and the driver
+  round (r3-068: +2, the planner tried only the 4 / 6 nearest targets; fixed, r3-069 on the worker) didn't address it.
+  Decisions (the user): B) enables as logic in strict mode when the area attempt fails (C10LP_NO_ENA, dffunmap
+  -ce-only before the register mapping: rd47015 24 -> 32 LUTs, 0 enables); then A) pin paths onto enable lines in
+  more LABs; C) last night's line-select tables not committed (records kept in out/aside_r68/); the committed tables
+  restored: chip database 58337dbd... again, the five examples byte-identical to the silicon-passed files.

@@ -58,8 +58,14 @@ def main() -> int:
         mem = (mem or f"hierarchy -top {top}; proc; ") + ("opt -nodffe -nosdff; wreduce; techmap -map +/mul2dsp.v "
                "-map yosys/c10lp_mul_map.v -D DSP_A_MAXWIDTH=18 -D DSP_B_MAXWIDTH=18 -D DSP_A_MINWIDTH=2 "
                "-D DSP_B_MINWIDTH=2 -D DSP_NAME=\\$__MUL18X18 t:\\$mul; ")
-    run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}synth_intel -family cyclone10lp -nodsp -nobram -top {top}; "
-         f"write_json out/{top}.json"], "Yosys")
+    syn = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
+    if os.environ.get("C10LP_NO_ENA") == "1":
+        # clock enables as logic (goal C, C2): each enabled register becomes a plain register whose LUT feeds back
+        # its own output (dffunmap -ce-only before the register mapping), instead of the LAB-wide ENA line.  A pin
+        # enable reaches a LAB's control mux strictly in very few LABs (one in the measured area for pin B): all 39
+        # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
+        syn = f"{syn} -run :map_ffs; dffunmap -ce-only; {syn} -run map_ffs:"
+    run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; write_json out/{top}.json"], "Yosys")
     # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
     tries = [(g, k) for g in ("1", "0") for k in range(6)] if is_rom else [("1", 0)]
