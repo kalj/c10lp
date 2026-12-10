@@ -4,7 +4,7 @@
 #   flow/clonetest.sh [WORKDIR] [NEXTPNR_REPO]       (default WORKDIR: a new temporary directory; NEXTPNR_REPO: ../nextpnr)
 # Clones this repository's committed HEAD (nothing untracked comes along) and nextpnr at the pinned commit with
 # nextpnr/route-caps.patch, builds nextpnr and the strict chip database there, then builds the five board-tested
-# examples in strict mode and compares them with the silicon-passed files (data/c6_sha256.txt).  Quartus and the
+# examples in strict mode and compares them with the expected builds (data/examples_sha256.txt).  Quartus and the
 # Quartus build corpus are made unreachable (QUARTUS_BIN / C10LP_CORPUS point nowhere, quartus off PATH).
 set -eu
 HERE=$(cd "$(dirname "$0")/.." && pwd)
@@ -47,6 +47,6 @@ while read -r t h; do
     got=$( [ -f out/ypnr_$t.rbf ] && sha256sum out/ypnr_$t.rbf | cut -d' ' -f1 || echo none)
     if [ "$cert" -ge 1 ] && [ "$got" = "$h" ]; then echo "$t: certified, byte-identical"; ok=$((ok + 1))
     else echo "$t: FAILED (certified: $cert, sha256 ${got:0:16} vs ${h:0:16})"; fi
-done < data/c6_sha256.txt
+done < data/examples_sha256.txt
 echo "clone test: $ok / 5 certified and byte-identical (C7)"
 [ "$ok" -eq 5 ]
