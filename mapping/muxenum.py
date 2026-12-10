@@ -111,8 +111,17 @@ def prefix(m, lg, srcs: list, w: str, avoid: set, depth: int = 3):
     return None
 
 
+# MUXENUM_FORCE: a file of exact hops ("WIRE->LINE") to probe although Quartus was never seen using them (pin B's
+# route wires onto LAB control lines, 2026-12-10): legal_here admits them, plan() offers their wires to their targets,
+# and Quartus's RCF fit decides (a refused hop isn't honoured and gives no code)
+_ff = os.environ.get("MUXENUM_FORCE")
+FORCE = {l.strip() for l in open(_ff) if "->" in l} if _ff else set()
+
+
 def legal_here(lg: dict, u: str, v: str) -> bool:
-    """The hop's legality key (mapping/legality.py) was seen legal and never refused."""
+    """The hop's legality key (mapping/legality.py) was seen legal and never refused (or it's a forced hop)."""
+    if f"{u}->{v}" in FORCE:
+        return True
     import legality as LG
     kp, _a, _b = LG.kindpair(u, v)
     e = lg.get(kp)
@@ -238,7 +247,25 @@ def plan(targets: list, tree: tuple, lg: dict, anc: dict, done: set, used_src: d
     tset = {tuple(t) for t in targets} | {tuple(tree)}
     for tx, ty in targets:
         ws = {}
-        for kind, idx, dx, dy, line in sorted(rel):
+        # forced hops into this target first (their wires needn't be corpus inputs of its lines)
+        forced = []
+        for h in sorted(FORCE):
+            w_, L_ = h.split("->")
+            pw_, pL_ = parse(w_), parse(L_)
+            if pw_ and pL_ and (pL_[1], pL_[2]) == (tx, ty):
+                forced.append((pw_[0], pw_[3], pw_[1] - tx, pw_[2] - ty, pL_[3]))
+        # a forced wire: a source driving it directly first (two-hop mode alone left most of them without a source)
+        for kind, idx, dx, dy, line in forced:
+            w = f"{kind}_X{tx + dx}_Y{ty + dy}_N0_I{idx}"
+            pw = parse(w)
+            for b, ddx, ddy in sorted(drv.get((kind, idx), ())):
+                sx, sy = pw[1] - ddx, pw[2] - ddy
+                if ((sx, sy) in anc and (sx, sy) not in tset and (sx, sy) not in ((tx - 1, ty), (tx + 1, ty))
+                        and (sx, sy) not in {(t2[0] + 1, t2[1]) for t2 in tset}
+                        and legal_here(lg, f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}", w)):
+                    ws[w] = (sx, sy, b)
+                    break
+        for kind, idx, dx, dy, line in forced + sorted(rel - set(forced)):
             if kind not in ("R4", "C4"):
                 continue
             w = f"{kind}_X{tx + dx}_Y{ty + dy}_N0_I{idx}"
