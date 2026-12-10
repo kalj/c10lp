@@ -2974,3 +2974,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   as logic. 7 cross-checks first hit the long-name limit (r3-070 ran before the xdev fix); r3-071 reran them: all 7
   differ only in the RCF-mode bit, periphery identical. No safety-timeout hit. **With this every criterion of goal C
   holds (C1-C7; scope: logic, registers, clock, I/O).**
+- 2026-12-10 15:00 **Enables as logic: the transformed netlist is now proven equivalent to the normal synthesis**
+  (design.py, C10LP_NO_ENA): Yosys equiv with registers paired only by the source's names and the ports (the
+  synthesis-made names, e.g. r_dffeas_q_9, belong to different registers in the two runs: pairing them left 207 points
+  unproven). rd47015: 27 / 27 proven; negative control (one LUT inverted): refused; a flipped don't-care mask bit
+  (datad tied high) correctly not. A failed proof fails the build, so no certificate.

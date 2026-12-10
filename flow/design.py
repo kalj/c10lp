@@ -66,6 +66,24 @@ def main() -> int:
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
         syn = f"{syn} -run :map_ffs; dffunmap -ce-only; {syn} -run map_ffs:"
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; write_json out/{top}.json"], "Yosys")
+    if os.environ.get("C10LP_NO_ENA") == "1":
+        # the netlist with enables as logic, proven equivalent to the normal synthesis (registers paired by the
+        # source's names only: names Yosys made up differ between the two runs and would pair the wrong registers);
+        # the decompile proof later relates the bitstream to this netlist, so the chain reaches the normal synthesis
+        run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}synth_intel -family cyclone10lp -nodsp -nobram "
+             f"-top {top}; write_json out/{top}_ena.json"], "Yosys (enables in registers, for the proof)")
+        sims = "read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v"
+        prep = f"hierarchy -top {top}; proc; flatten; opt_clean; splitnets; rename -hide w:*dffeas* w:*lut* w:*.*"
+        pr = subprocess.run(["yosys", "-q", "-p",
+                             f"read_json out/{top}_ena.json; {sims}; {prep}; rename {top} gold; design -stash gold; "
+                             f"read_json out/{top}.json; {sims}; {prep}; rename {top} gate; design -stash gate; "
+                             f"design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; "
+                             f"equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 10; "
+                             f"equiv_induct -seq 10; equiv_status -assert"], cwd=HERE, capture_output=True, text=True)
+        if pr.returncode:
+            print(pr.stdout[-800:] + pr.stderr[-800:])
+            raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")
+        print("enables as logic: netlist proven equivalent to the normal synthesis (Yosys equiv, registers by name)")
     # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
     tries = [(g, k) for g in ("1", "0") for k in range(6)] if is_rom else [("1", 0)]
