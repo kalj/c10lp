@@ -132,6 +132,16 @@ class Job:
 
     @property
     def name(self) -> str:
+        n = self._name()
+        # a file name is at most 255 bytes: a long one (a template with many LUT masks: designs with enables as logic,
+        # rd47002, 2026-12-10) keeps its start and ends in a hash of the whole name (unique, and the same every time;
+        # names that fit are unchanged, so every existing cache entry still matches)
+        if len(n) > 200:
+            import hashlib
+            n = n[:160] + "-h" + hashlib.sha256(n.encode()).hexdigest()[:24]
+        return n
+
+    def _name(self) -> str:
         d = self.design.replace(":", "")
         if self.design.startswith("zq:"):
             return f"{self.dev}__zq-{self.design[3:]}_X{self.loc[0]}Y{self.loc[1]}N{self.loc[2]}__{self.pins}"

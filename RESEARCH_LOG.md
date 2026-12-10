@@ -2963,3 +2963,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   more LABs; C) last night's line-select tables not committed (records kept in out/aside_r68/); the committed tables
   restored: chip database 58337dbd... again, the five examples byte-identical to the silicon-passed files.
 - 2026-12-10 13:10 **Worker r3-069 (drivers, planner fixed): 216 records (r3-068: 32), +25 drivers accepted at their position (8,755).** Not rebuilt yet (the enables-as-logic test uses the current database).
+- 2026-12-10 13:50 **Enables as logic: 38 of big15a's 39 refused bigger designs certify** (all 38 with C10LP_NO_ENA in the
+  measured area), all 38 bit-identical to Quartus's build of the same routing and proven equivalent, 0 false. Three
+  cross-checks first didn't run: the Quartus project directory is named after the template's LUT masks, and with the
+  extra LUTs the name passed 255 bytes; xdev.Job.name now ends long names in a hash (names that fit unchanged, so the
+  build cache still matches). With it the three are bit-identical. On these seeds big15a becomes 99 / 100.
