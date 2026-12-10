@@ -9,11 +9,14 @@ Updated 2026-12-09 23:30.
 - **(B) Small Verilog designs → Yosys → nextpnr → our assembler → a working bitstream, without Quartus**: reached
   2026-12-01 (Quartus is now only the optional cross-check).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
-  measured or proven, never inferred from statistics; anything else is refused. **Current goal, about 70% done.**
-  Met: C1 (by construction), C7 (fresh clone byte-identical, deterministic), C3 (composition set: 17 / 17 exact), C6 (silicon: 5 / 5 strict-certified designs pass on the board), C4 (0 false certificates; ~550 on the current code, each cross-checked by Quartus), C5
-  (every certified file decoded and proven equivalent). C2: small designs **95%** (met), bigger designs **66.5%**
-  (target 70%; connectivity-aware placement and the measured area X4-X9 / Y8-Y14). Open: only C2 for bigger designs. memory and multipliers moved out of goal C (the user,
-  2026-12-09: after goal C, with carry chains and RAM). Milestones: R1, R2 done; R3 ~80%; R4 ~80%; R5 ~90%; R6 ~60%; R7 ~30%; R8 not started.
+  measured or proven, never inferred from statistics; anything else is refused. **Current goal, about 90% done.**
+  Met: C1 (by construction), C3 (composition set: 17 / 17 certified designs exact against Quartus), C4 (0 false
+  certificates; ~570 on the current code), C5 (every certified file decoded and proven equivalent; clears decompiled
+  since 2026-12-09), C6 (5 / 5 strict-certified designs, never compared to Quartus, pass on the board), C7 (fresh
+  clone with Quartus unreachable byte-identical, deterministic routing, regress 7 / 7). C2: small designs **95%**
+  (met); **open: bigger designs 66.5%** (target 70%). Scope (the user, 2026-12-09): logic, registers, clock and I/O;
+  memory and multipliers come after goal C. Milestones: R1, R2 done; R3 ~85%; R4 ~85%; R5 done; R6 done; R7 ~40%
+  (the measured area); R8 ~70% (silicon and clone test done; tables to freeze at the end).
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
