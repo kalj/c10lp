@@ -3003,3 +3003,6 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   clone test ran. A's results (15 enable taps, D2's 72 composed routes, ~45 drivers) kept in out/aside_A/ for a later
   release. Correction: the 13:04 log commit had swept in r3-069's driver tables (git commit -a); reverted to the 12:35
   state (the worker's database never included them, so the validations ran on 58337dbd... as stated).
+- 2026-12-11 00:05 **Release confirmation (worker r3-073, at 9f4c66d): fresh-clone test 5 / 5 certified and byte-identical;
+  C3 composition set 19 / 19 certified, all bit-identical to Quartus** (was 17 / 19: the two refused designs now certify
+  with enables as logic). Tagged goal-c.
