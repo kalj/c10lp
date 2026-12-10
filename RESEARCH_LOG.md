@@ -2928,3 +2928,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   in the clone (database identical to the local one, 58337dbd...), and pins / lock / cnt_en / cnt_clr / cnt_sclr
   certified and byte-identical to their silicon-passed files: 5 / 5. ~13 minutes in all.
 - 2026-12-10 01:20 **make regress 7 / 7 (0 cells off; rom / mul exact, not certified: outside goal C now). C7 met.**
+- 2026-12-10 01:10 **Gap map of the measured area on today's tables:** 53% of LE -> LAB pairs route strictly (was 33% on
+  12-07, 55% by r3-062's count with another pair set), 32% one switch away, 9% two, 6% more or none. The switches that
+  open one-away pairs: drivers ~4,600 pairs, line selects ~2,000, corners / continuations ~2,300 (half of those next
+  to the LAB grid's hole, where only an exact-position code could apply, and corners have no such rule yet). Measuring
+  the drivers (worker r3-068, 711 keys) and line selects (here, 1,400 keys); corners at their own position later if
+  the rate is still short. The 2-h budget test here: 3 / 27 certified (time isn't the lever).

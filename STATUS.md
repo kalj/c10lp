@@ -35,10 +35,11 @@ Updated 2026-12-09 23:30.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** nothing heavy. C2: small designs **95%** (met: 947 / 1,000 and 286 / 300 on the new tables); bigger designs
-  **66.5%** (266 / 400, target 70%) with the connectivity-aware placement and the measured area. Every certificate
-  bit-identical and proven equivalent. Both machines on Yosys 0.66: 71 / 73 shared certificates byte-identical (the 2
-  others: nextpnr time limits, load-dependent). R5 unknown-bit measure: 89.7% of Quartus's set cells explained.
+- **Running now:** the last open criterion, C2 for bigger designs (66.5%, target 70%). Gap map of the measured area on
+  today's tables: 53% of LE -> LAB pairs route strictly, 32% are one switch away (drivers and line selects open most).
+  Here: the area's 1,400 wanted line selects (32 muxenum commands, overnight). Worker: r3-066 (budget test, ending),
+  then r3-067 (patched nextpnr, cross-machine byte-identity, bigger designs with the caps), then r3-068 (the area's
+  711 wanted drivers).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
