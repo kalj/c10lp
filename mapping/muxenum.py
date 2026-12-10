@@ -545,6 +545,12 @@ def route_from(m, lg, w: str, target: tuple, avoid_lab: tuple, depth: int = 4, l
     return fallback
 
 
+# targets considered per driver slot, nearest first, in each direction (row / column): the 4 / 6 nearest left 95 of
+# 114 sampled wanted drivers of the measured area unplanned although a farther target routes (r3-068: 16 of 32
+# commands planned nothing, 2026-12-10)
+NTG = int(os.environ.get("MUXENUM_NTG", "16"))
+
+
 def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
     """Driver campaign (R3): each base has up to 8 source LABs, each far from every target and other source; a probe
     varies only the first hop (buffer -> R4 / C4 wire), the rest of its route reaches a distant target over legal
@@ -616,9 +622,9 @@ def run_drv(sources: list, tree: tuple, workers: int, maxbases: int) -> int:
                 ok_ = lambda t: (all(abs(t[0] - s2[0]) >= 3 or abs(t[1] - s2[1]) >= 4 for s2 in sources)
                                  and all(abs(t[0] - e2[3]) >= 2 or abs(t[1] - e2[4]) >= 2 for e2 in ent) and t != tuple(tree))
                 row = sorted((t for t in labs if abs(t[0] - sx) >= 4 and abs(t[1] - sy) <= 3 and ok_(t)),
-                             key=lambda t: (abs(t[0] - sx), abs(t[1] - sy)))[:4]
+                             key=lambda t: (abs(t[0] - sx), abs(t[1] - sy)))[:NTG]
                 col = sorted((t for t in labs if abs(t[0] - sx) <= 2 and 3 <= abs(t[1] - sy) <= 6 and ok_(t)),
-                             key=lambda t: (abs(t[1] - sy), abs(t[0] - sx)))[:6]
+                             key=lambda t: (abs(t[1] - sy), abs(t[0] - sx)))[:NTG]
                 if not row + col:
                     continue
                 mine = [w for b_, w in opts if b_ - b_ % 2 == bi]
