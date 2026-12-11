@@ -48,10 +48,11 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   evaluation half (the worker's untouched; the coordinator's was used to find the spine class); Quartus's
   corrections replayed, also blind) and agree between the two machines' independent specimen
   sets (mapping/mergesolved.py), and none may be contradicted on Quartus's own bitstreams (mapping/wwcheck.py: every set
-  cell around the switch's mux explained by the strict decoder). Now: 25,851 keys accepted (805 by both machines, 18
-  rejected by the whole-window check); chip-wide **36.5% verified with two tests, 21.3% more provisional**
+  cell around the switch's mux explained by the strict decoder). Now: 25,715 keys accepted (799 by both machines; 154
+  rejected: failed the whole-window check or an evaluation half, the rates above measured before removal); chip-wide **36.5% verified with two tests, 21.3% more provisional**
   (C10LP_GOALD=1). Error of accepted codes: per use 0.113% on the worker's untouched evaluation half (a design with 200
-  solved hops meets one with ~20%), 0.086% per use in the whole-window check on 10,000 corpus builds; nearly all one
+  solved hops meets one with ~20%), 0.086% per use in the whole-window check on 10,000 corpus builds (uses in fully known surroundings: a
+  quarter, 15,525 of about 69,000, were inconclusive, next to I/O paths and long wires nothing is known yet); nearly all one
   extra Quartus cell, set in a minority of a key's uses and owned by no other solved routed hop (under study). Worker
   r3-084: 6,000 more fuzz builds.
   The external review (PR #1): T1-T6, V4, V5, D3-D7, S1, S2 done; open: V8, C1-C10, P1 / P3-P6, the whole-window check.
