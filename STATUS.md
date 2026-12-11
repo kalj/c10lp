@@ -48,12 +48,11 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   the evaluation half 1 of 1,100 accepted keys here (0.013% per use) and 1 of 36,228 on the worker (1 failing use of
   371,147). Merged from both clean runs: 37,504 keys (920 by both machines); chip-wide **36.6% verified with two
   tests, 30.0% more provisional**, 33.4% unverified (C10LP_GOALD=1). **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made
-  by the same reader; two strict switches (C16_X3_Y1/7 -> C16_X3_Y12/0, R24_X5_Y22/0 -> C4_X19_Y23/9) may lack one cell
-  each (a second cell is set in every corpus build that routes them, 370 / 370 and 22 / 22, but these hops lie on fixed
-  pin paths, so the cell may belong to the next hop; a forced measurement in varied designs needs the planner to reach
-  C16 / R24 sources). If they do lack it, strict mode would have issued a false certificate for a design using either.
-  Both are held out of the table since 2026-12-11 (certify: "not measured"); no validated or board-passed design used
-  them. Re-verifying the whole table without CRC bytes: 2,735 codes unchanged; a third suspect was measured directly
+  by the same reader; two strict switches (C16_X3_Y1/7 -> C16_X3_Y12/0, R24_X5_Y22/0 -> C4_X19_Y23/9) were suspected of
+  lacking one cell each. The C16 one was measured directly (forced through 3 different continuations: the second cell is
+  its own) and corrected on master with the user's approval; the examples are byte-identical to the silicon-passed
+  record. The R24 one (a second cell set in 22 / 22 corpus builds, on a fixed pin path, so it may belong to the next hop) stays held
+  (certify: "not measured") until measured with a purpose-built design; no validated or board-passed design used it. Re-verifying the whole table without CRC bytes: 2,735 codes unchanged; a third suspect was measured directly
   (16 forced builds) and its released code is right. The external review (PR #1): open: V8, C1-C10, P1 / P3-P6.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
