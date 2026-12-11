@@ -264,6 +264,50 @@ def on_source_net(ks, name, v):
                for a_, b_ in zip(p_, p_[1:]))
 
 
+def vary(c):
+    """For a case whose target's net alone sets the cell: rebuild that one-net design with one factor changed at a time
+    (the source LUT mask; the destination LE in the line's LAB, with the input the line feeds there), and record
+    whether the cell (and the code) is set: a factor the cell follows is the rule Quartus applies."""
+    import classsolve as CS
+    import xdev
+    ks, name, v, miss = c
+    k = ks.split("|")
+    pv = CS.parse(v)
+    u = f"{k[0]}_X{pv[1] + int(k[2])}_Y{pv[2] + int(k[3])}_N0_I{k[1]}"
+    f0, l0 = ANC[(pv[1], pv[2])]
+    want = {(f0 + fr) * CS.ROW + l0 + rr for fr, rr in miss}
+    code = {(f0 + fr) * CS.ROW + l0 + rr for fr, rr in SOL[ks]["code"]}
+    rec = {"key": ks, "build": name, "v": v, "u": u, "missing": miss, "variants": []}
+    try:
+        seed, ent, sp = original(name)
+    except Exception as e:                               # noqa: BLE001
+        rec["error"] = f"original: {e}"
+        return rec
+    tgt = [i for i, p in enumerate(sp) if any(a == u and b == v for a, b in zip(p, p[1:]))]
+    if not tgt:
+        rec["error"] = "target hop not on a source net"
+        return rec
+    t = tgt[0]
+    e0, path = ent[t], sp[t]
+
+    def one(label, e):
+        if port_of(path, e[3:6]) is None:
+            rec["variants"].append({"variant": label, "skipped": "the line feeds no input of that LE"})
+            return
+        cs, hon, msg, _r = rebuild(seed, [e], [path], [0], label)
+        rec["variants"].append({"variant": label, "msg": msg, "honoured": bool(hon and hon[0]),
+                                "code set": bool(cs) and code <= cs, "cell set": bool(cs) and want <= cs})
+
+    one("original", e0)
+    for mi, mk in enumerate(xdev.FZ_MASKS):
+        if mi != e0[6]:
+            one(f"source mask {mk}", e0[:6] + (mi,))
+    for n in range(0, 26, 2):
+        if n != e0[5] and (e0[3], e0[4], n) != e0[:3]:
+            one(f"destination LE N{n} (input {port_of(path, (e0[3], e0[4], n))})", e0[:5] + (n, e0[6]))
+    return rec
+
+
 def main() -> int:
     global ZERO, ANC, SOL
     import basegen as B
@@ -282,10 +326,32 @@ def main() -> int:
                 bykind[ks.split("|")[0] + "->" + ks.split("|")[4]].append((ks, n, v, cs))
                 break
     cases = []
+    only = [x for x in os.environ.get("FZ_KEYS", "").split(",") if x]
+    if only:                                             # FZ_KEYS=key,key: these keys' first usable failing uses
+        allc = [c_ for kd in bykind.values() for c_ in kd]
+        for ks in only:
+            for ks2, e in sorted(rep.items()):
+                if ks2 != ks:
+                    continue
+                for n, v, w, cs in e["where"]:
+                    if w == "missing" and os.path.exists(os.path.join(FUZZ, n)) and ks in SOL and on_source_net(ks, n, v):
+                        cases.append((ks, n, v, cs))
+                        break
+        bykind.clear()
     while len(cases) < ncase and any(bykind.values()):
         for kd in sorted(bykind):
             if bykind[kd] and len(cases) < ncase:
                 cases.append(bykind[kd].pop(0))
+    if "--vary" in a:                                    # only the cases whose target's net alone sets the cell
+        with ThreadPoolExecutor(jobs) as ex:
+            res = list(ex.map(vary, cases))
+        json.dump(res, open(os.path.join(OUT, "fzreduce_vary.json"), "w"), indent=1, default=list)
+        for r in res:
+            v_ = [x for x in r["variants"] if "cell set" in x and x["honoured"]]
+            print(f"{r['key']}: {r.get('error') or ''} original {[x.get('cell set') for x in r['variants'][:1]]}; "
+                  f"cell set in {sum(x['cell set'] for x in v_)} of {len(v_)} honoured variants; without it: "
+                  f"{[x['variant'] for x in v_ if not x['cell set']][:12]}")
+        return 0
     with ThreadPoolExecutor(jobs) as ex:
         res = list(ex.map(case, cases))
     for r in res:
