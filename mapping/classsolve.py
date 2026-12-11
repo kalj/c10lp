@@ -87,7 +87,9 @@ def _init():
 
 
 def index(jobs: int):
-    files = sorted(os.path.join(CORPUS, f) for f in os.listdir(CORPUS) if f.endswith(".route.json"))
+    # the Quartus corpus and the fuzz corpus (mapping/rcffuzz.py: builds with routes forced through rare switches)
+    dirs = [CORPUS, os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))]
+    files = sorted(os.path.join(d, f) for d in dirs if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".route.json"))
     names, cells, hops, intos = [], [], [], []
     with ProcessPoolExecutor(jobs, initializer=_init) as ex:
         for r in ex.map(_one, files, chunksize=64):

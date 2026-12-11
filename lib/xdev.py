@@ -29,6 +29,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -263,6 +264,11 @@ def mprobe_targets(job: Job) -> list[tuple[int, int]]:
     return [t[-2:] for t in mprobe_entries(job)]
 
 
+def fz_entries(job: Job) -> list[tuple]:
+    """fz:SEED:SX_SY_SN_TX_TY_TN-...: (source LE, destination LE) per net."""
+    return [tuple(int(x) for x in t.split("_")) for t in job.design.split(":")[2].split("-")]
+
+
 def mprobe_entries(job: Job) -> list[tuple]:
     spec = job.design.split(":")[1]
     out = []
@@ -432,6 +438,32 @@ endmodule
     .dont_touch("on")) lf (.dataa(t[0]), .datab(t[1]), .datac(t[2]), .datad(t[3]), .combout(Q));""")
         return ("module fuzz_top(input wire A, B, C, D, output wire Q);\n  wire [3:0] t;\n"
                 + "\n".join(cells) + "\nendmodule\n")
+    if job.design.startswith("fz:"):
+        # fz:SEED:SX_SY_SN_TX_TY_TN-...: a routing fuzz base (goal D, D-R2; mapping/rcffuzz.py): net i runs from src i
+        # (a LUT of the pins, its own mask) to dst i (a single-input LUT), each at a given LE anywhere on the die, so
+        # its route can be forced through a chosen switch; the dst outputs XOR-tree to Q (the tree placed by Quartus)
+        p = PRIM[fam]
+        ent = fz_entries(job)
+        rnd = random.Random(int(job.design.split(":")[1]))
+        cells, outs = [], []
+        for i in range(len(ent)):
+            mk = rnd.choice(["6996", "9669", "A5A5", "3C3C", "0FF0", "5A5A", "C33C", "6969", "96E8", "E817", "1EE1"])
+            cells.append(f"""  {p}_lcell_comb #(.lut_mask(16'h{mk}), .sum_lutc_input("datac"), .dont_touch("on"))
+    src{i} (.dataa(A), .datab(B), .datac(C), .datad(D), .combout(s[{i}]));
+  {p}_lcell_comb #(.lut_mask(16'h5555), .sum_lutc_input("datac"), .dont_touch("on")) dst{i} (.dataa(s[{i}]), .combout(d[{i}]));""")
+            outs.append(f"d[{i}]")
+        lvl, k = outs, 0
+        while len(lvl) > 1:
+            nxt = []
+            for j in range(0, len(lvl), 4):
+                grp = (lvl[j:j + 4] + ["1'b0"] * 4)[:4]
+                cells.append(f"""  {p}_lcell_comb #(.lut_mask(16'h6996), .sum_lutc_input("datac"), .dont_touch("on"))
+    x{k} (.dataa({grp[0]}), .datab({grp[1]}), .datac({grp[2]}), .datad({grp[3]}), .combout(x[{k}]));""")
+                nxt.append(f"x[{k}]")
+                k += 1
+            lvl = nxt
+        return (f"module fuzz_top(input wire A, B, C, D, output wire Q);\n  wire [{len(ent) - 1}:0] s, d;\n"
+                f"  wire [{max(k, 1) - 1}:0] x;\n" + "\n".join(cells) + f"\n  assign Q = {lvl[0]};\nendmodule\n")
     if job.design.startswith("mprobe:"):
         # mprobe:T1X_T1Y-T2X_T2Y-...[:SEED]: mux-probe base (goal C, R2).  Source LEs src_i in LAB loc (pins A..D,
         # distinct masks); each drives dst_i, a single-input LE (dataa only) alone in target LAB i, so that LAB's
@@ -1047,6 +1079,10 @@ def qsf(job: Job) -> str:
         x, y, nn = job.loc
         L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{nn} -to "lut_inst"')
         L += IO_VARIANTS[job.design.split(":")[1]]
+    elif job.design.startswith("fz:"):
+        for i, (sx_, sy_, sn_, tx, ty, tn) in enumerate(fz_entries(job)):
+            L.append(f'set_location_assignment LCCOMB_X{sx_}_Y{sy_}_N{sn_} -to "src{i}"')
+            L.append(f'set_location_assignment LCCOMB_X{tx}_Y{ty}_N{tn} -to "dst{i}"')
     elif job.design.startswith("mprobe:"):
         x, y, _n = job.loc
         tg = mprobe_targets(job)

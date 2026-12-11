@@ -201,7 +201,9 @@ class Project:
             if want_rbf and not run(self.work, tool="quartus_asm")[0]:
                 data = self.rbf()
             run(self.work, "--back_annotate=routing")
-            got = nets(open(os.path.join(self.work, "fuzz.rcf")).read())
+            ba = open(os.path.join(self.work, "fuzz.rcf")).read()
+            got = nets(ba)
+            self.last_routes = branches(ba)              # every branch as Quartus routed it (mapping/rcffuzz.py)
             res = []
             for pb in probes:
                 sg, old, new = pb[:3]

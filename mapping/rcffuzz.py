@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Goal D (D-R2): routing fuzzing, Project X-Ray style: builds whose nets are forced through switches the corpus
+never (or rarely) used, as new specimens for the class-pooled solver (mapping/classsolve.py).
+
+Per build: up to N target switches u -> v that aren't verified yet, spread over the die; for each, a route from an LE
+buffer to u (at most 3 hops before), through u -> v, on to a LAB line (at most 3 hops after) and into a destination
+LE on an input that line feeds; accepted switches preferred for the rest of the route, no wire shared between nets.
+The design (xdev "fz:" job: source LUT -> destination LUT per net, at the chosen LEs) is compiled by Quartus, then
+every net is forced onto its route in one fit (RCF, the destination port asked for).  Whatever Quartus routed -
+forced routes it honoured, its own where it didn't - is a valid specimen: the build's bitstream and back-annotated
+routes go to the fuzz corpus (out/fuzz_corpus/, the corpus format), which classsolve.py indexes with the corpus.
+
+  rcffuzz.py run [--builds B] [--nets N] [--workers W] [--seed S]
+"""
+from __future__ import annotations
+
+import collections
+import json
+import os
+import random
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
+OUT = os.path.join(HERE, "out")
+FUZZ = os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))
+ROOT = os.path.join(os.environ.get("CLAUDE_JOB_DIR", OUT), "tmp", "rcffuzz")
+PHYS = {0: "DATAC", 1: "DATAD", 2: "DATAB", 3: "DATAA"}             # as muxenum / flow/asm.py
+HOLE = lambda p: p and 1 <= p[1] <= 9 and 14 <= p[2] <= 20            # the LAB grid's hole and its border rows
+
+
+class Planner:
+    def __init__(self):
+        import strictgap as SG
+        self.SG = SG
+        self.g = SG.graph({(x, y) for x in range(0, 34) for y in range(0, 27)})     # u -> [(v, 0 accepted / 1 not)]
+        self.rg = collections.defaultdict(list)
+        for u, vs in self.g.items():
+            for v, c in vs:
+                self.rg[v].append((u, c))
+        dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
+        self.li = {k for k in (dw.get("codes", dw) if isinstance(dw, dict) else dw) if k.startswith("LI|")}
+        self.targets = [(u, v) for u, vs in self.g.items() for v, c in vs
+                        if c and not HOLE(SG.S.parse(u)) and not HOLE(SG.S.parse(v))]
+        # by class key (the solver pools per key: about 6 specimens per key, not per position, are needed)
+        import classsolve as CS
+        import muxanalyse as MA
+        self.bykey = collections.defaultdict(list)
+        for u, v in self.targets:
+            k = CS.key_of(u, v, SG.st.anc, MA)
+            if k:
+                self.bykey[k].append((u, v))
+
+    def _bfs(self, start, adj, goal, used, depth=3):
+        """Shortest (accepted hops first) path from start to a node satisfying goal, at most depth hops, avoiding used."""
+        best = {start: (0, [start])}
+        frontier = [start]
+        found = None
+        for _d in range(depth):
+            nxt = []
+            for n in frontier:
+                cost, path = best[n]
+                for m, c in adj.get(n, ()):
+                    if m in used or m in path:
+                        continue
+                    if m not in best or best[m][0] > cost + c:
+                        best[m] = (cost + c, path + [m])
+                        nxt.append(m)
+                        if goal(m) and (found is None or best[m][0] < best[found][0]):
+                            found = m
+            frontier = nxt
+            if found is not None:
+                return best[found][1]
+        return None
+
+    def net(self, u, v, used, used_le, rnd):
+        S = self.SG.S
+        back = self._bfs(u, self.rg, lambda n: n.startswith("LE_BUFFER"), used)
+        if not back:
+            return None
+        pre = back[::-1]                                  # LE_BUFFER ... u
+        if v.startswith("LOCAL_INTERCONNECT"):
+            post = [v]
+        else:
+            fw = self._bfs(v, self.g, lambda n: n.startswith("LOCAL_INTERCONNECT"), used | set(pre))
+            if not fw:
+                return None
+            post = fw
+        path = pre + post
+        if len(set(path)) != len(path) or any(n in used for n in path):
+            return None
+        pb, pl = S.parse(path[0]), S.parse(path[-1])
+        src_le = (pb[1], pb[2], pb[3] - pb[3] % 2)
+        if src_le in used_le or src_le[2] in (26, 30):
+            return None
+        # the destination LE in the line's LAB, on an input the line feeds at that slot's parity
+        opts = []
+        for n in range(0, 26, 2):
+            le = (pl[1], pl[2], n)
+            if le in used_le or le == src_le:
+                continue
+            ports = [q for q in range(4) if f"LI|{pl[3]}|{q}|{(n // 2) % 2}" in self.li]
+            if ports:
+                opts.append((le, PHYS[ports[0]]))
+        if not opts:
+            return None
+        dst_le, port = rnd.choice(opts)
+        return path, src_le, dst_le, port
+
+    def plan(self, nets, rnd, want=None):
+        # one instance per class key, keys in random order (every build spreads over as many keys as possible)
+        if want:
+            pool = list(want)
+        else:
+            keys = list(self.bykey)
+            rnd.shuffle(keys)
+            pool = [rnd.choice(self.bykey[k]) for k in keys]
+        rnd.shuffle(pool)
+        used, used_le, out = set(), set(), []
+        for u, v in pool:
+            if len(out) >= nets:
+                break
+            r = self.net(u, v, used, used_le, rnd)
+            if r:
+                path, src_le, dst_le, port = r
+                used |= set(path)
+                used_le |= {src_le, dst_le}
+                out.append((u, v, path, src_le, dst_le, port))
+        return out
+
+
+def build(plan, seed):
+    import rcfforce as F
+    import xdev
+    spec = "-".join(f"{s[0]}_{s[1]}_{s[2]}_{d[0]}_{d[1]}_{d[2]}" for _u, _v, _p, s, d, _q in plan)
+    job = xdev.Job("c10_016", f"fz:{seed}:{spec}", (10, 10, 0), "vidor")
+    try:
+        pr = F.Project(job, ROOT)
+    except (SystemExit, Exception) as e:                 # noqa: BLE001
+        return {"seed": seed, "error": f"base: {str(e)[:160]}"}
+    brs = F.branches(pr.base_rcf)
+    probes, tags = [], []
+    for i, (u, v, path, _s, _d, port) in enumerate(plan):
+        sig = f"s[{i}]" if f"s[{i}]" in brs else None    # net i is s[i] (the RCF names cells by output net, d[i])
+        if sig is None or len(brs[sig]) != 1:
+            continue
+        probes.append((sig, brs[sig][0][0], path, port))
+        tags.append(f"{u}->{v}")
+    if not probes:
+        return {"seed": seed, "error": "no net matched"}
+    try:
+        fits, rbf = pr.force_batch(probes, want_rbf=True)
+    except Exception as e:                               # noqa: BLE001
+        return {"seed": seed, "error": f"fit: {str(e)[:160]}"}
+    if not rbf:
+        return {"seed": seed, "error": "no bitstream"}
+    routes = getattr(pr, "last_routes", {})
+    name = job.name
+    os.makedirs(FUZZ, exist_ok=True)
+    open(os.path.join(FUZZ, name + ".rbf"), "wb").write(rbf)
+    paths = {f"{sg}#{k}": [[n] for n in res] for sg, bl in routes.items() for k, (res, _dst) in enumerate(bl)}
+    json.dump({"job": name, "paths": paths, "forced": dict(zip(tags, [bool(ok) for ok, _m in fits]))},
+              open(os.path.join(FUZZ, name + ".route.json"), "w"))
+    return {"seed": seed, "nets": len(probes), "honoured": sum(bool(ok) for ok, _m in fits)}
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    if not a or a[0] != "run":
+        raise SystemExit(__doc__)
+    opt = lambda k, d: int(a[a.index(k) + 1]) if k in a else d
+    builds, nets, workers, seed = opt("--builds", 4), opt("--nets", 60), opt("--workers", 4), opt("--seed", 1)
+    P = Planner()
+    print(f"{len(P.targets)} unverified switches (outside the hole) in {len(P.bykey)} class keys to fuzz", flush=True)
+    plans = []
+    for b in range(builds):
+        rnd = random.Random(seed * 100003 + b)
+        plans.append((P.plan(nets, rnd), seed * 100003 + b))
+    print(f"planned {builds} builds, {sum(len(p) for p, _s in plans)} nets", flush=True)
+    st = collections.Counter()
+    with ThreadPoolExecutor(workers) as ex:
+        for r in ex.map(lambda ps: build(*ps), plans):
+            st["builds"] += 1
+            if "error" in r:
+                st["errors"] += 1
+                print("  error:", r["error"], flush=True)
+            else:
+                st["nets"] += r["nets"]; st["honoured"] += r["honoured"]
+            print(f"  {dict(st)}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

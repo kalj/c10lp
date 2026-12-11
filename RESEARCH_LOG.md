@@ -3017,3 +3017,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   "solved for its class")**: every one of the 1,800 solver errors differed from the model; where a polluted driver
   measurement (another driver's cells included, never accepted) disagreed, solver and model agreed with each other.
   About 85,000 more switch instances (10,104 keys) verified: ~47.5% chip-wide.
+- 2026-12-11 09:50 **Chip-wide verified coverage 35.6% -> 46.4%** (330,414 of 711,513 LAB routing switches) with the
+  solved class codes. **D-R2, the fuzzer (mapping/rcffuzz.py), X-Ray style:** builds of an xdev "fz:" design (net i:
+  a source LUT -> a single-input LUT at chosen LEs anywhere on the die), each net forced (RCF, one fit) through a still
+  unverified switch, one per class key per build, with accepted switches preferred for the rest of the route and the
+  destination port asked for; whatever Quartus routed (back-annotated) and the bitstream go to out/fuzz_corpus/ in the
+  corpus format, indexed by classsolve.py with the Quartus corpus. First build: 29 / 30 forced nets honoured; Quartus
+  takes ~15 s a build (the planner's routing graph ~10 min once). rcfforce.force_batch now keeps the back-annotated
+  routes (last_routes).

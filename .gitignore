@@ -50,3 +50,4 @@ templates/ycheck_*/
 # Intel public pin table (local copy, not committed; mapping/pinattr.py keeps derived attributes)
 data/10cl016_pinout.xls
 out/corpus_index.pkl
+out/fuzz_corpus/
