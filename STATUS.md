@@ -43,19 +43,14 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing.
-- **Running now:** goal D. Solved class codes must pass an acceptance test that can fail (mapping/holdout.py: builds
-  held out by position, split into a selection half where keys need >= 3 uses at >= 2 positions and an untouched
-  evaluation half (the worker's untouched; the coordinator's was used to find the spine class); Quartus's
-  corrections replayed, also blind) and agree between the two machines' independent specimen
-  sets (mapping/mergesolved.py), and none may be contradicted on Quartus's own bitstreams (mapping/wwcheck.py: every set
-  cell around the switch's mux explained by the strict decoder). Now: 25,715 keys accepted (799 by both machines; 154
-  rejected: failed the whole-window check or an evaluation half, the rates above measured before removal); chip-wide **36.5% verified with two tests, 21.1% more provisional**
-  (C10LP_GOALD=1). Error of accepted codes: per use 0.113% on the worker's untouched evaluation half (a design with 200
-  solved hops meets one with ~20%), 0.086% per use in the whole-window check on 10,000 corpus builds (uses in fully known surroundings: a
-  quarter, 15,525 of about 69,000, were inconclusive, next to I/O paths and long wires nothing is known yet); nearly all one
-  extra Quartus cell, set in a minority of a key's uses and owned by no other solved routed hop (under study). Worker
-  r3-084: 6,000 more fuzz builds.
-  The external review (PR #1): T1-T6, V4, V5, D3-D7, S1, S2 done; open: V8, C1-C10, P1 / P3-P6, the whole-window check.
+- **Running now:** goal D. The corpus index counted each frame's CRC bytes as configuration (fixed 2026-12-11):
+  most "missing cell" failures were checksum bits (120 of the worker's 134 failing keys). After the fix, here: residual
+  1 of 1,100 accepted keys on the evaluation half (0.013% per use); the worker re-indexes and re-solves (r3-090), then
+  the tables are merged and the rejections re-derived. Coverage figures below are from before the fix and will be
+  recounted. **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made
+  by the same reader; two strict switches (C16_X3_Y1/7 -> C16_X3_Y12/0, R24_X5_Y22/0 -> C4_X19_Y23/9) may lack one cell
+  each and are being measured directly; a strict file using one would fail its Quartus cross-check, so none can reach
+  the board unflagged. The external review (PR #1): open: V8, C1-C10, P1 / P3-P6.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
