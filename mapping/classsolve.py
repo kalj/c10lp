@@ -145,7 +145,12 @@ def key_of(u, v, anc, MA):
     pu, pv = parse(u), parse(v)
     if not (pu and pv) or (pv[1], pv[2]) not in anc:
         return None
-    return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3], MA.pclass(pv[1], pv[2]))
+    # a switch whose ends straddle a clock spine (between X12 / X13 and X29 / X30) is its own class: the frame layout
+    # shifts there, so a code relative to v's anchor differs from its column class's (the evaluation half's two
+    # "extra" failures, LE X31 -> R4 X28, 2026-12-11; goal C's r4r4 spine rule is the same exception)
+    lo_, hi_ = sorted((pu[1], pv[1]))
+    cross = any(lo_ <= s_ < hi_ for s_ in (12, 29))
+    return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3], MA.pclass(pv[1], pv[2]) + ("+spine" if cross else ""))
 
 
 def model_window(k, v):

@@ -351,7 +351,9 @@ class Strict:
         # independent (the model was learnt from the same corpus; review D1 / D2); the held-out test is the check.
         # Contradictions above (a differing measurement here or for the class) come first.
         if self.csol and not guarded and pu and pv and (pv[1], pv[2]) in self.anc:
-            e = self.csol.get(f"{pu[0]}|{pu[3]}|{pu[1] - pv[1]}|{pu[2] - pv[2]}|{pv[0]}|{pv[3]}|{MA.pclass(pv[1], pv[2])}")
+            import classsolve as _CS                     # the solver's own key (one definition: classes, spine)
+            _k = _CS.key_of(u, v, self.anc, MA)
+            e = self.csol.get("|".join(map(str, _k))) if _k else None
             if e:
                 model = self.m.bits(u, v)
                 if model and sorted(map(tuple, model)) == sorted(map(tuple, cells)) and \

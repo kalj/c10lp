@@ -56,6 +56,7 @@ def main() -> int:
     tested, fail = collections.Counter(), collections.defaultdict(collections.Counter)
     tpos = collections.defaultdict(set)
     etested, efail = collections.Counter(), collections.defaultdict(collections.Counter)
+    where = collections.defaultdict(list)                # key -> failing uses (build, v, missing / extra cells)
     for b in held:
         ev = half(ix["names"][b]) == "eval"
         T, Fl = (etested, efail) if ev else (tested, fail)
@@ -79,10 +80,12 @@ def main() -> int:
                 tpos[ks].add(v)
             if code[ks] - have:
                 Fl[ks]["extra"] += 1
+                where[ks].append((ix["names"][b], v, "extra", sorted(code[ks] - have)))
             # family cells set in the build but not in this code: a missing cell (unless v isn't this mux's only user:
             # the family is per v, and only one hop drives v)
             if (have - code[ks]) & fam[(k[4], str(k[5]), k[6])]:
                 Fl[ks]["missing"] += 1
+                where[ks].append((ix["names"][b], v, "missing", sorted((have - code[ks]) & fam[(k[4], str(k[5]), k[6])])))
     # known errors: hopfix corrections with cells
     hf = json.load(open(os.path.join(OUT, "hopfix.json")))
     known = collections.Counter()
@@ -145,8 +148,10 @@ def main() -> int:
     print(f"held-out builds {len(held)}; solved keys {len(sol)}, tested on held-out builds {len(tested)} "
           f"({sum(tested.values())} uses); failing keys {len(fail)} {dict(why)}; known errors {dict(known)}; "
           f"accepted {len(acc)} -> out/{os.environ.get('HOLDOUT_OUT', 'classsolve_accepted_coordinator.json')}")
+    dec = lambda cs: [[c // CS.ROW, c % CS.ROW - CS.ROW // 2] for c in cs]
     json.dump({"eval_failures": {k: {"why": dict(efail[k]), "uses": etested[k], "code": sol[k]["code"],
-                                     "positions": sol[k].get("positions")} for k in ev_f},
+                                     "positions": sol[k].get("positions"),
+                                     "where": [(n_, v_, w_, dec(cs_)) for n_, v_, w_, cs_ in where[k]]} for k in ev_f},
                "select_failures": {k: dict(v) for k, v in fail.items()}},
               open(os.path.join(OUT, os.environ.get("HOLDOUT_REPORT", "holdout_report_coordinator.json")), "w"), indent=0)
     print(f"residual (evaluation half): {len(ev_f)} of {len(ev_t)} accepted keys met there failed "
