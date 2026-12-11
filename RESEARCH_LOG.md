@@ -3006,3 +3006,14 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-11 00:05 **Release confirmation (worker r3-073, at 9f4c66d): fresh-clone test 5 / 5 certified and byte-identical;
   C3 composition set 19 / 19 certified, all bit-identical to Quartus** (was 17 / 19: the two refused designs now certify
   with enables as logic). Tagged goal-c.
+- 2026-12-11 09:20 **Goal D, D-R1: the class-pooled corpus solver (mapping/classsolve.py).** Baseline: of 711,513 LAB
+  routing switches in the standard database 35.6% are verified; pooled per position class, 12.0% more were used 6+
+  times in the corpus, 19.5% 1-5 times, 32.9% never (they need fuzzing). The solver (X-Ray's segmatch pooled over a
+  class, over 39,960 corpus builds; index of hops and set cells built in 30 s): 14,575 class keys solved. Validated
+  against every directly measured switch: 104,037 instances equal, 1,800 differ (a cell shared with a neighbouring
+  mux, a companion's cell); the window is now centred where the switch model locates the mux (one solved C4 code had
+  latched onto a companion's cell outside the true mux), and the background keeps cells only occasionally set in
+  negatives. **Acceptance: a solved code counts where it equals the model's cells at that position (certify.Strict:
+  "solved for its class")**: every one of the 1,800 solver errors differed from the model; where a polluted driver
+  measurement (another driver's cells included, never accepted) disagreed, solver and model agreed with each other.
+  About 85,000 more switch instances (10,104 keys) verified: ~47.5% chip-wide.

@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Goal D (D-R1): routing switch codes solved from the corpus per position class, Project X-Ray's segmatch pooled the
+way X-Ray and Prjtrellis pool over a tile type (the user's decision, 2026-12-11; docs/DECISIONS.md).
+
+A switch u -> v is keyed relative to its target wire v: (u's kind, index and offset from v; v's kind and index; the
+position class of the LAB at v's coordinates).  Its specimens are every corpus build that routes the switch at any
+position of that class.  Its code, relative to that LAB's anchor (frame, row), is the set of cells set in every
+positive and in no negative: a negative is a build in which v receives nothing (v's own mux is then all zero), at a
+positive's position; builds that route a frequent companion switch of the positives but not v are added as negatives
+(X-Ray's segmatch needs the same: otherwise a companion's cells pass as this switch's), and a companion never seen
+without v makes the key inseparable.  The positives are split in two halves whose codes must agree; the code must be
+non-empty and lie within one LAB's area.  Accepted codes go to out/measured_classsolve.json; certify.Strict reads them
+(after the validation against the directly measured tables).
+
+  classsolve.py index [--jobs J]          corpus index (local cache, out/corpus_index.pkl): hops and set cells per build
+  classsolve.py solve [--jobs J] [--min-pos N] [--keys FILE]   -> out/measured_classsolve.json
+  classsolve.py validate                  solved codes against every directly measured code of the same switch
+"""
+from __future__ import annotations
+
+import collections
+import json
+import os
+import pickle
+import random
+import re
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+OUT = os.path.join(HERE, "out")
+CORPUS = os.path.expanduser(os.environ.get("C10LP_CORPUS", "~/.cache/c10lp-corpus"))
+INDEX = os.path.join(OUT, "corpus_index.pkl")
+NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
+KINDS = ("LE_BUFFER", "R4", "C4", "LOCAL_INTERCONNECT")
+ROW = 1 << 16                                            # cell code = frame * ROW + row
+FR, RR = (-30, 34), (-170, 10)                          # the window around v's anchor (frames, rows)
+
+
+def parse(n):
+    m = NODE.match(n)
+    return (m[1], int(m[2]), int(m[3]), int(m[5])) if m else None
+
+
+# ---------------------------------------------------------------- index
+def _one(rp):
+    import lutpos
+    try:
+        route = json.load(open(rp))
+        a = np.frombuffer(open(rp.replace(".route.json", ".rbf"), "rb").read(), dtype=np.uint8)
+    except (OSError, ValueError):
+        return None
+    zero = _ZERO
+    if len(a) != len(zero):
+        return None
+    d = a & ~zero
+    cells = []
+    for o in np.nonzero(d)[0]:
+        if o < 32:
+            continue
+        f, i = divmod(int(o) - 32, 255)
+        for p in range(8):
+            if d[o] >> p & 1 and p in lutpos.PLANE_START:
+                cells.append(f * ROW + i + lutpos.PLANE_START[p])
+    hops, intos = set(), set()
+    for path in route.get("paths", {}).values():
+        nodes = [n[0] for n in path if isinstance(n, list) and n and isinstance(n[0], str)]
+        for u, v in zip(nodes, nodes[1:]):
+            pu, pv = parse(u), parse(v)
+            if pv:
+                intos.add(v)                             # anything into v, from any kind of source (C16, R24, I/O)
+            if pu and pv and pu[0] in KINDS and pv[0] in KINDS:
+                hops.add((u, v))
+    return os.path.basename(rp), np.array(sorted(cells), dtype=np.int64), sorted(hops), sorted(intos)
+
+
+_ZERO = None
+
+
+def _init():
+    global _ZERO
+    _ZERO = np.frombuffer(open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read(), dtype=np.uint8)
+
+
+def index(jobs: int):
+    files = sorted(os.path.join(CORPUS, f) for f in os.listdir(CORPUS) if f.endswith(".route.json"))
+    names, cells, hops, intos = [], [], [], []
+    with ProcessPoolExecutor(jobs, initializer=_init) as ex:
+        for r in ex.map(_one, files, chunksize=64):
+            if r:
+                names.append(r[0]); cells.append(r[1]); hops.append(r[2]); intos.append(r[3])
+    pickle.dump({"names": names, "cells": cells, "hops": hops, "intos": intos}, open(INDEX + ".tmp", "wb"), protocol=5)
+    os.replace(INDEX + ".tmp", INDEX)
+    print(f"{len(names)} builds indexed ({sum(len(h) for h in hops)} routed hops, "
+          f"{sum(len(c) for c in cells)} set cells) -> {INDEX}")
+
+
+# ---------------------------------------------------------------- solve
+_IX = None                                               # the index and derived tables, shared by forked workers
+
+
+def _load():
+    import basegen as B
+    import muxanalyse as MA
+    import switchmodel as S
+    ix = pickle.load(open(INDEX, "rb"))
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    every = collections.defaultdict(list)               # hop -> builds routing it
+    into = collections.defaultdict(set)                  # v -> builds routing anything into it
+    keyed = collections.defaultdict(list)                # key -> [(build, v)]
+    for b, vs in enumerate(ix["intos"]):
+        for v in vs:
+            into[v].add(b)
+    for b, hs in enumerate(ix["hops"]):
+        for u, v in hs:
+            every[(u, v)].append(b)
+            k = key_of(u, v, anc, MA)
+            if k:
+                keyed[k].append((b, v))
+    return dict(ix=ix, anc=anc, every=every, into=into, keyed=keyed, m=S.Model())
+
+
+def key_of(u, v, anc, MA):
+    pu, pv = parse(u), parse(v)
+    if not (pu and pv) or (pv[1], pv[2]) not in anc:
+        return None
+    return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3], MA.pclass(pv[1], pv[2]))
+
+
+def model_window(k, v):
+    """The window (frames, rows relative to v's anchor) around where the switch model puts this switch's mux: the
+    model locates every mux, even where its bit codes aren't trusted.  None: the model has no cells for it."""
+    import lutpos
+    pv = parse(v)
+    u = f"{k[0]}_X{pv[1] + k[2]}_Y{pv[2] + k[3]}_N0_I{k[1]}"
+    try:
+        cells = _IX["m"].bits(u, v)
+    except Exception:                                    # noqa: BLE001
+        cells = None
+    if not cells:
+        return None
+    fa, la = _IX["anc"][(pv[1], pv[2])]
+    fs = [f - fa for f, _i, _p in cells]
+    rs = [i + lutpos.PLANE_START[p] - la for _f, i, p in cells]
+    return (min(fs) - 12, max(fs) + 12), (min(rs) - 40, max(rs) + 40)
+
+
+def rel_window(b, v, win=None):
+    """Build b's set cells in the window around v's anchor (FR / RR, or win), relative to the anchor, as codes."""
+    pv = parse(v)
+    f0, l0 = _IX["anc"][(pv[1], pv[2])]
+    fr, rr = win or (FR, RR)
+    c = _IX["ix"]["cells"][b]
+    lo, hi = np.searchsorted(c, [(f0 + fr[0]) * ROW, (f0 + fr[1] + 1) * ROW])
+    w = c[lo:hi]
+    f, r = w // ROW, w % ROW
+    sel = (r >= l0 + rr[0]) & (r <= l0 + rr[1])
+    return frozenset(((f[sel] - f0) * ROW + (r[sel] - l0) + ROW // 2).tolist())     # row offset kept positive
+
+
+def translate(h, v_from, v_to):
+    """Hop h (absolute, near v_from) moved by the offset v_from -> v_to."""
+    a, b = parse(v_from), parse(v_to)
+    dx, dy = b[1] - a[1], b[2] - a[2]
+    out = []
+    for n in h:
+        p = parse(n)
+        out.append(f"{p[0]}_X{p[1] + dx}_Y{p[2] + dy}_N0_I{p[3]}")
+    return tuple(out)
+
+
+def le_config(k, v) -> frozenset:
+    """A driver from an LE buffer: the source LE's output-select cells (flow/asm.py Asm.output_select: the second path at
+    frame +8, the direct line at +9), which the assembler writes as LE configuration, not as the switch: relative to v's
+    anchor, to be left out of the code."""
+    if k[0] != "LE_BUFFER":
+        return frozenset()
+    import lutpos
+    pv = parse(v)
+    ux, uy, b = pv[1] + k[2], pv[2] + k[3], k[1]
+    n = b - b % 2
+    try:
+        f0, lo, bit = lutpos.le_base(lutpos._predict_phys(ux, uy, n))
+    except (ValueError, KeyError):
+        return frozenset()
+    fa, la = _IX["anc"][(pv[1], pv[2])]
+    out = set()
+    for df in (8, 9):
+        for db in (0, 1):
+            out.add((f0 + df - fa) * ROW + (lo + db + lutpos.PLANE_START[bit] - la) + ROW // 2)
+    return frozenset(out)
+
+
+def local(code) -> bool:
+    """All cells within one LAB's area relative to some anchor offset: frames span <= 48, rows span <= 93."""
+    if not code:
+        return False
+    fs = [c // ROW for c in code]
+    rs = [c % ROW for c in code]
+    return max(fs) - min(fs) <= 48 and max(rs) - min(rs) <= 93
+
+
+def solve_key(k, minpos=6, maxpos=40, nneg=200):
+    rnd = random.Random(hash(k) & 0xffff)
+    inst = _IX["keyed"][k]
+    if len(inst) < minpos:
+        return k, None, "fewer than %d specimens" % minpos
+    pos = rnd.sample(inst, min(maxpos, len(inst)))
+    positions = {v for _b, v in pos}
+    win = model_window(k, pos[0][1])
+    if win is None:
+        return k, None, "no model location"
+    # negatives at the positives' positions: builds where v receives nothing
+    nb = len(_IX["ix"]["names"])
+    neg = []
+    for _b, v in pos:
+        tries = 0
+        while tries < 40 and len(neg) < nneg:
+            b2 = rnd.randrange(nb)
+            tries += 1
+            if b2 not in _IX["into"][v]:
+                neg.append((b2, v))
+                if len(neg) % 5 == 0:
+                    break
+    # companions: hops (relative to v) present in >= 30% of the positives; negatives that route one but not v
+    cooc = collections.Counter()
+    for b, v in pos:
+        for h in _IX["ix"]["hops"][b]:
+            if h[1] != v and h[0] != v:
+                ph = parse(h[1]); pv = parse(v)
+                if abs(ph[1] - pv[1]) <= 6 and abs(ph[2] - pv[2]) <= 6:
+                    cooc[(translate(h, v, "R4_X50_Y50_N0_I0"))] += 1          # relative form
+    for hrel, n in cooc.most_common():
+        if n < 0.3 * len(pos):
+            break
+        alt = []
+        for b, v in pos[:10]:
+            h = translate(hrel, "R4_X50_Y50_N0_I0", v)
+            alt += [(b2, v) for b2 in _IX["every"].get(h, [])[:200] if b2 not in _IX["into"][v]][:5]
+        if not alt:
+            if n >= len(pos):
+                return k, None, "a companion never seen without it"
+            continue
+        neg += alt
+    # background: cells set in at least 20% of the negatives (always-set cells, a companion's cells); a cell set only
+    # occasionally in a negative may be this mux's own, shared with a neighbouring wire's mux and set when that one is
+    # used (the measured driver codes have such cells: segmatch's "in no negative" dropped them)
+    cnt = collections.Counter(c for b, v in neg for c in rel_window(b, v, win))
+    bg = frozenset(c for c, n in cnt.items() if n >= 0.2 * len(neg)) if neg else frozenset()
+    halves = [pos[0::2], pos[1::2]]
+    codes = [frozenset.intersection(*(rel_window(b, v, win) for b, v in h)) - bg for h in halves]
+    if codes[0] != codes[1]:
+        return k, None, "halves disagree"
+    if not codes[0]:
+        return k, None, "empty code"
+    if not local(codes[0]):
+        return k, None, "cells not within one LAB area"
+    code = codes[0] - le_config(k, pos[0][1])
+    if not code:
+        return k, None, "empty code"
+    code = sorted([c // ROW, c % ROW - ROW // 2] for c in code)
+    return k, {"code": code, "pos": len(pos), "positions": len(positions), "neg": len(neg)}, "accepted"
+
+
+def _solve_many(ks):
+    return [solve_key(k, _MINPOS) for k in ks]
+
+
+_MINPOS = 6
+
+
+def solve(jobs: int, minpos: int, keys_file=None):
+    global _IX, _MINPOS
+    _MINPOS = minpos
+    _IX = _load()
+    ks = sorted(_IX["keyed"])
+    if keys_file:
+        want = {tuple(json.loads(l)) for l in open(keys_file) if l.strip()}
+        ks = [k for k in ks if k in want]
+    print(f"{len(_IX['ix']['names'])} builds, {len(ks)} class keys", flush=True)
+    chunks = [ks[i:i + 200] for i in range(0, len(ks), 200)]
+    res, st = {}, collections.Counter()
+    import multiprocessing as mp
+    ctx = mp.get_context("fork")                          # workers share the index (copy on write)
+    with ProcessPoolExecutor(jobs, mp_context=ctx) as ex:
+        for n, out in enumerate(ex.map(_solve_many, chunks)):
+            for k, rec, why in out:
+                st[why] += 1
+                if rec:
+                    res["|".join(map(str, k))] = rec
+            if n % 50 == 0:
+                print(f"  {n * 200}/{len(ks)} {dict(st)}", flush=True)
+    dst = os.path.join(OUT, "measured_classsolve.json")
+    json.dump(res, open(dst + ".tmp", "w"), separators=(",", ":"))
+    os.replace(dst + ".tmp", dst)
+    print(f"class keys: {dict(st)} -> {dst}")
+
+
+# ---------------------------------------------------------------- validate
+def validate():
+    """Every solved code against the directly measured code of each switch instance that has one (measured at its
+    position, or for its class): equal, or the first differences."""
+    import certify
+    import muxanalyse as MA
+    import strictgap as SG
+    sol = json.load(open(os.path.join(OUT, "measured_classsolve.json")))
+    st = certify.Strict(SG.m)
+    c = collections.Counter(); ex = []
+    for (x, y) in sorted(SG.labs):
+        for s_, d_ in SG.A.tile_pips(SG.m, SG.dw, SG.nb, x, y):
+            u, v = SG.absn(s_, x, y), SG.absn(d_, x, y)
+            if not (u and v):
+                continue
+            k = key_of(u, v, st.anc, MA)
+            if not k or "|".join(map(str, k)) not in sol:
+                continue
+            s0 = st.status(u, v)
+            if s0.startswith("not") or s0 == "rule":
+                continue                                  # only switches with a direct measurement
+            pv = parse(v)
+            mine = sorted(map(list, sol["|".join(map(str, k))]["code"]))
+            theirs = st.rel(SG.m.bits(u, v), (pv[1], pv[2]))
+            same = mine == sorted(map(list, theirs))
+            c["equal" if same else "differ"] += 1
+            if not same and len(ex) < 10:
+                ex.append((f"{u}->{v}", s0, mine, theirs))
+    print(f"solved codes vs direct measurements (switch instances): {dict(c)}")
+    for e in ex:
+        print("  ", e)
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 8
+    if not a or a[0] not in ("index", "solve", "validate"):
+        raise SystemExit(__doc__)
+    if a[0] == "index":
+        index(jobs)
+    elif a[0] == "solve":
+        solve(jobs, int(a[a.index("--min-pos") + 1]) if "--min-pos" in a else 6,
+              a[a.index("--keys") + 1] if "--keys" in a else None)
+    else:
+        validate()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

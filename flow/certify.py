@@ -242,6 +242,8 @@ class Strict:
         self.dhere = load("measured_drv_here.json")          # drivers measured twice identically at their position
         self.cpool = load("measured_corner_pooled.json")     # corners pooled over the regular classes (cornanalyse)
         self.iop = load("measured_iopath.json")              # long-wire hops by correlation (mapping/iomatch.py)
+        # goal D: codes solved from the corpus per position class (mapping/classsolve.py, X-Ray's segmatch pooled)
+        self.csol = load("measured_classsolve.json")
         # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
@@ -330,6 +332,18 @@ class Strict:
                 # a corner pooled over the regular classes, in a class where it exists (Quartus routed it there)
                 ok = self.rel(cells, lab) == sorted(self.cpool[base]["code"])
                 return "measured (pooled corner)" if ok else "not: cells differ from the pooled corner"
+        # goal D (docs/DECISIONS.md, 2026-12-11): a code solved from the corpus for its class, used where it equals
+        # the switch model's cells at this position: two independent sources (Quartus's own builds pooled over the
+        # class, and the structural model); where the solver erred (1,800 of 105,837 measured instances) it never
+        # matched the model.  Contradictions above (a differing measurement here or for the class) come first.
+        if self.csol and pu and pv and (pv[1], pv[2]) in self.anc:
+            e = self.csol.get(f"{pu[0]}|{pu[3]}|{pu[1] - pv[1]}|{pu[2] - pv[2]}|{pv[0]}|{pv[3]}|{MA.pclass(pv[1], pv[2])}")
+            if e:
+                model = self.m.bits(u, v)
+                if model and sorted(map(tuple, model)) == sorted(map(tuple, cells)) and \
+                        self.rel(cells, (pv[1], pv[2])) == sorted(map(list, e["code"])):
+                    return "solved for its class (corpus, equal to the model)"
+                return "not: the class solution differs from these cells"
         return "not measured"
 
 
