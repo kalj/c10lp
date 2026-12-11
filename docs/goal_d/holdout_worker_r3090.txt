@@ -1,0 +1,13 @@
+12300 builds indexed (15905908 routed hops, 74040430 set cells) -> /home/kalle/claude-c10lp-workdir/c10lp/out/corpus_index.pkl
+class keys: {'fewer than 6 specimens': 29900, 'fewer than 3 positions': 42361, 'accepted': 54486, 'no model location': 36581, 'empty code': 1075, 'halves disagree': 1313, 'contradicted by a corpus use': 89, 'implausible size (> 4 cells)': 3, 'a companion never seen without it': 5} -> /home/kalle/claude-c10lp-workdir/c10lp/out/measured_classsolve.json
+held-out builds 1243; solved keys 54486, tested on held-out builds 50463 (454826 uses); failing keys 30 {'missing': 24, 'extra': 5, 'known error': 1, 'known error (blind)': 1}; known errors {"solver reproduces Quartus's correction": 32, "blind: reproduces Quartus's correction": 32, 'not covered: switch kind outside the solver': 14, 'not covered: no LAB at the target (the hole, an edge)': 11, 'not covered: key not solved': 22, "solver differs from Quartus's correction": 1, "blind: differs from Quartus's correction": 1}; accepted 37249 -> out/classsolve_accepted_worker.json
+per use (evaluation half): 1 failing of 371147 uses of accepted keys (0.000%); chance a design with N solved hops has one: N=10: 0.0%, N=50: 0.0%, N=200: 0.1%
+contradicted keys (another routed input left exactly their code): 40; inconclusive 'missing' uses next to an R24 / C16 hop: 386 (98 keys)
+residual (evaluation half): 1 of 36228 accepted keys met there failed (0.00%) {'missing': 1}; by uses there {('1', False): 2339, ('2', False): 3049, ('3-5', False): 9530, ('3-5', True): 1, ('6+', False): 21309}
+features: {
+ "v in 2+ paths of the net": "0/1 uses with the cell (0%) vs 0/8 without (0%)",
+ "v drives 2+ successors": "0/1 uses with the cell (0%) vs 0/8 without (0%)",
+ "a non-LAB-routing edge within one LAB of v": "0/1 uses with the cell (0%) vs 6/8 without (75%)"
+}
+keys on hold: 0 ; missing cell in zero_own_bits: 0
+failing keys 1; uses with the missing cell: {'no other routed hop has it (solved code or model)': 1}; keys with a neighbour present in every use with the cell (>= 2 such uses) and in at most 20% without: 0 -> out/missdiag_holdout_report_worker.json

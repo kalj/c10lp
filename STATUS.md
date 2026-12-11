@@ -48,9 +48,10 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   1 of 1,100 accepted keys on the evaluation half (0.013% per use); the worker re-indexes and re-solves (r3-090), then
   the tables are merged and the rejections re-derived. Coverage figures below are from before the fix and will be
   recounted. **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made
-  by the same reader; two strict switches (C16_X3_Y1/7 -> C16_X3_Y12/0, R24_X5_Y22/0 -> C4_X19_Y23/9) may lack one cell
-  each and are being measured directly; a strict file using one would fail its Quartus cross-check, so none can reach
-  the board unflagged. The external review (PR #1): open: V8, C1-C10, P1 / P3-P6.
+  by the same reader; two strict switches (C16_X3_Y1/7 -> C16_X3_Y12/0, R24_X5_Y22/0 -> C4_X19_Y23/9) lack one cell each
+  (set in every corpus build that routes them: 370 / 370 and 22 / 22). Strict mode would have issued a false
+  certificate for a design using either (the Quartus cross-check, validation only, would catch it). Both are held out
+  of the table since 2026-12-11 (certify: "not measured"); the whole table is being re-verified without CRC bytes. The external review (PR #1): open: V8, C1-C10, P1 / P3-P6.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
