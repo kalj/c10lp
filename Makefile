@@ -108,11 +108,23 @@ npnr-lock: out/lock.json out/lo_quartus_0000.rbf
 design: out/lo_quartus_0000.rbf
 	python3 flow/design.py $(V) $(TOP) $(if $(NOCHECK),--no-check) $(if $(STRICT),--strict)
 
+# the chip databases from the committed tables (no Quartus): the normal one for nextpnr's build directory, the strict
+# one (measured and proven switches only) next to a copy of nextpnr in build-strict, as flow/clonetest.sh does
+chipdb: out/lo_quartus_0000.rbf
+	nextpnr/build_chipdb.sh $(NEXTPNR)
+
+strict-db: out/lo_quartus_0000.rbf
+	mkdir -p $(NEXTPNR)/build-strict/share/himbaechel/c10lp
+	cp $(NEXTPNR)/build/nextpnr-himbaechel $(NEXTPNR)/build-strict/
+	C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py $(NEXTPNR) out/chipdb-strict.bba
+	$(NEXTPNR)/build/bba/bbasm --l out/chipdb-strict.bba $(NEXTPNR)/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin
+	@sha256sum $(NEXTPNR)/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin | cut -c1-16
+
 # every board-tested example through make design's full check (needs Quartus): after any table change
 regress: out/lo_quartus_0000.rbf
 	python3 flow/regress.py
 
-.PHONY: regress design baseline baseline-quartus blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock npnr-rom
+.PHONY: chipdb strict-db regress design baseline baseline-quartus blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock npnr-rom
 
 # M8: a 16-word ROM in an M9K (examples/rom.v, rom.hex): address from D1..D4, D5 = bit 0 xor bit 1 of the word
 out/rom.json: examples/rom.v examples/rom.hex

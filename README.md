@@ -1,138 +1,103 @@
 # c10lp: an open toolchain for the Cyclone 10 LP on the Arduino MKR Vidor 4000
 
-Turn Verilog into a working bitstream for the Intel/Altera Cyclone 10 LP 10CL016 on the Arduino MKR Vidor 4000, with
-open tools only: Yosys, nextpnr and our own assembler. No Quartus is needed to build a design.
+c10lp turns Verilog into a bitstream for the Intel/Altera Cyclone 10 LP 10CL016 on the Arduino MKR Vidor 4000 using
+open tools only: Yosys for synthesis, nextpnr for placement and routing, and our own bitstream assembler. Quartus
+isn't needed to build or to trust a design. In **strict mode** a bitstream is *certified by construction*: every bit
+it sets comes from a switch measured on this chip or a proven rule, the file is decoded and proven equivalent to your
+design, and anything that can't be certified is refused rather than guessed.
 
-The bitstream format isn't documented, so this project maps it from the outside and checks the models on the board.
-It began as an extension of [14sea/Cyclone_CRAM_Mapper](https://github.com/14sea/Cyclone_CRAM_Mapper) (EP4CE6) and
-uses its method: compile small designs with Quartus Prime Lite, compare the bitstreams, model what changes. It has
-since grown into a separate toolchain for the Vidor's 10CL016; the upstream's EP4CE6 mapping remains the reference
-for the smaller die.
+## Capabilities
 
-## At a glance
+| | Strict mode (certified) | Standard mode (graded) |
+|---|---|---|
+| **Logic** | LUT logic, registers on the 48 MHz clock with clock enable, asynchronous and synchronous clear | the same |
+| **I/O** | inputs D1..D4, output D5 | the same |
+| **Block memory, multipliers** | not yet (refused) | one ROM up to 512 × 4 (`$readmemh`); an 8 × 8 unsigned multiply |
+| **Design size** | validated up to 37 registers (the measured area: 42 LABs, X4-X9 / Y8-Y14) | small designs (tens of LEs) |
+| **What you get** | "certified by construction", or a refusal naming the uncertified hops; a full decode and an equivalence proof | a graded verdict (the evidence behind every routing hop) and an optional Quartus cross-check |
 
-- **What works:** small designs from Verilog: LUT logic, registers with enable and clears, the board's inputs D1..D4
-  and output D5, a ROM in block memory, an 8 × 8 multiply. Twelve designs have run on the board, among them a
-  combination lock, counters, the ROM and the multiply.
-- **How sure can you be that a bitstream is right?** That is the current goal. A file built without Quartus is
-  checked in one of two ways:
-  - **certified by construction** (strict mode): every bit comes from a proven rule or a switch we measured, so the
-    file is right by construction, or it is refused. Three examples are certified so far (`pins`, `lock`,
-    `cnt_en`), and Quartus, given the same placement and routing, builds bit-identical files;
-  - **graded** (everything else): the evidence behind every routing hop is rated; good, but statistical.
-  - Quartus remains an optional independent cross-check for any design.
-- **Goals:** (A) a Quartus-free blinky, reached 2026-11-25; (B) Verilog → bitstream without Quartus, reached
-  2026-12-01; **(C) full reliability without Quartus, about 40% done.** Details: [`STATUS.md`](STATUS.md).
-- **Clean-room:** only Quartus's outputs from our own designs are used (bitstreams, timing reports, routing
-  back-annotation, error messages). Quartus's binaries and device databases are never read. See "Legal notes".
+**How reliable is it?** Validated on fresh random designs, each certified file afterwards compared with Quartus's
+build of the same placement and routing:
 
-## Quick start
+- **Coverage:** 100% of small designs (3-8 registers; 300 / 300) and 98-99% of bigger ones (10-37 registers; 196 / 200
+  and 99 / 100) are certified.
+- **Correctness:** 0 false certificates in about 1,200; every certified file was bit-identical to Quartus's.
+- **Proofs:** every certified file decodes completely (no unknown bits) and its decompiled netlist is proven
+  equivalent to Yosys's.
+- **Silicon:** strict-certified files that were never compared with Quartus passed on the board (5 / 5); twelve designs
+  in all have run on the Vidor, among them a combination lock, counters, a ROM and a multiply.
+- **Reproducible:** a fresh clone with Quartus unreachable rebuilds the examples byte for byte; routing is
+  deterministic (no time limits decide a result) and two machines produce identical files.
 
-You need Python 3.10+, Yosys, and nextpnr built with this project's `c10lp` uarch (`nextpnr/README.md`), and for
-loading, the board with the test-bench sketch (see "Hardware").
+Details and the evidence behind each number: [`STATUS.md`](STATUS.md).
+
+## Getting started
+
+You need Python 3.10+, Yosys (0.66 used), and nextpnr built with this project's `c10lp` architecture: clone it next
+to this repository at the pinned commit and apply the routing patch, as in [`nextpnr/README.md`](nextpnr/README.md).
+To load designs you need the board with the test-bench sketch (see "Hardware").
 
 ```bash
 git clone https://github.com/kalj/c10lp && cd c10lp
-make baseline                               # the empty design the assembler starts from (generated; no Quartus)
-nextpnr/build_chipdb.sh                     # nextpnr's chip database, built from our models (a few minutes)
-make design V=examples/lock.v TOP=lock NOCHECK=1   # Yosys -> nextpnr -> our assembler -> out/ypnr_lock.rbf
-openFPGALoader -c usb-blaster out/ypnr_lock.rbf    # load to SRAM (never to flash)
-```
+# nextpnr: see nextpnr/README.md (c54af70 + nextpnr/route-caps.patch, built in ../nextpnr/build)
+make baseline          # the empty design the assembler starts from (generated from our models, no Quartus)
+make chipdb            # nextpnr's chip database from our tables (a few minutes)
+make strict-db         # the strict database: measured and proven switches only (~5 minutes)
 
-Without `NOCHECK=1`, `make design` also runs the Quartus cross-check and a safety gate, and its last line says
-whether the file is safe to load.
-
-## How it works
-
-**Mapping the bitstream.** Thousands of small probe designs are compiled with Quartus and their bitstreams compared:
-which bits a LUT mask, a register setting or a routing switch sets, at which positions. Three techniques do most of
-the work:
-- **forced routing:** Quartus can be told to use an exact route (a routing constraints file), so a single switch
-  can be switched on and its bits read off;
-- **peeling:** in ~28,000 ordinary Quartus builds whose routes are known, the bits of already known switches are
-  subtracted, and what remains is attributed to the rest;
-- **correlation** (Project X-Ray's method): for a switch, the bits set in every build that uses it and in none that
-  doesn't.
-
-The results are tables of switch codes and rules: LUT positions, LE settings, routing inside and between logic
-blocks (LABs), long wires, pins, clocks, block memory and multipliers.
-
-**The open flow.** Yosys synthesises the design. nextpnr places and routes it on a chip database generated from our
-tables. Our assembler (`flow/asm.py`) writes the bitstream from the same tables onto a generated empty design.
-
-**Certification.** In strict mode nextpnr only gets switches whose codes are proven or measured, and `flow/certify.py
---strict` checks every hop of the result against those measurements. Each kind of evidence and every trade-off is
-recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md), with how the established open toolchains (Project X-Ray,
-Prjtrellis, IceStorm) handle the same question.
-
-## Using the flow
-
-```bash
-make design V=path/to/my.v TOP=mymodule       # build, then Quartus cross-check and gate (needs Quartus)
-make design V=path/to/my.v TOP=mymodule NOCHECK=1   # no Quartus at all; prints the graded verdict
-make regress                                  # the examples against Quartus (all should pass)
-```
-
-- **Ports by name:** `K` = the 48 MHz clock, `A`..`D` = inputs D1..D4, `Q` = output D5.
-- **Supported:** LUT logic; registers on `K` with clock enable, asynchronous and synchronous clear (not enable and
-  synchronous clear in one LAB); small designs (tens of LEs); one ROM of up to 512 × 4 through a `$readmemh` array
-  (`examples/rom.v`); an 8 × 8 unsigned multiply (`examples/mul.v`).
-- **Not yet:** RAM, other multiplier shapes, other pins or clocks.
-- **Examples:** `make npnr-pins`, `npnr-lock`, `npnr-cnt-en`, `npnr-cnt-clr`, `npnr-cnt-sclr`, `npnr-rom` (all
-  tested on the board).
-- **Graded reliability:** in the latest stress tests, 120/120 fresh small random designs and 23/30 bigger ones were
-  bit-exact against Quartus's build of the same placement and routing on the first build.
-
-### Strict mode (certified by construction)
-
-Strict mode only uses switches measured on this chip (each code seen identically at its own position twice, or for
-its position class at three positions) or proven rules; a file it certifies has every set bit accounted for, and
-anything else is refused. Setup once (nextpnr pinned at c54af70 with `nextpnr/route-caps.patch`, see
-[nextpnr/README.md](nextpnr/README.md)):
-
-```bash
-C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py ../nextpnr out/chipdb-strict.bba   # strict database (~4 min)
-../nextpnr/build/bba/bbasm --l out/chipdb-strict.bba \
-    ../nextpnr/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin               # (next to a copy of nextpnr)
+# a strict, certified build of the combination lock example
 C10LP_REGIONS=4,8,9,14 C10LP_STRICTPLACE=1 make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1
+openFPGALoader -c usb-blaster out/ypnr_lock.rbf      # load to SRAM (never to flash)
 ```
 
-`C10LP_REGIONS=4,8,9,14` is the measured area (X4-X9, Y8-Y14) and `C10LP_STRICTPLACE=1` the connectivity-aware placer
-(each net's source LAB must reach its sinks over measured switches). A design whose clock enable can't reach the
-area's LABs can be built with `C10LP_NO_ENA=1`: enables become logic (the register's LUT feeds back its output), and
-that netlist is proven equivalent to the normal synthesis before anything else happens.
+A strict build ends with `STRICT: certified by construction` (or the hops it couldn't certify), then the decode of
+the file (`decode: ... 0 ambiguous`) and `decompile: EQUIVALENT`. The bitstream is `out/ypnr_<TOP>.rbf`.
 
-Each strict build prints, after the bitstream: "STRICT: certified by construction" (or the hops it can't certify),
-the decode of the file (every set cell explained, no unknown bits) and the decompiled netlist's equivalence proof
-against Yosys's. Validation (`mapping/strictval.py`, fresh random designs, each certificate cross-checked by Quartus
-afterwards): small designs 95% certified, bigger ones (10-37 registers) 98%, 0 false certificates in ~800;
-the composition test set (`mapping/c3set.py`) 17 / 17 exact; five strict-certified files passed on the board without
-any Quartus comparison. `flow/clonetest.sh` rebuilds the examples in a fresh clone with Quartus unreachable and
-compares them byte for byte with `data/examples_sha256.txt`.
+## Using the toolchain
 
-## Status
+**Your design.** One Verilog module with these port names:
 
-- [`STATUS.md`](STATUS.md): the current state, the goal C criteria and milestones, what's running.
-- [`RESEARCH_LOG.md`](RESEARCH_LOG.md): the chronological record of every campaign, result and decision.
-- [`docs/DECISIONS.md`](docs/DECISIONS.md): the trade-offs behind certification and how to undo each.
-- [`docs/RESULTS.md`](docs/RESULTS.md): the detailed mapping results (below).
+- `K`: the 48 MHz clock (the Vidor's iCLK); registers are clocked on `K`;
+- `A`, `B`, `C`, `D`: inputs from header pins D1, D2, D3, D4;
+- `Q`: the output, header pin D5.
 
-## Detailed results
+Unused ports may be left out. See `examples/` for designs (lock, counters with enable / clears, pin logic, ROM,
+multiply).
 
-[`docs/RESULTS.md`](docs/RESULTS.md) has the full account, with the numbers and the tests behind each:
+**Building.**
 
-| Topic | In short |
-|---|---|
-| Die identity | the 10CL016 is the EP4CE15 die and the 10CL006 the EP4CE6 die; frame geometry and CRCs |
-| Header checksum | decoded; the chip doesn't check it |
-| LUT positions | a closed-form model; 719/719 builds explained, 400/400 random LEs right on silicon |
-| Routing inside a LAB | LUT-input selects and direct inputs, predicted blind on silicon (40/40) |
-| I/O periphery | format and per-pin settings (pull-up, bus hold, drive, open drain), byte-identical to Quartus |
-| Block memory (M9K) | ROM and RAM contents in every layout, port width and RAM mode |
-| Registers and control | flip-flop controls, LAB control lines, LE output selects |
-| Arithmetic mode | one model for sum and carry, carry-chain counters on silicon |
-| Clocks, PLL, multipliers | global clock selects, PLL counters, multiplier mode bits |
-| Silicon validation | about 30 board tests, each gate-checked |
+```bash
+# strict (certified by construction), in the measured area with the connectivity-aware placer
+C10LP_REGIONS=4,8,9,14 C10LP_STRICTPLACE=1 make design V=my.v TOP=mymodule STRICT=1 NOCHECK=1
+# standard (graded verdict, no Quartus)
+make design V=my.v TOP=mymodule NOCHECK=1
+# with the Quartus cross-check and safety gate (needs Quartus): the last line says whether the file is safe to load
+make design V=my.v TOP=mymodule
+```
+
+- `C10LP_REGIONS=x0,y0,x1,y1` is the box nextpnr places in; `4,8,9,14` is the area whose switches have been measured.
+- `C10LP_STRICTPLACE=1` assigns logic so that every connection has a measured path before nextpnr routes it.
+- `C10LP_NO_ENA=1` builds clock enables as logic (each register's LUT feeds back its output) instead of the LAB's
+  shared enable line, which is reachable from the pins in few LABs. The flow proves that netlist equivalent to the
+  normal synthesis first. The validation tool (`mapping/strictval.py`) retries with it automatically when a design
+  with an enable doesn't certify; for your own design, rerun with it set.
+- If a design isn't certified in the area, try again without `C10LP_STRICTPLACE` in another box
+  (`mapping/regionscore.py` ranks boxes by how many of their connections are certifiable).
+
+**Checking.** `python3 flow/certify.py --strict TOP` lists the evidence behind every hop; `make regress` runs the
+board-tested examples against Quartus (needs Quartus); `flow/clonetest.sh` repeats the fresh-clone test.
+
+## Limitations
+
+- **Board and pins.** Only the Vidor's 10CL016, and only header pins D1..D5 and the 48 MHz clock: every MKR header pin
+  is shared with the SAMD21, and other FPGA pins (HDMI, SDRAM, flash, NINA) aren't supported (see "Hazards").
+- **Strict mode** covers logic, registers, clock and I/O. Block memory, multipliers and carry chains aren't measured
+  yet: designs that use them are refused (arithmetic is built from LUT logic instead). Designs are placed in the
+  measured area of 42 LABs (about 590 LEs); larger designs need more measured area.
+- **One clock domain**, no PLL in the flow (the PLL is mapped, not yet used).
+- **No timing analysis without Quartus.** The chip database's delays are nominal; the test designs run far below
+  the 48 MHz clock's limits, but a fast design should be checked with Quartus (`flow/ycheck.py --timing`).
+- **Build time:** about 2 minutes for a strict design, most of it the connectivity-aware placer (Python).
+- **Standard mode** is graded, not certified: its routing evidence is statistical (good, but not a proof).
 
 ## Hardware
 
@@ -181,11 +146,75 @@ D1/D2 to GND).
 - **Hand-made routing can make two drivers fight.** The original repo saw driver contention and protective resets.
   Files from the flow are checked against Quartus or certified before loading.
 
+## How it works
+
+**Mapping the bitstream.** Thousands of small probe designs are compiled with Quartus and their bitstreams compared:
+which bits a LUT mask, a register setting or a routing switch sets, at which positions. Three techniques do most of
+the work:
+- **forced routing:** Quartus can be told to use an exact route (a routing constraints file), so a single switch
+  can be switched on and its bits read off;
+- **peeling:** in ~28,000 ordinary Quartus builds whose routes are known, the bits of already known switches are
+  subtracted, and what remains is attributed to the rest;
+- **correlation** (Project X-Ray's method): for a switch, the bits set in every build that uses it and in none that
+  doesn't.
+
+The results are tables of switch codes and rules: LUT positions, LE settings, routing inside and between logic
+blocks (LABs), long wires, pins, clocks, block memory and multipliers.
+
+**The open flow.** Yosys synthesises the design. nextpnr places and routes it on a chip database generated from our
+tables. Our assembler (`flow/asm.py`) writes the bitstream from the same tables onto a generated empty design.
+
+**Certification.** In strict mode nextpnr only gets switches whose codes are proven or measured, and `flow/certify.py
+--strict` checks every hop of the result against those measurements. A switch code counts only when measured
+identically at its own position twice, or for its position class at three positions. Two checks are independent of
+the assembler: the strict decoder (`flow/sdecode.py`) must explain every set bit of the file, and the netlist
+decompiled from it (`flow/snetlist.py`) must be proven equivalent to Yosys's with Yosys's own equivalence checker.
+Each kind of evidence and every trade-off is
+recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md), with how the established open toolchains (Project X-Ray,
+Prjtrellis, IceStorm) handle the same question.
+
+## Project background
+
+The bitstream format isn't documented, so this project maps it from the outside and checks the models on the board.
+It began as an extension of [14sea/Cyclone_CRAM_Mapper](https://github.com/14sea/Cyclone_CRAM_Mapper) (EP4CE6) and
+uses its method: compile small designs with Quartus Prime Lite, compare the bitstreams, model what changes. It has
+since grown into a separate toolchain for the Vidor's 10CL016; the upstream's EP4CE6 mapping remains the reference
+for the smaller die.
+
+**Goals so far:** (A) a Quartus-free blinky, reached 2026-11-25; (B) Verilog to a working bitstream without Quartus,
+reached 2026-12-01; (C) full reliability without Quartus (certified by construction, validated against Quartus and on
+the board, reproducible), reached and released as tag `goal-c` on 2026-12-11.
+
+**Clean-room:** only Quartus's outputs from our own designs are used (bitstreams, timing reports, routing
+back-annotation, error messages). Quartus's binaries and device databases are never read. See "Legal notes".
+
+- [`STATUS.md`](STATUS.md): the current state, the goal C criteria and how each was met, what's running.
+- [`RESEARCH_LOG.md`](RESEARCH_LOG.md): the chronological record of every campaign, result and decision.
+- [`docs/DECISIONS.md`](docs/DECISIONS.md): the trade-offs behind certification, compared with Project X-Ray,
+  Prjtrellis and IceStorm, and how to undo each.
+
+### Detailed mapping results
+
+[`docs/RESULTS.md`](docs/RESULTS.md) has the full account, with the numbers and the tests behind each:
+
+| Topic | In short |
+|---|---|
+| Die identity | the 10CL016 is the EP4CE15 die and the 10CL006 the EP4CE6 die; frame geometry and CRCs |
+| Header checksum | decoded; the chip doesn't check it |
+| LUT positions | a closed-form model; 719/719 builds explained, 400/400 random LEs right on silicon |
+| Routing inside a LAB | LUT-input selects and direct inputs, predicted blind on silicon (40/40) |
+| I/O periphery | format and per-pin settings (pull-up, bus hold, drive, open drain), byte-identical to Quartus |
+| Block memory (M9K) | ROM and RAM contents in every layout, port width and RAM mode |
+| Registers and control | flip-flop controls, LAB control lines, LE output selects |
+| Arithmetic mode | one model for sum and carry, carry-chain counters on silicon |
+| Clocks, PLL, multipliers | global clock selects, PLL counters, multiplier mode bits |
+| Silicon validation | about 30 board tests, each gate-checked |
+
 ## Repository layout
 
 | Directory | Contents |
 |---|---|
-| `flow/` | the open flow: design driver (`design.py`), assembler (`asm.py`), certification (`certify.py`), decoder (`decode.py`, in progress), Quartus cross-check (`ycheck.py`), regression (`regress.py`) |
+| `flow/` | the open flow: design driver (`design.py`), assembler (`asm.py`), certification (`certify.py`), strict decoder (`sdecode.py`), decompiler and equivalence proof (`snetlist.py`), fresh-clone test (`clonetest.sh`), Quartus cross-check (`ycheck.py`), regression (`regress.py`) |
 | `nextpnr/` | the `c10lp` nextpnr uarch, the chip database generator (`c10lp_arch_gen.py`) and its helpers |
 | `lib/` | shared library: bitstream geometry and CRCs, LUT position model, switch model, Quartus campaign driver (`xdev.py`), safety gate, the forced-routing oracle (`rcfforce.py`) |
 | `mapping/` | the mapping campaigns and solvers that produce the tables: probes (`muxenum.py`), peeling (`peel.py`), correlation (`iomatch.py`), analyses, strict-mode tools |
@@ -198,9 +227,9 @@ D1/D2 to GND).
 
 `selftest.py` (root) re-checks the established mapping results. Scripts run from the repo root.
 
-## Reproducing
+## Re-deriving the tables (needs Quartus)
 
-Quartus is only needed to re-derive the tables, not to use the flow. `corpus.json` lists every Quartus build behind
+Quartus is only needed to re-derive the tables, not to use the toolchain. `corpus.json` lists every Quartus build behind
 the mapping results with the SHA-256 Quartus produced here; bitstreams aren't committed.
 
 You need Quartus Prime Lite 21.1 with Cyclone IV E and Cyclone 10 LP (21.1.1 Build 850 was used), Python 3.10+,
