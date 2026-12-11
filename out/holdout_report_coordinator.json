@@ -1,31 +1,5 @@
 {
 "eval_failures": {
-"C4|6|-1|-2|LOCAL_INTERCONNECT|22|x7y3": {
-"why": {
-"missing": 1
-},
-"uses": 11,
-"code": [
-[
--19,
--37
-]
-],
-"positions": 5,
-"where": [
-[
-"c10_016__xrkn-8_1_3_779_X6Y8__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y11_N0_I22",
-"missing",
-[
-[
--18,
--38
-]
-]
-]
-]
-},
 "LE_BUFFER|30|1|4|C4|22|x6y3": {
 "why": {
 "missing": 1
@@ -61,44 +35,14 @@
 "R4|29|1|4|C4|21|X26y2": {
 "missing": 2
 },
-"C4|20|-1|0|LOCAL_INTERCONNECT|25|x5y0": {
-"missing": 1
-},
 "LE_BUFFER|15|1|-1|C4|5|x5y3": {
 "extra": 16
-},
-"C4|0|0|-1|LOCAL_INTERCONNECT|9|x7y3": {
-"missing": 1
-},
-"C4|0|0|-1|LOCAL_INTERCONNECT|9|x3y3": {
-"missing": 6
-},
-"C4|3|-1|-2|LOCAL_INTERCONNECT|31|x4y3": {
-"missing": 2
 },
 "LE_BUFFER|1|1|-1|C4|1|x4y1": {
 "missing": 8
 },
-"C4|7|0|-2|LOCAL_INTERCONNECT|9|X1y3": {
-"missing": 1
-},
-"LE_BUFFER|1|0|0|LOCAL_INTERCONNECT|15|x6y2": {
-"missing": 1
-},
-"LE_BUFFER|6|3|0|R4|18|x5y3": {
-"missing": 9
-},
 "R4|27|-1|0|LOCAL_INTERCONNECT|35|x4y2": {
 "missing": 1
-},
-"LE_BUFFER|1|0|0|LOCAL_INTERCONNECT|15|x5y2": {
-"missing": 3
-},
-"LE_BUFFER|17|0|4|C4|18|x7y3": {
-"missing": 12
-},
-"C4|14|-1|0|LOCAL_INTERCONNECT|31|x7y3": {
-"missing": 2
 },
 "LE_BUFFER|26|1|-1|C4|10|x0y0": {
 "extra": 1
@@ -112,40 +56,16 @@
 "C4|15|-1|-1|LOCAL_INTERCONNECT|32|x7y1": {
 "missing": 1
 },
-"C4|20|-1|0|LOCAL_INTERCONNECT|25|x3y0": {
-"missing": 2
-},
-"C4|2|-1|-1|LOCAL_INTERCONNECT|36|x7y0": {
-"missing": 1
-},
 "C4|8|-1|-1|LOCAL_INTERCONNECT|32|x5y3": {
 "missing": 1
-},
-"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x0y2": {
-"missing": 3
 },
 "C4|4|-1|-2|LOCAL_INTERCONNECT|32|x7y1": {
 "missing": 1
 },
-"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x4y2": {
-"missing": 1
-},
-"C4|2|-1|-2|LOCAL_INTERCONNECT|31|x7y3": {
-"missing": 2
-},
 "C4|15|-1|-2|LOCAL_INTERCONNECT|35|x4y2": {
 "missing": 1
 },
-"R4|8|-1|4|C4|18|x0y3": {
-"missing": 5
-},
-"C4|20|-1|0|LOCAL_INTERCONNECT|36|x6y0": {
-"missing": 1
-},
 "R4|30|0|4|C4|21|X26y2": {
-"missing": 1
-},
-"C4|9|-1|0|LOCAL_INTERCONNECT|36|x2y0": {
 "missing": 1
 },
 "C4|3|-1|-1|LOCAL_INTERCONNECT|32|x2y3": {
@@ -163,9 +83,6 @@
 "C4|2|-1|0|LOCAL_INTERCONNECT|32|x5y3": {
 "missing": 1
 },
-"C4|7|0|-3|LOCAL_INTERCONNECT|9|x6y3": {
-"missing": 1
-},
 "C4|4|-1|-3|LOCAL_INTERCONNECT|32|x7y1": {
 "missing": 1
 },
@@ -174,12 +91,63 @@
 },
 "LE_BUFFER|22|1|4|C4|20|x7y0": {
 "extra": 1
-},
-"R4|26|0|4|C4|18|x3y3": {
-"missing": 1
 }
 },
 "contradicted (a routed input left exactly this code)": {
+"C4|53|-1|-3|LOCAL_INTERCONNECT|36|x6y0": [
+[
+"c10_016__xr-16--1-22-y-3_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|17|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+],
+[
+"c10_016__xrkn-8_-11_3_200_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|17|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+],
+[
+"c10_016__xrkn-8_0_-3_150_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|17|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+],
+[
+"c10_016__xrkn-8_0_2_435_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|17|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+],
+[
+"c10_016__xrkn-8_0_2_613_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|17|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+]
+],
+"C4|17|-1|-3|LOCAL_INTERCONNECT|36|x6y0": [
+[
+"c10_016__xr-16--1-22-y-3_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|53|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+],
+[
+"c10_016__xrkn-8_-11_3_200_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|53|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+],
+[
+"c10_016__xrkn-8_0_-3_150_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|53|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+],
+[
+"c10_016__xrkn-8_0_2_435_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|53|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+],
+[
+"c10_016__xrkn-8_0_2_613_X22Y12__vidor.route.json",
+"LOCAL_INTERCONNECT_X22_Y12_N0_I36",
+"C4|53|-1|-3|LOCAL_INTERCONNECT|36|x6y0"
+]
+],
 "C4|26|-1|-3|LOCAL_INTERCONNECT|31|x7y3": [
 [
 "c10_016__xr-16-1-6-y-1_X6Y8__vidor.route.json",
@@ -319,6 +287,11 @@
 "C4|18|-1|-3|LOCAL_INTERCONNECT|31|x4y3"
 ],
 [
+"c10_016__xrkn-8_0_-1_578_X4Y8__vidor.route.json",
+"LOCAL_INTERCONNECT_X4_Y7_N0_I31",
+"C4|18|-1|-3|LOCAL_INTERCONNECT|31|x4y3"
+],
+[
 "c10_016__xrkn-8_2_-1_107_X2Y8__vidor.route.json",
 "LOCAL_INTERCONNECT_X4_Y7_N0_I31",
 "C4|18|-1|-3|LOCAL_INTERCONNECT|31|x4y3"
@@ -327,6 +300,11 @@
 "C4|18|-1|-3|LOCAL_INTERCONNECT|31|x4y3": [
 [
 "c10_016__xrkn-8_-2_-1_175_X6Y8__vidor.route.json",
+"LOCAL_INTERCONNECT_X4_Y7_N0_I31",
+"C4|24|-1|-3|LOCAL_INTERCONNECT|31|x4y3"
+],
+[
+"c10_016__xrkn-8_0_-1_578_X4Y8__vidor.route.json",
 "LOCAL_INTERCONNECT_X4_Y7_N0_I31",
 "C4|24|-1|-3|LOCAL_INTERCONNECT|31|x4y3"
 ],
@@ -481,135 +459,18 @@
 "LOCAL_INTERCONNECT_X5_Y7_N0_I8",
 "C4|56|0|-2|LOCAL_INTERCONNECT|8|x5y3"
 ]
-],
-"C4|20|-1|0|LOCAL_INTERCONNECT|25|x0y0": [
-[
-"c10_016__xrkn-8_1_-3_194_X7Y11__vidor.route.json",
-"LOCAL_INTERCONNECT_X8_Y8_N0_I25",
-"C4|20|-1|-1|LOCAL_INTERCONNECT|25|x0y0"
-],
-[
-"c10_016__xrkn-8_1_-3_885_X7Y11__vidor.route.json",
-"LOCAL_INTERCONNECT_X8_Y8_N0_I25",
-"C4|20|-1|-1|LOCAL_INTERCONNECT|25|x0y0"
-]
-],
-"C4|20|-1|-1|LOCAL_INTERCONNECT|25|x0y0": [
-[
-"c10_016__xrkn-8_1_-3_194_X7Y11__vidor.route.json",
-"LOCAL_INTERCONNECT_X8_Y8_N0_I25",
-"C4|20|-1|0|LOCAL_INTERCONNECT|25|x0y0"
-],
-[
-"c10_016__xrkn-8_1_-3_885_X7Y11__vidor.route.json",
-"LOCAL_INTERCONNECT_X8_Y8_N0_I25",
-"C4|20|-1|0|LOCAL_INTERCONNECT|25|x0y0"
-]
-],
-"R4|3|-2|0|LOCAL_INTERCONNECT|31|x7y3": [
-[
-"c10_016__xrkn-8_1_1_926_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y3_N0_I31",
-"LE_BUFFER|7|0|0|LOCAL_INTERCONNECT|31|x7y3"
-]
-],
-"LE_BUFFER|7|0|0|LOCAL_INTERCONNECT|31|x7y3": [
-[
-"c10_016__xrkn-8_1_1_926_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y3_N0_I31",
-"R4|3|-2|0|LOCAL_INTERCONNECT|31|x7y3"
-]
-],
-"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x7y2": [
-[
-"c10_016__xrkn-8_1_4_281_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x7y2"
-],
-[
-"c10_016__xrkn-8_1_4_313_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x7y2"
-],
-[
-"c10_016__xrkn-8_1_4_458_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x7y2"
-],
-[
-"c10_016__xrkn-8_1_4_590_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x7y2"
-],
-[
-"c10_016__xrkn-8_1_4_611_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x7y2"
-]
-],
-"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x7y2": [
-[
-"c10_016__xrkn-8_1_4_281_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x7y2"
-],
-[
-"c10_016__xrkn-8_1_4_313_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x7y2"
-],
-[
-"c10_016__xrkn-8_1_4_458_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x7y2"
-],
-[
-"c10_016__xrkn-8_1_4_590_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x7y2"
-],
-[
-"c10_016__xrkn-8_1_4_611_X6Y2__vidor.route.json",
-"LOCAL_INTERCONNECT_X7_Y6_N0_I15",
-"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x7y2"
-]
 ]
 },
 "inconclusive missing uses (R24 / C16 hop near v)": {
 "LE_BUFFER|5|1|-1|C4|1|x5y1": 3,
 "C4|21|0|4|C4|21|X26y2": 1,
-"C4|7|0|-3|LOCAL_INTERCONNECT|9|x6y3": 3,
-"R4|29|4|0|R4|30|x5y2": 1,
 "R4|30|0|4|C4|21|X26y2": 3,
-"LE_BUFFER|1|0|0|LOCAL_INTERCONNECT|15|x7y2": 1,
-"C4|19|0|-3|LOCAL_INTERCONNECT|3|x4y1": 1,
 "LE_BUFFER|18|1|-1|C4|7|x5y1": 12,
 "LE_BUFFER|13|1|-1|C4|5|x3y1": 6,
 "LE_BUFFER|15|1|-1|C4|5|x3y1": 8,
-"LE_BUFFER|25|3|0|R4|27|x4y2": 3,
-"R4|29|0|0|LOCAL_INTERCONNECT|26|x4y2": 11,
-"R4|12|-4|0|LOCAL_INTERCONNECT|26|x4y2": 14,
-"C4|18|-1|-3|LOCAL_INTERCONNECT|31|x4y3": 1,
 "C4|2|-1|0|LOCAL_INTERCONNECT|35|x4y2": 1,
-"LE_BUFFER|0|0|-1|C4|0|x0y3": 1,
-"LE_BUFFER|1|1|-1|C4|0|x6y3": 1,
-"LE_BUFFER|2|0|-1|C4|0|x7y3": 2,
-"LE_BUFFER|24|1|-1|C4|9|x6y3": 1,
 "LE_BUFFER|1|1|-1|C4|1|x4y1": 1,
-"C4|20|-1|0|LOCAL_INTERCONNECT|25|x5y0": 7,
-"LE_BUFFER|22|0|0|R4|14|x6y0": 7,
-"LE_BUFFER|25|0|-1|C4|9|x7y3": 1,
-"C4|18|0|-1|LOCAL_INTERCONNECT|9|x7y3": 1,
-"LE_BUFFER|6|3|0|R4|18|x5y3": 1,
-"C4|20|-1|-1|LOCAL_INTERCONNECT|25|x5y0": 1,
-"C4|0|-1|0|LOCAL_INTERCONNECT|26|x4y2": 1,
-"LE_BUFFER|23|0|-1|C4|9|x3y3": 1,
-"R4|12|-1|-1|C4|9|x1y3": 1,
-"R4|12|-4|0|LOCAL_INTERCONNECT|26|X12y2": 1,
 "C4|15|-1|-1|LOCAL_INTERCONNECT|32|x7y1": 1,
-"C4|18|0|-1|LOCAL_INTERCONNECT|9|X35y3": 1,
-"C4|18|-1|-3|LOCAL_INTERCONNECT|31|x5y3": 1,
-"C4|4|-1|-3|LOCAL_INTERCONNECT|32|x7y1": 1,
-"C4|21|-1|0|LOCAL_INTERCONNECT|26|x6y2": 1
+"C4|4|-1|-3|LOCAL_INTERCONNECT|32|x7y1": 1
 }
 }
