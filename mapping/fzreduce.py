@@ -85,6 +85,8 @@ def cells(rbf: bytes, zero) -> set:
         if o < 32:
             continue
         f, i = divmod(int(o) - 32, 255)
+        if i >= 253:                                     # the frame's CRC-16, not configuration (classsolve._one)
+            continue
         for p in range(8):
             if d[o] >> p & 1 and p in lutpos.PLANE_START:
                 out.add(f * CS.ROW + i + lutpos.PLANE_START[p])

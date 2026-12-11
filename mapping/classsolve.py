@@ -64,6 +64,11 @@ def _one(rp):
         if o < 32:
             continue
         f, i = divmod(int(o) - 32, 255)
+        if i >= 253:
+            # the frame's CRC-16 (bytes 253-254), not configuration: planes start 251-252 rows apart, so a CRC byte
+            # has the row number of a real cell of the next plane (bytes 1-3); counted as cells, checksum bits posed as
+            # "missing" mux cells (120 of benny's 134 failing keys, 2026-12-11; sdecode.cells always skipped them)
+            continue
         for p in range(8):
             if d[o] >> p & 1 and p in lutpos.PLANE_START:
                 cells.append(f * ROW + i + lutpos.PLANE_START[p])
