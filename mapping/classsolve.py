@@ -238,7 +238,19 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
     inst = _IX["keyed"][k]
     if len(inst) < minpos:
         return k, None, "fewer than %d specimens" % minpos
-    pos = rnd.sample(inst, min(maxpos, len(inst)))
+    # positives sampled per position, round-robin (review: a random sample of a key dominated by one position could
+    # sit there entirely, so the code rested on one position whatever the rule counted)
+    byp = collections.defaultdict(list)
+    for b_, v_ in inst:
+        byp[v_].append((b_, v_))
+    for lst in byp.values():
+        rnd.shuffle(lst)
+    order = sorted(byp, key=lambda v_: rnd.random())
+    pos = []
+    while len(pos) < min(maxpos, len(inst)):
+        for v_ in order:
+            if byp[v_] and len(pos) < maxpos:
+                pos.append(byp[v_].pop())
     positions = {v for _b, v in pos}
     if len({v for _b, v in inst}) < 3:
         return k, None, "fewer than 3 positions"           # as goal C required (review D4)

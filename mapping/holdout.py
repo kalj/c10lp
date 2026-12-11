@@ -12,7 +12,9 @@ each hop u -> v Quartus routed whose class key has a solved code:
 Known errors: every switch Quartus corrected in a cross-check (hopfix.json, with cells) whose key is solved: the solved
 code must be Quartus's corrected one.
 A key with any extra / missing / known-error failure is rejected; the passing keys are written to
-out/measured_classsolve_accepted.json (the only solved codes certify may use, with C10LP_GOALD=1).
+out/classsolve_accepted_coordinator.json (HOLDOUT_OUT: another name, e.g. on the worker);
+mapping/mergesolved.py merges the machines' tables into out/measured_classsolve_accepted.json, the only solved codes
+certify may use (with C10LP_GOALD=1).
 
   holdout.py [--max-builds N]
 """
@@ -44,8 +46,16 @@ def main() -> int:
         f = k.split("|")
         fam[(f[4], f[5], f[6])] |= cs
     held = [b for b, n in enumerate(ix["names"]) if CS.held_out(n)][:maxb]
+    # two halves (review: the held-out set selects the keys, so it can't also give their error rate): keys are accepted
+    # on the selection half; the evaluation half, untouched by any choice, counts the accepted keys' failures
+    import zlib
+    half = lambda n: "eval" if zlib.crc32(("half|" + n).encode()) % 2 else "select"
     tested, fail = collections.Counter(), collections.defaultdict(collections.Counter)
+    tpos = collections.defaultdict(set)
+    etested, efail = collections.Counter(), collections.defaultdict(collections.Counter)
     for b in held:
+        ev = half(ix["names"][b]) == "eval"
+        T, Fl = (etested, efail) if ev else (tested, fail)
         for u, v in ix["hops"][b]:
             k = CS.key_of(u, v, anc, MA)
             ks = "|".join(map(str, k)) if k else None
@@ -61,16 +71,19 @@ def main() -> int:
                 i = np.searchsorted(c, t)
                 if i < len(c) and c[i] == t:
                     have.add(cc)
-            tested[ks] += 1
+            T[ks] += 1
+            if not ev:
+                tpos[ks].add(v)
             if code[ks] - have:
-                fail[ks]["extra"] += 1
+                Fl[ks]["extra"] += 1
             # family cells set in the build but not in this code: a missing cell (unless v isn't this mux's only user:
             # the family is per v, and only one hop drives v)
             if (have - code[ks]) & fam[(k[4], str(k[5]), k[6])]:
-                fail[ks]["missing"] += 1
+                Fl[ks]["missing"] += 1
     # known errors: hopfix corrections with cells
     hf = json.load(open(os.path.join(OUT, "hopfix.json")))
     known = collections.Counter()
+    blind = None
     import switchmodel as S
     import certify
     st = certify.Strict.__new__(certify.Strict)          # only its rel() and anchors
@@ -96,12 +109,42 @@ def main() -> int:
         else:
             known["solver differs from Quartus's correction"] += 1
             fail[ks]["known error"] += 1
-    acc = {k: sol[k] for k in sol if k in tested and not fail.get(k)}
-    json.dump(acc, open(os.path.join(OUT, "measured_classsolve_accepted.json"), "w"), separators=(",", ":"))
+        # blind (review): re-solve with the search window placed by a model that has no hopfix corrections, so the
+        # window can't have been put where the correction is; the code must still be Quartus's
+        if blind is None:
+            blind = S.Model()
+            blind._fix, blind._r4c = {}, {}
+        seen_m = CS._IX["m"]
+        CS._IX["m"] = blind
+        try:
+            _k, rec, _why = CS.solve_key(k)
+        finally:
+            CS._IX["m"] = seen_m
+        bc = {c[0] * CS.ROW + c[1] + CS.ROW // 2 for c in rec["code"]} if rec else None
+        known["blind: reproduces Quartus's correction" if bc == want else
+              "blind: not solved" if bc is None else "blind: differs from Quartus's correction"] += 1
+        if bc is not None and bc != want:
+            fail[ks]["known error (blind)"] += 1
+    # accepted: tested on the selection half at least 3 times at 2 or more positions, never failing there
+    acc = {}
+    for k in sol:
+        if tested[k] >= 3 and len(tpos[k]) >= 2 and not fail.get(k):
+            acc[k] = dict(sol[k], heldout_uses=tested[k], heldout_positions=len(tpos[k]))
+    # the residual error rate: accepted keys' failures on the evaluation half
+    ev_t = [k for k in acc if etested[k]]
+    ev_f = [k for k in ev_t if efail.get(k)]
+    byuse = collections.Counter()
+    for k in ev_t:
+        n = etested[k]
+        byuse[("1" if n == 1 else "2" if n == 2 else "3-5" if n <= 5 else "6+", bool(efail.get(k)))] += 1
+    json.dump(acc, open(os.path.join(OUT, os.environ.get("HOLDOUT_OUT", "classsolve_accepted_coordinator.json")), "w"), separators=(",", ":"))
     why = collections.Counter(w for k in fail for w in fail[k])
     print(f"held-out builds {len(held)}; solved keys {len(sol)}, tested on held-out builds {len(tested)} "
           f"({sum(tested.values())} uses); failing keys {len(fail)} {dict(why)}; known errors {dict(known)}; "
-          f"accepted {len(acc)} -> out/measured_classsolve_accepted.json")
+          f"accepted {len(acc)} -> out/{os.environ.get('HOLDOUT_OUT', 'classsolve_accepted_coordinator.json')}")
+    print(f"residual (evaluation half): {len(ev_f)} of {len(ev_t)} accepted keys met there failed "
+          f"({100 * len(ev_f) / max(len(ev_t), 1):.2f}%) {dict(collections.Counter(w for k in ev_f for w in efail[k]))}; "
+          f"by uses there {dict(sorted(byuse.items()))}")
     return 0
 
 

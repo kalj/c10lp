@@ -3102,3 +3102,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (fuzzing's target). The whole-die walk peaked at 964 MB with the per-tile cache clearing (review P2; the fuzzer's
   planner held ~19 GB before).
 - 2026-12-11 13:40 **Correction: today's log entries had estimated times** (e.g. 19:30 for an entry committed at 13:32); restamped from their commit times (the review noticed).
+- 2026-12-11 14:01 **Coverage by evidence tier** (C10LP_GOALD=1, whole die, peak 955 MB): measured / rules 35.6%, solved codes both machines agree on 6.4%, solved codes one machine accepted 25.4% (provisional), unverified 32.6%. The 67.4% of 13:32 counted the provisional tier as verified; STATUS now gives 42.0% plus 25.4% provisional (review).
