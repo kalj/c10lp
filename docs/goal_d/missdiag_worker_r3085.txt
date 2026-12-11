@@ -1,0 +1,7 @@
+features: {
+ "v in 2+ paths of the net": "11/177 uses with the cell (6%) vs 101/2091 without (5%)",
+ "v drives 2+ successors": "7/177 uses with the cell (4%) vs 71/2091 without (3%)",
+ "a non-LAB-routing edge within one LAB of v": "145/177 uses with the cell (82%) vs 1796/2091 without (86%)"
+}
+keys on hold: 0 ; missing cell in zero_own_bits: 0
+failing keys 134; uses with the missing cell: {'no other routed hop has it (solved code or model)': 176, "the missing cell is another routed hop's code: LE_BUFFER": 1}; keys with a neighbour present in every use with the cell (>= 2 such uses) and in at most 20% without: 3 -> out/missdiag_holdout_report_worker.json

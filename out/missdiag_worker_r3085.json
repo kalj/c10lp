@@ -1,0 +1,3506 @@
+{
+"owners": {
+"no other routed hop has it (solved code or model)": 176,
+"the missing cell is another routed hop's code: LE_BUFFER": 1
+},
+"features": {
+"v in 2+ paths of the net": "11/177 uses with the cell (6%) vs 101/2091 without (5%)",
+"v drives 2+ successors": "7/177 uses with the cell (4%) vs 71/2091 without (3%)",
+"a non-LAB-routing edge within one LAB of v": "145/177 uses with the cell (82%) vs 1796/2091 without (86%)"
+},
+"keys": {
+"C4|0|-1|-1|LOCAL_INTERCONNECT|26|X12y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-54
+]
+],
+"uses": 8,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-2|LOCAL_INTERCONNECT|15|X12y3@0,1",
+0.0
+],
+[
+"C4|10|-1|-1|LOCAL_INTERCONNECT|30|X12y2@0,0",
+0.0
+],
+[
+"C4|10|-1|-2|LOCAL_INTERCONNECT|37|X12y3@0,1",
+0.0
+]
+]
+},
+"C4|0|0|-1|LOCAL_INTERCONNECT|9|x4y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-39
+]
+],
+"uses": 11,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|1|-1|-1|LOCAL_INTERCONNECT|31|x0y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-10
+]
+],
+"uses": 12,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|11|-1|0|LOCAL_INTERCONNECT|35|X17y0@1,1",
+0.0
+],
+[
+"C4|13|-1|-1|LOCAL_INTERCONNECT|30|x0y3@0,0",
+0.0
+],
+[
+"C4|15|0|-3|LOCAL_INTERCONNECT|11|X17y0@1,1",
+0.0
+]
+]
+},
+"C4|3|-1|-2|LOCAL_INTERCONNECT|31|X12y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-9
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|3|-1|-1|LOCAL_INTERCONNECT|32|x3y3@-1,0",
+0.0
+],
+[
+"C4|7|3|-3|R4|28|x3y3+spine@-1,0",
+0.0
+],
+[
+"C4|9|0|-4|C4|9|x3y2@-1,-1",
+0.0
+]
+]
+},
+"C4|3|0|-2|LOCAL_INTERCONNECT|3|x4y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-11
+],
+[
+14,
+-12
+]
+],
+"uses": 16,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|0|-2|LOCAL_INTERCONNECT|3|x5y2@1,1",
+0.0
+],
+[
+"C4|17|-1|-3|LOCAL_INTERCONNECT|34|x5y2@1,1",
+0.0
+],
+[
+"C4|19|0|-2|LOCAL_INTERCONNECT|9|x5y2@1,1",
+0.0
+]
+]
+},
+"C4|5|0|-1|LOCAL_INTERCONNECT|5|X17y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+1,
+-39
+],
+[
+2,
+-40
+],
+[
+3,
+-40
+],
+[
+4,
+-40
+],
+[
+5,
+-40
+],
+[
+6,
+-39
+],
+[
+7,
+-39
+]
+],
+"uses": 8,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|5|0|0|LOCAL_INTERCONNECT|3|X2y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+15,
+-11
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|0|-3|C4|10|x3y0@1,-1",
+0.0
+],
+[
+"LE_BUFFER|14|-1|0|R4|5|x3y1@1,0",
+0.0
+],
+[
+"LE_BUFFER|14|3|0|R4|23|X1y0@-1,-1",
+0.0
+]
+]
+},
+"C4|5|0|0|LOCAL_INTERCONNECT|3|x0y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+15,
+-11
+]
+],
+"uses": 17,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|0|-1|LOCAL_INTERCONNECT|5|x0y1@0,0",
+0.0
+],
+[
+"C4|16|0|-2|LOCAL_INTERCONNECT|13|x0y2@0,1",
+0.0
+],
+[
+"C4|7|0|-1|LOCAL_INTERCONNECT|0|x0y2@0,1",
+0.0
+]
+]
+},
+"C4|5|0|0|LOCAL_INTERCONNECT|3|x3y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-11
+],
+[
+14,
+-11
+],
+[
+15,
+-12
+]
+],
+"uses": 11,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|-3|LOCAL_INTERCONNECT|23|X12y0@1,-1",
+0.0
+],
+[
+"C4|18|3|-3|R4|18|X12y0+spine@1,-1",
+0.0
+],
+[
+"C4|1|-1|0|LOCAL_INTERCONNECT|19|X12y1@1,0",
+0.0
+]
+]
+},
+"C4|7|-1|0|LOCAL_INTERCONNECT|31|X14y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-9
+]
+],
+"uses": 18,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|7|-1|0|LOCAL_INTERCONNECT|31|x6y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-9
+]
+],
+"uses": 27,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|7|0|-2|LOCAL_INTERCONNECT|9|X33y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+15,
+-39
+]
+],
+"uses": 6,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|12|-1|0|LOCAL_INTERCONNECT|16|X33y0@0,1",
+0.0
+],
+[
+"C4|17|-1|-2|R4|15|X33y3@0,0",
+0.0
+],
+[
+"C4|17|-1|-3|LOCAL_INTERCONNECT|36|X33y0@0,1",
+0.0
+]
+]
+},
+"C4|8|-1|-2|LOCAL_INTERCONNECT|36|x7y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-51
+]
+],
+"uses": 47,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|6|-1|-1|LOCAL_INTERCONNECT|20|x7y0@0,0",
+0.0
+],
+[
+"LE_BUFFER|1|0|-1|R4|15|x7y3@0,-1",
+0.0
+],
+[
+"R4|13|-4|0|R4|13|x0y1@1,1",
+0.0
+]
+]
+},
+"C4|8|-1|-1|LOCAL_INTERCONNECT|32|X24y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-1,
+-39
+]
+],
+"uses": 15,
+"with the cell": 3,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|8|0|-2|LOCAL_INTERCONNECT|11|x3y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-47
+]
+],
+"uses": 13,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|15|3|-1|R4|23|x4y2@1,1",
+0.0
+],
+[
+"C4|1|0|0|LOCAL_INTERCONNECT|5|x3y1@0,0",
+0.0
+],
+[
+"C4|20|0|0|LOCAL_INTERCONNECT|11|x4y2@1,1",
+0.0
+]
+]
+},
+"C4|9|-1|-2|LOCAL_INTERCONNECT|36|x6y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-51
+]
+],
+"uses": 20,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|19|-1|-2|LOCAL_INTERCONNECT|30|x6y0@0,0",
+0.0
+],
+[
+"C4|21|-1|-2|LOCAL_INTERCONNECT|15|x6y0@0,0",
+0.0
+],
+[
+"C4|5|0|0|LOCAL_INTERCONNECT|3|x6y0@0,0",
+0.0
+]
+]
+},
+"C4|9|0|-4|C4|9|X14y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+-123
+],
+[
+22,
+-123
+]
+],
+"uses": 20,
+"with the cell": 3,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|9|0|-4|C4|9|X26y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+-123
+],
+[
+22,
+-123
+]
+],
+"uses": 30,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|15|-1|-2|LOCAL_INTERCONNECT|24|X26y2@0,-1",
+0.0
+],
+[
+"C4|16|-1|-1|LOCAL_INTERCONNECT|20|X26y2@0,-1",
+0.0
+],
+[
+"C4|16|-1|-3|LOCAL_INTERCONNECT|35|X26y2@0,-1",
+0.0
+]
+]
+},
+"C4|9|0|-4|C4|9|x3y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+22,
+-123
+]
+],
+"uses": 65,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"R4|31|-1|0|LOCAL_INTERCONNECT|13|X26y3@-1,0",
+0.0
+]
+]
+},
+"C4|10|-1|-2|LOCAL_INTERCONNECT|37|x7y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-1,
+-24
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|12|-1|-2|LOCAL_INTERCONNECT|35|x7y1@0,0",
+0.0
+],
+[
+"C4|13|3|0|R4|22|x7y1@0,0",
+0.0
+],
+[
+"C4|18|-1|0|LOCAL_INTERCONNECT|34|x7y1@0,0",
+0.0
+]
+]
+},
+"C4|11|0|-1|LOCAL_INTERCONNECT|3|x7y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-11
+],
+[
+14,
+-12
+],
+[
+15,
+-11
+]
+],
+"uses": 18,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|11|0|-3|C4|11|x7y0@0,-1",
+0.0
+],
+[
+"C4|8|0|-2|LOCAL_INTERCONNECT|11|x7y1@0,0",
+0.0
+],
+[
+"LE_BUFFER|0|0|4|C4|12|x0y0@1,-1",
+0.0
+]
+]
+},
+"C4|14|-1|-1|LOCAL_INTERCONNECT|31|X14y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-9
+]
+],
+"uses": 13,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|0|-1|LOCAL_INTERCONNECT|0|x7y0@1,1",
+0.0
+],
+[
+"C4|14|-1|-2|LOCAL_INTERCONNECT|37|x7y0@1,1",
+0.0
+],
+[
+"C4|5|-1|0|LOCAL_INTERCONNECT|18|x7y0@1,1",
+0.0
+]
+]
+},
+"C4|14|-1|-1|LOCAL_INTERCONNECT|31|x0y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-10
+]
+],
+"uses": 14,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|0|-4|C4|0|X17y3@1,0",
+0.0
+],
+[
+"C4|12|-1|-3|LOCAL_INTERCONNECT|37|X17y2@1,-1",
+0.0
+],
+[
+"C4|12|0|-3|LOCAL_INTERCONNECT|14|x0y2@0,-1",
+0.0
+]
+]
+},
+"C4|14|-1|-1|LOCAL_INTERCONNECT|31|x6y3+spine": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-9
+]
+],
+"uses": 17,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|0|-3|LOCAL_INTERCONNECT|13|x6y2@0,-1",
+0.0
+],
+[
+"C4|11|0|3|C4|23|x6y2@0,-1",
+0.0
+],
+[
+"C4|15|0|0|LOCAL_INTERCONNECT|4|x6y3@0,0",
+0.0
+]
+]
+},
+"C4|14|-1|-1|LOCAL_INTERCONNECT|31|x7y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-9
+]
+],
+"uses": 15,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x7y3@0,0",
+0.0
+],
+[
+"C4|16|-1|0|LOCAL_INTERCONNECT|20|x6y2@-1,-1",
+0.0
+],
+[
+"C4|18|0|-2|LOCAL_INTERCONNECT|0|x6y2@-1,-1",
+0.0
+]
+]
+},
+"C4|14|-1|0|LOCAL_INTERCONNECT|31|X40y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-9
+]
+],
+"uses": 9,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|0|3|C4|14|X39y3@-1,0",
+0.0
+],
+[
+"C4|15|-1|-3|LOCAL_INTERCONNECT|35|X40y0@0,1",
+0.0
+],
+[
+"C4|1|-1|0|LOCAL_INTERCONNECT|16|X40y0@0,1",
+0.0
+]
+]
+},
+"C4|14|-1|0|LOCAL_INTERCONNECT|31|x4y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-9
+]
+],
+"uses": 46,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x5y2@1,-1",
+0.0
+],
+[
+"C4|15|-1|0|LOCAL_INTERCONNECT|19|X19y3@-1,0",
+0.0
+],
+[
+"C4|15|0|4|C4|15|x5y0@1,1",
+0.0
+]
+]
+},
+"C4|14|0|-3|LOCAL_INTERCONNECT|9|x7y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-39
+],
+[
+15,
+-39
+]
+],
+"uses": 11,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|-1|-3|LOCAL_INTERCONNECT|23|x0y3@1,0",
+0.0
+],
+[
+"C4|15|3|0|R4|27|x0y3@1,0",
+0.0
+],
+[
+"C4|22|-1|-3|LOCAL_INTERCONNECT|21|x6y2+spine@-1,-1",
+0.0
+]
+]
+},
+"C4|14|0|-1|LOCAL_INTERCONNECT|3|X24y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-11
+]
+],
+"uses": 21,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|14|0|-1|LOCAL_INTERCONNECT|3|x5y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-12
+],
+[
+15,
+-11
+]
+],
+"uses": 12,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|15|-1|-3|LOCAL_INTERCONNECT|35|x4y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-1,
+-47
+]
+],
+"uses": 17,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|-1|-3|LOCAL_INTERCONNECT|27|x4y1@0,0",
+0.0
+],
+[
+"C4|12|0|-2|LOCAL_INTERCONNECT|10|x4y1@0,0",
+0.0
+],
+[
+"C4|12|0|4|C4|12|x4y0@0,-1",
+0.0
+]
+]
+},
+"C4|16|-1|-3|LOCAL_INTERCONNECT|35|x4y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-1,
+-47
+]
+],
+"uses": 48,
+"with the cell": 3,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|16|0|-1|LOCAL_INTERCONNECT|5|X17y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+1,
+-39
+],
+[
+2,
+-40
+],
+[
+3,
+-40
+],
+[
+4,
+-40
+],
+[
+5,
+-40
+],
+[
+6,
+-39
+],
+[
+7,
+-39
+]
+],
+"uses": 9,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-2|LOCAL_INTERCONNECT|15|X17y0@0,0",
+0.0
+],
+[
+"C4|10|-1|-3|LOCAL_INTERCONNECT|27|x0y0@-1,0",
+0.0
+],
+[
+"C4|10|-1|-3|LOCAL_INTERCONNECT|37|X17y0@0,0",
+0.0
+]
+]
+},
+"C4|17|-1|0|LOCAL_INTERCONNECT|21|X40y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-25
+]
+],
+"uses": 11,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"LE_BUFFER|14|0|4|C4|17|X39y2@-1,0",
+0.0
+]
+]
+},
+"C4|17|0|3|C4|17|X39y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+254
+]
+],
+"uses": 6,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|0|-3|LOCAL_INTERCONNECT|13|X39y2@0,0",
+0.0
+],
+[
+"C4|16|-1|-2|LOCAL_INTERCONNECT|28|X39y2@0,0",
+0.0
+],
+[
+"C4|16|-1|-3|LOCAL_INTERCONNECT|35|X39y2@0,0",
+0.0
+]
+]
+},
+"C4|17|0|4|C4|17|x0y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+254
+]
+],
+"uses": 9,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|6|0|-4|C4|6|x0y1@0,-1",
+0.0
+],
+[
+"LE_BUFFER|14|-1|0|R4|6|x7y2@-1,0",
+0.0
+],
+[
+"LE_BUFFER|3|4|0|R4|17|x7y2@-1,0",
+0.0
+]
+]
+},
+"C4|17|0|4|C4|17|x3y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+254
+]
+],
+"uses": 19,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|0|-4|C4|0|x3y3@0,1",
+0.0
+],
+[
+"C4|10|3|-3|R4|30|x3y2+spine@0,0",
+0.0
+],
+[
+"C4|13|-1|-3|LOCAL_INTERCONNECT|37|x2y1@-1,-1",
+0.0
+]
+]
+},
+"C4|18|-1|-3|LOCAL_INTERCONNECT|15|X33y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-19,
+2
+],
+[
+-18,
+3
+]
+],
+"uses": 13,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|15|-1|-3|LOCAL_INTERCONNECT|35|X33y2@0,0",
+0.0
+],
+[
+"C4|2|0|-3|LOCAL_INTERCONNECT|2|X33y2@0,0",
+0.0
+],
+[
+"C4|7|-1|0|LOCAL_INTERCONNECT|31|x0y3@-1,1",
+0.0
+]
+]
+},
+"C4|18|-1|-2|LOCAL_INTERCONNECT|31|x4y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-9
+]
+],
+"uses": 29,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x4y3@0,0",
+0.0
+],
+[
+"C4|2|-1|-3|LOCAL_INTERCONNECT|31|x5y2@1,-1",
+0.0
+],
+[
+"C4|7|0|-2|LOCAL_INTERCONNECT|10|x4y3@0,0",
+0.0
+]
+]
+},
+"C4|18|0|-1|LOCAL_INTERCONNECT|9|X19y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-39
+],
+[
+15,
+-39
+]
+],
+"uses": 13,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|18|0|-1|LOCAL_INTERCONNECT|9|x1y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-39
+],
+[
+14,
+-39
+]
+],
+"uses": 12,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|3|-1|R4|26|x0y3@-1,0",
+0.0
+],
+[
+"C4|20|-1|0|LOCAL_INTERCONNECT|25|x1y2@0,-1",
+0.0
+],
+[
+"C4|23|-1|-3|R4|2|x0y0@-1,1",
+0.0
+]
+]
+},
+"C4|18|0|0|LOCAL_INTERCONNECT|9|X17y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-39
+]
+],
+"uses": 11,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|11|0|0|LOCAL_INTERCONNECT|5|X17y3@0,0",
+0.0
+],
+[
+"C4|13|3|-3|R4|21|X17y3@0,0",
+0.0
+],
+[
+"C4|14|0|0|LOCAL_INTERCONNECT|3|X17y3@0,0",
+0.0
+]
+]
+},
+"C4|18|0|0|LOCAL_INTERCONNECT|9|X19y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+15,
+-39
+]
+],
+"uses": 14,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-2|LOCAL_INTERCONNECT|15|x4y0@1,1",
+0.0
+],
+[
+"C4|10|-1|-3|LOCAL_INTERCONNECT|37|x4y0@1,1",
+0.0
+],
+[
+"C4|11|0|-3|LOCAL_INTERCONNECT|14|x4y2@1,-1",
+0.0
+]
+]
+},
+"C4|18|0|0|LOCAL_INTERCONNECT|9|X39y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+15,
+-39
+]
+],
+"uses": 9,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"LE_BUFFER|17|0|4|C4|18|X39y3@0,0",
+0.0
+],
+[
+"R4|8|-3|0|LOCAL_INTERCONNECT|8|X40y2@1,-1",
+0.0
+]
+]
+},
+"C4|18|0|0|LOCAL_INTERCONNECT|9|x1y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-39
+]
+],
+"uses": 17,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|0|-1|LOCAL_INTERCONNECT|1|x1y2@0,-1",
+0.0
+],
+[
+"C4|2|0|-3|C4|2|x2y0@1,1",
+0.0
+],
+[
+"C4|7|0|-3|C4|7|x2y0@1,1",
+0.0
+]
+]
+},
+"C4|18|0|0|LOCAL_INTERCONNECT|9|x3y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+15,
+-39
+]
+],
+"uses": 37,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|0|-1|LOCAL_INTERCONNECT|9|x3y0@0,1",
+0.0
+],
+[
+"C4|0|0|-4|C4|0|X26y0@-1,1",
+0.0
+],
+[
+"C4|10|0|-2|LOCAL_INTERCONNECT|13|x3y0@0,1",
+0.0
+]
+]
+},
+"C4|18|0|0|LOCAL_INTERCONNECT|9|x7y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+15,
+-39
+]
+],
+"uses": 49,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|3|-2|R4|20|x6y3@-1,0",
+0.0
+],
+[
+"C4|13|-1|0|LOCAL_INTERCONNECT|30|x7y2@0,-1",
+0.0
+],
+[
+"C4|18|0|0|LOCAL_INTERCONNECT|9|x6y3@-1,0",
+0.0
+]
+]
+},
+"C4|18|0|4|C4|18|X17y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+241
+]
+],
+"uses": 11,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|11|0|-3|LOCAL_INTERCONNECT|14|X17y3@0,0",
+0.0
+],
+[
+"C4|1|0|-3|C4|1|X17y2@0,-1",
+0.0
+],
+[
+"C4|3|0|-1|LOCAL_INTERCONNECT|5|X17y3@0,0",
+0.0
+]
+]
+},
+"C4|18|0|4|C4|18|X24y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+241
+]
+],
+"uses": 27,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|3|3|-2|R4|27|x7y0@-1,1",
+0.0
+],
+[
+"LE_BUFFER|25|-1|0|R4|11|x7y0@-1,1",
+0.0
+],
+[
+"LE_BUFFER|9|1|0|LOCAL_INTERCONNECT|4|x7y0@-1,1",
+0.0
+]
+]
+},
+"C4|18|0|4|C4|18|x7y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+241
+]
+],
+"uses": 121,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|-1|R4|3|x6y0+spine@-1,1",
+0.0
+],
+[
+"C4|1|-1|-2|LOCAL_INTERCONNECT|16|x7y3@0,0",
+0.0
+],
+[
+"C4|21|0|-2|LOCAL_INTERCONNECT|0|x0y0@1,1",
+0.0
+]
+]
+},
+"C4|19|-1|-3|LOCAL_INTERCONNECT|26|x2y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-53
+]
+],
+"uses": 22,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|0|LOCAL_INTERCONNECT|20|x3y3@1,1",
+0.0
+],
+[
+"C4|18|-1|-3|LOCAL_INTERCONNECT|17|x3y3@1,1",
+0.0
+],
+[
+"C4|22|0|3|C4|22|x1y1@-1,-1",
+0.0
+]
+]
+},
+"C4|19|0|-3|LOCAL_INTERCONNECT|3|X40y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-12
+],
+[
+15,
+-12
+]
+],
+"uses": 6,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|-1|-3|LOCAL_INTERCONNECT|35|X40y1@0,0",
+0.0
+],
+[
+"C4|14|0|-3|LOCAL_INTERCONNECT|9|X39y1@-1,0",
+0.0
+],
+[
+"C4|16|-1|-3|LOCAL_INTERCONNECT|24|X39y1@-1,0",
+0.0
+]
+]
+},
+"C4|19|0|-3|LOCAL_INTERCONNECT|3|x3y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-12
+],
+[
+14,
+-12
+]
+],
+"uses": 4,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|-1|-3|LOCAL_INTERCONNECT|23|x3y1@0,0",
+0.0
+],
+[
+"C4|14|0|0|LOCAL_INTERCONNECT|3|x3y0@0,-1",
+0.0
+],
+[
+"C4|16|-1|-2|R4|13|X12y2@1,1",
+0.0
+]
+]
+},
+"C4|19|0|0|LOCAL_INTERCONNECT|10|X26y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+1,
+-24
+],
+[
+2,
+-23
+],
+[
+3,
+-23
+],
+[
+4,
+-23
+],
+[
+5,
+-23
+],
+[
+6,
+-24
+],
+[
+7,
+-24
+]
+],
+"uses": 7,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|-1|-2|LOCAL_INTERCONNECT|28|X26y3@0,0",
+0.0
+],
+[
+"C4|16|-1|0|LOCAL_INTERCONNECT|20|X26y3@0,0",
+0.0
+],
+[
+"C4|16|3|-2|R4|27|x3y3+spine@1,0",
+0.0
+]
+]
+},
+"C4|20|-1|-1|LOCAL_INTERCONNECT|25|x6y0+spine": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-50
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|0|0|LOCAL_INTERCONNECT|1|x6y0@0,0",
+0.0
+],
+[
+"C4|13|0|4|C4|13|x6y0@0,0",
+0.0
+],
+[
+"C4|16|0|0|LOCAL_INTERCONNECT|5|x6y0@0,0",
+0.0
+]
+]
+},
+"C4|20|-1|0|LOCAL_INTERCONNECT|25|X17y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-50
+]
+],
+"uses": 16,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|17|0|-1|LOCAL_INTERCONNECT|7|X17y1@0,1",
+0.0
+],
+[
+"C4|19|0|-1|LOCAL_INTERCONNECT|10|X17y0@0,0",
+0.0
+],
+[
+"C4|5|-1|0|LOCAL_INTERCONNECT|18|X17y0@0,0",
+0.0
+]
+]
+},
+"C4|20|-1|0|LOCAL_INTERCONNECT|25|X24y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-50
+]
+],
+"uses": 25,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"LE_BUFFER|14|0|4|C4|17|X24y0@0,0",
+0.0
+],
+[
+"LE_BUFFER|6|3|0|R4|21|x7y0@-1,0",
+0.0
+],
+[
+"R4|23|-3|0|LOCAL_INTERCONNECT|33|X24y0@0,0",
+0.0
+]
+]
+},
+"C4|21|-1|-1|LOCAL_INTERCONNECT|36|X19y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-51
+]
+],
+"uses": 15,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|17|-1|-1|LOCAL_INTERCONNECT|21|X19y0@0,0",
+0.0
+],
+[
+"C4|18|-1|0|LOCAL_INTERCONNECT|23|X19y0@0,0",
+0.0
+],
+[
+"C4|1|-1|-1|R4|0|x4y0@1,0",
+0.0
+]
+]
+},
+"C4|21|-1|0|LOCAL_INTERCONNECT|26|X17y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-19,
+-53
+],
+[
+-18,
+-53
+]
+],
+"uses": 11,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|21|0|-3|LOCAL_INTERCONNECT|9|X17y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-39
+],
+[
+15,
+-39
+]
+],
+"uses": 11,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"C4|22|-1|-3|LOCAL_INTERCONNECT|21|X14y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-25
+]
+],
+"uses": 7,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|-1|LOCAL_INTERCONNECT|20|X14y2@0,0",
+0.0
+],
+[
+"C4|18|0|-1|LOCAL_INTERCONNECT|9|X14y2@0,0",
+0.0
+],
+[
+"C4|18|0|-2|LOCAL_INTERCONNECT|2|X14y3@0,1",
+0.0
+]
+]
+},
+"C4|22|-1|-3|LOCAL_INTERCONNECT|21|X33y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-25
+]
+],
+"uses": 6,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|-1|LOCAL_INTERCONNECT|20|X33y2@0,0",
+0.0
+],
+[
+"C4|16|0|4|C4|16|x0y1@-1,-1",
+0.0
+],
+[
+"R4|7|-3|0|R4|6|x0y1+spine@-1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|0|0|-1|C4|0|X24y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+-68
+],
+[
+22,
+-68
+]
+],
+"uses": 19,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|3|-3|R4|27|x7y2@-1,-1",
+0.0
+],
+[
+"C4|3|3|0|R4|22|x7y0@-1,1",
+0.0
+],
+[
+"C4|5|-1|-3|R4|5|x7y3@-1,0",
+0.0
+]
+]
+},
+"LE_BUFFER|0|0|-1|C4|0|x7y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+22,
+-68
+]
+],
+"uses": 22,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|11|-1|-1|LOCAL_INTERCONNECT|28|x6y2@-1,-1",
+0.0
+],
+[
+"C4|1|3|-1|R4|19|X24y0@1,1",
+0.0
+],
+[
+"C4|23|-1|-2|LOCAL_INTERCONNECT|32|x6y2@-1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|1|1|-1|C4|0|x0y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+-68
+]
+],
+"uses": 20,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|0|-3|LOCAL_INTERCONNECT|12|X17y2@1,-1",
+0.0
+],
+[
+"C4|19|0|4|C4|19|x0y3@0,0",
+0.0
+],
+[
+"C4|1|-1|-3|R4|0|x0y2@0,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|1|1|-1|C4|0|x3y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+-68
+],
+[
+22,
+-68
+]
+],
+"uses": 20,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|18|-1|-1|R4|6|X12y0@1,1",
+0.0
+],
+[
+"C4|18|0|4|C4|18|x3y3@0,0",
+0.0
+],
+[
+"C4|1|-1|-2|LOCAL_INTERCONNECT|16|X12y2@1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|1|1|-1|C4|0|x5y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+-68
+],
+[
+22,
+-68
+]
+],
+"uses": 4,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|0|0|LOCAL_INTERCONNECT|11|x5y3@0,0",
+0.0
+],
+[
+"C4|0|0|0|LOCAL_INTERCONNECT|11|x6y3@1,0",
+0.0
+],
+[
+"C4|13|-1|0|LOCAL_INTERCONNECT|30|x5y3@0,0",
+0.0
+]
+]
+},
+"LE_BUFFER|1|4|0|R4|20|X29y2+spine": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+124,
+3
+]
+],
+"uses": 7,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|12|-1|0|LOCAL_INTERCONNECT|30|X29y2@0,0",
+0.0
+],
+[
+"C4|12|0|3|C4|12|x4y2@-1,0",
+0.0
+],
+[
+"C4|17|-1|-1|LOCAL_INTERCONNECT|33|X29y2@0,0",
+0.0
+]
+]
+},
+"LE_BUFFER|2|0|-1|C4|0|X24y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+-67
+],
+[
+21,
+-68
+]
+],
+"uses": 8,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"LE_BUFFER|2|0|-1|C4|0|x4y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+-68
+],
+[
+21,
+-68
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-3|LOCAL_INTERCONNECT|15|x5y0@1,1",
+0.0
+],
+[
+"C4|0|3|-3|R4|20|x5y0@1,1",
+0.0
+],
+[
+"C4|14|0|-1|LOCAL_INTERCONNECT|3|x5y0@1,1",
+0.0
+]
+]
+},
+"LE_BUFFER|2|0|-1|C4|0|x6y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+-67
+],
+[
+21,
+-68
+]
+],
+"uses": 5,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-1|LOCAL_INTERCONNECT|23|X39y0@1,1",
+0.0
+],
+[
+"C4|15|0|-3|LOCAL_INTERCONNECT|0|X39y3@1,0",
+0.0
+],
+[
+"C4|16|-1|-1|LOCAL_INTERCONNECT|32|x6y2@0,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|6|-1|0|R4|5|x4y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-11
+]
+],
+"uses": 29,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|-2|LOCAL_INTERCONNECT|35|X35y1@-1,0",
+0.0
+],
+[
+"C4|5|-1|-1|LOCAL_INTERCONNECT|16|X35y1@-1,0",
+0.0
+],
+[
+"LE_BUFFER|19|3|0|R4|28|x5y1@1,0",
+0.0
+]
+]
+},
+"LE_BUFFER|7|1|4|C4|14|x4y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+268
+],
+[
+22,
+268
+],
+[
+22,
+269
+]
+],
+"uses": 7,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|12|0|0|LOCAL_INTERCONNECT|0|x4y1@0,0",
+0.0
+],
+[
+"C4|13|0|0|LOCAL_INTERCONNECT|1|X29y2@1,1",
+0.0
+],
+[
+"C4|15|-1|-1|R4|7|x3y1@-1,0",
+0.0
+]
+]
+},
+"LE_BUFFER|7|1|4|C4|14|x7y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+269
+],
+[
+21,
+269
+],
+[
+22,
+269
+]
+],
+"uses": 9,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|18|-1|-1|LOCAL_INTERCONNECT|34|X24y1@1,0",
+0.0
+],
+[
+"C4|18|0|-3|LOCAL_INTERCONNECT|2|X24y0@1,-1",
+0.0
+],
+[
+"C4|20|0|4|C4|20|x7y0@0,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|8|3|0|R4|18|x5y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+118,
+-9
+]
+],
+"uses": 12,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|3|-2|R4|17|x6y0@1,1",
+0.0
+],
+[
+"C4|13|0|-3|LOCAL_INTERCONNECT|14|x6y0@1,1",
+0.0
+],
+[
+"C4|13|0|0|LOCAL_INTERCONNECT|1|x6y0@1,1",
+0.0
+]
+]
+},
+"LE_BUFFER|9|0|0|R4|16|x1y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-11
+]
+],
+"uses": 7,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|18|0|-2|LOCAL_INTERCONNECT|2|x1y1@0,0",
+0.0
+],
+[
+"R4|10|-2|4|C4|19|x0y0@-1,-1",
+0.0
+],
+[
+"R4|23|-2|0|LOCAL_INTERCONNECT|20|x1y1@0,0",
+0.0
+]
+]
+},
+"LE_BUFFER|16|0|0|R4|6|x3y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-39
+]
+],
+"uses": 16,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|0|-3|LOCAL_INTERCONNECT|14|X26y2@-1,-1",
+0.0
+],
+[
+"C4|16|-1|-3|LOCAL_INTERCONNECT|35|X26y2@-1,-1",
+0.0
+],
+[
+"C4|18|-1|-1|LOCAL_INTERCONNECT|23|X26y2@-1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|16|0|0|R4|6|x7y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-39
+]
+],
+"uses": 27,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|7|-1|-2|LOCAL_INTERCONNECT|23|x7y3@0,0",
+0.04
+],
+[
+"C4|10|0|0|LOCAL_INTERCONNECT|7|x7y3@0,0",
+0.12
+]
+]
+},
+"LE_BUFFER|16|1|4|C4|18|x0y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+241
+],
+[
+21,
+241
+]
+],
+"uses": 24,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"LE_BUFFER|16|1|4|C4|18|x3y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+241
+],
+[
+21,
+241
+]
+],
+"uses": 38,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|0|-3|LOCAL_INTERCONNECT|13|x4y0@1,1",
+0.0
+],
+[
+"C4|11|-1|-2|LOCAL_INTERCONNECT|28|x3y0@0,1",
+0.0
+],
+[
+"C4|11|0|-4|C4|11|X26y2@-1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|16|1|4|C4|18|x5y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+241
+],
+[
+21,
+241
+]
+],
+"uses": 16,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|17|0|3|C4|17|x5y3@0,0",
+0.0
+],
+[
+"C4|1|0|-3|C4|1|x5y2@0,-1",
+0.0
+],
+[
+"C4|20|0|-1|LOCAL_INTERCONNECT|11|x5y2@0,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|17|-1|0|R4|10|X12y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-19,
+-39
+],
+[
+-18,
+-39
+]
+],
+"uses": 9,
+"with the cell": 3,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"LE_BUFFER|17|-1|0|R4|10|x4y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-19,
+-39
+],
+[
+-18,
+-39
+]
+],
+"uses": 38,
+"with the cell": 4,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"LE_BUFFER|18|1|4|C4|18|x0y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+241
+],
+[
+21,
+241
+]
+],
+"uses": 15,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|-1|LOCAL_INTERCONNECT|20|x0y2@0,-1",
+0.0
+],
+[
+"C4|16|0|-2|LOCAL_INTERCONNECT|13|x0y2@0,-1",
+0.0
+],
+[
+"C4|18|3|-1|R4|25|X17y2@1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|18|1|4|C4|18|x3y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+241
+]
+],
+"uses": 15,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|-1|-2|R4|1|x3y2@0,-1",
+0.0
+],
+[
+"C4|14|0|0|LOCAL_INTERCONNECT|3|x3y3@0,0",
+0.0
+],
+[
+"C4|21|-1|0|LOCAL_INTERCONNECT|27|x3y3@0,0",
+0.0
+]
+]
+},
+"LE_BUFFER|20|1|4|C4|18|X35y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+16,
+213
+]
+],
+"uses": 6,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"LE_BUFFER|20|1|4|C4|18|x4y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+241
+],
+[
+20,
+241
+]
+],
+"uses": 15,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|0|-4|C4|10|x4y3@0,0",
+0.0
+],
+[
+"C4|19|-1|-3|LOCAL_INTERCONNECT|26|x3y2@-1,-1",
+0.0
+],
+[
+"C4|1|0|-4|C4|1|x3y2@-1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|23|0|-1|C4|9|x1y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+-124
+]
+],
+"uses": 17,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|12|-1|-2|LOCAL_INTERCONNECT|24|x2y2@1,-1",
+0.0
+],
+[
+"C4|12|-1|0|LOCAL_INTERCONNECT|16|x2y3@1,0",
+0.0
+],
+[
+"C4|13|-1|-2|LOCAL_INTERCONNECT|31|x2y2@1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|23|3|0|R4|27|x4y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+120,
+-54
+]
+],
+"uses": 6,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"LE_BUFFER|25|0|-1|C4|9|X12y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+23,
+-123
+]
+],
+"uses": 7,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"LE_BUFFER|25|3|0|R4|27|X24y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+376,
+-53
+]
+],
+"uses": 6,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|18|-1|-1|LOCAL_INTERCONNECT|23|x7y1@-1,-1",
+0.0
+],
+[
+"C4|21|0|-3|LOCAL_INTERCONNECT|0|x7y1@-1,-1",
+0.0
+],
+[
+"C4|7|-1|-3|LOCAL_INTERCONNECT|35|x7y1@-1,-1",
+0.0
+]
+]
+},
+"LE_BUFFER|25|3|0|R4|30|X33y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+108,
+-53
+],
+[
+110,
+-53
+]
+],
+"uses": 15,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|18|3|-2|R4|20|X33y2@0,0",
+0.0
+],
+[
+"R4|23|3|0|R4|25|X33y1@0,-1",
+0.0
+],
+[
+"R4|24|-1|4|C4|17|x0y2@-1,0",
+0.0
+]
+]
+},
+"R4|2|-1|0|LOCAL_INTERCONNECT|31|X40y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-9
+]
+],
+"uses": 5,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|-1|-2|LOCAL_INTERCONNECT|24|X40y3@0,0",
+0.0
+],
+[
+"C4|14|0|-2|LOCAL_INTERCONNECT|10|X39y3@-1,0",
+0.0
+],
+[
+"C4|15|-1|-3|LOCAL_INTERCONNECT|15|X39y3@-1,0",
+0.0
+]
+]
+},
+"R4|2|-1|0|LOCAL_INTERCONNECT|31|x0y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-10
+],
+[
+-13,
+-9
+]
+],
+"uses": 11,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|0|-3|LOCAL_INTERCONNECT|12|X17y2@1,-1",
+0.0
+],
+[
+"C4|13|-1|-3|LOCAL_INTERCONNECT|29|X17y2@1,-1",
+0.0
+],
+[
+"C4|18|-1|-2|LOCAL_INTERCONNECT|15|X17y2@1,-1",
+0.0
+]
+]
+},
+"R4|3|-4|0|R4|16|X26y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-11
+]
+],
+"uses": 28,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|-1|LOCAL_INTERCONNECT|20|X26y0@0,-1",
+0.0
+],
+[
+"C4|19|-1|-1|LOCAL_INTERCONNECT|35|X26y0@0,-1",
+0.0
+],
+[
+"C4|5|0|-3|LOCAL_INTERCONNECT|6|X26y0@0,-1",
+0.0
+]
+]
+},
+"R4|3|-3|0|LOCAL_INTERCONNECT|31|X12y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-9
+]
+],
+"uses": 14,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|4|0|-3|C4|4|x3y2@-1,-1",
+0.0
+],
+[
+"LE_BUFFER|17|3|0|R4|27|x3y2+spine@-1,-1",
+0.0
+],
+[
+"LE_BUFFER|19|0|-1|C4|7|x3y3@-1,0",
+0.0
+]
+]
+},
+"R4|4|-3|0|LOCAL_INTERCONNECT|32|X24y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-1,
+-39
+]
+],
+"uses": 27,
+"with the cell": 4,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|9|-2|0|LOCAL_INTERCONNECT|9|x3y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-39
+],
+[
+14,
+-39
+],
+[
+15,
+-39
+]
+],
+"uses": 11,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|9|-1|0|LOCAL_INTERCONNECT|35|X26y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-51
+]
+],
+"uses": 8,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|3|-2|R4|29|x3y3+spine@1,0",
+0.0
+],
+[
+"C4|21|0|0|LOCAL_INTERCONNECT|12|X26y3@0,0",
+0.0
+],
+[
+"C4|21|0|3|C4|21|X26y0@0,1",
+0.0
+]
+]
+},
+"R4|11|-4|0|LOCAL_INTERCONNECT|25|x6y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-50
+]
+],
+"uses": 52,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|0|R4|8|x5y0@-1,0",
+0.0
+],
+[
+"C4|18|-1|-2|LOCAL_INTERCONNECT|17|x6y0@0,0",
+0.0
+],
+[
+"C4|5|-1|-2|LOCAL_INTERCONNECT|33|x5y1@-1,1",
+0.0
+]
+]
+},
+"R4|12|-4|0|LOCAL_INTERCONNECT|26|X24y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-53
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|12|0|-1|LOCAL_INTERCONNECT|0|X24y2@0,0",
+0.0
+],
+[
+"C4|14|0|3|C4|14|x7y1@-1,-1",
+0.0
+],
+[
+"C4|23|-1|-1|LOCAL_INTERCONNECT|29|X24y2@0,0",
+0.0
+]
+]
+},
+"R4|12|-2|-1|C4|9|X26y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+-123
+],
+[
+21,
+-123
+],
+[
+22,
+-123
+]
+],
+"uses": 8,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|12|-2|-1|C4|9|x3y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+-123
+],
+[
+22,
+-123
+]
+],
+"uses": 16,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|-1|0|LOCAL_INTERCONNECT|21|x3y3@0,0",
+0.0
+],
+[
+"C4|18|0|0|LOCAL_INTERCONNECT|9|x3y3@0,0",
+0.0
+],
+[
+"C4|20|-1|-3|LOCAL_INTERCONNECT|28|x3y3@0,0",
+0.0
+]
+]
+},
+"R4|12|-1|-1|C4|9|x1y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+20,
+-124
+],
+[
+21,
+-124
+]
+],
+"uses": 8,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|15|-1|0|LOCAL_INTERCONNECT|19|x1y0@0,1",
+0.0
+],
+[
+"C4|16|0|0|LOCAL_INTERCONNECT|5|x1y0@0,1",
+0.0
+],
+[
+"LE_BUFFER|12|0|4|C4|16|x2y0@1,1",
+0.0
+]
+]
+},
+"R4|16|-4|0|R4|4|x4y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-9
+]
+],
+"uses": 26,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|16|-3|0|LOCAL_INTERCONNECT|3|X19y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+1,
+-24
+],
+[
+2,
+-23
+],
+[
+3,
+-23
+],
+[
+4,
+-23
+],
+[
+5,
+-23
+],
+[
+6,
+-24
+],
+[
+7,
+-24
+]
+],
+"uses": 8,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|16|-3|0|LOCAL_INTERCONNECT|31|x5y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-13,
+-9
+]
+],
+"uses": 7,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|0|4|C4|13|x6y0@1,1",
+0.0
+],
+[
+"C4|14|0|-2|LOCAL_INTERCONNECT|12|x5y0@0,1",
+0.0
+],
+[
+"C4|1|0|-2|LOCAL_INTERCONNECT|1|x5y3@0,0",
+0.0
+]
+]
+},
+"R4|17|3|0|R4|20|x5y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+118,
+2
+],
+[
+120,
+3
+]
+],
+"uses": 17,
+"with the cell": 3,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|17|4|0|R4|17|x4y2+spine": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+123,
+2
+]
+],
+"uses": 36,
+"with the cell": 3,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|17|4|0|R4|20|X33y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+110,
+2
+]
+],
+"uses": 18,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|0|0|LOCAL_INTERCONNECT|1|x0y1@-1,-1",
+0.0
+],
+[
+"C4|13|0|4|C4|13|x0y1@-1,-1",
+0.0
+],
+[
+"C4|1|0|-4|C4|1|x0y3@-1,1",
+0.0
+]
+]
+},
+"R4|20|-1|0|LOCAL_INTERCONNECT|3|X26y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+14,
+-12
+]
+],
+"uses": 7,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|2|3|0|R4|28|x3y1+spine@1,0",
+0.0
+],
+[
+"R4|1|-3|0|LOCAL_INTERCONNECT|17|X26y1@0,0",
+0.0
+]
+]
+},
+"R4|23|-1|0|LOCAL_INTERCONNECT|32|x5y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-1,
+-8
+]
+],
+"uses": 13,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|0|-2|LOCAL_INTERCONNECT|13|x5y1@0,1",
+0.0
+],
+[
+"C4|10|0|-3|C4|10|x4y1@-1,1",
+0.0
+],
+[
+"C4|10|0|-4|C4|10|x5y3@0,-1",
+0.0
+]
+]
+},
+"R4|25|0|4|C4|18|X26y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+241
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|0|0|-4|C4|0|x3y3@1,0",
+0.0
+],
+[
+"C4|10|-1|-2|LOCAL_INTERCONNECT|37|X26y2@0,-1",
+0.0
+],
+[
+"C4|12|0|3|C4|12|X26y0@0,1",
+0.0
+]
+]
+},
+"R4|25|0|4|C4|18|x0y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+241
+]
+],
+"uses": 17,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|0|-1|LOCAL_INTERCONNECT|3|x1y2@1,-1",
+0.0
+],
+[
+"LE_BUFFER|15|0|0|R4|5|x1y2@1,-1",
+0.0
+],
+[
+"LE_BUFFER|23|0|4|C4|20|x1y3@1,0",
+0.0
+]
+]
+},
+"R4|25|0|4|C4|18|x7y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+21,
+241
+]
+],
+"uses": 51,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|25|1|-1|C4|6|x7y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+22,
+-108
+]
+],
+"uses": 13,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|12|0|0|LOCAL_INTERCONNECT|0|x0y0@1,0",
+0.0
+],
+[
+"C4|12|0|4|C4|12|x0y0@1,0",
+0.0
+],
+[
+"C4|13|-1|-2|LOCAL_INTERCONNECT|23|x0y0@1,0",
+0.0
+]
+]
+},
+"R4|26|-1|4|C4|18|x7y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+241
+]
+],
+"uses": 12,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|0|-3|LOCAL_INTERCONNECT|8|x0y0@1,1",
+0.0
+],
+[
+"C4|16|-1|-1|LOCAL_INTERCONNECT|32|x0y0@1,1",
+0.0
+],
+[
+"LE_BUFFER|25|0|4|C4|21|x7y3@0,0",
+0.0
+]
+]
+},
+"R4|26|0|0|LOCAL_INTERCONNECT|9|X17y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-39
+],
+[
+15,
+-39
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|0|-3|LOCAL_INTERCONNECT|9|X17y0@0,1",
+0.0
+],
+[
+"C4|19|0|4|C4|19|x0y0@-1,1",
+0.0
+],
+[
+"C4|21|-1|0|LOCAL_INTERCONNECT|36|x0y3@-1,0",
+0.0
+]
+]
+},
+"R4|26|0|0|LOCAL_INTERCONNECT|9|x6y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+13,
+-39
+]
+],
+"uses": 5,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|0|4|C4|13|x7y0@1,1",
+0.0
+],
+[
+"C4|15|-1|0|R4|5|x7y2@1,-1",
+0.0
+],
+[
+"C4|15|0|-1|LOCAL_INTERCONNECT|4|x6y3@0,0",
+0.0
+]
+]
+},
+"R4|26|0|4|C4|18|x0y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+241
+],
+[
+21,
+241
+]
+],
+"uses": 11,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|18|0|-3|LOCAL_INTERCONNECT|2|x0y3@0,0",
+0.0
+],
+[
+"C4|20|0|4|C4|20|x0y2@0,-1",
+0.0
+],
+[
+"C4|21|0|3|C4|21|X17y3@1,0",
+0.0
+]
+]
+},
+"R4|26|0|4|C4|18|x1y3": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+19,
+241
+]
+],
+"uses": 9,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|10|-1|0|LOCAL_INTERCONNECT|32|x1y0@0,1",
+0.0
+],
+[
+"C4|14|-1|-2|LOCAL_INTERCONNECT|37|x1y0@0,1",
+0.0
+],
+[
+"C4|17|-1|-1|LOCAL_INTERCONNECT|33|x2y2@1,-1",
+0.0
+]
+]
+},
+"R4|28|-1|0|LOCAL_INTERCONNECT|25|x7y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-50
+]
+],
+"uses": 13,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|13|3|-2|R4|24|x7y0@0,0",
+0.0
+],
+[
+"C4|17|-1|-1|LOCAL_INTERCONNECT|33|x7y0@0,0",
+0.0
+],
+[
+"C4|17|0|-1|LOCAL_INTERCONNECT|7|x6y0@-1,0",
+0.0
+]
+]
+},
+"R4|28|0|0|LOCAL_INTERCONNECT|25|X24y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-50
+]
+],
+"uses": 28,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|4|-1|0|LOCAL_INTERCONNECT|32|X24y3@0,-1",
+0.0
+],
+[
+"C4|53|0|-2|LOCAL_INTERCONNECT|13|x7y3@-1,-1",
+0.0
+],
+[
+"C4|7|0|0|LOCAL_INTERCONNECT|14|X24y1@0,1",
+0.0
+]
+]
+},
+"R4|28|0|0|LOCAL_INTERCONNECT|25|X26y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-50
+]
+],
+"uses": 9,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|16|-1|-1|LOCAL_INTERCONNECT|20|X26y0@0,0",
+0.0
+],
+[
+"C4|19|0|0|LOCAL_INTERCONNECT|10|X26y0@0,0",
+0.0
+],
+[
+"C4|1|0|-3|C4|1|X26y1@0,1",
+0.0
+]
+]
+},
+"R4|28|0|0|LOCAL_INTERCONNECT|36|X12y0": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-15,
+-51
+]
+],
+"uses": 4,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|0|-1|LOCAL_INTERCONNECT|3|X12y0@0,0",
+0.0
+],
+[
+"C4|18|-1|-2|LOCAL_INTERCONNECT|31|X12y0@0,0",
+0.0
+],
+[
+"C4|19|-1|-1|LOCAL_INTERCONNECT|24|X12y0@0,0",
+0.0
+]
+]
+},
+"R4|29|-2|0|LOCAL_INTERCONNECT|26|x6y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-19,
+-53
+],
+[
+-17,
+-53
+]
+],
+"uses": 10,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|18|0|-2|LOCAL_INTERCONNECT|0|x6y2@0,0",
+0.0
+]
+]
+},
+"R4|29|-2|0|LOCAL_INTERCONNECT|26|x6y2+spine": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-53
+]
+],
+"uses": 7,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|18|-1|-1|LOCAL_INTERCONNECT|22|x6y2+spine@0,0",
+0.0
+],
+[
+"C4|18|0|-1|LOCAL_INTERCONNECT|9|X29y2@-1,0",
+0.0
+],
+[
+"C4|21|-1|-1|LOCAL_INTERCONNECT|27|x6y2+spine@0,0",
+0.0
+]
+]
+},
+"R4|29|0|0|LOCAL_INTERCONNECT|26|X12y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-19,
+-53
+],
+[
+-18,
+-53
+]
+],
+"uses": 8,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|14|-1|0|LOCAL_INTERCONNECT|31|X12y2@0,0",
+0.0
+],
+[
+"C4|19|-1|0|LOCAL_INTERCONNECT|35|X12y2@0,0",
+0.0
+],
+[
+"C4|22|3|0|R4|29|X12y2+spine@0,0",
+0.0
+]
+]
+},
+"R4|29|0|0|LOCAL_INTERCONNECT|26|X14y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-53
+]
+],
+"uses": 38,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"LE_BUFFER|10|0|4|C4|15|X14y3@0,1",
+0.0
+],
+[
+"R4|18|3|0|R4|19|X14y2@0,0",
+0.0
+],
+[
+"R4|19|0|0|LOCAL_INTERCONNECT|30|X14y2@0,0",
+0.0
+]
+]
+},
+"R4|29|0|0|LOCAL_INTERCONNECT|26|x5y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-18,
+-53
+],
+[
+-17,
+-53
+]
+],
+"uses": 10,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|12|-1|-1|LOCAL_INTERCONNECT|16|x5y2@0,0",
+0.0
+],
+[
+"C4|12|0|3|C4|12|x4y1@-1,-1",
+0.0
+],
+[
+"C4|7|0|-2|LOCAL_INTERCONNECT|10|x5y2@0,0",
+0.0
+]
+]
+},
+"R4|29|0|0|LOCAL_INTERCONNECT|26|x6y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-19,
+-53
+]
+],
+"uses": 6,
+"with the cell": 1,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|22|3|-2|R4|29|x6y2@0,0",
+0.0
+],
+[
+"C4|22|3|-3|R4|28|x6y3@0,1",
+0.0
+],
+[
+"C4|23|3|-2|R4|21|x7y2@1,0",
+0.0
+]
+]
+},
+"R4|29|0|0|LOCAL_INTERCONNECT|37|x7y1": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-1,
+-24
+]
+],
+"uses": 19,
+"with the cell": 4,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|29|4|0|R4|30|X17y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+109,
+-53
+],
+[
+110,
+-53
+]
+],
+"uses": 10,
+"with the cell": 2,
+"owned by another routed hop": 0,
+"context (present in every use with the cell; share of uses without it)": []
+},
+"R4|33|0|0|LOCAL_INTERCONNECT|36|x3y2": {
+"on hold": false,
+"missing cell in zero_own_bits": false,
+"missing": [
+[
+-17,
+-51
+]
+],
+"uses": 17,
+"with the cell": 1,
+"owned by another routed hop": 1,
+"context (present in every use with the cell; share of uses without it)": [
+[
+"C4|1|0|-4|C4|1|x2y3@-1,1",
+0.0
+],
+[
+"C4|4|-1|-1|LOCAL_INTERCONNECT|16|x2y2@-1,0",
+0.0
+],
+[
+"C4|9|3|-2|R4|33|x3y2+spine@0,0",
+0.0
+]
+]
+}
+}
+}
