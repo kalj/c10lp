@@ -3087,3 +3087,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (the hole / edges), 28 (key not solved). Accepted: 7,418 keys (out/measured_classsolve_accepted.json), the only
   solved codes certify may use (with C10LP_GOALD=1). Examples byte-identical. (The earlier make regress had overwritten
   the strict example files with standard-mode builds; rebuilt.)
+- 2026-12-11 18:00 **Worker r3-076 (clean fuzzing, the review fixes in): 2,300 builds, 212,634 / 230,000 forced nets honoured, 0 errors, 0 back-annotation failures** (the D7 risk didn't occur in practice; the pre-fix builds stay set aside). Its solve over the fuzz builds alone: 43,476 keys, before the acceptance test existed; r3-077 runs the test there (the bitstreams stay on the worker).
