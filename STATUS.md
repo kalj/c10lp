@@ -43,10 +43,10 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** the external review's fixes (PR #1): T1 / T2 / T3 / T5 and D3-D7 done; documents (V4, S1) now; next
-  T4 (decoder: cleared bits, periphery, clock bundles), T6 (gate), then goal D's new acceptance test (held-out
-  reassembly, replay of known errors). Fuzzing (specimen collection only; solved codes off unless C10LP_GOALD=1): here
-  390 builds, worker r3-075 2,000 builds.
+- **Running now:** goal D. Solved class codes pass an acceptance test (mapping/holdout.py: builds held out by position,
+  Quartus's corrections replayed) and must agree between the two machines' independent specimen sets: 36,402 keys
+  accepted, chip-wide verified coverage 67.4% (with C10LP_GOALD=1). The external review (PR #1): T1-T6, V4, V5, D3-D7, S1,
+  S2 done; open: V8, C1-C10, P1 / P3-P6, D8's rule.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
@@ -60,7 +60,7 @@ Done when all of these hold with frozen tables:
 | # | Criterion | Today |
 |---|---|---|
 | D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
-| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the LAB routing switches of today's standard database, chip-wide | verified: the measured area (42 of 963 LABs) |
+| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the LAB routing switches of today's standard database, chip-wide (to be reworded: counted against switches Quartus hasn't refuted; the user approved, the rule for "refuted" pending) | **67.4%** verified chip-wide with the accepted solved codes (C10LP_GOALD=1; 35.6% without); acceptance: held-out builds by position, known-error replay, two machines' tables agreeing |
 | D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | strict mode limited to the area, up to ~37 registers |
 | D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | 0 in 830 since the last rule fix, in the area (`docs/VALIDATION.md`) |
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |

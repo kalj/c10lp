@@ -3097,3 +3097,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   34,934 (was 839 / 34,436); disagreements 111 -> 15 of 6,101 shared keys (dropped). **Merged accepted table: 36,402
   keys** (out/measured_classsolve_accepted.json; used only with C10LP_GOALD=1, and there only where also equal to the
   model). Review P2: switchmodel.Model.clear_cache() after each tile in strictgap.graph (same graph hash on the area).
+- 2026-12-11 19:30 **Chip-wide verified coverage with the accepted solved codes (C10LP_GOALD=1): 67.4%** (479,324 of 711,513
+  LAB routing switches; 35.6% this morning). 2.7% unverified but used in the corpus, 29.9% never used at their position
+  (fuzzing's target). The whole-die walk peaked at 964 MB with the per-tile cache clearing (review P2; the fuzzer's
+  planner held ~19 GB before).
