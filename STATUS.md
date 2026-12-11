@@ -48,9 +48,13 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   held out by position, split into a selection half where keys need >= 3 uses at >= 2 positions and an untouched
   evaluation half (the worker's untouched; the coordinator's was used to find the spine class); Quartus's
   corrections replayed, also blind) and agree between the two machines' independent specimen
-  sets (mapping/mergesolved.py). Now: 11,383 keys accepted (538 by both machines); chip-wide **36.2% verified with two
-  tests, 9.8% more provisional** (C10LP_GOALD=1); residual error of accepted keys 0.38% on the worker's untouched evaluation half (95% upper bound
-  ~0.5%; 0.18% here, a half used to find the spine class), nearly all a missing second cell. Worker r3-082: 4,000 more fuzz builds (more held-out material).
+  sets (mapping/mergesolved.py), and none may be contradicted on Quartus's own bitstreams (mapping/wwcheck.py: every set
+  cell around the switch's mux explained by the strict decoder). Now: 25,851 keys accepted (805 by both machines, 18
+  rejected by the whole-window check); chip-wide **36.5% verified with two tests, 21.3% more provisional**
+  (C10LP_GOALD=1). Error of accepted codes: per use 0.113% on the worker's untouched evaluation half (a design with 200
+  solved hops meets one with ~20%), 0.086% per use in the whole-window check on 10,000 corpus builds; nearly all one
+  extra Quartus cell, set in a minority of a key's uses and owned by no other solved routed hop (under study). Worker
+  r3-084: 6,000 more fuzz builds.
   The external review (PR #1): T1-T6, V4, V5, D3-D7, S1, S2 done; open: V8, C1-C10, P1 / P3-P6, the whole-window check.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
@@ -65,7 +69,7 @@ Done when all of these hold with frozen tables:
 | # | Criterion | Today |
 |---|---|---|
 | D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
-| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the LAB routing switches of today's standard database, chip-wide (to be reworded: counted against switches Quartus hasn't refuted; the user approved, the rule for "refuted" pending) | under the reworked acceptance rule (selection / evaluation halves, >= 3 held-out uses at >= 2 positions, two machines' codes agreeing): verified chip-wide **36.2% with two tests** (35.6% measured / rules, 0.6% solved codes both machines accepted) plus **9.8% provisional** (solved, one machine); 54.0% unverified. Residual error of accepted keys on the worker's untouched evaluation half: 36 of 9,372 (0.38%, 95% upper bound ~0.5%; here 2 of 1,091, a half used to find the spine class), nearly all a missing second cell. (The old rule's 42.0% / 25.4% counted keys the new test doesn't support.) |
+| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the LAB routing switches of today's standard database, chip-wide (to be reworded: counted against switches Quartus hasn't refuted; the user approved, the rule for "refuted" pending) | under the reworked acceptance rule (selection / evaluation halves, >= 3 held-out uses at >= 2 positions, two machines' codes agreeing): verified chip-wide **36.5% with two tests** (35.6% measured / rules, 0.9% solved codes both machines accepted) plus **21.3% provisional** (solved, one machine); 42.2% unverified. Error of accepted keys on the worker's untouched evaluation half: 134 of 24,011 keys (0.56%), 0.113% per use; whole-window check on Quartus corpus builds 0.086% per use, nearly all a missing second cell. (The old rule's 42.0% / 25.4% counted keys the new test doesn't support.) |
 | D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | strict mode limited to the area, up to ~37 registers |
 | D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | 0 in 830 since the last rule fix, in the area (`docs/VALIDATION.md`) |
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |
