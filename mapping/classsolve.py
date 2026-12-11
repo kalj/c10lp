@@ -190,26 +190,37 @@ def translate(h, v_from, v_to):
     return tuple(out)
 
 
+_LECFG = {}
+
+
 def le_config(k, v) -> frozenset:
-    """A driver from an LE buffer: the source LE's output-select cells (flow/asm.py Asm.output_select: the second path at
-    frame +8, the direct line at +9), which the assembler writes as LE configuration, not as the switch: relative to v's
-    anchor, to be left out of the code."""
+    """A driver from an LE buffer: the source LE's own configuration cells, which are set whenever it drives anything
+    and so can never be separated from the switch by specimens (the cross-machine comparison of 2026-12-11: 95 of 111
+    disagreeing keys were drivers with an extra cell at the source LE).  Taken from the decoder's rule bundles for that
+    LE (flow/sdecode.py rule_bundles: output selects, second-path selects, used / feedback, pair select) and its LUT
+    cells, as the assembler writes them; relative to v's anchor, left out of the code (X-Ray subtracts known bits)."""
     if k[0] != "LE_BUFFER":
         return frozenset()
     import lutpos
+    import sdecode as SD
     pv = parse(v)
     ux, uy, b = pv[1] + k[2], pv[2] + k[3], k[1]
     n = b - b % 2
+    if (ux, uy) not in _LECFG:
+        try:
+            _LECFG[(ux, uy)] = SD.rule_bundles({(ux, uy)})
+        except Exception:                                # noqa: BLE001
+            _LECFG[(ux, uy)] = {}
+    cells = set()
+    for key, cs in _LECFG[(ux, uy)].items():
+        if key[0] in ("osel", "osel2", "used", "feedback", "pair") and key[1:4] == (ux, uy, n):
+            cells |= set(cs)
     try:
-        f0, lo, bit = lutpos.le_base(lutpos._predict_phys(ux, uy, n))
+        cells |= {tuple(c) for c in lutpos._predict_phys(ux, uy, n)}
     except (ValueError, KeyError):
-        return frozenset()
+        pass
     fa, la = _IX["anc"][(pv[1], pv[2])]
-    out = set()
-    for df in (8, 9):
-        for db in (0, 1):
-            out.add((f0 + df - fa) * ROW + (lo + db + lutpos.PLANE_START[bit] - la) + ROW // 2)
-    return frozenset(out)
+    return frozenset((f - fa) * ROW + (i + lutpos.PLANE_START[p_] - la) + ROW // 2 for f, i, p_ in cells)
 
 
 def local(code) -> bool:
