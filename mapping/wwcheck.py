@@ -93,7 +93,15 @@ def _chunk(rps):
                 res.append((name, ks, "not in the decoder's tables", None))
                 continue
             if (u, v) not in chosen:
-                res.append((name, ks, "not decoded (code not all set, or ambiguous)", None))
+                # code not all set on a hop Quartus routed: the code is contradicted (a failure, review); a set code
+                # the decoder couldn't choose between equals: ambiguous, its own category
+                lack = [(f, i + lutpos.PLANE_START[p]) for f, i, p in dec.sw[(u, v)] if (f, i, p) not in setc]
+                if lack:
+                    pv = CS.parse(v)
+                    f0, l0 = anc[(pv[1], pv[2])]
+                    res.append((name, ks, "fail", sorted(("code cell not set", f - f0, r - l0) for f, r in lack)))
+                else:
+                    res.append((name, ks, "not decoded (ambiguous)", None))
                 continue
             if not box:
                 res.append((name, ks, "pass", None))

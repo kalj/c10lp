@@ -19,7 +19,10 @@ def main() -> int:
     args = sys.argv[1:]
     while "--reject" in args:                            # a mapping/wwcheck.py report: keys contradicted on Quartus's
         i = args.index("--reject")                       # own bitstreams are out (contradicted nowhere)
-        reject |= json.load(open(os.path.join(HERE, args[i + 1])))["fails"]
+        r_ = json.load(open(os.path.join(HERE, args[i + 1])))
+        # a wwcheck report ("fails") or a holdout report ("eval_failures": once the rate is taken, a key seen failing on
+        # Quartus-routed data leaves the table; the quoted rate, measured before removal, is conservative for the rest)
+        reject |= r_.get("fails", {}) | r_.get("eval_failures", {})
         del args[i:i + 2]
     for a in args:
         name, f = a.split("=", 1)
@@ -42,7 +45,7 @@ def main() -> int:
     json.dump(merged, open(os.path.join(HERE, "out", "measured_classsolve_accepted.json"), "w"), separators=(",", ":"))
     two = sum(1 for e in merged.values() if len(e["accepted_by"]) >= 2)
     print(f"merged {len(merged)} keys: {two} accepted by two or more machines, {len(merged) - two} by one (provisional); "
-          f"{dropped} dropped (the machines' codes differ), {rejected} rejected (the whole-window check)")
+          f"{dropped} dropped (the machines' codes differ), {rejected} rejected (failed the whole-window check or an evaluation half)")
     return 0
 
 
