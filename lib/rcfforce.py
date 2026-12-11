@@ -49,6 +49,18 @@ def run(work: str, *args, tool="quartus_cdb"):
     return r.returncode, r.stdout + r.stderr
 
 
+def back_annotate(work: str):
+    """Quartus's routing back-annotation into fuzz.rcf.  The RCF we wrote (the forced routes) is moved aside first, so a
+    failed back-annotation can't be read back as Quartus's routing (external review 2026-12-11, D7: every forced net
+    then looked honoured); a failure raises."""
+    p = os.path.join(work, "fuzz.rcf")
+    if os.path.exists(p):
+        os.replace(p, p + ".written")
+    rc, out = run(work, "--back_annotate=routing")
+    if rc or not os.path.exists(p):
+        raise RuntimeError(f"back-annotation failed (exit {rc}): {out[-300:]}")
+
+
 def nets(rcf: str) -> dict[str, list[str]]:
     """signal name -> [resource, ...] (one path per signal; multi-fanout signals keep the first branch)."""
     out = {}
@@ -127,7 +139,7 @@ class Project:
             if rc:
                 return False, None, "asm failed"
             data = self.rbf()
-            run(self.work, "--back_annotate=routing")
+            back_annotate(self.work)
             got = nets(open(os.path.join(self.work, "fuzz.rcf")).read()).get(signal, [])
             want = [rcf_name(x) for x in new]
             ok = any(got[i:i + len(want)] == want for i in range(len(got)))
@@ -157,7 +169,7 @@ class Project:
             if run(self.work, tool="quartus_asm")[0]:
                 return False, None, "asm failed"
             data = self.rbf()
-            run(self.work, "--back_annotate=routing")
+            back_annotate(self.work)
             got = branches(open(os.path.join(self.work, "fuzz.rcf")).read()).get(signal, [])
             ok = any(expect in path for path, _d in got)
             where = lines[int(errs[0]) - 1].strip() if errs and int(errs[0]) <= len(lines) else "?"
@@ -200,7 +212,7 @@ class Project:
             data = None
             if want_rbf and not run(self.work, tool="quartus_asm")[0]:
                 data = self.rbf()
-            run(self.work, "--back_annotate=routing")
+            back_annotate(self.work)
             ba = open(os.path.join(self.work, "fuzz.rcf")).read()
             got = nets(ba)
             self.last_routes = branches(ba)              # every branch as Quartus routed it (mapping/rcffuzz.py)
@@ -240,7 +252,7 @@ class Project:
             if run(self.work, tool="quartus_asm")[0]:
                 return False, None, "asm failed"
             data = self.rbf()
-            run(self.work, "--back_annotate=routing")
+            back_annotate(self.work)
             got = branches(open(os.path.join(self.work, "fuzz.rcf")).read()).get(signal, [])
             ok = any(new in path for path, _d in got) and not any(old in path for path, _d in got)
             return ok and not errs, data, ("rcf error" if errs else "honoured" if ok else "rerouted")

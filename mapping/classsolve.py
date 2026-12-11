@@ -5,13 +5,14 @@ way X-Ray and Prjtrellis pool over a tile type (the user's decision, 2026-12-11;
 
 A switch u -> v is keyed relative to its target wire v: (u's kind, index and offset from v; v's kind and index; the
 position class of the LAB at v's coordinates).  Its specimens are every corpus build that routes the switch at any
-position of that class.  Its code, relative to that LAB's anchor (frame, row), is the set of cells set in every
-positive and in no negative: a negative is a build in which v receives nothing (v's own mux is then all zero), at a
-positive's position; builds that route a frequent companion switch of the positives but not v are added as negatives
-(X-Ray's segmatch needs the same: otherwise a companion's cells pass as this switch's), and a companion never seen
-without v makes the key inseparable.  The positives are split in two halves whose codes must agree; the code must be
-non-empty and lie within one LAB's area.  Accepted codes go to out/measured_classsolve.json; certify.Strict reads them
-(after the validation against the directly measured tables).
+position of that class (at least 6 builds at at least 3 positions).  Its code, relative to that LAB's anchor (frame,
+row), is the set of cells set in every sampled positive, minus the background: cells set in at least 20% of the
+random negatives (builds where v receives nothing, at the positives' positions), and each frequent companion's cells
+(set in at least half of the builds that route that companion but not v); a companion never seen without v makes the
+key inseparable.  The search window is centred where the switch model locates the mux.  The positives are split in
+two halves whose codes must agree; the code must be non-empty, lie within one LAB's area and be set at every corpus
+use of the key.  Seeds are stable.  Codes go to out/measured_classsolve.json; certify.Strict uses them only with
+C10LP_GOALD=1, until goal D's acceptance test (held-out reassembly, replay of known errors) is in place.
 
   classsolve.py index [--jobs J]          corpus index (local cache, out/corpus_index.pkl): hops and set cells per build
   classsolve.py solve [--jobs J] [--min-pos N] [--keys FILE]   -> out/measured_classsolve.json
@@ -207,12 +208,15 @@ def local(code) -> bool:
 
 
 def solve_key(k, minpos=6, maxpos=40, nneg=200):
-    rnd = random.Random(hash(k) & 0xffff)
+    import zlib
+    rnd = random.Random(zlib.crc32(repr(k).encode()))  # stable across processes (review D5: hash() is salted)
     inst = _IX["keyed"][k]
     if len(inst) < minpos:
         return k, None, "fewer than %d specimens" % minpos
     pos = rnd.sample(inst, min(maxpos, len(inst)))
     positions = {v for _b, v in pos}
+    if len({v for _b, v in inst}) < 3:
+        return k, None, "fewer than 3 positions"           # as goal C required (review D4)
     win = model_window(k, pos[0][1])
     if win is None:
         return k, None, "no model location"
@@ -236,6 +240,7 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
                 ph = parse(h[1]); pv = parse(v)
                 if abs(ph[1] - pv[1]) <= 6 and abs(ph[2] - pv[2]) <= 6:
                     cooc[(translate(h, v, "R4_X50_Y50_N0_I0"))] += 1          # relative form
+    comp_neg = []                                        # per companion: its own negatives (review D3)
     for hrel, n in cooc.most_common():
         if n < 0.3 * len(pos):
             break
@@ -248,11 +253,17 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
                 return k, None, "a companion never seen without it"
             continue
         neg += alt
+        comp_neg.append(alt)
     # background: cells set in at least 20% of the negatives (always-set cells, a companion's cells); a cell set only
     # occasionally in a negative may be this mux's own, shared with a neighbouring wire's mux and set when that one is
     # used (the measured driver codes have such cells: segmatch's "in no negative" dropped them)
     cnt = collections.Counter(c for b, v in neg for c in rel_window(b, v, win))
     bg = frozenset(c for c, n in cnt.items() if n >= 0.2 * len(neg)) if neg else frozenset()
+    # and each companion's cells: set in at least half of that companion's own negatives (the review's D3: pooled with
+    # the random negatives, a companion's 50 of 300 fell under the 20% threshold and its cells stayed in the code)
+    for cn in comp_neg:
+        cc = collections.Counter(c for b, v in cn for c in rel_window(b, v, win))
+        bg |= frozenset(c for c, n in cc.items() if n >= 0.5 * len(cn))
     halves = [pos[0::2], pos[1::2]]
     codes = [frozenset.intersection(*(rel_window(b, v, win) for b, v in h)) - bg for h in halves]
     if codes[0] != codes[1]:
@@ -261,6 +272,10 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
         return k, None, "empty code"
     if not local(codes[0]):
         return k, None, "cells not within one LAB area"
+    # contradicted nowhere (review D6): the code's cells are set at every corpus use of the key, not only the sample
+    for b, v in inst[:400]:
+        if not codes[0] <= rel_window(b, v, win):
+            return k, None, "contradicted by a corpus use"
     code = codes[0] - le_config(k, pos[0][1])
     if not code:
         return k, None, "empty code"

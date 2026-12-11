@@ -35,7 +35,8 @@ class Planner:
     def __init__(self):
         import strictgap as SG
         self.SG = SG
-        self.g = SG.graph({(x, y) for x in range(0, 34) for y in range(0, 27)})     # u -> [(v, 0 accepted / 1 not)]
+        # every LAB of the die (the review's D7: X0-33 / Y0-26 left out X35, X39, X40, Y27, Y28, classes of their own)
+        self.g = SG.graph(set(SG.labs))                   # u -> [(v, 0 accepted / 1 not)]
         self.rg = collections.defaultdict(list)
         for u, vs in self.g.items():
             for v, c in vs:
@@ -53,22 +54,30 @@ class Planner:
             if k:
                 self.bykey[k].append((u, v))
 
-    def _bfs(self, start, adj, goal, used, depth=3):
-        """Shortest (accepted hops first) path from start to a node satisfying goal, at most depth hops, avoiding used."""
+    def _bfs(self, start, adj, goal, used, depth=3, rnd=None):
+        """Shortest (accepted hops first) path from start to a node satisfying goal, at most depth hops, avoiding used;
+        ties broken at random (rnd), so one key's specimens don't all share the same neighbouring hops (review D7: the
+        deterministic search made correlated specimens, the companion confound of D3)."""
         best = {start: (0, [start])}
         frontier = [start]
         found = None
         for _d in range(depth):
             nxt = []
+            if rnd:
+                rnd.shuffle(frontier)
             for n in frontier:
                 cost, path = best[n]
-                for m, c in adj.get(n, ()):
+                nb = list(adj.get(n, ()))
+                if rnd:
+                    rnd.shuffle(nb)
+                for m, c in nb:
                     if m in used or m in path:
                         continue
                     if m not in best or best[m][0] > cost + c:
                         best[m] = (cost + c, path + [m])
                         nxt.append(m)
-                        if goal(m) and (found is None or best[m][0] < best[found][0]):
+                        if goal(m) and (found is None or best[m][0] < best[found][0] or
+                                        (rnd and best[m][0] == best[found][0] and rnd.random() < 0.5)):
                             found = m
             frontier = nxt
             if found is not None:
@@ -77,14 +86,14 @@ class Planner:
 
     def net(self, u, v, used, used_le, rnd):
         S = self.SG.S
-        back = self._bfs(u, self.rg, lambda n: n.startswith("LE_BUFFER"), used)
+        back = self._bfs(u, self.rg, lambda n: n.startswith("LE_BUFFER"), used, rnd=rnd)
         if not back:
             return None
         pre = back[::-1]                                  # LE_BUFFER ... u
         if v.startswith("LOCAL_INTERCONNECT"):
             post = [v]
         else:
-            fw = self._bfs(v, self.g, lambda n: n.startswith("LOCAL_INTERCONNECT"), used | set(pre))
+            fw = self._bfs(v, self.g, lambda n: n.startswith("LOCAL_INTERCONNECT"), used | set(pre), rnd=rnd)
             if not fw:
                 return None
             post = fw
@@ -156,7 +165,9 @@ def build(plan, seed):
         return {"seed": seed, "error": f"fit: {str(e)[:160]}"}
     if not rbf:
         return {"seed": seed, "error": "no bitstream"}
-    routes = getattr(pr, "last_routes", {})
+    routes = getattr(pr, "last_routes", None)
+    if not routes:
+        return {"seed": seed, "error": "no back-annotated routes"}
     name = job.name
     os.makedirs(FUZZ, exist_ok=True)
     open(os.path.join(FUZZ, name + ".rbf"), "wb").write(rbf)

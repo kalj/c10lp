@@ -242,8 +242,14 @@ class Strict:
         self.dhere = load("measured_drv_here.json")          # drivers measured twice identically at their position
         self.cpool = load("measured_corner_pooled.json")     # corners pooled over the regular classes (cornanalyse)
         self.iop = load("measured_iopath.json")              # long-wire hops by correlation (mapping/iomatch.py)
-        # goal D: codes solved from the corpus per position class (mapping/classsolve.py, X-Ray's segmatch pooled)
-        self.csol = load("measured_classsolve.json")
+        # goal D: codes solved from the corpus per position class (mapping/classsolve.py): only with C10LP_GOALD=1
+        # until goal D's acceptance test is validated (external review 2026-12-11, T1: loaded unconditionally they
+        # changed strict mode away from the database goal C was validated on)
+        self.csol = load("measured_classsolve.json") if os.environ.get("C10LP_GOALD") == "1" else {}
+        # hops Quartus refused in a cross-check (hopfix.json "refused"): no other source may certify them (review T2:
+        # three had a correlation code that won)
+        _hf = load("hopfix.json")
+        self.refused = {h for h, e in _hf.items() if isinstance(e, dict) and e.get("refused")}
         # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
@@ -278,16 +284,19 @@ class Strict:
             cells = self.m.bits(u, v)
             tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
+        if f"{u}->{v}" in self.refused:
+            return "not: refused by Quartus in a cross-check (hopfix.json)"
+        guarded = False                                  # an r4r4 hop the rule doesn't cover: no class code either
         if t0 == "r4r4" and self._r4r4_contradicted(u, v):
             # an r4r4 key with any Quartus correction anywhere (hopfix.json: cells or a refusal) is no proven rule
             # (I11 -> I10 / I9, +4: 7 corrections each, all with a second cell the rule lacks; the rule was still
             # used elsewhere: rd17007 and rd38148, 2026-12-08)
-            pass
+            guarded = True
         elif t0 == "r4r4" and re.match(r"R4_X(11|12|13|14|28|29|30|31)_Y", v):
             # the R4 -> R4 rule isn't proven where the target starts at the clock spine or the column on either side
             # (X11-X14, X28-X31): rd5591 (2026-12-04): R4_X8_Y9_I11 -> R4_X12_Y9_I10 lacked one of Quartus's cells;
             # rd17007 (2026-12-06): R4_X27_Y18_I11 -> R4_X31_Y18_I10 lacked (1631, 232, 3), in X30's frames
-            pass
+            guarded = True
         elif t0 in RULES:
             return "rule"
         if not cells:
@@ -336,7 +345,7 @@ class Strict:
         # the switch model's cells at this position: two independent sources (Quartus's own builds pooled over the
         # class, and the structural model); where the solver erred (1,800 of 105,837 measured instances) it never
         # matched the model.  Contradictions above (a differing measurement here or for the class) come first.
-        if self.csol and pu and pv and (pv[1], pv[2]) in self.anc:
+        if self.csol and not guarded and pu and pv and (pv[1], pv[2]) in self.anc:
             e = self.csol.get(f"{pu[0]}|{pu[3]}|{pu[1] - pv[1]}|{pu[2] - pv[2]}|{pv[0]}|{pv[3]}|{MA.pclass(pv[1], pv[2])}")
             if e:
                 model = self.m.bits(u, v)

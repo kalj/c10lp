@@ -3025,3 +3025,16 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   corpus format, indexed by classsolve.py with the Quartus corpus. First build: 29 / 30 forced nets honoured; Quartus
   takes ~15 s a build (the planner's routing graph ~10 min once). rcfforce.force_batch now keeps the back-annotated
   routes (last_routes).
+- 2026-12-11 12:00 **External review (PR #1, docs/REVIEW_2026-12-11.md) taken up; first fixes.** T1 (confirmed, my
+  error this morning): the solved class codes were loaded unconditionally and let r4r4 hops the spine / contradiction
+  guards refuse through (rd17007's hop: "solved for its class"); now only with C10LP_GOALD=1, and guarded hops never
+  reach the solved branch. T2 (confirmed, from goal C): three hops Quartus refused in cross-checks were certified by
+  their correlation codes; a hopfix refusal now outranks every source. Strict database unchanged (58337dbd...), the
+  five examples byte-identical to the silicon-passed files. D7: every back-annotation in rcfforce.py moves the
+  written RCF aside first and raises on failure (a failed one read the forced routes back as Quartus's); the fuzzer
+  plans over the whole die, randomises its routes, saves nothing without routes. D3-D6 in classsolve.py: per-companion
+  background, >= 3 positions, stable seeds, every corpus use checked. Retracted: "two independent sources" and "every
+  solver error differed from the model" (true by construction, review D1 / D2). Fuzz builds made before the D7 fix
+  (r3-074, r3-075, 310 local) carry that risk; they'll face the new acceptance test (held-out reassembly, replay of
+  known errors). An out-of-memory stop here (10 Quartus fits plus a database rebuild) killed the local fuzzing at 310
+  of 700 builds.
