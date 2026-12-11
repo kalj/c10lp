@@ -154,6 +154,14 @@ def main() -> int:
                                      "where": [(n_, v_, w_, dec(cs_)) for n_, v_, w_, cs_ in where[k]]} for k in ev_f},
                "select_failures": {k: dict(v) for k, v in fail.items()}},
               open(os.path.join(OUT, os.environ.get("HOLDOUT_REPORT", "holdout_report_coordinator.json")), "w"), indent=0)
+    # per use (Kepler / external review): a key's code can be right in most contexts and incomplete in some, so the
+    # failure rate per use, and the chance that a design with N solved hops meets one, is the figure for a design
+    ev_uses = sum(etested[k] for k in ev_t)
+    ev_fail_uses = sum(len(where[k]) for k in ev_f)
+    pu_ = ev_fail_uses / max(ev_uses, 1)
+    print(f"per use (evaluation half): {ev_fail_uses} failing of {ev_uses} uses of accepted keys ({100 * pu_:.3f}%); "
+          f"chance a design with N solved hops has one: " +
+          ", ".join(f"N={n}: {100 * (1 - (1 - pu_) ** n):.1f}%" for n in (10, 50, 200)))
     print(f"residual (evaluation half): {len(ev_f)} of {len(ev_t)} accepted keys met there failed "
           f"({100 * len(ev_f) / max(len(ev_t), 1):.2f}%) {dict(collections.Counter(w for k in ev_f for w in efail[k]))}; "
           f"by uses there {dict(sorted(byuse.items()))}")
