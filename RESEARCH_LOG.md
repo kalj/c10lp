@@ -3045,3 +3045,13 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   Quartus corpus build: 35 unknown, exit 1), snetlist.py on decompile problems; examples_sha.sh / clonetest.sh
   require exit 0, the certificate and "decompile: EQUIVALENT ("; strictval.py matches "EQUIVALENT (" (not "NOT PROVEN
   EQUIVALENT"). The five examples still rebuild byte-identical to the silicon-passed files through the new checks.
+- 2026-12-11 13:40 **Review V4 / S1 / T4 wording: the evidence behind each number committed.** All 60 validation
+  result files are now in git, the 10 rechecks of "unverified" records in out/xcheck_rechecks.json, finish times in
+  out/validation_manifest.json; mapping/valsummary.py writes docs/VALIDATION.md (every batch, every false certificate
+  with its cause and fix). The committed-only count before this was 1,058 certified, 1 false (the review's V4); the full
+  record: 23 false certificates in the early rounds, all explained in the log, and **since the last rule fix
+  (2026-12-09 16:45), on the released tables: 939 designs, 830 certified, all bit-identical (820 at once, 10 on
+  recheck), 0 false** (big13_benny, which started before that fix, is listed but not counted). README / STATUS:
+  "about 1,200" and "1,344 ... 0 false" replaced by these; the decode and proof described as self-consistency with
+  the assembler's codes (the codes are tested by Quartus and on silicon); validation scope stated (one generator, one
+  area).

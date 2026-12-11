@@ -1,0 +1,102 @@
+{
+ "rd48004": {
+  "batch": "strictval_big16_benny",
+  "rechecked": "worker r3-071, 2026-12-10",
+  "honoured": [
+   162,
+   162
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd48032": {
+  "batch": "strictval_big16_benny",
+  "rechecked": "worker r3-071, 2026-12-10",
+  "honoured": [
+   169,
+   169
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd48043": {
+  "batch": "strictval_big16_benny",
+  "rechecked": "worker r3-071, 2026-12-10",
+  "honoured": [
+   162,
+   162
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd48077": {
+  "batch": "strictval_big16_benny",
+  "rechecked": "worker r3-071, 2026-12-10",
+  "honoured": [
+   170,
+   170
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd48146": {
+  "batch": "strictval_big16_benny",
+  "rechecked": "worker r3-071, 2026-12-10",
+  "honoured": [
+   171,
+   171
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd48167": {
+  "batch": "strictval_big16_benny",
+  "rechecked": "worker r3-071, 2026-12-10",
+  "honoured": [
+   166,
+   166
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd48188": {
+  "batch": "strictval_big16_benny",
+  "rechecked": "worker r3-071, 2026-12-10",
+  "honoured": [
+   156,
+   156
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd47002": {
+  "batch": "strictval_noena39",
+  "rechecked": "coordinator, 2026-12-10 13:40",
+  "honoured": [
+   187,
+   187
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd47035": {
+  "batch": "strictval_noena39",
+  "rechecked": "coordinator, 2026-12-10 13:40",
+  "honoured": [
+   170,
+   170
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd47076": {
+  "batch": "strictval_noena39",
+  "rechecked": "coordinator, 2026-12-10 13:40",
+  "honoured": [
+   172,
+   172
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ }
+}

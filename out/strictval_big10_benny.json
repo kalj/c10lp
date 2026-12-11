@@ -1,0 +1,4671 @@
+{
+"rd42002": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 13
+},
+"rd42004": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 26 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 38, 'routing': 39, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+14,
+14
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 30
+},
+"rd42011": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 130 switches decoded, 0 ambiguous destinations; cells: {'routing': 195, 'lut mask': 88, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+47,
+47
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 42
+},
+"rd42000": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 248 switches decoded, 0 ambiguous destinations; cells: {'routing': 391, 'lut mask': 157, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+82,
+82
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 53
+},
+"rd42029": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 18 switches decoded, 0 ambiguous destinations; cells: {'routing': 28, 'lut mask': 22, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+10,
+10
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 30
+},
+"rd42010": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 204 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 124, 'routing': 312, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+74,
+74
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 70
+},
+"rd42014": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 281 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 194, 'routing': 434, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+96,
+96
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 72
+},
+"rd42024": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 383 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 226, 'routing': 602, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+128,
+128
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 77
+},
+"rd42026": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 285 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 229, 'routing': 441, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+92,
+92
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 78
+},
+"rd42025": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 353 switches decoded, 0 ambiguous destinations; cells: {'routing': 542, 'lut mask': 247, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+116,
+116
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 78
+},
+"rd42017": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 331 switches decoded, 0 ambiguous destinations; cells: {'routing': 524, 'lut mask': 233, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+117,
+117
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 82
+},
+"rd42031": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 215 switches decoded, 0 ambiguous destinations; cells: {'routing': 324, 'lut mask': 136, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+70,
+70
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 56
+},
+"rd42036": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 301 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 240, 'routing': 472, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+115,
+115
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 81
+},
+"rd42040": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 248 switches decoded, 0 ambiguous destinations; cells: {'routing': 386, 'lut mask': 174, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+89,
+89
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 67
+},
+"rd42021": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 196 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 122, 'routing': 299, 'other': 23}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+70,
+70
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 318
+},
+"rd42015": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 419 switches decoded, 0 ambiguous destinations; cells: {'routing': 649, 'lut mask': 288, 'other': 22}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+134,
+134
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 387
+},
+"rd42032": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 247 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 139, 'routing': 382, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+75,
+75
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 336
+},
+"rd42044": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 6
+},
+"rd42037": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 363 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 271, 'routing': 566, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+124,
+124
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 363
+},
+"rd42043": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 249 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 179, 'routing': 389, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+78,
+78
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 55
+},
+"rd42009": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 492
+},
+"rd42041": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 299
+},
+"rd42048": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 426 switches decoded, 0 ambiguous destinations; cells: {'routing': 668, 'lut mask': 316, 'other': 22}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+150,
+150
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 90
+},
+"rd42034": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 513
+},
+"rd42051": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 12 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 8, 'routing': 18, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+6,
+6
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 30
+},
+"rd42005": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 622
+},
+"rd42022": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 640
+},
+"rd42042": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 344 switches decoded, 0 ambiguous destinations; cells: {'routing': 545, 'lut mask': 212, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+128,
+128
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 387
+},
+"rd42023": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 709
+},
+"rd42054": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 238 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 169, 'routing': 370, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+87,
+87
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 72
+},
+"rd42030": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 677
+},
+"rd42008": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 749
+},
+"rd42016": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 762
+},
+"rd42058": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 172 switches decoded, 0 ambiguous destinations; cells: {'routing': 264, 'lut mask': 108, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+55,
+55
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 52
+},
+"rd42003": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 357 switches decoded, 0 ambiguous destinations; cells: {'routing': 563, 'lut mask': 248, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+127,
+127
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 777
+},
+"rd42060": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 41 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 59, 'other': 14, 'routing': 58}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+24,
+24
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 35
+},
+"rd42056": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 96 switches decoded, 0 ambiguous destinations; cells: {'routing': 143, 'lut mask': 50, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+28,
+28
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 99
+},
+"rd42001": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 813
+},
+"rd42059": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 449 switches decoded, 0 ambiguous destinations; cells: {'routing': 705, 'lut mask': 297, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+139,
+139
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 80
+},
+"rd42061": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 201 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 147, 'routing': 311, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+70,
+70
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 70
+},
+"rd42063": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 182 switches decoded, 0 ambiguous destinations; cells: {'routing': 281, 'lut mask': 125, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+72,
+72
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 59
+},
+"rd42039": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 753
+},
+"rd42012": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 866
+},
+"rd42013": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 870
+},
+"rd42067": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 194 switches decoded, 0 ambiguous destinations; cells: {'routing': 300, 'lut mask': 123, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+61,
+61
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 48
+},
+"rd42066": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 220 switches decoded, 0 ambiguous destinations; cells: {'routing': 342, 'lut mask': 137, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+75,
+75
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 63
+},
+"rd42007": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42027": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42018": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42073": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 12
+},
+"rd42068": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 313 switches decoded, 0 ambiguous destinations; cells: {'routing': 482, 'lut mask': 197, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+106,
+106
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 67
+},
+"rd42076": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 147 switches decoded, 0 ambiguous destinations; cells: {'routing': 235, 'lut mask': 85, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+48,
+48
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 51
+},
+"rd42033": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42038": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 891
+},
+"rd42078": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 234 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 137, 'other': 19, 'routing': 377}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+68,
+68
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 49
+},
+"rd42035": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42079": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 223 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 134, 'routing': 338, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+73,
+73
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 49
+},
+"rd42047": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 247 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 166, 'routing': 391, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+90,
+90
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 573
+},
+"rd42083": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 293 switches decoded, 0 ambiguous destinations; cells: {'routing': 463, 'other': 15, 'lut mask': 178}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+99,
+99
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 78
+},
+"rd42081": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 324 switches decoded, 0 ambiguous destinations; cells: {'routing': 508, 'lut mask': 217, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+104,
+104
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 85
+},
+"rd42057": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 367
+},
+"rd42087": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 174 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 102, 'other': 18, 'routing': 268}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+55,
+55
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 45
+},
+"rd42064": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 242 switches decoded, 0 ambiguous destinations; cells: {'routing': 379, 'lut mask': 154, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+77,
+77
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 329
+},
+"rd42089": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 200 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 141, 'routing': 301, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+71,
+71
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 42
+},
+"rd42075": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 119 switches decoded, 0 ambiguous destinations; cells: {'routing': 182, 'lut mask': 88, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+40,
+40
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 283
+},
+"rd42090": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 230 switches decoded, 0 ambiguous destinations; cells: {'routing': 351, 'lut mask': 145, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+82,
+82
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 68
+},
+"rd42070": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10"
+],
+"region": "5,8,6,10",
+"certified": true,
+"decode": "decode: 134 switches decoded, 0 ambiguous destinations; cells: {'routing': 195, 'lut mask': 118, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+59,
+59
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 383
+},
+"rd42045": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42082": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 379
+},
+"rd42095": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 84
+},
+"rd42077": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 488
+},
+"rd42049": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 888
+},
+"rd42096": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 297 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 191, 'routing': 462, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+98,
+98
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 71
+},
+"rd42098": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 193 switches decoded, 0 ambiguous destinations; cells: {'routing': 289, 'other': 19, 'lut mask': 116}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+63,
+63
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 55
+},
+"rd42028": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12"
+],
+"region": "6,10,7,12",
+"certified": true,
+"decode": "decode: 141 switches decoded, 0 ambiguous destinations; cells: {'routing': 220, 'lut mask': 80, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+45,
+45
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 1461
+},
+"rd42050": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42086": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 267 switches decoded, 0 ambiguous destinations; cells: {'routing': 430, 'lut mask': 141, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+79,
+79
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 444
+},
+"rd42100": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 378 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 202, 'routing': 609, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+121,
+121
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 79
+},
+"rd42101": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 232 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 187, 'routing': 354, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+89,
+89
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 69
+},
+"rd42053": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42102": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 329 switches decoded, 0 ambiguous destinations; cells: {'routing': 511, 'lut mask': 211, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+116,
+116
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 61
+},
+"rd42093": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 398 switches decoded, 0 ambiguous destinations; cells: {'routing': 617, 'lut mask': 291, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+130,
+130
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 370
+},
+"rd42106": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 173 switches decoded, 0 ambiguous destinations; cells: {'routing': 275, 'lut mask': 122, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+61,
+61
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 59
+},
+"rd42072": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 709
+},
+"rd42071": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 784
+},
+"rd42091": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 555
+},
+"rd42065": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42062": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10"
+],
+"region": "6,8,7,10",
+"certified": true,
+"decode": "decode: 106 switches decoded, 0 ambiguous destinations; cells: {'routing': 161, 'lut mask': 87, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+45,
+45
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 973
+},
+"rd42099": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 345
+},
+"rd42069": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42113": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 325 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 209, 'routing': 500, 'other': 14}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+107,
+107
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 85
+},
+"rd42074": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42103": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 206 switches decoded, 0 ambiguous destinations; cells: {'routing': 324, 'lut mask': 108, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+57,
+57
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 337
+},
+"rd42116": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 377 switches decoded, 0 ambiguous destinations; cells: {'routing': 579, 'lut mask': 242, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+133,
+133
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 84
+},
+"rd42085": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 835
+},
+"rd42084": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 898
+},
+"rd42092": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 784
+},
+"rd42055": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11",
+"4,8,6,10"
+],
+"certified": false,
+"seconds": 1312
+},
+"rd42124": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 279 switches decoded, 0 ambiguous destinations; cells: {'routing': 430, 'lut mask': 179, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+87,
+87
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 78
+},
+"rd42125": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 43 switches decoded, 0 ambiguous destinations; cells: {'routing': 65, 'other': 19, 'lut mask': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+16,
+16
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 33
+},
+"rd42020": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12"
+],
+"region": "6,10,7,12",
+"certified": true,
+"decode": "decode: 91 switches decoded, 0 ambiguous destinations; cells: {'routing': 140, 'lut mask': 54, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+36,
+36
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 2062
+},
+"rd42126": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 110 switches decoded, 0 ambiguous destinations; cells: {'routing': 164, 'lut mask': 81, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+42,
+42
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 39
+},
+"rd42105": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 274 switches decoded, 0 ambiguous destinations; cells: {'routing': 430, 'lut mask': 160, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+80,
+80
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 582
+},
+"rd42127": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 262 switches decoded, 0 ambiguous destinations; cells: {'routing': 420, 'lut mask': 169, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+89,
+89
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 75
+},
+"rd42097": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 742
+},
+"rd42130": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 222 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 136, 'routing': 339, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+79,
+79
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 70
+},
+"rd42129": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 365 switches decoded, 0 ambiguous destinations; cells: {'routing': 565, 'lut mask': 251, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+122,
+122
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 84
+},
+"rd42134": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 16 switches decoded, 0 ambiguous destinations; cells: {'routing': 25, 'lut mask': 12, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 31
+},
+"rd42132": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 295 switches decoded, 0 ambiguous destinations; cells: {'routing': 460, 'lut mask': 205, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+106,
+106
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 83
+},
+"rd42133": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 147 switches decoded, 0 ambiguous destinations; cells: {'routing': 229, 'lut mask': 97, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+56,
+56
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 61
+},
+"rd42135": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 17 switches decoded, 0 ambiguous destinations; cells: {'routing': 26, 'lut mask': 4, 'other': 13}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 29
+},
+"rd42123": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 339 switches decoded, 0 ambiguous destinations; cells: {'routing': 540, 'lut mask': 251, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+115,
+115
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 356
+},
+"rd42104": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 817
+},
+"rd42110": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 742
+},
+"rd42137": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 154
+},
+"rd42019": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42006": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42107": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42143": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 216 switches decoded, 0 ambiguous destinations; cells: {'routing': 329, 'other': 15, 'lut mask': 136}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+71,
+71
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 69
+},
+"rd42112": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 378 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 205, 'routing': 600, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+132,
+132
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 823
+},
+"rd42109": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42148": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 223 switches decoded, 0 ambiguous destinations; cells: {'routing': 344, 'lut mask': 133, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+75,
+75
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 69
+},
+"rd42121": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 746
+},
+"rd42149": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 202 switches decoded, 0 ambiguous destinations; cells: {'routing': 306, 'lut mask': 158, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+79,
+79
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 61
+},
+"rd42128": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 582
+},
+"rd42115": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42117": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42140": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 258 switches decoded, 0 ambiguous destinations; cells: {'routing': 399, 'lut mask': 166, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+91,
+91
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 358
+},
+"rd42118": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42152": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 172 switches decoded, 0 ambiguous destinations; cells: {'routing': 264, 'lut mask': 154, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+73,
+73
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 56
+},
+"rd42119": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42122": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 856
+},
+"rd42151": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 106 switches decoded, 0 ambiguous destinations; cells: {'routing': 169, 'lut mask': 69, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+31,
+31
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 103
+},
+"rd42156": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 21 switches decoded, 0 ambiguous destinations; cells: {'routing': 32, 'lut mask': 8, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+8,
+8
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 32
+},
+"rd42158": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 104 switches decoded, 0 ambiguous destinations; cells: {'routing': 161, 'lut mask': 68, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+40,
+40
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 39
+},
+"rd42161": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 221 switches decoded, 0 ambiguous destinations; cells: {'routing': 344, 'other': 18, 'lut mask': 153}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+79,
+79
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 70
+},
+"rd42162": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 266 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 183, 'routing': 411, 'other': 14}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+86,
+86
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 77
+},
+"rd42108": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11"
+],
+"region": "5,8,7,11",
+"certified": true,
+"decode": "decode: 176 switches decoded, 0 ambiguous destinations; cells: {'routing': 279, 'other': 19, 'lut mask': 84}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+48,
+48
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 1294
+},
+"rd42163": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 131 switches decoded, 0 ambiguous destinations; cells: {'routing': 200, 'lut mask': 96, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+50,
+50
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 46
+},
+"rd42046": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42166": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 296 switches decoded, 0 ambiguous destinations; cells: {'routing': 447, 'lut mask': 198, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+99,
+99
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 70
+},
+"rd42167": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 281 switches decoded, 0 ambiguous destinations; cells: {'routing': 440, 'lut mask': 194, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+100,
+100
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 75
+},
+"rd42138": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 439 switches decoded, 0 ambiguous destinations; cells: {'routing': 687, 'lut mask': 275, 'other': 22}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+144,
+144
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 695
+},
+"rd42169": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 29 switches decoded, 0 ambiguous destinations; cells: {'routing': 44, 'other': 15, 'lut mask': 28}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+14,
+14
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 31
+},
+"rd42171": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 19
+},
+"rd42052": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42172": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 145 switches decoded, 0 ambiguous destinations; cells: {'routing': 224, 'lut mask': 85, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+50,
+50
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 53
+},
+"rd42131": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42145": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 610
+},
+"rd42174": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 60 switches decoded, 0 ambiguous destinations; cells: {'routing': 89, 'lut mask': 36, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+20,
+20
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 90
+},
+"rd42164": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 245 switches decoded, 0 ambiguous destinations; cells: {'routing': 392, 'other': 19, 'lut mask': 132}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+76,
+76
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 323
+},
+"rd42139": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42154": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 495
+},
+"rd42179": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 8
+},
+"rd42177": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 160 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 119, 'routing': 242, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+60,
+60
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 59
+},
+"rd42141": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42181": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 379 switches decoded, 0 ambiguous destinations; cells: {'routing': 602, 'lut mask': 227, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+132,
+132
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 66
+},
+"rd42142": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 877
+},
+"rd42170": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 244 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 215, 'routing': 370, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+93,
+93
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 363
+},
+"rd42144": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42159": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 607
+},
+"rd42153": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 666
+},
+"rd42187": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 167 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 105, 'routing': 254, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+63,
+63
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 43
+},
+"rd42150": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 763
+},
+"rd42188": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 195 switches decoded, 0 ambiguous destinations; cells: {'routing': 307, 'lut mask': 133, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+65,
+65
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 45
+},
+"rd42146": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42189": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 216 switches decoded, 0 ambiguous destinations; cells: {'routing': 331, 'lut mask': 165, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+76,
+76
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 52
+},
+"rd42080": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42186": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 301 switches decoded, 0 ambiguous destinations; cells: {'routing': 466, 'lut mask': 190, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+95,
+95
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 81
+},
+"rd42155": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 699
+},
+"rd42196": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 139 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 86, 'other': 19, 'routing': 208}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+51,
+51
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 42
+},
+"rd42175": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 408
+},
+"rd42165": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 258 switches decoded, 0 ambiguous destinations; cells: {'routing': 403, 'lut mask': 135, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+88,
+88
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 610
+},
+"rd42192": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 261 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 186, 'routing': 404, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+95,
+95
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 79
+},
+"rd42197": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 369 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 236, 'routing': 572, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+113,
+113
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 74
+},
+"rd42195": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 231 switches decoded, 0 ambiguous destinations; cells: {'routing': 352, 'lut mask': 181, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+91,
+91
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 79
+},
+"rd42198": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 99 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 86, 'routing': 143, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+42,
+42
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 43
+},
+"rd42193": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 353 switches decoded, 0 ambiguous destinations; cells: {'routing': 551, 'lut mask': 215, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+116,
+116
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 93
+},
+"rd42180": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 221 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 179, 'routing': 340, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+80,
+80
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 315
+},
+"rd42088": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42203": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 100 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 70, 'routing': 145, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+40,
+40
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 43
+},
+"rd42182": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 259 switches decoded, 0 ambiguous destinations; cells: {'routing': 399, 'lut mask': 174, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+90,
+90
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 359
+},
+"rd42190": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 105 switches decoded, 0 ambiguous destinations; cells: {'routing': 154, 'lut mask': 62, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+44,
+44
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 197
+},
+"rd42205": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 214 switches decoded, 0 ambiguous destinations; cells: {'routing': 343, 'lut mask': 90, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+67,
+67
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 101
+},
+"rd42168": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 343 switches decoded, 0 ambiguous destinations; cells: {'routing': 535, 'other': 21, 'lut mask': 270}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+130,
+130
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 655
+},
+"rd42185": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 164 switches decoded, 0 ambiguous destinations; cells: {'routing': 254, 'other': 19, 'lut mask': 122}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+66,
+66
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 315
+},
+"rd42210": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 65 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 50, 'routing': 96, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+24,
+24
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 36
+},
+"rd42157": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42160": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42214": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 121 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 64, 'routing': 176, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+41,
+41
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 50
+},
+"rd42216": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 23
+},
+"rd42094": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42212": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 277 switches decoded, 0 ambiguous destinations; cells: {'routing': 418, 'lut mask': 173, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+91,
+91
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 82
+},
+"rd42217": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 210 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 143, 'routing': 323, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+77,
+77
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 73
+},
+"rd42173": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 428 switches decoded, 0 ambiguous destinations; cells: {'routing': 673, 'lut mask': 302, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+150,
+150
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 690
+},
+"rd42218": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 181 switches decoded, 0 ambiguous destinations; cells: {'routing': 282, 'lut mask': 131, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+76,
+76
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 72
+},
+"rd42194": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 317 switches decoded, 0 ambiguous destinations; cells: {'routing': 492, 'lut mask': 231, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+109,
+109
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 353
+},
+"rd42219": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 134 switches decoded, 0 ambiguous destinations; cells: {'routing': 198, 'other': 18, 'lut mask': 72}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+41,
+41
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 107
+},
+"rd42202": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 179 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 115, 'routing': 275, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+65,
+65
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 323
+},
+"rd42199": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 222 switches decoded, 0 ambiguous destinations; cells: {'routing': 348, 'lut mask': 116, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+78,
+78
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 350
+},
+"rd42222": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 342 switches decoded, 0 ambiguous destinations; cells: {'routing': 539, 'lut mask': 200, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+112,
+112
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 86
+},
+"rd42120": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12"
+],
+"region": "6,10,7,12",
+"certified": true,
+"decode": "decode: 131 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 79, 'routing': 200, 'other': 22}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+45,
+45
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 2007
+},
+"rd42227": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 86 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 92, 'routing': 128, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+41,
+41
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 46
+},
+"rd42230": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 3
+},
+"rd42183": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 280 switches decoded, 0 ambiguous destinations; cells: {'routing': 445, 'lut mask': 175, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+98,
+98
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 637
+},
+"rd42228": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 273 switches decoded, 0 ambiguous destinations; cells: {'routing': 418, 'lut mask': 195, 'other': 23}",
+"equivalent": false,
+"xcheck": {
+"honoured": [
+98,
+98
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 71
+},
+"rd42229": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 234 switches decoded, 0 ambiguous destinations; cells: {'routing': 372, 'lut mask': 126, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+72,
+72
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 76
+},
+"rd42208": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 427
+},
+"rd42211": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 185 switches decoded, 0 ambiguous destinations; cells: {'routing': 279, 'lut mask': 97, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+63,
+63
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 364
+},
+"rd42176": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42236": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 118 switches decoded, 0 ambiguous destinations; cells: {'routing': 179, 'lut mask': 100, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+56,
+56
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 53
+},
+"rd42237": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 164 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 115, 'other': 18, 'routing': 254}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+58,
+58
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 60
+},
+"rd42111": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42235": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 428 switches decoded, 0 ambiguous destinations; cells: {'routing': 672, 'lut mask': 266, 'other': 22}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+139,
+139
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 100
+},
+"rd42239": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 137 switches decoded, 0 ambiguous destinations; cells: {'routing': 205, 'lut mask': 100, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+52,
+52
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 40
+},
+"rd42238": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 274 switches decoded, 0 ambiguous destinations; cells: {'routing': 412, 'lut mask': 169, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+96,
+96
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 74
+},
+"rd42206": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 601
+},
+"rd42242": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 242 switches decoded, 0 ambiguous destinations; cells: {'routing': 375, 'lut mask': 176, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+79,
+79
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 52
+},
+"rd42114": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42178": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10"
+],
+"region": "5,8,6,10",
+"certified": true,
+"decode": "decode: 92 switches decoded, 0 ambiguous destinations; cells: {'routing': 137, 'lut mask': 55, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+34,
+34
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 975
+},
+"rd42184": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42215": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 167 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 130, 'other': 17, 'routing': 258}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+75,
+75
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 554
+},
+"rd42245": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 241 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 147, 'routing': 369, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+89,
+89
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 74
+},
+"rd42231": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 259 switches decoded, 0 ambiguous destinations; cells: {'routing': 402, 'lut mask': 168, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+80,
+80
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 326
+},
+"rd42244": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 366 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 276, 'routing': 568, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+123,
+123
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 88
+},
+"rd42246": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 233 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 178, 'routing': 366, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+92,
+92
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 74
+},
+"rd42248": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 326 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 249, 'routing': 508, 'other': 22}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+120,
+120
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 75
+},
+"rd42209": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 695
+},
+"rd42191": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42255": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 312 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 219, 'routing': 473, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+106,
+106
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 72
+},
+"rd42204": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42207": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42221": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 343 switches decoded, 0 ambiguous destinations; cells: {'routing': 547, 'lut mask': 232, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+114,
+114
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 701
+},
+"rd42225": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 419 switches decoded, 0 ambiguous destinations; cells: {'routing': 655, 'lut mask': 281, 'other': 24}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+139,
+139
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 659
+},
+"rd42220": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 773
+},
+"rd42249": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 278
+},
+"rd42213": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 888
+},
+"rd42259": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 335 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 210, 'routing': 520, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+106,
+106
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 80
+},
+"rd42251": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 175 switches decoded, 0 ambiguous destinations; cells: {'routing': 272, 'lut mask': 128, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+58,
+58
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 315
+},
+"rd42262": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 225 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 127, 'routing': 351, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+71,
+71
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 74
+},
+"rd42263": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 225 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 150, 'routing': 342, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+78,
+78
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 73
+},
+"rd42266": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 194 switches decoded, 0 ambiguous destinations; cells: {'routing': 300, 'lut mask': 127, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+70,
+70
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 57
+},
+"rd42241": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 525
+},
+"rd42226": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 809
+},
+"rd42268": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 376 switches decoded, 0 ambiguous destinations; cells: {'routing': 584, 'lut mask': 231, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+119,
+119
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 81
+},
+"rd42201": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12"
+],
+"region": "6,10,7,12",
+"certified": true,
+"decode": "decode: 184 switches decoded, 0 ambiguous destinations; cells: {'routing': 285, 'lut mask': 102, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+59,
+59
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 1152
+},
+"rd42136": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42224": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42270": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 319 switches decoded, 0 ambiguous destinations; cells: {'routing': 496, 'lut mask': 212, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+110,
+110
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 78
+},
+"rd42271": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 247 switches decoded, 0 ambiguous destinations; cells: {'routing': 391, 'lut mask': 145, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+83,
+83
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 51
+},
+"rd42272": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 131 switches decoded, 0 ambiguous destinations; cells: {'routing': 199, 'other': 21, 'lut mask': 89}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+48,
+48
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 47
+},
+"rd42275": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 16 switches decoded, 0 ambiguous destinations; cells: {'routing': 25, 'lut mask': 4, 'other': 15}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 31
+},
+"rd42274": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 118 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 81, 'routing': 181, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+37,
+37
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 41
+},
+"rd42277": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 126 switches decoded, 0 ambiguous destinations; cells: {'routing': 191, 'lut mask': 80, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+44,
+44
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 45
+},
+"rd42280": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 101 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 90, 'routing': 156, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+46,
+46
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 58
+},
+"rd42278": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 316 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 217, 'routing': 485, 'other': 22}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+111,
+111
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 84
+},
+"rd42250": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 571
+},
+"rd42258": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 360 switches decoded, 0 ambiguous destinations; cells: {'routing': 559, 'lut mask': 191, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+123,
+123
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 398
+},
+"rd42232": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42233": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42284": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 105 switches decoded, 0 ambiguous destinations; cells: {'routing': 153, 'lut mask': 80, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+40,
+40
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 44
+},
+"rd42234": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42286": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 123 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 86, 'routing': 186, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+45,
+45
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 44
+},
+"rd42253": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 631
+},
+"rd42265": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 373 switches decoded, 0 ambiguous destinations; cells: {'routing': 584, 'lut mask': 234, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+126,
+126
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 363
+},
+"rd42283": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 436 switches decoded, 0 ambiguous destinations; cells: {'routing': 695, 'lut mask': 282, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+145,
+145
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 106
+},
+"rd42254": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 628
+},
+"rd42256": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 594
+},
+"rd42267": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 239 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 176, 'routing': 377, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+79,
+79
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 361
+},
+"rd42290": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 272 switches decoded, 0 ambiguous destinations; cells: {'routing': 413, 'lut mask': 181, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+97,
+97
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 55
+},
+"rd42287": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 228 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 151, 'routing': 346, 'other': 18}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+81,
+81
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 101
+},
+"rd42292": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 171 switches decoded, 0 ambiguous destinations; cells: {'routing': 259, 'lut mask': 103, 'other': 20}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+57,
+57
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 53
+},
+"rd42147": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"4,8,5,10",
+"8,8,9,10",
+"6,8,7,10",
+"7,8,8,10",
+"5,8,6,9"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+},
+"rd42240": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42297": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 155 switches decoded, 0 ambiguous destinations; cells: {'routing': 251, 'lut mask': 110, 'other': 16}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+59,
+59
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 45
+},
+"rd42273": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 252 switches decoded, 0 ambiguous destinations; cells: {'routing': 390, 'lut mask': 181, 'other': 19}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+103,
+103
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 346
+},
+"rd42243": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42257": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 685
+},
+"rd42261": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 592
+},
+"rd42223": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9"
+],
+"region": "5,8,6,9",
+"certified": true,
+"decode": "decode: 108 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 70, 'routing': 164, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+41,
+41
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 1302
+},
+"rd42299": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 258
+},
+"rd42294": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 319
+},
+"rd42293": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 334
+},
+"rd42252": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11",
+"4,8,6,10"
+],
+"certified": false,
+"seconds": 1034
+},
+"rd42295": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 379
+},
+"rd42288": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 470
+},
+"rd42200": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10"
+],
+"region": "6,8,7,10",
+"certified": true,
+"decode": "decode: 105 switches decoded, 0 ambiguous destinations; cells: {'routing': 150, 'lut mask': 73, 'other': 17}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+49,
+49
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 1841
+},
+"rd42260": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42282": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 640
+},
+"rd42296": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 556
+},
+"rd42269": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42291": {
+"tried": [
+"4,8,9,14"
+],
+"region": "4,8,9,14",
+"certified": true,
+"decode": "decode: 349 switches decoded, 0 ambiguous destinations; cells: {'routing': 532, 'lut mask': 269, 'other': 21}",
+"equivalent": true,
+"xcheck": {
+"honoured": [
+125,
+125
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 620
+},
+"rd42298": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 591
+},
+"rd42289": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 653
+},
+"rd42281": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 813
+},
+"rd42279": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 865
+},
+"rd42276": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42285": {
+"tried": [
+"4,8,9,14"
+],
+"certified": false,
+"seconds": 900
+},
+"rd42247": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12",
+"4,8,6,9",
+"5,8,7,11",
+"4,8,6,10"
+],
+"certified": false,
+"seconds": 2400
+},
+"rd42264": {
+"tried": [
+"4,8,9,14",
+"5,8,6,10",
+"6,8,7,10",
+"5,8,6,9",
+"5,10,6,12",
+"6,10,7,12"
+],
+"budget": true,
+"certified": false,
+"seconds": 2400
+}
+}

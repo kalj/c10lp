@@ -3,8 +3,9 @@
 **In short:**
 - **What:** Verilog to bitstream for the Vidor's FPGA (10CL016) with Yosys, nextpnr and our own assembler. No Quartus.
 - **Trust:** strict mode certifies a file only if every bit it sets is measured or proven, and refuses otherwise.
-  Validated: 100% of small and 98-99% of bigger fresh designs certified, 0 false certificates in about 1,200, each
-  bit-identical to Quartus's build; certified files work on the board.
+  Validated: 100% of small and 98-99% of bigger fresh designs certified; since the last rule fix 830 certified, 0
+  false, each bit-identical to Quartus's build ([`docs/VALIDATION.md`](docs/VALIDATION.md)); certified files work on
+  the board.
 - **Scope:** LUT logic, registers (enable, clears), inputs D1..D4, output D5, up to about 37 registers. Not yet in
   strict mode: block memory, multipliers, carry chains.
 - **Start:** `make baseline chipdb strict-db`, then one `make design` line (see "Getting started").
@@ -26,13 +27,18 @@ design, and anything that can't be certified is refused rather than guessed.
 | **What you get** | "certified by construction", or a refusal naming the uncertified hops; a full decode and an equivalence proof | a graded verdict (the evidence behind every routing hop) and an optional Quartus cross-check |
 
 **How reliable is it?** Validated on fresh random designs, each certified file afterwards compared with Quartus's
-build of the same placement and routing:
+build of the same placement and routing. Every number below is reproduced from the committed result files by
+`mapping/valsummary.py` ([`docs/VALIDATION.md`](docs/VALIDATION.md)). The designs come from one generator and were
+placed in one measured area, the distribution the flow was tuned on, so read the rates as coverage there:
 
 - **Coverage:** 100% of small designs (3-8 registers; 300 / 300) and 98-99% of bigger ones (10-37 registers; 196 / 200
   and 99 / 100) are certified.
-- **Correctness:** 0 false certificates in about 1,200; every certified file was bit-identical to Quartus's.
-- **Proofs:** every certified file decodes completely (no unknown bits) and its decompiled netlist is proven
-  equivalent to Yosys's.
+- **Correctness:** since the last fix to the certification rules, 830 certified designs, every one bit-identical to
+  Quartus's build, 0 false (the false-certificate rate on this distribution below about 0.4% per design). Earlier
+  rounds found false certificates; each is listed in `docs/VALIDATION.md` with its cause and fix.
+- **Self-consistency:** every certified file decodes completely (no unknown bits) and its decompiled netlist is
+  proven equivalent to Yosys's. This uses the same switch codes as the assembler, so it shows the file is consistent
+  with them, not that a code is right; the codes are tested by the Quartus comparisons and on silicon.
 - **Silicon:** strict-certified files that were never compared with Quartus passed on the board (5 / 5); twelve designs
   in all have run on the Vidor, among them a combination lock, counters, a ROM and a multiply.
 - **Reproducible:** a fresh clone with Quartus unreachable rebuilds the examples byte for byte; routing is
@@ -175,9 +181,11 @@ tables. Our assembler (`flow/asm.py`) writes the bitstream from the same tables 
 
 **Certification.** In strict mode nextpnr only gets switches whose codes are proven or measured, and `flow/certify.py
 --strict` checks every hop of the result against those measurements. A switch code counts only when measured
-identically at its own position twice, or for its position class at three positions. Two checks are independent of
-the assembler: the strict decoder (`flow/sdecode.py`) must explain every set bit of the file, and the netlist
-decompiled from it (`flow/snetlist.py`) must be proven equivalent to Yosys's with Yosys's own equivalence checker.
+identically at its own position twice, or for its position class at three positions. Two checks follow every
+strict build, and a failure refuses the file: the strict decoder (`flow/sdecode.py`) must explain every set bit, and
+the netlist decompiled from it (`flow/snetlist.py`) must be proven equivalent to Yosys's with Yosys's own equivalence
+checker. Both use the same switch codes as the assembler, so they catch assembly errors, not a wrong code; the codes
+themselves are tested by the Quartus comparisons and on the board.
 Each kind of evidence and every trade-off is
 recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md), with how the established open toolchains (Project X-Ray,
 Prjtrellis, IceStorm) handle the same question.

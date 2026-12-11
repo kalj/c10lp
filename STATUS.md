@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-09 23:30.
+Updated 2026-12-11 13:30 (after the external review, PR #1).
 
 ## Summary
 
@@ -11,7 +11,7 @@ Updated 2026-12-09 23:30.
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **All criteria met (2026-12-10).**
   C1 by construction; C2 coverage: small designs 100% (300 / 300, r3-072), bigger designs 98-99% (196 / 200, 99 / 100); C3 composition set 19 / 19
-  exact; C4 0 false certificates (~800 on the current code, each cross-checked by Quartus); C5 every certified file
+  exact; C4 0 false certificates (830 certified since the last rule fix, each bit-identical to Quartus's build; `docs/VALIDATION.md`); C5 every certified file
   decoded and proven equivalent; C6 5 / 5 strict-certified designs pass on the board without any Quartus comparison;
   C7 fresh clone with Quartus unreachable byte-identical, deterministic routing, same files on both machines, regress
   7 / 7. Scope (the user, 2026-12-09): logic, registers, clock and I/O; memory and multipliers come after goal C.
@@ -28,12 +28,13 @@ Updated 2026-12-09 23:30.
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
   on the board, among them a combination lock, a ROM and a multiply.
-- **How reliable:** strict certification (goal C, `make design ... STRICT=1`): a file is produced only if every bit
-  is baseline, a proven rule or a measured switch code. Validation (mapping/strictval.py): 1,344 certificates from fresh
-  random designs, every one bit-identical to Quartus and decompiled to a netlist proven equivalent (`flow/sdecode.py`,
-  `flow/snetlist.py`); earlier rounds found 9 false certificates, each closing a hole (pin path hops, pooled corners,
-  the LAB grid's hole, r4r4 beside the clock spine). The cost: about half of small designs still refused. The soft grade (statistical) remains for everything
-  else: 100/100 exact on the first build, 57/60 small and 27/40 bigger designs certified.
+- **How reliable:** strict certification (`make design ... STRICT=1`): a file is produced only if every bit is
+  baseline, a proven rule or a measured switch code, and only if it decodes completely and its decompiled netlist is
+  proven equivalent (both use the assembler's codes: self-consistency, not a test of the codes). Validation
+  (mapping/strictval.py, one generator, one measured area): since the last rule fix 830 certified fresh designs, every
+  one bit-identical to Quartus's build, 0 false; earlier rounds found false certificates, each listed with its cause and
+  fix in `docs/VALIDATION.md` (generated from the committed result files). Small designs 100%, bigger 98-99% certified.
+  The soft grade (statistical, standard mode) remains for everything else.
 - **No Quartus needed:** `make baseline` generates the empty design (rules + a defaults table, byte-identical to
   Quartus's); `make design ... NOCHECK=1` runs with no Quartus at all.
 - **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
@@ -42,7 +43,10 @@ Updated 2026-12-09 23:30.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** goal D, D-R1: the chip-wide baseline (how much of the die routes on verified entries today).
+- **Running now:** the external review's fixes (PR #1): T1 / T2 / T3 / T5 and D3-D7 done; documents (V4, S1) now; next
+  T4 (decoder: cleared bits, periphery, clock bundles), T6 (gate), then goal D's new acceptance test (held-out
+  reassembly, replay of known errors). Fuzzing (specimen collection only; solved codes off unless C10LP_GOALD=1): here
+  390 builds, worker r3-075 2,000 builds.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
@@ -58,7 +62,7 @@ Done when all of these hold with frozen tables:
 | D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
 | D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the LAB routing switches of today's standard database, chip-wide | verified: the measured area (42 of 963 LABs) |
 | D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | strict mode limited to the area, up to ~37 registers |
-| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | 0 in ~1,200, in the area |
+| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | 0 in 830 since the last rule fix, in the area (`docs/VALIDATION.md`) |
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |
 | D6 | **Reproducible:** fresh-clone test and regress, as C7 | met for goal C |
 
@@ -79,7 +83,8 @@ README); **D-R5** validation (D3, D4), board (D5), clone test and release.
 | M7 baseline from models | done 2026-12-01: rules for 96.6% of the core + a defaults table; byte-identical |
 | M10 multipliers (DSP) | done 2026-12-01: 8 x 8 multiply on the board 16/16 |
 | (B) Verilog → bitstream without Quartus | done 2026-12-01 |
-| **(C) full reliability without Quartus** | **current: criteria C1-C7, milestones R1-R8 below** |
+| (C) full reliability without Quartus | done 2026-12-10, released as tag goal-c (criteria C1-C7 below) |
+| **(D) one mode, the whole chip** | **current: criteria D1-D6, milestones D-R1..D-R5 (section "Goal D")** |
 | M11 more I/O and clocks | later (needs a new test-bench sketch; user 2026-11-26: not now) |
 
 ## Details
@@ -118,7 +123,7 @@ Done when all of these hold with frozen tables:
 | C1 | **By construction:** strict mode certifies only files whose every set bit is baseline, proven rule or a switch code measured for that position's class (identical at >= 3 positions of the class, no contradicting measurement anywhere); `certify.py --strict` lists the source of every bit | pins, lock and cnt_en strictly certified and bit-identical to Quartus (2026-12-03/04); after the LAB-grid-hole fix (class codes don't apply next to the hole) **pins still certifies, lock and cnt_en no longer route in their regions** (their regions or pin paths run next to the hole); fresh random designs: 18% certify (round 3) |
 | C2 | **Coverage:** every switch kind the flow uses (LAB lines, R4, C4, corners, long wires, pin paths, clock, M9K and multiplier ports) measured over a region large enough that at least 90% of small (3-8 registers) and 70% of bigger (10-37 registers) fresh designs place, route and certify in strict mode | **met 2026-12-10**: small designs 95% (947 / 1,000; 286 / 300 on the current tables); bigger designs **98%** (196 / 200 fresh, r3-070), all bit-identical and proven equivalent, with the connectivity-aware placement in the measured area (X4-X9, Y8-Y14) and clock enables built from logic when a pin enable can't reach the LABs (`C10LP_NO_ENA`). Scope (the user, 2026-12-09): logic, registers, clock and I/O; M9K and multipliers after goal C |
 | C3 | **Assumptions tested:** composition (designs combining many measured switches at once) exact against Quartus in every case of a test set | **met 2026-12-10; 19 / 19 at the release (r3-073)**: `mapping/c3set.py`, 19 fixed designs (examples, dense LAB lines, wide fan-out, long chains, mixed control sets, crossing routes, counter beside logic): 17 certified, 17 / 17 bit-identical to Quartus and proven equivalent, 0 differing; 2 refused (budget) |
-| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | validation rounds (mapping/strictval.py, fresh random designs, each certificate cross-checked by Quartus): **round 1** 18 certificates, 6 false (the LAB grid's hole: fixed); **round 2** 161 certificates, 1 false (rd5591: the r4r4 rule incomplete beside the clock spine: fixed); **round 3 (2026-12-05): 1,900 fresh designs, 356 certified, 356 / 356 bit-identical, 0 false: met** (`out/strictval_r3_all.json`). Since then on the same method (per-design regions, new tables): 988 more, all bit-identical (1,344 in total, 0 false). Watched further as more rounds run. Soft grade: 1 false in about 190 |
+| C4 | **Validation:** 0 false certificates among at least 300 strict-certified fresh designs, each cross-checked by Quartus afterwards (a check on the assumptions, not the proof) | validation rounds (mapping/strictval.py, fresh random designs, each certificate cross-checked by Quartus): **round 1** 18 certificates, 6 false (the LAB grid's hole: fixed); **round 2** 161 certificates, 1 false (rd5591: the r4r4 rule incomplete beside the clock spine: fixed); **round 3 (2026-12-05): 1,900 fresh designs, 356 certified, 356 / 356 bit-identical, 0 false: met** (`out/strictval_r3_all.json`). Later rounds found more false certificates (the C4_X5_Y9_I22 episode, mostly cross-check artifacts; r4r4 keys with Quartus corrections; LEs across a plane boundary; a constant-input LUT), each closed; the full list with causes is `docs/VALIDATION.md` (generated from the committed result files). Since the last rule fix (2026-12-09): 830 certified, all bit-identical, 0 false. Soft grade: 1 false in about 190 |
 | C5 | **Independent checks:** every certified file passes the decoder (each set bit explained, no unknown bits) and decompiles to a netlist proven equivalent to Yosys's | pins, lock and cnt_en (2026-12-04): every set bit explained, decompiled netlist proven equivalent; validation round 3: **all 356 certified fresh designs decompiled and proven equivalent** (at first 41 false alarms: a too-shallow proof, fixed 2026-12-05 with deeper induction and a miter fallback; all 41 rechecked). Open for C5: the decoder's unknown-bit report on held-out Quartus builds |
 | C6 | **Silicon:** at least 5 new strict-certified designs, never cross-checked, pass on the board | **met 2026-12-09**: pins (16/16), lock (24/24), cnt_en, cnt_clr, cnt_sclr (counting at 2.865 Hz, enable / async clear / sync clear hold) on the board, strict-certified files never compared to Quartus (checks before loading: certificate, full decode, equivalence proof, periphery as the cross-checked build; `--c6` in the board tests; hashes data/c6_sha256.txt) |
 | C7 | **Reproducible:** a fresh clone with Quartus unreachable builds and certifies the examples byte-identically; `make regress` passes | **met 2026-12-10**: `flow/clonetest.sh` (fresh clone, Quartus and corpus unreachable, nextpnr pinned at c54af70 with `nextpnr/route-caps.patch`): 5 / 5 examples certified and byte-identical to their silicon-passed files, strict database identical; deterministic route caps (no wall-clock limit decides a route): byte-identical at load 15; `make regress` 7 / 7. cross-machine: the worker builds the five byte-identical (r3-067) |
@@ -130,8 +135,8 @@ Done when all of these hold with frozen tables:
 | R1 | **Soft certification:** every hop graded by evidence (die-wide rules, per-key evidence from 12,611 Quartus corpus builds and cross-checked designs, legality per hop kind, a ledger of verified hops); `make design NOCHECK=1` prints the verdict; `make regress` | done 2026-12-01: latest fresh runs small 57/60, bigger 27/40 certified, all exact; about 190 soft certificates, 1 false (rd1824, before the legality check) |
 | R2 | **Measurement harness:** a general RCF-oracle enumerator: for a mux at a position, force each input in turn (many non-interfering muxes per build), record cells and legality; checked against today's models where those are clean | done 2026-12-01 (LAB-line selects): 99% of checkable measured codes equal the model's, repeats identical; pitfalls designed out (shared mux cells, stray pairs, the target LE's own cells: codes must hold with both LE slots N0 / N14, contamination between probes); drivers with their own layout (isolated sources): 1,307 codes equal the model's |
 | R3 | **Measured classes:** LAB-line selects for every position class (3 positions each), then drivers, corners, continuations; class table and `certify.py --strict` on it | under way (~65%): class tables above, from the peeling decoder (~28,000 corpus builds) and RCF-oracle probes (~45,000 forced fits), plus correlation codes for the pin paths. Targeted probing of the long tail is slow (Quartus refuses about half the forced hops; many are used in fewer than 6 of the corpus builds) |
-| R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | started 2026-12-02 (~40%): **1,344 fresh random designs strictly certified, all bit-identical to Quartus** (validation, 2026-12-05); certify rate ~25% (regions chosen per design: a strict D5 output path and the design's pins covered). Pin paths measured by correlation; regions chosen by strict connectivity (regionscore.py); strict database without the M9K / multiplier libraries. Open: the counters with a clear (cnt_clr, cnt_sclr): the clear must enter every register LAB on certain lines, and their other inter-LAB connections hit the long tail |
-| R5 | **Decoder and equivalence:** decoder with unknown-bit report; decompile to a netlist and prove it equivalent to Yosys's (C5) | started 2026-12-03 (~60%): decoder (flow/sdecode.py: strict switches + clock / control / LE rule bundles), connectivity check (flow/sconnect.py), decompiler + equivalence (flow/snetlist.py: registers paired by name, induction depth 5, miter fallback): **all 1,344 validation certificates proven equivalent** (a mutation check rejects every reachable LUT-bit flip). Next: the held-out unknown-bit measure on Quartus builds (after mithro's prjuray fork) |
+| R4 | **Strict database:** nextpnr built from measured switches only (plus proven rules); small designs place, route and certify by construction (C2 for small) | started 2026-12-02 (~40%): (as of 2026-12-05; later figures in `docs/VALIDATION.md`); certify rate ~25% (regions chosen per design: a strict D5 output path and the design's pins covered). Pin paths measured by correlation; regions chosen by strict connectivity (regionscore.py); strict database without the M9K / multiplier libraries. Open: the counters with a clear (cnt_clr, cnt_sclr): the clear must enter every register LAB on certain lines, and their other inter-LAB connections hit the long tail |
+| R5 | **Decoder and equivalence:** decoder with unknown-bit report; decompile to a netlist and prove it equivalent to Yosys's (C5) | started 2026-12-03 (~60%): decoder (flow/sdecode.py: strict switches + clock / control / LE rule bundles), connectivity check (flow/sconnect.py), decompiler + equivalence (flow/snetlist.py: registers paired by name, induction depth 5, miter fallback): the validation certificates proven equivalent (the early rounds' proof failures were decompiler gaps, since fixed: `docs/VALIDATION.md`, RESEARCH_LOG.md) (a mutation check rejects every reachable LUT-bit flip). Next: the held-out unknown-bit measure on Quartus builds (after mithro's prjuray fork) |
 | R6 | **Composition and validation:** C3 test set; 300 strict-certified fresh designs cross-checked (C4) | ~40%: validation pipeline (mapping/strictval.py); **C4 met 2026-12-05** (round 3: 356 certificates, 0 false; rounds 1-2 found 7 false, two holes, both closed). Open: C3 test set |
 | R7 | **Wider coverage:** the region extended for bigger designs; M9K and multiplier ports, pin paths, clock measured (C2 complete) | |
 | R8 | **Silicon and release:** 5 strict-certified designs on the board, clone test, frozen tables (C6, C7) | |

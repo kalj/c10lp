@@ -1,0 +1,378 @@
+{
+ "rd47003": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11"
+  ],
+  "region": "5,8,7,11",
+  "noena": false,
+  "certified": true,
+  "decode": "decode: 216 switches decoded, 0 ambiguous destinations; cells: {'routing': 327, 'lut mask': 168, 'other': 19}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    96,
+    96
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "rd47004": {
+  "tried": [
+   "4,8,9,14",
+   "5,9,6,11"
+  ],
+  "region": "5,9,6,11",
+  "noena": false,
+  "certified": true,
+  "decode": "decode: 111 switches decoded, 0 ambiguous destinations; cells: {'routing': 157, 'lut mask': 94, 'other': 15}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    50,
+    50
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "rd47009": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47012": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12"
+  ],
+  "certified": false
+ },
+ "rd47014": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47015": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12"
+  ],
+  "certified": false
+ },
+ "rd47020": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47023": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12",
+   "5,8,7,11",
+   "6,8,8,11"
+  ],
+  "certified": false
+ },
+ "rd47031": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12",
+   "5,8,7,11",
+   "6,8,8,11"
+  ],
+  "certified": false
+ },
+ "rd47051": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11"
+  ],
+  "region": "5,8,7,11",
+  "noena": false,
+  "certified": true,
+  "decode": "decode: 211 switches decoded, 0 ambiguous destinations; cells: {'routing': 319, 'other': 18, 'lut mask': 123}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    79,
+    79
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "rd47062": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12"
+  ],
+  "certified": false
+ },
+ "rd47064": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47065": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12"
+  ],
+  "certified": false
+ },
+ "rd47067": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47069": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12"
+  ],
+  "certified": false
+ },
+ "rd47073": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47075": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47080": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12"
+  ],
+  "certified": false
+ },
+ "rd47087": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47091": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9",
+   "5,10,6,12",
+   "5,8,7,11",
+   "6,8,8,11"
+  ],
+  "certified": false
+ },
+ "rd47092": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "noena": false,
+  "certified": true,
+  "decode": "decode: 185 switches decoded, 0 ambiguous destinations; cells: {'routing': 279, 'other': 18, 'lut mask': 93}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    66,
+    66
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "rd47096": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10"
+  ],
+  "budget": true,
+  "certified": false
+ },
+ "rd47098": {
+  "tried": [
+   "4,8,9,14"
+  ],
+  "region": "4,8,9,14",
+  "noena": false,
+  "certified": true,
+  "decode": "decode: 330 switches decoded, 0 ambiguous destinations; cells: {'routing': 493, 'lut mask': 204, 'other': 15}",
+  "equivalent": true,
+  "xcheck": {
+   "honoured": [
+    127,
+    127
+   ],
+   "core_differing": 1,
+   "periphery": 0,
+   "timing": "not run"
+  },
+  "identical": true,
+  "false_certificate": false
+ },
+ "rd48001": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "7,9,8,11",
+   "4,8,5,10",
+   "6,8,7,10",
+   "6,10,8,11",
+   "5,8,6,9"
+  ],
+  "certified": false
+ },
+ "rd48003": {
+  "tried": [
+   "4,8,9,14",
+   "5,8,7,11",
+   "6,8,8,11",
+   "5,8,6,10",
+   "4,8,5,10",
+   "6,8,7,10"
+  ],
+  "budget": true,
+  "certified": false
+ }
+}
