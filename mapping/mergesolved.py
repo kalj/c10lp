@@ -15,13 +15,21 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main() -> int:
-    tabs = {}
-    for a in sys.argv[1:]:
+    tabs, reject = {}, {}
+    args = sys.argv[1:]
+    while "--reject" in args:                            # a mapping/wwcheck.py report: keys contradicted on Quartus's
+        i = args.index("--reject")                       # own bitstreams are out (contradicted nowhere)
+        reject |= json.load(open(os.path.join(HERE, args[i + 1])))["fails"]
+        del args[i:i + 2]
+    for a in args:
         name, f = a.split("=", 1)
         tabs[name] = json.load(open(os.path.join(HERE, f)))
     keys = set().union(*tabs.values())
-    merged, dropped = {}, 0
+    merged, dropped, rejected = {}, 0, 0
     for k in sorted(keys):
+        if k in reject:
+            rejected += 1
+            continue
         by = {n: t[k] for n, t in tabs.items() if k in t}
         codes = {json.dumps(sorted(map(tuple, e["code"]))) for e in by.values()}
         if len(codes) > 1:
@@ -34,7 +42,7 @@ def main() -> int:
     json.dump(merged, open(os.path.join(HERE, "out", "measured_classsolve_accepted.json"), "w"), separators=(",", ":"))
     two = sum(1 for e in merged.values() if len(e["accepted_by"]) >= 2)
     print(f"merged {len(merged)} keys: {two} accepted by two or more machines, {len(merged) - two} by one (provisional); "
-          f"{dropped} dropped (the machines' codes differ)")
+          f"{dropped} dropped (the machines' codes differ), {rejected} rejected (the whole-window check)")
     return 0
 
 
