@@ -16,6 +16,14 @@ Updated 2026-12-09 23:30.
   C7 fresh clone with Quartus unreachable byte-identical, deterministic routing, same files on both machines, regress
   7 / 7. Scope (the user, 2026-12-09): logic, registers, clock and I/O; memory and multipliers come after goal C.
   Released: tag goal-c (2026-12-11; tables of strict chip database 58337dbd...; clone test 5 / 5, C3 19 / 19 on the release commit).
+- **(D) One mode, the whole chip** (defined 2026-12-11 with the user): like IceStorm and Trellis, the toolchain just
+  works: one database of verified entries only, placement and routing anywhere on the die, every result certified by
+  construction with no rate or size penalty against today's unverified standard mode; standard mode removed.
+  Acceptance as Project X-Ray / Prjtrellis practice (the user, 2026-12-11): switch codes solved from the corpus per
+  position class, unambiguous and contradicted nowhere. **Current goal; just started.** Section "Goal D" below.
+- **Later (E onward, agreed order):** carry chains, all block-memory modes, multipliers, PLLs, global clocks; a timing
+  model; general I/O and pin constraints; the other Cyclone IV E / Cyclone 10 LP dies; usability (placer in nextpnr,
+  command line, packaging).
 
 - **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
   enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
@@ -34,12 +42,30 @@ Updated 2026-12-09 23:30.
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** nothing. Goal C released (tag goal-c); next: planning the phase after goal C with the user.
+- **Running now:** goal D, D-R1: the chip-wide baseline (how much of the die routes on verified entries today).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
   105 W and a new BIOS, none for about two days, then two more on 2026-12-05 (~02:14 and ~06:23, 16 min after the user resumed it), both at light load; resumed, and a new PSU is on order (user, 2026-12-05). **New PSU installed 2026-12-07** (resumed at 75%). It restarts its session itself after a reset and stops after two
   within 2 h.
+
+## Goal D: one mode, the whole chip
+
+Done when all of these hold with frozen tables:
+
+| # | Criterion | Today |
+|---|---|---|
+| D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
+| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the LAB routing switches of today's standard database, chip-wide | verified: the measured area (42 of 963 LABs) |
+| D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | strict mode limited to the area, up to ~37 registers |
+| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | 0 in ~1,200, in the area |
+| D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |
+| D6 | **Reproducible:** fresh-clone test and regress, as C7 | met for goal C |
+
+Milestones: **D-R1** a chip-wide corpus solver per position class (Project X-Ray's segmatch over the ~28,000 corpus
+builds); **D-R2** direct measurement (RCF oracle) for the switches the corpus never uses; **D-R3** chip-wide
+placement (connectivity table and placer for the whole die, faster); **D-R4** one mode (standard mode removed,
+README); **D-R5** validation (D3, D4), board (D5), clone test and release.
 
 ## Milestones
 
