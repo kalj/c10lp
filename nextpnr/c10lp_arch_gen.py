@@ -236,7 +236,9 @@ def _pips_worker(xy):
             import certify
             st = certify.Strict(m_)
         _W = (m_, json.load(open(os.path.join(OUT, "limux_dw.json"))), router.seen_neighbour_pairs(), st)
-    return xy, tile_pips(*_W[:3], *xy, st=_W[3])
+    r = tile_pips(*_W[:3], *xy, st=_W[3])
+    _W[0].clear_cache()                                  # review P2: per tile (the model cached every miss)
+    return xy, r
 
 
 # Delays (M5): a pip costs the incremental delay of the element it enters, from Quartus's timing reports

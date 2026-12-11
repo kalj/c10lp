@@ -43,6 +43,7 @@ def _tile(xy):
             b = SG.m.bits(u, v)
             if b:
                 out.append((u, v, [list(c) for c in b]))
+    SG.m.clear_cache()                                   # review P2: per tile, or the worker grows ~20 MB a LAB
     return out
 
 

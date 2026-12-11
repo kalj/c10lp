@@ -45,7 +45,10 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
 - **Waiting for you:** nothing (a new PSU for the worker is on order).
 - **Running now:** goal D. Solved class codes pass an acceptance test (mapping/holdout.py: builds held out by position,
   Quartus's corrections replayed) and must agree between the two machines' independent specimen sets: 36,402 keys
-  accepted (6,086 by both machines); chip-wide 42.0% verified with two tests, 25.4% more provisional (C10LP_GOALD=1). The external review (PR #1): T1-T6, V4, V5, D3-D7, S1,
+  accepted (6,086 by both machines); chip-wide 42.0% verified with two tests, 25.4% more provisional (C10LP_GOALD=1), by the old acceptance rule;
+  the provisional tier holds some tens of wrong codes at the 0.25% the machines disagreed on. The new rule (selection /
+  evaluation halves, >= 3 held-out uses at >= 2 positions): here 969 keys accepted, residual 2 of 932 (0.21%, 95% upper
+  bound ~0.8%); worker re-run (r3-079) and re-merge pending. The external review (PR #1): T1-T6, V4, V5, D3-D7, S1,
   S2 done; open: V8, C1-C10, P1 / P3-P6, D8's rule.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
@@ -60,7 +63,7 @@ Done when all of these hold with frozen tables:
 | # | Criterion | Today |
 |---|---|---|
 | D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
-| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the LAB routing switches of today's standard database, chip-wide (to be reworded: counted against switches Quartus hasn't refuted; the user approved, the rule for "refuted" pending) | verified chip-wide: **42.0%** with two tests (35.6% measured / rules, 6.4% solved codes two machines agree on), plus **25.4% provisional** (solved codes accepted by one machine only); 32.6% unverified; acceptance: held-out builds by position, Quartus's corrections replayed, the machines' tables agreeing |
+| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the LAB routing switches of today's standard database, chip-wide (to be reworded: counted against switches Quartus hasn't refuted; the user approved, the rule for "refuted" pending) | **pending the re-merge under the new acceptance rule** (the figures below are from the old rule's tables): verified chip-wide: **42.0%** with two tests (35.6% measured / rules, 6.4% solved codes two machines agree on), plus **25.4% provisional** (solved codes accepted by one machine only); 32.6% unverified; acceptance: held-out builds by position, Quartus's corrections replayed, the machines' tables agreeing |
 | D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | strict mode limited to the area, up to ~37 registers |
 | D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | 0 in 830 since the last rule fix, in the area (`docs/VALIDATION.md`) |
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |

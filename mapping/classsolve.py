@@ -209,8 +209,10 @@ def le_config(k, v) -> frozenset:
     if (ux, uy) not in _LECFG:
         try:
             _LECFG[(ux, uy)] = SD.rule_bundles({(ux, uy)})
-        except Exception:                                # noqa: BLE001
-            _LECFG[(ux, uy)] = {}
+        except Exception:                                # noqa: BLE001  (review nit: an empty fallback silently
+            _LECFG[(ux, uy)] = None                      # turned the subtraction off for the LAB; now the key is refused)
+    if _LECFG[(ux, uy)] is None:
+        return None
     cells = set()
     for key, cs in _LECFG[(ux, uy)].items():
         if key[0] in ("osel", "osel2", "used", "feedback", "pair") and key[1:4] == (ux, uy, n):
@@ -314,7 +316,10 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
     for b, v in inst:
         if not codes[0] <= rel_window(b, v, win):
             return k, None, "contradicted by a corpus use"
-    code = codes[0] - le_config(k, pos[0][1])
+    lc = le_config(k, pos[0][1])
+    if lc is None:
+        return k, None, "source LE configuration unknown"
+    code = codes[0] - lc
     if not code:
         return k, None, "empty code"
     code = sorted([c // ROW, c % ROW - ROW // 2] for c in code)

@@ -142,6 +142,10 @@ def main() -> int:
     print(f"held-out builds {len(held)}; solved keys {len(sol)}, tested on held-out builds {len(tested)} "
           f"({sum(tested.values())} uses); failing keys {len(fail)} {dict(why)}; known errors {dict(known)}; "
           f"accepted {len(acc)} -> out/{os.environ.get('HOLDOUT_OUT', 'classsolve_accepted_coordinator.json')}")
+    json.dump({"eval_failures": {k: {"why": dict(efail[k]), "uses": etested[k], "code": sol[k]["code"],
+                                     "positions": sol[k].get("positions")} for k in ev_f},
+               "select_failures": {k: dict(v) for k, v in fail.items()}},
+              open(os.path.join(OUT, os.environ.get("HOLDOUT_REPORT", "holdout_report_coordinator.json")), "w"), indent=0)
     print(f"residual (evaluation half): {len(ev_f)} of {len(ev_t)} accepted keys met there failed "
           f"({100 * len(ev_f) / max(len(ev_t), 1):.2f}%) {dict(collections.Counter(w for k in ev_f for w in efail[k]))}; "
           f"by uses there {dict(sorted(byuse.items()))}")
