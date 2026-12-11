@@ -327,6 +327,10 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
     code = codes[0] - lc
     if not code:
         return k, None, "empty code"
+    if len(code) > 4:
+        # a routing mux select sets 1 to 4 cells; more is LE configuration (a LUT mask) the subtraction missed: 17-cell
+        # codes into local lines made innocent keys look like they lacked a cell (test A, 2026-12-11)
+        return k, None, "implausible size (> 4 cells)"
     code = sorted([c // ROW, c % ROW - ROW // 2] for c in code)
     return k, {"code": code, "pos": len(pos), "positions": len(positions), "neg": len(neg)}, "accepted"
 

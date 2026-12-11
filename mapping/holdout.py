@@ -44,7 +44,8 @@ def main() -> int:
     fam = collections.defaultdict(set)
     for k, cs in code.items():
         f = k.split("|")
-        fam[(f[4], f[5], f[6])] |= cs
+        if len(cs) <= 4:                                 # (classsolve refuses larger codes; older tables may hold them)
+            fam[(f[4], f[5], f[6])] |= cs
     held = [b for b, n in enumerate(ix["names"]) if CS.held_out(n)][:maxb]
     # two halves (review: the held-out set selects the keys, so it can't also give their error rate): keys are accepted
     # on the selection half; the evaluation half, untouched by any choice, counts the accepted keys' failures
