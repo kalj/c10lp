@@ -27,7 +27,9 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
 OUT = os.path.join(HERE, "out")
-CACHE = os.path.join(OUT, "strict_switches.json")
+# with C10LP_GOALD=1 (solved class codes accepted) a cache of its own: the flag changes what certify accepts, and the
+# normal strict builds' cache must not be replaced by it (external review: the flag must reach every consumer)
+CACHE = os.path.join(OUT, "strict_switches_goald.json" if os.environ.get("C10LP_GOALD") == "1" else "strict_switches.json")
 
 
 def _tile(xy):
