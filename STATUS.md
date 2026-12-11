@@ -42,14 +42,15 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
 - **Later, for bigger designs** (user 2026-12-04: after goal C): carry chains in the flow (arithmetic mode is mapped
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
-- **Waiting for you:** nothing (a new PSU for the worker is on order).
-- **Running now:** goal D. Solved class codes pass an acceptance test (mapping/holdout.py: builds held out by position,
-  Quartus's corrections replayed) and must agree between the two machines' independent specimen sets: 36,402 keys
-  accepted (6,086 by both machines); chip-wide 42.0% verified with two tests, 25.4% more provisional (C10LP_GOALD=1), by the old acceptance rule;
-  the provisional tier holds some tens of wrong codes at the 0.25% the machines disagreed on. The new rule (selection /
-  evaluation halves, >= 3 held-out uses at >= 2 positions): here 969 keys accepted, residual 2 of 932 (0.21%, 95% upper
-  bound ~0.8%); worker re-run (r3-079) and re-merge pending. The external review (PR #1): T1-T6, V4, V5, D3-D7, S1,
-  S2 done; open: V8, C1-C10, P1 / P3-P6, D8's rule.
+- **Waiting for you:** the rule for "refuted" in criterion D2's rewording (review D8: e.g. refused in two or more
+  independent probes and never used in any corpus build).
+- **Running now:** goal D. Solved class codes must pass an acceptance test that can fail (mapping/holdout.py: builds
+  held out by position, split into a selection half where keys need >= 3 uses at >= 2 positions and an untouched
+  evaluation half; Quartus's corrections replayed, also blind) and agree between the two machines' independent specimen
+  sets (mapping/mergesolved.py). Now: 11,383 keys accepted (538 by both machines); chip-wide **36.2% verified with two
+  tests, 9.8% more provisional** (C10LP_GOALD=1); residual error of accepted keys 0.18% here, 0.38% on the worker (95%
+  upper bound ~0.5%), nearly all a missing second cell. Worker r3-082: 4,000 more fuzz builds (more held-out material).
+  The external review (PR #1): T1-T6, V4, V5, D3-D7, S1, S2 done; open: V8, C1-C10, P1 / P3-P6, the whole-window check.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
