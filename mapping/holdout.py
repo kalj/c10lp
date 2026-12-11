@@ -42,6 +42,11 @@ def main() -> int:
     code = {k: {c[0] * CS.ROW + c[1] + CS.ROW // 2 for c in e["code"]} for k, e in sol.items()}
     # v's mux: every solved code into the same (v kind, v index, class)
     fam = collections.defaultdict(set)
+    bycode = collections.defaultdict(dict)               # (v kind, index, class) -> {frozenset(code): key}
+    for k, cs in code.items():
+        f_ = k.split("|")
+        if len(cs) <= 4:
+            bycode[(f_[4], f_[5], f_[6])][frozenset(cs)] = k
     for k, cs in code.items():
         f = k.split("|")
         if len(cs) <= 4:                                 # (classsolve refuses larger codes; older tables may hold them)
@@ -58,6 +63,32 @@ def main() -> int:
     tpos = collections.defaultdict(set)
     etested, efail = collections.Counter(), collections.defaultdict(collections.Counter)
     where = collections.defaultdict(list)                # key -> failing uses (build, v, missing / extra cells)
+    contra = collections.defaultdict(list)               # key -> uses where another input routed left exactly its code
+    inconcl = collections.Counter()                      # key -> "missing" uses next to an R24 / C16 hop (unattributable)
+    import json as _j
+    import re as _re
+    _XY = _re.compile(r"_X(\d+)_Y(\d+)_")
+    dirs = [os.path.join(OUT, "fuzz_corpus"), os.environ.get("C10LP_CORPUS", os.path.expanduser("~/.cache/c10lp-corpus"))]
+
+    def long_near(name, v):
+        """An R24 or C16 hop into a located node within one LAB of v (their codes aren't solved: a cell they own can't be
+        attributed; external review, PR #1)."""
+        for d_ in dirs:
+            f_ = os.path.join(d_, name)
+            if os.path.exists(f_):
+                r_ = _j.load(open(f_))
+                break
+        else:
+            return False
+        pv_ = CS.parse(v)
+        for path in r_.get("paths", {}).values():
+            ns = [n[0] for n in path if isinstance(n, list) and n and isinstance(n[0], str)]
+            for a_, b_ in zip(ns, ns[1:]):
+                if a_.startswith(("R24_", "C16_")):
+                    m_ = _XY.search(b_)
+                    if m_ and abs(int(m_[1]) - pv_[1]) <= 1 and abs(int(m_[2]) - pv_[2]) <= 1:
+                        return True
+        return False
     for b in held:
         ev = half(ix["names"][b]) == "eval"
         T, Fl = (etested, efail) if ev else (tested, fail)
@@ -84,7 +115,16 @@ def main() -> int:
                 where[ks].append((ix["names"][b], v, "extra", sorted(code[ks] - have)))
             # family cells set in the build but not in this code: a missing cell (unless v isn't this mux's only user:
             # the family is per v, and only one hop drives v)
+            # the mux state Quartus left is exactly another input's code: one of the two codes is wrong (both out)
+            other = bycode[(k[4], str(k[5]), k[6])].get(frozenset(have))
+            if other and other != ks:
+                contra[other].append((ix["names"][b], v, ks))
+                contra[ks].append((ix["names"][b], v, other))
             if (have - code[ks]) & fam[(k[4], str(k[5]), k[6])]:
+                if long_near(ix["names"][b], v):
+                    inconcl[ks] += 1                      # unattributable: neither a failure nor a pass
+                    T[ks] -= 1
+                    continue
                 Fl[ks]["missing"] += 1
                 where[ks].append((ix["names"][b], v, "missing", sorted((have - code[ks]) & fam[(k[4], str(k[5]), k[6])])))
     # known errors: hopfix corrections with cells
@@ -135,7 +175,8 @@ def main() -> int:
     # accepted: tested on the selection half at least 3 times at 2 or more positions, never failing there
     acc = {}
     for k in sol:
-        if tested[k] >= 3 and len(tpos[k]) >= 2 and not fail.get(k):
+        if tested[k] >= 3 and len(tpos[k]) >= 2 and not fail.get(k) and not contra.get(k) and not inconcl.get(k):
+            # (a key with an unattributable "missing" use stays out until those cells have an owner: review, PR #1)
             acc[k] = dict(sol[k], heldout_uses=tested[k], heldout_positions=len(tpos[k]))
     # the residual error rate: accepted keys' failures on the evaluation half
     ev_t = [k for k in acc if etested[k]]
@@ -153,7 +194,9 @@ def main() -> int:
     json.dump({"eval_failures": {k: {"why": dict(efail[k]), "uses": etested[k], "code": sol[k]["code"],
                                      "positions": sol[k].get("positions"),
                                      "where": [(n_, v_, w_, dec(cs_)) for n_, v_, w_, cs_ in where[k]]} for k in ev_f},
-               "select_failures": {k: dict(v) for k, v in fail.items()}},
+               "select_failures": {k: dict(v) for k, v in fail.items()},
+               "contradicted (a routed input left exactly this code)": {k: v[:5] for k, v in contra.items()},
+               "inconclusive missing uses (R24 / C16 hop near v)": dict(inconcl)},
               open(os.path.join(OUT, os.environ.get("HOLDOUT_REPORT", "holdout_report_coordinator.json")), "w"), indent=0)
     # per use (Kepler / external review): a key's code can be right in most contexts and incomplete in some, so the
     # failure rate per use, and the chance that a design with N solved hops meets one, is the figure for a design
@@ -163,6 +206,8 @@ def main() -> int:
     print(f"per use (evaluation half): {ev_fail_uses} failing of {ev_uses} uses of accepted keys ({100 * pu_:.3f}%); "
           f"chance a design with N solved hops has one: " +
           ", ".join(f"N={n}: {100 * (1 - (1 - pu_) ** n):.1f}%" for n in (10, 50, 200)))
+    print(f"contradicted keys (another routed input left exactly their code): {len(contra)}; inconclusive 'missing' uses "
+          f"next to an R24 / C16 hop: {sum(inconcl.values())} ({len(inconcl)} keys)")
     print(f"residual (evaluation half): {len(ev_f)} of {len(ev_t)} accepted keys met there failed "
           f"({100 * len(ev_f) / max(len(ev_t), 1):.2f}%) {dict(collections.Counter(w for k in ev_f for w in efail[k]))}; "
           f"by uses there {dict(sorted(byuse.items()))}")
