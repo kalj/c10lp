@@ -1,5 +1,14 @@
 # c10lp: an open toolchain for the Cyclone 10 LP on the Arduino MKR Vidor 4000
 
+**In short:**
+- **What:** Verilog to bitstream for the Vidor's FPGA (10CL016) with Yosys, nextpnr and our own assembler. No Quartus.
+- **Trust:** strict mode certifies a file only if every bit it sets is measured or proven, and refuses otherwise.
+  Validated: 100% of small and 98-99% of bigger fresh designs certified, 0 false certificates in about 1,200, each
+  bit-identical to Quartus's build; certified files work on the board.
+- **Scope:** LUT logic, registers (enable, clears), inputs D1..D4, output D5, up to about 37 registers. Not yet in
+  strict mode: block memory, multipliers, carry chains.
+- **Start:** `make baseline chipdb strict-db`, then one `make design` line (see "Getting started").
+
 c10lp turns Verilog into a bitstream for the Intel/Altera Cyclone 10 LP 10CL016 on the Arduino MKR Vidor 4000 using
 open tools only: Yosys for synthesis, nextpnr for placement and routing, and our own bitstream assembler. Quartus
 isn't needed to build or to trust a design. In **strict mode** a bitstream is *certified by construction*: every bit
