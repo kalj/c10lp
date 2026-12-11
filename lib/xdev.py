@@ -264,8 +264,11 @@ def mprobe_targets(job: Job) -> list[tuple[int, int]]:
     return [t[-2:] for t in mprobe_entries(job)]
 
 
+FZ_MASKS = ["6996", "9669", "A5A5", "3C3C", "0FF0", "5A5A", "C33C", "6969", "96E8", "E817", "1EE1"]
+
+
 def fz_entries(job: Job) -> list[tuple]:
-    """fz:SEED:SX_SY_SN_TX_TY_TN-...: (source LE, destination LE) per net."""
+    """fz:SEED:SX_SY_SN_TX_TY_TN[_MASK]-...: (source LE, destination LE[, index into FZ_MASKS]) per net."""
     return [tuple(int(x) for x in t.split("_")) for t in job.design.split(":")[2].split("-")]
 
 
@@ -447,7 +450,9 @@ endmodule
         rnd = random.Random(int(job.design.split(":")[1]))
         cells, outs = [], []
         for i in range(len(ent)):
-            mk = rnd.choice(["6996", "9669", "A5A5", "3C3C", "0FF0", "5A5A", "C33C", "6969", "96E8", "E817", "1EE1"])
+            mk = rnd.choice(FZ_MASKS)
+            if len(ent[i]) > 6:                          # a 7th field pins the mask (mapping/fzreduce.py: a subset of a
+                mk = FZ_MASKS[ent[i][6]]                 # build keeps each net's original mask)
             cells.append(f"""  {p}_lcell_comb #(.lut_mask(16'h{mk}), .sum_lutc_input("datac"), .dont_touch("on"))
     src{i} (.dataa(A), .datab(B), .datac(C), .datad(D), .combout(s[{i}]));
   {p}_lcell_comb #(.lut_mask(16'h5555), .sum_lutc_input("datac"), .dont_touch("on")) dst{i} (.dataa(s[{i}]), .combout(d[{i}]));""")
@@ -1080,7 +1085,7 @@ def qsf(job: Job) -> str:
         L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{nn} -to "lut_inst"')
         L += IO_VARIANTS[job.design.split(":")[1]]
     elif job.design.startswith("fz:"):
-        for i, (sx_, sy_, sn_, tx, ty, tn) in enumerate(fz_entries(job)):
+        for i, (sx_, sy_, sn_, tx, ty, tn) in enumerate(e[:6] for e in fz_entries(job)):
             L.append(f'set_location_assignment LCCOMB_X{sx_}_Y{sy_}_N{sn_} -to "src{i}"')
             L.append(f'set_location_assignment LCCOMB_X{tx}_Y{ty}_N{tn} -to "dst{i}"')
     elif job.design.startswith("mprobe:"):

@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Goal D: find what makes Quartus set an extra cell in a mux, by reduction (external review, PR #1, test A).
+
+For a fuzz build (mapping/rcffuzz.py) in which a hop u -> v with an accepted code also had one of the mux's other cells
+set (mapping/holdout.py: "missing"), rebuild the same design with fewer nets and see whether the cell stays:
+  0. rebuild with every net, each source net forced along its original back-annotated route (the original's masks and
+     LE locations; the XOR tree is placed by Quartus as before): the cell must come back (else: the cause is outside
+     what a rebuild reproduces, and the reduction stops);
+  1. the target's net alone;
+  2. halving: keep the half of the other nets with which the cell stays, until one net is left or neither half keeps
+     it (then the cause needs nets from both halves; the remaining set is reported).
+Each step's bitstream is reduced to (frame, row) cells and compared with the original's around v.
+
+  fzreduce.py [--cases N] [--jobs J]          (reads out/<HOLDOUT_REPORT>, the fuzz builds in out/fuzz_corpus)
+                                              -> out/fzreduce.json
+"""
+from __future__ import annotations
+
+import collections
+import json
+import os
+import random
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+OUT = os.path.join(HERE, "out")
+FUZZ = os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))
+ROOT = os.path.join(os.environ.get("CLAUDE_JOB_DIR", OUT), "tmp", "fzreduce")
+BUF = re.compile(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)")
+LOC = re.compile(r"LOCAL_LINE_X(\d+)_Y(\d+)_N0_I(\d+)")
+
+
+def le_of(node):
+    """The LE (x, y, n) whose output a route starts at: LE n has buffers n and n + 1, and local line n / 2."""
+    m = BUF.match(node)
+    if m:
+        return int(m[1]), int(m[2]), int(m[3]) // 2 * 2
+    m = LOC.match(node)
+    if m:
+        return int(m[1]), int(m[2]), 2 * int(m[3])
+    raise ValueError(f"route starts at {node}")
+
+
+def original(name):
+    """(seed, entries [(sx, sy, sn, tx, ty, tn, mask index)], s paths [node lists]) of a fuzz build, from its route file."""
+    import xdev
+    r = json.load(open(os.path.join(FUZZ, name)))
+    paths = {k.split("#")[0]: [n[0] for n in p] for k, p in r["paths"].items() if k.endswith("#0")}
+    n = sum(1 for k in paths if k.startswith("s["))
+    ent, sp = [], []
+    for i in range(n):
+        s_, d_ = paths.get(f"s[{i}]"), paths.get(f"d[{i}]")
+        if not s_ or not d_:
+            raise ValueError(f"net {i} incomplete")
+        ent.append(le_of(s_[0]) + le_of(d_[0]))
+        sp.append(s_)
+    # the seed: the digits after "fz" up to the first entry
+    m = re.match(r"c10_016__fz(\d+?)" + "_".join(map(str, ent[0])) + r"(-|$|_)", r["job"])
+    if not m:
+        raise ValueError("seed not found in the name")
+    seed = int(m[1])
+    rnd = random.Random(seed)
+    masks = [xdev.FZ_MASKS.index(rnd.choice(xdev.FZ_MASKS)) for _ in ent]
+    # the name's spelled-out entries (where not hashed away) must agree with the ones read from the routes
+    spelled = r["job"].split("__fz", 1)[1].split("-h")[0]
+    want = str(seed) + "-".join("_".join(map(str, e)) for e in ent)
+    if not want.startswith(spelled.rstrip("-_")) and not spelled.startswith(want[:len(spelled)].rstrip("-_")):
+        raise ValueError("entries read from the routes don't match the name")
+    return seed, [e + (mk,) for e, mk in zip(ent, masks)], sp
+
+
+def cells(rbf: bytes, zero) -> set:
+    import classsolve as CS
+    import lutpos
+    a = np.frombuffer(rbf, dtype=np.uint8)
+    d = a & ~zero
+    out = set()
+    for o in np.nonzero(d)[0]:
+        if o < 32:
+            continue
+        f, i = divmod(int(o) - 32, 255)
+        for p in range(8):
+            if d[o] >> p & 1 and p in lutpos.PLANE_START:
+                out.add(f * CS.ROW + i + lutpos.PLANE_START[p])
+    return out
+
+
+def port_of(path, dst):
+    """The destination input the fuzzer forced (rcffuzz.Planner.net): the first input the final line feeds at the
+    destination LE's slot parity, from out/limux_dw.json."""
+    global _LI
+    if _LI is None:
+        dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
+        _LI = {k for k in (dw.get("codes", dw) if isinstance(dw, dict) else dw) if k.startswith("LI|")}
+    import rcffuzz
+    line = int(path[-1].rsplit("_I", 1)[1])
+    ports = [q for q in range(4) if f"LI|{line}|{q}|{(dst[2] // 2) % 2}" in _LI]
+    return rcffuzz.PHYS[ports[0]] if ports else None
+
+
+_LI = None
+
+
+def rebuild(seed, ent, sp, keep, tag):
+    """Build the design with nets `keep` (indices into ent), each forced along its original route.  Returns
+    (cells or None, honoured [bool per kept net], message)."""
+    import rcfforce as F
+    import xdev
+    sub = [ent[i] for i in keep]
+    spec = "-".join("_".join(map(str, e)) for e in sub)
+    job = xdev.Job("c10_016", f"fz:{seed}:{spec}", (10, 10, 0), "vidor")
+    try:
+        pr = F.Project(job, ROOT)
+    except (SystemExit, Exception) as e:                 # noqa: BLE001
+        return None, [], f"base: {str(e)[:120]}"
+    brs = F.branches(pr.base_rcf)
+    probes = []
+    for j, i in enumerate(keep):
+        sig = f"s[{j}]"
+        if sig in brs and len(brs[sig]) == 1:
+            probes.append((sig, brs[sig][0][0], sp[i], port_of(sp[i], ent[i][3:6])))
+    try:
+        fits, rbf = pr.force_batch(probes, want_rbf=True)
+    except Exception as e:                               # noqa: BLE001
+        return None, [], f"fit: {str(e)[:120]}"
+    if not rbf:
+        return None, [], "no bitstream"
+    return cells(rbf, ZERO), [bool(ok) for ok, _m in fits], "ok"
+
+
+ZERO = None
+
+
+def case(c):
+    import classsolve as CS
+    ks, name, v, miss = c
+    k = ks.split("|")
+    pv = CS.parse(v)
+    u = f"{k[0]}_X{pv[1] + int(k[2])}_Y{pv[2] + int(k[3])}_N0_I{k[1]}"
+    f0, l0 = ANC[(pv[1], pv[2])]
+    want = {(f0 + fr) * CS.ROW + l0 + rr for fr, rr in miss}
+    code = {(f0 + fr) * CS.ROW + l0 + rr for fr, rr in SOL[ks]["code"]}
+    rec = {"key": ks, "build": name, "v": v, "u": u, "missing": miss, "steps": []}
+    try:
+        seed, ent, sp = original(name)
+    except Exception as e:                               # noqa: BLE001
+        rec["error"] = f"original: {e}"
+        return rec
+    tgt = [i for i, p in enumerate(sp) if any(a == u and b == v for a, b in zip(p, p[1:]))]
+    if not tgt:
+        rec["error"] = "target hop not on any source net's route"
+        return rec
+    t = tgt[0]
+    orig = cells(open(os.path.join(FUZZ, name[:-len(".route.json")] + ".rbf"), "rb").read(), ZERO)
+    rec["original has the cell"] = want <= orig
+
+    def step(keep, label):
+        cs, hon, msg = rebuild(seed, ent, sp, sorted(keep), f"{label}")
+        j = sorted(keep).index(t)
+        r = {"step": label, "nets": len(keep), "msg": msg,
+             "target honoured": bool(hon[j]) if j < len(hon) else False,
+             "code set": bool(cs) and code <= cs, "cell set": bool(cs) and want <= cs}
+        rec["steps"].append(r)
+        return r
+
+    others = [i for i in range(len(ent)) if i != t]
+    r0 = step(set(range(len(ent))), "all nets, forced")
+    if not (r0["target honoured"] and r0["code set"] and r0["cell set"]):
+        rec["result"] = "the rebuild doesn't reproduce the cell" if r0["target honoured"] else "target not honoured"
+        return rec
+    r1 = step({t}, "the target's net alone")
+    if r1["target honoured"] and r1["cell set"]:
+        rec["result"] = "the target's net alone sets the cell"
+        rec["cause nets"] = [t]
+        rec["paths"] = {str(t): sp[t]}
+        return rec
+    keep = others
+    while len(keep) > 1 and len(rec["steps"]) < 24:
+        a_, b_ = keep[:len(keep) // 2], keep[len(keep) // 2:]
+        with ThreadPoolExecutor(2) as ex:
+            ra, rb = ex.map(lambda h: step(set(h[1]) | {t}, h[0]), [("half A", a_), ("half B", b_)])
+        if ra["target honoured"] and ra["cell set"]:
+            keep = a_
+        elif rb["target honoured"] and rb["cell set"]:
+            keep = b_
+        else:
+            rec["result"] = "neither half keeps the cell: the cause needs nets from both"
+            break
+    else:
+        rec["result"] = "reduced to one net" if len(keep) == 1 else "step limit"
+    rec["cause nets"] = keep
+    if len(keep) <= 8:                                   # confirm: the target with only the cause nets sets the cell
+        rc_ = step(set(keep) | {t}, "confirm: the cause nets with the target")
+        rec["confirmed"] = rc_["target honoured"] and rc_["cell set"]
+    rec["paths"] = {str(i): sp[i] for i in keep[:8]} | {"target": sp[t]}
+    rec["entries"] = {str(i): ent[i] for i in keep[:8]} | {"target": ent[t]}
+    return rec
+
+
+def main() -> int:
+    global ZERO, ANC, SOL
+    import basegen as B
+    a = sys.argv[1:]
+    ncase = int(a[a.index("--cases") + 1]) if "--cases" in a else 4
+    jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 4
+    ZERO = np.frombuffer(open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read(), dtype=np.uint8)
+    ANC = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    SOL = json.load(open(os.path.join(OUT, "measured_classsolve.json")))
+    rep = json.load(open(os.path.join(OUT, os.environ.get("HOLDOUT_REPORT", "holdout_report_worker.json"))))["eval_failures"]
+    # one case per switch kind pair, then more, each with a fuzz build present
+    bykind = collections.defaultdict(list)
+    for ks, e in sorted(rep.items()):
+        for n, v, w, cs in e["where"]:
+            if w == "missing" and os.path.exists(os.path.join(FUZZ, n)) and ks in SOL:
+                bykind[ks.split("|")[0] + "->" + ks.split("|")[4]].append((ks, n, v, cs))
+                break
+    cases = []
+    while len(cases) < ncase and any(bykind.values()):
+        for kd in sorted(bykind):
+            if bykind[kd] and len(cases) < ncase:
+                cases.append(bykind[kd].pop(0))
+    with ThreadPoolExecutor(jobs) as ex:
+        res = list(ex.map(case, cases))
+    json.dump(res, open(os.path.join(OUT, "fzreduce.json"), "w"), indent=1)
+    for r in res:
+        print(f"{r['key']}  {r['build'][:40]}: {r.get('error') or r.get('result')}; "
+              f"steps {[(s['step'], s['nets'], s['cell set']) for s in r['steps']]}")
+    return 0
+
+
+ANC = SOL = None
+
+if __name__ == "__main__":
+    sys.exit(main())
