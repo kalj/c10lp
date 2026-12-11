@@ -324,7 +324,7 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
     lc = le_config(k, pos[0][1])
     if lc is None:
         return k, None, "source LE configuration unknown"
-    code = codes[0] - lc
+    code = codes[0] - lc - lut_of_v_lab(pos[0][1])
     if not code:
         return k, None, "empty code"
     if len(code) > 4:
@@ -333,6 +333,23 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
         return k, None, "implausible size (> 4 cells)"
     code = sorted([c // ROW, c % ROW - ROW // 2] for c in code)
     return k, {"code": code, "pos": len(pos), "positions": len(positions), "neg": len(neg)}, "accepted"
+
+
+def lut_of_v_lab(v):
+    """Every LUT cell of v's LAB, relative to v's anchor, as codes.  A LUT mask is data, never routing configuration; the
+    fuzz designs' destination LE (mask 5555) always accompanies a hop into its local line, and le_config subtracts
+    only the source LE: 17-cell codes held 14 LUT cells of v's LAB (external review, PR #1, note 4)."""
+    import lutpos
+    pv = parse(v)
+    f0, l0 = _IX["anc"][(pv[1], pv[2])]
+    out = set()
+    for n in range(0, 32, 2):
+        try:
+            for f, i, p in lutpos._predict_phys(pv[1], pv[2], n):
+                out.add((f - f0) * ROW + (i + lutpos.PLANE_START[p] - l0) + ROW // 2)
+        except (ValueError, KeyError):
+            pass
+    return out
 
 
 def _solve_many(ks):
