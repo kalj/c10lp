@@ -138,6 +138,13 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> s
             clrn[(k[1], k[2])] = trace(f"LOCAL_INTERCONNECT_X{k[1]}_Y{k[2]}_N0_I{k[3].split('|')[0]}")
         if k[0] == "ctlmux" and k[3].endswith("|2") and ("ctlport", k[1], k[2], "SCLR") in rules:
             sclr[(k[1], k[2])] = trace(f"LOCAL_INTERCONNECT_X{k[1]}_Y{k[2]}_N0_I{k[3].split('|')[0]}")
+    # every LAB with a register must be clocked (review T4: the decompiler assumed K for every register): the LAB's
+    # clock through a line or straight from its buffer, and its row's clock select
+    for (x, y) in sorted({(k[1], k[2]) for k in rules if k[0] == "pair"}):
+        if ("clk_line", x, y) not in rules and ("clk_direct", x, y) not in rules:
+            problems.append(f"LAB X{x}Y{y} has a register but no decoded LAB clock")
+        if not any(k[0] == "rowclock" and k[2] == y for k in rules):
+            problems.append(f"row Y{y} has a register but no decoded row clock select")
     regs = []
     for x, y, n in used:
         cells = lutpos._predict_phys(x, y, n)

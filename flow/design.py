@@ -201,7 +201,8 @@ def main() -> int:
     d = re.search(r"core bits differing (\d+)", out)
     t = "timing: PASS" in out
     print("\n".join(ln for ln in out.splitlines() if "timing:" in ln or "honoured" in ln or "core bits" in ln))
-    exact = bool(m and d and m[1] == "0" and m[2] == m[3] and d[1] == "1")
+    import ycheck as _Y
+    exact = bool(m and d and m[1] == "0" and m[2] == m[3] and _Y.only_rcf_bit(out))
     sys.path[:0] = [os.path.join(HERE, x) for x in ("lib", "flow", "mapping", "hwtests")]
     import explain as E
     import gate

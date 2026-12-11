@@ -3055,3 +3055,17 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   "about 1,200" and "1,344 ... 0 false" replaced by these; the decode and proof described as self-consistency with
   the assembler's codes (the codes are tested by Quartus and on silicon); validation scope stated (one generator, one
   area).
+- 2026-12-11 15:30 **Review T4 / T6.** Decoder (sdecode.py): every core bit the file clears against the baseline must be
+  one the decoded configuration clears (zero_own_bits, the clock tree's zero cells, a decoded control port's zero cells,
+  a row clock's cleared select and the spine cell, the other second-path alternative): 56-64 per example, all
+  explained; the periphery must equal the strict builds' reference (data/strict_periphery.json, 20 bytes, from the
+  silicon-passed files); "other" set cells only the clock tree's, D5's block-mux select for the decoded line, frame 0
+  (header) and the periphery; the cache's staleness list now has measured_drv_here / measured_classsolve. Decompiler:
+  every LAB with a register needs a decoded LAB clock and row clock select. certify refuses to run without hopfix.json
+  or measured_class_hold.json. Negative controls: a wrongly cleared core bit, a changed periphery bit, a removed LAB
+  clock select: each caught. Gate (gate.py): CRC init and byte order must be the template's; all four periphery copies
+  equal and every periphery CRC valid, always; ycheck.only_rcf_bit: "identical" only with no core bit differing or
+  exactly (47, 197, 4) in ours (design.py, strictval.py). The header sum stays exempt (the chip doesn't check it).
+  The five examples pass every new check, byte-identical to the silicon-passed files. Memory: twice today jobs were
+  stopped for low memory (rcffuzz's whole-die planner holds ~19 GB); fuzzing now only on the worker, heavy jobs here
+  one at a time under a guard that stops them below 4 GB available.

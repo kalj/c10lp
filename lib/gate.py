@@ -37,6 +37,24 @@ def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=()) -> 
     errs = []
     if gc.crc_frames != g.crc_frames or gc.frame != 255:
         errs.append(f"frame CRCs: {len(gc.crc_frames)} valid, template {len(g.crc_frames)}")
+    # the candidate's CRC parameters are inferred from its own frames: they must be the template's (review T6: CRCs
+    # recomputed under another init or byte order passed)
+    if (gc.init, gc.byteorder) != (g.init, g.byteorder):
+        errs.append(f"CRC init / byte order {hex(gc.init)} {gc.byteorder}, template {hex(g.init)} {g.byteorder}")
+    # the periphery is stored four times; every copy must equal the first, and every logical frame's CRC be valid
+    # (review T6: only copy 0 was checked, and only with periph_bits declared)
+    import periph
+    s0p = g.preamble + periph.FIRST * g.frame
+    plog = periph.logical(cand, gc)
+    for k in range(len(plog)):
+        for q in range(periph.LOGICAL):
+            base = s0p + periph.REP * (k * periph.LOGICAL + q)
+            if len({cand[base + r] for r in range(periph.REP)}) != 1:
+                errs.append(f"periphery logical frame {k} byte {q}: the four copies differ")
+                break
+        blk = plog[k]
+        if rbfgeom.crc16(blk[:periph.LOGICAL - 2], g.init) != int.from_bytes(blk[-2:], g.byteorder):
+            errs.append(f"periphery logical frame {k}: CRC invalid")
     allowed: set[tuple[int, int]] = set()
     for x, y, n in les:
         for f, p, b in lutpos._predict_phys(x, y, n):
@@ -53,9 +71,6 @@ def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=()) -> 
         nlog = len(periph.logical(cand, gc))
         crc_bytes |= {s0 + periph.REP * (k * periph.LOGICAL + periph.LOGICAL - 2 + j) + r
                       for k in range(nlog) for j in (0, 1) for r in range(periph.REP)}
-        for k, blk in enumerate(periph.logical(cand, gc)):
-            if rbfgeom.crc16(blk[:periph.LOGICAL - 2], g.init) != int.from_bytes(blk[-2:], g.byteorder):
-                errs.append(f"periphery logical frame {k}: CRC invalid")
     bad = []
     for i, (a, c) in enumerate(zip(template, cand)):
         d = a ^ c

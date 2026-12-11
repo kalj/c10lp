@@ -138,7 +138,8 @@ def rule_bundles(labs) -> dict:
 
 
 SOURCES = ("measured_class.json", "measured_class_hold.json", "measured_drv_class.json", "measured_corner_class.json",
-           "measured_corner_pooled.json", "measured_sel.json", "measured_iopath.json", "hopfix.json", "iopaths.json")
+           "measured_corner_pooled.json", "measured_sel.json", "measured_iopath.json", "hopfix.json", "iopaths.json",
+           "measured_drv_here.json", "measured_classsolve.json")   # (the last two: review T4)
 
 
 class Decoder:
@@ -228,6 +229,11 @@ class Decoder:
             else:
                 amb[v] = sorted(k for k, _c in top)
         explained = frozenset().union(*chosen.values()) if chosen else frozenset()
+        # D5's block-input mux (out/d5mux.json, a fixed bundle): exactly the select cells of the line the decoded output
+        # path enters D5's I/O block on
+        d5 = json.load(open(os.path.join(OUT, "d5mux.json")))
+        lines = {k[1].rsplit("_I", 1)[1] for k in chosen if isinstance(k[1], str) and k[1].startswith("LOCAL_INTERCONNECT_X6_Y0_")}
+        d5sel = {tuple(c) for ln in lines for c in d5["select"].get(ln, [])}
         cat = collections.Counter()
         unknown = []
         for c in s:
@@ -241,9 +247,84 @@ class Decoder:
             if z in ("routing", "le"):
                 unknown.append(c)
                 cat["unknown (" + z + " area)"] += 1
-            else:
+            elif c[0] == 0 or 1 <= c[0] <= 36 or c in self.clock_set() or c in d5sel:
+                # frame 0: header and checksums (recomputed by the gate); frames 1-36: the periphery (compared with the
+                # reference below); the global clock tree's set cells (the fixed bundle)
                 cat[z] += 1
-        return {"switches": chosen, "ambiguous": amb, "cells": cat, "unknown": sorted(unknown)}
+            else:
+                unknown.append(c)                        # review T4: "other" cells were never flagged
+                cat["unknown (other area)"] += 1
+        # cells the baseline sets and the file doesn't (review T4: a wrongly cleared bit was invisible): each must be one
+        # the decoded configuration clears, as flow/asm.py does: the empty design's own D5 driver (zero_own_bits.json),
+        # the global clock tree's zero cells (the fixed bundle), a decoded control port's zero cells, a decoded row
+        # clock's cleared select and the spine cell, the other alternative of a decoded second-path select
+        clr_exp = self.expected_clears(chosen)
+        for c in self.cleared(rbf):
+            if c not in clr_exp:
+                unknown.append(c)
+                cat["unknown (cleared)"] += 1
+            else:
+                cat["cleared (explained)"] += 1
+        # the periphery (I/O configuration, frames 1-36): the baseline's with exactly the strict builds' bytes
+        bad = self.periphery_diff(rbf)
+        if bad:
+            cat["periphery bytes not as the reference"] = len(bad)
+            unknown += [("periphery", o) for o in bad[:20]]
+        return {"switches": chosen, "ambiguous": amb, "cells": cat, "unknown": sorted(unknown, key=str)}
+
+    def clock_set(self) -> set:
+        if not hasattr(self, "_ck1"):
+            self._ck1 = {(f, p_, b_) for f, p_, b_, v in
+                         json.load(open(os.path.join(OUT, "clockmodel_blink24p_from_blink24q_global.json"))) if v}
+        return self._ck1
+
+    def cleared(self, rbf: bytes) -> set:
+        out = set()
+        for o in range(32 + 37 * 255, min(len(rbf), len(self.zero))):
+            d = self.zero[o] & ~rbf[o] & 0xff
+            if d:
+                f, i = divmod(o - 32, 255)
+                if i >= 253:
+                    continue
+                for p in range(8):
+                    if d >> p & 1:
+                        out.add((f, i, p))
+        return out
+
+    def expected_clears(self, chosen) -> set:
+        import lutpos
+        import routegraph as G
+        import asm
+        out = {tuple(c) for c in json.load(open(os.path.join(OUT, "zero_own_bits.json")))}
+        for f, p_, b_, v in json.load(open(os.path.join(OUT, "clockmodel_blink24p_from_blink24q_global.json"))):
+            if not v:
+                out.add((f, p_, b_))
+        keys = [k for (k, _d) in chosen if isinstance(k, tuple)]
+        clock = False
+        for k in keys:
+            if k[0] == "ctlport":
+                _x, x, y, port = k
+                c0 = lutpos._predict_phys(x, y, 0)
+                f0, lo, bit = lutpos.le_base(c0)
+                l0 = lo + lutpos.PLANE_START[bit]
+                out |= {G.cell_of(f0 + f, l0 + r) for (f, r), val in asm.Asm.CONTROL[port][0].items() if not val}
+            elif k[0] == "rowclock":
+                clock = True
+                _r, xv, y = k
+                low, plane = lutpos.ROW[y]
+                out.add(G.cell_of(asm.Asm.ROWSEL_FRAME[xv], low + lutpos.PLANE_START[plane] - 63))
+            elif k[0] == "osel2":
+                _o, x, y, n, bpar = k
+                c = lutpos._predict_phys(x, y, n)
+                g0, glo, gbit = lutpos.le_base(c)
+                out.add((g0 + 8, glo + (((n // 2) % 2) ^ (1 - bpar)), gbit))
+        if clock:                                        # the spine segment's cell (asm.clock_hop), both halves
+            out |= {(487, 54, 5), (1592, 54, 5), (487, 27, 1), (1592, 27, 1)}
+        return {c for c in out if c}
+
+    def periphery_diff(self, rbf: bytes) -> list:
+        ref = {int(o): v for o, v in json.load(open(os.path.join(HERE, "data", "strict_periphery.json")))["bytes"].items()}
+        return [o for o in range(32 + 255, 32 + 37 * 255) if rbf[o] != ref.get(o, self.zero[o])]
 
 
 def main() -> int:

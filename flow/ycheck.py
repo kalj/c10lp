@@ -51,6 +51,22 @@ CHECK_QSF = ('set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to K\n
              + "".join(f"set_instance_assignment -name FAST_INPUT_REGISTER OFF -to {p}\n" for p in "ABCD"))
 
 
+
+RCF_MODE_BIT = (47, 197, 4)
+
+
+def only_rcf_bit(out: str) -> bool:
+    """ycheck's output says the core is identical but for Quartus's RCF-mode bit: no core bit differing, or exactly one,
+    (47, 197, 4), set in ours and not in Quartus's (external review T6: "core bits differing 1" alone didn't say which)."""
+    import re as _re
+    d = _re.search(r"core bits differing (\d+)", out)
+    if not d:
+        return False
+    if d[1] == "0":
+        return True
+    m = _re.search(r"ours 1: (\[.*?\]) \| Quartus 1: (\[.*?\])", out)
+    return d[1] == "1" and bool(m) and m[1] == str([RCF_MODE_BIT]) and m[2] == "[]"
+
 def fresh_template(top: str):
     """The --fresh template's name (by a hash of netlist, placement and settings: the oracle caches its Quartus
     project by template name) and its extra settings.  Also used by the board tests' gate."""

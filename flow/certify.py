@@ -236,6 +236,9 @@ class Strict:
 
         def load(f):
             p = os.path.join(HERE, "out", f)
+            if not os.path.exists(p) and f in ("hopfix.json", "measured_class_hold.json"):
+                # these two restrict what counts: missing, they'd fail open (review T4), so refuse to run
+                raise SystemExit(f"out/{f} is missing: strict certification refuses to run without it")
             return json.load(open(p)) if os.path.exists(p) else {}
         self.meas, self.cls, self.dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
         self.ccls = load("measured_corner_class.json")

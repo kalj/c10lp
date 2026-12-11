@@ -157,7 +157,8 @@ def run_design(top: str, src: str, regions: list) -> dict:
     per = re.search(r"periphery bytes differing: (\d+)", t)
     rec["xcheck"] = {"honoured": m and [int(m[1]), int(m[2])], "core_differing": d and int(d[1]),
                      "periphery": per and int(per[1]), "timing": ("PASS" if "timing: PASS" in t else "FAIL?") if tim else "not run"}
-    identical = (m and m[1] == m[2]) and (d and int(d[1]) <= 1) and (per and int(per[1]) == 0)
+    import ycheck as _Y
+    identical = (m and m[1] == m[2]) and d and _Y.only_rcf_bit(t) and (per and int(per[1]) == 0)
     rec["identical"] = bool(identical)
     if not (m and d and per):
         # the cross-check didn't run (Quartus rejected its input: rd45093, an invalid net name): unverified, not false

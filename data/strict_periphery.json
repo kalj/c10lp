@@ -1,0 +1,25 @@
+{
+"_comment": "periphery bytes (frames 1-36) that differ from the baseline in every strict build: the D1..D5 I/O setup and the E2 clock input, as in the silicon-passed files (data/c6_sha256.txt); sdecode.py requires a strict file's periphery to be the baseline's with exactly these bytes (review T4)",
+"bytes": {
+"2951": 98,
+"2952": 98,
+"2953": 98,
+"2954": 98,
+"2955": 98,
+"2956": 98,
+"2957": 98,
+"2958": 98,
+"2967": 65,
+"2968": 65,
+"2969": 65,
+"2970": 65,
+"3339": 48,
+"3340": 48,
+"3341": 48,
+"3342": 48,
+"3343": 154,
+"3344": 154,
+"3345": 154,
+"3346": 154
+}
+}
