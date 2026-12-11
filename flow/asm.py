@@ -310,8 +310,9 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
             inst = dinst if dinst in insts else by_net.get(dinst) or by_src.get(dinst)
             if lport in Asm.CONTROL and path and path[-1].startswith("LAB_CONTROL_MUX"):
                 ri = next((i for i, d in insts.items() if d.get("src_reg") == dinst), None)
-                if ri in loc_of:
-                    a.control_port(*loc_of[ri], lport)
+                if ri not in loc_of:                     # review T5: silently dropped, the port left unconfigured
+                    raise SystemExit(f"control port {lport} of {dinst}: no placed register to configure it for")
+                a.control_port(*loc_of[ri], lport)
             if inst is None or not path or pport not in PORTS:
                 continue
             x, y, n = loc_of[inst]

@@ -138,6 +138,8 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
             raise SystemExit(f"M9K output {path[0]} -> {path[1]} not in m9k_drv.json")
         for reg, f, r in drv[key]:                     # "W": the west LAB column's f0, "M": the M9K column's start
             c = G.cell_of((wf if reg == "W" else f0) + f, l0 + r)
+            if c is None:                                # review T5: a None cell was stored
+                raise SystemExit(f"M9K output {path[0]}: no cell at ({f}, {r})")
             cells_v[c] = 1
     (rom,) = sd["roms"].values()
     used = {q for q in rom["data"]} & {v for d in sd["design"].values() for v in d["inputs"].values()}
@@ -298,11 +300,15 @@ def main() -> int:
                     raise SystemExit(f"LAB X{x}Y{y}: enabled and free-running registers share the LAB's enable")
                 if any(design[i].get("ena") for i in regs_here) and any(design[i].get("sclr") for i in regs_here):
                     raise SystemExit(f"LAB X{x}Y{y}: enable and sync clear both need slot 2 (slot 3 not mapped yet)")
+                hit = 0
                 for i in regs_here:
                     if design[i].get(key) == name:
                         blocks[name].append((path + [f"LAB_CONTROL_MUX_X{x}_Y{y}_N0_I{slot}"],
                                              f"\tdest = ( {design[i]['src_reg']}, {port} );"))
                         nroutes += 1
+                        hit += 1
+                if not hit:                              # review T5: a control route that reached no register was dropped
+                    raise SystemExit(f"LAB X{x}Y{y}: control net {name} ({key}) routed but no register there uses it")
                 continue
             dm = re.match(r"([AB])(\d+)$", m[3]) if m else None
             if dm and (int(m[1]), int(m[2])) in dsp_at:

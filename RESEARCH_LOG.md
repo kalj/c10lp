@@ -3069,3 +3069,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   The five examples pass every new check, byte-identical to the silicon-passed files. Memory: twice today jobs were
   stopped for low memory (rcffuzz's whole-die planner holds ~19 GB); fuzzing now only on the worker, heavy jobs here
   one at a time under a guard that stops them below 4 GB available.
+- 2026-12-11 16:10 **Review T5, the rest:** three silent drops are now errors: asm.py, a control-port route whose register
+  isn't placed (the port was left unconfigured); npnr2asm.py, a control route that reaches no register using that net
+  (dropped); npnr2asm.py, an M9K driver cell cell_of can't place (stored as None). Examples byte-identical, make
+  regress 7 / 7. (regress rewrites the tracked out/regress.json each run: reverted here, review C7, open.)
