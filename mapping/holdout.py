@@ -49,7 +49,10 @@ def main() -> int:
     # two halves (review: the held-out set selects the keys, so it can't also give their error rate): keys are accepted
     # on the selection half; the evaluation half, untouched by any choice, counts the accepted keys' failures
     import zlib
-    half = lambda n: "eval" if zlib.crc32(("half|" + n).encode()) % 2 else "select"
+    # (sha256, not crc32: CRC is linear, so crc32("half|" + name) % 2 is fixed by crc32(name)'s low bits, which
+    # held_out had already fixed for fuzz builds: every held-out fuzz build fell into one half, 2026-12-11)
+    import hashlib
+    half = lambda n: "eval" if hashlib.sha256(("half|" + n).encode()).digest()[0] % 2 else "select"
     tested, fail = collections.Counter(), collections.defaultdict(collections.Counter)
     tpos = collections.defaultdict(set)
     etested, efail = collections.Counter(), collections.defaultdict(collections.Counter)
