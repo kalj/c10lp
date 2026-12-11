@@ -3089,3 +3089,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   the strict example files with standard-mode builds; rebuilt.)
 - 2026-12-11 18:00 **Worker r3-076 (clean fuzzing, the review fixes in): 2,300 builds, 212,634 / 230,000 forced nets honoured, 0 errors, 0 back-annotation failures** (the D7 risk didn't occur in practice; the pre-fix builds stay set aside). Its solve over the fuzz builds alone: 43,476 keys, before the acceptance test existed; r3-077 runs the test there (the bitstreams stay on the worker).
 - 2026-12-11 18:20 **Review V5 / V4 (last point):** strictval records keep ycheck's exit code and stderr, a ycheck timeout becomes an unverified record instead of aborting the batch, and every certified record carries the commit and the table fingerprint its build printed. Checked on one fresh design (certified, bit-identical, the fields present).
+- 2026-12-11 19:00 **The two machines' accepted tables as a second test.** First merge: of 5,779 keys accepted on both
+  machines (here: corpus + 95 fuzz builds; worker: 2,300 fuzz builds), 111 had different codes, 95 of them drivers with
+  an extra cell at the source LE: its own configuration cells, set whenever it drives anything, so no held-out build
+  separates them. Fixed: driver codes drop the source LE's whole configuration (the decoder's rule bundles and LUT
+  cells; X-Ray subtracts known bits). Rerun on both: here 97 failing / 7,584 accepted (was 263 / 7,418), worker 341 /
+  34,934 (was 839 / 34,436); disagreements 111 -> 15 of 6,101 shared keys (dropped). **Merged accepted table: 36,402
+  keys** (out/measured_classsolve_accepted.json; used only with C10LP_GOALD=1, and there only where also equal to the
+  model). Review P2: switchmodel.Model.clear_cache() after each tile in strictgap.graph (same graph hash on the area).

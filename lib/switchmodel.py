@@ -405,6 +405,13 @@ class Model:
         out = [G.cell_of(a[0] + f, a[1] + l) for f, l in pr]
         return None if None in out else out
 
+    def clear_cache(self):
+        """Drop the bits() cache (and why / whykey): a walk over many tiles caches every miss, ~20 MB per LAB walked
+        (review P2); clearing per tile keeps the walks near 100 MB.  Later calls recompute: same results."""
+        self._memo.clear()
+        self.why.clear()
+        self.whykey.clear()
+
     def bits(self, u: str, v: str, min_inst: int = 2):
         """Absolute (frame, byte, plane) bits of hop u -> v, or None if the model has no such switch type."""
         k = (u, v, min_inst)

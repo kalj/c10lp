@@ -26,6 +26,7 @@ def graph(window):
             u, v = absn(s, x, y), absn(d, x, y)
             if u and v:
                 g[u].append((v, 0 if not st.status(u, v).startswith('not') else 1))
+        m.clear_cache()                                  # review P2: the model cached every miss of the walk
     return g
 def gap(g, src, dst_lab):
     sx, sy, sl = src
