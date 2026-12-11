@@ -252,6 +252,18 @@ def case(c):
     return rec
 
 
+def on_source_net(ks, name, v):
+    """The hop is on a forced source net s[i] (only those are forced; a hop on a d[i] or XOR-tree route moves when
+    nets are removed: r3-086 picked 5 such cases)."""
+    import classsolve as CS
+    k = ks.split("|")
+    pv = CS.parse(v)
+    u = f"{k[0]}_X{pv[1] + int(k[2])}_Y{pv[2] + int(k[3])}_N0_I{k[1]}"
+    r = json.load(open(os.path.join(FUZZ, name)))
+    return any(a_[0] == u and b_[0] == v for key_, p_ in r["paths"].items() if key_.startswith("s[")
+               for a_, b_ in zip(p_, p_[1:]))
+
+
 def main() -> int:
     global ZERO, ANC, SOL
     import basegen as B
@@ -266,7 +278,7 @@ def main() -> int:
     bykind = collections.defaultdict(list)
     for ks, e in sorted(rep.items()):
         for n, v, w, cs in e["where"]:
-            if w == "missing" and os.path.exists(os.path.join(FUZZ, n)) and ks in SOL:
+            if w == "missing" and os.path.exists(os.path.join(FUZZ, n)) and ks in SOL and on_source_net(ks, n, v):
                 bykind[ks.split("|")[0] + "->" + ks.split("|")[4]].append((ks, n, v, cs))
                 break
     cases = []
