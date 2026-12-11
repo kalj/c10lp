@@ -142,6 +142,11 @@ def run_design(top: str, src: str, regions: list) -> dict:
             rec["certified"] = True
             rec["decode"] = next((l for l in txt.splitlines() if l.startswith("decode:")), "")
             rec["equivalent"] = "EQUIVALENT (" in next((l for l in txt.splitlines() if l.startswith("decompile:")), "")
+            # provenance (review V4): the tables' fingerprint design.py printed, and the commit
+            tb = re.search(r"tables: (\w+)", txt)
+            rec["tables"] = tb[1] if tb else None
+            rec["commit"] = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True,
+                                           text=True).stdout.strip()
             break
     else:
         rec["certified"] = False
@@ -149,9 +154,13 @@ def run_design(top: str, src: str, regions: list) -> dict:
     # the Quartus cross-check of the certified file
     # (timing analysis only with SV_TIMING=1: C4 asks for bit-identity, and quartus_sta was ~20-30% of the check)
     tim = ["--timing"] if os.environ.get("SV_TIMING") == "1" else []
-    p = subprocess.run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, *tim, "--fresh"], cwd=HERE,
-                       capture_output=True, text=True, timeout=3600)
-    t = p.stdout
+    try:
+        p = subprocess.run([sys.executable, "flow/ycheck.py", f"out/{top}.json", top, *tim, "--fresh"], cwd=HERE,
+                           capture_output=True, text=True, timeout=3600)
+        t, rc_, err_ = p.stdout, p.returncode, p.stderr[-300:]
+    except subprocess.TimeoutExpired:                    # review V5: a timeout aborted the batch
+        t, rc_, err_ = "", None, "ycheck timed out (3600 s)"
+    rec["xcheck_rc"], rec["xcheck_stderr"] = rc_, err_    # review V5: kept, not dropped
     m = re.search(r"branches honoured (\d+) / (\d+)", t)
     d = re.search(r"core bits differing (\d+)", t)
     per = re.search(r"periphery bytes differing: (\d+)", t)
