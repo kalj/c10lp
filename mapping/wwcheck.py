@@ -5,7 +5,7 @@
 mapping/holdout.py tests a solved code against the cells of its own mux family.  This check is wider: the strict
 decoder (flow/sdecode.py, with C10LP_GOALD=1: its own cache, out/strict_switches_goald.json) decodes a Quartus corpus
 build, and for each hop u -> v Quartus routed whose class key is accepted (out/measured_classsolve_accepted.json), every
-set cell in a box around the switch's mux (the model's cells, +-2 frames, +-6 rows) must be explained by the decoded
+set or cleared cell in a box around the switch's mux (the model's cells, +-2 frames, +-6 rows) must be explained by the decoded
 configuration.  A cell left unexplained there is either one this switch's code lacks or one of a neighbouring switch the
 tables don't know; a use counts as a failure only when every routed hop into a LAB within one column / row of v is in the
 decoder's tables, of any kind (I/O, C16 / R24, block inputs; else: inconclusive).
@@ -66,8 +66,10 @@ def _chunk(rps):
             res.append((name, None, "decode error", repr(e)[:200]))
             continue
         setc = dec.cells(rbf)
+        # unexplained cells, set or cleared (review, PR #1: a route that must clear a default cell would otherwise pass;
+        # in 1,000 corpus builds every cleared cell in a LAB region was the empty design's own driver, zero_own_bits)
         unk = {(f, i + lutpos.PLANE_START[p]) for c in d["unknown"] if isinstance(c, tuple) and len(c) == 3
-               and isinstance(c[0], int) and c in setc for f, i, p in [c]}
+               and isinstance(c[0], int) for f, i, p in [c]}
         chosen = set(d["switches"])
         known = set(dec.sw)
         for u, v in hops:
