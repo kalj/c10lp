@@ -139,7 +139,11 @@ def rule_bundles(labs) -> dict:
 
 SOURCES = ("measured_class.json", "measured_class_hold.json", "measured_drv_class.json", "measured_corner_class.json",
            "measured_corner_pooled.json", "measured_sel.json", "measured_iopath.json", "hopfix.json", "iopaths.json",
-           "measured_drv_here.json", "measured_classsolve.json")   # (the last two: review T4)
+           "measured_drv_here.json")   # (review T4)
+# solved class codes count only with C10LP_GOALD=1 (certify.Strict): then the accepted table is a source too, so the
+# cache follows the flag (review: the flag must reach every consumer)
+if os.environ.get("C10LP_GOALD") == "1":
+    SOURCES = SOURCES + ("measured_classsolve_accepted.json",)
 
 
 class Decoder:
@@ -265,6 +269,11 @@ class Decoder:
                 cat["unknown (cleared)"] += 1
             else:
                 cat["cleared (explained)"] += 1
+        # and the converse (review, T4 follow-up): everything the decoded configuration needs must be there, not only
+        # every difference explained: a bit that should have changed and didn't equals the baseline and shows up in no diff
+        for c in self.required_missing(rbf, chosen, lines, d5):
+            unknown.append(c)
+            cat["required cell not as written"] += 1
         # the periphery (I/O configuration, frames 1-36): the baseline's with exactly the strict builds' bytes
         bad = self.periphery_diff(rbf)
         if bad:
@@ -321,6 +330,50 @@ class Decoder:
         if clock:                                        # the spine segment's cell (asm.clock_hop), both halves
             out |= {(487, 54, 5), (1592, 54, 5), (487, 27, 1), (1592, 27, 1)}
         return {c for c in out if c}
+
+    def required_missing(self, rbf: bytes, chosen, lines, d5) -> list:
+        """Cells the decoded configuration requires at a value (flow/asm.py writes them so) that the file doesn't have:
+        the empty design's own D5 driver cleared (zero_own_bits.json: else two drivers on D5), the global clock tree's
+        34 cells at their recorded values, D5's block-mux select of the decoded line set and its other cells clear, a
+        decoded control port's cells at their values, a decoded row clock's cleared select and its spine cell, the other
+        alternative of a decoded second-path select."""
+        import lutpos
+        import routegraph as G
+        import asm
+        bit = lambda c: rbf[32 + c[0] * 255 + c[1]] >> c[2] & 1
+        want = {}
+        for c in json.load(open(os.path.join(OUT, "zero_own_bits.json"))):
+            want[tuple(c)] = 0
+        for f, p_, b_, v in json.load(open(os.path.join(OUT, "clockmodel_blink24p_from_blink24q_global.json"))):
+            want[(f, p_, b_)] = 1 if v else 0
+        mux = {tuple(c) for c in d5["cells"]}
+        for ln in lines:
+            sel = {tuple(c) for c in d5["select"].get(ln, [])}
+            for c in mux:
+                want[c] = 1 if c in sel else 0
+        keys = {k for (k, _d) in chosen if isinstance(k, tuple)}
+        for k in keys:
+            if k[0] == "ctlport":
+                _x, x, y, port = k
+                f0, lo, bt = lutpos.le_base(lutpos._predict_phys(x, y, 0))
+                l0 = lo + lutpos.PLANE_START[bt]
+                for (f, r), val in asm.Asm.CONTROL[port][0].items():
+                    c = G.cell_of(f0 + f, l0 + r)
+                    if c:
+                        want[c] = val
+            elif k[0] == "rowclock":
+                _r, xv, y = k
+                low, plane = lutpos.ROW[y]
+                c = G.cell_of(asm.Asm.ROWSEL_FRAME[xv], low + lutpos.PLANE_START[plane] - 63)
+                if c:
+                    want[c] = 0
+                want[((487 if xv <= 20 else 1592), 54, 5) if y < 15 else ((487 if xv <= 20 else 1592), 27, 1)] = 0
+            elif k[0] == "osel2" and ("osel2",) + tuple(k[1:4]) + (1 - k[4],) not in keys:
+                # the other alternative must be clear unless it is decoded too (an LE driving both its buffers)
+                _o, x, y, n, bpar = k
+                g0, glo, gbit = lutpos.le_base(lutpos._predict_phys(x, y, n))
+                want[(g0 + 8, glo + (((n // 2) % 2) ^ (1 - bpar)), gbit)] = 0
+        return sorted((("required", c, v) for c, v in want.items() if bit(c) != v), key=str)
 
     def periphery_diff(self, rbf: bytes) -> list:
         ref = {int(o): v for o, v in json.load(open(os.path.join(HERE, "data", "strict_periphery.json")))["bytes"].items()}

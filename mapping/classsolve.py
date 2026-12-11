@@ -118,13 +118,27 @@ def _load():
     for b, vs in enumerate(ix["intos"]):
         for v in vs:
             into[v].add(b)
+    held = {b for b, n in enumerate(ix["names"]) if held_out(n)}
     for b, hs in enumerate(ix["hops"]):
+        if b in held:                                    # held-out builds: never specimens (mapping/holdout.py)
+            continue
         for u, v in hs:
             every[(u, v)].append(b)
             k = key_of(u, v, anc, MA)
             if k:
                 keyed[k].append((b, v))
-    return dict(ix=ix, anc=anc, every=every, into=into, keyed=keyed, m=S.Model())
+    return dict(ix=ix, anc=anc, every=every, into=into, keyed=keyed, m=S.Model(), held=held)
+
+
+def held_out(name: str) -> bool:
+    """The acceptance test's held-out set (mapping/holdout.py), about 10%; the solver never sees it.  Quartus corpus
+    builds by their template's position (builds of one template with other LUT masks share its routes, so a split by
+    build would leave the same routes on both sides: review D1 / D2); fuzz builds, each with its own routes, by build."""
+    import re
+    import zlib
+    m = re.search(r"_X(\d+)Y(\d+)(?:N\d+)?__", name)
+    key = name if ("__fz" in name or not m) else f"X{m[1]}Y{m[2]}"
+    return zlib.crc32(key.encode()) % 10 == 0
 
 
 def key_of(u, v, anc, MA):
@@ -228,7 +242,7 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
         while tries < 40 and len(neg) < nneg:
             b2 = rnd.randrange(nb)
             tries += 1
-            if b2 not in _IX["into"][v]:
+            if b2 not in _IX["into"][v] and b2 not in _IX["held"]:
                 neg.append((b2, v))
                 if len(neg) % 5 == 0:
                     break
@@ -273,7 +287,8 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
     if not local(codes[0]):
         return k, None, "cells not within one LAB area"
     # contradicted nowhere (review D6): the code's cells are set at every corpus use of the key, not only the sample
-    for b, v in inst[:400]:
+    # (every use: the first 400 were the oldest builds, a few template families)
+    for b, v in inst:
         if not codes[0] <= rel_window(b, v, win):
             return k, None, "contradicted by a corpus use"
     code = codes[0] - le_config(k, pos[0][1])

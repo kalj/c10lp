@@ -248,7 +248,8 @@ class Strict:
         # goal D: codes solved from the corpus per position class (mapping/classsolve.py): only with C10LP_GOALD=1
         # until goal D's acceptance test is validated (external review 2026-12-11, T1: loaded unconditionally they
         # changed strict mode away from the database goal C was validated on)
-        self.csol = load("measured_classsolve.json") if os.environ.get("C10LP_GOALD") == "1" else {}
+        # (only the keys that passed the acceptance test, mapping/holdout.py: held-out builds and known errors)
+        self.csol = load("measured_classsolve_accepted.json") if os.environ.get("C10LP_GOALD") == "1" else {}
         # hops Quartus refused in a cross-check (hopfix.json "refused"): no other source may certify them (review T2:
         # three had a correlation code that won)
         _hf = load("hopfix.json")
@@ -344,10 +345,11 @@ class Strict:
                 # a corner pooled over the regular classes, in a class where it exists (Quartus routed it there)
                 ok = self.rel(cells, lab) == sorted(self.cpool[base]["code"])
                 return "measured (pooled corner)" if ok else "not: cells differ from the pooled corner"
-        # goal D (docs/DECISIONS.md, 2026-12-11): a code solved from the corpus for its class, used where it equals
-        # the switch model's cells at this position: two independent sources (Quartus's own builds pooled over the
-        # class, and the structural model); where the solver erred (1,800 of 105,837 measured instances) it never
-        # matched the model.  Contradictions above (a differing measurement here or for the class) come first.
+        # goal D (docs/DECISIONS.md, 2026-12-11): a code solved from the corpus for its class (mapping/classsolve.py)
+        # that passed the acceptance test (mapping/holdout.py: builds the solver never saw, and Quartus's recorded
+        # corrections), used only where it also equals the switch model's cells at this position.  The two aren't
+        # independent (the model was learnt from the same corpus; review D1 / D2); the held-out test is the check.
+        # Contradictions above (a differing measurement here or for the class) come first.
         if self.csol and not guarded and pu and pv and (pv[1], pv[2]) in self.anc:
             e = self.csol.get(f"{pu[0]}|{pu[3]}|{pu[1] - pv[1]}|{pu[2] - pv[2]}|{pv[0]}|{pv[3]}|{MA.pclass(pv[1], pv[2])}")
             if e:

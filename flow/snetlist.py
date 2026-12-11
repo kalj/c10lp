@@ -143,8 +143,9 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> s
     for (x, y) in sorted({(k[1], k[2]) for k in rules if k[0] == "pair"}):
         if ("clk_line", x, y) not in rules and ("clk_direct", x, y) not in rules:
             problems.append(f"LAB X{x}Y{y} has a register but no decoded LAB clock")
-        if not any(k[0] == "rowclock" and k[2] == y for k in rules):
-            problems.append(f"row Y{y} has a register but no decoded row clock select")
+        region = max(r for r in (0, 13, 21, 30) if r <= x)  # the row clock region of the LAB's column (asm ROWSEL_FRAME)
+        if ("rowclock", region, y) not in rules:
+            problems.append(f"LAB X{x}Y{y} has a register but no row clock select for its region (X{region}, Y{y})")
     regs = []
     for x, y, n in used:
         cells = lutpos._predict_phys(x, y, n)

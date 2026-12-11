@@ -3073,3 +3073,17 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   isn't placed (the port was left unconfigured); npnr2asm.py, a control route that reaches no register using that net
   (dropped); npnr2asm.py, an M9K driver cell cell_of can't place (stored as None). Examples byte-identical, make
   regress 7 / 7. (regress rewrites the tracked out/regress.json each run: reverted here, review C7, open.)
+- 2026-12-11 17:30 **Review follow-ups (PR #1 replies I had missed) and goal D's acceptance test (D1 / D2).** T4 converse:
+  the decoder now requires every decoded feature's cells at their written values, not only every difference explained:
+  zero_own_bits all cleared (else the empty design's D5 driver and ours both drive D5), the clock tree's 34 cells, D5's
+  block-mux select of the decoded line, control ports, row clock selects and spine cells, second-path alternatives
+  (unless both alternatives are decoded: an LE driving both buffers); negative controls (a zero_own cell left set, a
+  clock-tree cell missing, D5's select missing) each caught; the decompiler's row-clock check uses the LAB column's
+  region. Solver: D6 checks every corpus use (47 keys contradicted); the decoder cache depends on the solved table only
+  with C10LP_GOALD=1. **Acceptance test (mapping/holdout.py):** builds held out from solving, Quartus corpus by template
+  position (builds of one template share routes), fuzz by build: 3,783 held-out builds; of 13,284 solved keys, 7,681
+  were tested on 46,769 held-out uses, 263 failed (240 a missing cell, 28 an extra cell) and are rejected. Replay of
+  Quartus's recorded corrections: 27 of 27 reachable reproduced; not covered: 14 (switch kinds outside the solver), 11
+  (the hole / edges), 28 (key not solved). Accepted: 7,418 keys (out/measured_classsolve_accepted.json), the only
+  solved codes certify may use (with C10LP_GOALD=1). Examples byte-identical. (The earlier make regress had overwritten
+  the strict example files with standard-mode builds; rebuilt.)
