@@ -107,6 +107,28 @@ def port_of(path, dst):
 _LI = None
 
 
+XYN = re.compile(r"_X(\d+)_Y(\d+)_")
+
+
+def near_hops(paths, v, skip=()):
+    """Every routed hop (a, b) of any signal with an end within one LAB of v (Kepler, PR #1), as (signal, a, b);
+    signals in `skip` (the forced source nets) left out when skip is given."""
+    pv = XYN.search(v)
+    x0, y0 = int(pv[1]), int(pv[2])
+    out = set()
+    for sg, ps in paths.items():
+        if sg in skip:
+            continue
+        for p_ in ps:
+            for a_, b_ in zip(p_, p_[1:]):
+                for n_ in (a_, b_):
+                    m_ = XYN.search(n_)
+                    if m_ and abs(int(m_[1]) - x0) <= 1 and abs(int(m_[2]) - y0) <= 1:
+                        out.add((sg, a_, b_))
+                        break
+    return out
+
+
 def rebuild(seed, ent, sp, keep, tag):
     """Build the design with nets `keep` (indices into ent), each forced along its original route.  Returns
     (cells or None, honoured [bool per kept net], message)."""
@@ -118,7 +140,7 @@ def rebuild(seed, ent, sp, keep, tag):
     try:
         pr = F.Project(job, ROOT)
     except (SystemExit, Exception) as e:                 # noqa: BLE001
-        return None, [], f"base: {str(e)[:120]}"
+        return None, [], f"base: {str(e)[:120]}", {}
     brs = F.branches(pr.base_rcf)
     probes = []
     for j, i in enumerate(keep):
@@ -128,10 +150,11 @@ def rebuild(seed, ent, sp, keep, tag):
     try:
         fits, rbf = pr.force_batch(probes, want_rbf=True)
     except Exception as e:                               # noqa: BLE001
-        return None, [], f"fit: {str(e)[:120]}"
+        return None, [], f"fit: {str(e)[:120]}", {}
     if not rbf:
-        return None, [], "no bitstream"
-    return cells(rbf, ZERO), [bool(ok) for ok, _m in fits], "ok"
+        return None, [], "no bitstream", {}
+    routes = {sg: [p_ for p_, _d in bl] for sg, bl in (getattr(pr, "last_routes", None) or {}).items()}
+    return cells(rbf, ZERO), [bool(ok) for ok, _m in fits], "ok", routes
 
 
 ZERO = None
@@ -158,14 +181,29 @@ def case(c):
         return rec
     t = tgt[0]
     orig = cells(open(os.path.join(FUZZ, name[:-len(".route.json")] + ".rbf"), "rb").read(), ZERO)
+    ro = json.load(open(os.path.join(FUZZ, name)))
+    opaths = collections.defaultdict(list)
+    for k_, p_ in ro["paths"].items():
+        opaths[k_.split("#")[0]].append([n[0] for n in p_])
+    forced_o = {f"s[{i}]" for i in range(len(ent))}
+    # unforced hops near v, by route only (signal names change with the net numbering of a subset)
+    onear = {(a_, b_) for _s, a_, b_ in near_hops(opaths, v, forced_o)}
     rec["original has the cell"] = want <= orig
 
     def step(keep, label):
-        cs, hon, msg = rebuild(seed, ent, sp, sorted(keep), f"{label}")
+        cs, hon, msg, routes = rebuild(seed, ent, sp, sorted(keep), f"{label}")
         j = sorted(keep).index(t)
+        forced = {f"s[{q}]" for q in range(len(keep))}
+        near = {(a_, b_) for _s, a_, b_ in near_hops(routes, v, forced)}
+        kept_src = {(a_, b_) for q in keep for a_, b_ in zip(sp[q], sp[q][1:])}
         r = {"step": label, "nets": len(keep), "msg": msg,
              "target honoured": bool(hon[j]) if j < len(hon) else False,
-             "code set": bool(cs) and code <= cs, "cell set": bool(cs) and want <= cs}
+             "code set": bool(cs) and code <= cs, "cell set": bool(cs) and want <= cs,
+             # Kepler (PR #1): did the unforced routes near v stay as in the original (a negative step is only
+             # meaningful if they did, or if what moved is gone with the removed nets)
+             "unforced near v: new hops": sorted(near - onear - kept_src)[:12],
+             "unforced near v: original hops gone": len((onear - near)),
+             "_routes": routes}
         rec["steps"].append(r)
         return r
 
@@ -175,12 +213,10 @@ def case(c):
         rec["result"] = "the rebuild doesn't reproduce the cell" if r0["target honoured"] else "target not honoured"
         return rec
     r1 = step({t}, "the target's net alone")
-    if r1["target honoured"] and r1["cell set"]:
+    alone = r1["target honoured"] and r1["cell set"]
+    keep = [] if alone else others
+    if alone:
         rec["result"] = "the target's net alone sets the cell"
-        rec["cause nets"] = [t]
-        rec["paths"] = {str(t): sp[t]}
-        return rec
-    keep = others
     while len(keep) > 1 and len(rec["steps"]) < 24:
         a_, b_ = keep[:len(keep) // 2], keep[len(keep) // 2:]
         with ThreadPoolExecutor(2) as ex:
@@ -193,11 +229,24 @@ def case(c):
             rec["result"] = "neither half keeps the cell: the cause needs nets from both"
             break
     else:
-        rec["result"] = "reduced to one net" if len(keep) == 1 else "step limit"
+        if not alone:
+            rec["result"] = "reduced to one net" if len(keep) == 1 else "step limit"
     rec["cause nets"] = keep
-    if len(keep) <= 8:                                   # confirm: the target with only the cause nets sets the cell
+    if alone:
+        fin = r1["_routes"]
+    elif len(keep) <= 8:                                   # confirm: the target with only the cause nets sets the cell
         rc_ = step(set(keep) | {t}, "confirm: the cause nets with the target")
         rec["confirmed"] = rc_["target honoured"] and rc_["cell set"]
+        fin = rc_["_routes"]
+    else:
+        fin = None
+    if fin is not None:
+        # every routed hop within one LAB of v in the minimal design, forced or not, and the LEs v feeds
+        rec["minimal design: hops near v"] = sorted(near_hops(fin, v))
+        import xdev
+        rec["minimal design: LEs"] = {str(i): {"src": ent[i][:3], "src mask": xdev.FZ_MASKS[ent[i][6]], "dst": ent[i][3:6],
+                                               "dst mask": "5555 (dataa only)", "dst port": port_of(sp[i], ent[i][3:6]),
+                                               "route": sp[i]} for i in sorted(set(keep) | {t})}
     rec["paths"] = {str(i): sp[i] for i in keep[:8]} | {"target": sp[t]}
     rec["entries"] = {str(i): ent[i] for i in keep[:8]} | {"target": ent[t]}
     return rec
@@ -227,7 +276,10 @@ def main() -> int:
                 cases.append(bykind[kd].pop(0))
     with ThreadPoolExecutor(jobs) as ex:
         res = list(ex.map(case, cases))
-    json.dump(res, open(os.path.join(OUT, "fzreduce.json"), "w"), indent=1)
+    for r in res:
+        for s_ in r["steps"]:
+            s_.pop("_routes", None)
+    json.dump(res, open(os.path.join(OUT, "fzreduce.json"), "w"), indent=1, default=list)
     for r in res:
         print(f"{r['key']}  {r['build'][:40]}: {r.get('error') or r.get('result')}; "
               f"steps {[(s['step'], s['nets'], s['cell set']) for s in r['steps']]}")
