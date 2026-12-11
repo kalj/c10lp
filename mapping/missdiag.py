@@ -28,6 +28,7 @@ def main() -> int:
     import classsolve as CS
     import muxanalyse as MA
     import numpy as np
+    import lutpos
     rn = os.environ.get("HOLDOUT_REPORT", "holdout_report_coordinator.json")
     rep = json.load(open(os.path.join(OUT, rn)))["eval_failures"]
     sol = json.load(open(os.path.join(OUT, "measured_classsolve.json")))
@@ -71,18 +72,32 @@ def main() -> int:
                             if k2:
                                 # the neighbour relative to v: its key with its own v's offset from this v
                                 near.add(f"{k2}@{p2[1] - pv[1]},{p2[2] - pv[2]}")
-                    own = []
+                    own, mown = [], []
                     if on:
+                        # routed hops whose key isn't solved: the switch model's cells for them (review: the remaining
+                        # candidate owner of the missing cell)
+                        for u2, v2 in ix["hops"][b]:
+                            k2 = keyof(u2, v2)
+                            if (u2, v2) == (u, v) or (k2 and k2 in sol):
+                                continue
+                            try:
+                                mc = CS._IX["m"].bits(u2, v2) or ()
+                            except Exception:            # noqa: BLE001
+                                mc = ()
+                            mabs = {(f, i + lutpos.PLANE_START[p_]) for f, i, p_ in mc}
+                            if any(absolute(v, c) in mabs for c in miss_rel):
+                                mown.append(u2.split("_X")[0] + "->" + v2.split("_X")[0])
                         for u2, v2 in ix["hops"][b]:
                             k2 = keyof(u2, v2)
                             if k2 and k2 in sol and (u2, v2) != (u, v) and any(absolute(v, c) in code_abs(k2, v2) for c in miss_rel):
                                 own.append(k2)
-                    uses.append((on, near, own))
+                    uses.append((on, near, own, mown))
         on_uses = [x for x in uses if x[0]]
         off_uses = [x for x in uses if not x[0]]
-        for _on, _near, own in on_uses:
+        for _on, _near, own, mown in on_uses:
             owners["the missing cell is another routed hop's code: " + ",".join(sorted({o.split("|")[0] for o in own}))
-                   if own else "no other routed hop's code has it"] += 1
+                   if own else "an unsolved routed hop's model cells: " + ",".join(sorted(set(mown)))
+                   if mown else "no other routed hop has it (solved code or model)"] += 1
         common = set.intersection(*(x[1] for x in on_uses)) if on_uses else set()
         ctx = sorted(((sum(c in x[1] for x in off_uses) / max(len(off_uses), 1), c) for c in common))[:3]
         out[ks] = {"missing": miss_rel, "uses": len(uses), "with the cell": len(on_uses),
