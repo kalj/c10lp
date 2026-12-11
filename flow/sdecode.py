@@ -269,6 +269,9 @@ def main() -> int:
             print("    routed, not decoded:", h, "| ambiguous" if h[1] in r["ambiguous"] else "")
         for h in sorted(dec - routed)[:6]:
             print("    decoded, not routed:", h)
+    # a certified file must decode completely (review T3: this returned 0 with unknown cells or ambiguous destinations)
+    if r.get("unknown") or r.get("ambiguous"):
+        return 1
     return 0
 
 

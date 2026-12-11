@@ -48,6 +48,10 @@ def main() -> int:
     if len(args) != 2:
         raise SystemExit(__doc__)
     src, top = args
+    # no stale result: a failed build must not leave the previous build's file in place (review T3 follow-up)
+    for ext in ("", ".refused"):
+        if os.path.exists(os.path.join(OUT, f"ypnr_{top}.rbf{ext}")):
+            os.remove(os.path.join(OUT, f"ypnr_{top}.rbf{ext}"))
     # a ROM ($readmemh) goes to one M9K (yosys/c10lp_m9k.txt, M8); other designs synthesise as before
     is_rom = "$readmem" in open(src).read()
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
@@ -164,6 +168,26 @@ def main() -> int:
             print("decode: " + (c.stdout.strip().splitlines() or ["(failed)"])[0])
             e = subprocess.run([sys.executable, "flow/snetlist.py", src, top], cwd=HERE, capture_output=True, text=True)
             print("decompile: " + (e.stdout.strip().splitlines() or ["(failed)"])[-1])
+        # strict mode fails closed (external review 2026-12-11, T3 / T5): no certificate, an incomplete decode, no
+        # proof, or a hop the assembler didn't model (other than D5's block-input mux, which the D5 bundle writes)
+        why = []
+        if "certified by construction" not in r.stdout:
+            why.append("not certified")
+        elif c.returncode:
+            why.append("decode incomplete (unknown cells or ambiguous destinations)")
+        elif e.returncode or "EQUIVALENT (" not in e.stdout:
+            why.append("decompiled netlist not proven equivalent")
+        mm = re.search(r"not modelled: (\{.*?\})", out or "")
+        if mm:
+            import ast as _ast
+            um = {k: v for k, v in _ast.literal_eval(mm[1]).items() if k != "LOCAL_INTERCONNECT -> BLOCK_INPUT_MUX"}
+            if um:
+                why.append(f"hops the assembler didn't model: {um}")
+        if why:
+            if os.path.exists(rbf):
+                os.replace(rbf, rbf + ".refused")
+            print(f"STRICT: REFUSED ({'; '.join(why)}); the file is {rbf}.refused, not to be loaded")
+            return 1
     if "--no-check" in sys.argv:
         # no Quartus: certify.py grades every routing hop by its evidence (in testing: no wrong file certified so
         # far, but a statistical grade, not a proof)

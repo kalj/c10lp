@@ -41,8 +41,10 @@ echo "strict chip database: $(sha256sum "$W/nextpnr/build-strict/share/himbaeche
 ok=0
 while read -r t h; do
     [ "$t" = "#" ] && continue
-    out=$(C10LP_REGIONS=4,8,9,14 C10LP_STRICTPLACE=1 NPNR_PAR=2 make design V=examples/$t.v TOP=$t STRICT=1 NOCHECK=1 2>&1 || true)
-    cert=$(echo "$out" | grep -c "certified by construction" || true)
+    rc=0
+    out=$(C10LP_REGIONS=4,8,9,14 C10LP_STRICTPLACE=1 NPNR_PAR=2 make design V=examples/$t.v TOP=$t STRICT=1 NOCHECK=1 2>&1) || rc=$?
+    # certified, decoded and proven (design.py exits non-zero otherwise; review T3)
+    cert=$( [ "$rc" -eq 0 ] && echo "$out" | grep -q "decompile: EQUIVALENT (" && echo "$out" | grep -c "certified by construction" || echo 0)
     echo "$out" | grep -E "WARNING|Traceback|Error" | head -3
     got=$( [ -f out/ypnr_$t.rbf ] && sha256sum out/ypnr_$t.rbf | cut -d' ' -f1 || echo none)
     if [ "$cert" -ge 1 ] && [ "$got" = "$h" ]; then echo "$t: certified, byte-identical"; ok=$((ok + 1))

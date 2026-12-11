@@ -141,7 +141,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
             rec["noena"] = ne
             rec["certified"] = True
             rec["decode"] = next((l for l in txt.splitlines() if l.startswith("decode:")), "")
-            rec["equivalent"] = "EQUIVALENT" in next((l for l in txt.splitlines() if l.startswith("decompile:")), "")
+            rec["equivalent"] = "EQUIVALENT (" in next((l for l in txt.splitlines() if l.startswith("decompile:")), "")
             break
     else:
         rec["certified"] = False

@@ -227,6 +227,10 @@ def main() -> int:
     print(f"EQUIVALENT (Yosys: {how})" if ok else "NOT PROVEN EQUIVALENT")
     if not ok:
         print("\n".join((p.stdout + p.stderr).strip().splitlines()[-8:]))
+    # problems (an untraced source became 1'b1) make the proof meaningless: not proven (review T3)
+    if problems:
+        print(f"NOT PROVEN: {len(problems)} decompile problems")
+        return 1
     return 0 if ok else 1
 
 

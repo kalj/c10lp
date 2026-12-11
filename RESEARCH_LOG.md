@@ -3038,3 +3038,10 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (r3-074, r3-075, 310 local) carry that risk; they'll face the new acceptance test (held-out reassembly, replay of
   known errors). An out-of-memory stop here (10 Quartus fits plus a database rebuild) killed the local fuzzing at 310
   of 700 builds.
+- 2026-12-11 13:00 **Review T3 / T5: strict mode fails closed.** design.py (strict) exits non-zero and renames the file
+  to .refused without a certificate, a complete decode, a proof, or with a hop the assembler didn't model (D5's
+  block-input mux excepted: the D5 bundle writes it); a stale file from an earlier build is removed first (a failed
+  lock build had left the previous file in place). sdecode.py exits 1 on unknown cells or ambiguous destinations (a
+  Quartus corpus build: 35 unknown, exit 1), snetlist.py on decompile problems; examples_sha.sh / clonetest.sh
+  require exit 0, the certificate and "decompile: EQUIVALENT ("; strictval.py matches "EQUIVALENT (" (not "NOT PROVEN
+  EQUIVALENT"). The five examples still rebuild byte-identical to the silicon-passed files through the new checks.
