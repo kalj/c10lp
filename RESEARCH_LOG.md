@@ -3006,7 +3006,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-11 00:05 **Release confirmation (worker r3-073, at 9f4c66d): fresh-clone test 5 / 5 certified and byte-identical;
   C3 composition set 19 / 19 certified, all bit-identical to Quartus** (was 17 / 19: the two refused designs now certify
   with enables as logic). Tagged goal-c.
-- 2026-12-11 09:20 **Goal D, D-R1: the class-pooled corpus solver (mapping/classsolve.py).** Baseline: of 711,513 LAB
+- 2026-12-11 09:05 **Goal D, D-R1: the class-pooled corpus solver (mapping/classsolve.py).** Baseline: of 711,513 LAB
   routing switches in the standard database 35.6% are verified; pooled per position class, 12.0% more were used 6+
   times in the corpus, 19.5% 1-5 times, 32.9% never (they need fuzzing). The solver (X-Ray's segmatch pooled over a
   class, over 39,960 corpus builds; index of hops and set cells built in 30 s): 14,575 class keys solved. Validated
@@ -3017,7 +3017,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   "solved for its class")**: every one of the 1,800 solver errors differed from the model; where a polluted driver
   measurement (another driver's cells included, never accepted) disagreed, solver and model agreed with each other.
   About 85,000 more switch instances (10,104 keys) verified: ~47.5% chip-wide.
-- 2026-12-11 09:50 **Chip-wide verified coverage 35.6% -> 46.4%** (330,414 of 711,513 LAB routing switches) with the
+- 2026-12-11 09:38 **Chip-wide verified coverage 35.6% -> 46.4%** (330,414 of 711,513 LAB routing switches) with the
   solved class codes. **D-R2, the fuzzer (mapping/rcffuzz.py), X-Ray style:** builds of an xdev "fz:" design (net i:
   a source LUT -> a single-input LUT at chosen LEs anywhere on the die), each net forced (RCF, one fit) through a still
   unverified switch, one per class key per build, with accepted switches preferred for the rest of the route and the
@@ -3025,7 +3025,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   corpus format, indexed by classsolve.py with the Quartus corpus. First build: 29 / 30 forced nets honoured; Quartus
   takes ~15 s a build (the planner's routing graph ~10 min once). rcfforce.force_batch now keeps the back-annotated
   routes (last_routes).
-- 2026-12-11 12:00 **External review (PR #1, docs/REVIEW_2026-12-11.md) taken up; first fixes.** T1 (confirmed, my
+- 2026-12-11 11:14 **External review (PR #1, docs/REVIEW_2026-12-11.md) taken up; first fixes.** T1 (confirmed, my
   error this morning): the solved class codes were loaded unconditionally and let r4r4 hops the spine / contradiction
   guards refuse through (rd17007's hop: "solved for its class"); now only with C10LP_GOALD=1, and guarded hops never
   reach the solved branch. T2 (confirmed, from goal C): three hops Quartus refused in cross-checks were certified by
@@ -3038,14 +3038,14 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (r3-074, r3-075, 310 local) carry that risk; they'll face the new acceptance test (held-out reassembly, replay of
   known errors). An out-of-memory stop here (10 Quartus fits plus a database rebuild) killed the local fuzzing at 310
   of 700 builds.
-- 2026-12-11 13:00 **Review T3 / T5: strict mode fails closed.** design.py (strict) exits non-zero and renames the file
+- 2026-12-11 11:21 **Review T3 / T5: strict mode fails closed.** design.py (strict) exits non-zero and renames the file
   to .refused without a certificate, a complete decode, a proof, or with a hop the assembler didn't model (D5's
   block-input mux excepted: the D5 bundle writes it); a stale file from an earlier build is removed first (a failed
   lock build had left the previous file in place). sdecode.py exits 1 on unknown cells or ambiguous destinations (a
   Quartus corpus build: 35 unknown, exit 1), snetlist.py on decompile problems; examples_sha.sh / clonetest.sh
   require exit 0, the certificate and "decompile: EQUIVALENT ("; strictval.py matches "EQUIVALENT (" (not "NOT PROVEN
   EQUIVALENT"). The five examples still rebuild byte-identical to the silicon-passed files through the new checks.
-- 2026-12-11 13:40 **Review V4 / S1 / T4 wording: the evidence behind each number committed.** All 60 validation
+- 2026-12-11 11:24 **Review V4 / S1 / T4 wording: the evidence behind each number committed.** All 60 validation
   result files are now in git, the 10 rechecks of "unverified" records in out/xcheck_rechecks.json, finish times in
   out/validation_manifest.json; mapping/valsummary.py writes docs/VALIDATION.md (every batch, every false certificate
   with its cause and fix). The committed-only count before this was 1,058 certified, 1 false (the review's V4); the full
@@ -3055,7 +3055,7 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   "about 1,200" and "1,344 ... 0 false" replaced by these; the decode and proof described as self-consistency with
   the assembler's codes (the codes are tested by Quartus and on silicon); validation scope stated (one generator, one
   area).
-- 2026-12-11 15:30 **Review T4 / T6.** Decoder (sdecode.py): every core bit the file clears against the baseline must be
+- 2026-12-11 12:20 **Review T4 / T6.** Decoder (sdecode.py): every core bit the file clears against the baseline must be
   one the decoded configuration clears (zero_own_bits, the clock tree's zero cells, a decoded control port's zero cells,
   a row clock's cleared select and the spine cell, the other second-path alternative): 56-64 per example, all
   explained; the periphery must equal the strict builds' reference (data/strict_periphery.json, 20 bytes, from the
@@ -3069,11 +3069,11 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   The five examples pass every new check, byte-identical to the silicon-passed files. Memory: twice today jobs were
   stopped for low memory (rcffuzz's whole-die planner holds ~19 GB); fuzzing now only on the worker, heavy jobs here
   one at a time under a guard that stops them below 4 GB available.
-- 2026-12-11 16:10 **Review T5, the rest:** three silent drops are now errors: asm.py, a control-port route whose register
+- 2026-12-11 12:29 **Review T5, the rest:** three silent drops are now errors: asm.py, a control-port route whose register
   isn't placed (the port was left unconfigured); npnr2asm.py, a control route that reaches no register using that net
   (dropped); npnr2asm.py, an M9K driver cell cell_of can't place (stored as None). Examples byte-identical, make
   regress 7 / 7. (regress rewrites the tracked out/regress.json each run: reverted here, review C7, open.)
-- 2026-12-11 17:30 **Review follow-ups (PR #1 replies I had missed) and goal D's acceptance test (D1 / D2).** T4 converse:
+- 2026-12-11 12:45 **Review follow-ups (PR #1 replies I had missed) and goal D's acceptance test (D1 / D2).** T4 converse:
   the decoder now requires every decoded feature's cells at their written values, not only every difference explained:
   zero_own_bits all cleared (else the empty design's D5 driver and ours both drive D5), the clock tree's 34 cells, D5's
   block-mux select of the decoded line, control ports, row clock selects and spine cells, second-path alternatives
@@ -3087,9 +3087,9 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   (the hole / edges), 28 (key not solved). Accepted: 7,418 keys (out/measured_classsolve_accepted.json), the only
   solved codes certify may use (with C10LP_GOALD=1). Examples byte-identical. (The earlier make regress had overwritten
   the strict example files with standard-mode builds; rebuilt.)
-- 2026-12-11 18:00 **Worker r3-076 (clean fuzzing, the review fixes in): 2,300 builds, 212,634 / 230,000 forced nets honoured, 0 errors, 0 back-annotation failures** (the D7 risk didn't occur in practice; the pre-fix builds stay set aside). Its solve over the fuzz builds alone: 43,476 keys, before the acceptance test existed; r3-077 runs the test there (the bitstreams stay on the worker).
-- 2026-12-11 18:20 **Review V5 / V4 (last point):** strictval records keep ycheck's exit code and stderr, a ycheck timeout becomes an unverified record instead of aborting the batch, and every certified record carries the commit and the table fingerprint its build printed. Checked on one fresh design (certified, bit-identical, the fields present).
-- 2026-12-11 19:00 **The two machines' accepted tables as a second test.** First merge: of 5,779 keys accepted on both
+- 2026-12-11 12:49 **Worker r3-076 (clean fuzzing, the review fixes in): 2,300 builds, 212,634 / 230,000 forced nets honoured, 0 errors, 0 back-annotation failures** (the D7 risk didn't occur in practice; the pre-fix builds stay set aside). Its solve over the fuzz builds alone: 43,476 keys, before the acceptance test existed; r3-077 runs the test there (the bitstreams stay on the worker).
+- 2026-12-11 12:50 **Review V5 / V4 (last point):** strictval records keep ycheck's exit code and stderr, a ycheck timeout becomes an unverified record instead of aborting the batch, and every certified record carries the commit and the table fingerprint its build printed. Checked on one fresh design (certified, bit-identical, the fields present).
+- 2026-12-11 13:08 **The two machines' accepted tables as a second test.** First merge: of 5,779 keys accepted on both
   machines (here: corpus + 95 fuzz builds; worker: 2,300 fuzz builds), 111 had different codes, 95 of them drivers with
   an extra cell at the source LE: its own configuration cells, set whenever it drives anything, so no held-out build
   separates them. Fixed: driver codes drop the source LE's whole configuration (the decoder's rule bundles and LUT
@@ -3097,7 +3097,8 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   34,934 (was 839 / 34,436); disagreements 111 -> 15 of 6,101 shared keys (dropped). **Merged accepted table: 36,402
   keys** (out/measured_classsolve_accepted.json; used only with C10LP_GOALD=1, and there only where also equal to the
   model). Review P2: switchmodel.Model.clear_cache() after each tile in strictgap.graph (same graph hash on the area).
-- 2026-12-11 19:30 **Chip-wide verified coverage with the accepted solved codes (C10LP_GOALD=1): 67.4%** (479,324 of 711,513
+- 2026-12-11 13:32 **Chip-wide verified coverage with the accepted solved codes (C10LP_GOALD=1): 67.4%** (479,324 of 711,513
   LAB routing switches; 35.6% this morning). 2.7% unverified but used in the corpus, 29.9% never used at their position
   (fuzzing's target). The whole-die walk peaked at 964 MB with the per-tile cache clearing (review P2; the fuzzer's
   planner held ~19 GB before).
+- 2026-12-11 13:40 **Correction: today's log entries had estimated times** (e.g. 19:30 for an entry committed at 13:32); restamped from their commit times (the review noticed).
