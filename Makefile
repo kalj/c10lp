@@ -124,7 +124,7 @@ strict-db: out/lo_quartus_0000.rbf
 regress: out/lo_quartus_0000.rbf
 	python3 flow/regress.py
 
-.PHONY: chipdb strict-db regress design baseline baseline-quartus blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock npnr-rom test
+.PHONY: chipdb strict-db regress design baseline baseline-quartus blinky blinky-check npnr-blinky npnr-blinky-io npnr-pins npnr-cnt-en npnr-cnt-clr npnr-cnt-sclr npnr-lock npnr-rom test whitelist
 
 # M8: a 16-word ROM in an M9K (examples/rom.v, rom.hex): address from D1..D4, D5 = bit 0 xor bit 1 of the word
 out/rom.json: examples/rom.v examples/rom.hex
@@ -138,3 +138,7 @@ npnr-rom: out/rom.json out/lo_quartus_0000.rbf
 # unit / regression tests (tests/test_*.py; each exits non-zero on failure)
 test:
 	@set -e; for t in tests/test_*.py; do echo "== $$t"; python3 $$t; done
+
+# the .gitignore whitelist of out/ from the tracked files (tests/test_gitignore.py checks they match)
+whitelist:
+	python3 flow/whitelist.py
