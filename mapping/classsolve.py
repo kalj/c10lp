@@ -382,6 +382,11 @@ def solve(jobs: int, minpos: int, keys_file=None):
     res, st = {}, collections.Counter()
     import multiprocessing as mp
     ctx = mp.get_context("fork")                          # workers share the index (copy on write)
+    # the collector writes into every object it scans, so a forked worker gradually copied the whole index (r3-102:
+    # --jobs 3 ran the 61 GB worker below 8 GB at 42,300 builds); frozen objects are never scanned
+    import gc
+    gc.collect()
+    gc.freeze()
     with ProcessPoolExecutor(jobs, mp_context=ctx) as ex:
         for n, out in enumerate(ex.map(_solve_many, chunks)):
             for k, rec, why in out:
