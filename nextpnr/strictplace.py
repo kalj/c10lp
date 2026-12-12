@@ -258,9 +258,14 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
             a.update(fans[u])
         return a
 
-    def cost_of(aff, pos):
-        labs_ = {(pos[x][0], pos[x][1]) for x in aff}
+    def cost_of(aff, pos, labs_=None):
+        labs_ = {(pos[x][0], pos[x][1]) for x in aff} if labs_ is None else labs_
         return 10.0 * sum(unmatched(x, pos) for x in aff) + 10.0 * sum(lab_unmatched(l, pos) for l in labs_)
+
+    # issue #11: the delta was taken over the LABs the affected cells occupy before the move and, separately, after it;
+    # a LAB the move enters counted after but not before, so the tracked cost drifted negative and "cost == 0" never
+    # fired.  C10LP_SP_DELTA=union evaluates both over the union (it changes placements: default off until decided)
+    union = os.environ.get("C10LP_SP_DELTA") == "union"
 
     rnd = random.Random(seed)
     pos, occ = {}, {}
@@ -283,11 +288,14 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
         if v is not None and a not in allowed[v]:
             continue
         aff = aff_of([u] + ([v] if v else []))
-        before = cost_of(aff, pos)
+        labs_u = None
+        if union:
+            labs_u = {(pos[x][0], pos[x][1]) for x in aff} | {(b[0], b[1]), (a[0], a[1])}
+        before = cost_of(aff, pos, labs_u)
         setpos(u, b)
         if v:
             setpos(v, a)
-        after = cost_of(aff, pos)
+        after = cost_of(aff, pos, labs_u)
         dlt = after - before
         if dlt <= 0 or rnd.random() < math.exp(-dlt / max(t, 1e-3)):
             cost += dlt
@@ -302,8 +310,20 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
                 setpos(v, b)
         t = 3.0 * (1 - it / steps) + 0.01
     bad = sum(unmatched(x, pos) for x in luts) + sum(int(lab_unmatched(l, pos)) for l in {(p_[0], p_[1]) for p_ in pos.values()})
+    if os.environ.get("C10LP_SP_CHECK") == "1":         # the tracked cost against a full recomputation (issue #11)
+        print(f"strictplace seed {seed}: tracked cost {cost:.2f}, recomputed {cost_of(luts, pos):.2f}, steps run {it + 1} "
+              f"of {steps}", file=sys.stderr)
     return {"pos": pos, "cost": round(cost, 2), "unreachable": bad, "weak": 0,
             "labs": len({(p_[0], p_[1]) for p_ in pos.values()}), "regions": regions, "rpath": rpath}
+
+
+def _place_or_exit(*args):
+    """place() in a pool worker: a SystemExit there (e.g. "no allowed LE in the box") killed the worker without a result
+    and the parent waited forever (found 2026-12-12); return it instead, for the parent to raise."""
+    try:
+        return place(*args)
+    except SystemExit as e:
+        return {"exit": str(e)}
 
 
 def main() -> int:
@@ -317,7 +337,10 @@ def main() -> int:
     import multiprocessing as mp
     seeds = list(range(seed, seed + 4))
     with mp.get_context("fork").Pool(min(len(seeds), int(os.environ.get("C10LP_SP_JOBS", "4")))) as pool:
-        results = pool.starmap(place, [(netlist, box, s_, ol) for s_ in seeds])
+        results = pool.starmap(_place_or_exit, [(netlist, box, s_, ol) for s_ in seeds])
+    for r in results:
+        if "exit" in r:
+            raise SystemExit(r["exit"])
     for r in results:
         if best is None or (r["unreachable"], r["cost"]) < (best["unreachable"], best["cost"]):
             best = r
