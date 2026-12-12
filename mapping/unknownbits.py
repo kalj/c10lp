@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Goal C (R5): the held-out unknown-bit measure, Project X-Ray style: decode Quartus's own builds (corpus RBFs, never
-used to accept a strict code by position here: a random sample) with the strict decoder (flow/sdecode.py: strictly
-accepted switches, proven rules, LUT and LE configuration) and count the set cells nothing explains.
+"""Goal C (R5): the unknown-bit measure, Project X-Ray style: decode Quartus's own builds (a random sample of corpus
+RBFs) with the strict decoder (flow/sdecode.py: strictly accepted switches, proven rules, LUT and LE configuration) and
+count the set cells nothing explains.  Not a held-out test: the same corpus also fed peeling, correlation, the solver
+and the switch model (issue #21), so this measures how much of what Quartus uses the tables cover, not an
+independent error rate (that is mapping/holdout.py's evaluation half and the direct measurements).
 
 The fraction of a vendor build's set cells the strict database explains says how much of what Quartus actually uses
 is covered; the unexplained ones, grouped by area (routing / LE / other), point at what is still unmeasured.
