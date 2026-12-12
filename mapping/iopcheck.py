@@ -4,9 +4,10 @@
 (issue #26: codes made by the pre-fix reader that were not re-derived).
 
 For each listed hop u -> v: the corpus builds that route it (positives) and the builds that route something else into
-v (negatives, at most --neg).  For each code cell, its real byte (routegraph.cell_of) is read in every positive and
+v (negatives, at most --neg), grouped by the source that drives v in them.  For each code cell, its real byte (routegraph.cell_of) is read in every positive and
 negative.  Around the code (+-3 frames, +-8 rows) every other cell is read too: one set in every positive and in no
-negative is a candidate the code lacks.
+negative was a candidate the code lacks; that missed select cells shared with other inputs (issue #26 / #37), so now: a
+window cell set in every positive and, within each source group of the negatives (>= 2 builds), set in all or none.
 Verdict per hop:
   - "confirmed": >= 3 positives, every code cell set in every positive, no candidate cell;
   - "code cell not always set": a code cell is clear in some positive (the code has a cell that isn't the hop's);
@@ -38,7 +39,7 @@ def main() -> int:
     hops = json.load(open(a[0]))
     nneg = int(a[a.index("--neg") + 1]) if "--neg" in a else 200
     dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "iopcheck.json")
-    rel = json.load(open(os.path.join(OUT, "measured_iopath.json")))
+    rel = json.load(open(os.environ.get("C10LP_IOPATH", os.path.join(OUT, "measured_iopath.json"))))
     want = {tuple(h.split("->")) for h in hops}
     vs = {v for _u, v in want}
     pos, intos = collections.defaultdict(list), collections.defaultdict(list)
@@ -54,7 +55,7 @@ def main() -> int:
             for x, y in zip(ns, ns[1:]):
                 if y in vs and (x, y) not in seen:
                     seen.add((x, y))
-                    (pos[(x, y)] if (x, y) in want else intos[y]).append(rp)
+                    (pos[(x, y)] if (x, y) in want else intos[y]).append((rp, x))
     zero = np.frombuffer(open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read(), dtype=np.uint8)
 
     def bits(rp, cells):
@@ -68,10 +69,11 @@ def main() -> int:
     for h in sorted(hops):
         u, v = h.split("->")
         code = [tuple(c) for c in rel[h]["cells"]]
-        P = pos.get((u, v), [])
+        P = [rp for rp, _x in pos.get((u, v), [])]
         posset = set(P)
-        N = [rp for rp in dict.fromkeys(intos.get(v, [])) if rp not in posset]
-        N = rnd.sample(N, min(nneg, len(N)))
+        Nsrc = [(rp, x) for rp, x in dict.fromkeys(intos.get(v, [])) if rp not in posset]
+        Nsrc = rnd.sample(Nsrc, min(nneg, len(Nsrc)))
+        N = [rp for rp, _x in Nsrc]
         fs = [f for f, _r in code]
         rs = [r for _f, r in code]
         window = [(f, r) for f in range(min(fs) - 3, max(fs) + 4) for r in range(min(rs) - 8, max(rs) + 9)]
@@ -80,11 +82,26 @@ def main() -> int:
         cand = [c for c in window if c not in code]
         allc = [c for c in code if phys.get(c)] + cand
         pb = [x for x in (bits(rp, [phys[c] for c in allc]) for rp in P) if x is not None]
-        nb = [x for x in (bits(rp, [phys[c] for c in allc]) for rp in N) if x is not None]
+        nbs = [(src, b_) for (rp, src) in Nsrc if (b_ := bits(rp, [phys[c] for c in allc])) is not None]
+        nb = [b_ for _s, b_ in nbs]
+        groups = collections.defaultdict(list)            # negatives by the source that drives v there
+        for src, b_ in nbs:
+            groups[src].append(b_)
         nc = len([c for c in code if phys.get(c)])
         code_pos = [sum(x[i] for x in pb) for i in range(nc)]
         code_neg = [sum(x[i] for x in nb) for i in range(nc)]
-        missing = [allc[nc + j] for j in range(len(cand)) if pb and all(x[nc + j] for x in pb) and not any(x[nc + j] for x in nb)]
+        # issue #26 (#37): a select cell shared with other inputs is set in some negatives, so "in no negative" misses it.
+        # Robust: set in every positive, and within each source group of the negatives (>= 2 builds) set in all or
+        # none (a mux's select cells follow the source; a companion or noise cell doesn't)
+        def consistent(j):
+            for bl in groups.values():
+                if len(bl) >= 2 and 0 < sum(b_[nc + j] for b_ in bl) < len(bl):
+                    return False
+            return True
+        missing = [allc[nc + j] for j in range(len(cand))
+                   if pb and all(x[nc + j] for x in pb) and consistent(j)]
+        # (with no source group of >= 2 negatives nothing contradicts a candidate: it stays one, so the code is not
+        # confirmed; the control's R24 hop, with 1 negative, was called confirmed before this)
         if len(pb) < 3:
             verdict = "too few builds"
         elif any(n < len(pb) for n in code_pos):
@@ -96,7 +113,8 @@ def main() -> int:
         verdicts[verdict] += 1
         res[h] = {"verdict": verdict, "code": [list(c) for c in code], "positives": len(pb), "negatives": len(nb),
                   "code cells set in positives": code_pos, "code cells set in negatives": code_neg,
-                  "candidate missing cells": [list(c) for c in missing]}
+                  "candidate missing cells": [list(c) for c in missing],
+                  "negative sources": {s_: len(bl) for s_, bl in groups.items()}}
     json.dump(res, open(dst, "w"), indent=1)
     print(f"{len(hops)} hops, {len(files)} corpus builds read: {dict(verdicts)} -> {os.path.relpath(dst, HERE)}")
     return 0
