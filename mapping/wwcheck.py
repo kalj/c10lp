@@ -14,6 +14,13 @@ Independence: benny's codes were solved from fuzz builds only, so every corpus b
 coordinator accepted is tested on held-out corpus builds only (classsolve.held_out).
 
   C10LP_GOALD=1 wwcheck.py [--builds N] [--jobs J]      -> out/wwcheck_report.json
+  wwcheck.py --goalc [--builds N] [--jobs J]            -> out/wwcheck_goalc_report.json
+
+--goalc (issue #7): the same check of goal C's class codes (measured_class.json: line selects / neighbour links;
+measured_drv_class.json: drivers), with the goal-C decoder (no C10LP_GOALD).  Those codes come from forced probe builds
+(muxenum), never from the Quartus corpus, so every corpus build is unseen by them.  Unlike the class acceptance
+(muxanalyse / drvanalyse, which write off a superset as a stray pair), this check fails a code whose true code has an
+extra cell: the extra cell is set and unexplained in the box.
 """
 from __future__ import annotations
 
@@ -29,6 +36,8 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 CORPUS = os.environ.get("C10LP_CORPUS", os.path.expanduser("~/.cache/c10lp-corpus"))
 BOX_F, BOX_R = 2, 6
+GOALC = "--goalc" in sys.argv
+REPORT = "wwcheck_goalc_report.json" if GOALC else "wwcheck_report.json"
 import re  # noqa: E402
 XY = re.compile(r"_X(\d+)_Y(\d+)")
 
@@ -42,7 +51,10 @@ def _chunk(rps):
     CS._init()
     dec = sdecode.Decoder()                              # one per chunk: add_labs grows with every LAB decoded
     m = S.Model()
-    acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
+    acc = {} if GOALC else json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
+    if GOALC:
+        import certify
+        st = certify.Strict(m)
     anc = dec.anc
     res = []
     for rp in rps:
@@ -73,14 +85,20 @@ def _chunk(rps):
         chosen = set(d["switches"])
         known = set(dec.sw)
         for u, v in hops:
-            k = CS.key_of(u, v, anc, MA)
-            ks = "|".join(map(str, k)) if k else None
-            e = acc.get(ks)
-            if not e:
-                continue
-            by = e.get("accepted_by", [])
-            if "worker" not in by and not held:          # coordinator-only key: held-out corpus builds only
-                continue
+            if GOALC:
+                ck, _lab, table = st.class_key(u, v)
+                if not ck or table not in (st.cls, st.dcls) or st.status(u, v) != "measured for its class":
+                    continue
+                ks = ("class|" if table is st.cls else "drv|") + ck
+            else:
+                k = CS.key_of(u, v, anc, MA)
+                ks = "|".join(map(str, k)) if k else None
+                e = acc.get(ks)
+                if not e:
+                    continue
+                by = e.get("accepted_by", [])
+                if "worker" not in by and not held:      # coordinator-only key: held-out corpus builds only
+                    continue
             try:
                 mc = m.bits(u, v)
             except Exception:                            # noqa: BLE001
@@ -118,7 +136,9 @@ def _chunk(rps):
 
 
 def main() -> int:
-    if os.environ.get("C10LP_GOALD") != "1":
+    if GOALC and os.environ.get("C10LP_GOALD") == "1":
+        raise SystemExit("--goalc: run without C10LP_GOALD (the goal-C decoder)")
+    if not GOALC and os.environ.get("C10LP_GOALD") != "1":
         raise SystemExit("run with C10LP_GOALD=1 (the decoder with the accepted solved codes)")
     a = sys.argv[1:]
     nb = int(a[a.index("--builds") + 1]) if "--builds" in a else 2000
@@ -137,19 +157,25 @@ def main() -> int:
     cat = collections.Counter(r[2] for r in res)
     fails = collections.defaultdict(list)
     uses = collections.Counter()
+    inconc = collections.Counter()
     for name, ks, why, rel in res:
         if why in ("pass", "fail"):
             uses[ks] += 1
+        elif why.startswith("inconclusive"):
+            inconc[ks] += 1
         if why == "fail":
             fails[ks].append((name, rel))
     tested = [k for k in uses]
     nuse, nfail = sum(uses.values()), sum(len(v) for v in fails.values())
     json.dump({"categories": dict(cat), "keys_tested": len(tested), "keys_failing": len(fails),
-               "fails": {k: {"uses": uses[k], "failing": v} for k, v in fails.items()}},
-              open(os.path.join(OUT, "wwcheck_report.json"), "w"), indent=0)
+               "fails": {k: {"uses": uses[k], "failing": v} for k, v in fails.items()},
+               # issue #27: keys the check could judge in none of their uses (inconclusive every time)
+               "inconclusive uses by key": dict(inconc),
+               "keys inconclusive only": sorted(k for k in inconc if not uses[k])},
+              open(os.path.join(OUT, REPORT), "w"), indent=0)
     print(f"builds {len(rps)}; uses {dict(cat)}")
     print(f"conclusive uses {nuse}, failing {nfail} ({100 * nfail / max(nuse, 1):.3f}% per use); keys tested {len(tested)}, "
-          f"failing {len(fails)} ({100 * len(fails) / max(len(tested), 1):.2f}%) -> out/wwcheck_report.json")
+          f"failing {len(fails)} ({100 * len(fails) / max(len(tested), 1):.2f}%) -> out/{REPORT}")
     return 0
 
 

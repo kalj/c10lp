@@ -17,7 +17,8 @@ Per key:
 LUT cells of the LABs around the switch are left out of the window (data, never routing).
 The error rate's 95% upper bound (Clopper-Pearson) over the measured keys is printed.
 
-  tiersample.py [--keys N] [--builds B] [--nets K] [--seed S] [--workers W]     -> out/tiersample.json
+  tiersample.py [--keys N] [--builds B] [--nets K] [--seed S] [--workers W] [--from FILE] [--out F]  -> out/tiersample.json
+  (--from: sample these keys instead of the one-machine tier: a JSON list, or a wwcheck report's "keys inconclusive only")
 Builds go to C10LP_FUZZ (default out/tiersample_builds/): bitstreams, never pushed.
 """
 from __future__ import annotations
@@ -59,6 +60,12 @@ def main() -> int:
     nkeys, nb, nets, seed, workers = opt("--keys", 300), opt("--builds", 4), opt("--nets", 20), opt("--seed", 5150), opt("--workers", 8)
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
     prov = sorted(k for k, e in acc.items() if len(e.get("accepted_by", [])) == 1)
+    if "--from" in a:
+        # issue #27: the population from a file instead (a JSON list of keys, or a wwcheck report's "keys inconclusive
+        # only"), accepted keys of either tier
+        src = json.load(open(a[a.index("--from") + 1]))
+        src = src.get("keys inconclusive only", []) if isinstance(src, dict) else src
+        prov = sorted(k for k in set(src) if k in acc)
     rnd = random.Random(seed)
     sample = rnd.sample(prov, min(nkeys, len(prov)))
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
@@ -170,7 +177,8 @@ def main() -> int:
         verdicts[v_] = verdicts.get(v_, 0) + 1
     n = verdicts.get("confirmed", 0) + verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
     k = verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
-    json.dump(res, open(os.path.join(OUT, "tiersample.json"), "w"), indent=1, default=list)
+    dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json")
+    json.dump(res, open(dst, "w"), indent=1, default=list)
     print(f"{len(sample)} sampled of {len(prov)} one-machine keys: {verdicts}")
     print(f"measured {n}: wrong or doubtful {k} -> error rate {100 * k / max(n, 1):.2f}%, 95% upper bound "
           f"{100 * upper95(k, n):.2f}% (counting every 'possible extra cell' as an error until followed up)")
