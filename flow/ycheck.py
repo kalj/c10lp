@@ -55,10 +55,45 @@ CHECK_QSF = ('set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to K\n
 RCF_MODE_BIT = (47, 197, 4)
 
 
+WHOLE_OK = "whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
+
+
+def whole_file(mine: bytes, q: bytes) -> list[str]:
+    """Every byte of the two files compared (issue #9: the comparison skipped the header, frame 0, the CRC bytes and a
+    length difference).  Quartus's file is brought to ours' RCF-mode bit, its frame CRCs recomputed, the header's
+    one-bit sum bytes taken from ours where they differ in bit 0 only, and its header CRC recomputed; then the files
+    must be byte-identical.  Returns the problems (empty: identical but for the RCF-mode bit's consequences)."""
+    import lutpatch
+    import rbfgeom
+    if len(mine) != len(q):
+        return [f"length {len(mine)}, Quartus's {len(q)}"]
+    g = rbfgeom.infer(q)
+    adj = bytearray(q)
+    f, by, b = RCF_MODE_BIT
+    o = g.preamble + f * g.frame + by
+    adj[o] = (adj[o] & ~(1 << b)) | (mine[o] & (1 << b))
+    lutpatch.patch_crc(adj, g)
+    for i in range(lutpatch.HDR_SUM, lutpatch.HDR_SUM + 32):
+        if (adj[i] ^ mine[i]) in (0, 1):
+            adj[i] = mine[i]
+    adj[lutpatch.HDR_CRC:lutpatch.HDR_CRC + 2] = rbfgeom.crc16(bytes(adj[33:lutpatch.HDR_CRC]), 0xFFFF).to_bytes(2, "little")
+    bad = [i for i in range(len(mine)) if mine[i] != adj[i]]
+
+    def where(i):
+        if i < g.preamble:
+            return "header"
+        fr, p = divmod(i - g.preamble, g.frame)
+        return f"frame {fr} byte {p}" + (" (CRC)" if p >= g.frame - 2 else "")
+    return [f"{len(bad)} bytes differ beyond the RCF-mode bit, e.g. " + ", ".join(f"0x{i:05X} {where(i)}" for i in bad[:6])] if bad else []
+
+
 def only_rcf_bit(out: str) -> bool:
     """ycheck's output says the core is identical but for Quartus's RCF-mode bit: no core bit differing, or exactly one,
-    (47, 197, 4), set in ours and not in Quartus's (external review T6: "core bits differing 1" alone didn't say which)."""
+    (47, 197, 4), set in ours and not in Quartus's (external review T6: "core bits differing 1" alone didn't say which),
+    and the whole file compares equal apart from that bit's checksums (issue #9)."""
     import re as _re
+    if WHOLE_OK not in out:
+        return False
     d = _re.search(r"core bits differing (\d+)", out)
     if not d:
         return False
@@ -124,14 +159,27 @@ def main() -> int:
     full = pr.base_rcf[:pr.base_rcf.index("signal_name")] + ours + "\n".join(keep) + "\n"
     open(pr.work + "/fuzz.rcf", "w").write(full)
     pr._qsf(True)
+    # no earlier run's output may stand in for this one (issue #9: pr.rbf() converts whatever SOF is there)
+    for old in ("output_files/fuzz.sof", "current.rbf"):
+        if os.path.exists(os.path.join(pr.work, old)):
+            os.remove(os.path.join(pr.work, old))
     try:
         rc, out = F.run(pr.work, tool="quartus_fit")
         errs = re.findall(r"Error on line number (\d+) in Routing Constraints File", out)
-        F.run(pr.work, tool="quartus_asm")
+        if rc:
+            print(f"FAIL: quartus_fit exit code {rc}: {out.strip().splitlines()[-1][:200] if out.strip() else ''}")
+            return 2
+        rca, outa = F.run(pr.work, tool="quartus_asm")
+        if rca:
+            print(f"FAIL: quartus_asm exit code {rca}: {outa.strip().splitlines()[-1][:200] if outa.strip() else ''}")
+            return 2
         q = pr.rbf()
         if "--timing" in sys.argv:
             timing(pr.work)
-        F.run(pr.work, "--back_annotate=routing")
+        rcb, outb = F.run(pr.work, "--back_annotate=routing")
+        if rcb:
+            print(f"FAIL: back-annotation exit code {rcb}: {outb.strip().splitlines()[-1][:200] if outb.strip() else ''}")
+            return 2
         got = open(pr.work + "/fuzz.rcf").read()
         if "--save-got" in sys.argv:                    # Quartus's back-annotated routing, for diagnosis (not committed)
             open(sys.argv[sys.argv.index("--save-got") + 1], "w").write(got)
@@ -177,6 +225,8 @@ def main() -> int:
     print(f"core bits differing {len(d)} | ours 1: {[c for c in d if on(mine, c)][:15]} "
           f"| Quartus 1: {[c for c in d if on(q, c)][:15]}  ((47,197,4) is the RCF-mode bit)")
     print("periphery bytes differing:", sum(1 for i in range(32 + 255, 32 + 37 * 255) if mine[i] != q[i]))
+    wf = whole_file(mine, q)
+    print(WHOLE_OK if not wf else "whole file: NOT identical: " + "; ".join(wf))
     return 0
 
 
