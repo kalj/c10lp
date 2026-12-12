@@ -38429,5 +38429,2192 @@
 "R4|32|-1|0|LOCAL_INTERCONNECT|29|x6Y1",
 "R4|32|0|0|LOCAL_INTERCONNECT|29|x6Y1"
 ]
+],
+"another machine solved a different code (held out, issue #32)": {
+"C4|18|-1|-3|LOCAL_INTERCONNECT|17|X19y3": {
+"merged code": [
+[
+-19,
+-6
 ]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+-19,
+-6
+],
+[
+-16,
+31
+],
+[
+-13,
+31
+]
+]
+}
+},
+"C4|18|0|-3|LOCAL_INTERCONNECT|2|X12y3": {
+"merged code": [
+[
+13,
+-8
+],
+[
+15,
+-8
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+13,
+-8
+],
+[
+15,
+-8
+],
+[
+23,
+30
+],
+[
+26,
+31
+]
+]
+}
+},
+"C4|5|0|-3|LOCAL_INTERCONNECT|6|x2y2": {
+"merged code": [
+[
+13,
+-24
+],
+[
+15,
+-24
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+13,
+-24
+]
+]
+}
+},
+"LE_BUFFER|11|0|0|LOCAL_INTERCONNECT|32|x7y1": {
+"merged code": [
+[
+-16,
+-20
+],
+[
+-13,
+-19
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+-16,
+-20
+],
+[
+-13,
+-19
+],
+[
+-1,
+-47
+]
+]
+}
+},
+"LE_BUFFER|11|1|-1|C4|4|X1y0": {
+"merged code": [
+[
+19,
+-88
+],
+[
+22,
+-88
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-88
+],
+[
+22,
+-88
+],
+[
+32,
+-89
+]
+]
+}
+},
+"LE_BUFFER|11|1|-1|C4|4|x0y3": {
+"merged code": [
+[
+19,
+-88
+],
+[
+22,
+-88
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-88
+],
+[
+22,
+-88
+],
+[
+32,
+-88
+],
+[
+33,
+-89
+]
+]
+}
+},
+"LE_BUFFER|11|1|-1|C4|5|X1y0": {
+"merged code": [
+[
+19,
+-93
+],
+[
+22,
+-93
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-93
+],
+[
+22,
+-93
+],
+[
+32,
+-89
+]
+]
+}
+},
+"LE_BUFFER|11|1|-1|C4|5|x3y1": {
+"merged code": [
+[
+19,
+-93
+],
+[
+22,
+-93
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-93
+],
+[
+22,
+-93
+],
+[
+32,
+-89
+]
+]
+}
+},
+"LE_BUFFER|13|1|-1|C4|4|X1y1": {
+"merged code": [
+[
+19,
+-88
+],
+[
+20,
+-88
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-88
+],
+[
+20,
+-88
+],
+[
+32,
+-93
+]
+]
+}
+},
+"LE_BUFFER|13|1|-1|C4|4|x6y3": {
+"merged code": [
+[
+19,
+-88
+],
+[
+20,
+-88
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-88
+],
+[
+20,
+-88
+],
+[
+32,
+-92
+]
+]
+}
+},
+"LE_BUFFER|13|1|-1|C4|5|X1y0": {
+"merged code": [
+[
+19,
+-93
+],
+[
+20,
+-93
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-93
+],
+[
+20,
+-93
+],
+[
+32,
+-93
+]
+]
+}
+},
+"LE_BUFFER|13|1|-1|C4|5|x0y2": {
+"merged code": [
+[
+19,
+-93
+],
+[
+20,
+-93
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-93
+],
+[
+20,
+-93
+],
+[
+32,
+-93
+]
+]
+}
+},
+"LE_BUFFER|13|1|-1|C4|5|x2y3": {
+"merged code": [
+[
+19,
+-93
+],
+[
+20,
+-93
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-93
+],
+[
+20,
+-93
+],
+[
+32,
+-93
+]
+]
+}
+},
+"LE_BUFFER|15|1|-1|C4|5|x5y3": {
+"merged code": [
+[
+19,
+-94
+],
+[
+20,
+-93
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-94
+],
+[
+20,
+-93
+],
+[
+26,
+-96
+],
+[
+32,
+-96
+]
+]
+}
+},
+"LE_BUFFER|15|1|4|C4|17|x6y1": {
+"merged code": [
+[
+19,
+255
+],
+[
+20,
+254
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+255
+],
+[
+20,
+254
+],
+[
+32,
+254
+]
+]
+}
+},
+"LE_BUFFER|16|0|0|LOCAL_INTERCONNECT|34|X19y0": {
+"merged code": [
+[
+-16,
+-36
+],
+[
+-15,
+-36
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+-16,
+-36
+],
+[
+-15,
+-36
+],
+[
+-3,
+-66
+]
+]
+}
+},
+"LE_BUFFER|16|1|-1|C4|6|x1y1": {
+"merged code": [
+[
+19,
+-108
+],
+[
+20,
+-107
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-108
+],
+[
+20,
+-107
+],
+[
+32,
+-106
+]
+]
+}
+},
+"LE_BUFFER|16|1|-1|C4|6|x5y0": {
+"merged code": [
+[
+19,
+-108
+],
+[
+20,
+-107
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-108
+],
+[
+20,
+-107
+],
+[
+32,
+-107
+]
+]
+}
+},
+"LE_BUFFER|18|1|-1|C4|7|X1y0": {
+"merged code": [
+[
+19,
+-111
+],
+[
+20,
+-111
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-111
+],
+[
+20,
+-111
+],
+[
+32,
+-111
+]
+]
+}
+},
+"LE_BUFFER|18|1|-1|C4|7|x4y0": {
+"merged code": [
+[
+19,
+-111
+],
+[
+20,
+-111
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-111
+],
+[
+20,
+-111
+],
+[
+32,
+-111
+]
+]
+}
+},
+"LE_BUFFER|18|1|4|C4|19|x3y2": {
+"merged code": [
+[
+19,
+235
+],
+[
+20,
+235
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+235
+],
+[
+20,
+235
+],
+[
+32,
+239
+],
+[
+32,
+240
+]
+]
+}
+},
+"LE_BUFFER|18|1|4|C4|19|x7y2": {
+"merged code": [
+[
+19,
+235
+],
+[
+20,
+235
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+235
+],
+[
+20,
+235
+],
+[
+32,
+239
+]
+]
+}
+},
+"LE_BUFFER|1|1|-1|C4|0|x5y0": {
+"merged code": [
+[
+19,
+-68
+],
+[
+20,
+-68
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-68
+],
+[
+20,
+-68
+],
+[
+32,
+-69
+]
+]
+}
+},
+"LE_BUFFER|1|1|-1|C4|0|x6y0": {
+"merged code": [
+[
+19,
+-68
+],
+[
+20,
+-68
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-68
+],
+[
+20,
+-68
+],
+[
+23,
+-68
+]
+]
+}
+},
+"LE_BUFFER|1|1|-1|C4|0|x7y1": {
+"merged code": [
+[
+19,
+-68
+],
+[
+20,
+-68
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-68
+],
+[
+20,
+-68
+],
+[
+32,
+-69
+]
+]
+}
+},
+"LE_BUFFER|1|1|-1|C4|1|X1y2": {
+"merged code": [
+[
+19,
+-71
+],
+[
+20,
+-72
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-71
+],
+[
+20,
+-72
+],
+[
+25,
+-69
+],
+[
+32,
+-68
+]
+]
+}
+},
+"LE_BUFFER|1|1|-1|C4|1|x1y0": {
+"merged code": [
+[
+19,
+-71
+],
+[
+20,
+-72
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-71
+],
+[
+20,
+-72
+],
+[
+32,
+-68
+]
+]
+}
+},
+"LE_BUFFER|1|1|4|C4|12|X1y3": {
+"merged code": [
+[
+19,
+281
+],
+[
+20,
+281
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+281
+],
+[
+20,
+281
+],
+[
+32,
+281
+]
+]
+}
+},
+"LE_BUFFER|1|1|4|C4|12|x7y1": {
+"merged code": [
+[
+19,
+281
+],
+[
+20,
+281
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+281
+],
+[
+20,
+281
+],
+[
+32,
+282
+]
+]
+}
+},
+"LE_BUFFER|20|1|-1|C4|7|x3y0": {
+"merged code": [
+[
+19,
+-111
+],
+[
+22,
+-111
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-111
+],
+[
+22,
+-111
+],
+[
+33,
+-115
+]
+]
+}
+},
+"LE_BUFFER|20|1|-1|C4|7|x5y2": {
+"merged code": [
+[
+19,
+-111
+],
+[
+22,
+-111
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-111
+],
+[
+22,
+-111
+],
+[
+32,
+-114
+]
+]
+}
+},
+"LE_BUFFER|22|1|-1|C4|8|X1y0": {
+"merged code": [
+[
+19,
+-118
+],
+[
+20,
+-118
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-118
+],
+[
+20,
+-118
+],
+[
+32,
+-119
+]
+]
+}
+},
+"LE_BUFFER|22|1|-1|C4|8|X2y3": {
+"merged code": [
+[
+19,
+-118
+],
+[
+20,
+-118
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-118
+],
+[
+20,
+-118
+],
+[
+32,
+-119
+]
+]
+}
+},
+"LE_BUFFER|22|1|-1|C4|8|x5y0": {
+"merged code": [
+[
+19,
+-118
+],
+[
+20,
+-118
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-118
+],
+[
+20,
+-118
+],
+[
+32,
+-119
+]
+]
+}
+},
+"LE_BUFFER|22|1|-1|C4|8|x6y3": {
+"merged code": [
+[
+19,
+-118
+],
+[
+20,
+-118
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-118
+],
+[
+20,
+-118
+],
+[
+32,
+-118
+]
+]
+}
+},
+"LE_BUFFER|22|1|-1|C4|8|x7y2": {
+"merged code": [
+[
+19,
+-118
+],
+[
+20,
+-118
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-118
+],
+[
+20,
+-118
+],
+[
+32,
+-118
+]
+]
+}
+},
+"LE_BUFFER|22|1|4|C4|20|x7y0": {
+"merged code": [
+[
+19,
+231
+],
+[
+20,
+231
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+231
+],
+[
+20,
+231
+],
+[
+31,
+230
+],
+[
+32,
+231
+]
+]
+}
+},
+"LE_BUFFER|24|1|-1|C4|9|X1y0": {
+"merged code": [
+[
+19,
+-124
+],
+[
+20,
+-123
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-124
+],
+[
+20,
+-123
+],
+[
+32,
+-123
+]
+]
+}
+},
+"LE_BUFFER|24|1|-1|C4|9|X2y0": {
+"merged code": [
+[
+19,
+-124
+],
+[
+20,
+-123
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-124
+],
+[
+20,
+-123
+],
+[
+32,
+-123
+],
+[
+32,
+-122
+]
+]
+}
+},
+"LE_BUFFER|24|1|-1|C4|9|x7y2": {
+"merged code": [
+[
+19,
+-124
+],
+[
+20,
+-123
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-124
+],
+[
+20,
+-123
+],
+[
+32,
+-122
+]
+]
+}
+},
+"LE_BUFFER|28|0|0|LOCAL_INTERCONNECT|37|x5y2": {
+"merged code": [
+[
+-16,
+-59
+],
+[
+-13,
+-60
+]
+],
+"accepted_by": [
+"coordinator"
+],
+"other solves": {
+"worker": [
+[
+-16,
+-59
+],
+[
+-13,
+-60
+],
+[
+-1,
+-24
+]
+]
+}
+},
+"LE_BUFFER|28|1|-1|C4|10|X1y0": {
+"merged code": [
+[
+19,
+-127
+],
+[
+22,
+-127
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-127
+],
+[
+22,
+-127
+],
+[
+32,
+-131
+]
+]
+}
+},
+"LE_BUFFER|28|1|-1|C4|10|x0y1": {
+"merged code": [
+[
+19,
+-127
+],
+[
+22,
+-127
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-127
+],
+[
+22,
+-127
+],
+[
+32,
+-130
+]
+]
+}
+},
+"LE_BUFFER|28|1|-1|C4|10|x2y2": {
+"merged code": [
+[
+19,
+-127
+],
+[
+22,
+-127
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-127
+],
+[
+22,
+-127
+],
+[
+33,
+-130
+]
+]
+}
+},
+"LE_BUFFER|28|1|-1|C4|10|x3y3": {
+"merged code": [
+[
+19,
+-127
+],
+[
+22,
+-127
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-127
+],
+[
+22,
+-127
+],
+[
+32,
+-131
+]
+]
+}
+},
+"LE_BUFFER|28|1|4|C4|21|X1y3": {
+"merged code": [
+[
+19,
+224
+],
+[
+22,
+224
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+224
+],
+[
+22,
+224
+],
+[
+32,
+219
+]
+]
+}
+},
+"LE_BUFFER|28|1|4|C4|22|x6y3": {
+"merged code": [
+[
+19,
+219
+],
+[
+22,
+219
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+219
+],
+[
+22,
+219
+],
+[
+32,
+220
+]
+]
+}
+},
+"LE_BUFFER|3|1|-1|C4|1|x2y1": {
+"merged code": [
+[
+19,
+-72
+],
+[
+22,
+-72
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-72
+],
+[
+22,
+-72
+],
+[
+32,
+-72
+]
+]
+}
+},
+"LE_BUFFER|3|1|-1|C4|1|x5y0": {
+"merged code": [
+[
+19,
+-72
+],
+[
+22,
+-72
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-72
+],
+[
+22,
+-72
+],
+[
+32,
+-73
+]
+]
+}
+},
+"LE_BUFFER|3|1|-1|C4|1|x6y0": {
+"merged code": [
+[
+19,
+-72
+],
+[
+22,
+-72
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-72
+],
+[
+22,
+-72
+],
+[
+32,
+-72
+]
+]
+}
+},
+"LE_BUFFER|5|1|-1|C4|1|x4y1": {
+"merged code": [
+[
+19,
+-72
+],
+[
+20,
+-72
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-72
+],
+[
+20,
+-72
+],
+[
+32,
+-76
+]
+]
+}
+},
+"LE_BUFFER|5|1|-1|C4|2|x5y2": {
+"merged code": [
+[
+19,
+-77
+],
+[
+20,
+-77
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-77
+],
+[
+20,
+-77
+],
+[
+32,
+-77
+],
+[
+32,
+-76
+]
+]
+}
+},
+"LE_BUFFER|5|1|-1|C4|2|x6y1": {
+"merged code": [
+[
+19,
+-77
+],
+[
+20,
+-77
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-77
+],
+[
+20,
+-77
+],
+[
+32,
+-76
+]
+]
+}
+},
+"LE_BUFFER|5|1|4|C4|13|x0y3": {
+"merged code": [
+[
+19,
+274
+],
+[
+20,
+274
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+274
+],
+[
+20,
+274
+],
+[
+32,
+274
+]
+]
+}
+},
+"LE_BUFFER|7|1|-1|C4|2|x5y0": {
+"merged code": [
+[
+19,
+-78
+],
+[
+20,
+-77
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-78
+],
+[
+20,
+-77
+],
+[
+32,
+-81
+]
+]
+}
+},
+"LE_BUFFER|7|1|-1|C4|2|x6y3": {
+"merged code": [
+[
+19,
+-78
+],
+[
+20,
+-77
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-78
+],
+[
+20,
+-77
+],
+[
+32,
+-80
+]
+]
+}
+},
+"LE_BUFFER|7|1|-1|C4|3|X2y3": {
+"merged code": [
+[
+19,
+-83
+],
+[
+20,
+-84
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-83
+],
+[
+20,
+-84
+],
+[
+32,
+-81
+]
+]
+}
+},
+"LE_BUFFER|9|1|-1|C4|3|x1y0": {
+"merged code": [
+[
+19,
+-84
+],
+[
+20,
+-84
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-84
+],
+[
+20,
+-84
+],
+[
+32,
+-84
+]
+]
+}
+},
+"LE_BUFFER|9|1|-1|C4|3|x2y3": {
+"merged code": [
+[
+19,
+-84
+],
+[
+20,
+-84
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-84
+],
+[
+20,
+-84
+],
+[
+32,
+-85
+]
+]
+}
+},
+"LE_BUFFER|9|1|-1|C4|3|x3y3": {
+"merged code": [
+[
+19,
+-84
+],
+[
+20,
+-84
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-84
+],
+[
+20,
+-84
+],
+[
+32,
+-85
+]
+]
+}
+},
+"LE_BUFFER|9|1|-1|C4|3|x4y1": {
+"merged code": [
+[
+19,
+-84
+],
+[
+20,
+-84
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-84
+],
+[
+20,
+-84
+],
+[
+32,
+-84
+]
+]
+}
+},
+"LE_BUFFER|9|1|-1|C4|3|x5y1": {
+"merged code": [
+[
+19,
+-84
+],
+[
+20,
+-84
+],
+[
+32,
+-84
+]
+],
+"accepted_by": [
+"coordinator"
+],
+"other solves": {
+"worker": [
+[
+19,
+-84
+],
+[
+20,
+-84
+]
+]
+}
+},
+"LE_BUFFER|9|1|-1|C4|4|x1y0": {
+"merged code": [
+[
+19,
+-87
+],
+[
+20,
+-88
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-87
+],
+[
+20,
+-88
+],
+[
+32,
+-84
+]
+]
+}
+},
+"LE_BUFFER|9|1|-1|C4|4|x5y2": {
+"merged code": [
+[
+19,
+-87
+],
+[
+20,
+-88
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+-87
+],
+[
+20,
+-88
+],
+[
+32,
+-85
+]
+]
+}
+},
+"LE_BUFFER|9|1|4|C4|15|x6y2": {
+"merged code": [
+[
+19,
+265
+],
+[
+20,
+265
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+265
+],
+[
+20,
+265
+],
+[
+32,
+266
+]
+]
+}
+},
+"R4|10|0|0|LOCAL_INTERCONNECT|35|x4y2": {
+"merged code": [
+[
+-13,
+-44
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+-18,
+-15
+],
+[
+-13,
+-44
+]
+]
+}
+},
+"R4|12|-3|0|LOCAL_INTERCONNECT|36|x0y2+spine": {
+"merged code": [
+[
+-14,
+-52
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+-17,
+-45
+],
+[
+-14,
+-52
+]
+]
+}
+},
+"R4|16|0|0|LOCAL_INTERCONNECT|31|x4y1": {
+"merged code": [
+[
+-15,
+-9
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+-18,
+-15
+],
+[
+-15,
+-9
+]
+]
+}
+},
+"R4|18|0|4|C4|12|x6y2": {
+"merged code": [
+[
+19,
+280
+],
+[
+20,
+280
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+19,
+280
+]
+]
+}
+},
+"R4|5|0|0|LOCAL_INTERCONNECT|32|X17y3": {
+"merged code": [
+[
+-16,
+-19
+],
+[
+-13,
+-19
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+-18,
+-23
+],
+[
+-16,
+-19
+],
+[
+-13,
+-19
+]
+]
+}
+},
+"R4|8|0|0|LOCAL_INTERCONNECT|34|x3y1": {
+"merged code": [
+[
+-15,
+-36
+]
+],
+"accepted_by": [
+"worker"
+],
+"other solves": {
+"coordinator": [
+[
+-19,
+-28
+],
+[
+-17,
+-28
+],
+[
+-15,
+-36
+]
+]
+}
+}
+}
 }

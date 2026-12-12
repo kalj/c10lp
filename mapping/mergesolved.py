@@ -16,8 +16,13 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main() -> int:
-    tabs, reject = {}, {}
+    tabs, reject, solved = {}, {}, {}
     args = sys.argv[1:]
+    while "--solved" in args:                            # NAME=FILE: a machine's solved table (accepted or not), issue #32:
+        i = args.index("--solved")                       # a key another machine solved differently is a disagreement
+        n_, f_ = args[i + 1].split("=", 1)               # even if that machine didn't accept it
+        solved[n_] = json.load(open(os.path.join(HERE, f_)))
+        del args[i:i + 2]
     while "--reject" in args:                            # a mapping/wwcheck.py report: keys contradicted on Quartus's
         i = args.index("--reject")                       # own bitstreams are out (contradicted nowhere)
         r_ = json.load(open(os.path.join(HERE, args[i + 1])))
@@ -64,13 +69,26 @@ def main() -> int:
                     subset.append((k1, k2))
     for k in same:
         merged.pop(k, None)
-    json.dump({"equal codes (both out)": sorted(same), "subset codes (reported)": subset},
+    # issue #32: a merged key whose code differs from another machine's solve (accepted there or not) is held out: two
+    # sources disagree and it isn't known which is right
+    norm = lambda c: json.dumps(sorted(map(tuple, c)))
+    solve_conflict = {}
+    for k in list(merged):
+        mine = norm(merged[k]["code"])
+        other = {n_: t_[k]["code"] for n_, t_ in solved.items() if k in t_ and n_ not in merged[k]["accepted_by"]
+                 and norm(t_[k]["code"]) != mine}
+        if other:
+            solve_conflict[k] = {"merged code": merged[k]["code"], "accepted_by": merged[k]["accepted_by"], "other solves": other}
+            del merged[k]
+    json.dump({"equal codes (both out)": sorted(same), "subset codes (reported)": subset,
+               "another machine solved a different code (held out, issue #32)": solve_conflict},
               open(os.path.join(HERE, "out", "mergesolved_conflicts.json"), "w"), indent=0)
     json.dump(merged, open(os.path.join(HERE, "out", "measured_classsolve_accepted.json"), "w"), separators=(",", ":"))
     two = sum(1 for e in merged.values() if len(e["accepted_by"]) >= 2)
     print(f"merged {len(merged)} keys: {two} accepted by two or more machines, {len(merged) - two} by one (provisional); "
           f"{dropped} dropped (the machines' codes differ), {rejected} rejected (failed the whole-window check or an evaluation half), "
-          f"{len(same)} out (equal codes into one mux), {len(subset)} subset pairs reported (out/mergesolved_conflicts.json)")
+          f"{len(same)} out (equal codes into one mux), {len(solve_conflict)} held out (another machine solved a different code), "
+          f"{len(subset)} subset pairs reported (out/mergesolved_conflicts.json)")
     return 0
 
 
