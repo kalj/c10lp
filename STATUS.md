@@ -46,8 +46,9 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
 - **Running now:** goal D. The corpus index counted each frame's CRC bytes as configuration (fixed 2026-12-11):
   most "missing cell" failures were checksum bits (120 of the worker's 134 failing keys). After the fix: residual on
   the evaluation half 1 of 1,100 accepted keys here (0.013% per use) and 1 of 36,228 on the worker (1 failing use of
-  371,147). Merged (coordinator + the worker's campaign A, 22,300 fuzz builds): 46,236 keys (966 by both machines);
-  chip-wide **36.6% verified with two tests, 36.4% more provisional**, 27.0% unverified (C10LP_GOALD=1). An
+  371,147). Merged (coordinator + the worker's campaign A, 32,300 fuzz builds after r3-100): 50,588 keys (1,013 by both
+  machines); chip-wide **36.7% verified with two tests, 39.9% more provisional**, 23.4% unverified (C10LP_GOALD=1;
+  2026-12-12). r3-100's evaluation half: 0 failing of 1,111,445 uses. An
   independent campaign B (8,000 builds) agrees on 27,752 of 27,754 shared keys: reported as "replicated", not as a
   second test (the user's decision, 2026-12-12). Whole-window check on Quartus's own builds (mapping/wwcheck.py,
   10,000 corpus builds, current table): 20 failing uses of 119,516 conclusive (0.017%); **23,420 uses (16%) are
@@ -55,16 +56,14 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   known surroundings only (issue #27). A random sample of the one-machine tier measured directly (300 keys,
   forced routes with control builds; mapping/tiersample.py, benny r3-098): 267 confirmed, 2 with extra cells that
   belong to the target line's use (set in every corpus build driving it), 0 wrong of 269 measured: **error rate below
-  1.4% (95% upper bound)** for the keys the fuzz planner reaches (31 of 300 couldn't be measured). **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made
-  by the same reader; two strict switches (C16_X3_Y1/7 -> C16_X3_Y12/0, R24_X5_Y22/0 -> C4_X19_Y23/9) were suspected of
-  lacking one cell each. The C16 one was measured directly (forced through 3 different continuations: the second cell is
-  its own) and corrected on master with the user's approval; the examples are byte-identical to the silicon-passed
-  record. The released pin-path codes were re-checked without CRC bytes (issue #26): of the 76 strict ones, 75 are
-  confirmed (corpus re-check robust to shared select cells, or measured directly with forced routes, or a
-  Quartus-identical build), 1 is held; one one-cell code is being measured (a cell 12 rows from its code, set with
-  every use of the hop and never with another source). The R24 one (a second cell set in 22 / 22 corpus builds, on a fixed pin path, so it may belong to the next hop) stays held
-  (certify: "not measured") until measured with a purpose-built design; no validated or board-passed design used it. Re-verifying the whole table without CRC bytes: 2,735 codes unchanged; a third suspect was measured directly
-  (16 forced builds) and its released code is right. The external review (PR #1): open: V8, C1-C10, P1 / P3-P6.
+  1.4% (95% upper bound)** for the keys the fuzz planner reaches (31 of 300 couldn't be measured). **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made by
+  the same reader as the corpus index; all 76 strict codes in it were re-checked without CRC bytes (issue #26): 75
+  confirmed (sharing-robust corpus re-check, direct measurement with forced routes, or a Quartus-identical build), the
+  R24 one corrected from direct measurement; the examples stay byte-identical to the silicon-passed record. How every
+  released pin-path code is supported apart from correlation: out/iopath_support.json (issue #8). **Open review
+  issues** (GitHub, kalj/c10lp): #3, #4, #5 (validation breadth: batches from the broader generator and an enable-line
+  batch running), #7 (goal-C class codes: the whole-window check on them running), #11 (strict placer), #24 (fuzzer
+  fits: 3 -> 2 per build, r3-102 measures it), #27 (inconclusive whole-window uses).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
@@ -78,7 +77,7 @@ Done when all of these hold with frozen tables:
 | # | Criterion | Today |
 |---|---|---|
 | D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
-| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the standard database's LAB routing switches that are not refuted, chip-wide. Refuted (the user's rule, 2026-12-11): Quartus refused the switch in two or more probes forcing it in different designs, each probe with a comparable forced hop Quartus accepted in the same build; the switch appears in no Quartus corpus build and no fuzz build (probes only after the back-annotation fix 0904d88); listed with its probes in a committed file, its size stated here. Untested switches stay in the denominator. Refuted so far: none (the file doesn't exist yet) | under the reworked acceptance rule (selection / evaluation halves, >= 3 held-out uses at >= 2 positions, two machines' codes agreeing): verified chip-wide **36.6% with two tests** (35.6% measured / rules, 1.0% solved codes both machines accepted) plus **36.4% provisional** (solved, one machine); 27.0% unverified. Error of accepted keys on the worker's untouched evaluation half: 2 of 45,500 keys, 2 failing uses of 734,942 (after the frame-CRC fix of 2026-12-11; before it, 0.113% per use, nearly all checksum bits read as cells). |
+| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the standard database's LAB routing switches that are not refuted, chip-wide. Refuted (the user's rule, 2026-12-11): Quartus refused the switch in two or more probes forcing it in different designs, each probe with a comparable forced hop Quartus accepted in the same build; the switch appears in no Quartus corpus build and no fuzz build (probes only after the back-annotation fix 0904d88); listed with its probes in a committed file, its size stated here. Untested switches stay in the denominator. Refuted so far: none (the file doesn't exist yet) | under the reworked acceptance rule (selection / evaluation halves, >= 3 held-out uses at >= 2 positions, two machines' codes agreeing): verified chip-wide **36.7% with two tests** (35.6% measured / rules, 1.1% solved codes both machines accepted) plus **39.9% provisional** (solved, one machine); 23.4% unverified (2026-12-12, after benny r3-100). Error of accepted keys on the worker's untouched evaluation half: 2 of 45,500 keys, 2 failing uses of 734,942 (after the frame-CRC fix of 2026-12-11; before it, 0.113% per use, nearly all checksum bits read as cells). |
 | D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | strict mode limited to the area, up to ~37 registers |
 | D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | 0 in 830 since the last rule fix, in the area (`docs/VALIDATION.md`) |
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |
