@@ -39,6 +39,15 @@ PORTS = ["DATAA", "DATAB", "DATAC", "DATAD"]
 PHYS = {"DATAC": 0, "DATAD": 1, "DATAB": 2, "DATAA": 3}
 
 
+
+def check_lut_inputs(inst: str, d: dict) -> None:
+    """One net on two LUT inputs: the physical inputs are found per (instance, signal), so both would get one physical
+    input (issue #12; ABC doesn't make such LUTs, a hand-instantiated primitive can): refuse."""
+    sigs = [s_ for s_ in d["inputs"].values() if s_ is not None and not str(s_).startswith("1'b")]
+    if len(sigs) != len(set(sigs)):
+        dup = sorted({s_ for s_ in sigs if sigs.count(s_) > 1})
+        raise SystemExit(f"LUT {inst}: the same net ({', '.join(map(str, dup))}) on two inputs is not supported")
+
 def counter_masks(name: str) -> dict:
     """Functional masks for the 3-bit-group counter templates (div24 family): group j has bits 3j..3j+2 with carry-in
     on datab (n) / dataa (cy); n(3j) = a ^ b, n(3j+1) = a ^ (b & c), n(3j+2) = a ^ (b & c & d), cy = a & b & c & d,
@@ -273,6 +282,7 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
         if inst not in loc_of:
             continue
         x, y, n = loc_of[inst]
+        check_lut_inputs(inst, d)
         perm = [None] * 4
         for k, lp in enumerate(PORTS):
             sig = d["inputs"].get(lp)
