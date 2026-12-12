@@ -23,6 +23,7 @@ Symmetric masks (0000, FFFF, 6996, 9669, ...) are unaffected.
 """
 from __future__ import annotations
 
+import functools
 import itertools
 import os
 import sys
@@ -102,6 +103,11 @@ def unique_perm_mask(mask: int) -> bool:
 
 
 def _predict_phys(x: int, y: int, n: int) -> list[tuple[int, int, int]]:
+    return list(_predict_phys_t(x, y, n))      # a fresh list per call: callers may change it
+
+
+@functools.lru_cache(maxsize=None)                # pure, called millions of times by the strict walk (issue #22)
+def _predict_phys_t(x: int, y: int, n: int) -> tuple[tuple[int, int, int], ...]:
     if x not in FRAME_BASE or y not in ROW or (x, y) in HOLE or n % 2 or not 0 <= n <= 30:
         raise ValueError(f"X{x}Y{y}N{n} is not a LE on the 10CL016")
     low, bit = ROW[y]
@@ -116,7 +122,7 @@ def _predict_phys(x: int, y: int, n: int) -> list[tuple[int, int, int]]:
             b += 1
             byte += 251 if b >= 5 else 252
         res.append((FRAME_BASE[x] + fo, byte, b))
-    return res
+    return tuple(res)
 
 
 

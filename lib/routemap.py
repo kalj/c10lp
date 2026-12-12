@@ -15,6 +15,7 @@ That leaves the PIP's own select bits (or a bundle, when PIPs always occur toget
 """
 from __future__ import annotations
 
+import functools
 import collections
 import json
 import os
@@ -88,6 +89,7 @@ def exact(min_uses: int = 2):
     return res, len(sets)
 
 
+@functools.lru_cache(maxsize=None)       # pure; hot in the strict walk (issue #22)
 def _col_frame(x: int):
     import lutpos
     for y in range(1, 30):

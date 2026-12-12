@@ -18,6 +18,7 @@ LE N0 (frame, row index), as c4drv.json.
 """
 from __future__ import annotations
 
+import functools
 import collections
 import json
 import os
@@ -40,6 +41,7 @@ TRAIN = ("xrkn_c4_jobs.json", "xrkn_c4b_jobs.json", "xrkn_c4c_jobs.json", "xrkn_
 P = re.compile(r"(R4|C4)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 
 
+@functools.lru_cache(maxsize=None)       # pure; hot in the strict walk (issue #22)
 def anchor(x, y):
     try:
         c0 = lutpos._predict_phys(x, y, 0)

@@ -18,6 +18,7 @@ Hops into LUT inputs and LUT -> LE_BUFFER are left to their own models (routing_
 """
 from __future__ import annotations
 
+import functools
 import collections
 import json
 import os
@@ -50,6 +51,7 @@ def kind(key) -> str:
     return "select" if key[2] == "LOCAL_INTERCONNECT" else "driver" if key[0] == "LE_BUFFER" else "wire"
 
 
+@functools.lru_cache(maxsize=None)       # pure; hot in the strict walk (issue #22)
 def parse(n: str):
     m = NODE.match(n.split(":")[0])
     if not m:
