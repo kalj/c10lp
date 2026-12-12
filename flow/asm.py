@@ -376,7 +376,14 @@ def finish(a, name: str, les: dict, outpath_cells: set, placement: dict, sp_meas
     # LE-relative cells are written as the LE's low byte plus an offset; near a plane boundary that can give byte 1 of
     # a plane where the cell is byte 252 of the plane below, or a byte outside 1..252 (row 7's LEs).  Normalise every
     # cell through the row index (routegraph.cell_of, which knows the boundary rule); interior bytes are unchanged.
-    norm = lambda cells: {G.cell_of(f, b + lutpos.PLANE_START[p]) or (f, b, p) for f, b, p in cells}
+    def norm(cells):
+        out = set()
+        for f, b, p in cells:
+            c = G.cell_of(f, b + lutpos.PLANE_START[p])
+            if c is None:                                # issue #19: it was kept as given, and could land in a CRC byte
+                raise SystemExit(f"assembler: cell {(f, b, p)} has no valid byte (outside 1..252 of its frame)")
+            out.add(c)
+        return out
     a.set, a.clear = norm(a.set), norm(a.clear)
     bundle = set(outpath_cells)
     setb = (a.set | bundle) - a.clear

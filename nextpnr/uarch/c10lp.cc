@@ -62,11 +62,13 @@ struct C10lpImpl : HimbaechelAPI
             return true;
         Loc l = ctx->getBelLocation(bel);
         const CellInfo *lut = ctx->getBoundBelCell(ctx->getBelByLocation(Loc(l.x, l.y, l.z - 1)));
-        if (!lut)
-            return true; // the LUT isn't placed yet (constrained placement binds the pair one cell at a time)
-        const NetInfo *d = ff->getPort(id_D);
-        if (!d || lut->getPort(id_F) != d)
-            return false;
+        // the LUT may not be placed yet (constrained placement binds the pair one cell at a time): then only its D
+        // check waits; the LAB-wide control checks below run anyway (issue #19)
+        if (lut) {
+            const NetInfo *d = ff->getPort(id_D);
+            if (!d || lut->getPort(id_F) != d)
+                return false;
+        }
         // LAB-wide controls (LAB_CONTROL_MUX): every register of a LAB shares the clock enable (pair 0, slot 2; a
         // register without one would be gated too) and the sync clear (slot 2 as well, so not both in one LAB), and at
         // most one async clear net drives the LAB (slot 0; per-register enables let others run without it)

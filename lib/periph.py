@@ -52,6 +52,10 @@ def header_weight(k: int, p: int, bit: int) -> int:
 
 def set_bit(buf: bytearray, g: rbfgeom.Geometry, k: int, p: int, bit: int, val: int) -> int:
     """Set logical bit (frame k, byte p, plane bit) in all 4 copies; returns the header-sum delta."""
+    # bounds (issue #19): NFRAMES physical frames hold NFRAMES * 255 / REP bytes, i.e. that many / LOGICAL logical
+    # frames; bytes LOGICAL - 2, LOGICAL - 1 of each are its CRC (fix_crc), not configuration
+    if not (0 <= k < NFRAMES * 255 // (REP * LOGICAL) and 0 <= p < LOGICAL - 2 and 0 <= bit < 8):
+        raise ValueError(f"periphery bit out of range: logical frame {k}, byte {p}, plane {bit}")
     base = _stream_offset(g) + REP * (k * LOGICAL + p)
     old = buf[base] >> bit & 1
     if old == val:

@@ -448,8 +448,11 @@ class Model:
                 if b:
                     self._w, self._wk = "long", self._lk
             # LAB columns followed by clock-spine frames (X12 before the M9K column X13, X29 before X30): their R4 / C4
-            # driver cells sit 4 frames later than elsewhere
-            for xc in (12, 29):
+            # driver cells sit 4 frames later than elsewhere.  Only for codes from relative rules / class tables: an
+            # absolute code (the correlation table, an exact per-position solve) already sits where Quartus put it
+            # (issue #19; no strict switch was affected on 2026-12-12)
+            absolute = (self._w or "") == "corr" or (self._w or "").startswith("solve")
+            for xc in (() if absolute else (12, 29)):
                 if (b and v.startswith(f"R4_X{xc + 1}_") and not f"{u}->{v}" in (self._fix or {})
                         and (xc == 12 or u.startswith("LE_BUFFER"))):   # X29: drivers only (R4 -> R4 into X30 isn't)
                     # an R4 starting in the next column, driven from xc (mul at X18Y6: our X12 + 16 / + 18, Quartus's
@@ -465,6 +468,10 @@ class Model:
                     b2 = [(f + 4, p, pl) if fx + 19 <= f <= fx + 22 else (f, p, pl) for f, p, pl in b]
                     self._w = f"{self._w}+shift" if b2 != b else self._w
                     b = b2
+            if b:
+                # one spelling for every source (issue #13): routegraph.cell_of's, as the decoder and readers use;
+                # a cell with no valid byte stays as it is (asm.finish refuses it)
+                b = [G.cell_of(f, i + lutpos.PLANE_START[p]) or (f, i, p) for f, i, p in b]
             self._memo[k] = b
             self.why[(u, v)] = self._w if b is not None else None
             self.whykey[(u, v)] = (self._wk or f"{u}->{v}") if b is not None else None
@@ -532,11 +539,11 @@ class Model:
             pi = os.path.join(OUT, "measured_iopath.json")
             self._iop = {}
             for k, e in _opt(pi, {}).items():
-                cs = []
-                for f, row in e["cells"]:
-                    p = max((pl for pl, st in lutpos.PLANE_START.items() if st <= row), key=lambda pl: lutpos.PLANE_START[pl])
-                    cs.append((f, row - lutpos.PLANE_START[p], p))
-                self._iop[k] = cs
+                # routegraph.cell_of's spelling (issue #13): rows on a plane boundary have two spellings, and the
+                # "highest plane start <= row" rule gave byte 0 / 1 of the upper plane where cell_of (and Quartus) use
+                # byte 251 / 252 of the lower one; asm.finish normalised it, so no file changed, but the model now says
+                # the same as the decoder and the readers
+                self._iop[k] = [G.cell_of(f, row) for f, row in e["cells"]]
         if f"{u}->{v}" in self._iop:
             self._w = "corr"
             return list(self._iop[f"{u}->{v}"])
