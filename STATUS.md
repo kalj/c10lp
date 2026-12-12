@@ -11,7 +11,7 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
   measured or proven, never inferred from statistics; anything else is refused. **All criteria met (2026-12-10).**
   C1 by construction; C2 coverage: small designs 100% (300 / 300, r3-072), bigger designs 98-99% (196 / 200, 99 / 100); C3 composition set 19 / 19
-  exact; C4 0 false certificates (830 certified since the last rule fix, each bit-identical to Quartus's build; `docs/VALIDATION.md`); C5 every certified file
+  exact; C4 0 false certificates (1,112 certified since the last rule fix, each bit-identical to Quartus's build, 46 of them on a recheck; `docs/VALIDATION.md`); C5 every certified file
   decoded and proven equivalent; C6 5 / 5 strict-certified designs pass on the board without any Quartus comparison;
   C7 fresh clone with Quartus unreachable byte-identical, deterministic routing, same files on both machines, regress
   7 / 7. Scope (the user, 2026-12-09): logic, registers, clock and I/O; memory and multipliers come after goal C.
@@ -60,10 +60,17 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   the same reader as the corpus index; all 76 strict codes in it were re-checked without CRC bytes (issue #26): 75
   confirmed (sharing-robust corpus re-check, direct measurement with forced routes, or a Quartus-identical build), the
   R24 one corrected from direct measurement; the examples stay byte-identical to the silicon-passed record. How every
-  released pin-path code is supported apart from correlation: out/iopath_support.json (issue #8). **Open review
-  issues** (GitHub, kalj/c10lp): #3, #4, #5 (validation breadth: batches from the broader generator and an enable-line
-  batch running), #7 (goal-C class codes: the whole-window check on them running), #11 (strict placer), #24 (fuzzer
-  fits: 3 -> 2 per build, r3-102 measures it), #27 (inconclusive whole-window uses).
+  released pin-path code is supported apart from correlation: out/iopath_support.json (issue #8). **Validation broadened (2026-12-12):** a
+  broader generator (issue #3: multi-level logic, async / sync clears, enables, fan-out, Q the parity of up to 8
+  registers; benny r3-103) and an enable-line batch (issue #4: 99 / 99 identical, 76 with the enable slot in use). The
+  broader batch first showed 36 "false certificates", all async clears: Quartus had promoted each clear to a global
+  network, overriding the routing the cross-check forces; with that promotion off (flow/ycheck.py, issue #38) all 36
+  are bit-identical on the same files, as are the examples. A fresh batch under the corrected check (r3-105) closes
+  #38. The record so far exercised 5,823 of 199,989 strict switches (out/validated_switches.json, issue #5); outside
+  the X4-X9 / Y8-Y14 neighbourhood nothing certifies yet (no certifiable pin path to D5 from there). **Open review
+  issues** (GitHub, kalj/c10lp): #5 (validation spread), #7 (goal-C class codes: a whole-window check found one
+  driver code contradicted at X10Y6; a corrected rerun is due), #11 (strict placer), #24 (fuzzer fits 3 -> 2: about
+  +10-30% builds per hour), #27 (inconclusive whole-window uses), #38 (async clear, above).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
