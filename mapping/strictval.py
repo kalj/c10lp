@@ -34,6 +34,33 @@ DESIGN_BUDGET = int(os.environ.get("SV_DESIGN_BUDGET", "1200"))   # all region a
 RES = os.environ.get("SV_RES", os.path.join(OUT, "strictval.json"))
 
 
+
+def used_switches(top: str) -> dict | None:
+    """The switches the certified file uses, from its decode (out/decoded_TOP.pkl, flow/design.py), each with what
+    certified it (certify.Strict.status) and its goal-C class key or goal-D solved key where it has one (issue #5: which
+    codes the validation record exercised)."""
+    import pickle
+    p = os.path.join(OUT, f"decoded_{top}.pkl")
+    if not os.path.exists(p):
+        return None
+    sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping") if os.path.join(HERE, d) not in sys.path]
+    import certify
+    import classsolve as CS
+    import muxanalyse as MA
+    import switchmodel as S
+    global _ST
+    if "_ST" not in globals():
+        _ST = certify.Strict(S.Model())
+    r = pickle.load(open(p, "rb"))["result"]
+    out = {}
+    for u, v in r["switches"]:
+        if not (isinstance(u, str) and isinstance(v, str)):
+            continue                                     # rule entries (LUTs, LE use), not switches
+        ck, _lab, _t = _ST.class_key(u, v)
+        dk = CS.key_of(u, v, _ST.anc, MA)
+        out[f"{u}->{v}"] = {"status": _ST.status(u, v), "class key": ck, "solved key": "|".join(map(str, dk)) if dk else None}
+    return out
+
 def used_pins(src: str) -> set:
     """The input pins (A..D) a design reads, outside its module header."""
     body = src.split(");", 1)[1] if ");" in src else src
@@ -94,7 +121,9 @@ def one(seed: int, regions: list) -> dict:
 def _one(seed: int, regions: list) -> dict:
     import designcheck as DC
     # SV_MAXREG > 8: the bigger class (10..SV_MAXREG registers; C2's 70% target for 10-37)
-    return run_design(f"rd{seed}", DC.design(seed, int(os.environ.get("SV_MAXREG", "8"))), regions)
+    # SV_ENA=1: every design with a clock enable (issue #4; with SV_NOENA=0 the enables can't become logic)
+    return run_design(f"rd{seed}", DC.design(seed, int(os.environ.get("SV_MAXREG", "8")), os.environ.get("SV_ENA") == "1"),
+                      regions)
 
 
 def run_design(top: str, src: str, regions: list) -> dict:
@@ -154,6 +183,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
             changed = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=HERE,
                                      capture_output=True, text=True).stdout.split("\n")
             rec["dirty"] = [ln[3:] for ln in changed if ln.strip()]
+            rec["switches"] = used_switches(top)            # issue #5: which switches / class keys the design used
             break
     else:
         rec["certified"] = False

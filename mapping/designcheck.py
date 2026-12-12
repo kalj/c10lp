@@ -27,14 +27,16 @@ RES = os.environ.get("DC_RES", os.path.join(OUT, "designcheck.json"))   # DC_RES
 OPS = ["&", "|", "^"]
 
 
-def design(seed: int, maxreg: int = 8) -> str:
+def design(seed: int, maxreg: int = 8, ena: bool = False) -> str:
+    """ena (issue #4): every design gets a clock enable from a pin (otherwise half do); without it a seed's design is
+    as before."""
     rnd = random.Random(seed)
     nreg = rnd.randint(3, 8) if maxreg <= 8 else rnd.randint(10, maxreg)
     sig = ["A", "B", "C", "D"] + [f"r[{i}]" for i in range(nreg)]
     lines = [f"// random design {seed} (mapping/designcheck.py)",
              f"module rd{seed}(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);",
              f"  reg [{nreg - 1}:0] r = 0;"]
-    en = rnd.choice(["A", "B", None, None])
+    en = rnd.choice(["A", "B"] if ena else ["A", "B", None, None])
     for i in range(nreg):
         terms = rnd.sample(sig, rnd.randint(2, 4))
         expr = terms[0]
