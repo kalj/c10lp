@@ -36,6 +36,9 @@ R1_MAX_ARCS = int(os.environ.get("C10LP_R1_MAXARCS", "5000"))
 CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]
 
 
+R2_SEEDS = 4                                              # router2 seeds per round, independent of NPNR_PAR (#10)
+
+
 def run(cmd, log, env, timeout=900):
     """One nextpnr run.  The timeout is only a safety net (the caps stop a run within seconds); if it ever fires the
     result depended on the clock, so it is reported loudly."""
@@ -43,9 +46,10 @@ def run(cmd, log, env, timeout=900):
         try:
             return subprocess.run(cmd + CAPS, stdout=f, stderr=subprocess.STDOUT, timeout=timeout, env=env).returncode
         except subprocess.TimeoutExpired:
-            print(f"WARNING: nextpnr hit the {timeout} s safety timeout ({os.path.basename(log)}): this result depends "
-                  f"on the machine's speed (C7)", file=sys.stderr, flush=True)
-            return 124
+            # a result that depends on the machine's speed is not used (issue #10: it returned 124 like a failed seed,
+            # and the warning went to stderr, which design.py doesn't show)
+            raise SystemExit(f"round: nextpnr hit the {timeout} s safety timeout ({os.path.basename(log)}): the result "
+                             f"would depend on the machine's speed; stopping")
 
 
 def main() -> int:
@@ -101,10 +105,15 @@ def main() -> int:
                     os.remove(f"{log}.s{x}")
         # router2 (negotiated congestion over all nets) on a few seeds before narrowing: router1 often churns to the
         # time limit with 1-3 arcs left (4 of 7 unroutable in the 60-design M6 measurement)
-        r2 = list(range(1, par + 1))
-        with cf.ThreadPoolExecutor(len(r2)) as ex:
-            rcs = list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", "router2", "--write",
-                                                     f"{routed}.r{sd}"], f"{log}.r{sd}", env), r2))
+        # a fixed number of seeds (issue #10: it was NPNR_PAR, so the output could depend on a parallelism setting),
+        # run NPNR_PAR at a time; the lowest seed that routes wins
+        r2 = list(range(1, R2_SEEDS + 1))
+        rcs = []
+        for b0 in range(0, len(r2), par):
+            batch = r2[b0:b0 + par]
+            with cf.ThreadPoolExecutor(len(batch)) as ex:
+                rcs += list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", "router2", "--write",
+                                                          f"{routed}.r{sd}"], f"{log}.r{sd}", env), batch))
         ok = [sd for sd, rc in zip(r2, rcs) if rc == 0]
         for x in r2:
             if not ok or x != ok[0]:
@@ -139,7 +148,12 @@ def main() -> int:
             print(f"round {rnd}: no seed routes and nextpnr names no net:\n{open(log).read()[-600:]}")
             return 1
         placed = os.path.join(OUT, f"npnr_{top}_placed.json")
-        run(base + ["--seed", str(seeds), "--no-route", "--write", placed], log + ".place", env)
+        if os.path.exists(placed):                       # an earlier run's placement must not decide this cut (#10)
+            os.remove(placed)
+        rcp = run(base + ["--seed", str(seeds), "--no-route", "--write", placed], log + ".place", env)
+        if rcp != 0 or not os.path.exists(placed):
+            print(f"round {rnd}: the place-only run failed (exit {rcp}):\n{open(log + '.place').read()[-400:]}")
+            return 1
         mod = next(iter(json.load(open(placed))["modules"].values()))
         bit = mod["netnames"][net]["bits"][0]
         ends = {name: c["attributes"]["NEXTPNR_BEL"] for name, c in mod["cells"].items()

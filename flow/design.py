@@ -20,6 +20,7 @@ openFPGALoader -c usb-blaster out/ypnr_TOP.rbf).
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -97,7 +98,8 @@ def main() -> int:
     sys.path.insert(0, os.path.join(HERE, "lib"))
     import tablefp
     tablefp.require(os.path.join(OUT, "chipdb-strict.bba" if strict else "chipdb-10CL016.bba"),
-                    ("C10LP_GOALD=1 " if tablefp.goald() else "") + ("make strict-db" if strict else "make chipdb"))
+                    ("C10LP_GOALD=1 " if tablefp.goald() else "") + ("make strict-db" if strict else "make chipdb"),
+                    dict(os.environ, C10LP_STRICT="1") if strict else None)
     for gen, skip in tries:
         env = dict(os.environ, C10LP_ROM_SKIP=str(skip), C10LP_M9K_GENERAL=gen)
         if strict:
@@ -149,6 +151,12 @@ def main() -> int:
         for fn in sorted(f_ for f_ in os.listdir(os.path.join(HERE, d)) if f"{d}/{f_}" in tracked):
             h.update(fn.encode() + open(os.path.join(HERE, d, fn), "rb").read())
     print(f"tables: {h.hexdigest()[:16]}")
+    # the settings in force for this output, and the fingerprint of the chip database's tables and settings (issue #17)
+    used = dict(env, C10LP_STRICT="1") if strict else env
+    rec_ = {"settings": tablefp.run_settings(used), "db settings": tablefp.settings(used),
+            "db fingerprint": tablefp.fingerprint(used), "tables": h.hexdigest()[:16]}
+    json.dump(rec_, open(os.path.join(OUT, f"ypnr_{top}.settings.json"), "w"), indent=1, sort_keys=True)
+    print("settings: " + json.dumps(rec_["settings"], sort_keys=True))
     if strict:
         r = subprocess.run([sys.executable, "flow/certify.py", "--strict", top], cwd=HERE, capture_output=True, text=True)
         print("\n".join(r.stdout.strip().splitlines()[:1] + r.stdout.strip().splitlines()[-1:]))

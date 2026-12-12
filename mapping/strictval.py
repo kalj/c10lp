@@ -145,6 +145,8 @@ def run_design(top: str, src: str, regions: list) -> dict:
             # provenance (review V4): the tables' fingerprint design.py printed, and the commit
             tb = re.search(r"tables: (\w+)", txt)
             rec["tables"] = tb[1] if tb else None
+            st = re.search(r"^settings: (\{.*\})$", txt, re.M)           # the settings in force (issue #17)
+            rec["settings"] = json.loads(st[1]) if st else None
             rec["commit"] = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True,
                                            text=True).stdout.strip()
             break

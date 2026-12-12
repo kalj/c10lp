@@ -28,16 +28,33 @@ TABLES = (
     "tapmap.json", "tapmap_orig.json", "limux_dw.json", "lo_quartus_0000.rbf")
 
 
-def goald() -> bool:
-    return os.environ.get("C10LP_GOALD") == "1"
+# the settings that shape a chip database or decoder cache, with their defaults (issue #17): part of the fingerprint
+DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10LP_NO_C4R4": "0", "C10LP_M9K": "1",
+               "C10LP_M9K_GENERAL": "1", "C10LP_DSP": "1", "C10LP_TIMING": "1", "C10LP_FULL_HOPSOLVE": "0"}
 
 
-def fingerprint() -> str:
+def settings(env=None) -> dict:
+    """The effective values of the database-shaping settings in env (default: the environment)."""
+    env = os.environ if env is None else env
+    return {k: env.get(k, d) or d for k, d in DB_SETTINGS.items()}
+
+
+def run_settings(env=None) -> dict:
+    """Every C10LP_* / NPNR_* setting in force (for the record next to an output)."""
+    env = os.environ if env is None else env
+    return {k: v for k, v in sorted(env.items()) if k.startswith(("C10LP_", "NPNR_"))}
+
+
+def goald(env=None) -> bool:
+    return settings(env)["C10LP_GOALD"] == "1"
+
+
+def fingerprint(env=None) -> str:
     h = hashlib.sha256()
     names = list(TABLES) + sorted(os.path.basename(f) for f in glob.glob(os.path.join(OUT, "localfb_oracle*.json")))
-    if goald():
+    if goald(env):
         names.append("measured_classsolve_accepted.json")
-    if os.environ.get("C10LP_FULL_HOPSOLVE") == "1":
+    if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
     for f in names:
         p = os.path.join(OUT, f)
@@ -45,24 +62,25 @@ def fingerprint() -> str:
     r = subprocess.run(["git", "ls-files", "--", "data/*.json"], cwd=HERE, capture_output=True, text=True)
     for f in sorted(r.stdout.split()):
         h.update(f.encode() + open(os.path.join(HERE, f), "rb").read())
-    h.update(b"GOALD=1" if goald() else b"GOALD=0")
+    h.update(json.dumps(settings(env), sort_keys=True).encode())
     return h.hexdigest()[:16]
 
 
-def write(artifact: str) -> str:
-    fp = fingerprint()
-    json.dump({"tables": fp, "goald": goald()}, open(artifact + ".fp", "w"))
+def write(artifact: str, env=None) -> str:
+    fp = fingerprint(env)
+    json.dump({"tables": fp, "goald": goald(env), "settings": settings(env)}, open(artifact + ".fp", "w"), sort_keys=True)
     return fp
 
 
-def require(artifact: str, rebuild: str) -> None:
-    """Stop unless ARTIFACT.fp matches the current tables and flag."""
+def require(artifact: str, rebuild: str, env=None) -> None:
+    """Stop unless ARTIFACT.fp matches the current tables and settings (env: the settings it is used under)."""
     side = artifact + ".fp"
     if not os.path.exists(side):
         raise SystemExit(f"{os.path.relpath(artifact, HERE)} has no table fingerprint: rebuild it ({rebuild})")
     got = json.load(open(side))
-    want = {"tables": fingerprint(), "goald": goald()}
+    want = {"tables": fingerprint(env), "goald": goald(env), "settings": settings(env)}
     if got != want:
-        why = ("built with C10LP_GOALD=" + ("1" if got.get("goald") else "0") + ", now " + ("1" if want["goald"] else "0")
-               if got.get("goald") != want["goald"] else "built from other tables")
+        diff = [f"{k}={got.get('settings', {}).get(k, '?')}, now {v}" for k, v in want["settings"].items()
+                if got.get("settings", {}).get(k) != v]
+        why = ("built with " + "; ".join(diff)) if diff else "built from other tables"
         raise SystemExit(f"{os.path.relpath(artifact, HERE)} was {why}: rebuild it ({rebuild})")
