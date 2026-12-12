@@ -29,6 +29,10 @@ def main() -> int:
         # a wwcheck report ("fails") or a holdout report ("eval_failures": once the rate is taken, a key seen failing on
         # Quartus-routed data leaves the table; the quoted rate, measured before removal, is conservative for the rest)
         reject |= r_.get("fails", {}) | r_.get("eval_failures", {})
+        # a mapping/tiersample.py result: keys measured wrong or doubtful directly (issue #27: r3-106's one 'possible
+        # extra cell' stays out until followed up)
+        reject |= {k: e for k, e in r_.items() if isinstance(e, dict)
+                   and str(e.get("verdict", "")).startswith(("code cell not set", "possible extra cell"))}
         del args[i:i + 2]
     for a in args:
         name, f = a.split("=", 1)

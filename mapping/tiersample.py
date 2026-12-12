@@ -179,7 +179,7 @@ def main() -> int:
     k = verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
     dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json")
     json.dump(res, open(dst, "w"), indent=1, default=list)
-    print(f"{len(sample)} sampled of {len(prov)} one-machine keys: {verdicts}")
+    print(f"{len(sample)} sampled of {len(prov)} {"keys from " + a[a.index("--from") + 1] if "--from" in a else "one-machine keys"}: {verdicts}")
     print(f"measured {n}: wrong or doubtful {k} -> error rate {100 * k / max(n, 1):.2f}%, 95% upper bound "
           f"{100 * upper95(k, n):.2f}% (counting every 'possible extra cell' as an error until followed up)")
     return 0

@@ -50,10 +50,13 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   machines); chip-wide **36.7% verified with two tests, 41.7% more provisional**, 21.6% unverified (C10LP_GOALD=1;
   2026-12-12). r3-102's evaluation half: 0 failing of 1,463,459 uses. An
   independent campaign B (8,000 builds) agrees on 27,752 of 27,754 shared keys: reported as "replicated", not as a
-  second test (the user's decision, 2026-12-12). Whole-window check on Quartus's own builds (mapping/wwcheck.py,
-  10,000 corpus builds, current table): 20 failing uses of 119,516 conclusive (0.017%); **23,420 uses (16%) are
-  inconclusive** (an unknown routed edge nearby, mostly next to I/O paths and long wires), so that rate holds for fully
-  known surroundings only (issue #27). A random sample of the one-machine tier measured directly (300 keys,
+  second test (the user's decision, 2026-12-12). Whole-window check on Quartus's own builds (mapping/wwcheck.py, 10,000 corpus
+  builds, the r3-100 merge): 46 failing uses of 128,387 conclusive (0.036%; the 16 keys and the previous run's 10 are
+  rejected); **22,788 uses (15%) are inconclusive** (an unknown routed hop nearby, mostly next to I/O paths and long
+  wires), so that rate holds for known surroundings only. The keys the check could never judge (1,240, inconclusive in
+  every use) are **bounded by direct measurement** instead: a random 300 forced through their switch (benny r3-106),
+  264 measured, 263 confirmed, 1 with a possible extra cell (now rejected): **error rate below 2.1% (95% upper bound)**
+  (issue #27). A random sample of the one-machine tier measured directly (300 keys,
   forced routes with control builds; mapping/tiersample.py, benny r3-098): 267 confirmed, 2 with extra cells that
   belong to the target line's use (set in every corpus build driving it), 0 wrong of 269 measured: **error rate below
   1.4% (95% upper bound)** for the keys the fuzz planner reaches (31 of 300 couldn't be measured). **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made by
@@ -71,11 +74,11 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   registers; benny r3-103) and an enable-line batch (issue #4: 99 / 99 identical, 76 with the enable slot in use). The
   broader batch first showed 36 "false certificates", all async clears: Quartus had promoted each clear to a global
   network, overriding the routing the cross-check forces; with that promotion off (flow/ycheck.py, issue #38) all 36
-  are bit-identical on the same files, as are the examples. A fresh batch under the corrected check (r3-105) closes
-  #38. The record so far exercised 5,823 of 199,989 strict switches (out/validated_switches.json, issue #5); outside
+  are bit-identical on the same files, as are the examples; a fresh batch under the corrected check (r3-105): 175 /
+  175 identical, 64 with async clears (#38 closed). The record so far exercised 5,823 of 199,989 strict switches (out/validated_switches.json, issue #5); outside
   the X4-X9 / Y8-Y14 neighbourhood nothing certifies yet (no certifiable pin path to D5 from there). **Open review
-  issues** (GitHub, kalj/c10lp): #5 (validation spread), #11 (strict placer), #24 (fuzzer fits 3 -> 2: about
-  +10-30% builds per hour), #27 (inconclusive whole-window uses), #38 (async clear, above).
+  issues** (GitHub, kalj/c10lp): #5 (validation spread: a batch over the ranked regions running), #11 (strict placer:
+  your decision), #24 (fuzzer fits 3 -> 2, 13% faster: your decision).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode

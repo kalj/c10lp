@@ -25,7 +25,8 @@ builds (Project X-Ray / Prjtrellis practice, docs/DECISIONS.md 2026-12-11) and u
    explained by the strict decoder; failing keys rejected by the merge).
    `--goalc` runs the same check on goal C's class codes (line selects, drivers) with the goal-C decoder (issue #7);
    the report lists, per key, the uses the check couldn't judge (`keys inconclusive only`, issue #27), which
-   `mapping/tiersample.py --from` can sample for direct measurement.
+   `mapping/tiersample.py --from` can sample for direct measurement; a tier sample's result is also a
+   `--reject` input of the merge (keys measured wrong or doubtful stay out: `out/tiersample106.json`).
 6. **Tiers and coverage:** `mapping/coverage.py` prints the chip-wide figures in STATUS. "Two tests" = measured /
    rules, or a solved code accepted by two machines (independent sources: the Quartus corpus and fuzz builds).
    Agreement between two fuzz campaigns is reported as "replicated", not as a second test (the user's decision,

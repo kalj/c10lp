@@ -1,0 +1,2 @@
+300 sampled of 1240 one-machine keys: {'confirmed': 263, 'too few honoured builds': 11, 'not measured': 25, 'possible extra cell': 1}
+measured 264: wrong or doubtful 1 -> error rate 0.38%, 95% upper bound 2.09% (counting every 'possible extra cell' as an error until followed up)
