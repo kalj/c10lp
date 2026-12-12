@@ -1,0 +1,98 @@
+{
+ "C4_X13_Y15_N0_I23->C16_X13_Y0_N0_I7": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 6 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "R24_X9_Y15_N0_I12->C16_X13_Y0_N0_I7": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 10 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "R24_X9_Y15_N0_I16->C16_X13_Y0_N0_I7": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 7 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "C4_X14_Y10_N0_I19->C16_X14_Y0_N0_I4": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 6 corpus builds",
+  "corpus re-check (sharing-robust)": "possible missing cell; candidates [[813, 250], [813, 257], [813, 258]]",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "C4_X14_Y10_N0_I20->C16_X14_Y0_N0_I4": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 14 corpus builds",
+  "corpus re-check (sharing-robust)": "possible missing cell; candidates [[813, 250], [813, 257], [813, 258]]",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "C4_X14_Y8_N0_I18->C16_X14_Y0_N0_I4": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 6 corpus builds",
+  "corpus re-check (sharing-robust)": "possible missing cell; candidates [[813, 250], [813, 257], [813, 258]]",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "R24_X15_Y18_N0_I0->C16_X23_Y2_N0_I1": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 10 corpus builds",
+  "corpus re-check (sharing-robust)": "possible missing cell; candidates [[1117, 133], [1118, 134], [1118, 139]]",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "R24_X17_Y18_N0_I0->C16_X23_Y2_N0_I1": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 7 corpus builds",
+  "corpus re-check (sharing-robust)": "possible missing cell; candidates [[1117, 133], [1118, 134], [1118, 139]]",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "C4_X6_Y6_N0_I19->C16_X6_Y0_N0_I6": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 12 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "R24_X0_Y6_N0_I19->C16_X6_Y0_N0_I6": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 77 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "R24_X0_Y6_N0_I20->C16_X6_Y0_N0_I6": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 27 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "R4_X5_Y6_N0_I30->C16_X6_Y0_N0_I6": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 78 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "C4_X6_Y20_N0_I30->C16_X6_Y6_N0_I1": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 7 corpus builds",
+  "corpus re-check (sharing-robust)": "possible missing cell; candidates [[270, 413], [271, 414], [271, 419]]",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "R24_X0_Y22_N0_I19->C16_X6_Y6_N0_I1": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 23 corpus builds",
+  "corpus re-check (sharing-robust)": "possible missing cell; candidates [[270, 413], [271, 414], [271, 419]]",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "C16_X31_Y0_N0_I4->R24_X8_Y2_N0_I0": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 6 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ },
+ "C16_X31_Y0_N0_I5->R24_X8_Y2_N0_I0": {
+  "strict": false,
+  "direct switch": "yes: routed as consecutive nodes in 9 corpus builds",
+  "corpus re-check (sharing-robust)": "confirmed; candidates []",
+  "status": "held (out/measured_iopath_hold.json)"
+ }
+}
