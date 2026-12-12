@@ -160,6 +160,7 @@ out/*
 !out/validation_manifest.json
 !out/verified_hops.json
 !out/wwcheck_report.json
+!out/wwcheck_report_prev.json
 !out/xcheck_rechecks.json
 !out/ypnr_avoid.json
 !out/zero_own_bits.json

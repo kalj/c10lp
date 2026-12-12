@@ -41,7 +41,7 @@ builds (Project X-Ray / Prjtrellis practice, docs/DECISIONS.md 2026-12-11) and u
 | `out/classsolve_worker.json`, `out/classsolve_accepted_worker.json`, `out/holdout_report_worker.json` | the worker's campaign A (fuzz builds; the builds stay on the worker) |
 | `out/classsolve_accepted_worker_b.json`, `out/holdout_report_worker_b.json` | campaign B (independent seeds; "replicated", not merged) |
 | `out/measured_classsolve_accepted.json`, `out/mergesolved_conflicts.json` | the merge and its conflicts |
-| `out/wwcheck_report.json` | the whole-window check's failing keys |
+| `out/wwcheck_report.json`, `out/wwcheck_report_prev.json` | the whole-window check's failing keys (the last run and the one before: a key that failed once stays rejected; both go to the merge as `--reject`) |
 | `out/coverage.json` | the last coverage walk (per hop kind; why each unverified switch is unverified) |
 | `out/wwcheck_goalc_report.json` | the whole-window check of goal C's class codes |
 | `out/validated_switches.json` | the switches and keys the validation record exercised (`mapping/valswitches.py`, issue #5) |
