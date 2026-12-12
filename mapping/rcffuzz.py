@@ -58,6 +58,8 @@ class Planner:
         """Shortest (accepted hops first) path from start to a node satisfying goal, at most depth hops, avoiding used;
         ties broken at random (rnd), so one key's specimens don't all share the same neighbouring hops (review D7: the
         deterministic search made correlated specimens, the companion confound of D3)."""
+        if goal(start):                                  # a hop from an LE buffer: the path starts there (before,
+            return [start]                               # start was never tested: LE-driver hops couldn't be planned)
         best = {start: (0, [start])}
         frontier = [start]
         found = None
