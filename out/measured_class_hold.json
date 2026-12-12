@@ -1,7 +1,8 @@
 {
-"LE_BUFFER|31|-1|0|29|x6y1": "measured code differs from the switch model's (shifted cells): held out until checked directly",
-"LE_BUFFER|24|1|0|12|x7y3": "measured code differs from the switch model's (shifted cells): held out until checked directly",
-"LE_BUFFER|24|1|0|12|x1y1": "measured code differs from the switch model's (shifted cells): held out until checked directly",
-"LE_BUFFER|24|1|0|12|x6y0": "measured code differs from the switch model's (shifted cells): held out until checked directly",
-"LE_BUFFER|24|1|0|12|x6y1": "measured code differs from the switch model's (shifted cells): held out until checked directly"
+ "LE_BUFFER|31|-1|0|29|x6y1": "measured code differs from the switch model's (shifted cells): held out until checked directly",
+ "LE_BUFFER|24|1|0|12|x7y3": "measured code differs from the switch model's (shifted cells): held out until checked directly",
+ "LE_BUFFER|24|1|0|12|x1y1": "measured code differs from the switch model's (shifted cells): held out until checked directly",
+ "LE_BUFFER|24|1|0|12|x6y0": "measured code differs from the switch model's (shifted cells): held out until checked directly",
+ "LE_BUFFER|24|1|0|12|x6y1": "measured code differs from the switch model's (shifted cells): held out until checked directly",
+ "18|C4|7|-1|1|x2y2": "contradicted at X10Y6 (issue #7): the whole-window check on 10,000 Quartus corpus builds (out/wwcheck_goalc_report.json) found the code's cell (-16, -41) clear in 4 of 4 uses Quartus routed there (measured only at X10Y10 / Y14 / Y22); held out until measured directly, 2026-12-12"
 }

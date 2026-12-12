@@ -60,7 +60,13 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   the same reader as the corpus index; all 76 strict codes in it were re-checked without CRC bytes (issue #26): 75
   confirmed (sharing-robust corpus re-check, direct measurement with forced routes, or a Quartus-identical build), the
   R24 one corrected from direct measurement; the examples stay byte-identical to the silicon-passed record. How every
-  released pin-path code is supported apart from correlation: out/iopath_support.json (issue #8). **Validation broadened (2026-12-12):** a
+  released pin-path code is supported apart from correlation: out/iopath_support.json (issue #8). **Goal-C class codes checked on Quartus's builds
+  (issue #7, 2026-12-12):** the class acceptance wrote off supersets, so a code missing a cell couldn't fail it. The
+  whole-window check (mapping/wwcheck.py --goalc; 10,000 corpus builds, none used to make these codes) can: of 6,445
+  class / driver codes, 2,786 had conclusive uses (19,032), 1 failed (4 uses: driver code 18|C4|7|-1|1|x2y2, measured
+  only in column 10, a code cell clear at X10Y6), now held (strict db 31c5197f..., 199,985 switches; examples
+  unchanged); 0 extra-cell failures. 3,659 codes had no conclusive use there (465 only inconclusive ones, the rest
+  unused): for those the three-position acceptance stands as it was. **Validation broadened (2026-12-12):** a
   broader generator (issue #3: multi-level logic, async / sync clears, enables, fan-out, Q the parity of up to 8
   registers; benny r3-103) and an enable-line batch (issue #4: 99 / 99 identical, 76 with the enable slot in use). The
   broader batch first showed 36 "false certificates", all async clears: Quartus had promoted each clear to a global
@@ -68,8 +74,7 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   are bit-identical on the same files, as are the examples. A fresh batch under the corrected check (r3-105) closes
   #38. The record so far exercised 5,823 of 199,989 strict switches (out/validated_switches.json, issue #5); outside
   the X4-X9 / Y8-Y14 neighbourhood nothing certifies yet (no certifiable pin path to D5 from there). **Open review
-  issues** (GitHub, kalj/c10lp): #5 (validation spread), #7 (goal-C class codes: a whole-window check found one
-  driver code contradicted at X10Y6; a corrected rerun is due), #11 (strict placer), #24 (fuzzer fits 3 -> 2: about
+  issues** (GitHub, kalj/c10lp): #5 (validation spread), #11 (strict placer), #24 (fuzzer fits 3 -> 2: about
   +10-30% builds per hour), #27 (inconclusive whole-window uses), #38 (async clear, above).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four

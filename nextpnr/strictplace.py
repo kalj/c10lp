@@ -264,7 +264,9 @@ def place(netlist: str, box: tuple, seed: int = 1, outlabs=None) -> dict:
 
     # issue #11: the delta was taken over the LABs the affected cells occupy before the move and, separately, after it;
     # a LAB the move enters counted after but not before, so the tracked cost drifted negative and "cost == 0" never
-    # fired.  C10LP_SP_DELTA=union evaluates both over the union (it changes placements: default off until decided)
+    # fired.  C10LP_SP_DELTA=union evaluates both over the union of the LABs before and after the move: it tracks
+    # exactly (rd43022 in a 4 x 5 box: old -4,014 tracked against 150 true; union 80 = 80, a lower final cost), but it
+    # changes the examples' placements and left lock unroutable (2026-12-12), so it stays off until decided (issue #11)
     union = os.environ.get("C10LP_SP_DELTA") == "union"
 
     rnd = random.Random(seed)

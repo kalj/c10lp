@@ -159,6 +159,7 @@ out/*
 !out/validated_switches.json
 !out/validation_manifest.json
 !out/verified_hops.json
+!out/wwcheck_goalc_report.json
 !out/wwcheck_report.json
 !out/wwcheck_report_prev.json
 !out/xcheck_rechecks.json
