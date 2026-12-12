@@ -281,6 +281,28 @@ class Strict:
         f0, l0 = self.anc[lab]
         return sorted([f - f0, i + self.lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
 
+    def class_key(self, u: str, v: str, pu=None, pv=None):
+        """(key, LAB, table) of a hop's goal-C class code (line selects / neighbour links: measured_class.json, the
+        target LAB; drivers: measured_drv_class.json, the source LAB; corners: the corner table), or Nones."""
+        import muxanalyse as MA
+        pu = S.parse(u) if pu is None else pu
+        pv = S.parse(v) if pv is None else pv
+        key, lab, table = None, None, None
+        if pv and pv[0] == "LOCAL_INTERCONNECT" and pu and (pu[0] in ("R4", "C4") or (
+                pu[0] == "LE_BUFFER" and abs(pu[1] - pv[1]) == 1 and pu[2] == pv[2])):
+            lab, table = (pv[1], pv[2]), self.cls
+            key = f"{MA.relkey(u, v)}|{MA.pclass(*lab)}"
+        elif pu and pu[0] == "LE_BUFFER" and pv and pv[0] in ("R4", "C4"):
+            lab, table = (pu[1], pu[2]), self.dcls
+            key = f"{pu[3]}|{pv[0]}|{pv[3]}|{pv[1] - pu[1]}|{pv[2] - pu[2]}|{MA.pclass(*lab)}"
+        if key is None and pu and pv and (pu[0], pv[0]) in (("R4", "C4"), ("C4", "R4"), ("C4", "C4")):
+            import cornanalyse as CA
+            cn = CA.canon(u, v, self.anc)
+            if cn:
+                key, lab = cn
+                table = self.ccls
+        return key, lab, table
+
     def status(self, u: str, v: str, cells=None, tag=None) -> str:
         """"rule", "measured here", "measured for its class", or a reason it isn't (starting with "not")."""
         import muxanalyse as MA
@@ -321,20 +343,7 @@ class Strict:
         # six validation designs), so class codes don't apply to hops with an end within a row of it
         if any(p_ and 1 <= p_[1] <= 9 and 14 <= p_[2] <= 20 for p_ in (pu, pv)):
             return "not: next to the LAB grid's hole (class codes don't apply)"
-        key, lab, table = None, None, None
-        if pv and pv[0] == "LOCAL_INTERCONNECT" and pu and (pu[0] in ("R4", "C4") or (
-                pu[0] == "LE_BUFFER" and abs(pu[1] - pv[1]) == 1 and pu[2] == pv[2])):
-            lab, table = (pv[1], pv[2]), self.cls
-            key = f"{MA.relkey(u, v)}|{MA.pclass(*lab)}"
-        elif pu and pu[0] == "LE_BUFFER" and pv and pv[0] in ("R4", "C4"):
-            lab, table = (pu[1], pu[2]), self.dcls
-            key = f"{pu[3]}|{pv[0]}|{pv[3]}|{pv[1] - pu[1]}|{pv[2] - pu[2]}|{MA.pclass(*lab)}"
-        if key is None and pu and pv and (pu[0], pv[0]) in (("R4", "C4"), ("C4", "R4"), ("C4", "C4")):
-            import cornanalyse as CA
-            cn = CA.canon(u, v, self.anc)
-            if cn:
-                key, lab = cn
-                table = self.ccls
+        key, lab, table = self.class_key(u, v, pu, pv)
         if key and key in table and lab in self.anc:
             ok = self.rel(cells, lab) == sorted(table[key]["code"])
             return "measured for its class" if ok else "not: cells differ from the class measurement"
