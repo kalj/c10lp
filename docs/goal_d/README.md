@@ -23,6 +23,9 @@ builds (Project X-Ray / Prjtrellis practice, docs/DECISIONS.md 2026-12-11) and u
    `out/mergesolved_conflicts.json`.
 5. **Checks on Quartus's own bitstreams:** `mapping/wwcheck.py` (every set or cleared cell around an accepted switch
    explained by the strict decoder; failing keys rejected by the merge).
+   `--goalc` runs the same check on goal C's class codes (line selects, drivers) with the goal-C decoder (issue #7);
+   the report lists, per key, the uses the check couldn't judge (`keys inconclusive only`, issue #27), which
+   `mapping/tiersample.py --from` can sample for direct measurement.
 6. **Tiers and coverage:** `mapping/coverage.py` prints the chip-wide figures in STATUS. "Two tests" = measured /
    rules, or a solved code accepted by two machines (independent sources: the Quartus corpus and fuzz builds).
    Agreement between two fuzz campaigns is reported as "replicated", not as a second test (the user's decision,
@@ -39,7 +42,10 @@ builds (Project X-Ray / Prjtrellis practice, docs/DECISIONS.md 2026-12-11) and u
 | `out/classsolve_accepted_worker_b.json`, `out/holdout_report_worker_b.json` | campaign B (independent seeds; "replicated", not merged) |
 | `out/measured_classsolve_accepted.json`, `out/mergesolved_conflicts.json` | the merge and its conflicts |
 | `out/wwcheck_report.json` | the whole-window check's failing keys |
-| `out/coverage.json` | the last coverage walk |
+| `out/coverage.json` | the last coverage walk (per hop kind; why each unverified switch is unverified) |
+| `out/wwcheck_goalc_report.json` | the whole-window check of goal C's class codes |
+| `out/validated_switches.json` | the switches and keys the validation record exercised (`mapping/valswitches.py`, issue #5) |
+| `out/walk_*.pkl` (untracked) | the shared tile walk (`lib/stwalk.py`, issue #23), keyed by the tables and the code |
 | `holdout_worker_r*.txt`, `measurehop_r*.txt` | the worker's outputs, per run |
 
 The worker's runs, their commits and outputs are in the private queue (docs/WORKER.md); RESEARCH_LOG.md records each.
