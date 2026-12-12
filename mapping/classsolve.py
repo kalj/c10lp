@@ -150,6 +150,11 @@ def key_of(u, v, anc, MA):
     pu, pv = parse(u), parse(v)
     if not (pu and pv) or (pv[1], pv[2]) not in anc:
         return None
+    # a source that can't exist names no switch (issue #29: enumerating a key over its class reached LE buffers at
+    # column 41, beyond the LAB grid): an LE buffer outside a LAB, or a source beyond the die's columns (wires in
+    # column 0 and in the M9K / DSP columns, which hold no LABs, are real and stay)
+    if (pu[0] == "LE_BUFFER" and (pu[1], pu[2]) not in anc) or not 0 <= pu[1] <= max(x for x, _y in anc):
+        return None
     # a switch whose ends straddle a clock spine (between X12 / X13 and X29 / X30) is its own class: the frame layout
     # shifts there, so a code relative to v's anchor differs from its column class's (the evaluation half's two
     # "extra" failures, LE X31 -> R4 X28, 2026-12-11; goal C's r4r4 spine rule is the same exception)
