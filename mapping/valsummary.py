@@ -81,7 +81,8 @@ def main() -> int:
         tree = ("not recorded" if not any("dirty" in v for v in r.values())
                 else f"{len(dirty)} on a dirty tree" if dirty else "clean")
         rows.append((name, when, len(r), len(cert), len(ident), len(rc) + len(fixed), len(unver) - len(rc), false, tree))
-        if when > LAST_FIX and name not in OTHER_TABLES:
+        # goal-D batches (C10LP_GOALD=1: solved codes accepted) are goal D's record, not goal C's headline
+        if when > LAST_FIX and name not in OTHER_TABLES and "goald" not in name:
             for k, n in zip(head, (1, len(r), len(cert), len(ident), len(rc) + len(fixed), len(unver) - len(rc), len(false))):
                 head[k] += n
     c3 = json.load(open(os.path.join(OUT, "c3set_r73.json")))
