@@ -157,7 +157,10 @@ def main() -> int:
         if "certified by construction" in r.stdout:
             # the independent check (C5): decode the file from its bits alone, decompile it and prove the netlist
             # equivalent to Yosys's (flow/snetlist.py); the decoder's switch cache is rebuilt first if a table changed
-            c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=HERE, capture_output=True,
+            dec_ = os.path.join(OUT, f"decoded_{top}.pkl")     # the decode, reused by snetlist.py (issue #23)
+            if os.path.exists(dec_):
+                os.remove(dec_)
+            c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf", "--save", dec_], cwd=HERE, capture_output=True,
                                text=True)
             if "older than" in c.stdout + c.stderr:
                 # one rebuild at a time (several parallel strict builds each started an 8-process rebuild and ran the
@@ -165,15 +168,15 @@ def main() -> int:
                 import fcntl
                 with open(os.path.join(HERE, "out", ".sdecode_build.lock"), "w") as lk:
                     fcntl.flock(lk, fcntl.LOCK_EX)
-                    c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=HERE,
+                    c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf", "--save", dec_], cwd=HERE,
                                        capture_output=True, text=True)
                     if "older than" in c.stdout + c.stderr:
                         subprocess.run([sys.executable, "flow/sdecode.py", "build"], cwd=HERE, capture_output=True,
                                        text=True, env=dict(os.environ, JOBS="4"))
-                c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf"], cwd=HERE,
+                c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf", "--save", dec_], cwd=HERE,
                                    capture_output=True, text=True)
             print("decode: " + (c.stdout.strip().splitlines() or ["(failed)"])[0])
-            e = subprocess.run([sys.executable, "flow/snetlist.py", src, top], cwd=HERE, capture_output=True, text=True)
+            e = subprocess.run([sys.executable, "flow/snetlist.py", src, top, "--decoded", dec_], cwd=HERE, capture_output=True, text=True)
             print("decompile: " + (e.stdout.strip().splitlines() or ["(failed)"])[-1])
         # strict mode fails closed (external review 2026-12-11, T3 / T5): no certificate, an incomplete decode, no
         # proof, or a hop the assembler didn't model (other than D5's block-input mux, which the D5 bundle writes)

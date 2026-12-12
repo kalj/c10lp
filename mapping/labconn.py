@@ -71,7 +71,8 @@ def main() -> int:
     # per LAB: which LE inputs each LAB line and each LE's local line feed (tile pips LINEk / LLk -> LEn_INj)
     lin = {}
     for x, y in labs:
-        pips = _tile((x, y)) and SG.A.tile_pips(SG.m, SG.dw, SG.nb, x, y)
+        import stwalk                                    # the shared walk (issue #23)
+        pips = _tile((x, y)) and stwalk.tile(x, y)
         d = {"LINE": {}, "LL": {}}
         for s_, d_ in pips or ():
             mm = re.match(r"(LINE|LL)(\d+)$", s_)

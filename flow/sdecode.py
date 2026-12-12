@@ -36,7 +36,8 @@ def _tile(xy):
     import strictgap as SG
     out = []
     try:
-        pips = SG.A.tile_pips(SG.m, SG.dw, SG.nb, *xy, st=SG.st)
+        import stwalk
+        pips = stwalk.tile(*xy, strict=True)     # the shared walk (issue #23)
     except Exception:                                    # noqa: BLE001
         return []
     for s, d in pips:
@@ -54,6 +55,8 @@ def build() -> int:
     import strictgap as SG
     S = SG.S
     labs = sorted(SG.labs)
+    import stwalk                                        # the shared walk (issue #23), filled before the workers start
+    stwalk.fill(labs, True, int(os.environ.get("JOBS", "8")))
     sw = {}
     with ProcessPoolExecutor(int(os.environ.get("JOBS", "8"))) as ex:
         for lst in ex.map(_tile, labs, chunksize=8):
@@ -395,7 +398,13 @@ def main() -> int:
         return build()
     os.chdir(HERE)
     d = Decoder()
-    r = d.decode(open(a[0], "rb").read())
+    data = open(a[0], "rb").read()
+    r = d.decode(data)
+    if "--save" in a:
+        # for snetlist.py (issue #23: a strict build decoded the file twice): the result with the file's hash
+        import hashlib
+        import pickle
+        pickle.dump({"sha256": hashlib.sha256(data).hexdigest(), "result": r}, open(a[a.index("--save") + 1], "wb"))
     print(f"{len(r['switches'])} switches decoded, {len(r['ambiguous'])} ambiguous destinations; cells: {dict(r['cells'])}")
     if r["unknown"]:
         print("  unknown cells (routing area, explained by nothing):", r["unknown"][:12])

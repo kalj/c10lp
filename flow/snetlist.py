@@ -78,11 +78,19 @@ def reg_names(top: str) -> dict:
     return out
 
 
-def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None) -> str:
+def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, decoded=None) -> str:
     import lutpos
     import sdecode as SD
-    d = SD.Decoder()
-    r = d.decode(rbf)
+    r = None
+    if decoded and os.path.exists(decoded):
+        # sdecode.py --save's result for this very file (issue #23: one decode per build); else decode here
+        import hashlib
+        import pickle
+        sv = pickle.load(open(decoded, "rb"))
+        if sv.get("sha256") == hashlib.sha256(rbf).hexdigest():
+            r = sv["result"]
+    if r is None:
+        r = SD.Decoder().decode(rbf)
     rules = {k for (k, _v) in r["switches"] if isinstance(k, tuple)}
     back = {v: u for (u, v) in r["switches"] if isinstance(u, str)}
     lib = json.load(open(os.path.join(OUT, "iopaths.json")))
@@ -205,10 +213,11 @@ def main() -> int:
         raise SystemExit(__doc__)
     v, top = a[0], a[1]
     os.chdir(HERE)
-    rbf = open(a[2] if len(a) > 2 else os.path.join(OUT, f"ypnr_{top}.rbf"), "rb").read()
+    rbf = open(a[2] if len(a) > 2 and not a[2].startswith("--") else os.path.join(OUT, f"ypnr_{top}.rbf"), "rb").read()
     hdr = re.search(r"module\s+" + re.escape(top) + r"\s*\((.*?)\);", open(v).read(), re.S)
     ports = tuple(re.findall(r"\b([A-Z])\b(?=\s*[,)]|\s*$)", hdr.group(1) + ")")) if hdr else ("K", "A", "B", "C", "D", "Q")
-    src, problems, n = decompile(rbf, ports, reg_names_yosys(top) if "--no-hints" not in a else None)
+    src, problems, n = decompile(rbf, ports, reg_names_yosys(top) if "--no-hints" not in a else None,
+                                 a[a.index("--decoded") + 1] if "--decoded" in a else None)
     path = os.path.join(OUT, f"decoded_{top}.v")
     open(path, "w").write(src)
     print(f"{top}: {n} LEs decompiled -> {path}" + (f"; {len(problems)} problems" if problems else ""))

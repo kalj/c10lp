@@ -29,7 +29,8 @@ def _tile(xy):
         _G = True
     out = []
     try:
-        pips = SG.A.tile_pips(SG.m, SG.dw, SG.nb, *xy)
+        import stwalk                                    # the shared walk (issue #23)
+        pips = stwalk.tile(*xy)
     except Exception:                                    # noqa: BLE001  (a LAB the generator can't price here)
         return None
     for s, d in pips:

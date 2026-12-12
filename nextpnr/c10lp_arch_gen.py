@@ -223,24 +223,6 @@ def tile_pips(m, dw, seen_nb, x, y, st=None):
     return sorted(set(pips))
 
 
-_W = None
-
-
-def _pips_worker(xy):
-    """tile_pips in a worker process (main: the positions are independent; one model per process)."""
-    global _W
-    if _W is None:
-        m_ = S.Model()
-        st = None
-        if STRICT:
-            import certify
-            st = certify.Strict(m_)
-        _W = (m_, json.load(open(os.path.join(OUT, "limux_dw.json"))), router.seen_neighbour_pairs(), st)
-    r = tile_pips(*_W[:3], *xy, st=_W[3])
-    _W[0].clear_cache()                                  # review P2: per tile (the model cached every miss)
-    return xy, r
-
-
 # Delays (M5): a pip costs the incremental delay of the element it enters, from Quartus's timing reports
 # (mapping/delays.py -> out/delays.json, median, slow 1200 mV 85 C); the LUT-input permutation pseudo-pips carry the
 # LUT arc of their physical input (datad fastest), so the router's input choice sees it.
@@ -347,12 +329,11 @@ def main() -> int:
             pn = S.parse(nd)
             if pn:
                 near0 |= {(pn[1] + dx, pn[2] + dy) for dx in range(-4, 5) for dy in range(-5, 6)}
-    import multiprocessing as mp
     if STRICT:
         near0 = set(labs)                                # strict: every LAB at its own position (own tile type)
     positions = sorted(set(rep.values()) | (near0 & labs))
-    with mp.get_context("fork").Pool(int(os.environ.get("C10LP_DB_JOBS", "6"))) as pool:
-        pipcache = dict(pool.map(_pips_worker, positions, chunksize=4))
+    import stwalk                                        # the shared walk, cached across tools (issue #23)
+    pipcache = stwalk.fill(positions, STRICT, int(os.environ.get("C10LP_DB_JOBS", "6")))
     print(f"  pips of {len(positions)} tile positions computed", flush=True)
     for c, (rx, ry) in sorted(rep.items()):
         tt = ch.create_tile_type(f"LAB_{c[0]}_{c[1]}")

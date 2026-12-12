@@ -407,7 +407,8 @@ def validate():
     st = certify.Strict(SG.m)
     c = collections.Counter(); ex = []
     for (x, y) in sorted(SG.labs):
-        for s_, d_ in SG.A.tile_pips(SG.m, SG.dw, SG.nb, x, y):
+        import stwalk                                    # the shared walk (issue #23)
+        for s_, d_ in stwalk.tile(x, y):
             u, v = SG.absn(s_, x, y), SG.absn(d_, x, y)
             if not (u and v):
                 continue

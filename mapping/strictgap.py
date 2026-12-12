@@ -22,7 +22,8 @@ def absn(t, x, y):
 def graph(window):
     g = collections.defaultdict(list)
     for (x, y) in sorted(window & labs):
-        for s, d in A.tile_pips(m, dw, nb, x, y):
+        import stwalk                                    # the shared walk (issue #23)
+        for s, d in stwalk.tile(x, y):
             u, v = absn(s, x, y), absn(d, x, y)
             if u and v:
                 g[u].append((v, 0 if not st.status(u, v).startswith('not') else 1))
