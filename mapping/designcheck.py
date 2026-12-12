@@ -48,6 +48,64 @@ def design(seed: int, maxreg: int = 8, ena: bool = False) -> str:
     return "\n".join(lines) + "\n"
 
 
+
+def design2(seed: int, maxreg: int = 8) -> str:
+    """The broader generator (issue #3): besides design()'s single-level functions,
+      - multi-level logic: shared intermediate wires (functions of pins, registers and earlier wires), each used by
+        several registers;
+      - higher fan-out: a few "hub" registers drawn far more often than the rest;
+      - clears: an asynchronous clear from a pin, or a synchronous clear (if (pin) r <= 0), on some registers;
+      - clock enables as design() (a pin, on some registers);
+      - more observable registers: Q is the parity of up to 8 registers, not r[0] alone.
+    The plugin's LAB rules (one enable / sync-clear net per LAB, not both) stay the placer's to meet."""
+    rnd = random.Random(seed ^ 0x5EED2)
+    nreg = rnd.randint(3, 8) if maxreg <= 8 else rnd.randint(10, maxreg)
+    pins = ["A", "B", "C", "D"]
+    regs = [f"r[{i}]" for i in range(nreg)]
+    hubs = rnd.sample(regs, min(2, nreg))
+    ctl = rnd.choice(["aclr", "sclr", "en", "en+aclr", None])
+    cpin = rnd.choice(pins)
+    lines = [f"// random design {seed}, generator 2 (mapping/designcheck.py design2)",
+             f"module rd{seed}(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);",
+             f"  reg [{nreg - 1}:0] r = 0;"]
+
+    def pick(pool):
+        return rnd.choice(hubs) if hubs and rnd.random() < 0.4 else rnd.choice(pool)
+
+    def fn(pool, k, need=None):
+        terms = [need] if need else []
+        while len(terms) < min(k, len(set(pool))):        # distinct terms (a repeated one folds away)
+            t = pick(pool)
+            if t not in terms:
+                terms.append(t)
+        rnd.shuffle(terms)
+        expr = terms[0]
+        for t in terms[1:]:
+            expr = f"({expr} {rnd.choice(OPS)} {'~' if rnd.random() < 0.3 else ''}{t})"
+        return expr
+    wires = []
+    for j in range(rnd.randint(1, max(2, nreg // 2))):
+        e = fn(pins + regs + wires, rnd.randint(2, 4))
+        lines.append(f"  wire w{j} = {e};")
+        wires.append(f"w{j}")
+    data_pins = [p_ for p_ in pins if p_ != cpin] if ctl else pins
+    for i in range(nreg):
+        # most registers read a shared wire (multi-level logic, each wire with several readers)
+        e = fn(data_pins + regs + wires, rnd.randint(2, 4), rnd.choice(wires) if rnd.random() < 0.7 else None)
+        on = ctl and i % 2 == 1
+        if on and "aclr" in ctl:
+            en = f"if ({rnd.choice([p_ for p_ in pins if p_ != cpin])}) " if ctl == "en+aclr" else ""
+            lines.append(f"  always @(posedge K or posedge {cpin}) if ({cpin}) r[{i}] <= 0; else {en}r[{i}] <= {e};")
+        elif on and ctl == "sclr":
+            lines.append(f"  always @(posedge K) if ({cpin}) r[{i}] <= 0; else r[{i}] <= {e};")
+        elif on and ctl == "en":
+            lines.append(f"  always @(posedge K) if ({cpin}) r[{i}] <= {e};")
+        else:
+            lines.append(f"  always @(posedge K) r[{i}] <= {e};")
+    obs = rnd.sample(regs, min(nreg, rnd.randint(2, 8)))
+    lines += [f"  assign Q = {' ^ '.join(obs)};", "endmodule"]
+    return "\n".join(lines) + "\n"
+
 def cell_fixes(top: str, e: dict) -> dict:
     """Corrections a cross-check proves (all branches honoured): each extra cell of ours that exactly one hop of our
     routes claims.  With no unexplained Quartus cell, that hop's entry drops the cell; else the hop is marked refused
