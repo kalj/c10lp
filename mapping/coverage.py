@@ -32,7 +32,14 @@ def main() -> int:
     import muxanalyse as MA
     import strictgap as SG
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
+    # every key some machine solved (accepted or not), for the reasons of the unverified ones
+    solved = set()
+    for f in ("measured_classsolve.json", "classsolve_worker.json"):
+        if os.path.exists(os.path.join(OUT, f)):
+            solved |= set(json.load(open(os.path.join(OUT, f))))
     c = collections.Counter()
+    kinds = collections.defaultdict(collections.Counter)     # u kind -> v kind: counts per group
+    why = collections.Counter()                              # unverified: why
     for (x, y) in sorted(SG.labs):
         import stwalk                                    # the shared walk (issue #23)
         for s_, d_ in stwalk.tile(x, y):
@@ -40,15 +47,24 @@ def main() -> int:
             if not (u and v):
                 continue
             st = SG.st.status(u, v)
+            kd = f"{u.split('_X')[0]} -> {v.split('_X')[0]}"
             if st.startswith("not"):
                 c["unverified"] += 1
+                kinds[kd]["unverified"] += 1
+                k = CS.key_of(u, v, SG.st.anc, MA)
+                ks = "|".join(map(str, k)) if k else None
+                why["no class key" if not ks else "accepted, but certify refuses it" if ks in acc
+                    else "solved, not accepted" if ks in solved else "never solved (too few specimens / positions)"] += 1
             elif st.startswith("solved for its class"):
                 k = CS.key_of(u, v, SG.st.anc, MA)
                 e = acc.get("|".join(map(str, k))) if k else None
-                c["solved, two machines agree" if e and len(e.get("accepted_by", [])) >= 2
-                  else "solved, one machine (provisional)"] += 1
+                g = ("solved, two machines agree" if e and len(e.get("accepted_by", [])) >= 2
+                     else "solved, one machine (provisional)")
+                c[g] += 1
+                kinds[kd][g] += 1
             else:
                 c["verified without solved codes"] += 1
+                kinds[kd]["verified without solved codes"] += 1
         SG.m.clear_cache()                               # the per-tile cache grows without bound otherwise
     tot = sum(c.values())
     groups = ("verified without solved codes", "solved, two machines agree", "solved, one machine (provisional)", "unverified")
@@ -57,7 +73,14 @@ def main() -> int:
     two = c[groups[0]] + c[groups[1]]
     print(f"total {tot}: two tests {100 * two / tot:.2f}%, provisional {100 * c[groups[2]] / tot:.2f}%, "
           f"unverified {100 * c[groups[3]] / tot:.2f}%; peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024} MB")
-    json.dump({"total": tot, **{g: c[g] for g in groups}}, open(os.path.join(OUT, "coverage.json"), "w"), indent=1)
+    print("unverified, why:", dict(why.most_common()))
+    big = sorted(kinds.items(), key=lambda kv: -kv[1]["unverified"])[:8]
+    for kd, cc in big:
+        n = sum(cc.values())
+        print(f"  {kd}: {n} switches, unverified {cc['unverified']} ({100 * cc['unverified'] / n:.0f}%)")
+    json.dump({"total": tot, **{g: c[g] for g in groups}, "unverified, why": dict(why),
+               "by kind": {kd: dict(cc) for kd, cc in sorted(kinds.items())}},
+              open(os.path.join(OUT, "coverage.json"), "w"), indent=1)
     return 0
 
 
