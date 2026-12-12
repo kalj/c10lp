@@ -1,0 +1,408 @@
+{
+ "forced": [
+  {
+   "lab": [
+    5,
+    22
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "R4_X4_Y22_N0_I3",
+    "LOCAL_INTERCONNECT_X5_Y22_N0_I3"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 3",
+   "D~input route": [
+    [
+     "C16_X2_Y1_N0_I5",
+     "C16_X2_Y10_N0_I0",
+     "R4_X3_Y22_N0_I14",
+     "LOCAL_INTERCONNECT_X5_Y22_N0_I37"
+    ]
+   ],
+   "signals taking the hop": [],
+   "signals driving C16_X3_Y1/7": [],
+   "cells": {
+    "released (171, 760)": 0,
+    "added (168, 755)": 0
+   }
+  },
+  {
+   "lab": [
+    5,
+    22
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "R4_X4_Y22_N0_I10",
+    "LOCAL_INTERCONNECT_X5_Y22_N0_I24"
+   ],
+   "honoured": true,
+   "message": "honoured",
+   "D~input route": [
+    [
+     "C16_X3_Y1_N0_I7",
+     "C16_X3_Y12_N0_I0",
+     "R4_X4_Y22_N0_I10",
+     "LOCAL_INTERCONNECT_X5_Y22_N0_I24"
+    ]
+   ],
+   "signals taking the hop": [
+    "D~input"
+   ],
+   "signals driving C16_X3_Y1/7": [
+    "D~input"
+   ],
+   "cells": {
+    "released (171, 760)": 1,
+    "added (168, 755)": 1
+   }
+  },
+  {
+   "lab": [
+    5,
+    24
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "R4_X4_Y24_N0_I6",
+    "LOCAL_INTERCONNECT_X5_Y24_N0_I20"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "D~input route": [
+    [
+     "C16_X4_Y1_N0_I6",
+     "C16_X4_Y9_N0_I0",
+     "R4_X5_Y24_N0_I12",
+     "LOCAL_INTERCONNECT_X5_Y24_N0_I36"
+    ]
+   ],
+   "signals taking the hop": [
+    "C~input"
+   ],
+   "signals driving C16_X3_Y1/7": [
+    "C~input"
+   ],
+   "cells": {
+    "released (171, 760)": 1,
+    "added (168, 755)": 1
+   }
+  },
+  {
+   "lab": [
+    5,
+    24
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "R4_X4_Y24_N0_I15",
+    "LOCAL_INTERCONNECT_X5_Y24_N0_I29"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "D~input route": [
+    [
+     "C16_X4_Y1_N0_I6",
+     "C16_X4_Y9_N0_I0",
+     "R4_X5_Y24_N0_I12",
+     "LOCAL_INTERCONNECT_X5_Y24_N0_I36"
+    ]
+   ],
+   "signals taking the hop": [
+    "C~input"
+   ],
+   "signals driving C16_X3_Y1/7": [
+    "C~input"
+   ],
+   "cells": {
+    "released (171, 760)": 1,
+    "added (168, 755)": 1
+   }
+  },
+  {
+   "lab": [
+    5,
+    25
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "R4_X4_Y25_N0_I16",
+    "LOCAL_INTERCONNECT_X5_Y25_N0_I18"
+   ],
+   "honoured": true,
+   "message": "honoured",
+   "D~input route": [
+    [
+     "C16_X3_Y1_N0_I7",
+     "C16_X3_Y12_N0_I0",
+     "R4_X4_Y25_N0_I16",
+     "LOCAL_INTERCONNECT_X5_Y25_N0_I18"
+    ]
+   ],
+   "signals taking the hop": [
+    "D~input"
+   ],
+   "signals driving C16_X3_Y1/7": [
+    "D~input"
+   ],
+   "cells": {
+    "released (171, 760)": 1,
+    "added (168, 755)": 1
+   }
+  },
+  {
+   "lab": [
+    5,
+    27
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "R4_X4_Y27_N0_I10",
+    "LOCAL_INTERCONNECT_X5_Y27_N0_I24"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "D~input route": [
+    [
+     "C16_X2_Y1_N0_I7",
+     "C16_X2_Y14_N0_I0",
+     "R4_X3_Y27_N0_I10",
+     "LOCAL_INTERCONNECT_X5_Y27_N0_I35"
+    ]
+   ],
+   "signals taking the hop": [
+    "B~input"
+   ],
+   "signals driving C16_X3_Y1/7": [
+    "B~input"
+   ],
+   "cells": {
+    "released (171, 760)": 1,
+    "added (168, 755)": 1
+   }
+  },
+  {
+   "lab": [
+    6,
+    27
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "R4_X4_Y27_N0_I12",
+    "LOCAL_INTERCONNECT_X6_Y27_N0_I26"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "D~input route": [
+    [
+     "C16_X4_Y1_N0_I2",
+     "C16_X4_Y15_N0_I0",
+     "R4_X5_Y27_N0_I14",
+     "LOCAL_INTERCONNECT_X6_Y27_N0_I37"
+    ]
+   ],
+   "signals taking the hop": [
+    "B~input"
+   ],
+   "signals driving C16_X3_Y1/7": [
+    "B~input"
+   ],
+   "cells": {
+    "released (171, 760)": 1,
+    "added (168, 755)": 1
+   }
+  },
+  {
+   "lab": [
+    3,
+    21
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "C4_X3_Y20_N0_I10",
+    "LOCAL_INTERCONNECT_X3_Y21_N0_I1"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "D~input route": [
+    [
+     "C16_X3_Y1_N0_I5",
+     "C16_X3_Y8_N0_I0",
+     "R4_X0_Y21_N0_I72",
+     "LOCAL_INTERCONNECT_X3_Y21_N0_I16"
+    ]
+   ],
+   "signals taking the hop": [],
+   "signals driving C16_X3_Y1/7": [],
+   "cells": {
+    "released (171, 760)": 0,
+    "added (168, 755)": 0
+   }
+  },
+  {
+   "lab": [
+    3,
+    23
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "C4_X3_Y20_N0_I23",
+    "LOCAL_INTERCONNECT_X3_Y23_N0_I1"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 3",
+   "D~input route": [
+    [
+     "C16_X3_Y1_N0_I6",
+     "C16_X3_Y10_N0_I0",
+     "R4_X0_Y23_N0_I79",
+     "LOCAL_INTERCONNECT_X3_Y23_N0_I30"
+    ]
+   ],
+   "signals taking the hop": [],
+   "signals driving C16_X3_Y1/7": [],
+   "cells": {
+    "released (171, 760)": 0,
+    "added (168, 755)": 0
+   }
+  },
+  {
+   "lab": [
+    3,
+    26
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "C4_X3_Y23_N0_I3",
+    "LOCAL_INTERCONNECT_X3_Y26_N0_I3"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "D~input route": [
+    [
+     "C16_X3_Y1_N0_I5",
+     "C16_X3_Y8_N0_I0",
+     "C4_X3_Y24_N0_I7",
+     "LOCAL_INTERCONNECT_X3_Y26_N0_I10"
+    ]
+   ],
+   "signals taking the hop": [],
+   "signals driving C16_X3_Y1/7": [],
+   "cells": {
+    "released (171, 760)": 0,
+    "added (168, 755)": 0
+   }
+  },
+  {
+   "lab": [
+    3,
+    25
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "C4_X3_Y25_N0_I7",
+    "LOCAL_INTERCONNECT_X3_Y25_N0_I13"
+   ],
+   "honoured": true,
+   "message": "honoured",
+   "D~input route": [
+    [
+     "C16_X3_Y1_N0_I7",
+     "C16_X3_Y12_N0_I0",
+     "C4_X3_Y25_N0_I7",
+     "LOCAL_INTERCONNECT_X3_Y25_N0_I13"
+    ]
+   ],
+   "signals taking the hop": [
+    "D~input"
+   ],
+   "signals driving C16_X3_Y1/7": [
+    "D~input"
+   ],
+   "cells": {
+    "released (171, 760)": 1,
+    "added (168, 755)": 1
+   }
+  },
+  {
+   "lab": [
+    4,
+    26
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "C4_X3_Y25_N0_I11",
+    "LOCAL_INTERCONNECT_X4_Y26_N0_I28"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "D~input route": [
+    [
+     "C16_X4_Y1_N0_I6",
+     "C16_X4_Y9_N0_I0",
+     "C4_X4_Y23_N0_I5",
+     "LOCAL_INTERCONNECT_X4_Y26_N0_I6"
+    ]
+   ],
+   "signals taking the hop": [],
+   "signals driving C16_X3_Y1/7": [],
+   "cells": {
+    "released (171, 760)": 0,
+    "added (168, 755)": 0
+   }
+  },
+  {
+   "lab": [
+    3,
+    26
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I7",
+    "C16_X3_Y12_N0_I0",
+    "C4_X3_Y26_N0_I2",
+    "LOCAL_INTERCONNECT_X3_Y26_N0_I9"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "D~input route": [
+    [
+     "C16_X3_Y1_N0_I5",
+     "C16_X3_Y8_N0_I0",
+     "C4_X3_Y24_N0_I7",
+     "LOCAL_INTERCONNECT_X3_Y26_N0_I10"
+    ]
+   ],
+   "signals taking the hop": [],
+   "signals driving C16_X3_Y1/7": [],
+   "cells": {
+    "released (171, 760)": 0,
+    "added (168, 755)": 0
+   }
+  }
+ ],
+ "corpus": {
+  "drives C16_X3_Y1/7 without the hop": {
+   "builds": 8500,
+   "released (171, 760)": 0,
+   "added (168, 755)": 0
+  },
+  "drives C16_X3_Y1/7 with the hop": {
+   "builds": 370,
+   "released (171, 760)": 370,
+   "added (168, 755)": 370
+  }
+ }
+}
