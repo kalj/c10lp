@@ -47,6 +47,10 @@ foreach_in_collection op [get_available_operating_conditions] {
 # and a clock with few loads would not be promoted to a global clock (rd102: one register left after Yosys's
 # optimisation, Quartus routed K over R24 / C16 / C4 into the LAB's slot 1), while our flow always uses the global one
 CHECK_QSF = ('set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to K\n'
+             # issue #38: Quartus promoted a high-fan-out async clear to a global network, overriding the routing the
+             # check forces (26 "false certificates", each bit-identical with this off); our flow never uses globals
+             # for register controls
+             "set_global_assignment -name AUTO_GLOBAL_REGISTER_CONTROLS OFF\n"
              "set_instance_assignment -name FAST_OUTPUT_REGISTER OFF -to Q\n"
              + "".join(f"set_instance_assignment -name FAST_INPUT_REGISTER OFF -to {p}\n" for p in "ABCD"))
 
@@ -143,6 +147,10 @@ def main() -> int:
         # reused name would check against an older placement
         import hashlib
         tpl, extra = fresh_template(top)
+        if os.environ.get("C10LP_YCHECK_QSF"):
+            # extra Quartus settings for the check, ";"-separated (issue #38: AUTO_GLOBAL_REGISTER_CONTROLS OFF)
+            extra += "".join(f"{ln.strip()}\n" for ln in os.environ["C10LP_YCHECK_QSF"].split(";") if ln.strip())
+            tpl += "_q" + __import__("hashlib").sha256(os.environ["C10LP_YCHECK_QSF"].encode()).hexdigest()[:6]
         d = os.path.join(HERE, "templates", tpl)
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "top.v"), "w").write(
