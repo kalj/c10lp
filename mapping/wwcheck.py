@@ -116,7 +116,9 @@ def _chunk(rps):
             if (u, v) not in chosen:
                 # code not all set on a hop Quartus routed: the code is contradicted (a failure, review); a set code
                 # the decoder couldn't choose between equals: ambiguous, its own category
-                lack = [(f, i + lutpos.PLANE_START[p]) for f, i, p in dec.sw[(u, v)] if (f, i, p) not in setc]
+                # the raw bit: setc is the cells set beyond the empty design, and a code cell may be set there already
+                # (2026-12-12: (385, 152, 6) of a driver code, reported "not set" in 4 uses where it was set)
+                lack = [(f, i + lutpos.PLANE_START[p]) for f, i, p in dec.sw[(u, v)] if not rbf[32 + f * 255 + i] >> p & 1]
                 if lack:
                     pv = CS.parse(v)
                     f0, l0 = anc[alab or (pv[1], pv[2])]   # goal C: the class key's LAB (a driver's v may be off the grid)
