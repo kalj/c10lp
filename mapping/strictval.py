@@ -244,6 +244,13 @@ def main() -> int:
     global K
     K = k
     regions = json.load(open(os.path.join(OUT, "regionscore.json")))
+    if os.environ.get("SV_REGIONS"):
+        # issue #5: only these boxes ("x0,y0,x1,y1;..."), in this order (e.g. outside the measured area)
+        want = os.environ["SV_REGIONS"].split(";")
+        regions = sorted((r for r in regions if r["box"] in want), key=lambda r: want.index(r["box"]))
+        missing = set(want) - {r["box"] for r in regions}
+        if missing:
+            raise SystemExit(f"SV_REGIONS: not in out/regionscore.json: {sorted(missing)}")
     seeds = [s for s in range(seed0, seed0 + n) if f"rd{s}" not in res]
     from concurrent.futures import as_completed
     with ThreadPoolExecutor(jobs) as ex:
