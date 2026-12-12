@@ -312,8 +312,13 @@ def main() -> int:
     seed = int(a[a.index("--seed") + 1]) if "--seed" in a else 1
     best = None
     ol = output_labs()
-    for s in range(seed, seed + 4):                      # a few restarts, the best kept
-        r = place(netlist, box, s, ol)
+    # a few restarts, the best kept; run in parallel (issue #11: 29 s -> ~10 s), results taken in seed order so the choice
+    # (first of equals wins) is the same as running them one after the other
+    import multiprocessing as mp
+    seeds = list(range(seed, seed + 4))
+    with mp.get_context("fork").Pool(min(len(seeds), int(os.environ.get("C10LP_SP_JOBS", "4")))) as pool:
+        results = pool.starmap(place, [(netlist, box, s_, ol) for s_ in seeds])
+    for r in results:
         if best is None or (r["unreachable"], r["cost"]) < (best["unreachable"], best["cost"]):
             best = r
     regions = best["regions"]
