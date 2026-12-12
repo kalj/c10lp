@@ -1,0 +1,3177 @@
+{
+ "C16_X10_Y2_N0_I1->R4_X7_Y2_N0_I22": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    415,
+    154
+   ]
+  ],
+  "positives": 9,
+  "negatives": 15,
+  "code cells set in positives": [
+   9
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X13_Y3_N0_I0->R4_X14_Y18_N0_I14": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    785,
+    1221
+   ],
+   [
+    786,
+    1221
+   ]
+  ],
+  "positives": 25,
+  "negatives": 2,
+  "code cells set in positives": [
+   25,
+   25
+  ],
+  "code cells set in negatives": [
+   1,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X18_Y12_N0_I0->R4_X15_Y27_N0_I33": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    948,
+    1864
+   ]
+  ],
+  "positives": 6,
+  "negatives": 0,
+  "code cells set in positives": [
+   6
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X1_Y1_N0_I5->C4_X1_Y9_N0_I10": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    105,
+    527
+   ],
+   [
+    108,
+    526
+   ]
+  ],
+  "positives": 210,
+  "negatives": 48,
+  "code cells set in positives": [
+   210,
+   210
+  ],
+  "code cells set in negatives": [
+   33,
+   13
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X24_Y7_N0_I1->C16_X24_Y0_N0_I1": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    1155,
+    172
+   ],
+   [
+    1158,
+    205
+   ]
+  ],
+  "positives": 14,
+  "negatives": 0,
+  "code cells set in positives": [
+   14,
+   14
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": [
+   [
+    1152,
+    203
+   ],
+   [
+    1153,
+    164
+   ],
+   [
+    1153,
+    171
+   ],
+   [
+    1153,
+    172
+   ],
+   [
+    1153,
+    179
+   ],
+   [
+    1153,
+    180
+   ],
+   [
+    1153,
+    187
+   ],
+   [
+    1153,
+    188
+   ],
+   [
+    1153,
+    195
+   ],
+   [
+    1153,
+    196
+   ],
+   [
+    1153,
+    204
+   ],
+   [
+    1153,
+    209
+   ],
+   [
+    1153,
+    210
+   ]
+  ]
+ },
+ "C16_X25_Y13_N0_I0->R4_X26_Y26_N0_I7": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1453,
+    1829
+   ]
+  ],
+  "positives": 7,
+  "negatives": 2,
+  "code cells set in positives": [
+   7
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X26_Y2_N0_I1->R24_X3_Y4_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    248,
+    304
+   ]
+  ],
+  "positives": 11,
+  "negatives": 35,
+  "code cells set in positives": [
+   11
+  ],
+  "code cells set in negatives": [
+   29
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X28_Y15_N0_I0->R4_X29_Y22_N0_I12": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1558,
+    1509
+   ],
+   [
+    1559,
+    1508
+   ]
+  ],
+  "positives": 11,
+  "negatives": 2,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   0,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X2_Y10_N0_I0->R4_X3_Y25_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    138,
+    1734
+   ]
+  ],
+  "positives": 26,
+  "negatives": 2,
+  "code cells set in positives": [
+   26
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X2_Y1_N0_I7->C4_X2_Y14_N0_I7": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    140,
+    893
+   ],
+   [
+    143,
+    892
+   ]
+  ],
+  "positives": 8,
+  "negatives": 0,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X33_Y7_N0_I0->R4_X34_Y19_N0_I13": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1737,
+    1299
+   ],
+   [
+    1738,
+    1298
+   ]
+  ],
+  "positives": 11,
+  "negatives": 3,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X34_Y4_N0_I0->R4_X35_Y19_N0_I9": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1762,
+    1306
+   ]
+  ],
+  "positives": 23,
+  "negatives": 2,
+  "code cells set in positives": [
+   23
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X3_Y14_N0_I0->R4_X4_Y27_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    173,
+    1906
+   ],
+   [
+    174,
+    1906
+   ]
+  ],
+  "positives": 21,
+  "negatives": 0,
+  "code cells set in positives": [
+   21,
+   21
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X3_Y1_N0_I5->R24_X4_Y7_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    168,
+    472
+   ],
+   [
+    171,
+    485
+   ]
+  ],
+  "positives": 1941,
+  "negatives": 71,
+  "code cells set in positives": [
+   1941,
+   1941
+  ],
+  "code cells set in negatives": [
+   0,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C16_X3_Y1_N0_I7->C4_X3_Y7_N0_I18": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    175,
+    754
+   ]
+  ],
+  "positives": 248,
+  "negatives": 68,
+  "code cells set in positives": [
+   248
+  ],
+  "code cells set in negatives": [
+   55
+  ],
+  "candidate missing cells": [
+   [
+    178,
+    755
+   ]
+  ]
+ },
+ "C16_X9_Y1_N0_I8->R4_X6_Y1_N0_I18": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    381,
+    77
+   ]
+  ],
+  "positives": 10,
+  "negatives": 0,
+  "code cells set in positives": [
+   10
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X13_Y15_N0_I23->C16_X13_Y0_N0_I7": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    780,
+    32
+   ]
+  ],
+  "positives": 6,
+  "negatives": 13,
+  "code cells set in positives": [
+   6
+  ],
+  "code cells set in negatives": [
+   11
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X14_Y10_N0_I19->C16_X14_Y0_N0_I4": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    815,
+    258
+   ]
+  ],
+  "positives": 6,
+  "negatives": 11,
+  "code cells set in positives": [
+   6
+  ],
+  "code cells set in negatives": [
+   10
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X14_Y10_N0_I20->C16_X14_Y0_N0_I4": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    815,
+    258
+   ]
+  ],
+  "positives": 14,
+  "negatives": 11,
+  "code cells set in positives": [
+   14
+  ],
+  "code cells set in negatives": [
+   10
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X14_Y8_N0_I18->C16_X14_Y0_N0_I4": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    815,
+    258
+   ]
+  ],
+  "positives": 6,
+  "negatives": 11,
+  "code cells set in positives": [
+   6
+  ],
+  "code cells set in negatives": [
+   10
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X25_Y7_N0_I15->C16_X25_Y0_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1448,
+    32
+   ],
+   [
+    1451,
+    65
+   ]
+  ],
+  "positives": 9,
+  "negatives": 1,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   1,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X3_Y6_N0_I16->LOCAL_INTERCONNECT_X4_Y9_N0_I35": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    175,
+    611
+   ],
+   [
+    176,
+    610
+   ]
+  ],
+  "positives": 8,
+  "negatives": 46,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   26,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X3_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y8_N0_I31": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    175,
+    575
+   ],
+   [
+    177,
+    575
+   ]
+  ],
+  "positives": 8,
+  "negatives": 200,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   39,
+   20
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X4_Y12_N0_I7->LOCAL_INTERCONNECT_X4_Y12_N0_I7": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    205,
+    837
+   ]
+  ],
+  "positives": 6,
+  "negatives": 7,
+  "code cells set in positives": [
+   6
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": [
+   [
+    206,
+    845
+   ]
+  ]
+ },
+ "C4_X4_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y8_N0_I2": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    204,
+    576
+   ],
+   [
+    205,
+    577
+   ]
+  ],
+  "positives": 11,
+  "negatives": 136,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   60,
+   14
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X4_Y7_N0_I12->LOCAL_INTERCONNECT_X5_Y10_N0_I28": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    207,
+    662
+   ],
+   [
+    209,
+    662
+   ]
+  ],
+  "positives": 11,
+  "negatives": 107,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   20,
+   5
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X4_Y7_N0_I21->LOCAL_INTERCONNECT_X5_Y10_N0_I31": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    210,
+    715
+   ],
+   [
+    211,
+    714
+   ]
+  ],
+  "positives": 10,
+  "negatives": 76,
+  "code cells set in positives": [
+   10,
+   10
+  ],
+  "code cells set in negatives": [
+   63,
+   7
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X4_Y8_N0_I9->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    204,
+    606
+   ],
+   [
+    205,
+    607
+   ]
+  ],
+  "positives": 11,
+  "negatives": 114,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   0,
+   56
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X4_Y9_N0_I11->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    205,
+    606
+   ]
+  ],
+  "positives": 7,
+  "negatives": 114,
+  "code cells set in positives": [
+   7
+  ],
+  "code cells set in negatives": [
+   14
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X4_Y9_N0_I8->LOCAL_INTERCONNECT_X5_Y9_N0_I32": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    210,
+    635
+   ],
+   [
+    212,
+    635
+   ]
+  ],
+  "positives": 13,
+  "negatives": 200,
+  "code cells set in positives": [
+   13,
+   13
+  ],
+  "code cells set in negatives": [
+   12,
+   27
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X5_Y0_N0_I7->LOCAL_INTERCONNECT_X6_Y0_N0_I17": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    242,
+    19
+   ],
+   [
+    244,
+    19
+   ]
+  ],
+  "positives": 114,
+  "negatives": 200,
+  "code cells set in positives": [
+   114,
+   114
+  ],
+  "code cells set in negatives": [
+   0,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X5_Y5_N0_I12->LOCAL_INTERCONNECT_X5_Y8_N0_I13": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    239,
+    525
+   ],
+   [
+    240,
+    525
+   ]
+  ],
+  "positives": 6,
+  "negatives": 112,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   57,
+   19
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X5_Y7_N0_I15->LOCAL_INTERCONNECT_X6_Y9_N0_I36": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    245,
+    603
+   ],
+   [
+    247,
+    603
+   ]
+  ],
+  "positives": 9,
+  "negatives": 200,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   23,
+   140
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X5_Y9_N0_I4->LOCAL_INTERCONNECT_X5_Y11_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    239,
+    775
+   ],
+   [
+    240,
+    775
+   ]
+  ],
+  "positives": 8,
+  "negatives": 10,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   2,
+   3
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X5_Y9_N0_I7->LOCAL_INTERCONNECT_X5_Y12_N0_I10": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    239,
+    821
+   ],
+   [
+    241,
+    821
+   ]
+  ],
+  "positives": 9,
+  "negatives": 33,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   20,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y0_N0_I10->LOCAL_INTERCONNECT_X6_Y0_N0_I10": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    274,
+    26
+   ],
+   [
+    276,
+    27
+   ]
+  ],
+  "positives": 348,
+  "negatives": 200,
+  "code cells set in positives": [
+   348,
+   348
+  ],
+  "code cells set in negatives": [
+   5,
+   102
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y0_N0_I12->LOCAL_INTERCONNECT_X6_Y0_N0_I2": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    274,
+    11
+   ],
+   [
+    275,
+    11
+   ]
+  ],
+  "positives": 6,
+  "negatives": 200,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   35,
+   103
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y0_N0_I31->LOCAL_INTERCONNECT_X6_Y0_N0_I10": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    276,
+    27
+   ]
+  ],
+  "positives": 12,
+  "negatives": 200,
+  "code cells set in positives": [
+   12
+  ],
+  "code cells set in negatives": [
+   93
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y0_N0_I6->LOCAL_INTERCONNECT_X6_Y0_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    274,
+    8
+   ],
+   [
+    275,
+    8
+   ]
+  ],
+  "positives": 241,
+  "negatives": 200,
+  "code cells set in positives": [
+   241,
+   241
+  ],
+  "code cells set in negatives": [
+   59,
+   25
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y12_N0_I11->LOCAL_INTERCONNECT_X6_Y12_N0_I10": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    276,
+    820
+   ]
+  ],
+  "positives": 6,
+  "negatives": 19,
+  "code cells set in positives": [
+   6
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y12_N0_I7->LOCAL_INTERCONNECT_X7_Y12_N0_I21": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    278,
+    838
+   ],
+   [
+    279,
+    838
+   ]
+  ],
+  "positives": 9,
+  "negatives": 44,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   9,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y6_N0_I19->C16_X6_Y0_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    275,
+    14
+   ]
+  ],
+  "positives": 12,
+  "negatives": 200,
+  "code cells set in positives": [
+   12
+  ],
+  "code cells set in negatives": [
+   200
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y7_N0_I15->LOCAL_INTERCONNECT_X7_Y8_N0_I32": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    280,
+    565
+   ],
+   [
+    283,
+    564
+   ]
+  ],
+  "positives": 6,
+  "negatives": 169,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   70,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y8_N0_I16->C16_X6_Y0_N0_I7": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    273,
+    560
+   ],
+   [
+    275,
+    550
+   ]
+  ],
+  "positives": 196,
+  "negatives": 200,
+  "code cells set in positives": [
+   196,
+   196
+  ],
+  "code cells set in negatives": [
+   0,
+   8
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X6_Y9_N0_I5->LOCAL_INTERCONNECT_X6_Y12_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    274,
+    840
+   ],
+   [
+    276,
+    840
+   ]
+  ],
+  "positives": 8,
+  "negatives": 18,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   8,
+   3
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y12_N0_I5->LOCAL_INTERCONNECT_X7_Y14_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    309,
+    980
+   ],
+   [
+    311,
+    980
+   ]
+  ],
+  "positives": 6,
+  "negatives": 7,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   7,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y5_N0_I13->LOCAL_INTERCONNECT_X8_Y8_N0_I28": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    313,
+    522
+   ]
+  ],
+  "positives": 11,
+  "negatives": 82,
+  "code cells set in positives": [
+   11
+  ],
+  "code cells set in negatives": [
+   13
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y6_N0_I15->LOCAL_INTERCONNECT_X8_Y8_N0_I24": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    312,
+    539
+   ],
+   [
+    314,
+    538
+   ]
+  ],
+  "positives": 9,
+  "negatives": 200,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   8,
+   39
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y6_N0_I16->LOCAL_INTERCONNECT_X8_Y9_N0_I35": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    315,
+    611
+   ],
+   [
+    316,
+    610
+   ]
+  ],
+  "positives": 7,
+  "negatives": 200,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   14,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y8_N0_I16": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    312,
+    583
+   ],
+   [
+    314,
+    583
+   ]
+  ],
+  "positives": 13,
+  "negatives": 102,
+  "code cells set in positives": [
+   13,
+   13
+  ],
+  "code cells set in negatives": [
+   36,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y7_N0_I21->LOCAL_INTERCONNECT_X7_Y9_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    309,
+    655
+   ],
+   [
+    310,
+    654
+   ]
+  ],
+  "positives": 10,
+  "negatives": 35,
+  "code cells set in positives": [
+   10,
+   10
+  ],
+  "code cells set in negatives": [
+   6,
+   10
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y8_N0_I11->LOCAL_INTERCONNECT_X7_Y8_N0_I10": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    309,
+    540
+   ],
+   [
+    310,
+    540
+   ]
+  ],
+  "positives": 6,
+  "negatives": 67,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   0,
+   38
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y8_N0_I11->LOCAL_INTERCONNECT_X8_Y11_N0_I37": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    315,
+    734
+   ],
+   [
+    317,
+    735
+   ]
+  ],
+  "positives": 7,
+  "negatives": 200,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X7_Y10_N0_I9": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    309,
+    685
+   ],
+   [
+    311,
+    685
+   ]
+  ],
+  "positives": 6,
+  "negatives": 39,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   5,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X8_Y10_N0_I22": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    313,
+    687
+   ],
+   [
+    314,
+    686
+   ]
+  ],
+  "positives": 7,
+  "negatives": 1,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   1,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y10_N0_I1->LOCAL_INTERCONNECT_X9_Y10_N0_I18": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    347,
+    711
+   ]
+  ],
+  "positives": 10,
+  "negatives": 16,
+  "code cells set in positives": [
+   10
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y11_N0_I10->LOCAL_INTERCONNECT_X8_Y14_N0_I12": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    344,
+    948
+   ],
+   [
+    345,
+    948
+   ]
+  ],
+  "positives": 10,
+  "negatives": 13,
+  "code cells set in positives": [
+   10,
+   10
+  ],
+  "code cells set in negatives": [
+   1,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y11_N0_I9->LOCAL_INTERCONNECT_X8_Y11_N0_I14": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    344,
+    730
+   ],
+   [
+    346,
+    731
+   ]
+  ],
+  "positives": 8,
+  "negatives": 15,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   3,
+   2
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y5_N0_I21->LOCAL_INTERCONNECT_X8_Y8_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    344,
+    585
+   ],
+   [
+    346,
+    584
+   ]
+  ],
+  "positives": 6,
+  "negatives": 25,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   1,
+   8
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y6_N0_I18->LOCAL_INTERCONNECT_X8_Y8_N0_I2": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    344,
+    576
+   ],
+   [
+    345,
+    577
+   ]
+  ],
+  "positives": 7,
+  "negatives": 63,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   33,
+   6
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y8_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    344,
+    584
+   ],
+   [
+    345,
+    584
+   ]
+  ],
+  "positives": 6,
+  "negatives": 25,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   2,
+   11
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y7_N0_I20->LOCAL_INTERCONNECT_X9_Y10_N0_I30": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    350,
+    720
+   ],
+   [
+    351,
+    720
+   ]
+  ],
+  "positives": 15,
+  "negatives": 46,
+  "code cells set in positives": [
+   15,
+   15
+  ],
+  "code cells set in negatives": [
+   12,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y9_N0_I10->LOCAL_INTERCONNECT_X8_Y9_N0_I12": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    344,
+    599
+   ],
+   [
+    345,
+    599
+   ]
+  ],
+  "positives": 12,
+  "negatives": 90,
+  "code cells set in positives": [
+   12,
+   12
+  ],
+  "code cells set in negatives": [
+   9,
+   12
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y9_N0_I4->LOCAL_INTERCONNECT_X8_Y12_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    346,
+    844
+   ]
+  ],
+  "positives": 6,
+  "negatives": 22,
+  "code cells set in positives": [
+   6
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y9_N0_I7->LOCAL_INTERCONNECT_X8_Y12_N0_I10": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    345,
+    821
+   ]
+  ],
+  "positives": 13,
+  "negatives": 35,
+  "code cells set in positives": [
+   13
+  ],
+  "code cells set in negatives": [
+   18
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X8_Y9_N0_I9->LOCAL_INTERCONNECT_X8_Y12_N0_I12": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    344,
+    809
+   ],
+   [
+    346,
+    809
+   ]
+  ],
+  "positives": 6,
+  "negatives": 66,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   0,
+   21
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X9_Y11_N0_I15->C16_X9_Y0_N0_I3": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    381,
+    209
+   ]
+  ],
+  "positives": 10,
+  "negatives": 4,
+  "code cells set in positives": [
+   10
+  ],
+  "code cells set in negatives": [
+   2
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X9_Y12_N0_I2->LOCAL_INTERCONNECT_X9_Y13_N0_I9": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    379,
+    895
+   ],
+   [
+    380,
+    895
+   ]
+  ],
+  "positives": 10,
+  "negatives": 9,
+  "code cells set in positives": [
+   10,
+   10
+  ],
+  "code cells set in negatives": [
+   1,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X9_Y15_N0_I15->C16_X9_Y0_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    381,
+    48
+   ]
+  ],
+  "positives": 10,
+  "negatives": 58,
+  "code cells set in positives": [
+   10
+  ],
+  "code cells set in negatives": [
+   45
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X9_Y5_N0_I12->LOCAL_INTERCONNECT_X9_Y8_N0_I13": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    380,
+    525
+   ]
+  ],
+  "positives": 11,
+  "negatives": 80,
+  "code cells set in positives": [
+   11
+  ],
+  "code cells set in negatives": [
+   11
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X9_Y6_N0_I16->LOCAL_INTERCONNECT_X9_Y8_N0_I8": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    381,
+    548
+   ]
+  ],
+  "positives": 14,
+  "negatives": 35,
+  "code cells set in positives": [
+   14
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X9_Y6_N0_I19->LOCAL_INTERCONNECT_X9_Y8_N0_I2": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    379,
+    577
+   ],
+   [
+    380,
+    577
+   ]
+  ],
+  "positives": 6,
+  "negatives": 87,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   6,
+   28
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X9_Y9_N0_I7->LOCAL_INTERCONNECT_X9_Y9_N0_I13": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    381,
+    594
+   ]
+  ],
+  "positives": 12,
+  "negatives": 90,
+  "code cells set in positives": [
+   12
+  ],
+  "code cells set in negatives": [
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "C4_X9_Y9_N0_I8->LOCAL_INTERCONNECT_X9_Y10_N0_I4": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    379,
+    708
+   ],
+   [
+    380,
+    709
+   ]
+  ],
+  "positives": 6,
+  "negatives": 28,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   7,
+   20
+  ],
+  "candidate missing cells": []
+ },
+ "IO_DATAIN_X1_Y0_N0_I1->C16_X2_Y1_N0_I4": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    129,
+    8
+   ]
+  ],
+  "positives": 748,
+  "negatives": 200,
+  "code cells set in positives": [
+   748
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": [
+   [
+    130,
+    3
+   ]
+  ]
+ },
+ "LE_BUFFER_X12_Y14_N0_I30->R4_X8_Y14_N0_I31": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    449,
+    939
+   ],
+   [
+    451,
+    939
+   ]
+  ],
+  "positives": 28,
+  "negatives": 1,
+  "code cells set in positives": [
+   28,
+   28
+  ],
+  "code cells set in negatives": [
+   1,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X4_Y11_N0_I2->C4_X4_Y12_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    210,
+    793
+   ],
+   [
+    213,
+    792
+   ]
+  ],
+  "positives": 8,
+  "negatives": 51,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   17,
+   2
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X4_Y8_N0_I0->R4_X5_Y8_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    207,
+    585
+   ],
+   [
+    209,
+    585
+   ]
+  ],
+  "positives": 8,
+  "negatives": 31,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   0,
+   28
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X4_Y8_N0_I3->C4_X3_Y9_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    175,
+    582
+   ],
+   [
+    178,
+    582
+   ]
+  ],
+  "positives": 9,
+  "negatives": 110,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   43,
+   22
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X4_Y8_N0_I9->R4_X4_Y8_N0_I4": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    173,
+    573
+   ],
+   [
+    174,
+    572
+   ]
+  ],
+  "positives": 11,
+  "negatives": 29,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   7,
+   2
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X5_Y10_N0_I8->R4_X6_Y10_N0_I7": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    242,
+    709
+   ],
+   [
+    244,
+    709
+   ]
+  ],
+  "positives": 14,
+  "negatives": 4,
+  "code cells set in positives": [
+   14,
+   14
+  ],
+  "code cells set in negatives": [
+   2,
+   0
+  ],
+  "candidate missing cells": [
+   [
+    239,
+    705
+   ],
+   [
+    241,
+    704
+   ]
+  ]
+ },
+ "LE_BUFFER_X5_Y11_N0_I13->R4_X5_Y11_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    208,
+    771
+   ],
+   [
+    209,
+    771
+   ]
+  ],
+  "positives": 13,
+  "negatives": 45,
+  "code cells set in positives": [
+   13,
+   13
+  ],
+  "code cells set in negatives": [
+   10,
+   30
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X5_Y11_N0_I29->R4_X6_Y11_N0_I15": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    242,
+    734
+   ],
+   [
+    244,
+    734
+   ]
+  ],
+  "positives": 8,
+  "negatives": 14,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   4,
+   3
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X5_Y8_N0_I23->C4_X5_Y9_N0_I8": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    245,
+    536
+   ],
+   [
+    247,
+    536
+   ]
+  ],
+  "positives": 7,
+  "negatives": 90,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   42,
+   25
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X5_Y9_N0_I5->R4_X5_Y9_N0_I4": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    208,
+    647
+   ],
+   [
+    209,
+    647
+   ]
+  ],
+  "positives": 6,
+  "negatives": 200,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   4,
+   24
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X6_Y10_N0_I3->C4_X5_Y11_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    245,
+    722
+   ],
+   [
+    248,
+    722
+   ]
+  ],
+  "positives": 6,
+  "negatives": 73,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   34,
+   14
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X6_Y11_N0_I12->C4_X6_Y7_N0_I16": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    280,
+    773
+   ],
+   [
+    282,
+    772
+   ]
+  ],
+  "positives": 7,
+  "negatives": 70,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   17,
+   3
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X6_Y11_N0_I16->C4_X5_Y12_N0_I6": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    245,
+    756
+   ],
+   [
+    246,
+    757
+   ]
+  ],
+  "positives": 7,
+  "negatives": 35,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   17,
+   0
+  ],
+  "candidate missing cells": [
+   [
+    243,
+    749
+   ],
+   [
+    246,
+    759
+   ],
+   [
+    249,
+    756
+   ],
+   [
+    249,
+    759
+   ]
+  ]
+ },
+ "LE_BUFFER_X6_Y11_N0_I28->C4_X5_Y7_N0_I22": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    245,
+    733
+   ],
+   [
+    248,
+    733
+   ]
+  ],
+  "positives": 9,
+  "negatives": 79,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   31,
+   18
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X6_Y9_N0_I5->C4_X5_Y10_N0_I2": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    245,
+    647
+   ],
+   [
+    246,
+    647
+   ]
+  ],
+  "positives": 6,
+  "negatives": 107,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   28,
+   11
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X7_Y11_N0_I16->C4_X6_Y12_N0_I6": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    280,
+    756
+   ],
+   [
+    281,
+    757
+   ]
+  ],
+  "positives": 8,
+  "negatives": 42,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   18,
+   0
+  ],
+  "candidate missing cells": [
+   [
+    277,
+    749
+   ],
+   [
+    278,
+    756
+   ],
+   [
+    279,
+    756
+   ],
+   [
+    283,
+    750
+   ],
+   [
+    284,
+    758
+   ]
+  ]
+ },
+ "LE_BUFFER_X7_Y11_N0_I16->C4_X6_Y7_N0_I18": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    280,
+    755
+   ],
+   [
+    281,
+    754
+   ]
+  ],
+  "positives": 12,
+  "negatives": 85,
+  "code cells set in positives": [
+   12,
+   12
+  ],
+  "code cells set in negatives": [
+   24,
+   10
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X7_Y11_N0_I17->C4_X7_Y12_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    315,
+    756
+   ],
+   [
+    317,
+    757
+   ]
+  ],
+  "positives": 9,
+  "negatives": 26,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   1,
+   8
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X7_Y11_N0_I22->C4_X6_Y7_N0_I20": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    280,
+    745
+   ],
+   [
+    281,
+    745
+   ]
+  ],
+  "positives": 7,
+  "negatives": 75,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   18,
+   11
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X7_Y8_N0_I0->C4_X7_Y9_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    315,
+    587
+   ],
+   [
+    317,
+    586
+   ]
+  ],
+  "positives": 6,
+  "negatives": 26,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   0,
+   11
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X7_Y8_N0_I4->C4_X7_Y9_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    315,
+    582
+   ],
+   [
+    317,
+    582
+   ]
+  ],
+  "positives": 9,
+  "negatives": 79,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   23,
+   12
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X8_Y10_N0_I16->R4_X8_Y10_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    313,
+    684
+   ],
+   [
+    314,
+    685
+   ]
+  ],
+  "positives": 6,
+  "negatives": 24,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   1,
+   10
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X8_Y11_N0_I16->C4_X7_Y12_N0_I6": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    315,
+    756
+   ],
+   [
+    316,
+    757
+   ]
+  ],
+  "positives": 16,
+  "negatives": 26,
+  "code cells set in positives": [
+   16,
+   16
+  ],
+  "code cells set in negatives": [
+   1,
+   1
+  ],
+  "candidate missing cells": [
+   [
+    319,
+    758
+   ]
+  ]
+ },
+ "LE_BUFFER_X8_Y9_N0_I0->C4_X8_Y5_N0_I12": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    350,
+    655
+   ],
+   [
+    352,
+    655
+   ]
+  ],
+  "positives": 6,
+  "negatives": 72,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   41,
+   20
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X8_Y9_N0_I23->C4_X8_Y10_N0_I9": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    350,
+    601
+   ],
+   [
+    352,
+    601
+   ]
+  ],
+  "positives": 7,
+  "negatives": 65,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   12,
+   18
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X9_Y11_N0_I16->C4_X8_Y12_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    350,
+    756
+   ],
+   [
+    351,
+    757
+   ]
+  ],
+  "positives": 11,
+  "negatives": 27,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   14,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "LE_BUFFER_X9_Y11_N0_I17->C4_X9_Y12_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    385,
+    756
+   ],
+   [
+    387,
+    757
+   ]
+  ],
+  "positives": 10,
+  "negatives": 29,
+  "code cells set in positives": [
+   10,
+   10
+  ],
+  "code cells set in negatives": [
+   10,
+   7
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X0_Y13_N0_I12->C16_X8_Y0_N0_I3": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    344,
+    112
+   ]
+  ],
+  "positives": 20,
+  "negatives": 3,
+  "code cells set in positives": [
+   20
+  ],
+  "code cells set in negatives": [
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X0_Y3_N0_I23->C4_X5_Y0_N0_I30": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    245,
+    188
+   ],
+   [
+    248,
+    188
+   ]
+  ],
+  "positives": 11,
+  "negatives": 86,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   22,
+   4
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X0_Y6_N0_I19->C16_X6_Y0_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    275,
+    14
+   ]
+  ],
+  "positives": 77,
+  "negatives": 200,
+  "code cells set in positives": [
+   77
+  ],
+  "code cells set in negatives": [
+   200
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X0_Y6_N0_I20->C16_X6_Y0_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    275,
+    14
+   ]
+  ],
+  "positives": 27,
+  "negatives": 200,
+  "code cells set in positives": [
+   27
+  ],
+  "code cells set in negatives": [
+   200
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X0_Y8_N0_I22->C4_X5_Y4_N0_I12": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    245,
+    585
+   ],
+   [
+    248,
+    584
+   ]
+  ],
+  "positives": 40,
+  "negatives": 200,
+  "code cells set in positives": [
+   40,
+   40
+  ],
+  "code cells set in negatives": [
+   27,
+   5
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X15_Y10_N0_I0->C16_X23_Y0_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1120,
+    147
+   ]
+  ],
+  "positives": 9,
+  "negatives": 10,
+  "code cells set in positives": [
+   9
+  ],
+  "code cells set in negatives": [
+   5
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X15_Y17_N0_I0->C16_X21_Y1_N0_I8": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1050,
+    93
+   ],
+   [
+    1052,
+    65
+   ]
+  ],
+  "positives": 8,
+  "negatives": 5,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X18_Y12_N0_I0->C16_X26_Y0_N0_I3": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1483,
+    303
+   ],
+   [
+    1485,
+    275
+   ]
+  ],
+  "positives": 9,
+  "negatives": 1,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X26_Y20_N0_I0->C4_X34_Y21_N0_I7": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1764,
+    1383
+   ],
+   [
+    1767,
+    1382
+   ]
+  ],
+  "positives": 16,
+  "negatives": 0,
+  "code cells set in positives": [
+   16,
+   16
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X26_Y23_N0_I0->C4_X40_Y24_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1974,
+    1596
+   ],
+   [
+    1977,
+    1596
+   ]
+  ],
+  "positives": 7,
+  "negatives": 0,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X26_Y3_N0_I0->C4_X32_Y0_N0_I24": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1704,
+    194
+   ],
+   [
+    1707,
+    195
+   ]
+  ],
+  "positives": 8,
+  "negatives": 0,
+  "code cells set in positives": [
+   8,
+   8
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X27_Y10_N0_I0->C16_X35_Y0_N0_I7": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1792,
+    163
+   ],
+   [
+    1794,
+    135
+   ]
+  ],
+  "positives": 6,
+  "negatives": 1,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   1,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X27_Y1_N0_I0->C4_X33_Y2_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1739,
+    71
+   ],
+   [
+    1742,
+    70
+   ]
+  ],
+  "positives": 9,
+  "negatives": 0,
+  "code cells set in positives": [
+   9,
+   9
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X27_Y5_N0_I0->C4_X35_Y1_N0_I52": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1799,
+    352
+   ],
+   [
+    1802,
+    353
+   ]
+  ],
+  "positives": 18,
+  "negatives": 1,
+  "code cells set in positives": [
+   18,
+   18
+  ],
+  "code cells set in negatives": [
+   0,
+   1
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X27_Y9_N0_I0->C4_X37_Y5_N0_I16": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1869,
+    632
+   ],
+   [
+    1872,
+    633
+   ]
+  ],
+  "positives": 6,
+  "negatives": 1,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   1,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X28_Y19_N0_I0->R4_X35_Y19_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1762,
+    1331
+   ]
+  ],
+  "positives": 17,
+  "negatives": 1,
+  "code cells set in positives": [
+   17
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X28_Y23_N0_I0->C4_X38_Y24_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1904,
+    1611
+   ],
+   [
+    1907,
+    1610
+   ]
+  ],
+  "positives": 17,
+  "negatives": 13,
+  "code cells set in positives": [
+   17,
+   17
+  ],
+  "code cells set in negatives": [
+   9,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X2_Y8_N0_I0->C4_X10_Y9_N0_I7": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    420,
+    543
+   ],
+   [
+    423,
+    542
+   ]
+  ],
+  "positives": 187,
+  "negatives": 99,
+  "code cells set in positives": [
+   187,
+   187
+  ],
+  "code cells set in negatives": [
+   50,
+   2
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X5_Y22_N0_I0->C4_X13_Y23_N0_I10": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    787,
+    1507
+   ],
+   [
+    790,
+    1506
+   ]
+  ],
+  "positives": 15,
+  "negatives": 0,
+  "code cells set in positives": [
+   15,
+   15
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X9_Y15_N0_I12->C16_X13_Y0_N0_I7": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    780,
+    32
+   ]
+  ],
+  "positives": 10,
+  "negatives": 13,
+  "code cells set in positives": [
+   10
+  ],
+  "code cells set in negatives": [
+   11
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X9_Y16_N0_I13->C16_X15_Y0_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    850,
+    118
+   ]
+  ],
+  "positives": 100,
+  "negatives": 7,
+  "code cells set in positives": [
+   100
+  ],
+  "code cells set in negatives": [
+   2
+  ],
+  "candidate missing cells": []
+ },
+ "R24_X9_Y7_N0_I0->C16_X8_Y0_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    346,
+    56
+   ]
+  ],
+  "positives": 14,
+  "negatives": 10,
+  "code cells set in positives": [
+   14
+  ],
+  "code cells set in negatives": [
+   10
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X11_Y11_N0_I19->C16_X12_Y0_N0_I4": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    483,
+    233
+   ],
+   [
+    485,
+    205
+   ]
+  ],
+  "positives": 18,
+  "negatives": 0,
+  "code cells set in positives": [
+   18,
+   18
+  ],
+  "code cells set in negatives": [
+   0,
+   0
+  ],
+  "candidate missing cells": [
+   [
+    480,
+    203
+   ],
+   [
+    481,
+    204
+   ],
+   [
+    481,
+    209
+   ],
+   [
+    481,
+    210
+   ],
+   [
+    481,
+    217
+   ],
+   [
+    481,
+    218
+   ],
+   [
+    481,
+    225
+   ],
+   [
+    481,
+    226
+   ],
+   [
+    481,
+    233
+   ],
+   [
+    481,
+    234
+   ],
+   [
+    481,
+    241
+   ],
+   [
+    488,
+    205
+   ],
+   [
+    488,
+    213
+   ],
+   [
+    488,
+    225
+   ],
+   [
+    488,
+    241
+   ]
+  ]
+ },
+ "R4_X13_Y12_N0_I32->C16_X14_Y0_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    815,
+    287
+   ]
+  ],
+  "positives": 14,
+  "negatives": 14,
+  "code cells set in positives": [
+   14
+  ],
+  "code cells set in negatives": [
+   9
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X14_Y11_N0_I30->C16_X16_Y0_N0_I6": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    885,
+    217
+   ],
+   [
+    887,
+    205
+   ]
+  ],
+  "positives": 10,
+  "negatives": 18,
+  "code cells set in positives": [
+   10,
+   10
+  ],
+  "code cells set in negatives": [
+   12,
+   12
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X15_Y15_N0_I30->R24_X18_Y15_N0_I0": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    920,
+    1016
+   ],
+   [
+    923,
+    1045
+   ]
+  ],
+  "positives": 11,
+  "negatives": 6,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   0,
+   2
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X1_Y9_N0_I18->C4_X2_Y10_N0_I1": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    140,
+    653
+   ],
+   [
+    142,
+    652
+   ]
+  ],
+  "positives": 11,
+  "negatives": 74,
+  "code cells set in positives": [
+   11,
+   11
+  ],
+  "code cells set in negatives": [
+   34,
+   20
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X22_Y11_N0_I22->C16_X24_Y0_N0_I2": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1155,
+    217
+   ],
+   [
+    1157,
+    205
+   ]
+  ],
+  "positives": 7,
+  "negatives": 9,
+  "code cells set in positives": [
+   7,
+   7
+  ],
+  "code cells set in negatives": [
+   6,
+   6
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X23_Y3_N0_I29->R24_X1_Y3_N0_I0": {
+  "verdict": "code cell not always set",
+  "code": [
+   [
+    245,
+    172
+   ]
+  ],
+  "positives": 156,
+  "negatives": 31,
+  "code cells set in positives": [
+   155
+  ],
+  "code cells set in negatives": [
+   29
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X2_Y8_N0_I23->C4_X2_Y9_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    140,
+    561
+   ],
+   [
+    141,
+    560
+   ]
+  ],
+  "positives": 10,
+  "negatives": 54,
+  "code cells set in positives": [
+   10,
+   10
+  ],
+  "code cells set in negatives": [
+   32,
+   5
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X30_Y10_N0_I30->C16_X31_Y0_N0_I5": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    1662,
+    147
+   ],
+   [
+    1664,
+    135
+   ]
+  ],
+  "positives": 6,
+  "negatives": 5,
+  "code cells set in positives": [
+   6,
+   6
+  ],
+  "code cells set in negatives": [
+   3,
+   3
+  ],
+  "candidate missing cells": []
+ },
+ "R4_X5_Y7_N0_I17->C4_X5_Y3_N0_I12": {
+  "verdict": "confirmed",
+  "code": [
+   [
+    245,
+    515
+   ],
+   [
+    246,
+    514
+   ]
+  ],
+  "positives": 290,
+  "negatives": 200,
+  "code cells set in positives": [
+   290,
+   290
+  ],
+  "code cells set in negatives": [
+   12,
+   2
+  ],
+  "candidate missing cells": []
+ }
+}
