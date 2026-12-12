@@ -12,7 +12,7 @@ git -C ../nextpnr apply "$PWD/nextpnr/route-caps.patch"              # iteration
 ln -s "$PWD/nextpnr/uarch" ../nextpnr/himbaechel/uarch/c10lp
 # add c10lp to the uarch list in ../nextpnr/himbaechel/CMakeLists.txt:
 #   set(HIMBAECHEL_UARCHES example gowin xilinx ng-ultra gatemate c10lp)
-cmake -S ../nextpnr -B ../nextpnr/build -DARCH=himbaechel -DHIMBAECHEL_UARCH=c10lp -DCMAKE_BUILD_TYPE=Release
+cmake -G Ninja -S ../nextpnr -B ../nextpnr/build -DARCH=himbaechel -DHIMBAECHEL_UARCH=c10lp -DCMAKE_BUILD_TYPE=Release
 ninja -C ../nextpnr/build nextpnr-himbaechel bbasm
 ```
 
@@ -24,11 +24,20 @@ make npnr-blinky         # chip database -> netlist -> nextpnr -> npnr2asm.py ->
 python3 flow/ycheck.py out/blink.json blink --fresh --timing    # Quartus with nextpnr's placement and routing forced
 ```
 
+## Names
+
+- `NEXTPNR_DIR` (Makefile, default `../nextpnr`): the nextpnr checkout the chip databases are built into.
+- `NEXTPNR_BIN` (environment, read by `npnr_io.py` / `npnr_flow.py`): the binary the flow runs; `flow/design.py` sets it
+  to `../nextpnr/build-strict/nextpnr-himbaechel` for strict builds.
+
 ## Limits today
 
-- No vertical routing in the database (C4 wires not modelled): `region_row.py` keeps every cell in one row, X1-X12
-  (also the LAB-clock region the clock model covers).
-- The clock (a GCLK_DRV cell) and the output pin path stay outside nextpnr, as in `flow/ypnr.py`; the LE driving the
-  output is pinned to the one LE with a measured path to D5 (X10Y3 N30).
-- nextpnr doesn't know which placements our hops can route, so the Makefile retries placement seeds until one routes.
-- Timing in the database is nominal; check designs with Quartus's analysis (`ycheck.py --timing`).
+- Strict builds (`make design ... STRICT=1`) route only switches the strict database holds (measured or proven-rule);
+  placement is confined to region boxes (`C10LP_REGIONS`), with the connectivity-aware LE assignment of
+  `strictplace.py`. Whole-chip placement and routing is goal D (STATUS.md).
+- One clock per design; a second clock is refused (`c10lp_netlist.py`).
+- M9K and multipliers are in the standard database only, not the strict one.
+- Timing in the database is calibrated against Quartus's analysis (`out/delays.json`, `C10LP_TIMING`) but not
+  signed off; check designs with Quartus (`ycheck.py --timing`).
+- A chip database records the tables and settings it was built from (`OUT.bba.fp`); `design.py` refuses one built from
+  other tables or settings (rebuild with `make chipdb` / `make strict-db`).

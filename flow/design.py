@@ -105,7 +105,7 @@ def main() -> int:
         if strict:
             # goal C: nextpnr with the strict database (measured / proven-rule switches only), built by
             # C10LP_STRICT=1 nextpnr/c10lp_arch_gen.py into ../nextpnr/build-strict
-            env.update(C10LP_STRICT="1", NEXTPNR=os.path.join(HERE, "..", "nextpnr", "build-strict", "nextpnr-himbaechel"))
+            env.update(C10LP_STRICT="1", NEXTPNR_BIN=os.path.join(HERE, "..", "nextpnr", "build-strict", "nextpnr-himbaechel"))
         print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
                    "--out-le", "auto"] + (["--out-region", REGIONS.split(";")[0]] if "C10LP_REGIONS" in os.environ else []),
                   "netlist", env).strip().splitlines()[0 if is_rom else -1])

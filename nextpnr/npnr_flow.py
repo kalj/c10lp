@@ -21,7 +21,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 OUT = os.path.join(HERE, "out")
-NPNR = os.environ.get("NEXTPNR", os.path.join(HERE, "..", "nextpnr", "build", "nextpnr-himbaechel"))
+NPNR = os.environ.get("NEXTPNR_BIN", os.path.join(HERE, "..", "nextpnr", "build", "nextpnr-himbaechel"))   # the binary (issue #18)
 
 
 def run(cmd, log, timeout=60):

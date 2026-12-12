@@ -33,13 +33,14 @@ blinky: out/ypnr_blink.rbf
 blinky-check: out/ypnr_blink.rbf
 	python3 flow/ycheck.py out/blink.json blink
 
-NEXTPNR ?= ../nextpnr
+# the nextpnr checkout (a directory; NEXTPNR_BIN, an environment variable, names the binary the flow runs: issue #18)
+NEXTPNR_DIR ?= ../nextpnr
 
 npnr-blinky: out/blink.json out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 	python3 nextpnr/c10lp_netlist.py out/blink.json blink out/npnr_blink.json
 	# a placement nextpnr can route with the hops we know: retry seeds (each run takes well under a second)
-	for s in $$(seq 1 60); do $(NEXTPNR)/build/nextpnr-himbaechel --device 10CL016 --json out/npnr_blink.json \
+	for s in $$(seq 1 60); do $(NEXTPNR_DIR)/build/nextpnr-himbaechel --device 10CL016 --json out/npnr_blink.json \
 	    --pre-place nextpnr/region_row.py --seed $$s --write out/npnr_blink_routed.json > out/npnr_blink.log 2>&1 \
 	    && echo "nextpnr: routed with seed $$s" && break; done
 	python3 nextpnr/npnr2asm.py out/npnr_blink_routed.json out/npnr_blink_side.json blink
@@ -48,9 +49,9 @@ npnr-blinky: out/blink.json out/lo_quartus_0000.rbf
 # library LE (X6Y4 N24), the rest placed by nextpnr in X4..X8 row 4 (board-tested 2026-11-26, 2.8611 Hz, at commit
 # c2f034e; later database changes route it differently, cross-checked exact again)
 npnr-blinky-io: out/blink.json out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 	python3 nextpnr/c10lp_netlist.py out/blink.json blink out/npnr_blinkio.json --io --out-le 6,4,24
-	for s in $$(seq 1 60); do C10LP_REGION=4,4,8,4 $(NEXTPNR)/build/nextpnr-himbaechel --device 10CL016 \
+	for s in $$(seq 1 60); do C10LP_REGION=4,4,8,4 $(NEXTPNR_DIR)/build/nextpnr-himbaechel --device 10CL016 \
 	    --json out/npnr_blinkio.json --pre-place nextpnr/region_row.py --seed $$s --router router1 \
 	    --write out/npnr_blinkio_routed.json > out/npnr_blinkio.log 2>&1 && echo "nextpnr: routed with seed $$s" && break; done
 	python3 nextpnr/npnr2asm.py out/npnr_blinkio_routed.json out/npnr_blinkio_side.json blink
@@ -62,7 +63,7 @@ out/pins.json: examples/pins.v
 	$(YOSYS) -q -p "read_verilog $<; synth_intel -family cyclone10lp -nodsp -nobram -top pins; write_json $@"
 
 npnr-pins: out/pins.json out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 	python3 nextpnr/c10lp_netlist.py out/pins.json pins out/npnr_pins.json --io --out-le auto
 	python3 nextpnr/npnr_io.py out/npnr_pins.json out/npnr_pins_side.json pins --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
@@ -72,7 +73,7 @@ out/cnt_en.json: examples/cnt_en.v
 	$(YOSYS) -q -p "read_verilog $<; synth_intel -family cyclone10lp -nodsp -nobram -top cnt_en; write_json $@"
 
 npnr-cnt-en: out/cnt_en.json out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 	python3 nextpnr/c10lp_netlist.py out/cnt_en.json cnt_en out/npnr_cnt_en.json --io --out-le auto
 	python3 nextpnr/npnr_io.py out/npnr_cnt_en.json out/npnr_cnt_en_side.json cnt_en --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
@@ -81,7 +82,7 @@ out/cnt_clr.json: examples/cnt_clr.v
 	$(YOSYS) -q -p "read_verilog $<; synth_intel -family cyclone10lp -nodsp -nobram -top cnt_clr; write_json $@"
 
 npnr-cnt-clr: out/cnt_clr.json out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 	python3 nextpnr/c10lp_netlist.py out/cnt_clr.json cnt_clr out/npnr_cnt_clr.json --io --out-le auto
 	python3 nextpnr/npnr_io.py out/npnr_cnt_clr.json out/npnr_cnt_clr_side.json cnt_clr --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
@@ -90,7 +91,7 @@ out/cnt_sclr.json: examples/cnt_sclr.v
 	$(YOSYS) -q -p "read_verilog $<; synth_intel -family cyclone10lp -nodsp -nobram -top cnt_sclr; write_json $@"
 
 npnr-cnt-sclr: out/cnt_sclr.json out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 	python3 nextpnr/c10lp_netlist.py out/cnt_sclr.json cnt_sclr out/npnr_cnt_sclr.json --io --out-le auto
 	python3 nextpnr/npnr_io.py out/npnr_cnt_sclr.json out/npnr_cnt_sclr_side.json cnt_sclr --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
@@ -99,7 +100,7 @@ out/lock.json: examples/lock.v
 	$(YOSYS) -q -p "read_verilog $<; synth_intel -family cyclone10lp -nodsp -nobram -top lock; write_json $@"
 
 npnr-lock: out/lock.json out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 	python3 nextpnr/c10lp_netlist.py out/lock.json lock out/npnr_lock.json --io --out-le auto
 	python3 nextpnr/npnr_io.py out/npnr_lock.json out/npnr_lock_side.json lock --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
@@ -111,14 +112,14 @@ design: out/lo_quartus_0000.rbf
 # the chip databases from the committed tables (no Quartus): the normal one for nextpnr's build directory, the strict
 # one (measured and proven switches only) next to a copy of nextpnr in build-strict, as flow/clonetest.sh does
 chipdb: out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 
 strict-db: out/lo_quartus_0000.rbf
-	mkdir -p $(NEXTPNR)/build-strict/share/himbaechel/c10lp
-	cp $(NEXTPNR)/build/nextpnr-himbaechel $(NEXTPNR)/build-strict/
-	C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py $(NEXTPNR) out/chipdb-strict.bba
-	$(NEXTPNR)/build/bba/bbasm --l out/chipdb-strict.bba $(NEXTPNR)/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin
-	@sha256sum $(NEXTPNR)/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin | cut -c1-16
+	mkdir -p $(NEXTPNR_DIR)/build-strict/share/himbaechel/c10lp
+	cp $(NEXTPNR_DIR)/build/nextpnr-himbaechel $(NEXTPNR_DIR)/build-strict/
+	C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py $(NEXTPNR_DIR) out/chipdb-strict.bba
+	$(NEXTPNR_DIR)/build/bba/bbasm --l out/chipdb-strict.bba $(NEXTPNR_DIR)/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin
+	@sha256sum $(NEXTPNR_DIR)/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin | cut -c1-16
 
 # every board-tested example through make design's full check (needs Quartus): after any table change
 regress: out/lo_quartus_0000.rbf
@@ -131,7 +132,7 @@ out/rom.json: examples/rom.v examples/rom.hex
 	$(YOSYS) -q -p "read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog $<; hierarchy -top rom; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; synth_intel -family cyclone10lp -nodsp -nobram -top rom; write_json $@"
 
 npnr-rom: out/rom.json out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR)
+	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 	python3 nextpnr/c10lp_netlist.py out/rom.json rom out/npnr_rom.json --io --out-le auto
 	python3 nextpnr/npnr_io.py out/npnr_rom.json out/npnr_rom_side.json rom --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
