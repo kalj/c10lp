@@ -63,10 +63,10 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   released pin-path code is supported apart from correlation: out/iopath_support.json (issue #8). **Goal-C class codes checked on Quartus's builds
   (issue #7, 2026-12-12):** the class acceptance wrote off supersets, so a code missing a cell couldn't fail it. The
   whole-window check (mapping/wwcheck.py --goalc; 10,000 corpus builds, none used to make these codes) can: of 6,445
-  class / driver codes, 2,786 had conclusive uses (19,032), 1 failed (4 uses: driver code 18|C4|7|-1|1|x2y2, measured
-  only in column 10, a code cell clear at X10Y6), now held (strict db 31c5197f..., 199,985 switches; examples
-  unchanged); 0 extra-cell failures. 3,659 codes had no conclusive use there (465 only inconclusive ones, the rest
-  unused): for those the three-position acceptance stands as it was. **Validation broadened (2026-12-12):** a
+  class / driver codes, 2,786 had conclusive uses (19,028): **0 failed**, neither a missing nor an extra cell. (A first
+  run reported one driver code contradicted; that was the check reading a cell the empty design already sets as
+  unset; the code measured directly at that position, 16 / 16, is right.) 3,659 codes had no conclusive use there:
+  for those the three-position acceptance stands as it was. **Validation broadened (2026-12-12):** a
   broader generator (issue #3: multi-level logic, async / sync clears, enables, fan-out, Q the parity of up to 8
   registers; benny r3-103) and an enable-line batch (issue #4: 99 / 99 identical, 76 with the enable slot in use). The
   broader batch first showed 36 "false certificates", all async clears: Quartus had promoted each clear to a global
