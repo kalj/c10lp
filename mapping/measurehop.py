@@ -9,6 +9,7 @@ net was honoured.  For each candidate cell (the released code's cells and the su
 the real byte is routegraph.cell_of and its bit is read from the build's bitstream.
 
   measurehop.py --hop U->V --cells F,R F,R ... [--hop ... --cells ...] [--builds N] [--nets K] [--seed S] [--workers W]
+                [--window FRAMES,ROWS]   (also: every cell set in all honoured builds around the listed cells)
                 -> out/measurehop.json (per hop: builds honoured; per cell: set in how many)
 Builds go to C10LP_FUZZ (default out/measurehop_builds/): bitstreams, never pushed.
 """
@@ -64,8 +65,9 @@ def main() -> int:
                 continue
             path, sl, dl, port = r
             plans.append((hi, [(u, v, path, sl, dl, port)] + ctx, s))
+    win = [int(x) for x in a[a.index("--window") + 1].split(",")] if "--window" in a else None   # FRAMES,ROWS
     res = {f"{u}->{v}": {"cells": [list(c) for c in cs], "builds": 0, "honoured": 0, "no path": 0,
-                         "set": [0] * len(cs)} for u, v, cs in hops}
+                         "set": [0] * len(cs), "window": []} for u, v, cs in hops}
 
     def one(job):
         hi, plan, s = job
@@ -89,6 +91,28 @@ def main() -> int:
             return
         rbf = open(os.path.join(os.environ["C10LP_FUZZ"], name[0][:-len(".route.json")] + ".rbf"), "rb").read()
         e["honoured"] += 1
+        if win and cs:
+            # every cell set in a window around the listed cells (LUT cells of the LABs around left out): a cell set in
+            # every honoured build and not listed may be one the code lacks (issue #26, the one-cell codes)
+            import lutpos
+            fs, rs = [c[0] for c in cs], [c[1] for c in cs]
+            lut = set()
+            import re as _re
+            m_ = _re.search(r"_X(\d+)_Y(\d+)_", v)
+            for xx in range(int(m_[1]) - 1, int(m_[1]) + 2):
+                for yy in range(int(m_[2]) - 1, int(m_[2]) + 2):
+                    for n_ in range(0, 32, 2):
+                        try:
+                            lut |= {(ff, ii + lutpos.PLANE_START[pp]) for ff, ii, pp in lutpos._predict_phys(xx, yy, n_)}
+                        except (ValueError, KeyError):
+                            pass
+            on = []
+            for fr in range(min(fs) - win[0], max(fs) + win[0] + 1):
+                for row in range(min(rs) - win[1], max(rs) + win[1] + 1):
+                    c = G.cell_of(fr, row)
+                    if c and (fr, row) not in lut and (rbf[32 + c[0] * 255 + c[1]] >> c[2]) & 1:
+                        on.append([fr, row])
+            e["window"].append(on)
         for k, (f, row) in enumerate(cs):
             fb = G.cell_of(f, row)
             if fb and (rbf[32 + fb[0] * 255 + fb[1]] >> fb[2]) & 1:
@@ -96,10 +120,16 @@ def main() -> int:
 
     with ThreadPoolExecutor(workers) as ex:
         list(ex.map(one, plans))
+    for e in res.values():
+        if e["window"]:
+            listed = {tuple(c) for c in e["cells"]}
+            e["always set in window"] = sorted(set.intersection(*[set(map(tuple, o)) for o in e["window"]]) - listed)
+        e.pop("window")
     json.dump(res, open(os.path.join(OUT, "measurehop.json"), "w"), indent=1)
     for k, e in res.items():
         print(f"{k}: {e['honoured']} honoured of {e['builds']} built ({e['no path']} without a planned path); "
-              + ", ".join(f"{tuple(c)} set in {n}" for c, n in zip(e["cells"], e["set"])))
+              + ", ".join(f"{tuple(c)} set in {n}" for c, n in zip(e["cells"], e["set"]))
+              + (f"; always set in the window besides: {e['always set in window']}" if "always set in window" in e else ""))
     return 0
 
 
