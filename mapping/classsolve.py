@@ -146,9 +146,39 @@ def held_out(name: str) -> bool:
     return zlib.crc32(key.encode()) % 10 == 0
 
 
+_GRID = None
+
+
+def vanchor(x: int, y: int, anc):
+    """v's anchor (frame, row) for a solved code: its LAB's, or for a wire starting where there is no LAB (the M9K / DSP
+    columns, column 0, the grid's hole) the LAB grid's lines there: anchors form a grid (one frame per LAB column, one
+    row per LAB row), and a column without LABs takes the frames right after the LAB column before it (column 0: the
+    35 before column 1).  Any fixed choice serves, as such keys carry the column in their class.  None outside rows
+    1-28 (the I/O rows)."""
+    global _GRID
+    a = anc.get((x, y))
+    if a:
+        return a
+    if _GRID is None:
+        fx, ly = {}, {}
+        for (xx, yy), (f0, l0) in anc.items():
+            fx[xx], ly[yy] = f0, l0
+        _GRID = (fx, ly)
+    fx, ly = _GRID
+    if y not in ly:
+        return None
+    f = fx.get(x)
+    if f is None:
+        f = fx[x - 1] + 35 if x - 1 in fx else fx[1] - 35 if x == 0 and 1 in fx else None
+    return (f, ly[y]) if f is not None else None
+
+
 def key_of(u, v, anc, MA):
     pu, pv = parse(u), parse(v)
-    if not (pu and pv) or (pv[1], pv[2]) not in anc:
+    if not (pu and pv):
+        return None
+    lab = (pv[1], pv[2]) in anc
+    if not lab and vanchor(pv[1], pv[2], anc) is None:
         return None
     # a source that can't exist names no switch (issue #29: enumerating a key over its class reached LE buffers at
     # column 41, beyond the LAB grid): an LE buffer outside a LAB, or a source beyond the die's columns (wires in
@@ -160,7 +190,11 @@ def key_of(u, v, anc, MA):
     # "extra" failures, LE X31 -> R4 X28, 2026-12-11; goal C's r4r4 spine rule is the same exception)
     lo_, hi_ = sorted((pu[1], pv[1]))
     cross = any(lo_ <= s_ < hi_ for s_ in (12, 29))
-    return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3], MA.pclass(pv[1], pv[2]) + ("+spine" if cross else ""))
+    # a wire starting where there is no LAB (an M9K / DSP column, column 0, the hole): its own class, N<column> and the
+    # row class, never merged with a LAB column's (goal D: 38,606 switches had no key, 2026-12-12)
+    cls = (MA.pclass(pv[1], pv[2]) if lab
+           else f"N{pv[1]}" + (f"Y{pv[2]}" if pv[2] in MA.SPECIAL_Y else f"y{pv[2] % 4}"))
+    return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3], cls + ("+spine" if cross else ""))
 
 
 def model_window(k, v):
@@ -175,7 +209,7 @@ def model_window(k, v):
         cells = None
     if not cells:
         return None
-    fa, la = _IX["anc"][(pv[1], pv[2])]
+    fa, la = vanchor(pv[1], pv[2], _IX["anc"])
     fs = [f - fa for f, _i, _p in cells]
     rs = [i + lutpos.PLANE_START[p] - la for _f, i, p in cells]
     return (min(fs) - 12, max(fs) + 12), (min(rs) - 40, max(rs) + 40)
@@ -184,7 +218,7 @@ def model_window(k, v):
 def rel_window(b, v, win=None):
     """Build b's set cells in the window around v's anchor (FR / RR, or win), relative to the anchor, as codes."""
     pv = parse(v)
-    f0, l0 = _IX["anc"][(pv[1], pv[2])]
+    f0, l0 = vanchor(pv[1], pv[2], _IX["anc"])
     fr, rr = win or (FR, RR)
     c = _IX["ix"]["cells"][b]
     lo, hi = np.searchsorted(c, [(f0 + fr[0]) * ROW, (f0 + fr[1] + 1) * ROW])
@@ -236,7 +270,7 @@ def le_config(k, v) -> frozenset:
         cells |= {tuple(c) for c in lutpos._predict_phys(ux, uy, n)}
     except (ValueError, KeyError):
         pass
-    fa, la = _IX["anc"][(pv[1], pv[2])]
+    fa, la = vanchor(pv[1], pv[2], _IX["anc"])
     return frozenset((f - fa) * ROW + (i + lutpos.PLANE_START[p_] - la) + ROW // 2 for f, i, p_ in cells)
 
 
@@ -351,7 +385,7 @@ def lut_of_v_lab(v):
     only the source LE: 17-cell codes held 14 LUT cells of v's LAB (external review, PR #1, note 4)."""
     import lutpos
     pv = parse(v)
-    f0, l0 = _IX["anc"][(pv[1], pv[2])]
+    f0, l0 = vanchor(pv[1], pv[2], _IX["anc"])
     out = set()
     for n in range(0, 32, 2):
         try:

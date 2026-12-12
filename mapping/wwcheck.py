@@ -121,7 +121,7 @@ def _chunk(rps):
                 lack = [(f, i + lutpos.PLANE_START[p]) for f, i, p in dec.sw[(u, v)] if not rbf[32 + f * 255 + i] >> p & 1]
                 if lack:
                     pv = CS.parse(v)
-                    f0, l0 = anc[alab or (pv[1], pv[2])]   # goal C: the class key's LAB (a driver's v may be off the grid)
+                    f0, l0 = anc[alab] if alab else CS.vanchor(pv[1], pv[2], anc)   # goal C: the class key's LAB (a driver's v may be off the grid)
                     res.append((name, ks, "fail", sorted(("code cell not set", f - f0, r - l0) for f, r in lack)))
                 else:
                     res.append((name, ks, "not decoded (ambiguous)", None))
@@ -135,7 +135,7 @@ def _chunk(rps):
             near = [(a_, b_) for a_, b_ in edges if (a_, b_) not in known and (a_, b_) != (u, v)
                     and any(q and any(abs(q[0] - cx) <= 1 and abs(q[1] - cy) <= 1 for cx, cy in centres)
                             for q in (loc(a_), loc(b_)))]
-            f0, l0 = anc[alab or (pv[1], pv[2])]   # goal C: the class key's LAB (a driver's v may be off the grid)
+            f0, l0 = anc[alab] if alab else CS.vanchor(pv[1], pv[2], anc)   # goal C: the class key's LAB (a driver's v may be off the grid)
             rel = sorted((f - f0, r - l0) for f, r in box)
             res.append((name, ks, "inconclusive (unknown routed hop nearby)" if near else "fail", rel))
     return res

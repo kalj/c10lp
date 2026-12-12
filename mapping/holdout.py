@@ -98,7 +98,7 @@ def main() -> int:
             if ks not in code:
                 continue
             pv = CS.parse(v)
-            f0, l0 = anc[(pv[1], pv[2])]
+            f0, l0 = CS.vanchor(pv[1], pv[2], anc)    # a LAB's anchor, or the grid's where there is none
             c = ix["cells"][b]
             have = set()
             for cc in code[ks] | fam[(k[4], str(k[5]), k[6])]:

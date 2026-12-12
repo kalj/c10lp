@@ -360,14 +360,15 @@ class Strict:
         # corrections), used only where it also equals the switch model's cells at this position.  The two aren't
         # independent (the model was learnt from the same corpus; review D1 / D2); the held-out test is the check.
         # Contradictions above (a differing measurement here or for the class) come first.
-        if self.csol and not guarded and pu and pv and (pv[1], pv[2]) in self.anc:
+        if self.csol and not guarded and pu and pv:
             import classsolve as _CS                     # the solver's own key (one definition: classes, spine)
-            _k = _CS.key_of(u, v, self.anc, MA)
+            _k = _CS.key_of(u, v, self.anc, MA)          # (also for a wire starting where there is no LAB: N classes)
             e = self.csol.get("|".join(map(str, _k))) if _k else None
             if e:
                 model = self.m.bits(u, v)
-                if model and sorted(map(tuple, model)) == sorted(map(tuple, cells)) and \
-                        self.rel(cells, (pv[1], pv[2])) == sorted(map(list, e["code"])):
+                f0, l0 = _CS.vanchor(pv[1], pv[2], self.anc)
+                rel = sorted([f - f0, i + self.lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
+                if model and sorted(map(tuple, model)) == sorted(map(tuple, cells)) and rel == sorted(map(list, e["code"])):
                     return "solved for its class (corpus, equal to the model)"
                 return "not: the class solution differs from these cells"
         return "not measured"
