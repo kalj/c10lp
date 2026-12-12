@@ -712,7 +712,9 @@ def main() -> int:
     dff.add_setup_hold("CLK", "SCLR", ClockEdge.RISING, ps(cellv("FF:sclr", 0.8)), TimingValue(50))
     dff.add_clock_out("CLK", "Q", ClockEdge.RISING, ps(tco))
     ch.write_bba(bba)
-    print(f"{len(labs)} LAB tiles, {len(rep)} tile types, {npips} pips over the types -> {bba}")
+    import tablefp                                       # the tables and flag this database was built from (issue #15)
+    fp = tablefp.write(bba)
+    print(f"{len(labs)} LAB tiles, {len(rep)} tile types, {npips} pips over the types -> {bba} (tables {fp})")
     return 0
 
 

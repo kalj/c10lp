@@ -71,11 +71,37 @@ def typ(u: str, v: str):
     return k, (pv[1], pv[2]), (-30, 30)
 
 
+_TRACKED = None
+
+
+def _tracked() -> set:
+    """out/ files tracked by git (the released tables)."""
+    global _TRACKED
+    if _TRACKED is None:
+        import subprocess
+        r = subprocess.run(["git", "ls-files", "--", "out/"], cwd=HERE, capture_output=True, text=True)
+        _TRACKED = {os.path.basename(f) for f in r.stdout.split()} if r.returncode == 0 else set()
+    return _TRACKED
+
+
+def _opt(path: str, default):
+    """A table that may be absent: loaded if present; if it is a tracked (released) table and missing, fail closed
+    (issue #15: missing tables were loaded as {} and the model silently changed); else the default."""
+    if os.path.exists(path):
+        return json.load(open(path))
+    if os.path.basename(path) in _tracked():
+        raise SystemExit(f"{os.path.relpath(path, HERE)} is a tracked table and missing: restore it (git checkout)")
+    return default
+
+
 def _hopsolve() -> dict:
-    """The exact per-position solves: the full out/hopsolve.json where the corpus was solved here, else the extract the
-    flow needs (out/hopsolve_flow.json, shipped; switchmodel.py --export-hopsolve rewrites it)."""
+    """The exact per-position solves the flow needs: out/hopsolve_flow.json (tracked; switchmodel.py --export-hopsolve
+    rewrites it).  The full out/hopsolve.json (untracked, where the corpus was solved) is used only with
+    C10LP_FULL_HOPSOLVE=1 (issue #15: a local untracked file silently overrode the tracked one)."""
     full = os.path.join(OUT, "hopsolve.json")
-    return json.load(open(full if os.path.exists(full) else os.path.join(OUT, "hopsolve_flow.json")))
+    if os.environ.get("C10LP_FULL_HOPSOLVE") == "1":
+        return json.load(open(full))
+    return json.load(open(os.path.join(OUT, "hopsolve_flow.json")))
 
 
 def export_hopsolve() -> int:
@@ -168,7 +194,7 @@ def build(min_inst: int = 2):
     # the old one.  They override the corpus consensus for their (wire, line, class).
     sm = os.path.join(OUT, "selmap.json")
     n_or = 0
-    for pos, e in (json.load(open(sm)).items() if os.path.exists(sm) else []):
+    for pos, e in _opt(sm, {}).items():
         X, Y = int(pos[1:].split("Y")[0]), int(pos.split("Y")[1])
         a = anchor(X, Y)
         for k, v in e["pairs"].items():
@@ -199,16 +225,13 @@ def build(min_inst: int = 2):
     import glob
     import rcfforce as F
     orig = {}
-    for f in glob.glob(os.path.join(os.environ.get("CLAUDE_JOB_DIR", OUT), "tmp", "rcftap", "work", "*", "base.rcf")):
-        if re.search(r"\.w\d+$", os.path.dirname(f)):
-            continue
-        job = os.path.basename(os.path.dirname(f))
-        for bl in F.branches(open(f).read()).values():
-            for path, _d in bl:
-                if len(path) == 3 and path[1].startswith("R4") and path[2].startswith("LOCAL_INTERCONNECT"):
-                    orig[(job, path[1])] = path[2]
+    # (issue #15: read from a tracked table, out/tapmap_orig.json, exported once from the rcftap work directories,
+    # which only one machine's temporary directory held)
+    for k, line in _opt(os.path.join(OUT, "tapmap_orig.json"), {}).items():
+        job, w = k.split("|")
+        orig[(job, w)] = line
     n_orig = 0
-    for job, out in (json.load(open(tm)).items() if os.path.exists(tm) else []):
+    for job, out in _opt(tm, {}).items():
         for k, v in out.items():
             if v["status"] != "honoured" or not v["bits"]:
                 continue
@@ -237,7 +260,7 @@ def build(min_inst: int = 2):
     # sink LAB's select band count (the new driver sits in the source LAB, columns to the right).
     tf = os.path.join(OUT, "tapforce.json")
     tf_entries = []
-    for out in (json.load(open(tf)).values() if os.path.exists(tf) else []):
+    for out in _opt(tf, {}).values():
         for k, v in out.items():
             if v["status"] != "honoured" or not v["bits"]:
                 continue
@@ -325,14 +348,14 @@ class Model:
         self.lfb = {(19, 10): [(13, -43), (14, -44)], (12, 5): [(13, -20), (14, -19)],
                     (4, 1): [(13, -3), (14, -3)], (8, 3): [(13, -12), (14, -11)]}
         import glob
-        for f in glob.glob(os.path.join(OUT, "localfb_oracle*.json")):
+        for f in sorted(glob.glob(os.path.join(OUT, "localfb_oracle*.json"))):   # sorted: a fixed order (issue #15)
             for k, rel in json.load(open(f)).items():
                 b, line = k.split("->")
                 self.lfb[(int(b.rsplit("_I", 1)[1]), int(line.rsplit("_I", 1)[1]))] = [tuple(r) for r in rel]
         p = os.path.join(OUT, "r4drv_model.json")
         self.r4 = None
-        if os.path.exists(p):
-            d = json.load(open(p))
+        d = _opt(p, None)                                # tracked: missing fails closed (issue #15)
+        if d is not None:
             self.r4 = ({int(ph): {int(tr): w for tr, w in m.items()} for ph, m in d["tracks"].items()},
                        {int(b): {int(tr): pr for tr, pr in m.items()} for b, m in d["pairs"].items()})
             for ph, m in self.r4[0].items():
@@ -348,7 +371,7 @@ class Model:
         import r4r4model as RR
         if self.rr is None:
             p = os.path.join(OUT, "r4r4_model.json")
-            self.rr = json.load(open(p)) if os.path.exists(p) else {}
+            self.rr = _opt(p, {})
         mu, mv = RR.NODE.match(u), RR.NODE.match(v)
         if not mu or not mv or mu[2] != mv[2]:
             return None
@@ -375,7 +398,7 @@ class Model:
         # (16,0)/(18,0) for line 21, the slot table's (19,-2)/(21,-1) for line 33)
         if self.nbdrv is None:
             pn = os.path.join(OUT, "nbdrv.json")
-            self.nbdrv = json.load(open(pn)) if os.path.exists(pn) else {}
+            self.nbdrv = _opt(pn, {})
         meas = self.nbdrv.get(f"{b}|{dx}|{line}") if line is not None else None
         if meas:
             drv = meas
@@ -454,7 +477,7 @@ class Model:
             return None
         if self._longwire is None:
             pl = os.path.join(OUT, "longwire.json")
-            self._longwire = json.load(open(pl)) if os.path.exists(pl) else {}
+            self._longwire = _opt(pl, {})
         lk = (f"{pu_[0]}|{pu_[3]}|{pv_[0]}|{pv_[3]}|{pu_[1] - pv_[1]}|{pu_[2] - pv_[2]}|{(pv_[1] + pv_[2]) % 4}"
               f"|{pv_[1] % 8}")
         self._lk = lk
@@ -478,7 +501,7 @@ class Model:
         if getattr(self, "_r4c", None) is None:
             import collections as _c
             pf = os.path.join(OUT, "hopfix.json")
-            fx = json.load(open(pf)) if os.path.exists(pf) else {}
+            fx = _opt(pf, {})
             shapes, refused = _c.defaultdict(_c.Counter), set()
             for h, e in fx.items():
                 if h.startswith("_") or not isinstance(e, dict):
@@ -501,12 +524,12 @@ class Model:
         # differs from ours in a cell only this hop's entry claims): exact cells for that node pair
         if self._fix is None:
             pf = os.path.join(OUT, "hopfix.json")
-            self._fix = {k: v_ for k, v_ in json.load(open(pf)).items() if not k.startswith("_")} if os.path.exists(pf) else {}
+            self._fix = {k: v_ for k, v_ in _opt(pf, {}).items() if not k.startswith("_")}
         # long-wire hops measured by correlation over the corpus (mapping/iomatch.py, X-Ray's method): exact cells
         if self._iop is None:
             pi = os.path.join(OUT, "measured_iopath.json")
             self._iop = {}
-            for k, e in (json.load(open(pi)).items() if os.path.exists(pi) else []):
+            for k, e in _opt(pi, {}).items():
                 cs = []
                 for f, row in e["cells"]:
                     p = max((pl for pl, st in lutpos.PLANE_START.items() if st <= row), key=lambda pl: lutpos.PLANE_START[pl])
@@ -544,7 +567,7 @@ class Model:
             # 23/33 C4 -> R4, none wrong; the class table's own entries were wrong 3 times in 15)
             if self._corner is None:
                 pc = os.path.join(OUT, "corner.json")
-                self._corner = json.load(open(pc)) if os.path.exists(pc) else {}
+                self._corner = _opt(pc, {})
             import corner as CO
             if self._bad_keys is None:
                 # C4 -> R4 keys Quartus refused somewhere (hopfix.json "refused"): their legality varies by position, so
@@ -606,7 +629,7 @@ class Model:
             # buffer's LAB per (buffer, wire, phase)
             if self.rdrv is None:
                 pr = os.path.join(OUT, "r4drv_right.json")
-                self.rdrv = json.load(open(pr)) if os.path.exists(pr) else {"legal": {}, "bits": {}}
+                self.rdrv = _opt(pr, {"legal": {}, "bits": {}})
             ph = (ax + ay) % 4
             if key[3] not in self.rdrv["legal"].get(f"{key[1]}|{ph}", []):
                 return None
@@ -643,7 +666,7 @@ class Model:
             # row (held-out 295/297 priced hops all set, against the table's 140/140 with half the coverage)
             if self.c4drv is None:
                 pc = os.path.join(OUT, "c4drv.json")
-                self.c4drv = json.load(open(pc)) if os.path.exists(pc) else {}
+                self.c4drv = _opt(pc, {})
             sy = parse(v)[2]
             c = self.c4drv.get(f"{key[1]}|{key[3]}|{key[4]}|{key[5]}|{(ax + ay) % 4}" + (f"|e{sy}" if sy < 2 else ""))
             if c and sy < 2 and len(c) > MAX_EXACT:
@@ -657,7 +680,7 @@ class Model:
             # stray bits of other nets (held-out: c4sel 1 wrong in 79, the table 6 in 44).
             if self.c4sel is None:
                 pc = os.path.join(OUT, "c4sel.json")
-                self.c4sel = json.load(open(pc)) if os.path.exists(pc) else {}
+                self.c4sel = _opt(pc, {})
             if "bits" in self.c4sel and not isinstance(self.c4sel.get("legal"), set):
                 self.c4sel["legal"] = set(self.c4sel.get("legal", []))
             sy = parse(u)[2]

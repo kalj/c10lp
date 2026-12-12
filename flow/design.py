@@ -93,6 +93,11 @@ def main() -> int:
     tries = [(g, k) for g in ("1", "0") for k in range(6)] if is_rom else [("1", 0)]
     out = None
     strict = "--strict" in sys.argv
+    # the chip database must have been built from the current tables and with the current goal-D flag (issue #15)
+    sys.path.insert(0, os.path.join(HERE, "lib"))
+    import tablefp
+    tablefp.require(os.path.join(OUT, "chipdb-strict.bba" if strict else "chipdb-10CL016.bba"),
+                    ("C10LP_GOALD=1 " if tablefp.goald() else "") + ("make strict-db" if strict else "make chipdb"))
     for gen, skip in tries:
         env = dict(os.environ, C10LP_ROM_SKIP=str(skip), C10LP_M9K_GENERAL=gen)
         if strict:

@@ -9,6 +9,7 @@ NPNR=${1:-$HERE/../nextpnr}
 T=$$
 python3 "$HERE/nextpnr/c10lp_arch_gen.py" "$NPNR" "$HERE/out/chipdb-10CL016.bba.$T"
 mv -f "$HERE/out/chipdb-10CL016.bba.$T" "$HERE/out/chipdb-10CL016.bba"
+mv -f "$HERE/out/chipdb-10CL016.bba.$T.fp" "$HERE/out/chipdb-10CL016.bba.fp"   # its table fingerprint (issue #15)
 mkdir -p "$NPNR/build/share/himbaechel/c10lp"
 D="$NPNR/build/share/himbaechel/c10lp"
 "$NPNR/build/bba/bbasm" --l "$HERE/out/chipdb-10CL016.bba" "$D/chipdb-10CL016.bin.$T"

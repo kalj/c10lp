@@ -73,6 +73,8 @@ def build() -> int:
                     if bb:
                         sw[f"{a}->{b}"] = [list(c) for c in bb]
     json.dump(sw, open(CACHE, "w"), separators=(",", ":"))
+    import tablefp                                       # the tables and flag the cache was built from (issue #15)
+    tablefp.write(CACHE)
     print(f"{len(sw)} strict switches ({n_lab} LAB pips, {len(sw) - n_lab} more from pin paths) -> {CACHE}")
     return 0
 
@@ -158,6 +160,8 @@ class Decoder:
                  and os.path.getmtime(os.path.join(OUT, f)) > os.path.getmtime(CACHE)]
         if newer:
             raise SystemExit(f"out/strict_switches.json is older than {', '.join(newer)}: run sdecode.py build first")
+        import tablefp                                   # content, not file times (a clone doesn't keep them): issue #15
+        tablefp.require(CACHE, ("C10LP_GOALD=1 " if tablefp.goald() else "") + "python3 flow/sdecode.py build")
         # codes normalised as asm.finish writes them (a cell in byte 0 / 1 of a frame wraps to the top of the frame,
         # one plane up: (173, 1, 4) is written as (173, 252, 5); un-normalised, such switches never matched)
         import lutpos
