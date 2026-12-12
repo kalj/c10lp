@@ -141,20 +141,14 @@ def main() -> int:
             break
     print("\n".join(ln for ln in out.splitlines() if ln.startswith(("round", "  bundle")) or "LEs from" in ln))
     rbf = os.path.join(OUT, f"ypnr_{top}.rbf")
-    # the tables this build used (git-tracked out/*.json, data/): the same fingerprint and input give the same file
-    import hashlib
-    h = hashlib.sha256()
-    # one git call for the tracked files (a call per file took ~6 min once out/ held 120,000 JSON files)
-    tracked = set(subprocess.run(["git", "ls-files", "--", "out/*.json", "data/*.json"], cwd=HERE, capture_output=True,
-                                 text=True).stdout.split())
-    for d in ("out", "data"):
-        for fn in sorted(f_ for f_ in os.listdir(os.path.join(HERE, d)) if f"{d}/{f_}" in tracked):
-            h.update(fn.encode() + open(os.path.join(HERE, d, fn), "rb").read())
-    print(f"tables: {h.hexdigest()[:16]}")
+    # the tables this build used: tablefp's fingerprint of the inputs (issue #16: the earlier hash covered every tracked
+    # out/*.json, outputs such as out/regress.json too, so it changed on every regression run)
+    tables_fp = tablefp.fingerprint(dict(env, C10LP_STRICT="1") if strict else env)
+    print(f"tables: {tables_fp}")
     # the settings in force for this output, and the fingerprint of the chip database's tables and settings (issue #17)
     used = dict(env, C10LP_STRICT="1") if strict else env
     rec_ = {"settings": tablefp.run_settings(used), "db settings": tablefp.settings(used),
-            "db fingerprint": tablefp.fingerprint(used), "tables": h.hexdigest()[:16]}
+            "db fingerprint": tablefp.fingerprint(used), "tables": tables_fp}
     json.dump(rec_, open(os.path.join(OUT, f"ypnr_{top}.settings.json"), "w"), indent=1, sort_keys=True)
     print("settings: " + json.dumps(rec_["settings"], sort_keys=True))
     if strict:

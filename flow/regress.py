@@ -27,15 +27,15 @@ EXAMPLES = [("examples/pins.v", "pins"), ("examples/cnt_en.v", "cnt_en"), ("exam
 def main() -> int:
     want = set(sys.argv[1:])
     res = {}
+    record = []                                          # designs to add to certify's ledger, after the run (#16)
     for src, top in EXAMPLES:
         if want and top not in want:
             continue
         t0 = time.time()
         r = subprocess.run([sys.executable, "flow/design.py", src, top], cwd=HERE, capture_output=True, text=True)
         out = r.stdout + r.stderr
-        if r.returncode == 0:                        # exact against Quartus: its hops into certify.py's ledger
-            subprocess.run([sys.executable, "flow/certify.py", top], cwd=HERE, capture_output=True)
-            subprocess.run([sys.executable, "flow/certify.py", "--record", top], cwd=HERE, capture_output=True)
+        if r.returncode == 0:                        # exact against Quartus: its hops into certify.py's ledger, but only
+            record.append(top)                       # after the run (issue #16: mid-run, later designs saw other tables)
         c = subprocess.run([sys.executable, "flow/certify.py", top], cwd=HERE, capture_output=True, text=True)
         d = re.search(r"core bits differing (\d+)", out)
         tb = re.search(r"tables: (\w+)", out)
@@ -43,6 +43,8 @@ def main() -> int:
                     "certified": c.returncode == 0, "tables": tb[1] if tb else None, "seconds": round(time.time() - t0)}
         print(f"{top:10s} {'PASS' if r.returncode == 0 else 'FAIL'}  cells off {res[top]['differing']}  "
               f"{'certified' if c.returncode == 0 else 'not certified'}", flush=True)
+    for top in record:
+        subprocess.run([sys.executable, "flow/certify.py", "--record", top], cwd=HERE, capture_output=True)
     p = os.path.join(HERE, "out", "regress.json")
     json.dump(res, open(p, "w"), indent=1)
     bad = [t for t, e in res.items() if not e["pass"]]
