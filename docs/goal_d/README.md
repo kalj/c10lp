@@ -1,18 +1,45 @@
-# Goal D: solved class codes, and how the accepted table is made
+# Goal D: solved class codes, how they are accepted, and the files
 
-Current files (the worker's run r3-081, the coordinator's run at 7e5611f):
+Goal D: one mode, the whole chip (STATUS.md, criteria D1-D6). Switch codes are solved per position class from many
+builds (Project X-Ray / Prjtrellis practice, docs/DECISIONS.md 2026-12-11) and used by certify only with
+`C10LP_GOALD=1` (not the default), and there only where the code also equals the switch model's cells.
 
-- `out/measured_classsolve.json`: the coordinator's solve (mapping/classsolve.py) over the Quartus corpus and its own
-  clean fuzz builds; `out/classsolve_accepted_coordinator.json`: its keys that passed mapping/holdout.py;
-  `out/holdout_report_coordinator.json`: the failing keys and uses.
-- `out/classsolve_worker.json`, `out/classsolve_accepted_worker.json`, `out/holdout_report_worker.json`: the same for the
-  worker's solve over its clean fuzz builds (`holdout_worker_r3081.txt`: its output). The fuzz builds are bitstreams and
-  stay on the worker.
-- `out/measured_classsolve_accepted.json`: `mapping/mergesolved.py coordinator=... worker=...`: every key accepted by at
-  least one machine, except keys whose codes differ between them; each entry records `accepted_by` and
-  `heldout_uses_by`. certify uses it only with C10LP_GOALD=1, and there only where the code also equals the switch
-  model's cells.
-- Acceptance (holdout.py): builds held out from solving (Quartus corpus by template position, fuzz builds by build),
-  split by sha256 into a selection half (a key needs >= 3 uses at >= 2 positions there and no failure) and an evaluation
-  half (the residual error of the accepted keys); Quartus's recorded corrections replayed, also with a model that lacks
-  them. Keys accepted by both machines have had two tests; single-machine keys are provisional (external review, PR #1).
+## Pipeline
+
+1. **Specimens:** the Quartus corpus (the coordinator) and fuzz builds (`mapping/rcffuzz.py`, on the worker):
+   random designs that force nets through unverified switches, routes back-annotated. Readers skip each frame's CRC
+   bytes (2026-12-11; `tests/test_reader_crc.py`).
+2. **Index and solve:** `mapping/classsolve.py index`, `solve`. A key = (u kind, u index, dx, dy, v kind, v index,
+   class of v's LAB, `+spine` if the switch straddles a clock spine). A code: cells set with every specimen, none of
+   the background, local to one LAB area, LUT cells and the source LE's configuration subtracted, at most 4 cells.
+3. **Acceptance:** `mapping/holdout.py`: builds held out from solving, split by sha256 into a selection half (a key
+   needs >= 3 uses at >= 2 positions and no failure) and an untouched evaluation half (the residual error);
+   Quartus's corrections replayed, also blind; a "missing" use next to an R24 / C16 hop is inconclusive and keeps
+   the key out; a key whose code another routed input left exactly is out.
+4. **Merge:** `mapping/mergesolved.py coordinator=... worker=... --solved coordinator=... --solved worker=... --reject
+   ...`: every key accepted by at least one machine, except keys whose machines' codes differ, keys another machine
+   solved differently (issue #32), equal codes into one mux, and keys rejected by the whole-window check or an
+   evaluation half. Output: `out/measured_classsolve_accepted.json` (`accepted_by`, `heldout_uses_by`) and
+   `out/mergesolved_conflicts.json`.
+5. **Checks on Quartus's own bitstreams:** `mapping/wwcheck.py` (every set or cleared cell around an accepted switch
+   explained by the strict decoder; failing keys rejected by the merge).
+6. **Tiers and coverage:** `mapping/coverage.py` prints the chip-wide figures in STATUS. "Two tests" = measured /
+   rules, or a solved code accepted by two machines (independent sources: the Quartus corpus and fuzz builds).
+   Agreement between two fuzz campaigns is reported as "replicated", not as a second test (the user's decision,
+   2026-12-12). The one-machine tier's error rate is bounded by a directly measured random sample
+   (`mapping/tiersample.py`: forced routes, control builds through the same source).
+
+## Files
+
+| file | what |
+|---|---|
+| `out/measured_classsolve.json` | the coordinator's solve (corpus + its own fuzz builds) |
+| `out/classsolve_accepted_coordinator.json`, `out/holdout_report_coordinator.json` | its accepted keys, its failing keys and uses |
+| `out/classsolve_worker.json`, `out/classsolve_accepted_worker.json`, `out/holdout_report_worker.json` | the worker's campaign A (fuzz builds; the builds stay on the worker) |
+| `out/classsolve_accepted_worker_b.json`, `out/holdout_report_worker_b.json` | campaign B (independent seeds; "replicated", not merged) |
+| `out/measured_classsolve_accepted.json`, `out/mergesolved_conflicts.json` | the merge and its conflicts |
+| `out/wwcheck_report.json` | the whole-window check's failing keys |
+| `out/coverage.json` | the last coverage walk |
+| `holdout_worker_r*.txt`, `measurehop_r*.txt` | the worker's outputs, per run |
+
+The worker's runs, their commits and outputs are in the private queue (docs/WORKER.md); RESEARCH_LOG.md records each.
