@@ -258,6 +258,7 @@ class Strict:
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
             self.cls.pop(k, None)
+            self.dcls.pop(k, None)                       # driver class codes too (issue #7; the key formats differ)
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
 
     def _r4r4_contradicted(self, u: str, v: str) -> bool:

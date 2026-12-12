@@ -55,7 +55,10 @@ def used_switches(top: str) -> dict | None:
     out = {}
     for u, v in r["switches"]:
         if not (isinstance(u, str) and isinstance(v, str)):
-            continue                                     # rule entries (LUTs, LE use), not switches
+            if isinstance(u, tuple) and u and u[0] in ("ctlmux", "ctlport"):
+                # LAB control: the mux slot in use (slot 2: clock enable / sync clear, 0: async clear; issue #4)
+                out.setdefault("_control", []).append("|".join(map(str, u)))
+            continue                                     # other rule entries (LUTs, LE use)
         ck, _lab, _t = _ST.class_key(u, v)
         dk = CS.key_of(u, v, _ST.anc, MA)
         out[f"{u}->{v}"] = {"status": _ST.status(u, v), "class key": ck, "solved key": "|".join(map(str, dk)) if dk else None}
