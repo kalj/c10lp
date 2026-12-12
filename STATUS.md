@@ -78,7 +78,8 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   175 identical, 64 with async clears (#38 closed). The record so far exercised 5,823 of 199,989 strict switches (out/validated_switches.json, issue #5); outside
   the X4-X9 / Y8-Y14 neighbourhood nothing certifies yet (no certifiable pin path to D5 from there). **Open review
   issues** (GitHub, kalj/c10lp): #5 (validation spread: a batch over the ranked regions running), #11 (strict placer:
-  your decision), #24 (fuzzer fits 3 -> 2, 13% faster: your decision).
+  the corrected delta changes the examples' placements; waiting for the user's decision). #24 closed (2 fits per build,
+  13% faster).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
   abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
