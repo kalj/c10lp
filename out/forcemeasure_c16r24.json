@@ -1,0 +1,188 @@
+{
+ "signal": "C~input",
+ "hop": "C16_X3_Y1_N0_I5->R24_X4_Y7_N0_I0",
+ "cells": [
+  [
+   168,
+   472
+  ],
+  [
+   171,
+   485
+  ],
+  [
+   165,
+   483
+  ],
+  [
+   166,
+   467
+  ],
+  [
+   166,
+   468
+  ],
+  [
+   166,
+   475
+  ],
+  [
+   166,
+   476
+  ],
+  [
+   166,
+   484
+  ],
+  [
+   166,
+   489
+  ],
+  [
+   166,
+   490
+  ]
+ ],
+ "forced": [
+  {
+   "lab": [
+    12,
+    7
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I5",
+    "R24_X4_Y7_N0_I0",
+    "R4_X11_Y7_N0_I5",
+    "LOCAL_INTERCONNECT_X12_Y7_N0_I19"
+   ],
+   "honoured": false,
+   "message": "rerouted",
+   "signals taking the hop": [],
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "lab": [
+    10,
+    8
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I5",
+    "R24_X4_Y7_N0_I0",
+    "C4_X10_Y8_N0_I5",
+    "LOCAL_INTERCONNECT_X10_Y8_N0_I3"
+   ],
+   "honoured": true,
+   "message": "honoured",
+   "signals taking the hop": [
+    "C~input"
+   ],
+   "cells": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "lab": [
+    11,
+    3
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I5",
+    "R24_X4_Y7_N0_I0",
+    "C4_X10_Y3_N0_I16",
+    "LOCAL_INTERCONNECT_X11_Y3_N0_I20"
+   ],
+   "honoured": true,
+   "message": "honoured",
+   "signals taking the hop": [
+    "C~input"
+   ],
+   "cells": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "lab": [
+    12,
+    9
+   ],
+   "forced path": [
+    "C16_X3_Y1_N0_I5",
+    "R24_X4_Y7_N0_I0",
+    "C4_X12_Y8_N0_I5",
+    "LOCAL_INTERCONNECT_X12_Y9_N0_I1"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "signals taking the hop": [],
+   "cells": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "corpus": {
+  "drives u without the hop": {
+   "builds": 5574,
+   "(168, 472)": 0,
+   "(171, 485)": 1,
+   "(165, 483)": 5574,
+   "(166, 467)": 5574,
+   "(166, 468)": 5574,
+   "(166, 475)": 5574,
+   "(166, 476)": 5574,
+   "(166, 484)": 5574,
+   "(166, 489)": 5574,
+   "(166, 490)": 5574
+  },
+  "drives u with the hop": {
+   "builds": 1941,
+   "(168, 472)": 1941,
+   "(171, 485)": 1941,
+   "(165, 483)": 1941,
+   "(166, 467)": 1941,
+   "(166, 468)": 1941,
+   "(166, 475)": 1941,
+   "(166, 476)": 1941,
+   "(166, 484)": 1941,
+   "(166, 489)": 1941,
+   "(166, 490)": 1941
+  }
+ }
+}

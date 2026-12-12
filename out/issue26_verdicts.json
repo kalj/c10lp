@@ -53,7 +53,7 @@
  },
  "C16_X3_Y1_N0_I5->R24_X4_Y7_N0_I0": {
   "strict": true,
-  "status": "held (long-wire ends: the fuzz planner can't reach them yet)"
+  "status": "measured directly (mapping/forcemeasure.py, out/forcemeasure_c16r24.json): code cells set exactly when a signal takes the hop; corpus 1,941 / 1,941 with the hop, (168, 472) 0 / 5,574 driving the C16 without it; the corpus candidates are set in all 5,574 of those too (cells of the pin -> C16 hop before it): released code right, hold released"
  },
  "C16_X3_Y1_N0_I7->C4_X3_Y7_N0_I18": {
   "strict": false,
@@ -253,7 +253,7 @@
  },
  "C4_X8_Y9_N0_I4->LOCAL_INTERCONNECT_X8_Y12_N0_I5": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-099): code cell (346, 844) set in 15 / 15 honoured builds; the wide-window candidate (346, 856) in 0 / 15 (a companion)"
  },
  "C4_X8_Y9_N0_I7->LOCAL_INTERCONNECT_X8_Y12_N0_I10": {
   "strict": true,

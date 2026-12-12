@@ -49,8 +49,10 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   371,147). Merged (coordinator + the worker's campaign A, 22,300 fuzz builds): 46,236 keys (966 by both machines);
   chip-wide **36.6% verified with two tests, 36.4% more provisional**, 27.0% unverified (C10LP_GOALD=1). An
   independent campaign B (8,000 builds) agrees on 27,752 of 27,754 shared keys: reported as "replicated", not as a
-  second test (the user's decision, 2026-12-12). Next: a random sample of the one-machine tier measured directly, to
-  bound its error rate. **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made
+  second test (the user's decision, 2026-12-12). A random sample of the one-machine tier measured directly (300 keys,
+  forced routes with control builds; mapping/tiersample.py, benny r3-098): 267 confirmed, 2 with extra cells that
+  belong to the target line's use (set in every corpus build driving it), 0 wrong of 269 measured: **error rate below
+  1.4% (95% upper bound)** for the keys the fuzz planner reaches (31 of 300 couldn't be measured). **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made
   by the same reader; two strict switches (C16_X3_Y1/7 -> C16_X3_Y12/0, R24_X5_Y22/0 -> C4_X19_Y23/9) were suspected of
   lacking one cell each. The C16 one was measured directly (forced through 3 different continuations: the second cell is
   its own) and corrected on master with the user's approval; the examples are byte-identical to the silicon-passed

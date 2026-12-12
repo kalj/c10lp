@@ -26,6 +26,8 @@ out/*
 !out/dsp_fixed.json
 !out/dsp_port.json
 !out/dsp_taps.json
+!out/forcemeasure_c16r24.json
+!out/forcemeasure_r24.json
 !out/holdout_report_coordinator.json
 !out/holdout_report_worker.json
 !out/holdout_report_worker_b.json
@@ -141,6 +143,7 @@ out/*
 !out/switchmodel.json
 !out/tapmap.json
 !out/tapmap_orig.json
+!out/tiersample_r3098.json
 !out/validation_manifest.json
 !out/verified_hops.json
 !out/wwcheck_report.json

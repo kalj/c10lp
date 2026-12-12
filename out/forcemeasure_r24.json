@@ -1,0 +1,133 @@
+{
+ "signal": "D~input",
+ "hop": "R24_X5_Y22_N0_I0->C4_X19_Y23_N0_I9",
+ "cells": [
+  [
+   990,
+   1510
+  ],
+  [
+   987,
+   1511
+  ]
+ ],
+ "forced": [
+  {
+   "lab": [
+    19,
+    26
+   ],
+   "forced path": [
+    "C16_X4_Y1_N0_I6",
+    "C16_X4_Y7_N0_I0",
+    "R24_X5_Y22_N0_I0",
+    "C4_X19_Y23_N0_I9",
+    "LOCAL_INTERCONNECT_X19_Y26_N0_I12"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "signals taking the hop": [],
+   "cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "lab": [
+    20,
+    23
+   ],
+   "forced path": [
+    "C16_X4_Y1_N0_I6",
+    "C16_X4_Y7_N0_I0",
+    "R24_X5_Y22_N0_I0",
+    "C4_X19_Y23_N0_I9",
+    "LOCAL_INTERCONNECT_X20_Y23_N0_I29"
+   ],
+   "honoured": true,
+   "message": "honoured",
+   "signals taking the hop": [
+    "D~input"
+   ],
+   "cells": [
+    1,
+    1
+   ]
+  },
+  {
+   "lab": [
+    20,
+    24
+   ],
+   "forced path": [
+    "C16_X4_Y1_N0_I6",
+    "C16_X4_Y7_N0_I0",
+    "R24_X5_Y22_N0_I0",
+    "C4_X19_Y23_N0_I9",
+    "LOCAL_INTERCONNECT_X20_Y24_N0_I24"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "signals taking the hop": [],
+   "cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "lab": [
+    20,
+    26
+   ],
+   "forced path": [
+    "C16_X4_Y1_N0_I6",
+    "C16_X4_Y7_N0_I0",
+    "R24_X5_Y22_N0_I0",
+    "C4_X19_Y23_N0_I9",
+    "LOCAL_INTERCONNECT_X20_Y26_N0_I26"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "signals taking the hop": [
+    "C~input"
+   ],
+   "cells": [
+    1,
+    1
+   ]
+  },
+  {
+   "lab": [
+    20,
+    27
+   ],
+   "forced path": [
+    "C16_X4_Y1_N0_I6",
+    "C16_X4_Y7_N0_I0",
+    "R24_X5_Y22_N0_I0",
+    "C4_X19_Y23_N0_I9",
+    "C4_X19_Y27_N0_I9",
+    "LOCAL_INTERCONNECT_X20_Y27_N0_I29"
+   ],
+   "honoured": false,
+   "message": "rcf error at hop 1",
+   "signals taking the hop": [],
+   "cells": [
+    0,
+    0
+   ]
+  }
+ ],
+ "corpus": {
+  "drives u without the hop": {
+   "builds": 556,
+   "(990, 1510)": 0,
+   "(987, 1511)": 0
+  },
+  "drives u with the hop": {
+   "builds": 22,
+   "(990, 1510)": 22,
+   "(987, 1511)": 22
+  }
+ }
+}
