@@ -93,19 +93,31 @@ class Project:
             shutil.copy(self._rbf_path(), os.path.join(self.work, "base.rbf"))
         self.base_rcf = open(os.path.join(self.work, "base.rcf")).read()
         self.base_rbf = open(os.path.join(self.work, "base.rbf"), "rb").read()
-        # Routing constraints alone clear a fixed set of bits (8 on the 10CL016, frames 126..186, bytes 2-3, plane 7),
-        # even when the route is unchanged.  Diffs are taken against the identity-forced build, not the plain compile.
-        ip = os.path.join(self.work, "ident.rbf")
-        if not os.path.exists(ip):
-            # identity force: rewrite one net's block unchanged (a single-branch net if there is one)
-            brs = branches(self.base_rcf)
-            sig = next((k for k, v in brs.items() if len(v) == 1 and len(v[0][0]) >= 2),
-                       next(k for k, v in brs.items() if v and v[0][0]))
-            ok, data, msg = self.rewrite(sig, lambda blk: blk, brs[sig][0][0][-1])
-            if not ok:
-                raise SystemExit(f"identity force not honoured: {msg}")
-            open(ip, "wb").write(data)
-        self.ident_rbf = open(ip, "rb").read()
+        self._ident = None                                 # ident_rbf: built on first use (issue #24)
+
+    @property
+    def ident_rbf(self) -> bytes:
+        """The identity-forced build.  Routing constraints alone clear a fixed set of bits (8 on the 10CL016, frames
+        126..186, bytes 2-3, plane 7), even when the route is unchanged, so diffs are taken against this build, not the
+        plain compile.  Built on first use (issue #24: the fuzzer, which keeps whole bitstreams, never diffs, and paid
+        a fit per build for it)."""
+        if getattr(self, "_ident", None) is None:
+            ip = os.path.join(self.work, "ident.rbf")
+            if not os.path.exists(ip):
+                # identity force: rewrite one net's block unchanged (a single-branch net if there is one)
+                brs = branches(self.base_rcf)
+                sig = next((k for k, v in brs.items() if len(v) == 1 and len(v[0][0]) >= 2),
+                           next(k for k, v in brs.items() if v and v[0][0]))
+                ok, data, msg = self.rewrite(sig, lambda blk: blk, brs[sig][0][0][-1])
+                if not ok:
+                    raise SystemExit(f"identity force not honoured: {msg}")
+                open(ip, "wb").write(data)
+            self._ident = open(ip, "rb").read()
+        return self._ident
+
+    @ident_rbf.setter
+    def ident_rbf(self, v: bytes) -> None:
+        self._ident = v
 
     def _rbf_path(self):
         """Convert the current SOF to an uncompressed RBF, as xdev.build_one does."""
