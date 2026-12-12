@@ -54,7 +54,10 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   by the same reader; two strict switches (C16_X3_Y1/7 -> C16_X3_Y12/0, R24_X5_Y22/0 -> C4_X19_Y23/9) were suspected of
   lacking one cell each. The C16 one was measured directly (forced through 3 different continuations: the second cell is
   its own) and corrected on master with the user's approval; the examples are byte-identical to the silicon-passed
-  record. The R24 one (a second cell set in 22 / 22 corpus builds, on a fixed pin path, so it may belong to the next hop) stays held
+  record. The released pin-path codes were re-checked without CRC bytes (issue #26): of the 76 strict ones, 75 are
+  confirmed (corpus re-check robust to shared select cells, or measured directly with forced routes, or a
+  Quartus-identical build), 1 is held; one one-cell code is being measured (a cell 12 rows from its code, set with
+  every use of the hop and never with another source). The R24 one (a second cell set in 22 / 22 corpus builds, on a fixed pin path, so it may belong to the next hop) stays held
   (certify: "not measured") until measured with a purpose-built design; no validated or board-passed design used it. Re-verifying the whole table without CRC bytes: 2,735 codes unchanged; a third suspect was measured directly
   (16 forced builds) and its released code is right. The external review (PR #1): open: V8, C1-C10, P1 / P3-P6.
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue

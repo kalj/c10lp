@@ -53,7 +53,7 @@
  },
  "C16_X3_Y1_N0_I5->R24_X4_Y7_N0_I0": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "held (long-wire ends: the fuzz planner can't reach them yet)"
  },
  "C16_X3_Y1_N0_I7->C4_X3_Y7_N0_I18": {
   "strict": false,
@@ -97,7 +97,7 @@
  },
  "C4_X4_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y8_N0_I2": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 136 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X4_Y7_N0_I12->LOCAL_INTERCONNECT_X5_Y10_N0_I28": {
   "strict": true,
@@ -109,7 +109,7 @@
  },
  "C4_X4_Y8_N0_I9->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 121 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X4_Y9_N0_I11->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
   "strict": true,
@@ -125,7 +125,7 @@
  },
  "C4_X5_Y5_N0_I12->LOCAL_INTERCONNECT_X5_Y8_N0_I13": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (4) are set in all 112 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X5_Y7_N0_I15->LOCAL_INTERCONNECT_X6_Y9_N0_I36": {
   "strict": true,
@@ -133,11 +133,11 @@
  },
  "C4_X5_Y9_N0_I4->LOCAL_INTERCONNECT_X5_Y11_N0_I5": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (4) are set in all 10 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X5_Y9_N0_I7->LOCAL_INTERCONNECT_X5_Y12_N0_I10": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 14 honoured builds; the cells also set every time (4) are set in all 33 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X6_Y0_N0_I10->LOCAL_INTERCONNECT_X6_Y0_N0_I10": {
   "strict": false,
@@ -173,15 +173,15 @@
  },
  "C4_X6_Y8_N0_I16->C16_X6_Y0_N0_I7": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "confirmed: the Quartus-cross-checked lock build (out/c6ref/ypnr_lock.rbf) routes it with exactly its two cells"
  },
  "C4_X6_Y9_N0_I5->LOCAL_INTERCONNECT_X6_Y12_N0_I6": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 18 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X7_Y12_N0_I5->LOCAL_INTERCONNECT_X7_Y14_N0_I6": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 7 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X7_Y5_N0_I13->LOCAL_INTERCONNECT_X8_Y8_N0_I28": {
   "strict": true,
@@ -201,11 +201,11 @@
  },
  "C4_X7_Y7_N0_I21->LOCAL_INTERCONNECT_X7_Y9_N0_I0": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 35 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X7_Y8_N0_I11->LOCAL_INTERCONNECT_X7_Y8_N0_I10": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 4 honoured builds; the cells also set every time (4) are set in all 67 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X7_Y8_N0_I11->LOCAL_INTERCONNECT_X8_Y11_N0_I37": {
   "strict": true,
@@ -213,7 +213,7 @@
  },
  "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X7_Y10_N0_I9": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (4) are set in all 39 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X8_Y10_N0_I22": {
   "strict": true,
@@ -225,23 +225,23 @@
  },
  "C4_X8_Y11_N0_I10->LOCAL_INTERCONNECT_X8_Y14_N0_I12": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (4) are set in all 13 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X8_Y11_N0_I9->LOCAL_INTERCONNECT_X8_Y11_N0_I14": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 15 honoured builds; the cells also set every time (5) are set in all 15 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X8_Y5_N0_I21->LOCAL_INTERCONNECT_X8_Y8_N0_I0": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 25 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X8_Y6_N0_I18->LOCAL_INTERCONNECT_X8_Y8_N0_I2": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 63 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X8_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y8_N0_I0": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 25 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X8_Y7_N0_I20->LOCAL_INTERCONNECT_X9_Y10_N0_I30": {
   "strict": true,
@@ -249,7 +249,7 @@
  },
  "C4_X8_Y9_N0_I10->LOCAL_INTERCONNECT_X8_Y9_N0_I12": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 9 honoured builds; the cells also set every time (5) are set in all 90 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X8_Y9_N0_I4->LOCAL_INTERCONNECT_X8_Y12_N0_I5": {
   "strict": true,
@@ -261,7 +261,7 @@
  },
  "C4_X8_Y9_N0_I9->LOCAL_INTERCONNECT_X8_Y12_N0_I12": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (5) are set in all 66 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X9_Y11_N0_I15->C16_X9_Y0_N0_I3": {
   "strict": false,
@@ -269,7 +269,7 @@
  },
  "C4_X9_Y12_N0_I2->LOCAL_INTERCONNECT_X9_Y13_N0_I9": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds; the cells also set every time (4) are set in all 9 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X9_Y15_N0_I15->C16_X9_Y0_N0_I5": {
   "strict": false,
@@ -277,7 +277,7 @@
  },
  "C4_X9_Y5_N0_I12->LOCAL_INTERCONNECT_X9_Y8_N0_I13": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds"
  },
  "C4_X9_Y6_N0_I16->LOCAL_INTERCONNECT_X9_Y8_N0_I8": {
   "strict": true,
@@ -285,15 +285,15 @@
  },
  "C4_X9_Y6_N0_I19->LOCAL_INTERCONNECT_X9_Y8_N0_I2": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 14 honoured builds; the cells also set every time (4) are set in all 87 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "C4_X9_Y9_N0_I7->LOCAL_INTERCONNECT_X9_Y9_N0_I13": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 15 honoured builds"
  },
  "C4_X9_Y9_N0_I8->LOCAL_INTERCONNECT_X9_Y10_N0_I4": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 15 honoured builds; the cells also set every time (5) are set in all 28 corpus builds where another source drives the target: cells of the target's use, not of this hop"
  },
  "IO_DATAIN_X1_Y0_N0_I1->C16_X2_Y1_N0_I4": {
   "strict": true,
@@ -313,7 +313,7 @@
  },
  "LE_BUFFER_X4_Y8_N0_I3->C4_X3_Y9_N0_I1": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds"
  },
  "LE_BUFFER_X4_Y8_N0_I9->R4_X4_Y8_N0_I4": {
   "strict": true,
@@ -337,7 +337,7 @@
  },
  "LE_BUFFER_X5_Y9_N0_I5->R4_X5_Y9_N0_I4": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 15 honoured builds"
  },
  "LE_BUFFER_X6_Y10_N0_I3->C4_X5_Y11_N0_I1": {
   "strict": true,
@@ -373,7 +373,7 @@
  },
  "LE_BUFFER_X7_Y11_N0_I22->C4_X6_Y7_N0_I20": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 15 honoured builds"
  },
  "LE_BUFFER_X7_Y8_N0_I0->C4_X7_Y9_N0_I0": {
   "strict": true,
@@ -385,7 +385,7 @@
  },
  "LE_BUFFER_X8_Y10_N0_I16->R4_X8_Y10_N0_I6": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly (r3-097): code cells set in all 16 honoured builds"
  },
  "LE_BUFFER_X8_Y11_N0_I16->C4_X7_Y12_N0_I6": {
   "strict": true,

@@ -1,0 +1,60 @@
+{
+ "C16_X3_Y1_N0_I7->C16_X3_Y12_N0_I0": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    171,
+    760
+   ]
+  ],
+  "positives": 370,
+  "negatives": 2,
+  "code cells set in positives": [
+   370
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": [
+   [
+    168,
+    755
+   ]
+  ],
+  "candidates set in negatives": [
+   0
+  ],
+  "negative sources": {
+   "C16_X3_Y1_N0_I0": 2
+  }
+ },
+ "R24_X5_Y22_N0_I0->C4_X19_Y23_N0_I9": {
+  "verdict": "possible missing cell",
+  "code": [
+   [
+    990,
+    1510
+   ]
+  ],
+  "positives": 22,
+  "negatives": 1,
+  "code cells set in positives": [
+   22
+  ],
+  "code cells set in negatives": [
+   0
+  ],
+  "candidate missing cells": [
+   [
+    987,
+    1511
+   ]
+  ],
+  "candidates set in negatives": [
+   0
+  ],
+  "negative sources": {
+   "LE_BUFFER_X19_Y22_N0_I25": 1
+  }
+ }
+}

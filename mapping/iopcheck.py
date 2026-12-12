@@ -15,6 +15,8 @@ Verdict per hop:
   - "too few builds": fewer than 3 positives.
 
   iopcheck.py HOPS.json [--neg N] [--out FILE]        (HOPS.json: a list of "u->v")
+  iopcheck.py HOPS.json --wide                        (a +-12 frame, +-40 row window instead of +-3 / +-8)
+  iopcheck.py --control                                (the two known cases with their old codes -> out/iopcheck_control.json)
                                                        -> out/iopcheck.json (default)
 """
 from __future__ import annotations
@@ -36,10 +38,19 @@ def main() -> int:
     import numpy as np
     import routegraph as G
     a = sys.argv[1:]
-    hops = json.load(open(a[0]))
+    control = "--control" in a
+    if control:
+        # the test of the test (issue #26 / #37): the two hops whose released one-cell codes were known to lack a cell,
+        # with those old codes; the criterion must report exactly the missing cells
+        hops = list(CONTROL)
+    else:
+        hops = json.load(open(a[0]))
     nneg = int(a[a.index("--neg") + 1]) if "--neg" in a else 200
     dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "iopcheck.json")
     rel = json.load(open(os.environ.get("C10LP_IOPATH", os.path.join(OUT, "measured_iopath.json"))))
+    if control:
+        rel = {h: {"cells": c["old code"]} for h, c in CONTROL.items()}
+        dst = os.path.join(OUT, "iopcheck_control.json")
     want = {tuple(h.split("->")) for h in hops}
     vs = {v for _u, v in want}
     pos, intos = collections.defaultdict(list), collections.defaultdict(list)
@@ -76,7 +87,9 @@ def main() -> int:
         N = [rp for rp, _x in Nsrc]
         fs = [f for f, _r in code]
         rs = [r for _f, r in code]
-        window = [(f, r) for f in range(min(fs) - 3, max(fs) + 4) for r in range(min(rs) - 8, max(rs) + 9)]
+        wf, wr = (12, 40) if "--wide" in a else (3, 8)    # --wide: cells far from the code (issue #26: #36's codes
+        window = [(f, r) for f in range(min(fs) - wf, max(fs) + wf + 1)   # had them outside +-3 frames)
+                  for r in range(min(rs) - wr, max(rs) + wr + 1)]
         phys = {c: G.cell_of(*c) for c in window}
         window = [c for c in window if phys[c]]
         cand = [c for c in window if c not in code]
@@ -114,10 +127,23 @@ def main() -> int:
         res[h] = {"verdict": verdict, "code": [list(c) for c in code], "positives": len(pb), "negatives": len(nb),
                   "code cells set in positives": code_pos, "code cells set in negatives": code_neg,
                   "candidate missing cells": [list(c) for c in missing],
+                  # how often each candidate is set when another source drives v (set for every source: a cell of
+                  # v's use, not of this hop)
+                  "candidates set in negatives": [sum(x[nc + cand.index(c)] for x in nb) for c in missing],
                   "negative sources": {s_: len(bl) for s_, bl in groups.items()}}
     json.dump(res, open(dst, "w"), indent=1)
     print(f"{len(hops)} hops, {len(files)} corpus builds read: {dict(verdicts)} -> {os.path.relpath(dst, HERE)}")
+    if control:
+        ok = all(sorted(map(tuple, res[h]["candidate missing cells"])) == [tuple(c["missing"])] for h, c in CONTROL.items())
+        for h, c in CONTROL.items():
+            print(f"control {h}: old code {c['old code']}, reported {res[h]['candidate missing cells']}, known missing "
+                  f"{c['missing']} -> {'PASS' if sorted(map(tuple, res[h]['candidate missing cells'])) == [tuple(c['missing'])] else 'FAIL'}")
+        return 0 if ok else 1
     return 0
+
+
+CONTROL = {"C16_X3_Y1_N0_I7->C16_X3_Y12_N0_I0": {"old code": [[171, 760]], "missing": [168, 755]},   # out/c16measure.json
+           "R24_X5_Y22_N0_I0->C4_X19_Y23_N0_I9": {"old code": [[990, 1510]], "missing": [987, 1511]}}
 
 
 if __name__ == "__main__":
