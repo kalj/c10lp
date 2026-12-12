@@ -86,13 +86,14 @@ def _chunk(rps):
         known = set(dec.sw)
         for u, v in hops:
             if GOALC:
-                ck, _lab, table = st.class_key(u, v)
+                ck, alab, table = st.class_key(u, v)
                 if not ck or table not in (st.cls, st.dcls) or st.status(u, v) != "measured for its class":
                     continue
                 ks = ("class|" if table is st.cls else "drv|") + ck
             else:
                 k = CS.key_of(u, v, anc, MA)
                 ks = "|".join(map(str, k)) if k else None
+                alab = None
                 e = acc.get(ks)
                 if not e:
                     continue
@@ -118,7 +119,7 @@ def _chunk(rps):
                 lack = [(f, i + lutpos.PLANE_START[p]) for f, i, p in dec.sw[(u, v)] if (f, i, p) not in setc]
                 if lack:
                     pv = CS.parse(v)
-                    f0, l0 = anc[(pv[1], pv[2])]
+                    f0, l0 = anc[alab or (pv[1], pv[2])]   # goal C: the class key's LAB (a driver's v may be off the grid)
                     res.append((name, ks, "fail", sorted(("code cell not set", f - f0, r - l0) for f, r in lack)))
                 else:
                     res.append((name, ks, "not decoded (ambiguous)", None))
@@ -129,7 +130,7 @@ def _chunk(rps):
             pv = CS.parse(v)
             near = [(a_, b_) for a_, b_ in edges if (a_, b_) not in known and (a_, b_) != (u, v)
                     and any(q and abs(q[0] - pv[1]) <= 1 and abs(q[1] - pv[2]) <= 1 for q in (loc(a_), loc(b_)))]
-            f0, l0 = anc[(pv[1], pv[2])]
+            f0, l0 = anc[alab or (pv[1], pv[2])]   # goal C: the class key's LAB (a driver's v may be off the grid)
             rel = sorted((f - f0, r - l0) for f, r in box)
             res.append((name, ks, "inconclusive (unknown routed hop nearby)" if near else "fail", rel))
     return res
