@@ -60,7 +60,7 @@ def corpus():
     jobs = json.load(open(os.path.join(OUT, "route_corpus_jobs.json")))
     items = []
     for name in jobs:
-        rp = os.path.join(OUT, name + ".route.json")
+        rp = xdev.bfile(OUT, name, ".route.json")
         buf = xdev.load(OUT, name)
         if not os.path.exists(rp) or buf is None:
             continue

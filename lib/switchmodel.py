@@ -770,7 +770,7 @@ def check(jobs_file: str):
     c = collections.Counter()
     for name in json.load(open(jobs_file)):
         buf = xdev.load(OUT, name)
-        hops = routes.pips(json.load(open(os.path.join(OUT, name + ".route.json"))))
+        hops = routes.pips(json.load(open(xdev.bfile(OUT, name, ".route.json"))))
         used = {n for h in hops for n in h}
         on = lambda cell: buf[32 + cell[0] * 255 + cell[1]] >> cell[2] & 1
         for u, v in hops:

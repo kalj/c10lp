@@ -58,7 +58,7 @@ def _parse(path: str) -> list[list[str]]:
 
 def route(job: xdev.Job, out: str = OUT, inputs: str = "ABCD", npaths: int = 1) -> dict | None:
     """Paths of job's build, cached in out/<job>.route.json; None if the design does not build."""
-    rp = os.path.join(out, job.name + ".route.json")
+    rp = xdev.bfile(out, job.name, ".route.json")       # the build cache (issue #39)
     if os.path.exists(rp):
         return json.load(open(rp))
     tmp = os.path.join(out, "routework")
@@ -70,8 +70,9 @@ def route(job: xdev.Job, out: str = OUT, inputs: str = "ABCD", npaths: int = 1) 
     fresh = open(os.path.join(tmp, job.name + ".rbf"), "rb").read()
     cached = xdev.load(out, job.name)
     if cached is None:                                  # first build: adopt it into the cache
-        shutil.copy(os.path.join(tmp, job.name + ".rbf"), os.path.join(out, job.name + ".rbf"))
-        shutil.copy(os.path.join(tmp, job.name + ".json"), os.path.join(out, job.name + ".json"))
+        os.makedirs(os.path.dirname(xdev.bfile(out, job.name, ".rbf")), exist_ok=True)
+        shutil.copy(os.path.join(tmp, job.name + ".rbf"), xdev.bfile(out, job.name, ".rbf"))
+        shutil.copy(os.path.join(tmp, job.name + ".json"), xdev.bfile(out, job.name, ".json"))
     elif cached != fresh:
         raise SystemExit(f"{job.name}: rebuild differs from the cached RBF")
     cons = "\n".join(f"set_max_delay -from [get_ports {{{p}}}] -to [get_ports {{Q}}] 50" for p in inputs)

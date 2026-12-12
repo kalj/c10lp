@@ -38,7 +38,7 @@ def measure(x: int, y: int, n: int):
     tails, sets = collections.Counter(), {}
     path_of = {}
     for nm in names:
-        r = json.load(open(os.path.join(OUT, nm + ".route.json")))
+        r = json.load(open(xdev.bfile(OUT, nm, ".route.json")))
         for p in r["paths"].values():
             nodes = [h[0] for h in p if h[2] in ("RE", "IC")]
             if le in nodes and nodes[-1].startswith(("IOOBUF", "IOPAD")) or (le in nodes and "BLOCK_INPUT_MUX" in "".join(nodes)):

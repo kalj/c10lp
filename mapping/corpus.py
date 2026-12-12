@@ -83,7 +83,7 @@ def main() -> int:
 
     if a.cmd == "freeze":
         builds = []
-        for mp in sorted(glob.glob(os.path.join(OUT, "*__*.json"))):
+        for mp in sorted(xdev.bglob(OUT, "*__*.json")):   # out/ and its build cache (issue #39)
             m = json.load(open(mp))
             rbf = mp[:-5] + ".rbf"
             tpl = m["design"].split(":")[1] if m["design"].startswith("tpl:") else None

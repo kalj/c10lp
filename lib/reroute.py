@@ -129,7 +129,7 @@ def plan(n_want: int = 8):
             continue
         path = os.path.join(DIR, f"lo_{job.name}_rerouted.rbf")
         open(path, "wb").write(data)
-        out.append(dict(job=job.name, base=os.path.join(OUT, job.name + ".rbf"), patched=path, quartus_seg=seg,
+        out.append(dict(job=job.name, base=xdev.bfile(OUT, job.name, ".rbf"), patched=path, quartus_seg=seg,
                         new_seg=[(u, v) for u, v, _ in new], cleared=len(clear), set=len(setb), changed=len(changed)))
         print(f"  {job.name}: Quartus {' -> '.join(v for _, v in seg)}\n      ours    {' -> '.join(v for _, v, _ in new)}"
               f"\n      cleared {len(clear)} bits, set {len(setb)}, gate PASS")

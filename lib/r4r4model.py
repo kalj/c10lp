@@ -140,7 +140,7 @@ def validate(model: dict) -> int:
     for jf in TRAIN:
         for name in json.load(open(os.path.join(OUT, jf))):
             buf = xdev.load(OUT, name)
-            for u, v in routes.pips(json.load(open(os.path.join(OUT, name + ".route.json")))):
+            for u, v in routes.pips(json.load(open(xdev.bfile(OUT, name, ".route.json")))):
                 mu, mv = NODE.match(u), NODE.match(v)
                 if not mu or not mv or mu[2] != mv[2]:
                     continue

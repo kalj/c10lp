@@ -1320,13 +1320,38 @@ def extra_files(job) -> dict[str, str]:
     return {}
 
 
+
+REPO_OUT = os.path.realpath(os.path.join(HERE, "out"))
+
+
+def bfile(out: str, name: str, ext: str) -> str:
+    """Where a build's file lives (issue #39): for the repo's out/, the build cache out/builds/ (git never scans it),
+    falling back to out/ itself for a file not moved there; any other root unchanged.  A new file goes to builds/."""
+    if os.path.realpath(out) != REPO_OUT:
+        return os.path.join(out, name + ext)
+    p = os.path.join(out, "builds", name + ext)
+    if os.path.exists(p):
+        return p
+    q = os.path.join(out, name + ext)
+    return q if os.path.exists(q) else p
+
+
+def bglob(out: str, pattern: str) -> list:
+    """glob over out/ and, for the repo's out/, its build cache out/builds/ (issue #39)."""
+    import glob as _g
+    r = _g.glob(os.path.join(out, pattern))
+    if os.path.realpath(out) == REPO_OUT:
+        r += _g.glob(os.path.join(out, "builds", pattern))
+    return r
+
 def tool(name: str) -> str:
     return os.path.join(QUARTUS_BIN, name)
 
 
 def build_one(job: Job, out: str, keep: bool) -> dict:
-    rbf = os.path.join(out, job.name + ".rbf")
-    meta_path = os.path.join(out, job.name + ".json")
+    rbf = bfile(out, job.name, ".rbf")
+    meta_path = bfile(out, job.name, ".json")
+    os.makedirs(os.path.dirname(rbf), exist_ok=True)
     if os.path.exists(rbf) and os.path.exists(meta_path):
         return dict(json.load(open(meta_path)), cached=True)
     work = os.path.join(out, "work", job.name)
@@ -1392,16 +1417,16 @@ def sweep_jobs(a) -> list[Job]:
 
 def history(out: str) -> list[float]:
     t = []
-    for f in os.listdir(out) if os.path.isdir(out) else []:
-        if f.endswith(".json"):
-            m = json.load(open(os.path.join(out, f)))
+    for fp in (bglob(out, "*.json") if os.path.isdir(out) else []):
+        if fp.endswith(".json"):
+            m = json.load(open(fp))
             if m.get("ok"):
                 t.append(m["total_s"])
     return t
 
 
 def estimate(jobs: list[Job], out: str, nj: int) -> str:
-    todo = [j for j in jobs if not os.path.exists(os.path.join(out, j.name + ".rbf"))]
+    todo = [j for j in jobs if not os.path.exists(bfile(out, j.name, ".rbf"))]
     h = history(out)
     if h:
         per = sorted(h)[len(h) // 2]
@@ -1436,7 +1461,7 @@ def run_jobs(jobs: list[Job], out: str, nj: int, keep: bool) -> int:
 # ---------------------------------------------------------------- analysis
 
 def load(out: str, name: str) -> bytes | None:
-    p = os.path.join(out, name + ".rbf")
+    p = bfile(out, name, ".rbf")
     return open(p, "rb").read() if os.path.exists(p) else None
 
 
@@ -1477,7 +1502,7 @@ def shape(cs):
 
 
 def report(out: str, repo: str | None) -> int:
-    names = sorted(f[:-4] for f in os.listdir(out) if f.endswith(".rbf"))
+    names = sorted(os.path.basename(f)[:-4] for f in bglob(out, "*.rbf"))
     if not names:
         print("nothing built yet")
         return 1
