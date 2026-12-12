@@ -25,7 +25,13 @@ TABLES = (
     # the switch model
     "c4drv.json", "c4sel.json", "corner.json", "hopsolve_flow.json", "longwire.json", "nbdrv.json", "r4drv_model.json",
     "r4drv_right.json", "r4r4_model.json", "routemap_clean.json", "selmap.json", "switchmodel.json", "tapforce.json",
-    "tapmap.json", "tapmap_orig.json", "limux_dw.json", "lo_quartus_0000.rbf")
+    "tapmap.json", "tapmap_orig.json", "limux_dw.json", "lo_quartus_0000.rbf",
+    # also read by certify, sdecode, asm, the database generator, the router and basegen (issue #15, reopened:
+    # tests/test_tablefp.py greps the readers and keeps this list complete)
+    "legality.json", "verified_hops.json", "corpus_keys.json", "corpus_hops_min.json", "design_keys.json",
+    "ctlmux.json", "d5mux.json", "zero_own_bits.json", "clockmodel_blink24p_from_blink24q_global.json",
+    "delays.json", "m9kpaths.json", "m9k_addr.json", "m9k_taps.json", "m9k_drv.json", "dsp_taps.json", "dsp_drv.json",
+    "dsp_port.json", "neighbour_pairs.json", "ioe.json", "pinattr.json")
 
 
 # the settings that shape a chip database or decoder cache, with their defaults (issue #17): part of the fingerprint

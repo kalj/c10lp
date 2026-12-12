@@ -1,0 +1,105 @@
+{
+ "LE_BUFFER_X4_Y8_N0_I0->R4_X5_Y8_N0_I1": {
+  "builds using u without v": 42,
+  "candidates set there": {
+   "(199, 584)": 42
+  }
+ },
+ "LE_BUFFER_X4_Y8_N0_I9->R4_X4_Y8_N0_I4": {
+  "builds using u without v": 73,
+  "candidates set there": {
+   "(173, 558)": 67,
+   "(174, 558)": 67
+  }
+ },
+ "LE_BUFFER_X5_Y11_N0_I13->R4_X5_Y11_N0_I5": {
+  "builds using u without v": 47,
+  "candidates set there": {
+   "(208, 749)": 47,
+   "(209, 749)": 47,
+   "(210, 734)": 47,
+   "(210, 758)": 47,
+   "(210, 799)": 47,
+   "(211, 759)": 47,
+   "(212, 735)": 47,
+   "(212, 790)": 47,
+   "(213, 798)": 47
+  }
+ },
+ "LE_BUFFER_X5_Y11_N0_I29->R4_X6_Y11_N0_I15": {
+  "builds using u without v": 62,
+  "candidates set there": {
+   "(230, 732)": 44,
+   "(234, 733)": 62
+  }
+ },
+ "LE_BUFFER_X6_Y10_N0_I3->C4_X5_Y11_N0_I1": {
+  "builds using u without v": 70,
+  "candidates set there": {
+   "(245, 705)": 57,
+   "(248, 705)": 58
+  }
+ },
+ "LE_BUFFER_X6_Y11_N0_I12->C4_X6_Y7_N0_I16": {
+  "builds using u without v": 37,
+  "candidates set there": {
+   "(269, 770)": 37,
+   "(274, 750)": 35,
+   "(274, 766)": 35,
+   "(276, 751)": 35,
+   "(276, 766)": 35
+  }
+ },
+ "LE_BUFFER_X6_Y11_N0_I28->C4_X5_Y7_N0_I22": {
+  "builds using u without v": 40,
+  "candidates set there": {
+   "(243, 749)": 28,
+   "(246, 759)": 27
+  }
+ },
+ "LE_BUFFER_X7_Y11_N0_I17->C4_X7_Y12_N0_I6": {
+  "builds using u without v": 59,
+  "candidates set there": {
+   "(304, 757)": 59
+  }
+ },
+ "LE_BUFFER_X7_Y8_N0_I0->C4_X7_Y9_N0_I0": {
+  "builds using u without v": 42,
+  "candidates set there": {
+   "(304, 584)": 42
+  }
+ },
+ "LE_BUFFER_X7_Y8_N0_I4->C4_X7_Y9_N0_I1": {
+  "builds using u without v": 67,
+  "candidates set there": {
+   "(304, 576)": 67
+  }
+ },
+ "LE_BUFFER_X9_Y11_N0_I16->C4_X8_Y12_N0_I6": {
+  "builds using u without v": 47,
+  "candidates set there": {
+   "(348, 768)": 34,
+   "(352, 742)": 31,
+   "(353, 734)": 31,
+   "(355, 757)": 31,
+   "(355, 759)": 31,
+   "(358, 759)": 31,
+   "(362, 756)": 32,
+   "(363, 757)": 34,
+   "(363, 758)": 31
+  }
+ },
+ "LE_BUFFER_X9_Y11_N0_I17->C4_X9_Y12_N0_I6": {
+  "builds using u without v": 34,
+  "candidates set there": {
+   "(374, 757)": 34,
+   "(380, 759)": 34
+  }
+ },
+ "R24_X15_Y10_N0_I0->C16_X23_Y0_N0_I1": {
+  "builds using u without v": 2,
+  "candidates set there": {
+   "(1122, 135)": 0
+  }
+ }
+}

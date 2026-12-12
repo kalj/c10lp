@@ -1,0 +1,775 @@
+{
+ "cases": [
+  {
+   "hop": "C16_X3_Y1_N0_I5->R24_X4_Y7_N0_I0",
+   "dropped": [
+    168,
+    472
+   ],
+   "detected": false,
+   "verdict": "confirmed",
+   "other candidates": 0,
+   "positives": 1941,
+   "negatives": 71
+  },
+  {
+   "hop": "C16_X3_Y1_N0_I7->C16_X3_Y12_N0_I0",
+   "dropped": [
+    168,
+    755
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 370,
+   "negatives": 2
+  },
+  {
+   "hop": "C4_X4_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y8_N0_I2",
+   "dropped": [
+    204,
+    576
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 11,
+   "negatives": 136
+  },
+  {
+   "hop": "C4_X4_Y8_N0_I9->LOCAL_INTERCONNECT_X4_Y9_N0_I11",
+   "dropped": [
+    204,
+    606
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 11,
+   "negatives": 121
+  },
+  {
+   "hop": "C4_X5_Y5_N0_I12->LOCAL_INTERCONNECT_X5_Y8_N0_I13",
+   "dropped": [
+    239,
+    525
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 112
+  },
+  {
+   "hop": "C4_X5_Y9_N0_I4->LOCAL_INTERCONNECT_X5_Y11_N0_I5",
+   "dropped": [
+    239,
+    775
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 8,
+   "negatives": 10
+  },
+  {
+   "hop": "C4_X5_Y9_N0_I7->LOCAL_INTERCONNECT_X5_Y12_N0_I10",
+   "dropped": [
+    239,
+    821
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 9,
+   "negatives": 33
+  },
+  {
+   "hop": "C4_X6_Y8_N0_I16->C16_X6_Y0_N0_I7",
+   "dropped": [
+    273,
+    560
+   ],
+   "detected": false,
+   "verdict": "confirmed",
+   "other candidates": 0,
+   "positives": 196,
+   "negatives": 200
+  },
+  {
+   "hop": "C4_X6_Y9_N0_I5->LOCAL_INTERCONNECT_X6_Y12_N0_I6",
+   "dropped": [
+    274,
+    840
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 8,
+   "negatives": 18
+  },
+  {
+   "hop": "C4_X7_Y12_N0_I5->LOCAL_INTERCONNECT_X7_Y14_N0_I6",
+   "dropped": [
+    309,
+    980
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 7
+  },
+  {
+   "hop": "C4_X7_Y7_N0_I21->LOCAL_INTERCONNECT_X7_Y9_N0_I0",
+   "dropped": [
+    309,
+    655
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 10,
+   "negatives": 35
+  },
+  {
+   "hop": "C4_X7_Y8_N0_I11->LOCAL_INTERCONNECT_X7_Y8_N0_I10",
+   "dropped": [
+    309,
+    540
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 67
+  },
+  {
+   "hop": "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X7_Y10_N0_I9",
+   "dropped": [
+    309,
+    685
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 39
+  },
+  {
+   "hop": "C4_X8_Y11_N0_I10->LOCAL_INTERCONNECT_X8_Y14_N0_I12",
+   "dropped": [
+    344,
+    948
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 10,
+   "negatives": 13
+  },
+  {
+   "hop": "C4_X8_Y11_N0_I9->LOCAL_INTERCONNECT_X8_Y11_N0_I14",
+   "dropped": [
+    344,
+    730
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 2,
+   "positives": 8,
+   "negatives": 15
+  },
+  {
+   "hop": "C4_X8_Y5_N0_I21->LOCAL_INTERCONNECT_X8_Y8_N0_I0",
+   "dropped": [
+    344,
+    585
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 25
+  },
+  {
+   "hop": "C4_X8_Y6_N0_I18->LOCAL_INTERCONNECT_X8_Y8_N0_I2",
+   "dropped": [
+    344,
+    576
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 7,
+   "negatives": 63
+  },
+  {
+   "hop": "C4_X8_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y8_N0_I0",
+   "dropped": [
+    344,
+    584
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 25
+  },
+  {
+   "hop": "C4_X8_Y9_N0_I10->LOCAL_INTERCONNECT_X8_Y9_N0_I12",
+   "dropped": [
+    344,
+    599
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 12,
+   "negatives": 90
+  },
+  {
+   "hop": "C4_X8_Y9_N0_I9->LOCAL_INTERCONNECT_X8_Y12_N0_I12",
+   "dropped": [
+    344,
+    809
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 66
+  },
+  {
+   "hop": "C4_X9_Y12_N0_I2->LOCAL_INTERCONNECT_X9_Y13_N0_I9",
+   "dropped": [
+    379,
+    895
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 10,
+   "negatives": 9
+  },
+  {
+   "hop": "C4_X9_Y6_N0_I19->LOCAL_INTERCONNECT_X9_Y8_N0_I2",
+   "dropped": [
+    379,
+    577
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 87
+  },
+  {
+   "hop": "C4_X9_Y9_N0_I8->LOCAL_INTERCONNECT_X9_Y10_N0_I4",
+   "dropped": [
+    379,
+    708
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 28
+  },
+  {
+   "hop": "LE_BUFFER_X4_Y8_N0_I3->C4_X3_Y9_N0_I1",
+   "dropped": [
+    175,
+    582
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 2,
+   "positives": 9,
+   "negatives": 110
+  },
+  {
+   "hop": "LE_BUFFER_X5_Y10_N0_I8->R4_X6_Y10_N0_I7",
+   "dropped": [
+    242,
+    709
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 1,
+   "positives": 14,
+   "negatives": 4
+  },
+  {
+   "hop": "LE_BUFFER_X5_Y9_N0_I5->R4_X5_Y9_N0_I4",
+   "dropped": [
+    208,
+    647
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 2,
+   "positives": 6,
+   "negatives": 200
+  },
+  {
+   "hop": "LE_BUFFER_X6_Y11_N0_I16->C4_X5_Y12_N0_I6",
+   "dropped": [
+    245,
+    756
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 7,
+   "negatives": 35
+  },
+  {
+   "hop": "LE_BUFFER_X7_Y11_N0_I16->C4_X6_Y12_N0_I6",
+   "dropped": [
+    280,
+    756
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 8,
+   "negatives": 42
+  },
+  {
+   "hop": "LE_BUFFER_X7_Y11_N0_I22->C4_X6_Y7_N0_I20",
+   "dropped": [
+    280,
+    745
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 1,
+   "positives": 7,
+   "negatives": 75
+  },
+  {
+   "hop": "LE_BUFFER_X8_Y10_N0_I16->R4_X8_Y10_N0_I6",
+   "dropped": [
+    313,
+    684
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 1,
+   "positives": 6,
+   "negatives": 24
+  },
+  {
+   "hop": "LE_BUFFER_X8_Y11_N0_I16->C4_X7_Y12_N0_I6",
+   "dropped": [
+    315,
+    756
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 3,
+   "positives": 16,
+   "negatives": 35
+  },
+  {
+   "hop": "R24_X5_Y22_N0_I0->C4_X19_Y23_N0_I9",
+   "dropped": [
+    987,
+    1511
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 22,
+   "negatives": 1
+  },
+  {
+   "hop": "C16_X3_Y1_N0_I5->R24_X4_Y7_N0_I0",
+   "dropped": [
+    171,
+    485
+   ],
+   "detected": false,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 1941,
+   "negatives": 71
+  },
+  {
+   "hop": "C16_X3_Y1_N0_I7->C16_X3_Y12_N0_I0",
+   "dropped": [
+    171,
+    760
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 370,
+   "negatives": 2
+  },
+  {
+   "hop": "C4_X4_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y8_N0_I2",
+   "dropped": [
+    205,
+    577
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 11,
+   "negatives": 136
+  },
+  {
+   "hop": "C4_X4_Y8_N0_I9->LOCAL_INTERCONNECT_X4_Y9_N0_I11",
+   "dropped": [
+    205,
+    607
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 11,
+   "negatives": 121
+  },
+  {
+   "hop": "C4_X5_Y5_N0_I12->LOCAL_INTERCONNECT_X5_Y8_N0_I13",
+   "dropped": [
+    240,
+    525
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 6,
+   "negatives": 112
+  },
+  {
+   "hop": "C4_X5_Y9_N0_I4->LOCAL_INTERCONNECT_X5_Y11_N0_I5",
+   "dropped": [
+    240,
+    775
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 8,
+   "negatives": 10
+  },
+  {
+   "hop": "C4_X5_Y9_N0_I7->LOCAL_INTERCONNECT_X5_Y12_N0_I10",
+   "dropped": [
+    241,
+    821
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 9,
+   "negatives": 33
+  },
+  {
+   "hop": "C4_X6_Y8_N0_I16->C16_X6_Y0_N0_I7",
+   "dropped": [
+    275,
+    550
+   ],
+   "detected": false,
+   "verdict": "possible missing cell",
+   "other candidates": 6,
+   "positives": 196,
+   "negatives": 200
+  },
+  {
+   "hop": "C4_X6_Y9_N0_I5->LOCAL_INTERCONNECT_X6_Y12_N0_I6",
+   "dropped": [
+    276,
+    840
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 8,
+   "negatives": 18
+  },
+  {
+   "hop": "C4_X7_Y12_N0_I5->LOCAL_INTERCONNECT_X7_Y14_N0_I6",
+   "dropped": [
+    311,
+    980
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 6,
+   "negatives": 7
+  },
+  {
+   "hop": "C4_X7_Y7_N0_I21->LOCAL_INTERCONNECT_X7_Y9_N0_I0",
+   "dropped": [
+    310,
+    654
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 10,
+   "negatives": 35
+  },
+  {
+   "hop": "C4_X7_Y8_N0_I11->LOCAL_INTERCONNECT_X7_Y8_N0_I10",
+   "dropped": [
+    310,
+    540
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 6,
+   "negatives": 67
+  },
+  {
+   "hop": "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X7_Y10_N0_I9",
+   "dropped": [
+    311,
+    685
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 6,
+   "negatives": 39
+  },
+  {
+   "hop": "C4_X8_Y11_N0_I10->LOCAL_INTERCONNECT_X8_Y14_N0_I12",
+   "dropped": [
+    345,
+    948
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 10,
+   "negatives": 13
+  },
+  {
+   "hop": "C4_X8_Y11_N0_I9->LOCAL_INTERCONNECT_X8_Y11_N0_I14",
+   "dropped": [
+    346,
+    731
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 6,
+   "positives": 8,
+   "negatives": 15
+  },
+  {
+   "hop": "C4_X8_Y5_N0_I21->LOCAL_INTERCONNECT_X8_Y8_N0_I0",
+   "dropped": [
+    346,
+    584
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 6,
+   "negatives": 25
+  },
+  {
+   "hop": "C4_X8_Y6_N0_I18->LOCAL_INTERCONNECT_X8_Y8_N0_I2",
+   "dropped": [
+    345,
+    577
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 7,
+   "negatives": 63
+  },
+  {
+   "hop": "C4_X8_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y8_N0_I0",
+   "dropped": [
+    345,
+    584
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 6,
+   "negatives": 25
+  },
+  {
+   "hop": "C4_X8_Y9_N0_I10->LOCAL_INTERCONNECT_X8_Y9_N0_I12",
+   "dropped": [
+    345,
+    599
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 12,
+   "negatives": 90
+  },
+  {
+   "hop": "C4_X8_Y9_N0_I9->LOCAL_INTERCONNECT_X8_Y12_N0_I12",
+   "dropped": [
+    346,
+    809
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 6,
+   "negatives": 66
+  },
+  {
+   "hop": "C4_X9_Y12_N0_I2->LOCAL_INTERCONNECT_X9_Y13_N0_I9",
+   "dropped": [
+    380,
+    895
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 10,
+   "negatives": 9
+  },
+  {
+   "hop": "C4_X9_Y6_N0_I19->LOCAL_INTERCONNECT_X9_Y8_N0_I2",
+   "dropped": [
+    380,
+    577
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 6,
+   "negatives": 87
+  },
+  {
+   "hop": "C4_X9_Y9_N0_I8->LOCAL_INTERCONNECT_X9_Y10_N0_I4",
+   "dropped": [
+    380,
+    709
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 5,
+   "positives": 6,
+   "negatives": 28
+  },
+  {
+   "hop": "LE_BUFFER_X4_Y8_N0_I3->C4_X3_Y9_N0_I1",
+   "dropped": [
+    178,
+    582
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 9,
+   "negatives": 110
+  },
+  {
+   "hop": "LE_BUFFER_X5_Y10_N0_I8->R4_X6_Y10_N0_I7",
+   "dropped": [
+    244,
+    709
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 2,
+   "positives": 14,
+   "negatives": 4
+  },
+  {
+   "hop": "LE_BUFFER_X5_Y9_N0_I5->R4_X5_Y9_N0_I4",
+   "dropped": [
+    209,
+    647
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 1,
+   "positives": 6,
+   "negatives": 200
+  },
+  {
+   "hop": "LE_BUFFER_X6_Y11_N0_I16->C4_X5_Y12_N0_I6",
+   "dropped": [
+    246,
+    757
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 2,
+   "positives": 7,
+   "negatives": 35
+  },
+  {
+   "hop": "LE_BUFFER_X7_Y11_N0_I16->C4_X6_Y12_N0_I6",
+   "dropped": [
+    281,
+    757
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 4,
+   "positives": 8,
+   "negatives": 42
+  },
+  {
+   "hop": "LE_BUFFER_X7_Y11_N0_I22->C4_X6_Y7_N0_I20",
+   "dropped": [
+    281,
+    745
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 2,
+   "positives": 7,
+   "negatives": 75
+  },
+  {
+   "hop": "LE_BUFFER_X8_Y10_N0_I16->R4_X8_Y10_N0_I6",
+   "dropped": [
+    314,
+    685
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 6,
+   "negatives": 24
+  },
+  {
+   "hop": "LE_BUFFER_X8_Y11_N0_I16->C4_X7_Y12_N0_I6",
+   "dropped": [
+    316,
+    757
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 2,
+   "positives": 16,
+   "negatives": 35
+  },
+  {
+   "hop": "R24_X5_Y22_N0_I0->C4_X19_Y23_N0_I9",
+   "dropped": [
+    990,
+    1510
+   ],
+   "detected": true,
+   "verdict": "possible missing cell",
+   "other candidates": 0,
+   "positives": 22,
+   "negatives": 1
+  }
+ ],
+ "detected": 60,
+ "total": 64,
+ "rate": 0.9375
+}

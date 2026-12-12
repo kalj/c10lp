@@ -15,6 +15,7 @@ out/*
 !out/corner_pooled_broken.json
 !out/corpus_hops_min.json
 !out/corpus_keys.json
+!out/coverage.json
 !out/ctlcorpus.json
 !out/ctlline.json
 !out/ctlmap.json
@@ -37,8 +38,12 @@ out/*
 !out/iopaths.json
 !out/iopcheck.json
 !out/iopcheck_control.json
+!out/iopcheck_dropone.json
+!out/iopcheck_dropone_wide.json
 !out/iopcheck_onecell_wide.json
 !out/iopcheck_r3097_negatives.json
+!out/iopcheck_rederived_wide.json
+!out/iopcheck_ucontrol.json
 !out/issue26_verdicts.json
 !out/issue36_verdicts.json
 !out/labconn.json
@@ -65,6 +70,8 @@ out/*
 !out/measured_iopath_hold.json
 !out/measured_sel.json
 !out/measurehop_r3097.json
+!out/measurehop_r3101.json
+!out/measurehop_r3101_controls.json
 !out/mergesolved_conflicts.json
 !out/missdiag_worker_r3085.json
 !out/nb_combos.json

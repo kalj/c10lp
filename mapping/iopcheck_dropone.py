@@ -8,7 +8,7 @@ corrected C16 and R24 codes), two runs of mapping/iopcheck.py over the corpus: o
 dropped, one with its second.  Detected = the dropped cell is among the reported candidates.  (The criterion also
 reports cells of the target's use, set with every source; those are counted separately, not as misses.)
 
-  iopcheck_dropone.py                 -> out/iopcheck_dropone.json
+  iopcheck_dropone.py [--wide]        -> out/iopcheck_dropone.json (--wide: out/iopcheck_dropone_wide.json)
 """
 from __future__ import annotations
 
@@ -20,6 +20,9 @@ import tempfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "out")
+
+
+WIDE = "--wide" in sys.argv                              # iopcheck's +-12 frame / +-40 row window
 
 
 def main() -> int:
@@ -39,7 +42,7 @@ def main() -> int:
             json.dump(tab, open(os.path.join(d, "table.json"), "w"))
             out = os.path.join(d, f"res{drop}.json")
             subprocess.run([sys.executable, os.path.join(HERE, "mapping", "iopcheck.py"), os.path.join(d, "hops.json"),
-                            "--out", out], cwd=HERE, env=dict(os.environ, C10LP_IOPATH=os.path.join(d, "table.json")),
+                            "--out", out] + (["--wide"] if WIDE else []), cwd=HERE, env=dict(os.environ, C10LP_IOPATH=os.path.join(d, "table.json")),
                            check=True, capture_output=True)
             r = json.load(open(out))
             for k in hops:
@@ -51,9 +54,11 @@ def main() -> int:
                               "other candidates": len(cand) - hit, "positives": r[k]["positives"],
                               "negatives": r[k]["negatives"]})
     rate = det / max(len(cases), 1)
-    json.dump({"cases": cases, "detected": det, "total": len(cases), "rate": rate}, open(os.path.join(OUT, "iopcheck_dropone.json"), "w"), indent=1)
+    dst = os.path.join(OUT, "iopcheck_dropone_wide.json" if WIDE else "iopcheck_dropone.json")
+    json.dump({"window": "wide" if WIDE else "standard", "cases": cases, "detected": det, "total": len(cases), "rate": rate},
+              open(dst, "w"), indent=1)
     print(f"{len(hops)} measured two-cell codes, {len(cases)} drop-one cases: dropped cell detected in {det} "
-          f"({100 * rate:.1f}%) -> out/iopcheck_dropone.json")
+          f"({100 * rate:.1f}%) -> {os.path.relpath(dst, HERE)}")
     for c in cases:
         if not c["detected"]:
             print(f"  missed: {c['hop']} dropped {c['dropped']} ({c['positives']} positives, {c['negatives']} negatives)")

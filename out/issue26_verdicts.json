@@ -113,7 +113,7 @@
  },
  "C4_X4_Y9_N0_I11->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly with a +-12 frame / +-40 row window (r3-101): code cell set in all 8 honoured builds; the 24 other cells set every time are set in every corpus build where another source drives the target and every one where the source drives another target (out/measurehop_r3101_controls.json): none belongs to the hop, so the one-cell code is complete"
  },
  "C4_X4_Y9_N0_I8->LOCAL_INTERCONNECT_X5_Y9_N0_I32": {
   "strict": true,
@@ -157,7 +157,7 @@
  },
  "C4_X6_Y12_N0_I11->LOCAL_INTERCONNECT_X6_Y12_N0_I10": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly with a +-12 frame / +-40 row window (r3-101): code cell set in all 4 honoured builds; the 22 other cells set every time are set in every corpus build where another source drives the target and every one where the source drives another target (out/measurehop_r3101_controls.json): none belongs to the hop, so the one-cell code is complete"
  },
  "C4_X6_Y12_N0_I7->LOCAL_INTERCONNECT_X7_Y12_N0_I21": {
   "strict": true,
@@ -185,7 +185,7 @@
  },
  "C4_X7_Y5_N0_I13->LOCAL_INTERCONNECT_X8_Y8_N0_I28": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly with a +-12 frame / +-40 row window (r3-101): code cell set in all 16 honoured builds; the 26 other cells set every time are set in every corpus build where another source drives the target and every one where the source drives another target (out/measurehop_r3101_controls.json): none belongs to the hop, so the one-cell code is complete"
  },
  "C4_X7_Y6_N0_I15->LOCAL_INTERCONNECT_X8_Y8_N0_I24": {
   "strict": true,
@@ -221,7 +221,7 @@
  },
  "C4_X8_Y10_N0_I1->LOCAL_INTERCONNECT_X9_Y10_N0_I18": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly with a +-12 frame / +-40 row window (r3-101): code cell set in all 16 honoured builds; the 22 other cells set every time are set in every corpus build where another source drives the target and every one where the source drives another target (out/measurehop_r3101_controls.json): none belongs to the hop, so the one-cell code is complete"
  },
  "C4_X8_Y11_N0_I10->LOCAL_INTERCONNECT_X8_Y14_N0_I12": {
   "strict": true,
@@ -257,7 +257,7 @@
  },
  "C4_X8_Y9_N0_I7->LOCAL_INTERCONNECT_X8_Y12_N0_I10": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly with a +-12 frame / +-40 row window (r3-101): code cell set in all 13 honoured builds; the 22 other cells set every time are set in every corpus build where another source drives the target and every one where the source drives another target (out/measurehop_r3101_controls.json): none belongs to the hop, so the one-cell code is complete"
  },
  "C4_X8_Y9_N0_I9->LOCAL_INTERCONNECT_X8_Y12_N0_I12": {
   "strict": true,
@@ -281,7 +281,7 @@
  },
  "C4_X9_Y6_N0_I16->LOCAL_INTERCONNECT_X9_Y8_N0_I8": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "measured directly with a +-12 frame / +-40 row window (r3-101): code cell set in all 16 honoured builds; the 22 other cells set every time are set in every corpus build where another source drives the target and every one where the source drives another target (out/measurehop_r3101_controls.json): none belongs to the hop, so the one-cell code is complete"
  },
  "C4_X9_Y6_N0_I19->LOCAL_INTERCONNECT_X9_Y8_N0_I2": {
   "strict": true,
@@ -309,7 +309,7 @@
  },
  "LE_BUFFER_X4_Y8_N0_I0->R4_X5_Y8_N0_I1": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X4_Y8_N0_I3->C4_X3_Y9_N0_I1": {
   "strict": true,
@@ -317,7 +317,7 @@
  },
  "LE_BUFFER_X4_Y8_N0_I9->R4_X4_Y8_N0_I4": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X5_Y10_N0_I8->R4_X6_Y10_N0_I7": {
   "strict": true,
@@ -325,11 +325,11 @@
  },
  "LE_BUFFER_X5_Y11_N0_I13->R4_X5_Y11_N0_I5": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X5_Y11_N0_I29->R4_X6_Y11_N0_I15": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X5_Y8_N0_I23->C4_X5_Y9_N0_I8": {
   "strict": true,
@@ -341,11 +341,11 @@
  },
  "LE_BUFFER_X6_Y10_N0_I3->C4_X5_Y11_N0_I1": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X6_Y11_N0_I12->C4_X6_Y7_N0_I16": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X6_Y11_N0_I16->C4_X5_Y12_N0_I6": {
   "strict": true,
@@ -353,7 +353,7 @@
  },
  "LE_BUFFER_X6_Y11_N0_I28->C4_X5_Y7_N0_I22": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X6_Y9_N0_I5->C4_X5_Y10_N0_I2": {
   "strict": true,
@@ -369,7 +369,7 @@
  },
  "LE_BUFFER_X7_Y11_N0_I17->C4_X7_Y12_N0_I6": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X7_Y11_N0_I22->C4_X6_Y7_N0_I20": {
   "strict": true,
@@ -377,11 +377,11 @@
  },
  "LE_BUFFER_X7_Y8_N0_I0->C4_X7_Y9_N0_I0": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X7_Y8_N0_I4->C4_X7_Y9_N0_I1": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X8_Y10_N0_I16->R4_X8_Y10_N0_I6": {
   "strict": true,
@@ -401,11 +401,11 @@
  },
  "LE_BUFFER_X9_Y11_N0_I16->C4_X8_Y12_N0_I6": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "LE_BUFFER_X9_Y11_N0_I17->C4_X9_Y12_N0_I6": {
   "strict": true,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py); wide re-check: its only hop-specific candidates are set in most or all corpus builds that use the same source for another target (out/iopcheck_ucontrol.json): the source LE's configuration, not the hop"
  },
  "R24_X0_Y13_N0_I12->C16_X8_Y0_N0_I3": {
   "strict": false,
@@ -429,7 +429,7 @@
  },
  "R24_X15_Y10_N0_I0->C16_X23_Y0_N0_I1": {
   "strict": false,
-  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+  "status": "held: issue #26: a hop-specific candidate (1122, 135) in the wide re-check, and only 2 source-control builds: held until measured (not strict)"
  },
  "R24_X15_Y17_N0_I0->C16_X21_Y1_N0_I8": {
   "strict": false,

@@ -1,0 +1,50 @@
+{
+ "C4_X4_Y9_N0_I11->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
+  "always set": 24,
+  "negatives": 125,
+  "source controls": 824,
+  "set in every negative": 24,
+  "set in every source control": 24,
+  "in neither (hop-specific)": []
+ },
+ "C4_X6_Y12_N0_I11->LOCAL_INTERCONNECT_X6_Y12_N0_I10": {
+  "always set": 22,
+  "negatives": 19,
+  "source controls": 48,
+  "set in every negative": 22,
+  "set in every source control": 22,
+  "in neither (hop-specific)": []
+ },
+ "C4_X7_Y5_N0_I13->LOCAL_INTERCONNECT_X8_Y8_N0_I28": {
+  "always set": 26,
+  "negatives": 82,
+  "source controls": 118,
+  "set in every negative": 26,
+  "set in every source control": 26,
+  "in neither (hop-specific)": []
+ },
+ "C4_X8_Y10_N0_I1->LOCAL_INTERCONNECT_X9_Y10_N0_I18": {
+  "always set": 22,
+  "negatives": 16,
+  "source controls": 83,
+  "set in every negative": 22,
+  "set in every source control": 22,
+  "in neither (hop-specific)": []
+ },
+ "C4_X8_Y9_N0_I7->LOCAL_INTERCONNECT_X8_Y12_N0_I10": {
+  "always set": 22,
+  "negatives": 35,
+  "source controls": 71,
+  "set in every negative": 22,
+  "set in every source control": 22,
+  "in neither (hop-specific)": []
+ },
+ "C4_X9_Y6_N0_I16->LOCAL_INTERCONNECT_X9_Y8_N0_I8": {
+  "always set": 22,
+  "negatives": 35,
+  "source controls": 59,
+  "set in every negative": 22,
+  "set in every source control": 22,
+  "in neither (hop-specific)": []
+ }
+}
