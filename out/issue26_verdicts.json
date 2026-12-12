@@ -1,0 +1,538 @@
+{
+ "C16_X10_Y2_N0_I1->R4_X7_Y2_N0_I22": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X13_Y3_N0_I0->R4_X14_Y18_N0_I14": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X18_Y12_N0_I0->R4_X15_Y27_N0_I33": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X1_Y1_N0_I5->C4_X1_Y9_N0_I10": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X24_Y7_N0_I1->C16_X24_Y0_N0_I1": {
+  "strict": false,
+  "status": "held: issue #26: re-check without CRC bytes inconclusive (possible missing cell; 14 positives, 0 negatives): held out until measured directly"
+ },
+ "C16_X25_Y13_N0_I0->R4_X26_Y26_N0_I7": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X26_Y2_N0_I1->R24_X3_Y4_N0_I0": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X28_Y15_N0_I0->R4_X29_Y22_N0_I12": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X2_Y10_N0_I0->R4_X3_Y25_N0_I6": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X2_Y1_N0_I7->C4_X2_Y14_N0_I7": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X33_Y7_N0_I0->R4_X34_Y19_N0_I13": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X34_Y4_N0_I0->R4_X35_Y19_N0_I9": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X3_Y14_N0_I0->R4_X4_Y27_N0_I0": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X3_Y1_N0_I5->R24_X4_Y7_N0_I0": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C16_X3_Y1_N0_I7->C4_X3_Y7_N0_I18": {
+  "strict": false,
+  "status": "held: issue #26: re-check without CRC bytes inconclusive (possible missing cell; 248 positives, 68 negatives): held out until measured directly"
+ },
+ "C16_X9_Y1_N0_I8->R4_X6_Y1_N0_I18": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X13_Y15_N0_I23->C16_X13_Y0_N0_I7": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X14_Y10_N0_I19->C16_X14_Y0_N0_I4": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X14_Y10_N0_I20->C16_X14_Y0_N0_I4": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X14_Y8_N0_I18->C16_X14_Y0_N0_I4": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X25_Y7_N0_I15->C16_X25_Y0_N0_I1": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X3_Y6_N0_I16->LOCAL_INTERCONNECT_X4_Y9_N0_I35": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X3_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y8_N0_I31": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X4_Y12_N0_I7->LOCAL_INTERCONNECT_X4_Y12_N0_I7": {
+  "strict": true,
+  "status": "measured directly (r3-095): code cell in 16 / 16, candidate in 0 / 16"
+ },
+ "C4_X4_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y8_N0_I2": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X4_Y7_N0_I12->LOCAL_INTERCONNECT_X5_Y10_N0_I28": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X4_Y7_N0_I21->LOCAL_INTERCONNECT_X5_Y10_N0_I31": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X4_Y8_N0_I9->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X4_Y9_N0_I11->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X4_Y9_N0_I8->LOCAL_INTERCONNECT_X5_Y9_N0_I32": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X5_Y0_N0_I7->LOCAL_INTERCONNECT_X6_Y0_N0_I17": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X5_Y5_N0_I12->LOCAL_INTERCONNECT_X5_Y8_N0_I13": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X5_Y7_N0_I15->LOCAL_INTERCONNECT_X6_Y9_N0_I36": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X5_Y9_N0_I4->LOCAL_INTERCONNECT_X5_Y11_N0_I5": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X5_Y9_N0_I7->LOCAL_INTERCONNECT_X5_Y12_N0_I10": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y0_N0_I10->LOCAL_INTERCONNECT_X6_Y0_N0_I10": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y0_N0_I12->LOCAL_INTERCONNECT_X6_Y0_N0_I2": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y0_N0_I31->LOCAL_INTERCONNECT_X6_Y0_N0_I10": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y0_N0_I6->LOCAL_INTERCONNECT_X6_Y0_N0_I1": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y12_N0_I11->LOCAL_INTERCONNECT_X6_Y12_N0_I10": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y12_N0_I7->LOCAL_INTERCONNECT_X7_Y12_N0_I21": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y6_N0_I19->C16_X6_Y0_N0_I6": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y7_N0_I15->LOCAL_INTERCONNECT_X7_Y8_N0_I32": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y8_N0_I16->C16_X6_Y0_N0_I7": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X6_Y9_N0_I5->LOCAL_INTERCONNECT_X6_Y12_N0_I6": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y12_N0_I5->LOCAL_INTERCONNECT_X7_Y14_N0_I6": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y5_N0_I13->LOCAL_INTERCONNECT_X8_Y8_N0_I28": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y6_N0_I15->LOCAL_INTERCONNECT_X8_Y8_N0_I24": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y6_N0_I16->LOCAL_INTERCONNECT_X8_Y9_N0_I35": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y8_N0_I16": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y7_N0_I21->LOCAL_INTERCONNECT_X7_Y9_N0_I0": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y8_N0_I11->LOCAL_INTERCONNECT_X7_Y8_N0_I10": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y8_N0_I11->LOCAL_INTERCONNECT_X8_Y11_N0_I37": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X7_Y10_N0_I9": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X8_Y10_N0_I22": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y10_N0_I1->LOCAL_INTERCONNECT_X9_Y10_N0_I18": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y11_N0_I10->LOCAL_INTERCONNECT_X8_Y14_N0_I12": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y11_N0_I9->LOCAL_INTERCONNECT_X8_Y11_N0_I14": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y5_N0_I21->LOCAL_INTERCONNECT_X8_Y8_N0_I0": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y6_N0_I18->LOCAL_INTERCONNECT_X8_Y8_N0_I2": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y8_N0_I0": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y7_N0_I20->LOCAL_INTERCONNECT_X9_Y10_N0_I30": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y9_N0_I10->LOCAL_INTERCONNECT_X8_Y9_N0_I12": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y9_N0_I4->LOCAL_INTERCONNECT_X8_Y12_N0_I5": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y9_N0_I7->LOCAL_INTERCONNECT_X8_Y12_N0_I10": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X8_Y9_N0_I9->LOCAL_INTERCONNECT_X8_Y12_N0_I12": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X9_Y11_N0_I15->C16_X9_Y0_N0_I3": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X9_Y12_N0_I2->LOCAL_INTERCONNECT_X9_Y13_N0_I9": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X9_Y15_N0_I15->C16_X9_Y0_N0_I5": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X9_Y5_N0_I12->LOCAL_INTERCONNECT_X9_Y8_N0_I13": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X9_Y6_N0_I16->LOCAL_INTERCONNECT_X9_Y8_N0_I8": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X9_Y6_N0_I19->LOCAL_INTERCONNECT_X9_Y8_N0_I2": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X9_Y9_N0_I7->LOCAL_INTERCONNECT_X9_Y9_N0_I13": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "C4_X9_Y9_N0_I8->LOCAL_INTERCONNECT_X9_Y10_N0_I4": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "IO_DATAIN_X1_Y0_N0_I1->C16_X2_Y1_N0_I4": {
+  "strict": true,
+  "status": "confirmed: the corpus candidate (130, 3) is the pin's own cell (set whenever the pin is used, any first hop)"
+ },
+ "LE_BUFFER_X12_Y14_N0_I30->R4_X8_Y14_N0_I31": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X4_Y11_N0_I2->C4_X4_Y12_N0_I1": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X4_Y8_N0_I0->R4_X5_Y8_N0_I1": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X4_Y8_N0_I3->C4_X3_Y9_N0_I1": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X4_Y8_N0_I9->R4_X4_Y8_N0_I4": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X5_Y10_N0_I8->R4_X6_Y10_N0_I7": {
+  "strict": true,
+  "status": "measured directly (r3-096): code cells in 14 / 14, candidates in 6 / 14"
+ },
+ "LE_BUFFER_X5_Y11_N0_I13->R4_X5_Y11_N0_I5": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X5_Y11_N0_I29->R4_X6_Y11_N0_I15": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X5_Y8_N0_I23->C4_X5_Y9_N0_I8": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X5_Y9_N0_I5->R4_X5_Y9_N0_I4": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X6_Y10_N0_I3->C4_X5_Y11_N0_I1": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X6_Y11_N0_I12->C4_X6_Y7_N0_I16": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X6_Y11_N0_I16->C4_X5_Y12_N0_I6": {
+  "strict": true,
+  "status": "measured directly (r3-096): code cells in 16 / 16, candidates in 4-9 / 16"
+ },
+ "LE_BUFFER_X6_Y11_N0_I28->C4_X5_Y7_N0_I22": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X6_Y9_N0_I5->C4_X5_Y10_N0_I2": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X7_Y11_N0_I16->C4_X6_Y12_N0_I6": {
+  "strict": true,
+  "status": "measured directly (r3-096): code cells in 16 / 16, candidates in 3-7 / 16"
+ },
+ "LE_BUFFER_X7_Y11_N0_I16->C4_X6_Y7_N0_I18": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X7_Y11_N0_I17->C4_X7_Y12_N0_I6": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X7_Y11_N0_I22->C4_X6_Y7_N0_I20": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X7_Y8_N0_I0->C4_X7_Y9_N0_I0": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X7_Y8_N0_I4->C4_X7_Y9_N0_I1": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X8_Y10_N0_I16->R4_X8_Y10_N0_I6": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X8_Y11_N0_I16->C4_X7_Y12_N0_I6": {
+  "strict": true,
+  "status": "measured directly (r3-096): code cells in 16 / 16, candidate in 12 / 16"
+ },
+ "LE_BUFFER_X8_Y9_N0_I0->C4_X8_Y5_N0_I12": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X8_Y9_N0_I23->C4_X8_Y10_N0_I9": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X9_Y11_N0_I16->C4_X8_Y12_N0_I6": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "LE_BUFFER_X9_Y11_N0_I17->C4_X9_Y12_N0_I6": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X0_Y13_N0_I12->C16_X8_Y0_N0_I3": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X0_Y3_N0_I23->C4_X5_Y0_N0_I30": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X0_Y6_N0_I19->C16_X6_Y0_N0_I6": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X0_Y6_N0_I20->C16_X6_Y0_N0_I6": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X0_Y8_N0_I22->C4_X5_Y4_N0_I12": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X15_Y10_N0_I0->C16_X23_Y0_N0_I1": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X15_Y17_N0_I0->C16_X21_Y1_N0_I8": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X18_Y12_N0_I0->C16_X26_Y0_N0_I3": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X26_Y20_N0_I0->C4_X34_Y21_N0_I7": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X26_Y23_N0_I0->C4_X40_Y24_N0_I6": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X26_Y3_N0_I0->C4_X32_Y0_N0_I24": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X27_Y10_N0_I0->C16_X35_Y0_N0_I7": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X27_Y1_N0_I0->C4_X33_Y2_N0_I5": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X27_Y5_N0_I0->C4_X35_Y1_N0_I52": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X27_Y9_N0_I0->C4_X37_Y5_N0_I16": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X28_Y19_N0_I0->R4_X35_Y19_N0_I5": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X28_Y23_N0_I0->C4_X38_Y24_N0_I5": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X2_Y8_N0_I0->C4_X10_Y9_N0_I7": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X5_Y22_N0_I0->C4_X13_Y23_N0_I10": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X9_Y15_N0_I12->C16_X13_Y0_N0_I7": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X9_Y16_N0_I13->C16_X15_Y0_N0_I0": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R24_X9_Y7_N0_I0->C16_X8_Y0_N0_I0": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R4_X11_Y11_N0_I19->C16_X12_Y0_N0_I4": {
+  "strict": false,
+  "status": "held: issue #26: re-check without CRC bytes inconclusive (possible missing cell; 18 positives, 0 negatives): held out until measured directly"
+ },
+ "R4_X13_Y12_N0_I32->C16_X14_Y0_N0_I5": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R4_X14_Y11_N0_I30->C16_X16_Y0_N0_I6": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R4_X15_Y15_N0_I30->R24_X18_Y15_N0_I0": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R4_X1_Y9_N0_I18->C4_X2_Y10_N0_I1": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R4_X22_Y11_N0_I22->C16_X24_Y0_N0_I2": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R4_X23_Y3_N0_I29->R24_X1_Y3_N0_I0": {
+  "strict": false,
+  "status": "held: issue #26: re-check without CRC bytes inconclusive (code cell not always set; 156 positives, 31 negatives): held out until measured directly"
+ },
+ "R4_X2_Y8_N0_I23->C4_X2_Y9_N0_I5": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R4_X30_Y10_N0_I30->C16_X31_Y0_N0_I5": {
+  "strict": false,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ },
+ "R4_X5_Y7_N0_I17->C4_X5_Y3_N0_I12": {
+  "strict": true,
+  "status": "re-derived without CRC bytes, same code (mapping/iopcheck.py)"
+ }
+}
