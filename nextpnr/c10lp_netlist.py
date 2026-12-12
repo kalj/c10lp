@@ -45,6 +45,9 @@ def main() -> int:
     luts, regs, ports, dirs = ynet.read(path, top)
     design, clocks = ynet.pack(luts, regs)
     out_net = ports[[p for p, d in dirs.items() if d == "output"][0]][0]
+    if len(clocks) > 1:
+        # one global clock is all the flow supports: refuse rather than put every register on one of them (issue #14)
+        raise SystemExit(f"{len(clocks)} clock nets ({', '.join(sorted(clocks))}): only one clock is supported")
     clk = sorted(clocks)[0] if clocks else None
     bits = {}
     bit = lambda n: bits.setdefault(n, len(bits) + 2)        # yosys uses 0/1 for constants

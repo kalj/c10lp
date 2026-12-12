@@ -204,6 +204,8 @@ def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str,
     L += [f"  wire {v(n)};" for n in sorted(nets)]
     for p, n in port_net.items():
         L.append(f"  assign {v(n)} = {p};" if dirs[p] == "input" else f"  assign {p} = {v(n)};")
+    if len(clocks) > 1:                                  # one clock only: refuse, don't merge them (issue #14)
+        raise SystemExit(f"{len(clocks)} clock nets ({', '.join(sorted(clocks))}): only one clock is supported")
     clk = next(iter(clocks))
     for i, d in sorted(design.items()):
         conns = ", ".join(f".{p.lower()}({v(x)})" for p, x in sorted(d["inputs"].items()))
