@@ -70,7 +70,12 @@ def main() -> int:
         rc = [k for k in unver if k in rech and "RCF-mode bit" in rech[k]["core_differing"]]
         false = [k for k in cert if r[k].get("false_certificate")]
         when = datetime.datetime.strptime(man[name], "%Y-%m-%d %H:%M")
-        rows.append((name, when, len(r), len(cert), len(ident), len(rc), len(unver) - len(rc), false))
+        # the working tree each record was made on (issue #6: strictval records "dirty", the tracked files that
+        # differed from the commit; older records don't have the field)
+        dirty = [k for k, v in r.items() if v.get("dirty")]
+        tree = ("not recorded" if not any("dirty" in v for v in r.values())
+                else f"{len(dirty)} on a dirty tree" if dirty else "clean")
+        rows.append((name, when, len(r), len(cert), len(ident), len(rc), len(unver) - len(rc), false, tree))
         if when > LAST_FIX and name not in OTHER_TABLES:
             for k, n in zip(head, (1, len(r), len(cert), len(ident), len(rc), len(unver) - len(rc), len(false))):
                 head[k] += n
@@ -91,14 +96,14 @@ def main() -> int:
          f"Composition set (C3, `out/c3set_r73.json`): {sum(1 for v in c3.values() if v.get('certified'))} / "
          f"{len(c3)} certified, {sum(1 for v in c3.values() if v.get('identical'))} bit-identical.", "",
          "## Every batch", "",
-         "| Batch | Finished | Designs | Certified | Identical | Rechecked identical | Unverified | False |",
-         "|---|---|---|---|---|---|---|---|"]
-    for name, when, n, c, i, rc, u, fl in rows:
+         "| Batch | Finished | Designs | Certified | Identical | Rechecked identical | Unverified | False | Tree |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for name, when, n, c, i, rc, u, fl, tree in rows:
         note = f" ({OTHER_TABLES[name]})" if name in OTHER_TABLES else ""
-        L.append(f"| `{name}`{note} | {when:%Y-%m-%d %H:%M} | {n} | {c} | {i} | {rc} | {u} | {len(fl)} |")
+        L.append(f"| `{name}`{note} | {when:%Y-%m-%d %H:%M} | {n} | {c} | {i} | {rc} | {u} | {len(fl)} | {tree} |")
     L += ["", "## Every false certificate, with its cause and fix", "",
           "| Design | Batch | Fixed | Cause (RESEARCH_LOG.md) |", "|---|---|---|---|"]
-    for name, _w, *_x, fl in rows:
+    for name, _w, *_x, fl, _tree in rows:
         for d in fl:
             day, why = CAUSE.get(d, ("?", "not recorded"))
             L.append(f"| {d} | `{name}` | {day} | {why} |")

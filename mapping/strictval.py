@@ -149,6 +149,11 @@ def run_design(top: str, src: str, regions: list) -> dict:
             rec["settings"] = json.loads(st[1]) if st else None
             rec["commit"] = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True,
                                            text=True).stdout.strip()
+            # whether tracked files differed from that commit (issue #6: a record made on modified code looked like one
+            # made at the commit); the changed paths are kept so the record says what differed
+            changed = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=HERE,
+                                     capture_output=True, text=True).stdout.split("\n")
+            rec["dirty"] = [ln[3:] for ln in changed if ln.strip()]
             break
     else:
         rec["certified"] = False

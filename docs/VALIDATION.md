@@ -10,68 +10,68 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 
 ## Every batch
 
-| Batch | Finished | Designs | Certified | Identical | Rechecked identical | Unverified | False |
-|---|---|---|---|---|---|---|---|
-| `strictval_benny` | 2026-12-04 19:16 | 83 | 34 | 25 | 0 | 0 | 9 |
-| `strictval_r2_benny` | 2026-12-04 20:17 | 300 | 123 | 123 | 0 | 0 | 0 |
-| `strictval_r2` | 2026-12-04 21:21 | 100 | 36 | 35 | 0 | 0 | 1 |
-| `strictval_r2b_benny` | 2026-12-04 21:28 | 71 | 25 | 25 | 0 | 0 | 0 |
-| `strictval_r3_benny` | 2026-12-04 22:40 | 500 | 95 | 95 | 0 | 0 | 0 |
-| `strictval_r3` | 2026-12-04 22:44 | 200 | 35 | 35 | 0 | 0 | 0 |
-| `strictval_r3c` | 2026-12-05 00:10 | 300 | 52 | 52 | 0 | 0 | 0 |
-| `strictval_r3b_benny` | 2026-12-05 00:31 | 1000 | 190 | 190 | 0 | 0 | 0 |
-| `strictval_r3_all` | 2026-12-05 00:31 | 1900 | 356 | 356 | 0 | 0 | 0 |
-| `strictval_r4a` | 2026-12-05 04:01 | 300 | 72 | 72 | 0 | 0 | 0 |
-| `strictval_r4b` | 2026-12-05 07:40 | 300 | 68 | 68 | 0 | 0 | 0 |
-| `strictval_r4_benny` | 2026-12-05 11:47 | 1000 | 210 | 210 | 0 | 0 | 0 |
-| `strictval_r4c` | 2026-12-05 12:39 | 300 | 135 | 135 | 0 | 0 | 0 |
-| `strictval_r5_benny` | 2026-12-05 14:48 | 1000 | 471 | 471 | 0 | 0 | 0 |
-| `strictval_r4d` | 2026-12-05 18:13 | 300 | 178 | 177 | 0 | 0 | 1 |
-| `strictval_r6_benny` | 2026-12-05 19:25 | 1000 | 584 | 578 | 0 | 0 | 6 |
-| `strictval_r7_benny` | 2026-12-05 23:50 | 1000 | 511 | 511 | 0 | 0 | 0 |
-| `strictval_r5a` | 2026-12-06 01:08 | 300 | 154 | 154 | 0 | 0 | 0 |
-| `strictval_r7b_benny` | 2026-12-06 04:02 | 1000 | 520 | 519 | 0 | 0 | 1 |
-| `strictval_r5b` | 2026-12-06 05:37 | 300 | 157 | 156 | 0 | 0 | 1 |
-| `strictval_r6a` | 2026-12-06 09:18 | 300 | 183 | 183 | 0 | 0 | 0 |
-| `strictval_r8_benny` | 2026-12-06 09:23 | 1000 | 559 | 559 | 0 | 0 | 0 |
-| `strictval_r7a` | 2026-12-06 15:38 | 300 | 175 | 175 | 0 | 0 | 0 |
-| `strictval_r9_benny` | 2026-12-06 18:53 | 1000 | 547 | 547 | 0 | 0 | 0 |
-| `strictval_r7b` | 2026-12-06 21:45 | 300 | 165 | 165 | 0 | 0 | 0 |
-| `strictval_r10_benny` | 2026-12-06 22:17 | 1000 | 589 | 589 | 0 | 0 | 0 |
-| `strictval_r8a` | 2026-12-06 23:56 | 300 | 175 | 175 | 0 | 0 | 0 |
-| `strictval_r11_benny` | 2026-12-07 00:37 | 1000 | 607 | 607 | 0 | 0 | 0 |
-| `strictval_r8b` | 2026-12-07 04:07 | 300 | 243 | 243 | 0 | 0 | 0 |
-| `strictval_r9a` | 2026-12-07 14:15 | 300 | 255 | 255 | 0 | 0 | 0 |
-| `strictval_r13_benny` | 2026-12-07 14:35 | 1000 | 813 | 813 | 0 | 0 | 0 |
-| `strictval_big1a` | 2026-12-07 15:42 | 65 | 14 | 14 | 0 | 0 | 0 |
-| `strictval_big1_benny` | 2026-12-07 16:49 | 115 | 22 | 20 | 0 | 0 | 2 |
-| `strictval_big2a` | 2026-12-07 18:43 | 100 | 10 | 10 | 0 | 0 | 0 |
-| `strictval_big2_benny` | 2026-12-07 21:18 | 300 | 53 | 53 | 0 | 0 | 0 |
-| `strictval_big3a` | 2026-12-07 23:40 | 100 | 19 | 19 | 0 | 0 | 0 |
-| `strictval_big4a` | 2026-12-08 09:22 | 100 | 31 | 31 | 0 | 0 | 0 |
-| `strictval_big5_benny` | 2026-12-08 11:53 | 300 | 81 | 81 | 0 | 0 | 0 |
-| `strictval_big6a` | 2026-12-08 14:10 | 40 | 27 | 27 | 0 | 0 | 0 |
-| `strictval_r14_benny` | 2026-12-08 14:14 | 1000 | 947 | 947 | 0 | 0 | 0 |
-| `strictval_big7a` | 2026-12-08 16:42 | 60 | 41 | 41 | 0 | 0 | 0 |
-| `strictval_r10a` | 2026-12-08 17:37 | 100 | 91 | 91 | 0 | 0 | 0 |
-| `strictval_big8_benny` | 2026-12-08 18:25 | 208 | 139 | 138 | 0 | 0 | 1 |
-| `strictval_big9a` | 2026-12-08 20:55 | 60 | 33 | 33 | 0 | 0 | 0 |
-| `strictval_big9_benny` | 2026-12-08 22:10 | 300 | 179 | 179 | 0 | 0 | 0 |
-| `strictval_big10a` | 2026-12-08 23:42 | 60 | 43 | 43 | 0 | 0 | 0 |
-| `strictval_big10_benny` | 2026-12-09 00:42 | 300 | 173 | 173 | 0 | 0 | 0 |
-| `strictval_big10b` | 2026-12-09 05:02 | 60 | 38 | 38 | 0 | 0 | 0 |
-| `strictval_big11a` | 2026-12-09 09:06 | 100 | 51 | 51 | 0 | 0 | 0 |
-| `strictval_big12a` | 2026-12-09 14:47 | 100 | 73 | 73 | 0 | 0 | 0 |
-| `strictval_r11a` | 2026-12-09 16:09 | 300 | 286 | 285 | 0 | 0 | 1 |
-| `strictval_big13_benny` (started before the last rule fix (worker r3-065 at 90915c2)) | 2026-12-09 18:25 | 300 | 192 | 192 | 0 | 0 | 0 |
-| `strictval_big15a_pre` | 2026-12-10 07:48 | 100 | 61 | 61 | 0 | 0 | 0 |
-| `strictval_big14_benny` | 2026-12-10 09:28 | 200 | 136 | 136 | 0 | 0 | 0 |
-| `strictval_big15b` (the line-select round's tables (not released)) | 2026-12-10 12:02 | 100 | 55 | 55 | 0 | 0 | 0 |
-| `strictval_noena39` | 2026-12-10 13:33 | 39 | 38 | 35 | 3 | 0 | 0 |
-| `strictval_big16_benny` | 2026-12-10 14:20 | 200 | 196 | 189 | 7 | 0 | 0 |
-| `strictval_big17_benny` | 2026-12-10 18:30 | 100 | 99 | 99 | 0 | 0 | 0 |
-| `strictval_r12_benny` | 2026-12-10 18:30 | 300 | 300 | 300 | 0 | 0 | 0 |
-| `strictval_d2ena` (option A's tables (not released), enables kept in registers) | 2026-12-10 20:58 | 25 | 5 | 5 | 0 | 0 | 0 |
+| Batch | Finished | Designs | Certified | Identical | Rechecked identical | Unverified | False | Tree |
+|---|---|---|---|---|---|---|---|---|
+| `strictval_benny` | 2026-12-04 19:16 | 83 | 34 | 25 | 0 | 0 | 9 | not recorded |
+| `strictval_r2_benny` | 2026-12-04 20:17 | 300 | 123 | 123 | 0 | 0 | 0 | not recorded |
+| `strictval_r2` | 2026-12-04 21:21 | 100 | 36 | 35 | 0 | 0 | 1 | not recorded |
+| `strictval_r2b_benny` | 2026-12-04 21:28 | 71 | 25 | 25 | 0 | 0 | 0 | not recorded |
+| `strictval_r3_benny` | 2026-12-04 22:40 | 500 | 95 | 95 | 0 | 0 | 0 | not recorded |
+| `strictval_r3` | 2026-12-04 22:44 | 200 | 35 | 35 | 0 | 0 | 0 | not recorded |
+| `strictval_r3c` | 2026-12-05 00:10 | 300 | 52 | 52 | 0 | 0 | 0 | not recorded |
+| `strictval_r3b_benny` | 2026-12-05 00:31 | 1000 | 190 | 190 | 0 | 0 | 0 | not recorded |
+| `strictval_r3_all` | 2026-12-05 00:31 | 1900 | 356 | 356 | 0 | 0 | 0 | not recorded |
+| `strictval_r4a` | 2026-12-05 04:01 | 300 | 72 | 72 | 0 | 0 | 0 | not recorded |
+| `strictval_r4b` | 2026-12-05 07:40 | 300 | 68 | 68 | 0 | 0 | 0 | not recorded |
+| `strictval_r4_benny` | 2026-12-05 11:47 | 1000 | 210 | 210 | 0 | 0 | 0 | not recorded |
+| `strictval_r4c` | 2026-12-05 12:39 | 300 | 135 | 135 | 0 | 0 | 0 | not recorded |
+| `strictval_r5_benny` | 2026-12-05 14:48 | 1000 | 471 | 471 | 0 | 0 | 0 | not recorded |
+| `strictval_r4d` | 2026-12-05 18:13 | 300 | 178 | 177 | 0 | 0 | 1 | not recorded |
+| `strictval_r6_benny` | 2026-12-05 19:25 | 1000 | 584 | 578 | 0 | 0 | 6 | not recorded |
+| `strictval_r7_benny` | 2026-12-05 23:50 | 1000 | 511 | 511 | 0 | 0 | 0 | not recorded |
+| `strictval_r5a` | 2026-12-06 01:08 | 300 | 154 | 154 | 0 | 0 | 0 | not recorded |
+| `strictval_r7b_benny` | 2026-12-06 04:02 | 1000 | 520 | 519 | 0 | 0 | 1 | not recorded |
+| `strictval_r5b` | 2026-12-06 05:37 | 300 | 157 | 156 | 0 | 0 | 1 | not recorded |
+| `strictval_r6a` | 2026-12-06 09:18 | 300 | 183 | 183 | 0 | 0 | 0 | not recorded |
+| `strictval_r8_benny` | 2026-12-06 09:23 | 1000 | 559 | 559 | 0 | 0 | 0 | not recorded |
+| `strictval_r7a` | 2026-12-06 15:38 | 300 | 175 | 175 | 0 | 0 | 0 | not recorded |
+| `strictval_r9_benny` | 2026-12-06 18:53 | 1000 | 547 | 547 | 0 | 0 | 0 | not recorded |
+| `strictval_r7b` | 2026-12-06 21:45 | 300 | 165 | 165 | 0 | 0 | 0 | not recorded |
+| `strictval_r10_benny` | 2026-12-06 22:17 | 1000 | 589 | 589 | 0 | 0 | 0 | not recorded |
+| `strictval_r8a` | 2026-12-06 23:56 | 300 | 175 | 175 | 0 | 0 | 0 | not recorded |
+| `strictval_r11_benny` | 2026-12-07 00:37 | 1000 | 607 | 607 | 0 | 0 | 0 | not recorded |
+| `strictval_r8b` | 2026-12-07 04:07 | 300 | 243 | 243 | 0 | 0 | 0 | not recorded |
+| `strictval_r9a` | 2026-12-07 14:15 | 300 | 255 | 255 | 0 | 0 | 0 | not recorded |
+| `strictval_r13_benny` | 2026-12-07 14:35 | 1000 | 813 | 813 | 0 | 0 | 0 | not recorded |
+| `strictval_big1a` | 2026-12-07 15:42 | 65 | 14 | 14 | 0 | 0 | 0 | not recorded |
+| `strictval_big1_benny` | 2026-12-07 16:49 | 115 | 22 | 20 | 0 | 0 | 2 | not recorded |
+| `strictval_big2a` | 2026-12-07 18:43 | 100 | 10 | 10 | 0 | 0 | 0 | not recorded |
+| `strictval_big2_benny` | 2026-12-07 21:18 | 300 | 53 | 53 | 0 | 0 | 0 | not recorded |
+| `strictval_big3a` | 2026-12-07 23:40 | 100 | 19 | 19 | 0 | 0 | 0 | not recorded |
+| `strictval_big4a` | 2026-12-08 09:22 | 100 | 31 | 31 | 0 | 0 | 0 | not recorded |
+| `strictval_big5_benny` | 2026-12-08 11:53 | 300 | 81 | 81 | 0 | 0 | 0 | not recorded |
+| `strictval_big6a` | 2026-12-08 14:10 | 40 | 27 | 27 | 0 | 0 | 0 | not recorded |
+| `strictval_r14_benny` | 2026-12-08 14:14 | 1000 | 947 | 947 | 0 | 0 | 0 | not recorded |
+| `strictval_big7a` | 2026-12-08 16:42 | 60 | 41 | 41 | 0 | 0 | 0 | not recorded |
+| `strictval_r10a` | 2026-12-08 17:37 | 100 | 91 | 91 | 0 | 0 | 0 | not recorded |
+| `strictval_big8_benny` | 2026-12-08 18:25 | 208 | 139 | 138 | 0 | 0 | 1 | not recorded |
+| `strictval_big9a` | 2026-12-08 20:55 | 60 | 33 | 33 | 0 | 0 | 0 | not recorded |
+| `strictval_big9_benny` | 2026-12-08 22:10 | 300 | 179 | 179 | 0 | 0 | 0 | not recorded |
+| `strictval_big10a` | 2026-12-08 23:42 | 60 | 43 | 43 | 0 | 0 | 0 | not recorded |
+| `strictval_big10_benny` | 2026-12-09 00:42 | 300 | 173 | 173 | 0 | 0 | 0 | not recorded |
+| `strictval_big10b` | 2026-12-09 05:02 | 60 | 38 | 38 | 0 | 0 | 0 | not recorded |
+| `strictval_big11a` | 2026-12-09 09:06 | 100 | 51 | 51 | 0 | 0 | 0 | not recorded |
+| `strictval_big12a` | 2026-12-09 14:47 | 100 | 73 | 73 | 0 | 0 | 0 | not recorded |
+| `strictval_r11a` | 2026-12-09 16:09 | 300 | 286 | 285 | 0 | 0 | 1 | not recorded |
+| `strictval_big13_benny` (started before the last rule fix (worker r3-065 at 90915c2)) | 2026-12-09 18:25 | 300 | 192 | 192 | 0 | 0 | 0 | not recorded |
+| `strictval_big15a_pre` | 2026-12-10 07:48 | 100 | 61 | 61 | 0 | 0 | 0 | not recorded |
+| `strictval_big14_benny` | 2026-12-10 09:28 | 200 | 136 | 136 | 0 | 0 | 0 | not recorded |
+| `strictval_big15b` (the line-select round's tables (not released)) | 2026-12-10 12:02 | 100 | 55 | 55 | 0 | 0 | 0 | not recorded |
+| `strictval_noena39` | 2026-12-10 13:33 | 39 | 38 | 35 | 3 | 0 | 0 | not recorded |
+| `strictval_big16_benny` | 2026-12-10 14:20 | 200 | 196 | 189 | 7 | 0 | 0 | not recorded |
+| `strictval_big17_benny` | 2026-12-10 18:30 | 100 | 99 | 99 | 0 | 0 | 0 | not recorded |
+| `strictval_r12_benny` | 2026-12-10 18:30 | 300 | 300 | 300 | 0 | 0 | 0 | not recorded |
+| `strictval_d2ena` (option A's tables (not released), enables kept in registers) | 2026-12-10 20:58 | 25 | 5 | 5 | 0 | 0 | 0 | not recorded |
 
 ## Every false certificate, with its cause and fix
 
