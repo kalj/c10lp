@@ -1,7 +1,68 @@
 {
  "total": 711513,
- "verified without solved codes": 253373,
- "solved, two machines agree": 7286,
- "solved, one machine (provisional)": 258367,
- "unverified": 192487
+ "verified without solved codes": 253376,
+ "solved, two machines agree": 7822,
+ "solved, one machine (provisional)": 283609,
+ "unverified": 166706,
+ "unverified, why": {
+  "never solved (too few specimens / positions)": 62933,
+  "no class key": 38606,
+  "solved, not accepted": 40656,
+  "accepted, but certify refuses it": 24511
+ },
+ "by kind": {
+  "C4 -> C4": {
+   "solved, one machine (provisional)": 11095,
+   "unverified": 16318,
+   "verified without solved codes": 30288,
+   "solved, two machines agree": 208
+  },
+  "C4 -> LOCAL_INTERCONNECT": {
+   "unverified": 18034,
+   "solved, one machine (provisional)": 82154,
+   "solved, two machines agree": 5351,
+   "verified without solved codes": 30775
+  },
+  "C4 -> R4": {
+   "unverified": 1862,
+   "solved, one machine (provisional)": 1057,
+   "verified without solved codes": 2732,
+   "solved, two machines agree": 22
+  },
+  "LE_BUFFER -> C4": {
+   "unverified": 24558,
+   "verified without solved codes": 18063,
+   "solved, one machine (provisional)": 36955,
+   "solved, two machines agree": 1250
+  },
+  "LE_BUFFER -> LOCAL_INTERCONNECT": {
+   "unverified": 13939,
+   "verified without solved codes": 13738,
+   "solved, one machine (provisional)": 10288,
+   "solved, two machines agree": 487
+  },
+  "LE_BUFFER -> R4": {
+   "unverified": 8677,
+   "verified without solved codes": 32848,
+   "solved, one machine (provisional)": 10128,
+   "solved, two machines agree": 274
+  },
+  "R4 -> C4": {
+   "unverified": 45235,
+   "solved, one machine (provisional)": 38163,
+   "verified without solved codes": 78467,
+   "solved, two machines agree": 98
+  },
+  "R4 -> LOCAL_INTERCONNECT": {
+   "unverified": 28017,
+   "solved, one machine (provisional)": 93754,
+   "verified without solved codes": 23160,
+   "solved, two machines agree": 132
+  },
+  "R4 -> R4": {
+   "verified without solved codes": 23305,
+   "unverified": 10066,
+   "solved, one machine (provisional)": 15
+  }
+ }
 }

@@ -69,15 +69,20 @@ def main() -> int:
         unver = [k for k in cert if r[k].get("unverified")]
         rc = [k for k in unver if k in rech and "RCF-mode bit" in rech[k]["core_differing"]]
         false = [k for k in cert if r[k].get("false_certificate")]
+        # issue #38: "false" only because Quartus promoted an async clear to a global, overriding the forced routing;
+        # re-checked with AUTO_GLOBAL_REGISTER_CONTROLS OFF, bit-identical: counted as re-checked, listed below
+        fixed = [k for k in false if k in rech and rech[k].get("batch") == name and "issue #38" in rech[k].get("rechecked", "")
+                 and "RCF-mode bit" in rech[k]["core_differing"]]
+        false = [k for k in false if k not in fixed]
         when = datetime.datetime.strptime(man[name], "%Y-%m-%d %H:%M")
         # the working tree each record was made on (issue #6: strictval records "dirty", the tracked files that
         # differed from the commit; older records don't have the field)
         dirty = [k for k, v in r.items() if v.get("dirty")]
         tree = ("not recorded" if not any("dirty" in v for v in r.values())
                 else f"{len(dirty)} on a dirty tree" if dirty else "clean")
-        rows.append((name, when, len(r), len(cert), len(ident), len(rc), len(unver) - len(rc), false, tree))
+        rows.append((name, when, len(r), len(cert), len(ident), len(rc) + len(fixed), len(unver) - len(rc), false, tree))
         if when > LAST_FIX and name not in OTHER_TABLES:
-            for k, n in zip(head, (1, len(r), len(cert), len(ident), len(rc), len(unver) - len(rc), len(false))):
+            for k, n in zip(head, (1, len(r), len(cert), len(ident), len(rc) + len(fixed), len(unver) - len(rc), len(false))):
                 head[k] += n
     c3 = json.load(open(os.path.join(OUT, "c3set_r73.json")))
     L = ["# Validation results", "",
@@ -87,8 +92,11 @@ def main() -> int:
          "no core bit differing but Quartus's RCF-mode bit (47, 197, 4), periphery identical.", "",
          f"**Since the last fix to the certification rules ({LAST_FIX:%Y-%m-%d %H:%M}), on the released tables:** "
          f"{head['batches']} batches, {head['designs']} fresh designs, {head['cert']} certified; {head['ident']} "
-         f"bit-identical at the first cross-check and {head['rechecked']} more on a recheck (the cross-check hadn't run: "
-         f"an over-long file name); {head['unver']} unverified; **{head['false']} false**.", "",
+         f"bit-identical at the first cross-check and {head['rechecked']} more on a recheck (10: the cross-check hadn't run, "
+         f"an over-long file name; 36 of `strictval_gen2_benny`, issue #38: Quartus had promoted each design's async "
+         f"clear to a global network, overriding the forced routing, so the first cross-check differed; re-checked on "
+         f"the same files with AUTO_GLOBAL_REGISTER_CONTROLS OFF, every branch honoured and bit-identical); "
+         f"{head['unver']} unverified; **{head['false']} false**.", "",
          "What this does and doesn't show (external review, PR #1): the designs come from one generator "
          "(`mapping/designcheck.py`) and were placed in one area (X4-X9, Y8-Y14), the same distribution the area and "
          "the flow were tuned on; with 0 false in this many, the false-certificate rate on that distribution is below "

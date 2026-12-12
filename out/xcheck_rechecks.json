@@ -98,5 +98,365 @@
   ],
   "core_differing": "only the RCF-mode bit (47, 197, 4)",
   "periphery": 0
+ },
+ "rd74009": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   39,
+   39
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74013": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   48,
+   48
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74020": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   41,
+   41
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74027": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   38,
+   38
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74030": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   26,
+   26
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74032": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   39,
+   39
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74033": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   32,
+   32
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74037": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   43,
+   43
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74047": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   47,
+   47
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74050": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   48,
+   48
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74056": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   33,
+   33
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74057": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   38,
+   38
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74087": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   28,
+   28
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74088": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   49,
+   49
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74094": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   36,
+   36
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74095": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   60,
+   60
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74100": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   38,
+   38
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74104": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   39,
+   39
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74106": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   35,
+   35
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74113": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   39,
+   39
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74114": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   36,
+   36
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74116": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   33,
+   33
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74118": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   27,
+   27
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74122": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   32,
+   32
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74136": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   20,
+   20
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74145": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   31,
+   31
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74151": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   40,
+   40
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74153": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   40,
+   40
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74161": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   54,
+   54
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74165": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   33,
+   33
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74167": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   48,
+   48
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74173": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   43,
+   43
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74177": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   30,
+   30
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74192": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   35,
+   35
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74196": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   34,
+   34
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
+ },
+ "rd74199": {
+  "batch": "strictval_gen2_benny",
+  "rechecked": "worker r3-104, 2026-12-12 (AUTO_GLOBAL_REGISTER_CONTROLS OFF, issue #38)",
+  "honoured": [
+   25,
+   25
+  ],
+  "core_differing": "only the RCF-mode bit (47, 197, 4)",
+  "periphery": 0
  }
 }
