@@ -32,10 +32,10 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   solved code accepted from two data sources: Quartus's corpus and fuzz builds), **44.7% provisional** (one data source),
   **18.9% unverified** (after benny r3-108; r3-110 merged, coverage being recomputed). 59,066 accepted keys.
 - **Goal D error bounds:** held-out builds 1 failing of 2,240,725 uses (r3-110); whole-window check on Quartus's own
-  bitstreams 0 failing of 134,277 conclusive uses on the live table (the corrected test, #27: unknown routed hops at
-  either end, or whose own cells are the unexplained ones, make a use inconclusive), every key that ever failed
-  rejected (27); 22,534 uses inconclusive and **1,240 keys inconclusive in every use** (certified without this check
-  having judged them; bounded by direct measurement instead); direct
+  bitstreams, over all 37,393 corpus builds: **0 failing of 504,178 conclusive uses** on the live table (30,076 keys
+  tested; the corrected test, #27: an unknown routed hop at either end makes a use inconclusive), every key that ever
+  failed rejected (27); 83,898 uses (14%) inconclusive and **1,494 keys inconclusive in every use** (certified without
+  this check having judged them; bounded by direct measurement instead); direct
   measurement of random samples: one-data-source tier 0 wrong of 269 (95% bound 1.4%), keys the whole-window check
   can't judge 1 doubtful of 264 (2.1%), the new position classes 0 of 264 (1.4%).
 - **Goal D validation:** 230 fresh designs with C10LP_GOALD=1: 187 certified, 186 Quartus-identical, 1 false (rd81076,
