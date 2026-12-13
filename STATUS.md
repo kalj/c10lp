@@ -1,90 +1,49 @@
 # Status
 
-Updated 2026-12-11 13:30 (after the external review, PR #1).
+Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: GitHub issues on kalj/c10lp.
 
 ## Summary
 
 **Goals** for the 10CL016 (Arduino MKR Vidor 4000):
 - **(A) Quartus-free blinky**: reached 2026-11-25.
-- **(B) Small Verilog designs → Yosys → nextpnr → our assembler → a working bitstream, without Quartus**: reached
-  2026-12-01 (Quartus is now only the optional cross-check).
-- **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction, every bit it sets
-  measured or proven, never inferred from statistics; anything else is refused. **All criteria met (2026-12-10).**
-  C1 by construction; C2 coverage: small designs 100% (300 / 300, r3-072), bigger designs 98-99% (196 / 200, 99 / 100); C3 composition set 19 / 19
-  exact; C4 0 false certificates (1,112 certified since the last rule fix, each bit-identical to Quartus's build, 46 of them on a recheck; `docs/VALIDATION.md`); C5 every certified file
-  decoded and proven equivalent; C6 5 / 5 strict-certified designs pass on the board without any Quartus comparison;
-  C7 fresh clone with Quartus unreachable byte-identical, deterministic routing, same files on both machines, regress
-  7 / 7. Scope (the user, 2026-12-09): logic, registers, clock and I/O; memory and multipliers come after goal C.
-  Released: tag goal-c (2026-12-11; tables of strict chip database 58337dbd...; clone test 5 / 5, C3 19 / 19 on the release commit).
-- **(D) One mode, the whole chip** (defined 2026-12-11 with the user): like IceStorm and Trellis, the toolchain just
-  works: one database of verified entries only, placement and routing anywhere on the die, every result certified by
-  construction with no rate or size penalty against today's unverified standard mode; standard mode removed.
-  Acceptance as Project X-Ray / Prjtrellis practice (the user, 2026-12-11): switch codes solved from the corpus per
-  position class, unambiguous and contradicted nowhere. **Current goal; just started.** Section "Goal D" below.
+- **(B) Verilog → Yosys → nextpnr → our assembler → a working bitstream, without Quartus**: reached 2026-12-01.
+- **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction; every bit it sets is
+  measured or proven; anything else is refused. **Met 2026-12-10, released as tag goal-c (2026-12-11).** Since the
+  release, fail-closed fixes only: one cell spelling in the switch model (#13), 706 edge-column driver switches no
+  longer certified (#40; strict db now fdc22f25...). The five examples are byte-identical to their silicon records
+  (cnt_en re-recorded on the board 2026-12-13 after #40).
+- **(D) One mode, the whole chip** (the current goal, defined 2026-12-11): one database of verified entries only,
+  placement and routing anywhere on the die, every result certified, no penalty against today's standard mode.
+  Switch codes solved per position class from many builds, as Project X-Ray / Prjtrellis do. Criteria D1-D6 below.
 - **Later (E onward, agreed order):** carry chains, all block-memory modes, multipliers, PLLs, global clocks; a timing
-  model; general I/O and pin constraints; the other Cyclone IV E / Cyclone 10 LP dies; usability (placer in nextpnr,
-  command line, packaging).
+  model; general I/O and pin constraints; the other Cyclone IV E / Cyclone 10 LP dies; usability.
 
-- **Works today:** `make design V=FILE TOP=MODULE` turns a Verilog file into a bitstream: LUT logic, registers with
-  enable / async / sync clear, inputs D1..D4, output D5, one ROM (`$readmemh`, up to 512 × 4) and an 8 × 8 multiply. Twelve designs run
-  on the board, among them a combination lock, a ROM and a multiply.
-- **How reliable:** strict certification (`make design ... STRICT=1`): a file is produced only if every bit is
-  baseline, a proven rule or a measured switch code, and only if it decodes completely and its decompiled netlist is
-  proven equivalent (both use the assembler's codes: self-consistency, not a test of the codes). Validation
-  (mapping/strictval.py, one generator, one measured area): since the last rule fix 830 certified fresh designs, every
-  one bit-identical to Quartus's build, 0 false; earlier rounds found false certificates, each listed with its cause and
-  fix in `docs/VALIDATION.md` (generated from the committed result files). Small designs 100%, bigger 98-99% certified.
-  The soft grade (statistical, standard mode) remains for everything else.
-- **No Quartus needed:** `make baseline` generates the empty design (rules + a defaults table, byte-identical to
-  Quartus's); `make design ... NOCHECK=1` runs with no Quartus at all.
-- **Focus (user 2026-12-01): goal C**, full reliability instead of best effort. More features (RAM, multiplier
-  shapes, pins) wait until then. Criteria and milestones below.
-- **Later, for bigger designs** (user 2026-12-04: after goal C): carry chains in the flow (arithmetic mode is mapped
-  and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
-  the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
+**Where things stand**
+- **Works today:** `make design V=FILE TOP=MODULE`: LUT logic, registers with enable / async / sync clear, inputs
+  D1..D4, output D5, one ROM and an 8 × 8 multiply. Twelve designs run on the board.
+- **Goal C validation** (`docs/VALIDATION.md`, generated from the committed results): since the last rule fix **1,446
+  certified fresh designs, every one bit-identical to Quartus's build, 0 false**: three generators (the original one;
+  a broader one with multi-level logic, async / sync clears, enables, fan-out and many observed registers, #3; an
+  enable-line batch, #4), in 25+ regions of the measured neighbourhood X4-X9 / Y8-Y14. Outside it nothing certifies in
+  goal C (no certifiable pin path to D5 from there). The record has exercised 6,586 of the 199,283 strict switches (#5).
+- **Goal D coverage** (chip-wide LAB routing switches, C10LP_GOALD=1): **36.4% with two tests** (measured / rules, or a
+  solved code accepted from two data sources: Quartus's corpus and fuzz builds), **44.7% provisional** (one data source),
+  **18.9% unverified** (after benny r3-108; r3-110 merged, coverage being recomputed). 59,066 accepted keys.
+- **Goal D error bounds:** held-out builds 1 failing of 2,240,725 uses (r3-110); whole-window check on Quartus's own
+  bitstreams 0 failing of 134,277 conclusive uses on the live table, every key that ever failed rejected (27); direct
+  measurement of random samples: one-data-source tier 0 wrong of 269 (95% bound 1.4%), keys the whole-window check
+  can't judge 1 doubtful of 264 (2.1%), the new position classes 0 of 264 (1.4%).
+- **Goal D validation:** 230 fresh designs with C10LP_GOALD=1: 187 certified, 186 Quartus-identical, 1 false (rd81076,
+  a goal-C edge rule, #40, fixed). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
+  neighbourhood (goal C: 1).
 - **Waiting for you:** nothing.
-- **Running now:** goal D. The corpus index counted each frame's CRC bytes as configuration (fixed 2026-12-11):
-  most "missing cell" failures were checksum bits (120 of the worker's 134 failing keys). After the fix: residual on
-  the evaluation half 1 of 1,100 accepted keys here (0.013% per use) and 1 of 36,228 on the worker (1 failing use of
-  371,147). Merged (coordinator + the worker's campaign A, 52,300 fuzz builds after r3-108, with keys for wires starting
-  outside LABs): 57,727 keys (800 from both data sources); chip-wide **36.4% verified with two tests, 44.7% more
-  provisional**, 18.9% unverified (C10LP_GOALD=1; 2026-12-13; two tests = measured / rules, or a solved code accepted
-  from two data sources: Quartus's corpus and fuzz builds). r3-108's evaluation half: 0 failing of 1,873,252 uses. An
-  independent campaign B (8,000 builds) agrees on 27,752 of 27,754 shared keys: reported as "replicated", not as a
-  second test (the user's decision, 2026-12-12). Whole-window check on Quartus's own builds (mapping/wwcheck.py, 10,000 corpus
-  builds): on the r3-100 merge 46 failing uses of 128,387 conclusive (0.036%); every failing key stays rejected (26 so
-  far), and on the r3-108 merge 1 failing of 135,027 (0.001%); **22,653 uses (14%) are inconclusive** (an unknown routed hop nearby, mostly next to I/O paths and long
-  wires), so that rate holds for known surroundings only. The keys the check could never judge (1,240, inconclusive in
-  every use) are **bounded by direct measurement** instead: a random 300 forced through their switch (benny r3-106),
-  264 measured, 263 confirmed, 1 with a possible extra cell (now rejected): **error rate below 2.1% (95% upper bound)**
-  (issue #27). A random sample of the one-machine tier measured directly (300 keys,
-  forced routes with control builds; mapping/tiersample.py, benny r3-098): 267 confirmed, 2 with extra cells that
-  belong to the target line's use (set in every corpus build driving it), 0 wrong of 269 measured: **error rate below
-  1.4% (95% upper bound)** for the keys the fuzz planner reaches (31 of 300 couldn't be measured). **Goal C note:** one released table, out/measured_iopath.json (long-wire hops of the pin paths), was made by
-  the same reader as the corpus index; all 76 strict codes in it were re-checked without CRC bytes (issue #26): 75
-  confirmed (sharing-robust corpus re-check, direct measurement with forced routes, or a Quartus-identical build), the
-  R24 one corrected from direct measurement; the examples stay byte-identical to the silicon-passed record. How every
-  released pin-path code is supported apart from correlation: out/iopath_support.json (issue #8). **Goal-C class codes checked on Quartus's builds
-  (issue #7, 2026-12-12):** the class acceptance wrote off supersets, so a code missing a cell couldn't fail it. The
-  whole-window check (mapping/wwcheck.py --goalc; 10,000 corpus builds, none used to make these codes) can: of 6,445
-  class / driver codes, 2,786 had conclusive uses (19,028): **0 failed**, neither a missing nor an extra cell. (A first
-  run reported one driver code contradicted; that was the check reading a cell the empty design already sets as
-  unset; the code measured directly at that position, 16 / 16, is right.) 3,659 codes had no conclusive use there:
-  for those the three-position acceptance stands as it was. **Validation broadened (2026-12-12):** a
-  broader generator (issue #3: multi-level logic, async / sync clears, enables, fan-out, Q the parity of up to 8
-  registers; benny r3-103) and an enable-line batch (issue #4: 99 / 99 identical, 76 with the enable slot in use). The
-  broader batch first showed 36 "false certificates", all async clears: Quartus had promoted each clear to a global
-  network, overriding the routing the cross-check forces; with that promotion off (flow/ycheck.py, issue #38) all 36
-  are bit-identical on the same files, as are the examples; a fresh batch under the corrected check (r3-105): 175 /
-  175 identical, 64 with async clears (#38 closed). The record so far exercised 5,823 of 199,989 strict switches (out/validated_switches.json, issue #5); outside
-  the X4-X9 / Y8-Y14 neighbourhood nothing certifies yet (no certifiable pin path to D5 from there). **Open review
-  issues** (GitHub, kalj/c10lp): #5 (validation spread),  #11 closed (the user: the
-  corrected placer delta stays opt-in, revisited with D-R3); #24 closed (2 fits per build, 13% faster).
-- **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
-  (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
-  abrupt resets under load on 2026-12-02/03 (power transients likely; the PSU is an old Corsair RM1000); with ECO mode
-  105 W and a new BIOS, none for about two days, then two more on 2026-12-05 (~02:14 and ~06:23, 16 min after the user resumed it), both at light load; resumed, and a new PSU is on order (user, 2026-12-05). **New PSU installed 2026-12-07** (resumed at 75%). It restarts its session itself after a reset and stops after two
-  within 2 h.
+- **Running now:** #27 (Kepler: the whole-window failures cluster on C4 I20-I23; mostly unknown neighbours at the source
+  end charged to the key, test corrected; exact numbers and the check over all 40,055 corpus builds running); #5
+  (a validation database that steers the router onto unexercised switches); benny r3-113 (campaign A to 72,300 builds,
+  targeting the new position classes, with the leaner solver).
+- **Open issues:** #5 (validation spread), #27 (whole-window check), #39 (rest of the build-cache move).
+- **Second machine (benny):** a Claude Code worker on a Ryzen 9 7950X through the private queue kalj/c10lp-queue
+  (`docs/WORKER.md`), at up to 90%; no resets since the new PSU (2026-12-07).
 
 ## Goal D: one mode, the whole chip
 
@@ -93,16 +52,22 @@ Done when all of these hold with frozen tables:
 | # | Criterion | Today |
 |---|---|---|
 | D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
-| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the standard database's LAB routing switches that are not refuted, chip-wide. Refuted (the user's rule, 2026-12-11): Quartus refused the switch in two or more probes forcing it in different designs, each probe with a comparable forced hop Quartus accepted in the same build; the switch appears in no Quartus corpus build and no fuzz build (probes only after the back-annotation fix 0904d88); listed with its probes in a committed file, its size stated here. Untested switches stay in the denominator. Refuted so far: none (the file doesn't exist yet) | under the reworked acceptance rule (selection / evaluation halves, >= 3 held-out uses at >= 2 positions, two machines' codes agreeing): verified chip-wide **36.4% with two tests** (35.6% measured / rules, 0.8% solved codes accepted from both data sources: Quartus corpus and fuzz) plus **44.7% provisional** (solved, one data source); 18.9% unverified (2026-12-13, after benny r3-108). Error of accepted keys on the worker's untouched evaluation half: 2 of 45,500 keys, 2 failing uses of 734,942 (after the frame-CRC fix of 2026-12-11; before it, 0.113% per use, nearly all checksum bits read as cells). |
-| D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | strict mode limited to the area, up to ~37 registers |
-| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | goal C: 0 in 1,363 since the last rule fix, near the measured area (`docs/VALIDATION.md`). Goal D (C10LP_GOALD=1, 2026-12-13): 230 fresh designs in three batches, 187 certified, 186 Quartus-identical, **1 false** (rd81076: a goal-C edge rule, issue #40, fixed); certified in 50+ regions, 253 boxes outside the measured neighbourhood now reachable (goal C: 1); 1,463 solved-code uses confirmed bit for bit |
+| D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the standard database's LAB routing switches that are not refuted, chip-wide. Refuted (the user's rule, 2026-12-11): Quartus refused the switch in two or more probes forcing it in different designs, each probe with a comparable forced hop Quartus accepted in the same build; the switch appears in no Quartus corpus build and no fuzz build (probes only after the back-annotation fix 0904d88); listed with its probes in a committed file, its size stated here. Untested switches stay in the denominator. Refuted so far: none (the file doesn't exist yet) | under the acceptance rule (selection / evaluation halves, >= 3 held-out uses at >= 2 positions, two data sources' codes agreeing): verified chip-wide **36.4% with two tests** (35.6% measured / rules, 0.8% solved codes accepted from both data sources: Quartus corpus and fuzz) plus **44.7% provisional** (solved, one data source); 18.9% unverified (2026-12-13, after benny r3-108). Error on the worker's untouched evaluation half: 1 failing use of 2,240,725 (r3-110). |
+| D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | goal C: the measured area, up to ~37 registers; goal D (broader generator): 97% certified in its top regions, 83% spread over 45 regions |
+| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | goal C: 0 in 1,363 since the last rule fix, near the measured area (`docs/VALIDATION.md`). Goal D (C10LP_GOALD=1, 2026-12-13): 230 fresh designs, 187 certified, 186 Quartus-identical, **1 false** (rd81076: a goal-C edge rule, issue #40, fixed); certified in 50+ regions, 253 boxes outside the measured neighbourhood now reachable (goal C: 1); 1,463 solved-code uses confirmed bit for bit |
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |
 | D6 | **Reproducible:** fresh-clone test and regress, as C7 | met for goal C |
 
-Milestones: **D-R1** a chip-wide corpus solver per position class (Project X-Ray's segmatch over the ~28,000 corpus
-builds); **D-R2** direct measurement (RCF oracle) for the switches the corpus never uses; **D-R3** chip-wide
-placement (connectivity table and placer for the whole die, faster); **D-R4** one mode (standard mode removed,
-README); **D-R5** validation (D3, D4), board (D5), clone test and release.
+Milestones and where they stand (2026-12-13):
+- **D-R1** chip-wide solver per position class: **working**: the Quartus corpus (39,960 builds) and benny's fuzz
+  campaign (62,300 builds, 72,300 next), selection / evaluation halves, whole-window check, own classes for wires
+  starting outside LABs, next to the grid's hole and at the spine columns; 59,066 accepted keys.
+- **D-R2** direct measurement for what the corpus can't settle: random-sample bounds per tier (above); targeted fuzz
+  for unsolved classes continues with each campaign.
+- **D-R3** chip-wide placement: the connectivity table builds for the whole die in 11 minutes (`labconn.py --radius 4`);
+  the strict placer's cost bug (#11) stays opt-in until the placer is reworked here.
+- **D-R4** one mode (standard mode removed, README): not started.
+- **D-R5** validation (D3, D4), board (D5), clone test and release: goal-D batches started (230 designs).
 
 ## Milestones
 
