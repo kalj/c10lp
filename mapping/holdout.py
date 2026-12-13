@@ -51,7 +51,7 @@ def main() -> int:
         f = k.split("|")
         if len(cs) <= 4:                                 # (classsolve refuses larger codes; older tables may hold them)
             fam[(f[4], f[5], f[6])] |= cs
-    held = [b for b, n in enumerate(ix["names"]) if CS.held_out(n)][:maxb]
+    held = [b for b, n in enumerate(ix["names"]) if CS.held_out(n) and CS.from_source(n)][:maxb]
     # two halves (review: the held-out set selects the keys, so it can't also give their error rate): keys are accepted
     # on the selection half; the evaluation half, untouched by any choice, counts the accepted keys' failures
     import zlib

@@ -28,7 +28,9 @@ builds (Project X-Ray / Prjtrellis practice, docs/DECISIONS.md 2026-12-11) and u
    `mapping/tiersample.py --from` can sample for direct measurement; a tier sample's result is also a
    `--reject` input of the merge (keys measured wrong or doubtful stay out: `out/tiersample106.json`).
 6. **Tiers and coverage:** `mapping/coverage.py` prints the chip-wide figures in STATUS. "Two tests" = measured /
-   rules, or a solved code accepted by two machines (independent sources: the Quartus corpus and fuzz builds).
+   rules, or a solved code accepted from two data sources: Quartus's own corpus (the coordinator solves with
+   `C10LP_SOLVE_SOURCE=corpus`, no fuzz builds) and fuzz builds (the worker). The data source counts, not the machine
+   (the user's decision, 2026-12-13); `mergesolved.py` records `sources` beside `accepted_by`.
    Agreement between two fuzz campaigns is reported as "replicated", not as a second test (the user's decision,
    2026-12-12). The one-machine tier's error rate is bounded by a directly measured random sample
    (`mapping/tiersample.py`: forced routes, control builds through the same source).

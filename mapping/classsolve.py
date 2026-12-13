@@ -123,7 +123,7 @@ def _load():
     for b, vs in enumerate(ix["intos"]):
         for v in vs:
             into[v].add(b)
-    held = {b for b, n in enumerate(ix["names"]) if held_out(n)}
+    held = {b for b, n in enumerate(ix["names"]) if held_out(n) or not from_source(n)}   # (and other sources: out)
     for b, hs in enumerate(ix["hops"]):
         if b in held:                                    # held-out builds: never specimens (mapping/holdout.py)
             continue
@@ -133,6 +133,13 @@ def _load():
             if k:
                 keyed[k].append((b, v))
     return dict(ix=ix, anc=anc, every=every, into=into, keyed=keyed, m=S.Model(), held=held)
+
+
+def from_source(name: str) -> bool:
+    """C10LP_SOLVE_SOURCE=corpus: only Quartus's own corpus builds (not fuzz builds, "__fz" in the name) are specimens,
+    background or evaluation builds, so a code two machines accept rests on two data sources (the coordinator's
+    Quartus corpus, the worker's fuzz builds), not just two machines (the user's decision, 2026-12-13)."""
+    return not (os.environ.get("C10LP_SOLVE_SOURCE") == "corpus" and "__fz" in name)
 
 
 def held_out(name: str) -> bool:

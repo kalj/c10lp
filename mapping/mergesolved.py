@@ -3,8 +3,10 @@
 """Merge the machines' accepted solved tables (mapping/holdout.py on each) into out/measured_classsolve_accepted.json.
 
 A key enters if any machine accepted it, unless two machines accepted different codes (then neither); each entry
-records `accepted_by`.  Keys accepted by two machines have had two independent tests (different specimen sets); keys
-accepted by one are provisional (external review, PR #1).
+records `accepted_by` and `sources`, the data sources behind those tables (SOURCE: the coordinator solves from
+Quartus's own corpus only, C10LP_SOLVE_SOURCE=corpus; the worker from its fuzz builds).  A key accepted from two data
+sources has had two independent tests (different kinds of specimens; the user's decision, 2026-12-13: the source counts,
+not the machine); a key from one source is provisional.
   mergesolved.py NAME=FILE [NAME=FILE ...]      e.g. coordinator=out/classsolve_accepted_coordinator.json
 """
 import collections
@@ -14,6 +16,10 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+
+
+# the data source behind each machine's table (the coordinator: C10LP_SOLVE_SOURCE=corpus)
+SOURCE = {"coordinator": "Quartus corpus", "worker": "fuzz", "worker_b": "fuzz"}
 
 def main() -> int:
     tabs, reject, solved = {}, {}, {}
@@ -50,6 +56,7 @@ def main() -> int:
             continue
         e = dict(next(iter(by.values())))
         e["accepted_by"] = sorted(by)
+        e["sources"] = sorted({SOURCE.get(n_, n_) for n_ in by})
         e["heldout_uses_by"] = {n: by[n].get("heldout_uses") for n in sorted(by)}
         merged[k] = e
     # no two inputs of one mux (same v kind / index / class) may have the same code: one of them is wrong, and until it
@@ -88,8 +95,8 @@ def main() -> int:
                "another machine solved a different code (held out, issue #32)": solve_conflict},
               open(os.path.join(HERE, "out", "mergesolved_conflicts.json"), "w"), indent=0)
     json.dump(merged, open(os.path.join(HERE, "out", "measured_classsolve_accepted.json"), "w"), separators=(",", ":"))
-    two = sum(1 for e in merged.values() if len(e["accepted_by"]) >= 2)
-    print(f"merged {len(merged)} keys: {two} accepted by two or more machines, {len(merged) - two} by one (provisional); "
+    two = sum(1 for e in merged.values() if len(e["sources"]) >= 2)
+    print(f"merged {len(merged)} keys: {two} accepted from two data sources (Quartus corpus + fuzz), {len(merged) - two} from one (provisional); "
           f"{dropped} dropped (the machines' codes differ), {rejected} rejected (failed the whole-window check or an evaluation half), "
           f"{len(same)} out (equal codes into one mux), {len(solve_conflict)} held out (another machine solved a different code), "
           f"{len(subset)} subset pairs reported (out/mergesolved_conflicts.json)")

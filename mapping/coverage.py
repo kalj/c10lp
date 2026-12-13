@@ -5,7 +5,7 @@
 Walks every LAB's routing switches (the strict walk of strictgap: nextpnr's tile_pips per LAB) and asks certify's
 Strict.status for each, with C10LP_GOALD=1 so solved class codes count (out/measured_classsolve_accepted.json):
   - verified without solved codes: measured / rules (goal C's tables);
-  - solved, two machines agree: a solved code accepted by two or more machines (mergesolved.py's accepted_by);
+  - solved, two data sources agree: accepted from Quartus's corpus and from fuzz builds (mergesolved.py's sources);
   - solved, one machine (provisional);
   - unverified: certify refuses it.
 "Two tests" = the first two.  Prints counts and percentages; writes out/coverage.json.
@@ -58,7 +58,7 @@ def main() -> int:
             elif st.startswith("solved for its class"):
                 k = CS.key_of(u, v, SG.st.anc, MA)
                 e = acc.get("|".join(map(str, k))) if k else None
-                g = ("solved, two machines agree" if e and len(e.get("accepted_by", [])) >= 2
+                g = ("solved, two data sources agree" if e and len(e.get("sources", [])) >= 2
                      else "solved, one machine (provisional)")
                 c[g] += 1
                 kinds[kd][g] += 1
@@ -67,7 +67,7 @@ def main() -> int:
                 kinds[kd]["verified without solved codes"] += 1
         SG.m.clear_cache()                               # the per-tile cache grows without bound otherwise
     tot = sum(c.values())
-    groups = ("verified without solved codes", "solved, two machines agree", "solved, one machine (provisional)", "unverified")
+    groups = ("verified without solved codes", "solved, two data sources agree", "solved, one machine (provisional)", "unverified")
     for g in groups:
         print(f"{g}: {c[g]} ({100 * c[g] / tot:.2f}%)")
     two = c[groups[0]] + c[groups[1]]

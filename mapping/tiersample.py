@@ -59,7 +59,7 @@ def main() -> int:
     opt = lambda k, d: int(a[a.index(k) + 1]) if k in a else d
     nkeys, nb, nets, seed, workers = opt("--keys", 300), opt("--builds", 4), opt("--nets", 20), opt("--seed", 5150), opt("--workers", 8)
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
-    prov = sorted(k for k, e in acc.items() if len(e.get("accepted_by", [])) == 1)
+    prov = sorted(k for k, e in acc.items() if len(e.get("sources", e.get("accepted_by", []))) == 1)   # one data source
     if "--from" in a:
         # issue #27: the population from a file instead (a JSON list of keys, or a wwcheck report's "keys inconclusive
         # only"), accepted keys of either tier
