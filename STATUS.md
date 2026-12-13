@@ -36,21 +36,22 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   **17.6% unverified** (after benny r3-113; 59,911 accepted keys). Slightly down from r3-110 (36.4 / 46.2 / 17.4): #40's
   edge guard removed ~2,500 goal-C switches and refuses solved codes onto wire indices the edges don't drive.
 - **Goal D error bounds:** held-out builds 1 failing of 2,240,725 uses (r3-110); whole-window check on Quartus's own
-  bitstreams, over all 37,393 corpus builds: **0 failing of 504,178 conclusive uses** on the live table (30,076 keys
-  tested; the corrected test, #27: an unknown routed hop at either end makes a use inconclusive), every key that ever
-  failed rejected (27); 83,898 uses (14%) inconclusive and **1,494 keys inconclusive in every use** (certified without
-  this check having judged them; bounded by direct measurement instead); direct
+  bitstreams, over all 37,393 corpus builds: **0 failing of 508,991 conclusive uses** on the r3-113 table (30,344 keys
+  tested, 2026-12-13; the corrected test, #27: an unknown routed hop at either end makes a use inconclusive), every key
+  that ever failed rejected (27); 84,008 uses (14%) inconclusive and **1,487 keys inconclusive in every use**
+  (certified without this check having judged them; bounded by direct measurement instead); direct
   measurement of random samples: one-data-source tier 0 wrong of 269 (95% bound 1.4%), keys the whole-window check
   can't judge 1 doubtful of 264 (2.1%), the new position classes 0 of 264 (1.4%).
-- **Goal D validation:** 230 fresh designs with C10LP_GOALD=1: 187 certified, 186 Quartus-identical, 1 false (rd81076,
-  a goal-C edge rule, #40, fixed). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
+- **Goal D validation (D4):** 415 fresh designs with C10LP_GOALD=1 (batch 3 still running): 351 certified, 350
+  Quartus-identical, 1 false (rd81076, a goal-C edge rule, #40, fixed); 1 refused by the flow's own check after its
+  certificate (#43). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
   neighbourhood (goal C: 1).
 - **Waiting for you:** nothing.
-- **Running now:** #27 (Kepler: the whole-window failures cluster on C4 I20-I23; mostly unknown neighbours at the source
-  end charged to the key, test corrected; exact numbers and the check over all 40,055 corpus builds running); #5
-  (a validation database that steers the router onto unexercised switches); benny r3-113 (campaign A to 72,300 builds,
-  targeting the new position classes, with the leaner solver).
-- **Open issues:** #5 (validation spread), #27 (whole-window check), #39 (rest of the build-cache move).
+- **Running now:** goal-D spread batch 3 (100 designs); then the no-region-box experiment (plan step 2, 30 designs
+  placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
+  skipped).
+- **Open issues:** #5 (validation spread), #41 (two M9K / DSP tables don't reproduce from their generators), #42
+  (`lutpos.check` crash), #43 (refusals over the empty design's D5 driver LAB).
 - **Second machine (benny):** a Claude Code worker on a Ryzen 9 7950X through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`), at up to 90%; no resets since the new PSU (2026-12-07).
 
