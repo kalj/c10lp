@@ -120,8 +120,9 @@ def main() -> int:
                     bad += 1
     print(f"{len(data)} builds; held out output selects: right {ok}, wrong {bad}, unknown {unk}")
     model = learn(set(resid))
+    # keys sorted: the model's order came from iterating a set of tuples, which varied run to run (issue #41)
     json.dump({"|".join(map(str, k)): [list(c) for c in v] for k, v in model.items()}, open("out/dsp_drv.json", "w"),
-              indent=0)
+              indent=0, sort_keys=True)
     print(f"{len(model)} keys -> out/dsp_drv.json")
     return 0
 
