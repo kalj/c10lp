@@ -9,9 +9,10 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
 - **(B) Verilog → Yosys → nextpnr → our assembler → a working bitstream, without Quartus**: reached 2026-12-01.
 - **(C) Full reliability without Quartus**: a file the flow certifies is correct by construction; every bit it sets is
   measured or proven; anything else is refused. **Met 2026-12-10, released as tag goal-c (2026-12-11).** Since the
-  release, fail-closed fixes only: one cell spelling in the switch model (#13), 706 edge-column driver switches no
-  longer certified (#40; strict db now fdc22f25...). The five examples are byte-identical to their silicon records
-  (cnt_en re-recorded on the board 2026-12-13 after #40).
+  release, fail-closed fixes only: one cell spelling in the switch model (#13), and 3,235 switches at the die's edges
+  no longer certified (#40: rules and class codes offered wire indices the edge columns / rows don't drive; strict db
+  now c53c7854..., 196,754 switches). The five examples re-routed and were re-recorded on the board 2026-12-13: all
+  pass, and each file is bit-identical to Quartus's build with our routing forced.
 - **(D) One mode, the whole chip** (the current goal, defined 2026-12-11): one database of verified entries only,
   placement and routing anywhere on the die, every result certified, no penalty against today's standard mode.
   Switch codes solved per position class from many builds, as Project X-Ray / Prjtrellis do. Criteria D1-D6 below.
