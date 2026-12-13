@@ -42,7 +42,7 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
 - **Later, for bigger designs** (user 2026-12-04: after goal C): carry chains in the flow (arithmetic mode is mapped
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
-- **Waiting for you:** nothing.
+- **Waiting for you:** a board run of the re-routed strict cnt_en (96648aa0...; issue #40's fix removed 706 edge switches and the router took another route: certified, Quartus-identical, timing positive), to re-record the example.
 - **Running now:** goal D. The corpus index counted each frame's CRC bytes as configuration (fixed 2026-12-11):
   most "missing cell" failures were checksum bits (120 of the worker's 134 failing keys). After the fix: residual on
   the evaluation half 1 of 1,100 accepted keys here (0.013% per use) and 1 of 36,228 on the worker (1 failing use of
@@ -77,7 +77,7 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   are bit-identical on the same files, as are the examples; a fresh batch under the corrected check (r3-105): 175 /
   175 identical, 64 with async clears (#38 closed). The record so far exercised 5,823 of 199,989 strict switches (out/validated_switches.json, issue #5); outside
   the X4-X9 / Y8-Y14 neighbourhood nothing certifies yet (no certifiable pin path to D5 from there). **Open review
-  issues** (GitHub, kalj/c10lp): #5 (validation spread: a batch over the ranked regions running), #11 closed (the user: the
+  issues** (GitHub, kalj/c10lp): #5 (validation spread), #40 (edge driver rule: fixed, cnt_en awaits a board run), #11 closed (the user: the
   corrected placer delta stays opt-in, revisited with D-R3); #24 closed (2 fits per build, 13% faster).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
@@ -94,7 +94,7 @@ Done when all of these hold with frozen tables:
 | D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
 | D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the standard database's LAB routing switches that are not refuted, chip-wide. Refuted (the user's rule, 2026-12-11): Quartus refused the switch in two or more probes forcing it in different designs, each probe with a comparable forced hop Quartus accepted in the same build; the switch appears in no Quartus corpus build and no fuzz build (probes only after the back-annotation fix 0904d88); listed with its probes in a committed file, its size stated here. Untested switches stay in the denominator. Refuted so far: none (the file doesn't exist yet) | under the reworked acceptance rule (selection / evaluation halves, >= 3 held-out uses at >= 2 positions, two machines' codes agreeing): verified chip-wide **36.7% with two tests** (35.6% measured / rules, 1.1% solved codes both machines accepted) plus **41.7% provisional** (solved, one machine); 21.6% unverified (2026-12-12, after benny r3-102). Error of accepted keys on the worker's untouched evaluation half: 2 of 45,500 keys, 2 failing uses of 734,942 (after the frame-CRC fix of 2026-12-11; before it, 0.113% per use, nearly all checksum bits read as cells). |
 | D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | strict mode limited to the area, up to ~37 registers |
-| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | goal C: 0 in 1,363 since the last rule fix, near the measured area (`docs/VALIDATION.md`); goal D's first batch (C10LP_GOALD=1, X14-X17, where goal C certifies nothing): 7 of 30 certified, 7 / 7 identical, 0 false (2026-12-13) |
+| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | goal C: 0 in 1,363 since the last rule fix, near the measured area (`docs/VALIDATION.md`). Goal D (C10LP_GOALD=1, 2026-12-13): 230 fresh designs in three batches, 187 certified, 186 Quartus-identical, **1 false** (rd81076: a goal-C edge rule, issue #40, fixed); certified in 50+ regions, 253 boxes outside the measured neighbourhood now reachable (goal C: 1); 1,463 solved-code uses confirmed bit for bit |
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |
 | D6 | **Reproducible:** fresh-clone test and regress, as C7 | met for goal C |
 
