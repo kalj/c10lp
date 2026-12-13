@@ -328,6 +328,7 @@ class Strict:
             if mw and int(mw[3]) not in self.lewire.get(f"{mw[1]}|{int(mw[2])}", ()):
                 return "not: no LE drives this wire index at this column in the corpus (edge numbering)"
         guarded = False                                  # an r4r4 hop the rule doesn't cover: no class code either
+        sp_col = False                                   # ... at the spine columns: only a solved code of its own class
         if t0 == "r4r4" and self._r4r4_contradicted(u, v):
             # an r4r4 key with any Quartus correction anywhere (hopfix.json: cells or a refusal) is no proven rule
             # (I11 -> I10 / I9, +4: 7 corrections each, all with a second cell the rule lacks; the rule was still
@@ -336,8 +337,9 @@ class Strict:
         elif t0 == "r4r4" and re.match(r"R4_X(11|12|13|14|28|29|30|31)_Y", v):
             # the R4 -> R4 rule isn't proven where the target starts at the clock spine or the column on either side
             # (X11-X14, X28-X31): rd5591 (2026-12-04): R4_X8_Y9_I11 -> R4_X12_Y9_I10 lacked one of Quartus's cells;
-            # rd17007 (2026-12-06): R4_X27_Y18_I11 -> R4_X31_Y18_I10 lacked (1631, 232, 3), in X30's frames
-            guarded = True
+            # rd17007 (2026-12-06): R4_X27_Y18_I11 -> R4_X31_Y18_I10 lacked (1631, 232, 3), in X30's frames.  A goal-D
+            # solved code of the "+sp" class (learnt at these columns only) still applies (2026-12-13)
+            sp_col = True
         elif t0 in RULES:
             return "rule"
         if not cells:
@@ -356,9 +358,9 @@ class Strict:
         # the hole in the LAB grid (X1-X9, Y15-Y19) isn't a position class: a wire reaching into or along it has its
         # own structure there (2026-12-04: a class-accepted R4 -> C4 turn onto C4_X6_Y19 was refused by Quartus in
         # six validation designs), so class codes don't apply to hops with an end within a row of it
-        if any(p_ and 1 <= p_[1] <= 9 and 14 <= p_[2] <= 20 for p_ in (pu, pv)):
-            return "not: next to the LAB grid's hole (class codes don't apply)"
-        key, lab, table = self.class_key(u, v, pu, pv)
+        # (goal D: a solved code of the "+hole" class, learnt next to the hole only, still applies below; 2026-12-13)
+        hole = any(p_ and 1 <= p_[1] <= 9 and 14 <= p_[2] <= 20 for p_ in (pu, pv))
+        key, lab, table = (None, None, None) if hole or sp_col else self.class_key(u, v, pu, pv)
         if key and key in table and lab in self.anc:
             ok = self.rel(cells, lab) == sorted(table[key]["code"])
             return "measured for its class" if ok else "not: cells differ from the class measurement"
@@ -385,6 +387,8 @@ class Strict:
                 if model and sorted(map(tuple, model)) == sorted(map(tuple, cells)) and rel == sorted(map(list, e["code"])):
                     return "solved for its class (corpus, equal to the model)"
                 return "not: the class solution differs from these cells"
+        if hole:
+            return "not: next to the LAB grid's hole (class codes don't apply)"
         return "not measured"
 
 

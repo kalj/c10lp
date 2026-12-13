@@ -201,7 +201,14 @@ def key_of(u, v, anc, MA):
     # row class, never merged with a LAB column's (goal D: 38,606 switches had no key, 2026-12-12)
     cls = (MA.pclass(pv[1], pv[2]) if lab
            else f"N{pv[1]}" + (f"Y{pv[2]}" if pv[2] in MA.SPECIAL_Y else f"y{pv[2] % 4}"))
-    return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3], cls + ("+spine" if cross else ""))
+    # positions with their own structure get their own classes (the user's OK, 2026-12-13): a switch with an end next to
+    # the LAB grid's hole (X1-X9, Y14-Y20: goal C's hole rule keeps class codes out there) is "+hole"; an R4 -> R4 into an
+    # R4 starting at the clock-spine columns (X11-X14, X28-X31: the r4r4 rule's guard) is "+sp".  A code solved for
+    # such a class comes from those positions only
+    hole = any(1 <= p_[1] <= 9 and 14 <= p_[2] <= 20 for p_ in (pu, pv))
+    sp = pu[0] == pv[0] == "R4" and pv[1] in (11, 12, 13, 14, 28, 29, 30, 31)
+    return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3],
+            cls + ("+spine" if cross else "") + ("+hole" if hole else "") + ("+sp" if sp else ""))
 
 
 def model_window(k, v):
