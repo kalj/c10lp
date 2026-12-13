@@ -42,7 +42,7 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
 - **Later, for bigger designs** (user 2026-12-04: after goal C): carry chains in the flow (arithmetic mode is mapped
   and works on silicon, but adders and counters are plain LUTs today), wider placement regions (now a few LABs near
   the pins), then RAM, more multiplier shapes, PLL / more clocks and more I/O. Today's ceiling: a few dozen LEs.
-- **Waiting for you:** a board run of the re-routed strict cnt_en (96648aa0...; issue #40's fix removed 706 edge switches and the router took another route: certified, Quartus-identical, timing positive), to re-record the example.
+- **Waiting for you:** nothing.
 - **Running now:** goal D. The corpus index counted each frame's CRC bytes as configuration (fixed 2026-12-11):
   most "missing cell" failures were checksum bits (120 of the worker's 134 failing keys). After the fix: residual on
   the evaluation half 1 of 1,100 accepted keys here (0.013% per use) and 1 of 36,228 on the worker (1 failing use of
@@ -77,7 +77,7 @@ Updated 2026-12-11 13:30 (after the external review, PR #1).
   are bit-identical on the same files, as are the examples; a fresh batch under the corrected check (r3-105): 175 /
   175 identical, 64 with async clears (#38 closed). The record so far exercised 5,823 of 199,989 strict switches (out/validated_switches.json, issue #5); outside
   the X4-X9 / Y8-Y14 neighbourhood nothing certifies yet (no certifiable pin path to D5 from there). **Open review
-  issues** (GitHub, kalj/c10lp): #5 (validation spread), #40 (edge driver rule: fixed, cnt_en awaits a board run), #11 closed (the user: the
+  issues** (GitHub, kalj/c10lp): #5 (validation spread),  #11 closed (the user: the
   corrected placer delta stays opt-in, revisited with D-R3); #24 closed (2 fits per build, 13% faster).
 - **Second machine:** a Claude Code worker session on a Ryzen 9 7950X, through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`); this weekend at 80% (16 parallel fits). Four
