@@ -430,12 +430,43 @@ def strict(top: str, m: S.Model | None = None) -> dict:
     return {"certified": not missing, "counts": out, "missing": missing}
 
 
+CLEAR_FANOUT_WARN = 2      # registers on one async clear (issue #38: Quartus promoted such a clear to a global network
+                           # in 36 of 39 designs with 2-4, in none of 9 with 1; docs/DECISIONS.md 2026-12-13)
+
+
+def clear_warnings(top: str, path: str | None = None) -> list:
+    """Async clears that reach several registers over ordinary routing (issue #38, the user's decision: warn, don't
+    refuse).  Their release isn't timed: the flow's timing has no recovery / removal check, so registers may leave reset
+    in different clock cycles if the clear is released near a clock edge.  Clock enables and sync clears are
+    synchronous: setup / hold covers them, no warning."""
+    import json as _j
+    p = path or os.path.join(HERE, "out", f"npnr_{top}.json")
+    if not os.path.exists(p):
+        return []
+    mod = next(iter(_j.load(open(p))["modules"].values()))
+    names = {}
+    for nm, n in mod.get("netnames", {}).items():
+        for b_ in n.get("bits", []):
+            names.setdefault(b_, nm)
+    fan = collections.Counter()
+    for c in mod["cells"].values():
+        if c["type"] == "DFF" and c["connections"].get("CLRN"):
+            fan[c["connections"]["CLRN"][0]] += 1
+    return [f"WARNING: async clear {names.get(b_, b_)} drives {n} registers over ordinary routing (no global network); "
+            f"the certificate doesn't cover the clear's release timing (no recovery / removal check): registers may leave "
+            f"reset in different clock cycles if the clear is released near a clock edge"
+            for b_, n in sorted(fan.items(), key=lambda t: -t[1]) if n >= CLEAR_FANOUT_WARN]
+
+
 def main() -> int:
     if len(sys.argv) == 3 and sys.argv[1] == "--strict":
         r = strict(sys.argv[2])
         print(f"hops: {dict(r['counts'])}")
         for u, v, t in r["missing"][:10]:
             print(f"  not measured: {u} -> {v} ({t})")
+        if r["certified"]:
+            for w in clear_warnings(sys.argv[2]):
+                print(w)
         print("STRICT: certified by construction" if r["certified"] else
               f"STRICT: refused, {len(r['missing'])} hops neither rule nor measured here")
         return 0 if r["certified"] else 1

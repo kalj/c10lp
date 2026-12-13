@@ -12,7 +12,9 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   release, fail-closed fixes only: one cell spelling in the switch model (#13), and 3,235 switches at the die's edges
   no longer certified (#40: rules and class codes offered wire indices the edge columns / rows don't drive; strict db
   now c53c7854..., 196,754 switches). The five examples re-routed and were re-recorded on the board 2026-12-13: all
-  pass, and each file is bit-identical to Quartus's build with our routing forced.
+  pass, and each file is bit-identical to Quartus's build with our routing forced. **Not covered by the certificate:**
+  an async clear's release timing; `make design` warns when an async clear drives >= 2 registers over ordinary routing
+  (no recovery / removal check; #38).
 - **(D) One mode, the whole chip** (the current goal, defined 2026-12-11): one database of verified entries only,
   placement and routing anywhere on the die, every result certified, no penalty against today's standard mode.
   Switch codes solved per position class from many builds, as Project X-Ray / Prjtrellis do. Criteria D1-D6 below.
