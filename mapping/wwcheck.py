@@ -139,6 +139,19 @@ def _chunk(rps):
             near = [(a_, b_) for a_, b_ in edges if (a_, b_) not in known and (a_, b_) != (u, v)
                     and any(q and any(abs(q[0] - cx) <= 1 and abs(q[1] - cy) <= 1 for cx, cy in centres)
                             for q in (loc(a_), loc(b_)))]
+            if not near and os.environ.get("C10LP_WW_CELLS", "1") == "1":
+                # any unknown routed hop whose model cells are among the unexplained ones, wherever it lies (issue #27:
+                # an unaccepted LE -> C4 driver 2-3 rows from u set exactly the failing use's two cells)
+                for a_, b_ in edges:
+                    if (a_, b_) in known or (a_, b_) == (u, v):
+                        continue
+                    try:
+                        mb = m.bits(a_, b_) or []
+                    except Exception:                    # noqa: BLE001
+                        mb = []
+                    if {(f, i + lutpos.PLANE_START[p]) for f, i, p in mb} & set(box):
+                        near = [(a_, b_)]
+                        break
             f0, l0 = anc[alab] if alab else CS.vanchor(pv[1], pv[2], anc)   # goal C: the class key's LAB (a driver's v may be off the grid)
             rel = sorted((f - f0, r - l0) for f, r in box)
             res.append((name, ks, "inconclusive (unknown routed hop nearby)" if near else "fail", rel))

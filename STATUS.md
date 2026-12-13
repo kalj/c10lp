@@ -21,8 +21,10 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
 **Where things stand**
 - **Works today:** `make design V=FILE TOP=MODULE`: LUT logic, registers with enable / async / sync clear, inputs
   D1..D4, output D5, one ROM and an 8 × 8 multiply. Twelve designs run on the board.
-- **Goal C validation** (`docs/VALIDATION.md`, generated from the committed results): since the last rule fix **1,446
-  certified fresh designs, every one bit-identical to Quartus's build, 0 false**: three generators (the original one;
+- **Goal C validation** (`docs/VALIDATION.md`, generated from the committed results): since the rule fix of 2026-12-08
+  **1,446 certified fresh designs, every one bit-identical to Quartus's build, 0 false**. Fixes since (#13, #40,
+  2026-12-12 / 13) only removed switches; none of these designs used a removed one (the one exception, see #40, was
+  bit-identical every time it was used). The designs come from three generators (the original one;
   a broader one with multi-level logic, async / sync clears, enables, fan-out and many observed registers, #3; an
   enable-line batch, #4), in 25+ regions of the measured neighbourhood X4-X9 / Y8-Y14. Outside it nothing certifies in
   goal C (no certifiable pin path to D5 from there). The record has exercised 6,586 of the 199,283 strict switches (#5).
@@ -30,7 +32,10 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   solved code accepted from two data sources: Quartus's corpus and fuzz builds), **44.7% provisional** (one data source),
   **18.9% unverified** (after benny r3-108; r3-110 merged, coverage being recomputed). 59,066 accepted keys.
 - **Goal D error bounds:** held-out builds 1 failing of 2,240,725 uses (r3-110); whole-window check on Quartus's own
-  bitstreams 0 failing of 134,277 conclusive uses on the live table, every key that ever failed rejected (27); direct
+  bitstreams 0 failing of 134,277 conclusive uses on the live table (the corrected test, #27: unknown routed hops at
+  either end, or whose own cells are the unexplained ones, make a use inconclusive), every key that ever failed
+  rejected (27); 22,534 uses inconclusive and **1,240 keys inconclusive in every use** (certified without this check
+  having judged them; bounded by direct measurement instead); direct
   measurement of random samples: one-data-source tier 0 wrong of 269 (95% bound 1.4%), keys the whole-window check
   can't judge 1 doubtful of 264 (2.1%), the new position classes 0 of 264 (1.4%).
 - **Goal D validation:** 230 fresh designs with C10LP_GOALD=1: 187 certified, 186 Quartus-identical, 1 false (rd81076,
@@ -54,7 +59,7 @@ Done when all of these hold with frozen tables:
 | D1 | **One mode:** `make design` has no strict / standard switch; every build uses verified entries only (measured, proven, or solved per position class from the corpus without ambiguity or contradiction); certificate, decode and equivalence proof run on every build; what can't be built from verified entries is refused | two modes |
 | D2 | **Whole chip:** placement and routing anywhere on the die (no region box); the verified database offers at least 99% of the standard database's LAB routing switches that are not refuted, chip-wide. Refuted (the user's rule, 2026-12-11): Quartus refused the switch in two or more probes forcing it in different designs, each probe with a comparable forced hop Quartus accepted in the same build; the switch appears in no Quartus corpus build and no fuzz build (probes only after the back-annotation fix 0904d88); listed with its probes in a committed file, its size stated here. Untested switches stay in the denominator. Refuted so far: none (the file doesn't exist yet) | under the acceptance rule (selection / evaluation halves, >= 3 held-out uses at >= 2 positions, two data sources' codes agreeing): verified chip-wide **36.4% with two tests** (35.6% measured / rules, 0.8% solved codes accepted from both data sources: Quartus corpus and fuzz) plus **44.7% provisional** (solved, one data source); 18.9% unverified (2026-12-13, after benny r3-108). Error on the worker's untouched evaluation half: 1 failing use of 2,240,725 (r3-110). |
 | D3 | **No penalty:** on the same fresh designs at least today's standard-mode success rate and goal C's strict rates; designs of at least 100 registers build; build time no worse than today | goal C: the measured area, up to ~37 registers; goal D (broader generator): 97% certified in its top regions, 83% spread over 45 regions |
-| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | goal C: 0 in 1,363 since the last rule fix, near the measured area (`docs/VALIDATION.md`). Goal D (C10LP_GOALD=1, 2026-12-13): 230 fresh designs, 187 certified, 186 Quartus-identical, **1 false** (rd81076: a goal-C edge rule, issue #40, fixed); certified in 50+ regions, 253 boxes outside the measured neighbourhood now reachable (goal C: 1); 1,463 solved-code uses confirmed bit for bit |
+| D4 | **Correctness:** 0 false certificates in at least 500 cross-checked fresh designs placed all over the die; the composition set (C3) extended chip-wide, exact | goal C: 0 false in 1,446 since the rule fix of 2026-12-08 (later fixes only removed switches no validated design depended on), near the measured area (`docs/VALIDATION.md`). Goal D (C10LP_GOALD=1, 2026-12-13): 230 fresh designs, 187 certified, 186 Quartus-identical, **1 false** (rd81076: a goal-C edge rule, issue #40, fixed); certified in 50+ regions, 253 boxes outside the measured neighbourhood now reachable (goal C: 1); 1,463 solved-code uses confirmed bit for bit |
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |
 | D6 | **Reproducible:** fresh-clone test and regress, as C7 | met for goal C |
 
