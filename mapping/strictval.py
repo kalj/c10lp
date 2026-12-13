@@ -260,7 +260,10 @@ def main() -> int:
     with ThreadPoolExecutor(jobs) as ex:
         # results saved and printed as each design finishes (ex.map returned them in seed order: one slow design
         # held back every later result)
-        futs = {ex.submit(one, s_, regions): s_ for s_ in seeds}
+        # SV_SPREAD=1: each design starts at a different point of the region list (spread over the die)
+        rot = (lambda s_: regions[(s_ * 7) % len(regions):] + regions[:(s_ * 7) % len(regions)]) \
+            if os.environ.get("SV_SPREAD") == "1" and regions else (lambda s_: regions)
+        futs = {ex.submit(one, s_, rot(s_)): s_ for s_ in seeds}
         for fu in as_completed(futs):
             s, rec = futs[fu], fu.result()
             res[f"rd{s}"] = rec
