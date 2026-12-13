@@ -170,6 +170,14 @@ def run_design(top: str, src: str, regions: list) -> dict:
             p.communicate()
             txt = "FAILED: timeout"
         rec["tried"].append(r + (" noena" if ne else ""))
+        if "certified by construction" in txt and "STRICT: REFUSED" in txt:
+            # certified, then refused by the flow's own independent check (decode / decompile / proof): no file was
+            # produced, so not a certified design (2026-12-13, rd84073: two cells not as written, not equivalent)
+            rec["tried"][-1] += " refused by the independent check"
+            rec.setdefault("refused_after_certificate", []).append(
+                {"region": r, "why": next((l for l in txt.splitlines() if l.startswith("STRICT: REFUSED")), "")[:300],
+                 "decode": next((l for l in txt.splitlines() if l.startswith("decode:")), "")[:300]})
+            continue
         if "certified by construction" in txt:
             rec["region"] = r
             rec["noena"] = ne
