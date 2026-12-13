@@ -29,6 +29,9 @@ FUZZ = os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))
 ROOT = os.path.join(os.environ.get("CLAUDE_JOB_DIR", OUT), "tmp", "rcffuzz")
 PHYS = {0: "DATAC", 1: "DATAD", 2: "DATAB", 3: "DATAA"}             # as muxenum / flow/asm.py
 HOLE = lambda p: p and 1 <= p[1] <= 9 and 14 <= p[2] <= 20            # the LAB grid's hole and its border rows
+# targets next to the hole too (2026-12-13): goal D solves those switches in "+hole" classes of their own, so fuzz
+# builds there are useful now (C10LP_FUZZ_NO_HOLE=1: the old exclusion)
+HOLE_OK = os.environ.get("C10LP_FUZZ_NO_HOLE") != "1"
 
 
 class Planner:
@@ -44,7 +47,7 @@ class Planner:
         dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
         self.li = {k for k in (dw.get("codes", dw) if isinstance(dw, dict) else dw) if k.startswith("LI|")}
         self.targets = [(u, v) for u, vs in self.g.items() for v, c in vs
-                        if c and not HOLE(SG.S.parse(u)) and not HOLE(SG.S.parse(v))]
+                        if c and (HOLE_OK or (not HOLE(SG.S.parse(u)) and not HOLE(SG.S.parse(v))))]
         # by class key (the solver pools per key: about 6 specimens per key, not per position, are needed)
         import classsolve as CS
         import muxanalyse as MA
@@ -186,7 +189,7 @@ def main() -> int:
     opt = lambda k, d: int(a[a.index(k) + 1]) if k in a else d
     builds, nets, workers, seed = opt("--builds", 4), opt("--nets", 60), opt("--workers", 4), opt("--seed", 1)
     P = Planner()
-    print(f"{len(P.targets)} unverified switches (outside the hole) in {len(P.bykey)} class keys to fuzz", flush=True)
+    print(f"{len(P.targets)} unverified switches{'' if HOLE_OK else ' (outside the hole)'} in {len(P.bykey)} class keys to fuzz", flush=True)
     plans = []
     for b in range(builds):
         rnd = random.Random(seed * 100003 + b)
