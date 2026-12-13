@@ -1,0 +1,2 @@
+300 sampled of 4259 keys from out/newclass_keys.json: {'confirmed': 264, 'not measured': 29, 'too few honoured builds': 7}
+measured 264: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 1.39% (counting every 'possible extra cell' as an error until followed up)
