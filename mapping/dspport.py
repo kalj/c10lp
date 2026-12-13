@@ -18,7 +18,7 @@ base = open('out/lo_quartus_0000.rbf', 'rb').read()
 F0 = {18: col[19] - 28, 34: col[35] - 28}
 bz = np.unpackbits(np.frombuffer(base[32:], dtype=np.uint8), bitorder='little')
 uses = collections.defaultdict(list); allrel = []
-for f in glob.glob('out/c10_016__mulx-*.rcfroutes.json'):
+for f in xdev.bglob('out', 'c10_016__mulx-*.rcfroutes.json'):
     name = os.path.basename(f)[:-len('.rcfroutes.json')]
     buf = xdev.load('out', name)
     if buf is None: continue

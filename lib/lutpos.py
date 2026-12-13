@@ -141,7 +141,7 @@ def check(out: str) -> int:
     import rbfgeom
     import xdev
     per_le: dict[tuple, list] = {}
-    for f in sorted(os.listdir(out)):
+    for f in sorted({os.path.basename(p_) for p_ in xdev.bglob(out, "*")}):   # out/ and its build cache (issue #39)
         if not (f.startswith("c10_016__lut") and f.endswith(("__vidor.rbf", "__vidorlo.rbf"))):
             continue
         pins = f[:-4].split("__")[2]

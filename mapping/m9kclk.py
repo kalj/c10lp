@@ -24,7 +24,7 @@ def rel(name, sx, sy):
     return out
 def sets(pat, want):
     res = []
-    for f in glob.glob(f'out/c10_016__{pat}-*.rcfroutes.json'):
+    for f in xdev.bglob('out', f'c10_016__{pat}-*.rcfroutes.json'):
         name = os.path.basename(f)[:-len('.rcfroutes.json')]
         sx, sy = map(int, re.search(r'-X(\d+)_Y(\d+)', name).groups())
         paths = [b['path'] for bl in json.load(open(f))['nets'].values() for b in bl if b['dest'][1] == 'CLK0']

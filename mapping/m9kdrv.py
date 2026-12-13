@@ -37,7 +37,7 @@ def main() -> int:
     bit = lambda b, c: b[32 + c[0] * 255 + c[1]] >> c[2] & 1  # noqa: E731
     uses = collections.defaultdict(list)
     allb = []
-    for f in glob.glob(os.path.join(OUT, "c10_016__romx*-*.rcfroutes.json")):
+    for f in xdev.bglob(OUT, "c10_016__romx*-*.rcfroutes.json"):
         name = os.path.basename(f)[:-len(".rcfroutes.json")]
         buf = xdev.load(OUT, name)
         if buf is None:

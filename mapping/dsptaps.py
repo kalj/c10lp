@@ -40,7 +40,7 @@ def main() -> int:
     bz = np.unpackbits(np.frombuffer(base[32:], dtype=np.uint8), bitorder="little")
     pm = json.load(open("out/dsp_port.json"))
     data = []
-    for f in sorted(glob.glob("out/c10_016__mulx-*.rcfroutes.json")):
+    for f in sorted(xdev.bglob("out", "c10_016__mulx-*.rcfroutes.json")):
         name = os.path.basename(f)[:-len(".rcfroutes.json")]
         buf = xdev.load("out", name)
         if buf is None:

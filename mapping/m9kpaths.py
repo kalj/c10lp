@@ -21,6 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 import switchmodel as S  # noqa: E402
+import xdev  # noqa: E402  (the build cache, issue #39)
 
 OUT = os.path.join(HERE, "out")
 N = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
@@ -51,7 +52,7 @@ def main() -> int:
     priced = pricer()
     lib = {"address": {}, "data": {}}
     st = collections.Counter()
-    for f in sorted(glob.glob(os.path.join(OUT, "c10_016__romx-*.rcfroutes.json"))):
+    for f in sorted(xdev.bglob(OUT, "c10_016__romx-*.rcfroutes.json")):
         sx, sy = map(int, re.search(r"romx-X(\d+)_Y(\d+)", f).groups())
         site = f"X{sx}_Y{sy}"
         for sig, bl in json.load(open(f))["nets"].items():

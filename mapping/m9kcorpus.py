@@ -43,7 +43,8 @@ def jobs(n: int, seed: int, head: str = "romx") -> list[xdev.Job]:
 
 
 def one(job: xdev.Job):
-    rp = os.path.join(OUT, job.name + ".rcfroutes.json")
+    rp = xdev.bfile(OUT, job.name, ".rcfroutes.json")       # the build cache (issue #39)
+    os.makedirs(os.path.dirname(rp), exist_ok=True)
     if os.path.exists(rp):
         return job.name, "cached"
     work = os.path.join(OUT, "work", job.name)

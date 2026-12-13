@@ -42,7 +42,7 @@ def hops(f, sx, sy):
                 if not mu or not mv: continue
                 hs.append((mu[1], int(mu[4]), int(mu[2]) - sx, int(mu[3]) - sy, mv[1], int(mv[4]), int(mv[2]) - sx, int(mv[3]) - sy))
     return hs, addr
-files = sorted(glob.glob('out/c10_016__romx-*.rcfroutes.json'))
+files = sorted(xdev.bglob('out', 'c10_016__romx-*.rcfroutes.json'))
 data = []
 for f in files:
     name = os.path.basename(f)[:-len('.rcfroutes.json')]
