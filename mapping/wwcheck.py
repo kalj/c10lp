@@ -130,8 +130,12 @@ def _chunk(rps):
                 res.append((name, ks, "pass", None))
                 continue
             pv = CS.parse(v)
-            # around v, and (goal C) around the class key's LAB, where a driver code's box lies (the source LAB)
-            centres = [(pv[1], pv[2])] + ([alab] if alab else [])
+            # around v, and (goal C) around the class key's LAB, where a driver code's box lies (the source LAB); and
+            # around u: a C4 / R4 continuing 4 rows / columns has its mux at u's end, where an unknown routed hop's cells
+            # were charged to the key (issue #27: C4 I20-I23, dy 4; C10LP_WW_NEAR_UV=0 for the old test)
+            pu_ = CS.parse(u)
+            centres = [(pv[1], pv[2])] + ([alab] if alab else []) + \
+                ([(pu_[1], pu_[2])] if pu_ and os.environ.get("C10LP_WW_NEAR_UV", "1") == "1" else [])
             near = [(a_, b_) for a_, b_ in edges if (a_, b_) not in known and (a_, b_) != (u, v)
                     and any(q and any(abs(q[0] - cx) <= 1 and abs(q[1] - cy) <= 1 for cx, cy in centres)
                             for q in (loc(a_), loc(b_)))]
