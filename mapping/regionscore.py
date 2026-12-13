@@ -8,7 +8,7 @@ mapping/strictsearch.py candidates on the strict pin path set), the share of (so
 connections inside it that have a path of accepted switches only (mapping/strictgap.py, cost 0).  The normal routing
 graph is built once over the die (tile pips of every LAB, in parallel).
 
-  regionscore.py [--top N]          -> out/regionscore.json
+  regionscore.py [--top N]          -> out/regionscore.json (C10LP_GOALD=1: out/regionscore_goald.json)
 """
 import json
 import os
@@ -102,7 +102,9 @@ def main() -> int:
         res.append({"box": f"{box[0][0]},{box[0][1]},{box[-1][0]},{box[-1][1]}", "certifiable": ok, "of": tot,
                     "share": round(ok / tot, 3), "pins": "".join(pins)})
     res.sort(key=lambda r: -r["share"])
-    json.dump(res, open(os.path.join(OUT, "regionscore.json"), "w"), indent=0)
+    # with C10LP_GOALD=1 (solved codes accepted) its own file: goal D's regions, not goal C's
+    json.dump(res, open(os.path.join(OUT, "regionscore_goald.json" if os.environ.get("C10LP_GOALD") == "1"
+                                     else "regionscore.json"), "w"), indent=0)
     for r in res[:10]:
         print(r)
     return 0
