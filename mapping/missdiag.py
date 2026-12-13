@@ -39,7 +39,7 @@ def main() -> int:
 
     def absolute(v, rel):
         pv = CS.parse(v)
-        f0, l0 = anc[(pv[1], pv[2])]
+        f0, l0 = CS.vanchor(pv[1], pv[2], anc)           # also where there is no LAB (N classes)
         return (f0 + rel[0], l0 + rel[1])
 
     def code_abs(ks, v):

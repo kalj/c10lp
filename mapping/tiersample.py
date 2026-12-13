@@ -131,7 +131,7 @@ def main() -> int:
         if not json.load(open(rp)).get("forced", {}).get(f"{u}->{v2 or v}"):
             return
         rbf = open(rp[:-len(".route.json")] + ".rbf", "rb").read()
-        f0, l0 = anc[(x, y)]
+        f0, l0 = CS.vanchor(x, y, anc)                    # also where there is no LAB (N classes)
         code = [(f0 + c[0], l0 + c[1]) for c in e["code"]]
         fs = [c[0] for c in code]
         rs = [c[1] for c in code]
