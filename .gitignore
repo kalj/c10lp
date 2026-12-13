@@ -173,6 +173,12 @@ out/*
 !out/wwcheck_goalc_report.json
 !out/wwcheck_report.json
 !out/wwcheck_report_prev.json
+!out/wwcheck_runs/summary.json
+!out/wwcheck_runs/ww_T1_report.json
+!out/wwcheck_runs/ww_T2_report.json
+!out/wwcheck_runs/ww_T2uv_report.json
+!out/wwcheck_runs/ww_live_report.json
+!out/wwcheck_runs/ww_live_uv_report.json
 !out/xcheck_rechecks.json
 !out/ypnr_avoid.json
 !out/zero_own_bits.json
