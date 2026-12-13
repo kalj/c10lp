@@ -42,12 +42,12 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   (certified without this check having judged them; bounded by direct measurement instead); direct
   measurement of random samples: one-data-source tier 0 wrong of 269 (95% bound 1.4%), keys the whole-window check
   can't judge 1 doubtful of 264 (2.1%), the new position classes 0 of 264 (1.4%).
-- **Goal D validation (D4):** 415 fresh designs with C10LP_GOALD=1 (batch 3 still running): 351 certified, 350
-  Quartus-identical, 1 false (rd81076, a goal-C edge rule, #40, fixed); 1 refused by the flow's own check after its
-  certificate (#43). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
+- **Goal D validation (D4):** 430 fresh designs with C10LP_GOALD=1: 364 certified, 363 Quartus-identical, 1 false
+  (rd81076, a goal-C edge rule, #40, fixed); since the fix 200 designs spread over the outside region boxes, 177
+  certified in 41+ regions, 177 identical, 0 false; 1 refused by the flow's own check after its certificate (#43). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
   neighbourhood (goal C: 1).
 - **Waiting for you:** nothing.
-- **Running now:** goal-D spread batch 3 (100 designs); then the no-region-box experiment (plan step 2, 30 designs
+- **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
 - **Open issues:** #5 (validation spread), #41 (two M9K / DSP tables don't reproduce from their generators), #42
