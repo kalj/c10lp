@@ -44,8 +44,8 @@
 "LE_BUFFER|15|1|-1|C4|5|x5y3": {
 "extra": 16
 },
-"R4|27|-1|0|LOCAL_INTERCONNECT|35|x4y2": {
-"missing": 1
+"C4|4|0|-2|LOCAL_INTERCONNECT|5|x6y0": {
+"missing": 4
 },
 "LE_BUFFER|26|1|-1|C4|10|x0y0": {
 "extra": 1
@@ -56,14 +56,20 @@
 "LE_BUFFER|22|1|-1|C4|8|x7y1": {
 "extra": 1
 },
+"C4|4|-1|-2|LOCAL_INTERCONNECT|32|x7y2": {
+"missing": 1
+},
 "LE_BUFFER|9|1|-1|C4|4|x0y1": {
 "missing": 1
 },
-"C4|15|-1|-3|LOCAL_INTERCONNECT|35|x4y2": {
-"missing": 5
-},
 "C4|15|-1|-1|LOCAL_INTERCONNECT|32|x7y1": {
 "missing": 1
+},
+"C4|1|-1|-1|LOCAL_INTERCONNECT|32|x7y2": {
+"missing": 1
+},
+"C4|8|-1|-1|LOCAL_INTERCONNECT|32|x7y2": {
+"missing": 6
 },
 "C4|4|-1|-2|LOCAL_INTERCONNECT|32|x7y1": {
 "missing": 1
@@ -389,10 +395,10 @@
 "inconclusive missing uses (R24 / C16 hop near v)": {
 "LE_BUFFER|5|1|-1|C4|1|x5y1": 3,
 "R4|30|0|4|C4|21|X26y2": 2,
+"C4|15|-1|-1|LOCAL_INTERCONNECT|32|x7y2": 1,
 "LE_BUFFER|20|1|4|C4|19|x3y0": 4,
 "LE_BUFFER|13|1|-1|C4|4|x3y2": 4,
 "LE_BUFFER|18|1|4|C4|19|x3y0": 7,
-"C4|2|-1|0|LOCAL_INTERCONNECT|35|x4y2": 1,
 "LE_BUFFER|9|1|-1|C4|4|x3y2": 2
 }
 }
