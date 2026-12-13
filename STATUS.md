@@ -46,12 +46,17 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   (rd81076, a goal-C edge rule, #40, fixed); since the fix 200 designs spread over the outside region boxes, 177
   certified in 41+ regions, 177 identical, 0 false; 1 refused by the flow's own check after its certificate (#43). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
   neighbourhood (goal C: 1).
-- **Waiting for you:** nothing.
+- **Waiting for you:** the r3-114 merge (the permission check stopped it; it overwrites four tracked worker tables in
+  out/ and the merged goal-D table, as after every campaign).
 - **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
-- **Open issues:** #5 (validation spread), #41 (two M9K / DSP tables don't reproduce from their generators), #42
-  (`lutpos.check` crash), #43 (refusals over the empty design's D5 driver LAB).
+- **Open issues:** #5 (validation spread), #41 (a hand correction in hopfix.json gives R4_X15_Y7_I1 -> C4_X17_Y3_I13
+  two cells that belong elsewhere: standard mode only; shows when the regenerated M9K paths reroute `mul`), #43
+  (refusals over the empty design's D5 driver LAB).
+- **benny r3-114 done** (82,300 builds; 63,229 keys solved; held-out 3 failing of 2,952,123 uses, 29 failing keys,
+  which the merge rejects). **Merge pending:** the merge overwrites tracked tables and the permission check stopped
+  it; waiting for the user. r3-115 (the row-pooled solve) is queued on benny.
 - **Second machine (benny):** a Claude Code worker on a Ryzen 9 7950X through the private queue kalj/c10lp-queue
   (`docs/WORKER.md`), at up to 90%; no resets since the new PSU (2026-12-07).
 
