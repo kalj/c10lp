@@ -12,13 +12,22 @@ STRICT = os.environ.get("C10LP_STRICT") == "1"
 LES = [n for n in range(16) if not (STRICT and n in (13, 15))]
 
 
+_BELS = None
+
+
 def add_lab(region, x, y, les=LES):
+    # a bel name that doesn't exist aborts nextpnr in C++ (relptr assertion), not with a Python exception: a strict box
+    # over a memory / multiplier column (X13, X25, ...) crashed every design of the whole-die run (2026-12-14); so
+    # check the names against the device's bels first
+    global _BELS
+    if _BELS is None:
+        _BELS = set(ctx.getBels())
     for n in les:
         for k in ("LUT", "FF"):
-            try:
-                ctx.addBelToRegion(region, f"X{x}Y{y}/LE{n}_{k}")      # bels by name in the Python API
-            except Exception:
-                return                               # not a LAB (memory / multiplier column)
+            b = f"X{x}Y{y}/LE{n}_{k}"
+            if b not in _BELS:
+                return                               # not a LAB (memory / multiplier column, the hole)
+            ctx.addBelToRegion(region, b)            # bels by name in the Python API
 
 
 if STRICT:
