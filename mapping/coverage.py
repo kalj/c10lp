@@ -40,6 +40,7 @@ def main() -> int:
     c = collections.Counter()
     kinds = collections.defaultdict(collections.Counter)     # u kind -> v kind: counts per group
     why = collections.Counter()                              # unverified: why
+    keys_why = collections.defaultdict(collections.Counter)   # unverified, per class key: why -> key -> switches
     for (x, y) in sorted(SG.labs):
         import stwalk                                    # the shared walk (issue #23)
         for s_, d_ in stwalk.tile(x, y):
@@ -53,8 +54,11 @@ def main() -> int:
                 kinds[kd]["unverified"] += 1
                 k = CS.key_of(u, v, SG.st.anc, MA)
                 ks = "|".join(map(str, k)) if k else None
-                why["no class key" if not ks else "accepted, but certify refuses it" if ks in acc
-                    else "solved, not accepted" if ks in solved else "never solved (too few specimens / positions)"] += 1
+                w_ = ("no class key" if not ks else "accepted, but certify refuses it" if ks in acc
+                      else "solved, not accepted" if ks in solved else "never solved (too few specimens / positions)")
+                why[w_] += 1
+                if ks:
+                    keys_why[w_][ks] += 1                # the plan (2026-12-13): the tail per class key, not per switch
             elif st.startswith("solved for its class"):
                 k = CS.key_of(u, v, SG.st.anc, MA)
                 e = acc.get("|".join(map(str, k))) if k else None
@@ -74,6 +78,11 @@ def main() -> int:
     print(f"total {tot}: two tests {100 * two / tot:.2f}%, provisional {100 * c[groups[2]] / tot:.2f}%, "
           f"unverified {100 * c[groups[3]] / tot:.2f}%; peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024} MB")
     print("unverified, why:", dict(why.most_common()))
+    for w_, kc in sorted(keys_why.items(), key=lambda t: -sum(t[1].values())):
+        ns = sorted(kc.values(), reverse=True)
+        top = sum(ns[:max(1, len(ns) // 10)])
+        print(f"  {w_}: {len(kc)} class keys ({sum(ns)} switches; the largest 10% of keys hold {top})")
+    json.dump({w_: dict(kc) for w_, kc in keys_why.items()}, open(os.path.join(OUT, "coverage_keys.json"), "w"), indent=0)
     big = sorted(kinds.items(), key=lambda kv: -kv[1]["unverified"])[:8]
     for kd, cc in big:
         n = sum(cc.values())

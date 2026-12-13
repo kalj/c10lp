@@ -78,6 +78,13 @@ Mistral):**
    the pin paths reach (X0-X19).
 4. **Structural class audit:** find every row / column where codes or wire numbering change and give it its own class
    before validation finds it (edges, spines, the hole, M9K / DSP neighbours: #40 was such a case).
+**Step 1 counted (2026-12-13 23:00, out/coverage_keys.json):** the 117,393 unverified switches fall into 56,343 class
+keys. The 92,268 never solved are spread thin: 52,338 keys, 46,025 of them with only 1-2 switches, so forcing them key by
+key would cost tens of thousands of builds. Our goal-D keys are close to per-instance there; X-Ray / Trellis keys are per
+tile type. So step 1 becomes: (a) the cheap part first, 4,005 keys already solved but not accepted or refused by certify
+(25,125 switches, 3.5% of the chip; half of them in ~1,000 keys), one forcing build per key to confirm or reject;
+(b) for the never-solved, coarser keys (pool positions whose codes agree, as the tile-type projects do) before any
+forcing.
 Clean room stays: Mistral (Cyclone V) took its routing from Quartus's own databases; we measure everything instead.
 
 Milestones and where they stand (2026-12-13):
