@@ -177,8 +177,13 @@ def main() -> int:
                "fails": {k: {"uses": uses[k], "failing": v} for k, v in fails.items()},
                # issue #27: keys the check could judge in none of their uses (inconclusive every time)
                "inconclusive uses by key": dict(inconc),
+               # issue #27 (Kepler, 2026-12-13): every key's conclusive uses and failures, to test a family as a whole
+               "conclusive uses by key": dict(uses),
                "keys inconclusive only": sorted(k for k in inconc if not uses[k])},
               open(os.path.join(OUT, REPORT), "w"), indent=0)
+    # every use's verdict (untracked; for comparing two runs over the same builds, issue #27)
+    json.dump([[n_, k_, w_] for n_, k_, w_, _r in res],
+              open(os.path.join(OUT, REPORT.replace("_report", "_uses")), "w"), separators=(",", ":"))
     print(f"builds {len(rps)}; uses {dict(cat)}")
     print(f"conclusive uses {nuse}, failing {nfail} ({100 * nfail / max(nuse, 1):.3f}% per use); keys tested {len(tested)}, "
           f"failing {len(fails)} ({100 * len(fails) / max(len(tested), 1):.2f}%) -> out/{REPORT}")
