@@ -85,7 +85,14 @@ key would cost tens of thousands of builds. Our goal-D keys are close to per-ins
 tile type. So step 1 becomes: (a) the cheap part first, 4,005 keys already solved but not accepted or refused by certify
 (25,125 switches, 3.5% of the chip; half of them in ~1,000 keys), one forcing build per key to confirm or reject;
 (b) for the never-solved, coarser keys (pool positions whose codes agree, as the tile-type projects do) before any
-forcing.
+forcing. **Measured on the 59,911 accepted keys:** with the same column class, codes agree across row classes in
+98.6% of comparisons, and 437 of the 505 exceptions are LE_BUFFER -> R4 (the LE's R4 driver is row-dependent, as goal
+C's r4drv rule); the special rows Y1 / Y2 / Y27 / Y28 agree with the ordinary rows in 6,928 of 6,929 keys (LE -> R4
+aside); +spine differs in 4%, +spine+sp in half. **So the key loses its row class** for every kind but LE_BUFFER -> R4
+and +spine keys: the specimens of all rows of a column class pool, which should solve much of the 61,000 never-solved
+switches in special rows and special classes. Safety stays with the acceptance tests: a pooled key whose rows
+disagree shows as conflicting specimens and is not solved; held-out builds and the whole-window check judge the
+pooled codes as before; the result is a new solve (benny), compared key by key with today's table before any merge.
 Clean room stays: Mistral (Cyclone V) took its routing from Quartus's own databases; we measure everything instead.
 
 Milestones and where they stand (2026-12-13):
