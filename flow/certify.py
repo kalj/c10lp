@@ -319,14 +319,17 @@ class Strict:
         t0 = str(tag).split(":")[-1].replace("+shift", "")
         if f"{u}->{v}" in self.refused:
             return "not: refused by Quartus in a cross-check (hopfix.json)"
-        if u.startswith("LE_BUFFER") and v.startswith(("R4_", "C4_")) and f"{u}->{v}" not in self.meas \
+        sk = u.split("_X")[0]
+        if sk in ("LE_BUFFER", "R4", "C4") and v.startswith(("R4_", "C4_")) and f"{u}->{v}" not in self.meas \
                 and f"{u}->{v}" not in self.dhere:
-            # an LE driving a wire index no LE drives at that start column in the corpus: the wire numbering differs at
-            # the die's edges (R4s starting at X0 are I68-I135; the driver rule offered I17-I33 and Quartus refused one,
-            # goal D's spread batch rd81076, 2026-12-13), so neither a rule nor a class code applies there
-            mw = re.match(r"(R4|C4)_X(\d+)_Y\d+_N0_I(\d+)$", v)
-            if mw and int(mw[3]) not in self.lewire.get(f"{mw[1]}|{int(mw[2])}", ()):
-                return "not: no LE drives this wire index at this column in the corpus (edge numbering)"
+            # a hop onto a wire index this source kind never drives at that start column, or start row, in the corpus:
+            # the wire numbering differs at the die's edges (R4s starting at X0 are I68-I135; the driver rule offered
+            # I17-I33 and Quartus refused one, rd81076; the same for r4r4 rules and C4 class codes at the edges,
+            # issue #40), so neither a rule nor a class / solved code applies there
+            mw = re.match(r"(R4|C4)_X(\d+)_Y(\d+)_N0_I(\d+)$", v)
+            if mw and (int(mw[4]) not in self.lewire.get("col", {}).get(f"{sk}|{mw[1]}|{int(mw[2])}", ())
+                       or int(mw[4]) not in self.lewire.get("row", {}).get(f"{sk}|{mw[1]}|{int(mw[3])}", ())):
+                return "not: this source kind never drives this wire index here in the corpus (edge numbering)"
         guarded = False                                  # an r4r4 hop the rule doesn't cover: no class code either
         sp_col = False                                   # ... at the spine columns: only a solved code of its own class
         if t0 == "r4r4" and self._r4r4_contradicted(u, v):
