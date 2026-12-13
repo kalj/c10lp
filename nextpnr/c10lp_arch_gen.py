@@ -77,7 +77,9 @@ def lab_at(x: int, y: int) -> bool:
         return False
 
 
-STRICT = os.environ.get("C10LP_STRICT") == "1"          # goal C: only proven-rule or measured routing pips
+STRICT = os.environ.get("C10LP_STRICT") == "1"
+# C10LP_PREFER=FILE (a JSON list of "u->v"): validation databases price these switches at a quarter (issue #5)
+PREFER = set(json.load(open(os.environ["C10LP_PREFER"]))) if os.environ.get("C10LP_PREFER") else set()          # goal C: only proven-rule or measured routing pips
 
 
 def klass(x: int, y: int):
@@ -607,7 +609,15 @@ def main() -> int:
         pips += [(f"LINE{k}", w) for k in CTL_LINES[2] for w in ("ENA", "SCLR")] + [(f"LINE{k}", "ACLR")
                                                                                    for k in CTL_LINES[0]]
         for s_, d_ in pips:
-            tt.create_pip(s_, d_, timing_class=pip_class(s_, d_))
+            tc = pip_class(s_, d_)
+            if PREFER:
+                # validation only (issue #5): switches no validated design has used, priced lower so the router takes
+                # them; the certified set is unchanged, the Quartus cross-check tests them
+                import strictgap as _SG
+                ua, va = _SG.absn(s_, x, y), _SG.absn(d_, x, y)
+                if ua and va and f"{ua}->{va}" in PREFER:
+                    tc += "_P"
+            tt.create_pip(s_, d_, timing_class=tc)
         own[(x, y)] = f"LAB_{c[0]}_{c[1]}_X{x}Y{y}"
     if own:
         print(f"  {len(own)} LABs with their own tile type (near {sum(1 for e in fix.values() if isinstance(e, dict) and e.get('refused'))} refused hops)", flush=True)
@@ -678,6 +688,8 @@ def main() -> int:
     dly, raw = delays()
     for c, v in dly.items():
         ch.timing.set_pip_class("DEFAULT", c, TimingValue(v))
+        if PREFER:
+            ch.timing.set_pip_class("DEFAULT", c + "_P", TimingValue(max(1, v // 4)))
     lut = ch.timing.add_cell_variant("DEFAULT", "LUT4")
     for i in range(4):
         lut.add_comb_arc(f"I[{i}]", "F", TimingValue(0))   # the arc's delay sits on the LUT_IN<i> pseudo-pip

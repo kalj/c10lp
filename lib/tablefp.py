@@ -36,7 +36,8 @@ TABLES = (
 
 # the settings that shape a chip database or decoder cache, with their defaults (issue #17): part of the fingerprint
 DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10LP_NO_C4R4": "0", "C10LP_M9K": "1",
-               "C10LP_M9K_GENERAL": "1", "C10LP_DSP": "1", "C10LP_TIMING": "1", "C10LP_FULL_HOPSOLVE": "0"}
+               "C10LP_M9K_GENERAL": "1", "C10LP_DSP": "1", "C10LP_TIMING": "1", "C10LP_FULL_HOPSOLVE": "0",
+               "C10LP_PREFER": ""}
 
 
 def settings(env=None) -> dict:
