@@ -141,6 +141,7 @@ def check(out: str) -> int:
     import rbfgeom
     import xdev
     per_le: dict[tuple, list] = {}
+    missing = 0
     for f in sorted({os.path.basename(p_) for p_ in xdev.bglob(out, "*")}):   # out/ and its build cache (issue #39)
         if not (f.startswith("c10_016__lut") and f.endswith(("__vidor.rbf", "__vidorlo.rbf"))):
             continue
@@ -153,9 +154,14 @@ def check(out: str) -> int:
         y, n = rest.split("N")
         x, y, n = int(x), int(y), int(n)
         z = xdev.load(out, f"c10_016__lut0000{loc}__{pins}")
-        if z is None:
+        if z is None:                            # no zero build for this location: nothing to compare against
             continue
-        actual = set(xdev.cells(z, xdev.load(out, f[:-4]), rbfgeom.infer(z)))
+        a_ = xdev.load(out, f[:-4])
+        if a_ is None:                           # issue #42: listed but not loadable (seen mid-move of the build cache)
+            print(f"  MISSING {f} (listed, not loadable): skipped")
+            missing += 1
+            continue
+        actual = set(xdev.cells(z, a_, rbfgeom.infer(z)))
         per_le.setdefault((x, y, n, pins), []).append((f, mask, actual))
     ok = bad = 0
     perm_counts: dict[tuple, int] = {}
@@ -174,8 +180,8 @@ def check(out: str) -> int:
             for f, m, a in builds:
                 print(f"  MISMATCH {f}: got {sorted(a)}")
     print(f"{ok} builds match ({len(per_le)} LEs), {bad} mismatch; "
-          f"input permutations seen: {len(perm_counts)}")
-    return 1 if bad else 0
+          f"input permutations seen: {len(perm_counts)}" + (f"; {missing} builds missing (skipped)" if missing else ""))
+    return 1 if bad or missing else 0
 
 
 if __name__ == "__main__":
