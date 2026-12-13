@@ -189,6 +189,9 @@ def vanchor(x: int, y: int, anc):
     return (f, ly[y]) if f is not None else None
 
 
+ROWPOOL = os.environ.get("C10LP_KEY_ROWPOOL") == "1"
+
+
 def key_of(u, v, anc, MA):
     pu, pv = parse(u), parse(v)
     if not (pu and pv):
@@ -216,6 +219,13 @@ def key_of(u, v, anc, MA):
     # such a class comes from those positions only
     hole = any(1 <= p_[1] <= 9 and 14 <= p_[2] <= 20 for p_ in (pu, pv))
     sp = pu[0] == pv[0] == "R4" and pv[1] in (11, 12, 13, 14, 28, 29, 30, 31)
+    # C10LP_KEY_ROWPOOL=1 (plan step 1b, 2026-12-13; default off until a pooled solve is compared key by key): the key
+    # loses its row class, so the specimens of every row of a column class pool, as the tile-type projects key by tile
+    # type.  Measured on the r3-113 table: with the same column class, codes agree across row classes in 98.6% of
+    # comparisons and the special rows Y1 / Y2 / Y27 / Y28 in 6,928 of 6,929; kept per row: LE_BUFFER -> R4 (its R4
+    # driver is row-dependent: 437 of the 505 exceptions) and keys straddling a clock spine (+spine differs in 4%)
+    if ROWPOOL and not cross and not (pu[0] == "LE_BUFFER" and pv[0] == "R4"):
+        cls = re.sub(r"[yY]\d+$", "", cls) + "*"
     return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3],
             cls + ("+spine" if cross else "") + ("+hole" if hole else "") + ("+sp" if sp else ""))
 
