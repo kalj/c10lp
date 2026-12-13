@@ -65,6 +65,19 @@ Done when all of these hold with frozen tables:
 | D5 | **Silicon:** at least 5 designs placed in different parts of the die pass on the board, never compared to Quartus | 5 / 5 in the area |
 | D6 | **Reproducible:** fresh-clone test and regress, as C7 | met for goal C |
 
+**Plan for the rest of goal D (2026-12-13, agreed with the user after comparing with X-Ray / Prjtrellis / IceStorm /
+Mistral):**
+1. **The tail by enumeration, not by growing random corpora:** count the unsolved class keys, then force a few builds
+   through one instance of each (RCF forcing, as X-Ray's targeted fuzzers and Trellis's per-arc fuzzing do) and solve
+   from those. Random campaigns now add 1-2 points a night. Track coverage per class key beside D2's per-switch figure.
+2. **Measure D3 directly:** route goal-D designs with no region box at all; the failures show which missing switches
+   matter (nextpnr-xilinx / Trellis route only documented pips and route fine with some missing).
+3. **Far-side reach (D4):** a long-wire (R24 / C16) and pin-path forcing campaign; today goal D certifies only where
+   the pin paths reach (X0-X19).
+4. **Structural class audit:** find every row / column where codes or wire numbering change and give it its own class
+   before validation finds it (edges, spines, the hole, M9K / DSP neighbours: #40 was such a case).
+Clean room stays: Mistral (Cyclone V) took its routing from Quartus's own databases; we measure everything instead.
+
 Milestones and where they stand (2026-12-13):
 - **D-R1** chip-wide solver per position class: **working**: the Quartus corpus (39,960 builds) and benny's fuzz
   campaign (62,300 builds, 72,300 next), selection / evaluation halves, whole-window check, own classes for wires
