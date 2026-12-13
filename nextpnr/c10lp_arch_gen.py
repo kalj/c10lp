@@ -613,8 +613,8 @@ def main() -> int:
             if PREFER:
                 # validation only (issue #5): switches no validated design has used, priced lower so the router takes
                 # them; the certified set is unchanged, the Quartus cross-check tests them
-                import strictgap as _SG
-                ua, va = _SG.absn(s_, x, y), _SG.absn(d_, x, y)
+                import tilenames as _TN                  # (not strictgap: importing it clears C10LP_STRICT)
+                ua, va = _TN.absn(s_, x, y), _TN.absn(d_, x, y)
                 if ua and va and f"{ua}->{va}" in PREFER:
                     tc += "_P"
             tt.create_pip(s_, d_, timing_class=tc)
