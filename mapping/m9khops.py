@@ -17,7 +17,7 @@ F0 = {13: col[14] - 300, 25: col[26] - 300}
 bz = np.unpackbits(np.frombuffer(base[32:], dtype=np.uint8), bitorder='little')
 N = re.compile(r'(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$')
 uses = collections.defaultdict(list); allrel = []
-for f in xdev.bglob('out', 'c10_016__romx-*.rcfroutes.json'):
+for f in sorted(xdev.bglob('out', 'c10_016__romx-*.rcfroutes.json')):
     name = f.split('/')[-1][:-len('.rcfroutes.json')]
     buf = xdev.load('out', name)
     if buf is None: continue

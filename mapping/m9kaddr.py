@@ -43,7 +43,7 @@ def corpus():
     base = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
     bit = lambda b, c: b[32 + c[0] * 255 + c[1]] >> c[2] & 1  # noqa: E731
     uses = collections.defaultdict(list)
-    for f in xdev.bglob(OUT, "c10_016__romx-*.rcfroutes.json"):
+    for f in sorted(xdev.bglob(OUT, "c10_016__romx-*.rcfroutes.json")):
         name = os.path.basename(f)[:-len(".rcfroutes.json")]
         buf = xdev.load(OUT, name)
         if buf is None:
