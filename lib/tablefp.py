@@ -31,7 +31,7 @@ TABLES = (
     "legality.json", "verified_hops.json", "corpus_keys.json", "corpus_hops_min.json", "design_keys.json",
     "ctlmux.json", "d5mux.json", "zero_own_bits.json", "clockmodel_blink24p_from_blink24q_global.json",
     "delays.json", "m9kpaths.json", "m9k_addr.json", "m9k_taps.json", "m9k_drv.json", "dsp_taps.json", "dsp_drv.json",
-    "dsp_port.json", "neighbour_pairs.json", "ioe.json", "pinattr.json")
+    "dsp_port.json", "neighbour_pairs.json", "ioe.json", "pinattr.json", "le_wire_index.json")
 
 
 # the settings that shape a chip database or decoder cache, with their defaults (issue #17): part of the fingerprint

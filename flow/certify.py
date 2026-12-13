@@ -243,6 +243,8 @@ class Strict:
         self.meas, self.cls, self.dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
         self.ccls = load("measured_corner_class.json")
         self.dhere = load("measured_drv_here.json")          # drivers measured twice identically at their position
+        # the R4 / C4 indices an LE drives per start column in Quartus's corpus (mapping/lewire.py; 2026-12-13)
+        self.lewire = load("le_wire_index.json")
         self.cpool = load("measured_corner_pooled.json")     # corners pooled over the regular classes (cornanalyse)
         self.iop = load("measured_iopath.json")              # long-wire hops by correlation (mapping/iomatch.py)
         # goal D: codes solved from the corpus per position class (mapping/classsolve.py): only with C10LP_GOALD=1
@@ -313,6 +315,14 @@ class Strict:
         t0 = str(tag).split(":")[-1].replace("+shift", "")
         if f"{u}->{v}" in self.refused:
             return "not: refused by Quartus in a cross-check (hopfix.json)"
+        if u.startswith("LE_BUFFER") and v.startswith(("R4_", "C4_")) and f"{u}->{v}" not in self.meas \
+                and f"{u}->{v}" not in self.dhere:
+            # an LE driving a wire index no LE drives at that start column in the corpus: the wire numbering differs at
+            # the die's edges (R4s starting at X0 are I68-I135; the driver rule offered I17-I33 and Quartus refused one,
+            # goal D's spread batch rd81076, 2026-12-13), so neither a rule nor a class code applies there
+            mw = re.match(r"(R4|C4)_X(\d+)_Y\d+_N0_I(\d+)$", v)
+            if mw and int(mw[3]) not in self.lewire.get(f"{mw[1]}|{int(mw[2])}", ()):
+                return "not: no LE drives this wire index at this column in the corpus (edge numbering)"
         guarded = False                                  # an r4r4 hop the rule doesn't cover: no class code either
         if t0 == "r4r4" and self._r4r4_contradicted(u, v):
             # an r4r4 key with any Quartus correction anywhere (hopfix.json: cells or a refusal) is no proven rule
