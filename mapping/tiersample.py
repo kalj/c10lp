@@ -73,7 +73,8 @@ def main() -> int:
     jobs, keyinfo = [], {}
     for ki, ks in enumerate(sample):
         f = ks.split("|")
-        cands = list(anc)
+        # every grid position, not only LABs: keys of wires starting where there is no LAB (N classes) live there
+        cands = [(x, y) for x in range(0, 42) for y in range(1, 29)]
         rnd.shuffle(cands)
         pos = None
         for (x, y) in cands:
