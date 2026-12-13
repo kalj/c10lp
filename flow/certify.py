@@ -281,7 +281,11 @@ class Strict:
         return bool(k and k in self._r4bad and k not in self.m.r4r4_corrections())
 
     def rel(self, cells, lab):
-        f0, l0 = self.anc[lab]
+        a = self.anc.get(lab)
+        if a is None:                                    # a wire starting where there is no LAB (goal D's N classes)
+            import classsolve as _CS
+            a = _CS.vanchor(lab[0], lab[1], self.anc)
+        f0, l0 = a
         return sorted([f - f0, i + self.lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
 
     def class_key(self, u: str, v: str, pu=None, pv=None):

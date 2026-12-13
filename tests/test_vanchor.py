@@ -24,7 +24,13 @@ def main() -> int:
     k_lab = CS.key_of("R4_X8_Y10_N0_I3", "C4_X6_Y10_N0_I5", anc, MA)
     k_m9k = CS.key_of("R4_X16_Y10_N0_I3", "C4_X13_Y10_N0_I5", anc, MA)
     ok &= k_lab[-1] == MA.pclass(6, 10) and k_m9k[-1].startswith("N13")
-    print(f"anchors and classes: {k_lab[-1]}, {k_m9k[-1]} -> {'PASS' if ok else 'FAIL'}")
+    # certify.rel at a position without a LAB (holdout crashed with KeyError (13, 8), worker r3-108)
+    import certify
+    import switchmodel as S
+    st = certify.Strict(S.Model())
+    r = st.rel([(anc[(12, 8)][0] + 40, 5, 4)], (13, 8))
+    ok &= isinstance(r, list) and len(r) == 1
+    print(f"anchors and classes: {k_lab[-1]}, {k_m9k[-1]}; rel at X13Y8: {r} -> {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
 
