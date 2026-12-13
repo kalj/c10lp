@@ -79,6 +79,7 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | `strictval_gen2_regions` | 2026-12-12 23:59 | 100 | 76 | 76 | 0 | 0 | 0 | 6 on a dirty tree |
 | `strictval_goald_far1` | 2026-12-13 01:25 | 30 | 7 | 7 | 0 | 0 | 0 | 7 on a dirty tree |
 | `strictval_goald_gen2` | 2026-12-13 02:03 | 100 | 97 | 97 | 0 | 0 | 0 | 97 on a dirty tree |
+| `strictval_goald_spread` | 2026-12-13 03:23 | 100 | 83 | 82 | 0 | 0 | 1 | 83 on a dirty tree |
 
 ## Every false certificate, with its cause and fix
 
@@ -107,3 +108,4 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | rd30123 | `strictval_big1_benny` | 2026-12-07 | same signature as rd30051 (all branches honoured, 11 core bits); not rechecked |
 | rd38148 | `strictval_big8_benny` | 2026-12-08 | r4r4 key I11 -> I10 (+4), as rd17007; same fix |
 | rd45093 | `strictval_r11a` | 2026-12-09 | a LUT input tied to a constant: Quartus encodes it differently (4 LUT-mask cells); fixed: such designs are refused |
+| rd81076 | `strictval_goald_spread` | ? | not recorded |
