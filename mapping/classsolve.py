@@ -116,6 +116,15 @@ def _load():
     import muxanalyse as MA
     import switchmodel as S
     ix = pickle.load(open(INDEX, "rb"))
+    # one object per distinct node name and per distinct hop (memory, the worker's solve: unpickling makes a new
+    # string pair and tuple for each of ~80 million routed hops; values and types unchanged, so results are the same)
+    names_, hops_ = {}, {}
+    nm = lambda s_: names_.setdefault(s_, s_)
+    for b, hs in enumerate(ix["hops"]):
+        ix["hops"][b] = [hops_.get(h) or hops_.setdefault(h, (nm(h[0]), nm(h[1]))) for h in hs]
+    for b, vs in enumerate(ix["intos"]):
+        ix["intos"][b] = [nm(v) for v in vs]
+    del names_, hops_
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     every = collections.defaultdict(list)               # hop -> builds routing it
     into = collections.defaultdict(set)                  # v -> builds routing anything into it
