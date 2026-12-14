@@ -68,15 +68,19 @@ def main() -> int:
         if len(uses) < minu:
             res[k] = {"verdict": f"{len(uses)} uses (< {minu})"}
             continue
+        # the window around the code's own cells (the positive control found the fixed window around v's anchor blind to
+        # codes far from it: LE_BUFFER -> C4 codes at relative row ~258)
+        win = ((min(f for f, _r in code) - 12, max(f for f, _r in code) + 12),
+               (min(r for _f, r in code) - 80, max(r for _f, r in code) + 80))
         cu = collections.Counter()
         for b, v in uses:
-            cu.update(CS.rel_window(b, v))
+            cu.update(CS.rel_window(b, v, win))
         cw, nw = collections.Counter(), 0
         for v in sorted({v for _b, v in uses}):
             busy = into_lab[lab_of(v)]
             free = [b for b in rnd.sample(range(nb), min(nb, 600)) if b not in busy][:150]
             for b in free:
-                cw.update(CS.rel_window(b, v))
+                cw.update(CS.rel_window(b, v, win))
             nw += len(free)
         mine = {(f * CS.ROW + r + CS.ROW // 2) for f, r in code}
         cand = sorted(c for c, n in cu.items() if c not in mine and n >= 0.95 * len(uses) and cw[c] <= 0.05 * max(nw, 1))
@@ -97,13 +101,13 @@ def main() -> int:
                 continue
             cp = collections.Counter()
             for b, v in us:
-                cp.update(CS.rel_window(b, v))
+                cp.update(CS.rel_window(b, v, win))
             v0 = us[0][1]
             busy = into_lab[pos]
             free = [b for b in rnd.sample(range(nb), min(nb, 900)) if b not in busy][:300]
             cwp = collections.Counter()
             for b in free:
-                cwp.update(CS.rel_window(b, v0))
+                cwp.update(CS.rel_window(b, v0, win))
             cc = sorted(c for c, n in cp.items() if c not in mine and n >= 0.95 * len(us) and cwp[c] <= 0.05 * max(len(free), 1))
             if cc:
                 per[f"X{pos[0]}Y{pos[1]}"] = [[*rel(c), cp[c], len(us), cwp[c], len(free)] for c in cc]
