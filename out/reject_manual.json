@@ -1,0 +1,7 @@
+{
+ "fails": {
+  "C4|0|0|-1|LOCAL_INTERCONNECT|12|x3y2": {
+   "why": "issue #47: rd89007 (goal-D batch 6) false certificate; the hop C4_X3_Y5_I0 -> LOCAL_INTERCONNECT_X3_Y6_I12 sets (164,129,6) in 48 / 48 corpus builds, which the solved code lacks"
+  }
+ }
+}
