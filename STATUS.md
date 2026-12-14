@@ -51,7 +51,8 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
 - **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
-- **Open issues:** #5 (validation spread), #43 (refusals over the empty design's D5 driver LAB). Closed 2026-12-14: #41 (a hand correction in hopfix.json had put two
+- **Open issues:** #5 (validation spread), #43 (refusals over the empty design's D5 driver LAB), #44 (model's R4 -> C4
+  codes into column X6 contradicted by measurement; standard mode only). Closed 2026-12-14: #41 (a hand correction in hopfix.json had put two
   cells on the wrong hop; moved, M9K / DSP tables regenerated, regress 7 / 7), #42.
 - **benny r3-114 done** (82,300 builds; 63,229 keys solved; held-out 3 failing of 2,952,123 uses, 29 failing keys,
   which the merge rejects). **Merge pending:** the merge overwrites tracked tables and the permission check stopped
@@ -85,8 +86,10 @@ Mistral):**
    designs the limit is pin access, not core coverage: step 3 comes before more core coverage for D3.
    **Output pin (2026-12-14):** the library has 213 output paths (mostly X1-X20); 60 have every hop certified under
    goal D (X2-X11 mostly), 79 are one hop short (54 distinct hops: 41 not measured, 8 next to the hole, 5 refused by
-   Quartus). r3-116 measures 49 of them directly (measurehop); their codes need a goal-D-only table (goal C takes
-   fail-closed fixes only). Inputs are not the limit: each input pin reaches 247-426 LABs over X1-X40.
+   Quartus). Inputs are not the limit: each input pin reaches 247-426 LABs over X1-X40. **r3-116** (measurehop): only
+   11 of 49 measurable (its planner can't route nets into R24 / the pin column / from far LE buffers: an output-side
+   forcemeasure is needed); 4 confirm the model, **7 contradict it** (R4 -> C4 into column X6: #44; never certified).
+   Measured codes for these paths need a goal-D-only table (goal C takes fail-closed fixes only).
 3. **Far-side reach (D4):** a long-wire (R24 / C16) and pin-path forcing campaign; today goal D certifies only where
    the pin paths reach (X0-X19).
 4. **Structural class audit:** find every row / column where codes or wire numbering change and give it its own class
