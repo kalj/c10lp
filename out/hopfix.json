@@ -2637,31 +2637,9 @@
 928,
 7,
 5
-],
-[
-921,
-6,
-5
-],
-[
-922,
-7,
-5
 ]
 ],
-"added": [
-[
-921,
-6,
-5
-],
-[
-922,
-7,
-5
-]
-],
-"evidence": "mul cross-check (all 79 branches honoured): a C4 in column X17 driven from the multiplier column X18; Quartus also sets (921,6,5) / (922,7,5)"
+"evidence": "issue #41 (2026-12-14): the 2026-12-01 entry added (921,6,5) / (922,7,5) here from the mul cross-check; they belong to C4_X17_Y5_I18 -> R4_X14_Y7_I19 (unpriced then). A mul route with this hop but without that one: Quartus sets neither cell; the worker's corpus solve gives this hop (927,7,5) / (928,7,5) only"
 },
 "C4_X17_Y3_N0_I20->LOCAL_INTERCONNECT_X18_Y6_N0_I30": {
 "cells": [
@@ -3043,5 +3021,32 @@
 ]
 ],
 "evidence": "pins strict certificate 2026-12-03 (region X19Y13-X20Y14) used this 2-cell code (correlation, 40 builds, first edge run); Quartus with the same routing forced was bit-identical. A later wider-window run added a third cell 100 rows away (contamination)."
+},
+"C4_X17_Y5_N0_I18->R4_X14_Y7_N0_I19": {
+"cells": [
+[
+921,
+6,
+5
+],
+[
+922,
+7,
+5
+]
+],
+"added": [
+[
+921,
+6,
+5
+],
+[
+922,
+7,
+5
+]
+],
+"evidence": "issue #41 (2026-12-14): two mul routes, both with R4_X15_Y7_I1 -> C4_X17_Y3_I13; Quartus sets (921,6,5) / (922,7,5) only in the one with this hop; of the 6 hops only in that route, 4 are priced with other cells, and C4_X17_Y6_I5 -> the multiplier line's class codes (22 solved classes) give other cells"
 }
 }
