@@ -1,0 +1,1315 @@
+{
+"C4_X3_Y5_N0_I0->LOCAL_INTERCONNECT_X3_Y6_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 48
+},
+"C4_X3_Y5_N0_I1->LOCAL_INTERCONNECT_X3_Y6_N0_I5": {
+"candidates": [
+[
+13,
+-39
+],
+[
+15,
+-39
+],
+[
+15,
+-20
+]
+],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 10
+},
+"C4_X3_Y5_N0_I10->LOCAL_INTERCONNECT_X3_Y6_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 46
+},
+"C4_X3_Y5_N0_I11->LOCAL_INTERCONNECT_X3_Y6_N0_I14": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 19
+},
+"C4_X3_Y5_N0_I13->LOCAL_INTERCONNECT_X3_Y6_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 18
+},
+"C4_X3_Y5_N0_I14->LOCAL_INTERCONNECT_X3_Y6_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 13
+},
+"C4_X3_Y5_N0_I15->LOCAL_INTERCONNECT_X3_Y6_N0_I4": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 10
+},
+"C4_X3_Y5_N0_I18->LOCAL_INTERCONNECT_X3_Y6_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 12
+},
+"C4_X3_Y5_N0_I2->LOCAL_INTERCONNECT_X3_Y6_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 36
+},
+"C4_X3_Y5_N0_I20->LOCAL_INTERCONNECT_X3_Y6_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 18
+},
+"C4_X3_Y5_N0_I21->LOCAL_INTERCONNECT_X3_Y6_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 11
+},
+"C4_X3_Y5_N0_I22->LOCAL_INTERCONNECT_X3_Y6_N0_I13": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 17
+},
+"C4_X3_Y5_N0_I3->LOCAL_INTERCONNECT_X3_Y6_N0_I6": {
+"candidates": [
+[
+15,
+-39
+],
+[
+15,
+-24
+],
+[
+19,
+-149
+],
+[
+20,
+-159
+],
+[
+20,
+-154
+],
+[
+22,
+-149
+]
+],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 11
+},
+"C4_X3_Y5_N0_I4->LOCAL_INTERCONNECT_X3_Y6_N0_I0": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 13
+},
+"C4_X3_Y5_N0_I5->LOCAL_INTERCONNECT_X3_Y6_N0_I4": {
+"candidates": [
+[
+13,
+-15
+],
+[
+14,
+-15
+],
+[
+19,
+-149
+],
+[
+20,
+-159
+],
+[
+22,
+-149
+]
+],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 10
+},
+"C4_X3_Y5_N0_I6->LOCAL_INTERCONNECT_X3_Y6_N0_I7": {
+"candidates": [
+[
+15,
+-28
+],
+[
+19,
+-149
+],
+[
+20,
+-159
+],
+[
+22,
+-149
+]
+],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 8
+},
+"C4_X3_Y5_N0_I7->LOCAL_INTERCONNECT_X3_Y6_N0_I0": {
+"candidates": [
+[
+15,
+0
+]
+],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 17
+},
+"C4_X3_Y5_N0_I8->LOCAL_INTERCONNECT_X3_Y6_N0_I4": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 8
+},
+"C4_X3_Y5_N0_I9->LOCAL_INTERCONNECT_X3_Y6_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "X3Y6",
+"uses": 35
+},
+"C4_X4_Y10_N0_I11->LOCAL_INTERCONNECT_X4_Y11_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X4_Y10_N0_I2->LOCAL_INTERCONNECT_X4_Y11_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X4_Y10_N0_I6->LOCAL_INTERCONNECT_X4_Y11_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X4_Y11_N0_I1->LOCAL_INTERCONNECT_X4_Y12_N0_I1": {
+"candidates": [],
+"control builds": 122,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X4_Y11_N0_I2->LOCAL_INTERCONNECT_X4_Y12_N0_I12": {
+"candidates": [],
+"control builds": 122,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X4_Y11_N0_I7->LOCAL_INTERCONNECT_X4_Y12_N0_I3": {
+"candidates": [],
+"control builds": 122,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X4_Y12_N0_I0->LOCAL_INTERCONNECT_X4_Y13_N0_I12": {
+"candidates": [],
+"control builds": 71,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X4_Y12_N0_I10->LOCAL_INTERCONNECT_X4_Y13_N0_I2": {
+"candidates": [],
+"control builds": 71,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X4_Y12_N0_I2->LOCAL_INTERCONNECT_X4_Y13_N0_I9": {
+"candidates": [],
+"control builds": 71,
+"group": "goal-C certified, in area",
+"uses": 21
+},
+"C4_X4_Y12_N0_I5->LOCAL_INTERCONNECT_X4_Y13_N0_I1": {
+"candidates": [],
+"control builds": 71,
+"group": "goal-C certified, in area",
+"uses": 28
+},
+"C4_X4_Y12_N0_I6->LOCAL_INTERCONNECT_X4_Y13_N0_I13": {
+"candidates": [],
+"control builds": 71,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X4_Y12_N0_I7->LOCAL_INTERCONNECT_X4_Y13_N0_I5": {
+"candidates": [
+[
+13,
+-3
+],
+[
+14,
+-4
+],
+[
+19,
+-135
+],
+[
+21,
+-144
+],
+[
+22,
+-136
+]
+],
+"control builds": 71,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X4_Y12_N0_I9->LOCAL_INTERCONNECT_X4_Y13_N0_I11": {
+"candidates": [],
+"control builds": 71,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X4_Y7_N0_I1->LOCAL_INTERCONNECT_X4_Y8_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 46
+},
+"C4_X4_Y7_N0_I11->LOCAL_INTERCONNECT_X4_Y8_N0_I7": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 26
+},
+"C4_X4_Y7_N0_I13->LOCAL_INTERCONNECT_X4_Y8_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X4_Y7_N0_I14->LOCAL_INTERCONNECT_X4_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 23
+},
+"C4_X4_Y7_N0_I18->LOCAL_INTERCONNECT_X4_Y8_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X4_Y7_N0_I2->LOCAL_INTERCONNECT_X4_Y8_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 36
+},
+"C4_X4_Y7_N0_I20->LOCAL_INTERCONNECT_X4_Y8_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X4_Y7_N0_I21->LOCAL_INTERCONNECT_X4_Y8_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X4_Y7_N0_I22->LOCAL_INTERCONNECT_X4_Y8_N0_I13": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 23
+},
+"C4_X4_Y7_N0_I4->LOCAL_INTERCONNECT_X4_Y8_N0_I6": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 20
+},
+"C4_X4_Y7_N0_I9->LOCAL_INTERCONNECT_X4_Y8_N0_I10": {
+"candidates": [
+[
+17,
+-163
+]
+],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X4_Y8_N0_I10->LOCAL_INTERCONNECT_X4_Y9_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X4_Y8_N0_I9->LOCAL_INTERCONNECT_X4_Y9_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X4_Y9_N0_I0->LOCAL_INTERCONNECT_X4_Y10_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X4_Y9_N0_I2->LOCAL_INTERCONNECT_X4_Y10_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X4_Y9_N0_I4->LOCAL_INTERCONNECT_X4_Y10_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 19
+},
+"C4_X4_Y9_N0_I8->LOCAL_INTERCONNECT_X4_Y10_N0_I4": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 9
+},
+"C4_X4_Y9_N0_I9->LOCAL_INTERCONNECT_X4_Y10_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X5_Y10_N0_I11->LOCAL_INTERCONNECT_X5_Y11_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X5_Y10_N0_I2->LOCAL_INTERCONNECT_X5_Y11_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X5_Y10_N0_I4->LOCAL_INTERCONNECT_X5_Y11_N0_I0": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X5_Y10_N0_I6->LOCAL_INTERCONNECT_X5_Y11_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X5_Y11_N0_I2->LOCAL_INTERCONNECT_X5_Y12_N0_I12": {
+"candidates": [],
+"control builds": 112,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X5_Y11_N0_I8->LOCAL_INTERCONNECT_X5_Y12_N0_I4": {
+"candidates": [],
+"control builds": 112,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X5_Y12_N0_I10->LOCAL_INTERCONNECT_X5_Y13_N0_I1": {
+"candidates": [],
+"control builds": 93,
+"group": "goal-C certified, in area",
+"uses": 20
+},
+"C4_X5_Y12_N0_I11->LOCAL_INTERCONNECT_X5_Y13_N0_I3": {
+"candidates": [],
+"control builds": 93,
+"group": "goal-C certified, in area",
+"uses": 14
+},
+"C4_X5_Y12_N0_I2->LOCAL_INTERCONNECT_X5_Y13_N0_I9": {
+"candidates": [],
+"control builds": 93,
+"group": "goal-C certified, in area",
+"uses": 9
+},
+"C4_X5_Y12_N0_I6->LOCAL_INTERCONNECT_X5_Y13_N0_I13": {
+"candidates": [],
+"control builds": 93,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X5_Y12_N0_I9->LOCAL_INTERCONNECT_X5_Y13_N0_I11": {
+"candidates": [],
+"control builds": 93,
+"group": "goal-C certified, in area",
+"uses": 20
+},
+"C4_X5_Y7_N0_I13->LOCAL_INTERCONNECT_X5_Y8_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 22
+},
+"C4_X5_Y7_N0_I14->LOCAL_INTERCONNECT_X5_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 21
+},
+"C4_X5_Y7_N0_I18->LOCAL_INTERCONNECT_X5_Y8_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X5_Y7_N0_I20->LOCAL_INTERCONNECT_X5_Y8_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 29
+},
+"C4_X5_Y7_N0_I21->LOCAL_INTERCONNECT_X5_Y8_N0_I12": {
+"candidates": [
+[
+15,
+-48
+]
+],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X5_Y7_N0_I22->LOCAL_INTERCONNECT_X5_Y8_N0_I13": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X5_Y8_N0_I10->LOCAL_INTERCONNECT_X5_Y9_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 14
+},
+"C4_X5_Y8_N0_I11->LOCAL_INTERCONNECT_X5_Y9_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X5_Y8_N0_I9->LOCAL_INTERCONNECT_X5_Y9_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X5_Y9_N0_I0->LOCAL_INTERCONNECT_X5_Y10_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 22
+},
+"C4_X5_Y9_N0_I10->LOCAL_INTERCONNECT_X5_Y10_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X5_Y9_N0_I2->LOCAL_INTERCONNECT_X5_Y10_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X5_Y9_N0_I9->LOCAL_INTERCONNECT_X5_Y10_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 19
+},
+"C4_X6_Y10_N0_I10->LOCAL_INTERCONNECT_X6_Y11_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X6_Y10_N0_I2->LOCAL_INTERCONNECT_X6_Y11_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X6_Y10_N0_I4->LOCAL_INTERCONNECT_X6_Y11_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X6_Y10_N0_I6->LOCAL_INTERCONNECT_X6_Y11_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X6_Y11_N0_I1->LOCAL_INTERCONNECT_X6_Y12_N0_I1": {
+"candidates": [],
+"control builds": 135,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X6_Y11_N0_I2->LOCAL_INTERCONNECT_X6_Y12_N0_I12": {
+"candidates": [],
+"control builds": 135,
+"group": "goal-C certified, in area",
+"uses": 14
+},
+"C4_X6_Y11_N0_I7->LOCAL_INTERCONNECT_X6_Y12_N0_I3": {
+"candidates": [],
+"control builds": 135,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X6_Y12_N0_I0->LOCAL_INTERCONNECT_X6_Y13_N0_I12": {
+"candidates": [],
+"control builds": 75,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X6_Y12_N0_I11->LOCAL_INTERCONNECT_X6_Y13_N0_I3": {
+"candidates": [],
+"control builds": 75,
+"group": "goal-C certified, in area",
+"uses": 14
+},
+"C4_X6_Y12_N0_I2->LOCAL_INTERCONNECT_X6_Y13_N0_I9": {
+"candidates": [],
+"control builds": 75,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X6_Y12_N0_I5->LOCAL_INTERCONNECT_X6_Y13_N0_I1": {
+"candidates": [],
+"control builds": 75,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X6_Y12_N0_I6->LOCAL_INTERCONNECT_X6_Y13_N0_I13": {
+"candidates": [],
+"control builds": 75,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X6_Y12_N0_I9->LOCAL_INTERCONNECT_X6_Y13_N0_I11": {
+"candidates": [],
+"control builds": 75,
+"group": "goal-C certified, in area",
+"uses": 19
+},
+"C4_X6_Y7_N0_I0->LOCAL_INTERCONNECT_X6_Y8_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X6_Y7_N0_I1->LOCAL_INTERCONNECT_X6_Y8_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 50
+},
+"C4_X6_Y7_N0_I10->LOCAL_INTERCONNECT_X6_Y8_N0_I0": {
+"candidates": [
+[
+13,
+-12
+],
+[
+20,
+-159
+]
+],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X6_Y7_N0_I13->LOCAL_INTERCONNECT_X6_Y8_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 25
+},
+"C4_X6_Y7_N0_I18->LOCAL_INTERCONNECT_X6_Y8_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X6_Y7_N0_I19->LOCAL_INTERCONNECT_X6_Y8_N0_I10": {
+"candidates": [
+[
+13,
+-7
+]
+],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X6_Y7_N0_I2->LOCAL_INTERCONNECT_X6_Y8_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 48
+},
+"C4_X6_Y7_N0_I21->LOCAL_INTERCONNECT_X6_Y8_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 20
+},
+"C4_X6_Y7_N0_I22->LOCAL_INTERCONNECT_X6_Y8_N0_I13": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X6_Y7_N0_I3->LOCAL_INTERCONNECT_X6_Y8_N0_I4": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X6_Y7_N0_I4->LOCAL_INTERCONNECT_X6_Y8_N0_I6": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X6_Y7_N0_I5->LOCAL_INTERCONNECT_X6_Y8_N0_I5": {
+"candidates": [
+[
+13,
+-12
+],
+[
+20,
+-159
+]
+],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 14
+},
+"C4_X6_Y7_N0_I7->LOCAL_INTERCONNECT_X6_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 51
+},
+"C4_X6_Y8_N0_I0->LOCAL_INTERCONNECT_X6_Y9_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 26
+},
+"C4_X6_Y8_N0_I11->LOCAL_INTERCONNECT_X6_Y9_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X6_Y8_N0_I2->LOCAL_INTERCONNECT_X6_Y9_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X6_Y8_N0_I5->LOCAL_INTERCONNECT_X6_Y9_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X6_Y8_N0_I9->LOCAL_INTERCONNECT_X6_Y9_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 21
+},
+"C4_X6_Y9_N0_I0->LOCAL_INTERCONNECT_X6_Y10_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X6_Y9_N0_I10->LOCAL_INTERCONNECT_X6_Y10_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X6_Y9_N0_I2->LOCAL_INTERCONNECT_X6_Y10_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X6_Y9_N0_I9->LOCAL_INTERCONNECT_X6_Y10_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 20
+},
+"C4_X7_Y10_N0_I10->LOCAL_INTERCONNECT_X7_Y11_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X7_Y10_N0_I11->LOCAL_INTERCONNECT_X7_Y11_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 14
+},
+"C4_X7_Y10_N0_I2->LOCAL_INTERCONNECT_X7_Y11_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X7_Y10_N0_I3->LOCAL_INTERCONNECT_X7_Y11_N0_I5": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X7_Y10_N0_I6->LOCAL_INTERCONNECT_X7_Y11_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X7_Y11_N0_I0->LOCAL_INTERCONNECT_X7_Y12_N0_I9": {
+"candidates": [],
+"control builds": 134,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X7_Y11_N0_I1->LOCAL_INTERCONNECT_X7_Y12_N0_I1": {
+"candidates": [],
+"control builds": 134,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X7_Y11_N0_I2->LOCAL_INTERCONNECT_X7_Y12_N0_I12": {
+"candidates": [],
+"control builds": 134,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X7_Y11_N0_I7->LOCAL_INTERCONNECT_X7_Y12_N0_I3": {
+"candidates": [],
+"control builds": 134,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X7_Y11_N0_I9->LOCAL_INTERCONNECT_X7_Y12_N0_I10": {
+"candidates": [],
+"control builds": 134,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X7_Y12_N0_I0->LOCAL_INTERCONNECT_X7_Y13_N0_I12": {
+"candidates": [],
+"control builds": 73,
+"group": "goal-C certified, in area",
+"uses": 19
+},
+"C4_X7_Y12_N0_I10->LOCAL_INTERCONNECT_X7_Y13_N0_I1": {
+"candidates": [],
+"control builds": 73,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X7_Y12_N0_I11->LOCAL_INTERCONNECT_X7_Y13_N0_I3": {
+"candidates": [],
+"control builds": 73,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X7_Y12_N0_I2->LOCAL_INTERCONNECT_X7_Y13_N0_I9": {
+"candidates": [],
+"control builds": 73,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X7_Y12_N0_I5->LOCAL_INTERCONNECT_X7_Y13_N0_I1": {
+"candidates": [],
+"control builds": 73,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X7_Y12_N0_I6->LOCAL_INTERCONNECT_X7_Y13_N0_I13": {
+"candidates": [],
+"control builds": 73,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X7_Y12_N0_I9->LOCAL_INTERCONNECT_X7_Y13_N0_I11": {
+"candidates": [],
+"control builds": 73,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X7_Y7_N0_I1->LOCAL_INTERCONNECT_X7_Y8_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 20
+},
+"C4_X7_Y7_N0_I13->LOCAL_INTERCONNECT_X7_Y8_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X7_Y7_N0_I14->LOCAL_INTERCONNECT_X7_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X7_Y7_N0_I18->LOCAL_INTERCONNECT_X7_Y8_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X7_Y7_N0_I20->LOCAL_INTERCONNECT_X7_Y8_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X7_Y7_N0_I21->LOCAL_INTERCONNECT_X7_Y8_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X7_Y7_N0_I3->LOCAL_INTERCONNECT_X7_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X7_Y7_N0_I5->LOCAL_INTERCONNECT_X7_Y8_N0_I5": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X7_Y8_N0_I10->LOCAL_INTERCONNECT_X7_Y9_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 20
+},
+"C4_X7_Y8_N0_I5->LOCAL_INTERCONNECT_X7_Y9_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X7_Y8_N0_I9->LOCAL_INTERCONNECT_X7_Y9_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X7_Y9_N0_I0->LOCAL_INTERCONNECT_X7_Y10_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X7_Y9_N0_I4->LOCAL_INTERCONNECT_X7_Y10_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X7_Y9_N0_I5->LOCAL_INTERCONNECT_X7_Y10_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 14
+},
+"C4_X7_Y9_N0_I9->LOCAL_INTERCONNECT_X7_Y10_N0_I11": {
+"candidates": [
+[
+14,
+-55
+]
+],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X8_Y10_N0_I1->LOCAL_INTERCONNECT_X8_Y11_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X8_Y10_N0_I10->LOCAL_INTERCONNECT_X8_Y11_N0_I11": {
+"candidates": [
+[
+15,
+-55
+]
+],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X8_Y10_N0_I11->LOCAL_INTERCONNECT_X8_Y11_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 19
+},
+"C4_X8_Y11_N0_I0->LOCAL_INTERCONNECT_X8_Y12_N0_I9": {
+"candidates": [],
+"control builds": 138,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X8_Y11_N0_I2->LOCAL_INTERCONNECT_X8_Y12_N0_I12": {
+"candidates": [],
+"control builds": 138,
+"group": "goal-C certified, in area",
+"uses": 21
+},
+"C4_X8_Y11_N0_I7->LOCAL_INTERCONNECT_X8_Y12_N0_I3": {
+"candidates": [],
+"control builds": 138,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X8_Y11_N0_I8->LOCAL_INTERCONNECT_X8_Y12_N0_I4": {
+"candidates": [],
+"control builds": 138,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X8_Y12_N0_I10->LOCAL_INTERCONNECT_X8_Y13_N0_I2": {
+"candidates": [],
+"control builds": 79,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X8_Y12_N0_I2->LOCAL_INTERCONNECT_X8_Y13_N0_I9": {
+"candidates": [],
+"control builds": 79,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X8_Y12_N0_I6->LOCAL_INTERCONNECT_X8_Y13_N0_I13": {
+"candidates": [],
+"control builds": 79,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X8_Y12_N0_I8->LOCAL_INTERCONNECT_X8_Y13_N0_I4": {
+"candidates": [],
+"control builds": 79,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X8_Y12_N0_I9->LOCAL_INTERCONNECT_X8_Y13_N0_I11": {
+"candidates": [],
+"control builds": 79,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X8_Y7_N0_I13->LOCAL_INTERCONNECT_X8_Y8_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X8_Y7_N0_I14->LOCAL_INTERCONNECT_X8_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X8_Y7_N0_I18->LOCAL_INTERCONNECT_X8_Y8_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X8_Y7_N0_I22->LOCAL_INTERCONNECT_X8_Y8_N0_I13": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X8_Y7_N0_I7->LOCAL_INTERCONNECT_X8_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 24
+},
+"C4_X8_Y8_N0_I10->LOCAL_INTERCONNECT_X8_Y9_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X8_Y8_N0_I2->LOCAL_INTERCONNECT_X8_Y9_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X8_Y8_N0_I9->LOCAL_INTERCONNECT_X8_Y9_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X8_Y9_N0_I0->LOCAL_INTERCONNECT_X8_Y10_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X8_Y9_N0_I10->LOCAL_INTERCONNECT_X8_Y10_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X8_Y9_N0_I2->LOCAL_INTERCONNECT_X8_Y10_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 14
+},
+"C4_X8_Y9_N0_I9->LOCAL_INTERCONNECT_X8_Y10_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X9_Y10_N0_I1->LOCAL_INTERCONNECT_X9_Y11_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 18
+},
+"C4_X9_Y10_N0_I11->LOCAL_INTERCONNECT_X9_Y11_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 24
+},
+"C4_X9_Y10_N0_I2->LOCAL_INTERCONNECT_X9_Y11_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X9_Y10_N0_I4->LOCAL_INTERCONNECT_X9_Y11_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 30
+},
+"C4_X9_Y10_N0_I5->LOCAL_INTERCONNECT_X9_Y11_N0_I6": {
+"candidates": [
+[
+15,
+-4
+]
+],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X9_Y11_N0_I0->LOCAL_INTERCONNECT_X9_Y12_N0_I9": {
+"candidates": [],
+"control builds": 105,
+"group": "goal-C certified, in area",
+"uses": 11
+},
+"C4_X9_Y11_N0_I1->LOCAL_INTERCONNECT_X9_Y12_N0_I1": {
+"candidates": [],
+"control builds": 105,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X9_Y11_N0_I2->LOCAL_INTERCONNECT_X9_Y12_N0_I12": {
+"candidates": [],
+"control builds": 105,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X9_Y11_N0_I3->LOCAL_INTERCONNECT_X9_Y12_N0_I3": {
+"candidates": [],
+"control builds": 105,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X9_Y12_N0_I10->LOCAL_INTERCONNECT_X9_Y13_N0_I2": {
+"candidates": [],
+"control builds": 86,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X9_Y12_N0_I2->LOCAL_INTERCONNECT_X9_Y13_N0_I9": {
+"candidates": [],
+"control builds": 86,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X9_Y12_N0_I3->LOCAL_INTERCONNECT_X9_Y13_N0_I5": {
+"candidates": [
+[
+21,
+-154
+]
+],
+"control builds": 86,
+"group": "goal-C certified, in area",
+"uses": 9
+},
+"C4_X9_Y12_N0_I4->LOCAL_INTERCONNECT_X9_Y13_N0_I3": {
+"candidates": [],
+"control builds": 86,
+"group": "goal-C certified, in area",
+"uses": 8
+},
+"C4_X9_Y7_N0_I0->LOCAL_INTERCONNECT_X9_Y8_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 31
+},
+"C4_X9_Y7_N0_I1->LOCAL_INTERCONNECT_X9_Y8_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X9_Y7_N0_I13->LOCAL_INTERCONNECT_X9_Y8_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X9_Y7_N0_I14->LOCAL_INTERCONNECT_X9_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 15
+},
+"C4_X9_Y7_N0_I2->LOCAL_INTERCONNECT_X9_Y8_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 10
+},
+"C4_X9_Y7_N0_I20->LOCAL_INTERCONNECT_X9_Y8_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 12
+},
+"C4_X9_Y7_N0_I3->LOCAL_INTERCONNECT_X9_Y8_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 23
+},
+"C4_X9_Y8_N0_I2->LOCAL_INTERCONNECT_X9_Y9_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 19
+},
+"C4_X9_Y8_N0_I9->LOCAL_INTERCONNECT_X9_Y9_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X9_Y9_N0_I0->LOCAL_INTERCONNECT_X9_Y10_N0_I12": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 16
+},
+"C4_X9_Y9_N0_I10->LOCAL_INTERCONNECT_X9_Y10_N0_I2": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 23
+},
+"C4_X9_Y9_N0_I2->LOCAL_INTERCONNECT_X9_Y10_N0_I9": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 13
+},
+"C4_X9_Y9_N0_I4->LOCAL_INTERCONNECT_X9_Y10_N0_I1": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X9_Y9_N0_I5->LOCAL_INTERCONNECT_X9_Y10_N0_I3": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 17
+},
+"C4_X9_Y9_N0_I9->LOCAL_INTERCONNECT_X9_Y10_N0_I11": {
+"candidates": [],
+"control builds": 300,
+"group": "goal-C certified, in area",
+"uses": 10
+}
+}

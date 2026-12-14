@@ -188,6 +188,24 @@ def main() -> int:
             why.append("decode incomplete (unknown cells or ambiguous destinations)")
         elif e.returncode or "EQUIVALENT (" not in e.stdout:
             why.append("decompiled netlist not proven equivalent")
+        # issue #47: a registered LE whose combinational output also leaves the LE (to another LUT or the output pin):
+        # the assembler writes no output select for it (only unregistered LEs get one), Quartus sets the second-path
+        # select at the LE's frame +8 (rd89007 in goal D, combout in goal C), and the decoder doesn't require it
+        try:
+            import ynet as _yn
+            _l, _r, _p, _d = _yn.read(os.path.join(OUT, f"{top}.json"), top)
+            _des, _ck = _yn.pack(_l, _r)
+            _uses = {}
+            for _k, _dd in _des.items():
+                for _net in _dd["inputs"].values():
+                    _uses.setdefault(_net, []).append(_k)
+            _outs = {n for k_, v_ in _p.items() if _d.get(k_) == "output" for n in v_}
+            _bad = [k_ for k_, dd in _des.items() if dd.get("registered") and (_uses.get(dd["net"]) or dd["net"] in _outs)]
+            if _bad:
+                why.append(f"a registered LE's combinational output also used ({', '.join(_bad[:4])}): its output select "
+                           f"isn't modelled (issue #47)")
+        except Exception as _ex:                         # noqa: BLE001  (fail closed if the check can't run)
+            why.append(f"the registered-LE output check failed to run: {_ex}")
         mm = re.search(r"not modelled: (\{.*?\})", out or "")
         if mm:
             import ast as _ast
