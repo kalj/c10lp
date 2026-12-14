@@ -51,9 +51,8 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
 - **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
-- **Open issues:** #5 (validation spread), #41 (a hand correction in hopfix.json gives R4_X15_Y7_I1 -> C4_X17_Y3_I13
-  two cells that belong elsewhere: standard mode only; shows when the regenerated M9K paths reroute `mul`), #43
-  (refusals over the empty design's D5 driver LAB).
+- **Open issues:** #5 (validation spread), #43 (refusals over the empty design's D5 driver LAB). Closed 2026-12-14: #41 (a hand correction in hopfix.json had put two
+  cells on the wrong hop; moved, M9K / DSP tables regenerated, regress 7 / 7), #42.
 - **benny r3-114 done** (82,300 builds; 63,229 keys solved; held-out 3 failing of 2,952,123 uses, 29 failing keys,
   which the merge rejects). **Merge pending:** the merge overwrites tracked tables and the permission check stopped
   it; waiting for the user. r3-115 (the row-pooled solve) is queued on benny.
