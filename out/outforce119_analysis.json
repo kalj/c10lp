@@ -418,7 +418,18 @@
     765
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [
+   [
+    815,
+    769
+   ],
+   [
+    817,
+    765
+   ]
+  ],
+  "verdict": "differ",
+  "verdict (routing area)": "own cells inside the model"
  },
  "C4_X14_Y7_N0_I17->R24_X0_Y7_N0_I20": {
   "code_unknown": false,
@@ -839,7 +850,18 @@
     485
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [
+   [
+    815,
+    489
+   ],
+   [
+    817,
+    485
+   ]
+  ],
+  "verdict": "differ",
+  "verdict (routing area)": "own cells inside the model"
  },
  "C4_X14_Y9_N0_I23->R24_X0_Y11_N0_I20": {
   "code_unknown": false,
@@ -952,7 +974,18 @@
     765
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    815,
+    752
+   ],
+   [
+    818,
+    765
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "C4_X5_Y3_N0_I23->C4_X5_Y0_N0_I46": {
   "code_unknown": false,
@@ -977,7 +1010,18 @@
     168
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    245,
+    168
+   ],
+   [
+    248,
+    168
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "C4_X5_Y4_N0_I14->C4_X5_Y0_N0_I9": {
   "code_unknown": false,
@@ -1006,7 +1050,18 @@
     292
    ]
   ],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [
+   [
+    245,
+    292
+   ],
+   [
+    248,
+    292
+   ]
+  ],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "C4_X6_Y0_N0_I43->LOCAL_INTERCONNECT_X6_Y0_N0_I2": {
   "code_unknown": false,
@@ -1059,7 +1114,9 @@
     4
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "own cells inside the model"
  },
  "C4_X6_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I6": {
   "code_unknown": false,
@@ -1340,7 +1397,9 @@
     4
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [],
+  "verdict": "differ",
+  "verdict (routing area)": "own cells inside the model"
  },
  "C4_X6_Y4_N0_I20->C4_X6_Y0_N0_I34": {
   "code_unknown": false,
@@ -1365,7 +1424,18 @@
     254
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    254
+   ],
+   [
+    283,
+    254
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "C4_X6_Y6_N0_I20->C16_X6_Y0_N0_I6": {
   "code_unknown": false,
@@ -1878,7 +1948,18 @@
     4
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [
+   [
+    273,
+    397
+   ],
+   [
+    276,
+    410
+   ]
+  ],
+  "verdict": "differ",
+  "verdict (routing area)": "own cells inside the model"
  },
  "LE_BUFFER_X10_Y10_N0_I30->R4_X6_Y10_N0_I31": {
   "code_unknown": false,
@@ -1967,7 +2048,18 @@
     659
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    379,
+    659
+   ],
+   [
+    381,
+    659
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "LE_BUFFER_X10_Y6_N0_I30->R4_X6_Y6_N0_I31": {
   "code_unknown": false,
@@ -2056,7 +2148,18 @@
     379
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    379,
+    379
+   ],
+   [
+    381,
+    379
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17": {
   "code_unknown": false,
@@ -2197,7 +2300,58 @@
     262
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    484,
+    237
+   ],
+   [
+    485,
+    236
+   ],
+   [
+    488,
+    213
+   ],
+   [
+    488,
+    225
+   ],
+   [
+    488,
+    241
+   ],
+   [
+    488,
+    252
+   ],
+   [
+    488,
+    262
+   ],
+   [
+    489,
+    213
+   ],
+   [
+    489,
+    225
+   ],
+   [
+    489,
+    241
+   ],
+   [
+    489,
+    252
+   ],
+   [
+    489,
+    262
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model inside own cells"
  },
  "LE_BUFFER_X6_Y11_N0_I30->C4_X5_Y7_N0_I23": {
   "code_unknown": false,
@@ -2222,7 +2376,18 @@
     729
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    245,
+    729
+   ],
+   [
+    246,
+    729
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "LE_BUFFER_X6_Y3_N0_I30->C4_X5_Y0_N0_I46": {
   "code_unknown": false,
@@ -2439,7 +2604,18 @@
     4
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [
+   [
+    245,
+    169
+   ],
+   [
+    246,
+    169
+   ]
+  ],
+  "verdict": "differ",
+  "verdict (routing area)": "differ"
  },
  "LE_BUFFER_X6_Y9_N0_I31->C4_X6_Y5_N0_I23": {
   "code_unknown": false,
@@ -2464,7 +2640,18 @@
     589
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    588
+   ],
+   [
+    282,
+    589
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "LE_BUFFER_X7_Y14_N0_I24->C4_X6_Y10_N0_I20": {
   "code_unknown": false,
@@ -2489,7 +2676,18 @@
     955
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    954
+   ],
+   [
+    281,
+    955
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "LE_BUFFER_X7_Y14_N0_I26->C4_X6_Y10_N0_I22": {
   "code_unknown": false,
@@ -2514,7 +2712,18 @@
     943
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    943
+   ],
+   [
+    281,
+    943
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "LE_BUFFER_X7_Y14_N0_I30->C4_X6_Y10_N0_I22": {
   "code_unknown": false,
@@ -2539,7 +2748,18 @@
     943
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    942
+   ],
+   [
+    281,
+    943
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "LE_BUFFER_X7_Y2_N0_I30->C4_X6_Y0_N0_I40": {
   "code_unknown": false,
@@ -2688,7 +2908,18 @@
     4
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [
+   [
+    280,
+    102
+   ],
+   [
+    281,
+    103
+   ]
+  ],
+  "verdict": "differ",
+  "verdict (routing area)": "differ"
  },
  "LE_BUFFER_X7_Y4_N0_I30->C4_X6_Y0_N0_I42": {
   "code_unknown": false,
@@ -2713,7 +2944,18 @@
     243
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    242
+   ],
+   [
+    281,
+    243
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X12_Y4_N0_I30->R24_X0_Y4_N0_I19": {
   "code_unknown": false,
@@ -2898,7 +3140,74 @@
     295
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    483,
+    246
+   ],
+   [
+    486,
+    275
+   ],
+   [
+    488,
+    225
+   ],
+   [
+    488,
+    241
+   ],
+   [
+    488,
+    252
+   ],
+   [
+    488,
+    262
+   ],
+   [
+    488,
+    275
+   ],
+   [
+    488,
+    283
+   ],
+   [
+    488,
+    295
+   ],
+   [
+    489,
+    225
+   ],
+   [
+    489,
+    241
+   ],
+   [
+    489,
+    252
+   ],
+   [
+    489,
+    262
+   ],
+   [
+    489,
+    275
+   ],
+   [
+    489,
+    283
+   ],
+   [
+    489,
+    295
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model inside own cells"
  },
  "R4_X14_Y2_N0_I27->R4_X11_Y2_N0_I31": {
   "code_unknown": false,
@@ -2983,7 +3292,14 @@
     118
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    817,
+    118
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X15_Y10_N0_I29->R24_X0_Y10_N0_I20": {
   "code_unknown": false,
@@ -3068,7 +3384,18 @@
     695
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    850,
+    670
+   ],
+   [
+    853,
+    695
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model inside own cells"
  },
  "R4_X23_Y2_N0_I29->R24_X0_Y2_N0_I12": {
   "code_unknown": false,
@@ -3189,7 +3516,18 @@
     135
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    1120,
+    110
+   ],
+   [
+    1123,
+    135
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X3_Y2_N0_I1->C4_X5_Y0_N0_I7": {
   "code_unknown": false,
@@ -3210,7 +3548,18 @@
     159
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    245,
+    159
+   ],
+   [
+    246,
+    159
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model inside own cells"
  },
  "R4_X4_Y14_N0_I15->C4_X5_Y10_N0_I23": {
   "code_unknown": false,
@@ -3235,7 +3584,18 @@
     939
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    245,
+    939
+   ],
+   [
+    247,
+    939
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X5_Y12_N0_I20->C4_X6_Y8_N0_I14": {
   "code_unknown": true,
@@ -3251,7 +3611,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20": {
   "code_unknown": false,
@@ -3332,7 +3694,9 @@
     707
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [],
+  "verdict": "differ",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X5_Y4_N0_I2->C4_X6_Y0_N0_I6": {
   "code_unknown": true,
@@ -3577,7 +3941,14 @@
     298
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [
+   [
+    282,
+    298
+   ]
+  ],
+  "verdict": "differ",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X5_Y8_N0_I20->C4_X6_Y4_N0_I14": {
   "code_unknown": true,
@@ -3593,7 +3964,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X6_Y2_N0_I28->C4_X5_Y0_N0_I35": {
   "code_unknown": true,
@@ -3622,7 +3995,9 @@
     4
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [],
+  "verdict": "differ",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X6_Y2_N0_I31->C4_X6_Y0_N0_I40": {
   "code_unknown": false,
@@ -3859,7 +4234,18 @@
     102
    ]
   ],
-  "verdict": "differ"
+  "own (routing area)": [
+   [
+    280,
+    102
+   ],
+   [
+    281,
+    102
+   ]
+  ],
+  "verdict": "differ",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X6_Y8_N0_I17->C4_X6_Y4_N0_I12": {
   "code_unknown": true,
@@ -3871,7 +4257,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X7_Y10_N0_I29->C4_X6_Y6_N0_I21": {
   "code_unknown": true,
@@ -3887,7 +4275,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X7_Y10_N0_I31->C4_X6_Y6_N0_I22": {
   "code_unknown": true,
@@ -3903,7 +4293,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X7_Y11_N0_I31->C4_X6_Y7_N0_I22": {
   "code_unknown": true,
@@ -3919,7 +4311,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X7_Y12_N0_I31->C4_X6_Y8_N0_I22": {
   "code_unknown": true,
@@ -3935,7 +4329,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X7_Y14_N0_I31->C4_X6_Y10_N0_I22": {
   "code_unknown": true,
@@ -3951,7 +4347,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X7_Y14_N0_I33->C4_X6_Y10_N0_I20": {
   "code_unknown": false,
@@ -3976,7 +4374,18 @@
     954
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    954
+   ],
+   [
+    281,
+    954
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X7_Y1_N0_I18->C4_X6_Y0_N0_I1": {
   "code_unknown": false,
@@ -4001,7 +4410,18 @@
     95
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    94
+   ],
+   [
+    281,
+    95
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X7_Y1_N0_I31->C4_X6_Y0_N0_I41": {
   "code_unknown": false,
@@ -4030,7 +4450,14 @@
     4
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    281,
+    32
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X7_Y2_N0_I29->C4_X6_Y0_N0_I36": {
   "code_unknown": false,
@@ -4047,7 +4474,14 @@
     109
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    281,
+    109
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X7_Y4_N0_I28->C4_X6_Y0_N0_I34": {
   "code_unknown": false,
@@ -4072,7 +4506,18 @@
     254
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    255
+   ],
+   [
+    281,
+    254
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X7_Y4_N0_I33->C4_X6_Y0_N0_I34": {
   "code_unknown": false,
@@ -4097,7 +4542,18 @@
     254
    ]
   ],
-  "verdict": "model = own cells"
+  "own (routing area)": [
+   [
+    280,
+    254
+   ],
+   [
+    281,
+    254
+   ]
+  ],
+  "verdict": "model = own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X7_Y6_N0_I29->C4_X6_Y2_N0_I21": {
   "code_unknown": true,
@@ -4113,7 +4569,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X7_Y7_N0_I31->C4_X6_Y3_N0_I22": {
   "code_unknown": true,
@@ -4129,7 +4587,9 @@
    ]
   ],
   "own": [],
-  "verdict": "own cells inside the model"
+  "own (routing area)": [],
+  "verdict": "own cells inside the model",
+  "verdict (routing area)": "own cells inside the model"
  },
  "R4_X8_Y14_N0_I31->R4_X5_Y14_N0_I32": {
   "code_unknown": false,
@@ -4202,7 +4662,14 @@
     942
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    345,
+    942
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X8_Y8_N0_I31->R4_X5_Y8_N0_I32": {
   "code_unknown": false,
@@ -4275,7 +4742,14 @@
     522
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    345,
+    522
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  },
  "R4_X9_Y12_N0_I22->R4_X6_Y12_N0_I23": {
   "code_unknown": false,
@@ -4360,6 +4834,13 @@
     847
    ]
   ],
-  "verdict": "model inside own cells"
+  "own (routing area)": [
+   [
+    380,
+    847
+   ]
+  ],
+  "verdict": "model inside own cells",
+  "verdict (routing area)": "model = own cells"
  }
 }
