@@ -57,8 +57,8 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
 - **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
-- **Open issues:** #5 (validation spread: 4,859 of goal C's 17,646 class keys exercised by validated designs, 27.5%; no goal-C certificate outside the measured area yet), #45 (directly measured codes: 36 in the goal-D table), #46 (row-pooled keys
-  withdrawn: a legality guard needed), #47 (rd89007: an unmodelled output select, a goal-C gap, refused in strict mode now; the 1,718-key hold waits for Kepler).
+- **Open issues:** #5 (validation spread: 4,859 of goal C's 17,646 class keys exercised by validated designs, 27.5%; no goal-C certificate outside the measured area yet), #45 (directly measured codes: 36 in the goal-D table), #46 (row pooling dropped, the user's decision;
+  271 short C4-step per-row keys held for a guard), #47 (rd89007: an unmodelled output select, a goal-C gap, refused in strict mode now; the 1,718-key hold waits for Kepler).
 - **benny r3-114 done** (82,300 builds; 63,229 keys solved; held-out 3 failing of 2,952,123 uses, 29 failing keys,
   which the merge rejects). **Merge pending:** the merge overwrites tracked tables and the permission check stopped
   it; waiting for the user. r3-115 (the row-pooled solve) is queued on benny.
