@@ -352,8 +352,13 @@ class Decoder:
         import asm
         bit = lambda c: rbf[32 + c[0] * 255 + c[1]] >> c[2] & 1
         want = {}
+        # the empty design's own D5 driver cleared, except cells the decoded configuration itself sets (asm.finish clears
+        # zero_own minus the design's set cells: issue #43, rd84073 placed a LUT in LE0 of X10Y10, the driver's LE, and its
+        # decoded LUT-input selects set two of these cells)
+        mine = frozenset().union(*chosen.values()) if chosen else frozenset()
         for c in json.load(open(os.path.join(OUT, "zero_own_bits.json"))):
-            want[tuple(c)] = 0
+            if tuple(c) not in mine:
+                want[tuple(c)] = 0
         for f, p_, b_, v in json.load(open(os.path.join(OUT, "clockmodel_blink24p_from_blink24q_global.json"))):
             want[(f, p_, b_)] = 1 if v else 0
         mux = {tuple(c) for c in d5["cells"]}

@@ -3277,19 +3277,11 @@
 "code_unknown": true,
 "evidence": "issue #44 (2026-12-14): the model's cells of C4_X26_Y17_N0_I21->C4_X26_Y14_N0_I21 lie inside those of C4_X26_Y14_N0_I21 -> C4_X26_Y10_N0_I21 (routed together in 3 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
 },
-"C4_X26_Y14_N0_I21->C4_X26_Y10_N0_I21": {
-"code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of C4_X26_Y17_N0_I21->C4_X26_Y14_N0_I21 lie inside those of C4_X26_Y14_N0_I21 -> C4_X26_Y10_N0_I21 (routed together in 3 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
-},
 "C4_X26_Y18_N0_I21->C4_X26_Y15_N0_I21": {
 "code_unknown": true,
 "evidence": "issue #44 (2026-12-14): the model's cells of C4_X26_Y18_N0_I21->C4_X26_Y15_N0_I21 lie inside those of C4_X26_Y15_N0_I21 -> C4_X26_Y11_N0_I21 (routed together in 19 corpus builds); one of the two codes carries the other's cells; the other hop (C4_X26_Y15_N0_I21 -> C4_X26_Y11_N0_I21) is certified"
 },
 "C4_X26_Y21_N0_I21->C4_X26_Y18_N0_I21": {
-"code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of C4_X26_Y21_N0_I21->C4_X26_Y18_N0_I21 lie inside those of C4_X26_Y18_N0_I21 -> C4_X26_Y14_N0_I21 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
-},
-"C4_X26_Y18_N0_I21->C4_X26_Y14_N0_I21": {
 "code_unknown": true,
 "evidence": "issue #44 (2026-12-14): the model's cells of C4_X26_Y21_N0_I21->C4_X26_Y18_N0_I21 lie inside those of C4_X26_Y18_N0_I21 -> C4_X26_Y14_N0_I21 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
 },
@@ -3309,37 +3301,21 @@
 "code_unknown": true,
 "evidence": "issue #44 (2026-12-14): the model's cells of C4_X6_Y8_N0_I12->C4_X6_Y4_N0_I12 lie inside those of C4_X6_Y4_N0_I12 -> C4_X6_Y0_N0_I2 (routed together in 165 corpus builds); one of the two codes carries the other's cells; the other hop (C4_X6_Y4_N0_I12 -> C4_X6_Y0_N0_I2) is certified"
 },
-"LE_BUFFER_X14_Y12_N0_I16->C4_X13_Y8_N0_I18": {
-"code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X14_Y12_N0_I16->C4_X13_Y8_N0_I18 lie inside those of C4_X13_Y8_N0_I18 -> LOCAL_INTERCONNECT_X14_Y10_N0_I15 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
-},
 "C4_X13_Y8_N0_I18->LOCAL_INTERCONNECT_X14_Y10_N0_I15": {
 "code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X14_Y12_N0_I16->C4_X13_Y8_N0_I18 lie inside those of C4_X13_Y8_N0_I18 -> LOCAL_INTERCONNECT_X14_Y10_N0_I15 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
-},
-"LE_BUFFER_X14_Y8_N0_I13->C4_X13_Y4_N0_I16": {
-"code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X14_Y8_N0_I13->C4_X13_Y4_N0_I16 lie inside those of C4_X13_Y4_N0_I16 -> LOCAL_INTERCONNECT_X14_Y6_N0_I28 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
+"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X14_Y12_N0_I16->C4_X13_Y8_N0_I18 lie inside those of C4_X13_Y8_N0_I18 -> LOCAL_INTERCONNECT_X14_Y10_N0_I15 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced; the goal-D solved code of this hop's class (fuzz, held out) is the model's cells minus the predecessor's: the model absorbed them"
 },
 "C4_X13_Y4_N0_I16->LOCAL_INTERCONNECT_X14_Y6_N0_I28": {
 "code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X14_Y8_N0_I13->C4_X13_Y4_N0_I16 lie inside those of C4_X13_Y4_N0_I16 -> LOCAL_INTERCONNECT_X14_Y6_N0_I28 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
-},
-"LE_BUFFER_X29_Y28_N0_I24->C4_X28_Y24_N0_I20": {
-"code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X29_Y28_N0_I24->C4_X28_Y24_N0_I20 lie inside those of C4_X28_Y24_N0_I20 -> LOCAL_INTERCONNECT_X29_Y27_N0_I28 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
+"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X14_Y8_N0_I13->C4_X13_Y4_N0_I16 lie inside those of C4_X13_Y4_N0_I16 -> LOCAL_INTERCONNECT_X14_Y6_N0_I28 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced; the goal-D solved code of this hop's class (fuzz, held out) is the model's cells minus the predecessor's: the model absorbed them"
 },
 "C4_X28_Y24_N0_I20->LOCAL_INTERCONNECT_X29_Y27_N0_I28": {
 "code_unknown": true,
 "evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X29_Y28_N0_I24->C4_X28_Y24_N0_I20 lie inside those of C4_X28_Y24_N0_I20 -> LOCAL_INTERCONNECT_X29_Y27_N0_I28 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
 },
-"LE_BUFFER_X6_Y8_N0_I15->C4_X5_Y4_N0_I17": {
-"code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X6_Y8_N0_I15->C4_X5_Y4_N0_I17 lie inside those of C4_X5_Y4_N0_I17 -> LOCAL_INTERCONNECT_X6_Y6_N0_I29 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
-},
 "C4_X5_Y4_N0_I17->LOCAL_INTERCONNECT_X6_Y6_N0_I29": {
 "code_unknown": true,
-"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X6_Y8_N0_I15->C4_X5_Y4_N0_I17 lie inside those of C4_X5_Y4_N0_I17 -> LOCAL_INTERCONNECT_X6_Y6_N0_I29 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced"
+"evidence": "issue #44 (2026-12-14): the model's cells of LE_BUFFER_X6_Y8_N0_I15->C4_X5_Y4_N0_I17 lie inside those of C4_X5_Y4_N0_I17 -> LOCAL_INTERCONNECT_X6_Y6_N0_I29 (routed together in 1 corpus builds); one of the two codes carries the other's cells; neither is certified, both unpriced; the goal-D solved code of this hop's class (fuzz, held out) is the model's cells minus the predecessor's: the model absorbed them"
 },
 "R4_X5_Y4_N0_I2->C4_X6_Y0_N0_I6": {
 "code_unknown": true,
