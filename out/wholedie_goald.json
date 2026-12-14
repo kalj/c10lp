@@ -1,0 +1,116 @@
+{
+ "rd86000": {
+  "certified": false,
+  "why": "round 0: net n8 fails; le0 leaves X6Y5 (3 LABs left)",
+  "seconds": 738
+ },
+ "rd86001": {
+  "certified": false,
+  "why": "round 0: net n18 fails; le7 leaves X7Y6 (2 LABs left)",
+  "seconds": 206
+ },
+ "rd86002": {
+  "certified": true,
+  "why": "certified",
+  "seconds": 144,
+  "identical": true,
+  "xcheck": "fit rc 0; RCF errors 0 []; branches honoured 49 / 49 | whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
+ },
+ "rd86003": {
+  "certified": false,
+  "why": "round 0: net n8 fails; le0 leaves X7Y6 (3 LABs left)",
+  "seconds": 5
+ },
+ "rd86004": {
+  "certified": true,
+  "why": "certified",
+  "seconds": 56,
+  "identical": true,
+  "xcheck": "fit rc 0; RCF errors 0 []; branches honoured 40 / 40 | whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
+ },
+ "rd86005": {
+  "certified": true,
+  "why": "certified",
+  "seconds": 291,
+  "identical": true,
+  "xcheck": "fit rc 0; RCF errors 0 []; branches honoured 29 / 29 | whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
+ },
+ "rd86006": {
+  "certified": true,
+  "why": "certified",
+  "seconds": 40,
+  "identical": true,
+  "xcheck": "fit rc 0; RCF errors 0 []; branches honoured 16 / 16 | whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
+ },
+ "rd86007": {
+  "certified": false,
+  "why": "round 0: net n17 fails; le6 leaves X6Y5 (3 LABs left)",
+  "seconds": 583
+ },
+ "rd86008": {
+  "certified": true,
+  "why": "certified",
+  "seconds": 20,
+  "identical": true,
+  "xcheck": "fit rc 0; RCF errors 0 []; branches honoured 27 / 27 | whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
+ },
+ "rd86009": {
+  "certified": false,
+  "why": "round 0: net n12 fails; le4 leaves X6Y5 (3 LABs left)",
+  "seconds": 100
+ },
+ "rd86010": {
+  "certified": false,
+  "why": "round 0: net n14 fails; le3 leaves X4Y6 (3 LABs left)",
+  "seconds": 719
+ },
+ "rd86011": {
+  "certified": false,
+  "why": "round 0: net n15 fails; le3 leaves X6Y6 (3 LABs left)",
+  "seconds": 1133
+ },
+ "rd86012": {
+  "certified": true,
+  "why": "certified",
+  "seconds": 7,
+  "identical": true,
+  "xcheck": "fit rc 0; RCF errors 0 []; branches honoured 30 / 30 | whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
+ },
+ "rd86013": {
+  "certified": true,
+  "why": "certified",
+  "seconds": 45,
+  "identical": true,
+  "xcheck": "fit rc 0; RCF errors 0 []; branches honoured 21 / 21 | whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
+ },
+ "rd86014": {
+  "certified": false,
+  "why": "STRICT: refused, 2 hops neither rule nor measured here",
+  "seconds": 3
+ },
+ "rd86015": {
+  "certified": false,
+  "why": "round 0: net n7 fails and no pin-fed end has another LAB to go to ({'obuf_Q': 'X6Y0/OBUF_D5', 'le3': 'X6Y6/LE15_LUT'})",
+  "seconds": 3
+ },
+ "rd86016": {
+  "certified": false,
+  "why": "round 0: net n7 fails and no pin-fed end has another LAB to go to ({'obuf_Q': 'X6Y0/OBUF_D5', 'le4': 'X6Y6/LE15_LUT'})",
+  "seconds": 194
+ },
+ "rd86017": {
+  "certified": false,
+  "why": "round 0: net n11 fails; le1 leaves X6Y6 (3 LABs left)",
+  "seconds": 105
+ },
+ "rd86018": {
+  "certified": false,
+  "why": "round 0: net n7 fails and no pin-fed end has another LAB to go to ({'obuf_Q': 'X6Y0/OBUF_D5', 'le4': 'X6Y7/LE15_LUT'})",
+  "seconds": 170
+ },
+ "rd86019": {
+  "certified": false,
+  "why": "round 0: net n7 fails and no pin-fed end has another LAB to go to ({'obuf_Q': 'X6Y0/OBUF_D5', 'le7': 'X6Y6/LE15_LUT'})",
+  "seconds": 512
+ }
+}

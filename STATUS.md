@@ -80,6 +80,10 @@ Mistral):**
    from those. Random campaigns now add 1-2 points a night. Track coverage per class key beside D2's per-switch figure.
 2. **Measure D3 directly:** route goal-D designs with no region box at all; the failures show which missing switches
    matter (nextpnr-xilinx / Trellis route only documented pips and route fine with some missing).
+   **Measured (2026-12-14, out/wholedie_goald.json, 20 of 30 designs before a timeout stopped the run):** 7 certified,
+   7 identical; **only 1 refused for unmeasured switches**; 12 failed routing in the few LABs next to the pins that
+   the pin-path library reaches (X4-X7, Y5-Y6: pin-fed LUTs and the output LUT may sit only there). So for small
+   designs the limit is pin access, not core coverage: step 3 comes before more core coverage for D3.
 3. **Far-side reach (D4):** a long-wire (R24 / C16) and pin-path forcing campaign; today goal D certifies only where
    the pin paths reach (X0-X19).
 4. **Structural class audit:** find every row / column where codes or wire numbering change and give it its own class
