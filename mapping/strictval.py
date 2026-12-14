@@ -126,6 +126,8 @@ def _one(seed: int, regions: list) -> dict:
     # SV_MAXREG > 8: the bigger class (10..SV_MAXREG registers; C2's 70% target for 10-37)
     # SV_ENA=1: every design with a clock enable (issue #4; with SV_NOENA=0 the enables can't become logic)
     mx = int(os.environ.get("SV_MAXREG", "8"))
+    if os.environ.get("SV_GEN") == "3":                  # issue #47's pattern on purpose (designcheck.design3)
+        return run_design(f"rd{seed}", DC.design3(seed), regions)
     if os.environ.get("SV_GEN") == "2":                  # the broader generator (issue #3)
         return run_design(f"rd{seed}", DC.design2(seed, mx), regions)
     return run_design(f"rd{seed}", DC.design(seed, mx, os.environ.get("SV_ENA") == "1"), regions)

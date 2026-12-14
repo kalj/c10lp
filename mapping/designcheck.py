@@ -49,6 +49,44 @@ def design(seed: int, maxreg: int = 8, ena: bool = False) -> str:
 
 
 
+def design3(seed: int) -> str:
+    """Issue #47's pattern on purpose (Kepler: a batch made to contain it before strict mode stops refusing it): a wire
+    w that one register stores (so the LUT and that register share an LE) and that also leaves the LE, to another
+    register's logic (a local line or an LE buffer, wherever placement puts the reader) or straight to Q; that
+    register itself used by other logic or not.  Whether the packed netlist really has the pattern is counted after
+    synthesis (strictval's records + ynet), not assumed."""
+    rnd = random.Random(seed ^ 0x47)
+    nreg = rnd.randint(3, 6)
+    pins = ["A", "B", "C", "D"]
+    regs = [f"r[{i}]" for i in range(nreg)]
+    k = rnd.randrange(nreg)                                # r[k] <= w: the LE holding w's LUT and r[k]
+    to_q = rnd.random() < 0.5                              # w leaves to Q, or to another register's logic
+    k_used = rnd.random() < 0.5                            # r[k] read by other logic, or only kept alive by Q
+    others = [r for r in regs if r != regs[k]]
+    w_terms = rnd.sample(pins, 2) + rnd.sample(others, min(2, len(others)))
+    lines = [f"// random design {seed}, generator 3 (mapping/designcheck.py design3: issue #47's pattern)",
+             f"module rd{seed}(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);",
+             f"  reg [{nreg - 1}:0] r = 0;",
+             f"  wire w = ({' ^ '.join(w_terms[:2])}) {rnd.choice(['&', '|', '^'])} ({' ^ '.join(w_terms[2:]) or 'A'});",
+             f"  always @(posedge K) {regs[k]} <= w;"]
+    for i, r in enumerate(regs):
+        if i == k:
+            continue
+        pool = [x for x in regs if x != r and (k_used or x != regs[k])] + pins
+        terms = rnd.sample(pool, min(3, len(pool)))
+        if not to_q and i == (k + 1) % nreg:
+            terms = ["w"] + [t for t in terms if t != "w"][:2]  # w read by another register's logic
+        if k_used and i == (k + 2) % nreg and regs[k] not in terms:
+            terms = [regs[k]] + terms[:2]                   # r[k] read by other logic (else synthesis drops it)
+        lines.append(f"  always @(posedge K) {r} <= {' ^ '.join(terms)};")
+    q = ["w"] if to_q else []
+    q += [regs[k]] if not k_used else []
+    q += rnd.sample(others, min(2, len(others)))
+    lines.append(f"  assign Q = {' ^ '.join(q)};")
+    lines.append("endmodule")
+    return "\n".join(lines) + "\n"
+
+
 def design2(seed: int, maxreg: int = 8) -> str:
     """The broader generator (issue #3): besides design()'s single-level functions,
       - multi-level logic: shared intermediate wires (functions of pins, registers and earlier wires), each used by
