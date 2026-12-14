@@ -214,6 +214,10 @@ class Project:
                 blk = re.sub(r"route_port = \w+;", f"route_port = {rp};", blk)
             text = text[:blk0] + blk + text[blk1 + 1:]
         first = {pb[0]: text[:text.index(f"signal_name = {pb[0]} {{")].count("\n") + 1 for pb in probes}
+        # each probe's block, first and last line: an RCF error belongs to a probe only inside its own block (2026-12-14:
+        # the old window, the path's length + 64 lines, charged errors in the next, unprobed blocks to the probe before
+        # them: r3-125 had one hop "refused" in all 4,000 builds)
+        last = {pb[0]: text[:text.index("\n}", text.index(f"signal_name = {pb[0]} {{"))].count("\n") + 2 for pb in probes}
         open(os.path.join(self.work, "fuzz.rcf"), "w").write(text)
         self._qsf(True)
         try:
@@ -232,8 +236,7 @@ class Project:
             for pb in probes:
                 sg, old, new = pb[:3]
                 sl = first[sg]
-                mine = [e for e in errs if e > sl and (e - sl - 1) < len(new) + 64 and
-                        not any(first[o] > sl and e > first[o] for o in first if o != sg)]
+                mine = [e for e in errs if sl < e <= last[sg]]
                 want = [rcf_name(x) for x in new]
                 g = got.get(sg, [])
                 ok = any(g[i:i + len(want)] == want for i in range(len(g)))
