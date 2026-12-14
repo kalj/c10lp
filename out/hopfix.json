@@ -3355,50 +3355,5 @@
 ]
 ],
 "evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [822, 1049] (frame, row) set in none, the others in all"
-},
-"C4_X14_Y7_N0_I17->R24_X0_Y7_N0_I20": {
-"cells": [
-[
-815,
-238,
-6
-],
-[
-817,
-234,
-6
-]
-],
-"evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [822, 768] (frame, row) set in none, the others in all"
-},
-"C4_X5_Y4_N0_I14->C4_X5_Y0_N0_I9": {
-"cells": [
-[
-245,
-41,
-6
-],
-[
-248,
-41,
-6
-]
-],
-"evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [248, 572] (frame, row) set in none, the others in all"
-},
-"C4_X6_Y6_N0_I20->C16_X6_Y0_N0_I6": {
-"cells": [
-[
-273,
-146,
-6
-],
-[
-276,
-159,
-6
-]
-],
-"evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [275, 14] (frame, row) set in none, the others in all"
 }
 }
