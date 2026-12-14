@@ -200,6 +200,7 @@ out/*
 !out/wwcheck_runs/ww_T2uv_report.json
 !out/wwcheck_runs/ww_live_report.json
 !out/wwcheck_runs/ww_live_uv_report.json
+!out/wwcheck_wide_report.json
 !out/xcheck_rechecks.json
 !out/ypnr_avoid.json
 !out/zero_own_bits.json
