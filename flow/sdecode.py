@@ -355,7 +355,9 @@ class Decoder:
         # the empty design's own D5 driver cleared, except cells the decoded configuration itself sets (asm.finish clears
         # zero_own minus the design's set cells: issue #43, rd84073 placed a LUT in LE0 of X10Y10, the driver's LE, and its
         # decoded LUT-input selects set two of these cells)
-        mine = frozenset().union(*chosen.values()) if chosen else frozenset()
+        # (Kepler on #43: not any chosen element, or a leftover driver decoded as elements would waive its own check; only
+        # the LUT-input selects of decoded LEs, which is what rd84073's two cells were)
+        mine = frozenset().union(*(c_ for (k_, _d), c_ in chosen.items() if isinstance(k_, tuple) and k_ and k_[0] == "lutin"))
         for c in json.load(open(os.path.join(OUT, "zero_own_bits.json"))):
             if tuple(c) not in mine:
                 want[tuple(c)] = 0
