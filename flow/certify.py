@@ -257,6 +257,12 @@ class Strict:
         # (mapping/outforce.py, measurehop.py: >= 4 honoured builds, the same cells in each)
         self.csol_pool = load("measured_classsolve_accepted_pooled.json") if os.environ.get("C10LP_GOALD") == "1" else {}
         self.direct = load("measured_goald_direct.json") if os.environ.get("C10LP_GOALD") == "1" else {}
+        # goal D, the existence gate (2026-12-14, after #46): with out/goald_exists.json present (hops shown to exist at
+        # their position: routed by Quartus in a corpus build or honoured when forced; mapping/existence.py), a solved
+        # class code certifies only a switch in that set.  Absent file: no gate (until the campaign's data is in)
+        _ex = load("goald_exists.json") if os.environ.get("C10LP_GOALD") == "1" else {}
+        # {"by_key": {solved key: [[x, y], ...]}}: the positions (v's LAB) where that key's switch is shown to exist
+        self.exists = {k: {tuple(p_) for p_ in ps} for k, ps in _ex.get("by_key", {}).items()} if isinstance(_ex, dict) else {}
         # hops Quartus refused in a cross-check (hopfix.json "refused"): no other source may certify them (review T2:
         # three had a correlation code that won)
         _hf = load("hopfix.json")
@@ -408,6 +414,8 @@ class Strict:
                 model = self.m.bits(u, v)
                 f0, l0 = _CS.vanchor(pv[1], pv[2], self.anc)
                 rel = sorted([f - f0, i + self.lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
+                if self.exists and (pv[1], pv[2]) not in self.exists.get("|".join(map(str, _kp if pooled else _k)), ()):
+                    return "not: not shown to exist at this position (existence gate)"
                 if model and sorted(map(tuple, model)) == sorted(map(tuple, cells)) and rel == sorted(map(list, e["code"])):
                     return ("solved for its class (row-pooled key, corpus, equal to the model)" if pooled
                             else "solved for its class (corpus, equal to the model)")
