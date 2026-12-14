@@ -549,6 +549,10 @@ class Model:
             return list(self._iop[f"{u}->{v}"])
         if f"{u}->{v}" in self._fix:
             e = self._fix[f"{u}->{v}"]
+            # a legal hop whose code isn't known (issue #44: the model gave R4 -> C4 corner turns the next C4 -> C4 hop's
+            # cells, learnt from corpus routes that nearly always take both): not priced, so no database offers it
+            if e.get("code_unknown"):
+                return None
             # refused by Quartus: no hop.  Except where a Quartus route of the corpus uses the hop (the pin path
             # library, iopaths.py: allow_rcf_refused), a refusal from an RCF error is the error's context, not the
             # hop (the 4 D5 output paths lost on 2026-11-29: LE_BUFFER -> C4 refused after a cross-check)

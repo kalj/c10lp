@@ -34,6 +34,8 @@ out/*
 !out/holdout_report_worker_b.json
 !out/hopfix.json
 !out/hopsolve_flow.json
+!out/i44_dup.json
+!out/i44_dup_subset.json
 !out/ioe.json
 !out/iopath_support.json
 !out/iopaths.json
@@ -82,6 +84,7 @@ out/*
 !out/newclass_keys.json
 !out/onecell.json
 !out/outpath_10_3_30.json
+!out/outpath_onehop.json
 !out/padmap.json
 !out/peeled.json
 !out/peeled_drv.json
@@ -126,6 +129,7 @@ out/*
 !out/strictval_goald_gen2.json
 !out/strictval_goald_spread.json
 !out/strictval_goald_spread2.json
+!out/strictval_goald_spread3.json
 !out/strictval_inside_spread.json
 !out/strictval_noena39.json
 !out/strictval_prefer1.json
@@ -172,6 +176,7 @@ out/*
 !out/validated_switches.json
 !out/validation_manifest.json
 !out/verified_hops.json
+!out/wholedie_goald.json
 !out/wwcheck_goalc_report.json
 !out/wwcheck_report.json
 !out/wwcheck_report_prev.json
