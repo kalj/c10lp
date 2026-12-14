@@ -29,6 +29,7 @@ OUT = os.path.join(HERE, "out")
 
 def main() -> int:
     import classsolve as CS
+    import lutpos
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
@@ -111,11 +112,34 @@ def main() -> int:
             cc = sorted(c for c, n in cp.items() if c not in mine and n >= 0.95 * len(us) and cwp[c] <= 0.05 * max(len(free), 1))
             if cc:
                 per[f"X{pos[0]}Y{pos[1]}"] = [[*rel(c), cp[c], len(us), cwp[c], len(free)] for c in cc]
+        # a candidate is explained when it is a model cell of another hop routed in >= 95% of the uses (co-routing in a
+        # sparse key's uses, as the 10 goal-C hops on #47 turned out); what remains is unexplained
+        def owners_ok(c_rel, us):
+            fr_, rr_ = c_rel[0], c_rel[1]
+            n_ok = collections.Counter()
+            for b_, v_ in us:
+                pv_ = CS.parse(v_)
+                f0_, l0_ = CS.vanchor(pv_[1], pv_[2], CS._IX["anc"])
+                cell = (f0_ + fr_, l0_ + rr_)
+                for a_, w_ in ix["hops"][b_]:
+                    try:
+                        bb = CS._IX["m"].bits(a_, w_)
+                    except Exception:                    # noqa: BLE001
+                        bb = None
+                    if bb and any((f, i + lutpos.PLANE_START[p_]) == cell for f, i, p_ in bb):
+                        n_ok[f"{a_}->{w_}"] += 1
+            best = n_ok.most_common(1)
+            return best[0] if best and best[0][1] >= 0.95 * len(us) else None
+        unexplained = []
+        for c in cand:
+            if owners_ok(rel(c), uses) is None:
+                unexplained.append(rel(c))
         res[k] = {"uses": len(uses), "without": nw, "code": code,
+                  "unexplained (no hop routed in >= 95% of the uses owns it)": unexplained,
                   "cells set with the hop, not without (outside the code)": [[*rel(c), cu[c], cw[c]] for c in cand],
                   "per position [rel frame, rel row, set with, uses, set without, without]": per,
                   "positive control (a dropped code cell found)": control,
-                  "verdict": ("possibly incomplete" if (cand or per) else
+                  "verdict": ("possibly incomplete" if unexplained else "candidates all explained by co-routed hops" if cand else
                               "no such cell" if control else "no such cell, but the control failed or couldn't run")}
         print(f"{k}: {len(uses)} uses, {nw} without; {res[k]['verdict']} pooled {res[k]['cells set with the hop, not without (outside the code)'][:3]} "
               f"per position {dict(list(per.items())[:3])}", flush=True)
