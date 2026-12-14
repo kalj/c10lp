@@ -42,23 +42,18 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   (certified without this check having judged them; bounded by direct measurement instead); direct
   measurement of random samples: one-data-source tier 0 wrong of 269 (95% bound 1.4%), keys the whole-window check
   can't judge 1 doubtful of 264 (2.1%), the new position classes 0 of 264 (1.4%).
-- **Goal D validation (D4):** 530 fresh designs with C10LP_GOALD=1: 453 certified, 452 Quartus-identical, 1 false
-  (rd81076, a goal-C edge rule, #40, fixed), certified in 74 region boxes. Since the fix: 300 designs spread over the
-  outside region boxes, 266 certified, 266 identical, 0 false; 1 refused by the flow's own check after its certificate
-  (#43, fixed). D4 asks for 500 with 0 false all over the die: the count is there, "all over the die" is not yet
-  (goal D reaches X0-X19 well; the far side waits for plan step 3). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
-  neighbourhood (goal C: 1).
+- **Goal D validation (D4):** 730 fresh designs with C10LP_GOALD=1: 628 certified, 617 Quartus-identical, **11
+  false**: rd81076 (#40, fixed); 9 in batch 5 from row-pooled keys (#46, withdrawn); rd89007 in batch 6 (#47, open: a
+  cell next to an async clear with enable; no direct code involved). Batch 6 (directly measured codes): 11 designs used
+  them, all identical.
 - **Waiting for you:** the r3-114 merge (the permission check stopped it; it overwrites four tracked worker tables in
   out/ and the merged goal-D table, as after every campaign); whether goal D adds row-pooled keys (step 1b); whether goal D gets a table of directly
   measured codes (#45 part 2).
 - **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
-- **Open issues:** #5 (validation spread), #45 (output-path hops measured directly, r3-119: 23 confirm the model,
-  5 over-claimed codes corrected; whether goal D gets a table of directly measured codes waits for the user). Closed 2026-12-14: #43 (decoder refused designs reusing the empty design's
-  D5-driver LE; rd84073 Quartus-identical), #44 (76 model codes confounded with a neighbouring hop's, none certified:
-  now unpriced, hopfix `code_unknown`). Closed 2026-12-14: #41 (a hand correction in hopfix.json had put two
-  cells on the wrong hop; moved, M9K / DSP tables regenerated, regress 7 / 7), #42.
+- **Open issues:** #5 (validation spread), #45 (directly measured codes: 36 in the goal-D table), #46 (row-pooled keys
+  withdrawn: a legality guard needed), #47 (false certificate rd89007, possibly goal C).
 - **benny r3-114 done** (82,300 builds; 63,229 keys solved; held-out 3 failing of 2,952,123 uses, 29 failing keys,
   which the merge rejects). **Merge pending:** the merge overwrites tracked tables and the permission check stopped
   it; waiting for the user. r3-115 (the row-pooled solve) is queued on benny.
