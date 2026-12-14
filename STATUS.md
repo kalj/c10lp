@@ -116,6 +116,9 @@ pooled codes as before; the result is a new solve (benny), compared key by key w
 failing uses of 2.74 M (per-row: 3 of 2.95 M); all 31 evaluation-half failures and 854 of 888 selection-half failures
 were hops into R4 from any source. Other target kinds: 13,110 pooled keys, 0 evaluation-half failures. **r3-117**
 pools every kind except hops into R4 and is tested the same way; nothing pooled is merged before that test.
+**r3-117: passes** (failing keys 35 vs 29 per-row; 1 failing of 2.89 M evaluation uses vs 3 of 2.95 M). Next: the
+coverage it adds, then a decision on switching the key (a key-scheme change for goal D: certify, coverage, holdout and
+the merge all use classsolve.key_of).
 Clean room stays: Mistral (Cyclone V) took its routing from Quartus's own databases; we measure everything instead.
 
 Milestones and where they stand (2026-12-13):
