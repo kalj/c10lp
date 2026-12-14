@@ -51,8 +51,9 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
 - **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
-- **Open issues:** #5 (validation spread), #43 (refusals over the empty design's D5 driver LAB). Closed 2026-12-14:
-  #44 (82 model codes confounded with a neighbouring hop's, none certified: now unpriced, hopfix `code_unknown`). Closed 2026-12-14: #41 (a hand correction in hopfix.json had put two
+- **Open issues:** #5 (validation spread). Closed 2026-12-14: #43 (decoder refused designs reusing the empty design's
+  D5-driver LE; rd84073 Quartus-identical), #44 (76 model codes confounded with a neighbouring hop's, none certified:
+  now unpriced, hopfix `code_unknown`). Closed 2026-12-14: #41 (a hand correction in hopfix.json had put two
   cells on the wrong hop; moved, M9K / DSP tables regenerated, regress 7 / 7), #42.
 - **benny r3-114 done** (82,300 builds; 63,229 keys solved; held-out 3 failing of 2,952,123 uses, 29 failing keys,
   which the merge rejects). **Merge pending:** the merge overwrites tracked tables and the permission check stopped
