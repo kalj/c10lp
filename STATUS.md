@@ -49,7 +49,7 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   (goal D reaches X0-X19 well; the far side waits for plan step 3). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
   neighbourhood (goal C: 1).
 - **Waiting for you:** the r3-114 merge (the permission check stopped it; it overwrites four tracked worker tables in
-  out/ and the merged goal-D table, as after every campaign).
+  out/ and the merged goal-D table, as after every campaign); whether goal D adds row-pooled keys (step 1b).
 - **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
@@ -118,7 +118,9 @@ were hops into R4 from any source. Other target kinds: 13,110 pooled keys, 0 eva
 pools every kind except hops into R4 and is tested the same way; nothing pooled is merged before that test.
 **r3-117: passes** (failing keys 35 vs 29 per-row; 1 failing of 2.89 M evaluation uses vs 3 of 2.95 M). Next: the
 coverage it adds, then a decision on switching the key (a key-scheme change for goal D: certify, coverage, holdout and
-the merge all use classsolve.key_of).
+the merge all use classsolve.key_of). **Coverage (read-only):** per-row + pooled tables together would take
+unverified from 17.6% to 11.0% (47,079 switches; part of it r3-114's unmerged corpus); pooled alone loses 35,410
+per-row switches, so both tables, per-row first. Waiting for the user's decision.
 Clean room stays: Mistral (Cyclone V) took its routing from Quartus's own databases; we measure everything instead.
 
 Milestones and where they stand (2026-12-13):
