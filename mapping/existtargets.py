@@ -65,6 +65,7 @@ def main() -> int:
     del ix
     global _ROUTED
     _ROUTED = routed
+    SG.st.exists = {}                                    # the gate this list feeds must not filter it (2026-12-14)
     labs = sorted(SG.labs)
     stwalk.fill(labs, False, int(opt("--jobs", "8")))  # the whole-die walk first (cached; parallel)
     out, c, bykey = [], collections.Counter(), {}
