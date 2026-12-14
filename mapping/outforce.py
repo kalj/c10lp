@@ -49,6 +49,8 @@ def main() -> int:
     if "--only" in a:
         hops = {k: e for k, e in hops.items() if k == opt(a, "--only", "")}
     lib = json.load(open(os.path.join(OUT, "iopaths.json")))["output"]
+    import basegen as B
+    labs = sorted((x, y) for (x, y), _f, _l in B.labs())
     nb = int(opt(a, "--builds", "6"))
     rnd = random.Random(int(opt(a, "--seed", "1")))
     wf, wr = (int(x) for x in opt(a, "--window", "6,30").split(","))
@@ -78,8 +80,9 @@ def main() -> int:
         rr = range(min(r for _f, r in model) - wr, max(r for _f, r in model) + wr + 1)
         rec = {"path": path, "dst LE": [tx, ty, tn], "builds": [], "model": [list(c) for c in model]}
         for k in range(nb):
-            sx = min(max(tx + rnd_.randint(-2, 2), 1), 40)
-            sy = min(max(ty + rnd_.randint(-2, 2), 1), 28)
+            # a source LE in a real LAB near the target (r3-118: a random spot in the M9K column X13 made Quartus refuse the
+            # base design, "illegal location assignment")
+            sx, sy = rnd_.choice([p_ for p_ in labs if abs(p_[0] - tx) <= 2 and abs(p_[1] - ty) <= 2] or [(tx, ty)])
             sn = rnd_.choice([n for n in range(0, 32, 2) if (sx, sy, n) != (tx, ty, tn)])
             mk = rnd_.randrange(len(xdev.FZ_MASKS))
             job = xdev.Job("c10_016", f"fz:{rnd_.randrange(10**6)}:" + "_".join(map(str, (sx, sy, sn, tx, ty, tn, mk))),
@@ -95,8 +98,8 @@ def main() -> int:
                 if rbf and b["honoured"]:
                     b["model cells"] = [bit(rbf, c) for c in model]
                     b["window set"] = sorted([f, r] for f in fr for r in rr if bit(rbf, (f, r)))
-            except Exception as ex:                       # noqa: BLE001
-                b["error"] = str(ex)[:200]
+            except (Exception, SystemExit) as ex:         # noqa: BLE001  (a failed base build exits: one build lost, not the run)
+                b["error"] = f"{type(ex).__name__}: {ex}"[:200]
             rec["builds"].append(b)
         hon = [b for b in rec["builds"] if b.get("honoured") and "window set" in b]
         rec["honoured"] = len(hon)
