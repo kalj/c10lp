@@ -75,19 +75,47 @@ def main() -> int:
             w = [s for on, s in builds if hop in on]
             wo = [s for on, s in builds if not any(h_.endswith("->" + v) for h_ in on)]
             ctrl = [(fr + 1, row) for fr, row in cells]
+            cnt = lambda c: [sum(1 for b in w if c in idx and idx[c] in b), sum(1 for b in wo if c in idx and idx[c] in b)]
+            # completeness (Kepler on #45): window cells outside the code set in every build with the hop and clear in
+            # >= 95% of builds without it; needs a run with --probe-window (else only code cells and controls are read)
+            win = r.get("_probe_window")
+            extra = None
+            if win and w:
+                pf, pr = win
+                near = {(fr + df, row + dr) for fr, row in cells for df in range(-pf, pf + 1) for dr in range(-pr, pr + 1)}
+                extra = sorted([c[0], c[1], *cnt(c)] for c in near - set(cells)
+                               if c in idx and all(idx[c] in b for b in w)
+                               and sum(1 for b in wo if idx[c] in b) <= 0.05 * max(len(wo), 1))
+            # the completeness reading must be able to fail: a code cell dropped on purpose must show as such a cell
+            cdrop = None
+            if win and w and len(cells) >= 2:
+                c0 = cells[0]
+                cdrop = (c0 in idx and all(idx[c0] in b for b in w)
+                         and sum(1 for b in wo if idx[c0] in b) <= 0.05 * max(len(wo), 1))
+            rec = {"completeness control (a dropped code cell is found)": cdrop,
+                   "with": len(w), "without": len(wo), "code cells [frame, row, set with, set without]":
+                   [[c[0], c[1], *cnt(c)] for c in cells], "control": [[c[0], c[1], *cnt(c)] for c in ctrl],
+                   "cells outside the code set with, clear without": extra}
             if len(w) < 4:
-                report[hop] = f"{len(w)} builds with the hop (< 4)"
+                rec["verdict"] = f"{len(w)} builds with the hop (< 4)"
             elif not judge(cells, idx, w, wo):
-                report[hop] = "code cells not set in every build with the hop and clear in every build without it"
+                rec["verdict"] = "code cells not set in every build with the hop and clear in every build without it"
             elif judge(ctrl, idx, w, wo):
-                report[hop] = "the control passed too (the reading can't tell a wrong code here)"
+                rec["verdict"] = "the control passed too (the reading can't tell a wrong code here)"
+            elif cdrop is False:
+                rec["verdict"] = "the completeness control failed (a dropped code cell isn't found)"
+            elif extra:
+                rec["verdict"] = "held: cells outside the code set with the hop and clear without it (incomplete code?)"
+            elif extra is None:
+                rec["verdict"] = "no completeness reading (run outforce with --probe-window)"
             else:
                 table[hop] = {"cells": sorted(list(c) for c in mc), "builds": len(w), "without": len(wo), "evidence": f}
-                report[hop] = f"measured: {len(w)} builds with, {len(wo)} without; control rejected"
+                rec["verdict"] = f"measured: {len(w)} builds with, {len(wo)} without; control rejected; no cell outside the code"
+            report[hop] = rec
     json.dump(table, open(os.path.join(OUT, "measured_goald_direct.json"), "w"), indent=0, sort_keys=True)
     json.dump(report, open(os.path.join(OUT, "measured_goald_direct_report.json"), "w"), indent=0, sort_keys=True)
     print(f"{len(table)} hops measured directly -> out/measured_goald_direct.json; not entered: "
-          f"{dict(collections.Counter(v for v in report.values() if not v.startswith('measured')))}")
+          f"{dict(collections.Counter((v if isinstance(v, str) else v['verdict']) for v in report.values() if not (v if isinstance(v, str) else v['verdict']).startswith('measured')))}")
     return 0
 
 

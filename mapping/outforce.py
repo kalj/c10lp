@@ -64,8 +64,16 @@ def main() -> int:
     # every build reads every hop's code cells and a control per hop (its cells one frame over: a code that is wrong
     # on purpose, which the reading must report as wrong), so each cell is judged in builds with the hop and without it
     # (Kepler on #45: set in every build with the hop, clear in every build without it, and a control)
-    probe = sorted({tuple(c) for e in hops.values() for c in e["model"]} |
-                   {(c[0] + 1, c[1]) for e in hops.values() for c in e["model"]})
+    probe = {tuple(c) for e in hops.values() for c in e["model"]} | {(c[0] + 1, c[1]) for e in hops.values() for c in e["model"]}
+    # --probe-window F,R (Kepler on #45, completeness): every cell within F frames / R rows of each hop's code cells is read
+    # in every build too, so a cell outside the code that is set with the hop and clear without it shows (no background
+    # subtraction: the reader judges with / without per cell)
+    if "--probe-window" in a:
+        pf, pr = (int(x) for x in opt(a, "--probe-window", "8,40").split(","))
+        probe |= {(f + df, r + dr) for e in hops.values() for f, r in e["model"]
+                  for df in range(-pf, pf + 1) for dr in range(-pr, pr + 1)}
+        res["_probe_window"] = [pf, pr]
+    probe = sorted(probe)
     res["_probe"] = [list(c) for c in probe]
     import threading
     from concurrent.futures import ThreadPoolExecutor
