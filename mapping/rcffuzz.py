@@ -177,7 +177,11 @@ def build(plan, seed):
     os.makedirs(FUZZ, exist_ok=True)
     open(os.path.join(FUZZ, name + ".rbf"), "wb").write(rbf)
     paths = {f"{sg}#{k}": [[n] for n in res] for sg, bl in routes.items() for k, (res, _dst) in enumerate(bl)}
-    json.dump({"job": name, "paths": paths, "forced": dict(zip(tags, [bool(ok) for ok, _m in fits]))},
+    # "forced_msg": honoured / rerouted / "rcf error at hop K" (K = the resource's index in the forced path): an RCF error
+    # pins a refusal to one hop, the existence oracle (the user's OK, 2026-12-14: pass / fail per hop and position)
+    json.dump({"job": name, "paths": paths, "forced": dict(zip(tags, [bool(ok) for ok, _m in fits])),
+               "forced_msg": dict(zip(tags, [m for _ok, m in fits])),
+               "forced_path": dict(zip(tags, [p_[2] for p_ in probes]))},
               open(os.path.join(FUZZ, name + ".route.json"), "w"))
     return {"seed": seed, "nets": len(probes), "honoured": sum(bool(ok) for ok, _m in fits)}
 

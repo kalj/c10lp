@@ -1,0 +1,1421 @@
+{
+ "probe8_0": {
+  "key": "29|C4|23|0|-4|x6y2",
+  "hop": "LE_BUFFER_X6_Y10_N0_I29->C4_X6_Y6_N0_I23",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_1": {
+  "key": "R4|7|-2|0|33|x7y3",
+  "hop": "R4_X5_Y11_N0_I7->LOCAL_INTERCONNECT_X7_Y11_N0_I33",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_2": {
+  "key": "23|R4|33|-3|0|x1y0",
+  "hop": "LE_BUFFER_X9_Y8_N0_I23->R4_X6_Y8_N0_I33",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 222
+ },
+ "probe8_3": {
+  "key": "C4|0|0|0|9|x4y1",
+  "hop": "C4_X4_Y9_N0_I0->LOCAL_INTERCONNECT_X4_Y9_N0_I9",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 11
+ },
+ "probe8_4": {
+  "key": "R4|27|-2|0|24|x5y1",
+  "hop": "R4_X3_Y9_N0_I27->LOCAL_INTERCONNECT_X5_Y9_N0_I24",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_5": {
+  "key": "R4|13|-3|0|27|x1y3",
+  "hop": "R4_X6_Y11_N0_I13->LOCAL_INTERCONNECT_X9_Y11_N0_I27",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_6": {
+  "key": "C4|13|-1|-2|23|x1y0",
+  "hop": "C4_X8_Y6_N0_I13->LOCAL_INTERCONNECT_X9_Y8_N0_I23",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_7": {
+  "key": "7|C4|3|-1|1|x0y2",
+  "hop": "LE_BUFFER_X8_Y10_N0_I7->C4_X7_Y11_N0_I3",
+  "certified": true,
+  "identical": true,
+  "why": "",
+  "target used": true,
+  "switches": [
+   "C16_X2_Y1_N0_I6->R4_X3_Y8_N0_I14",
+   "C16_X2_Y1_N0_I7->R4_X3_Y8_N0_I3",
+   "C16_X3_Y1_N0_I7->R4_X4_Y8_N0_I6",
+   "C16_X4_Y1_N0_I6->R4_X5_Y8_N0_I12",
+   "C4_X5_Y0_N0_I45->LOCAL_INTERCONNECT_X6_Y0_N0_I14",
+   "C4_X5_Y4_N0_I12->R4_X6_Y5_N0_I1",
+   "C4_X5_Y4_N0_I23->C4_X5_Y0_N0_I45",
+   "C4_X6_Y10_N0_I1->LOCAL_INTERCONNECT_X7_Y11_N0_I18",
+   "C4_X6_Y6_N0_I1->C4_X6_Y10_N0_I1",
+   "C4_X6_Y7_N0_I12->LOCAL_INTERCONNECT_X6_Y8_N0_I0",
+   "C4_X7_Y11_N0_I3->LOCAL_INTERCONNECT_X7_Y11_N0_I6",
+   "C4_X7_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y10_N0_I28",
+   "C4_X8_Y10_N0_I1->LOCAL_INTERCONNECT_X8_Y10_N0_I3",
+   "C4_X8_Y6_N0_I1->C4_X8_Y10_N0_I1",
+   "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N1_I1->C16_X3_Y1_N0_I7",
+   "IO_DATAIN_X3_Y0_N2_I1->C16_X4_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I7",
+   "LE_BUFFER_X6_Y8_N0_I1->C4_X5_Y4_N0_I12",
+   "LE_BUFFER_X6_Y8_N0_I30->C4_X5_Y4_N0_I23",
+   "LE_BUFFER_X7_Y11_N0_I0->C4_X7_Y7_N0_I12",
+   "LE_BUFFER_X7_Y11_N0_I1->C4_X6_Y7_N0_I12",
+   "LE_BUFFER_X8_Y10_N0_I7->C4_X7_Y11_N0_I3",
+   "R4_X3_Y8_N0_I14->LOCAL_INTERCONNECT_X6_Y8_N0_I13",
+   "R4_X3_Y8_N0_I3->LOCAL_INTERCONNECT_X6_Y8_N0_I31",
+   "R4_X4_Y8_N0_I6->LOCAL_INTERCONNECT_X6_Y8_N0_I21",
+   "R4_X5_Y8_N0_I12->LOCAL_INTERCONNECT_X6_Y8_N0_I26",
+   "R4_X6_Y5_N0_I1->C4_X6_Y6_N0_I1",
+   "R4_X6_Y5_N0_I1->C4_X8_Y6_N0_I1"
+  ],
+  "seconds": 21
+ },
+ "probe8_8": {
+  "key": "27|C4|10|0|1|x6y2",
+  "hop": "LE_BUFFER_X6_Y10_N0_I27->C4_X6_Y11_N0_I10",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_9": {
+  "key": "R4|6|-2|0|20|x7y2",
+  "hop": "R4_X5_Y10_N0_I6->LOCAL_INTERCONNECT_X7_Y10_N0_I20",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_10": {
+  "key": "27|R4|30|-3|0|x7y0",
+  "hop": "LE_BUFFER_X7_Y8_N0_I27->R4_X4_Y8_N0_I30",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 238
+ },
+ "probe8_11": {
+  "key": "LE_BUFFER|31|-1|0|29|x7y3",
+  "hop": "LE_BUFFER_X6_Y11_N0_I31->LOCAL_INTERCONNECT_X7_Y11_N0_I29",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_12": {
+  "key": "18|C4|19|-1|-4|x5y2",
+  "hop": "LE_BUFFER_X5_Y10_N0_I18->C4_X4_Y6_N0_I19",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 11
+ },
+ "probe8_13": {
+  "key": "22|C4|20|-1|-4|x1y1",
+  "hop": "LE_BUFFER_X9_Y9_N0_I22->C4_X8_Y5_N0_I20",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_14": {
+  "key": "10|C4|4|0|1|x4y2",
+  "hop": "LE_BUFFER_X4_Y10_N0_I10->C4_X4_Y11_N0_I4",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_15": {
+  "key": "R4>C4|30|-2|10|0|1|1|x4y1",
+  "hop": "R4_X2_Y9_N0_I30->C4_X4_Y10_N0_I10",
+  "certified": true,
+  "identical": true,
+  "why": "",
+  "target used": false,
+  "switches": [
+   "C16_X2_Y1_N0_I2->C16_X2_Y2_N0_I0",
+   "C16_X2_Y2_N0_I0->R4_X3_Y7_N0_I2",
+   "C16_X3_Y1_N0_I5->R4_X4_Y7_N0_I10",
+   "C16_X3_Y1_N0_I7->R4_X4_Y8_N0_I6",
+   "C16_X4_Y1_N0_I4->C4_X4_Y5_N0_I11",
+   "C4_X4_Y10_N0_I8->LOCAL_INTERCONNECT_X5_Y10_N0_I32",
+   "C4_X4_Y5_N0_I11->LOCAL_INTERCONNECT_X5_Y8_N0_I28",
+   "C4_X4_Y6_N0_I12->LOCAL_INTERCONNECT_X5_Y9_N0_I29",
+   "C4_X4_Y8_N0_I2->LOCAL_INTERCONNECT_X5_Y8_N0_I27",
+   "C4_X4_Y8_N0_I7->LOCAL_INTERCONNECT_X5_Y8_N0_I21",
+   "C4_X4_Y9_N0_I1->LOCAL_INTERCONNECT_X5_Y9_N0_I32",
+   "C4_X5_Y0_N0_I45->LOCAL_INTERCONNECT_X6_Y0_N0_I14",
+   "C4_X5_Y4_N0_I23->C4_X5_Y0_N0_I45",
+   "C4_X5_Y6_N0_I12->LOCAL_INTERCONNECT_X5_Y8_N0_I13",
+   "C4_X5_Y9_N0_I0->LOCAL_INTERCONNECT_X5_Y10_N0_I12",
+   "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I2",
+   "IO_DATAIN_X3_Y0_N1_I1->C16_X3_Y1_N0_I7",
+   "IO_DATAIN_X3_Y0_N2_I0->C16_X4_Y1_N0_I4",
+   "IO_DATAIN_X3_Y0_N4_I0->C16_X3_Y1_N0_I5",
+   "LE_BUFFER_X5_Y10_N0_I0->C4_X5_Y6_N0_I12",
+   "LE_BUFFER_X5_Y10_N0_I1->C4_X4_Y6_N0_I12",
+   "LE_BUFFER_X5_Y8_N0_I0->C4_X5_Y9_N0_I0",
+   "LE_BUFFER_X5_Y8_N0_I1->C4_X4_Y9_N0_I1",
+   "LE_BUFFER_X5_Y8_N0_I31->C4_X5_Y4_N0_I23",
+   "LE_BUFFER_X5_Y9_N0_I22->C4_X4_Y10_N0_I8",
+   "R4_X3_Y7_N0_I2->C4_X4_Y8_N0_I2",
+   "R4_X4_Y7_N0_I10->C4_X4_Y8_N0_I7",
+   "R4_X4_Y8_N0_I6->LOCAL_INTERCONNECT_X5_Y8_N0_I32"
+  ],
+  "seconds": 21
+ },
+ "probe8_16": {
+  "key": "16|C4|18|-1|-4|x0y2",
+  "hop": "LE_BUFFER_X8_Y10_N0_I16->C4_X7_Y6_N0_I18",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_17": {
+  "key": "R4|8|-3|0|8|x1y3",
+  "hop": "R4_X6_Y11_N0_I8->LOCAL_INTERCONNECT_X9_Y11_N0_I8",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_18": {
+  "key": "9|C4|3|-1|1|x1y1",
+  "hop": "LE_BUFFER_X9_Y9_N0_I9->C4_X8_Y10_N0_I3",
+  "certified": true,
+  "identical": true,
+  "why": "",
+  "target used": true,
+  "switches": [
+   "C16_X2_Y1_N0_I6->R4_X3_Y8_N0_I14",
+   "C16_X2_Y1_N0_I7->R4_X3_Y8_N0_I3",
+   "C16_X3_Y1_N0_I7->R4_X4_Y8_N0_I6",
+   "C16_X4_Y1_N0_I6->R4_X5_Y8_N0_I12",
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I11",
+   "C4_X5_Y3_N0_I12->C4_X5_Y0_N0_I2",
+   "C4_X5_Y4_N0_I12->R4_X6_Y5_N0_I1",
+   "C4_X6_Y6_N0_I1->R4_X7_Y8_N0_I2",
+   "C4_X8_Y10_N0_I1->LOCAL_INTERCONNECT_X8_Y11_N0_I3",
+   "C4_X8_Y10_N0_I3->LOCAL_INTERCONNECT_X8_Y11_N0_I5",
+   "C4_X8_Y6_N0_I1->C4_X8_Y10_N0_I1",
+   "C4_X8_Y6_N0_I1->LOCAL_INTERCONNECT_X8_Y8_N0_I1",
+   "C4_X8_Y7_N0_I12->LOCAL_INTERCONNECT_X8_Y8_N0_I0",
+   "C4_X8_Y7_N0_I12->LOCAL_INTERCONNECT_X9_Y9_N0_I23",
+   "C4_X8_Y9_N0_I2->LOCAL_INTERCONNECT_X9_Y9_N0_I26",
+   "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N1_I1->C16_X3_Y1_N0_I7",
+   "IO_DATAIN_X3_Y0_N2_I1->C16_X4_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I7",
+   "LE_BUFFER_X6_Y8_N0_I1->C4_X5_Y4_N0_I12",
+   "LE_BUFFER_X8_Y11_N0_I0->C4_X8_Y7_N0_I12",
+   "LE_BUFFER_X8_Y8_N0_I31->R4_X5_Y7_N0_I17",
+   "LE_BUFFER_X9_Y9_N0_I9->C4_X8_Y10_N0_I3",
+   "R4_X3_Y8_N0_I14->LOCAL_INTERCONNECT_X6_Y8_N0_I13",
+   "R4_X3_Y8_N0_I3->LOCAL_INTERCONNECT_X6_Y8_N0_I31",
+   "R4_X4_Y8_N0_I6->LOCAL_INTERCONNECT_X6_Y8_N0_I21",
+   "R4_X5_Y7_N0_I17->C4_X5_Y3_N0_I12",
+   "R4_X5_Y8_N0_I12->LOCAL_INTERCONNECT_X6_Y8_N0_I26",
+   "R4_X6_Y5_N0_I1->C4_X6_Y6_N0_I1",
+   "R4_X6_Y5_N0_I1->C4_X8_Y6_N0_I1",
+   "R4_X7_Y8_N0_I2->C4_X8_Y9_N0_I2"
+  ],
+  "seconds": 24
+ },
+ "probe8_19": {
+  "key": "4|C4|1|0|1|x0y3",
+  "hop": "LE_BUFFER_X8_Y11_N0_I4->C4_X8_Y12_N0_I1",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_20": {
+  "key": "25|C4|21|0|-4|x7y2",
+  "hop": "LE_BUFFER_X7_Y10_N0_I25->C4_X7_Y6_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_21": {
+  "key": "R4>C4|11|-2|19|0|-4|3|x1y2",
+  "hop": "R4_X7_Y10_N0_I11->C4_X9_Y6_N0_I19",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_22": {
+  "key": "10|R4|10|1|0|x7y2",
+  "hop": "LE_BUFFER_X7_Y10_N0_I10->R4_X8_Y10_N0_I10",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_23": {
+  "key": "R4>C4|4|-2|3|0|1|3|x1y2",
+  "hop": "R4_X7_Y10_N0_I4->C4_X9_Y11_N0_I3",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_24": {
+  "key": "25|C4|21|0|-4|x4y3",
+  "hop": "LE_BUFFER_X4_Y11_N0_I25->C4_X4_Y7_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 11
+ },
+ "probe8_25": {
+  "key": "C4|17|-1|-3|20|x6y1",
+  "hop": "C4_X5_Y6_N0_I17->LOCAL_INTERCONNECT_X6_Y9_N0_I20",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 170
+ },
+ "probe8_26": {
+  "key": "20|C4|18|-1|-4|x0y2",
+  "hop": "LE_BUFFER_X8_Y10_N0_I20->C4_X7_Y6_N0_I18",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_27": {
+  "key": "R4|11|-3|0|35|x1y3",
+  "hop": "R4_X6_Y11_N0_I11->LOCAL_INTERCONNECT_X9_Y11_N0_I35",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_28": {
+  "key": "C4|15|-1|-2|24|x7y0",
+  "hop": "C4_X6_Y6_N0_I15->LOCAL_INTERCONNECT_X7_Y8_N0_I24",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_29": {
+  "key": "R4>C4|31|0|22|0|-4|2|x3y3",
+  "hop": "R4_X3_Y11_N0_I31->C4_X3_Y7_N0_I22",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 11
+ },
+ "probe8_30": {
+  "key": "11|C4|4|-1|1|x4y0",
+  "hop": "LE_BUFFER_X4_Y8_N0_I11->C4_X3_Y9_N0_I4",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 11
+ },
+ "probe8_31": {
+  "key": "6|C4|13|0|-4|x4y2",
+  "hop": "LE_BUFFER_X4_Y10_N0_I6->C4_X4_Y6_N0_I13",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 10
+ },
+ "probe8_32": {
+  "key": "R4>C4|19|0|13|0|-4|1|x3y2",
+  "hop": "R4_X3_Y10_N0_I19->C4_X3_Y6_N0_I13",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_33": {
+  "key": "R4>C4|3|-2|14|0|-4|0|x6y2",
+  "hop": "R4_X4_Y10_N0_I3->C4_X6_Y6_N0_I14",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_34": {
+  "key": "LE_BUFFER|26|1|0|12|x5y2",
+  "hop": "LE_BUFFER_X6_Y10_N0_I26->LOCAL_INTERCONNECT_X5_Y10_N0_I12",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 10
+ },
+ "probe8_35": {
+  "key": "C4|18|0|-2|2|x7y0",
+  "hop": "C4_X7_Y6_N0_I18->LOCAL_INTERCONNECT_X7_Y8_N0_I2",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_36": {
+  "key": "2|C4|0|0|1|x1y2",
+  "hop": "LE_BUFFER_X9_Y10_N0_I2->C4_X9_Y11_N0_I0",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_37": {
+  "key": "R4>C4|4|0|15|0|-4|1|x7y2",
+  "hop": "R4_X7_Y10_N0_I4->C4_X7_Y6_N0_I15",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_38": {
+  "key": "R4>C4|3|0|14|0|-4|2|x4y2",
+  "hop": "R4_X4_Y10_N0_I3->C4_X4_Y6_N0_I14",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 11
+ },
+ "probe8_39": {
+  "key": "LE_BUFFER|28|1|0|13|x1y1",
+  "hop": "LE_BUFFER_X10_Y9_N0_I28->LOCAL_INTERCONNECT_X9_Y9_N0_I13",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 11
+ },
+ "probe8_40": {
+  "key": "R4>C4|31|-2|22|0|-4|1|x3y2",
+  "hop": "R4_X1_Y10_N0_I31->C4_X3_Y6_N0_I22",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 12
+ },
+ "probe8_41": {
+  "key": "C4|4|-1|0|16|x4y2",
+  "hop": "C4_X3_Y10_N0_I4->LOCAL_INTERCONNECT_X4_Y10_N0_I16",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 12
+ },
+ "probe8_42": {
+  "key": "R4>C4|22|-1|4|0|1|2|x4y2",
+  "hop": "R4_X3_Y10_N0_I22->C4_X4_Y11_N0_I4",
+  "certified": true,
+  "identical": true,
+  "why": "",
+  "target used": false,
+  "switches": [
+   "C16_X2_Y1_N0_I6->R4_X3_Y8_N0_I14",
+   "C16_X2_Y1_N0_I7->R4_X3_Y8_N0_I3",
+   "C16_X3_Y1_N0_I7->R4_X4_Y8_N0_I6",
+   "C16_X4_Y1_N0_I6->R4_X5_Y8_N0_I12",
+   "C4_X5_Y0_N0_I45->LOCAL_INTERCONNECT_X6_Y0_N0_I14",
+   "C4_X5_Y11_N0_I3->LOCAL_INTERCONNECT_X5_Y11_N0_I6",
+   "C4_X5_Y4_N0_I23->C4_X5_Y0_N0_I45",
+   "C4_X5_Y7_N0_I12->LOCAL_INTERCONNECT_X6_Y10_N0_I28",
+   "C4_X5_Y7_N0_I12->LOCAL_INTERCONNECT_X6_Y8_N0_I16",
+   "C4_X5_Y9_N0_I1->LOCAL_INTERCONNECT_X5_Y11_N0_I1",
+   "C4_X6_Y9_N0_I0->LOCAL_INTERCONNECT_X6_Y10_N0_I12",
+   "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N1_I0->C16_X2_Y1_N0_I7",
+   "IO_DATAIN_X3_Y0_N2_I1->C16_X4_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N4_I1->C16_X3_Y1_N0_I7",
+   "LE_BUFFER_X5_Y11_N0_I0->C4_X5_Y7_N0_I12",
+   "LE_BUFFER_X6_Y10_N0_I7->C4_X5_Y11_N0_I3",
+   "LE_BUFFER_X6_Y8_N0_I0->C4_X6_Y9_N0_I0",
+   "LE_BUFFER_X6_Y8_N0_I1->C4_X5_Y9_N0_I1",
+   "LE_BUFFER_X6_Y8_N0_I30->C4_X5_Y4_N0_I23",
+   "R4_X3_Y8_N0_I14->LOCAL_INTERCONNECT_X6_Y8_N0_I37",
+   "R4_X3_Y8_N0_I3->LOCAL_INTERCONNECT_X6_Y8_N0_I31",
+   "R4_X4_Y8_N0_I6->LOCAL_INTERCONNECT_X6_Y8_N0_I21",
+   "R4_X5_Y8_N0_I12->LOCAL_INTERCONNECT_X6_Y8_N0_I26"
+  ],
+  "seconds": 24
+ },
+ "probe8_43": {
+  "key": "25|C4|10|0|1|x5y2",
+  "hop": "LE_BUFFER_X5_Y10_N0_I25->C4_X5_Y11_N0_I10",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_44": {
+  "key": "R4|14|-3|0|13|x7y2",
+  "hop": "R4_X4_Y10_N0_I14->LOCAL_INTERCONNECT_X7_Y10_N0_I13",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_45": {
+  "key": "22|C4|8|-1|1|x5y3",
+  "hop": "LE_BUFFER_X5_Y11_N0_I22->C4_X4_Y12_N0_I8",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_46": {
+  "key": "R4|29|-2|0|26|x5y1",
+  "hop": "R4_X3_Y9_N0_I29->LOCAL_INTERCONNECT_X5_Y9_N0_I26",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_47": {
+  "key": "10|R4|9|1|0|x4y2",
+  "hop": "LE_BUFFER_X4_Y10_N0_I10->R4_X5_Y10_N0_I9",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_48": {
+  "key": "R4|1|-3|0|1|x1y2",
+  "hop": "R4_X6_Y10_N0_I1->LOCAL_INTERCONNECT_X9_Y10_N0_I1",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_49": {
+  "key": "25|R4|30|-3|0|x0y2",
+  "hop": "LE_BUFFER_X8_Y10_N0_I25->R4_X5_Y10_N0_I30",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_50": {
+  "key": "10|C4|15|0|-4|x5y2",
+  "hop": "LE_BUFFER_X5_Y10_N0_I10->C4_X5_Y6_N0_I15",
+  "certified": true,
+  "identical": true,
+  "why": "",
+  "target used": true,
+  "switches": [
+   "C16_X2_Y1_N0_I6->R4_X3_Y8_N0_I14",
+   "C16_X3_Y1_N0_I5->R4_X4_Y7_N0_I10",
+   "C16_X3_Y1_N0_I7->R4_X4_Y8_N0_I6",
+   "C16_X4_Y1_N0_I0->R4_X5_Y10_N0_I5",
+   "C4_X4_Y8_N0_I7->LOCAL_INTERCONNECT_X5_Y8_N0_I21",
+   "C4_X4_Y9_N0_I2->LOCAL_INTERCONNECT_X5_Y10_N0_I23",
+   "C4_X5_Y0_N0_I45->LOCAL_INTERCONNECT_X6_Y0_N0_I14",
+   "C4_X5_Y4_N0_I23->C4_X5_Y0_N0_I45",
+   "C4_X5_Y6_N0_I15->LOCAL_INTERCONNECT_X5_Y8_N0_I11",
+   "C4_X5_Y6_N0_I16->LOCAL_INTERCONNECT_X5_Y8_N0_I8",
+   "C4_X5_Y9_N0_I0->LOCAL_INTERCONNECT_X5_Y10_N0_I12",
+   "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N1_I1->C16_X4_Y1_N0_I0",
+   "IO_DATAIN_X3_Y0_N2_I1->C16_X3_Y1_N0_I5",
+   "IO_DATAIN_X3_Y0_N4_I1->C16_X3_Y1_N0_I7",
+   "LE_BUFFER_X5_Y10_N0_I10->C4_X5_Y6_N0_I15",
+   "LE_BUFFER_X5_Y8_N0_I0->C4_X5_Y9_N0_I0",
+   "LE_BUFFER_X5_Y8_N0_I3->C4_X4_Y9_N0_I2",
+   "LE_BUFFER_X5_Y8_N0_I3->LOCAL_INTERCONNECT_X5_Y8_N0_I15",
+   "LE_BUFFER_X5_Y8_N0_I31->C4_X5_Y4_N0_I23",
+   "R4_X3_Y8_N0_I14->LOCAL_INTERCONNECT_X5_Y8_N0_I13",
+   "R4_X4_Y7_N0_I10->C4_X4_Y8_N0_I7",
+   "R4_X4_Y8_N0_I6->LOCAL_INTERCONNECT_X5_Y8_N0_I32",
+   "R4_X5_Y10_N0_I5->C4_X5_Y6_N0_I16"
+  ],
+  "seconds": 22
+ },
+ "probe8_51": {
+  "key": "C4|0|-1|-1|23|x5y3",
+  "hop": "C4_X4_Y10_N0_I0->LOCAL_INTERCONNECT_X5_Y11_N0_I23",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_52": {
+  "key": "C4|2|0|-1|9|x7y2",
+  "hop": "C4_X7_Y9_N0_I2->LOCAL_INTERCONNECT_X7_Y10_N0_I9",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_53": {
+  "key": "23|R4|9|1|0|x7y2",
+  "hop": "LE_BUFFER_X7_Y10_N0_I23->R4_X8_Y10_N0_I9",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_54": {
+  "key": "21|C4|19|0|-4|x7y2",
+  "hop": "LE_BUFFER_X7_Y10_N0_I21->C4_X7_Y6_N0_I19",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_55": {
+  "key": "17|R4|21|-3|0|x5y2",
+  "hop": "LE_BUFFER_X5_Y10_N0_I17->R4_X2_Y10_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_56": {
+  "key": "R4|10|-1|0|24|x7y2",
+  "hop": "R4_X6_Y10_N0_I10->LOCAL_INTERCONNECT_X7_Y10_N0_I24",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_57": {
+  "key": "28|C4|10|-1|1|x6y3",
+  "hop": "LE_BUFFER_X6_Y11_N0_I28->C4_X5_Y12_N0_I10",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_58": {
+  "key": "28|C4|21|-1|-4|x1y1",
+  "hop": "LE_BUFFER_X9_Y9_N0_I28->C4_X8_Y5_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_59": {
+  "key": "19|R4|33|-3|0|x1y2",
+  "hop": "LE_BUFFER_X9_Y10_N0_I19->R4_X6_Y10_N0_I33",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_60": {
+  "key": "30|C4|22|-1|-4|x0y1",
+  "hop": "LE_BUFFER_X8_Y9_N0_I30->C4_X7_Y5_N0_I22",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_61": {
+  "key": "30|C4|23|-1|-4|x5y3",
+  "hop": "LE_BUFFER_X5_Y11_N0_I30->C4_X4_Y7_N0_I23",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_62": {
+  "key": "C4|1|0|-3|1|x5y2",
+  "hop": "C4_X5_Y11_N0_I1->LOCAL_INTERCONNECT_X5_Y14_N0_I1",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_63": {
+  "key": "17|C4|7|0|1|x1y3",
+  "hop": "LE_BUFFER_X9_Y11_N0_I17->C4_X9_Y12_N0_I7",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_64": {
+  "key": "11|C4|4|-1|1|x0y1",
+  "hop": "LE_BUFFER_X8_Y9_N0_I11->C4_X7_Y10_N0_I4",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_65": {
+  "key": "R4|23|-2|0|20|x4y2",
+  "hop": "R4_X2_Y10_N0_I23->LOCAL_INTERCONNECT_X4_Y10_N0_I20",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_66": {
+  "key": "R4|25|-2|0|22|x5y2",
+  "hop": "R4_X3_Y10_N0_I25->LOCAL_INTERCONNECT_X5_Y10_N0_I22",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_67": {
+  "key": "9|C4|4|-1|1|x4y1",
+  "hop": "LE_BUFFER_X4_Y9_N0_I9->C4_X3_Y10_N0_I4",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_68": {
+  "key": "C4|20|-1|-3|30|x0y1",
+  "hop": "C4_X7_Y6_N0_I20->LOCAL_INTERCONNECT_X8_Y9_N0_I30",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 626
+ },
+ "probe8_69": {
+  "key": "R4|7|-1|0|33|x5y2",
+  "hop": "R4_X4_Y10_N0_I7->LOCAL_INTERCONNECT_X5_Y10_N0_I33",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_70": {
+  "key": "25|C4|10|0|1|x4y3",
+  "hop": "LE_BUFFER_X4_Y11_N0_I25->C4_X4_Y12_N0_I10",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_71": {
+  "key": "9|C4|15|-1|-4|x1y2",
+  "hop": "LE_BUFFER_X9_Y10_N0_I9->C4_X8_Y6_N0_I15",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_72": {
+  "key": "18|C4|18|-1|-4|x0y1",
+  "hop": "LE_BUFFER_X8_Y9_N0_I18->C4_X7_Y5_N0_I18",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_73": {
+  "key": "R4>C4|12|-1|9|0|1|3|x1y2",
+  "hop": "R4_X8_Y10_N0_I12->C4_X9_Y11_N0_I9",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_74": {
+  "key": "R4|15|-3|0|29|x1y3",
+  "hop": "R4_X6_Y11_N0_I15->LOCAL_INTERCONNECT_X9_Y11_N0_I29",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_75": {
+  "key": "LE_BUFFER|31|-1|0|29|x5y2",
+  "hop": "LE_BUFFER_X4_Y10_N0_I31->LOCAL_INTERCONNECT_X5_Y10_N0_I29",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_76": {
+  "key": "19|R4|27|-3|0|x6y2",
+  "hop": "LE_BUFFER_X6_Y10_N0_I19->R4_X3_Y10_N0_I27",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_77": {
+  "key": "29|R4|28|-3|0|x0y2",
+  "hop": "LE_BUFFER_X8_Y10_N0_I29->R4_X5_Y10_N0_I28",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_78": {
+  "key": "23|C4|20|0|-4|x5y2",
+  "hop": "LE_BUFFER_X5_Y10_N0_I23->C4_X5_Y6_N0_I20",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 174
+ },
+ "probe8_79": {
+  "key": "R4>C4|31|-1|22|0|-4|2|x4y2",
+  "hop": "R4_X3_Y10_N0_I31->C4_X4_Y6_N0_I22",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_80": {
+  "key": "R4>C4|27|-1|19|0|-4|2|x3y3",
+  "hop": "R4_X2_Y11_N0_I27->C4_X3_Y7_N0_I19",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_81": {
+  "key": "14|R4|24|-3|0|x1y2",
+  "hop": "LE_BUFFER_X9_Y10_N0_I14->R4_X6_Y10_N0_I24",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_82": {
+  "key": "29|C4|11|0|1|x4y0",
+  "hop": "LE_BUFFER_X4_Y8_N0_I29->C4_X4_Y9_N0_I11",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_83": {
+  "key": "R4>C4|22|-1|15|0|-4|1|x3y2",
+  "hop": "R4_X2_Y10_N0_I22->C4_X3_Y6_N0_I15",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_84": {
+  "key": "R4|13|-2|0|12|x0y2",
+  "hop": "R4_X6_Y10_N0_I13->LOCAL_INTERCONNECT_X8_Y10_N0_I12",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_85": {
+  "key": "R4|6|-1|0|32|x5y2",
+  "hop": "R4_X4_Y10_N0_I6->LOCAL_INTERCONNECT_X5_Y10_N0_I32",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_86": {
+  "key": "R4|3|-2|0|3|x1y2",
+  "hop": "R4_X7_Y10_N0_I3->LOCAL_INTERCONNECT_X9_Y10_N0_I3",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_87": {
+  "key": "LE_BUFFER|31|-1|0|29|x4y3",
+  "hop": "LE_BUFFER_X3_Y11_N0_I31->LOCAL_INTERCONNECT_X4_Y11_N0_I29",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_88": {
+  "key": "C4|3|-1|0|19|x4y2",
+  "hop": "C4_X3_Y10_N0_I3->LOCAL_INTERCONNECT_X4_Y10_N0_I19",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_89": {
+  "key": "28|C4|22|-1|-4|x4y2",
+  "hop": "LE_BUFFER_X4_Y10_N0_I28->C4_X3_Y6_N0_I22",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_90": {
+  "key": "21|C4|20|0|-4|x1y3",
+  "hop": "LE_BUFFER_X9_Y11_N0_I21->C4_X9_Y7_N0_I20",
+  "certified": true,
+  "identical": true,
+  "why": "",
+  "target used": true,
+  "switches": [
+   "C16_X2_Y1_N0_I6->R4_X3_Y8_N0_I14",
+   "C16_X2_Y1_N0_I7->R4_X3_Y8_N0_I3",
+   "C16_X3_Y1_N0_I7->R4_X4_Y8_N0_I6",
+   "C16_X4_Y1_N0_I2->R4_X5_Y8_N0_I10",
+   "C4_X5_Y4_N0_I12->R4_X6_Y5_N0_I1",
+   "C4_X5_Y6_N0_I2->LOCAL_INTERCONNECT_X6_Y8_N0_I17",
+   "C4_X6_Y0_N0_I22->LOCAL_INTERCONNECT_X6_Y0_N0_I9",
+   "C4_X6_Y4_N0_I17->C4_X6_Y0_N0_I22",
+   "C4_X6_Y6_N0_I1->R4_X7_Y8_N0_I2",
+   "C4_X8_Y4_N0_I12->R4_X5_Y5_N0_I19",
+   "C4_X8_Y9_N0_I1->LOCAL_INTERCONNECT_X9_Y11_N0_I16",
+   "C4_X8_Y9_N0_I2->LOCAL_INTERCONNECT_X9_Y11_N0_I31",
+   "C4_X9_Y7_N0_I20->LOCAL_INTERCONNECT_X9_Y8_N0_I11",
+   "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N1_I0->C16_X2_Y1_N0_I7",
+   "IO_DATAIN_X3_Y0_N2_I1->C16_X4_Y1_N0_I2",
+   "IO_DATAIN_X3_Y0_N4_I1->C16_X3_Y1_N0_I7",
+   "LE_BUFFER_X6_Y8_N0_I1->C4_X5_Y4_N0_I12",
+   "LE_BUFFER_X6_Y8_N0_I14->C4_X6_Y4_N0_I17",
+   "LE_BUFFER_X9_Y11_N0_I21->C4_X9_Y7_N0_I20",
+   "LE_BUFFER_X9_Y8_N0_I1->C4_X8_Y4_N0_I12",
+   "LE_BUFFER_X9_Y8_N0_I1->C4_X8_Y9_N0_I1",
+   "R4_X3_Y8_N0_I14->LOCAL_INTERCONNECT_X6_Y8_N0_I37",
+   "R4_X3_Y8_N0_I3->LOCAL_INTERCONNECT_X6_Y8_N0_I31",
+   "R4_X4_Y8_N0_I6->LOCAL_INTERCONNECT_X6_Y8_N0_I21",
+   "R4_X5_Y5_N0_I19->C4_X5_Y6_N0_I2",
+   "R4_X5_Y8_N0_I10->LOCAL_INTERCONNECT_X6_Y8_N0_I24",
+   "R4_X6_Y5_N0_I1->C4_X6_Y6_N0_I1",
+   "R4_X7_Y8_N0_I2->C4_X8_Y9_N0_I2",
+   "R4_X7_Y8_N0_I2->LOCAL_INTERCONNECT_X9_Y8_N0_I31"
+  ],
+  "seconds": 19
+ },
+ "probe8_91": {
+  "key": "LE_BUFFER|12|-1|0|20|x1y0",
+  "hop": "LE_BUFFER_X8_Y8_N0_I12->LOCAL_INTERCONNECT_X9_Y8_N0_I20",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_92": {
+  "key": "C4|10|0|-3|13|x4y1",
+  "hop": "C4_X4_Y10_N0_I10->LOCAL_INTERCONNECT_X4_Y13_N0_I13",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_93": {
+  "key": "31|C4|23|0|-4|x5y2",
+  "hop": "LE_BUFFER_X5_Y10_N0_I31->C4_X5_Y6_N0_I23",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_94": {
+  "key": "C4|11|-1|0|31|x0y2",
+  "hop": "C4_X7_Y10_N0_I11->LOCAL_INTERCONNECT_X8_Y10_N0_I31",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_95": {
+  "key": "R4|6|-2|0|21|x6y2",
+  "hop": "R4_X4_Y10_N0_I6->LOCAL_INTERCONNECT_X6_Y10_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_96": {
+  "key": "R4>C4|11|-2|19|0|-4|2|x0y2",
+  "hop": "R4_X6_Y10_N0_I11->C4_X8_Y6_N0_I19",
+  "certified": true,
+  "identical": true,
+  "why": "",
+  "target used": true,
+  "switches": [
+   "C16_X2_Y1_N0_I6->R4_X3_Y8_N0_I14",
+   "C16_X2_Y1_N0_I7->R4_X3_Y8_N0_I3",
+   "C16_X3_Y1_N0_I7->R4_X4_Y8_N0_I6",
+   "C16_X4_Y1_N0_I2->R4_X5_Y8_N0_I10",
+   "C4_X5_Y4_N0_I12->R4_X6_Y5_N0_I1",
+   "C4_X5_Y5_N0_I5->C4_X5_Y9_N0_I5",
+   "C4_X5_Y9_N0_I5->LOCAL_INTERCONNECT_X6_Y10_N0_I18",
+   "C4_X6_Y0_N0_I22->LOCAL_INTERCONNECT_X6_Y0_N0_I9",
+   "C4_X6_Y4_N0_I17->C4_X6_Y0_N0_I22",
+   "C4_X6_Y5_N0_I5->LOCAL_INTERCONNECT_X6_Y8_N0_I6",
+   "C4_X6_Y9_N0_I0->LOCAL_INTERCONNECT_X6_Y10_N0_I12",
+   "C4_X8_Y3_N0_I17->R4_X5_Y4_N0_I23",
+   "C4_X8_Y5_N0_I12->C4_X8_Y3_N0_I17",
+   "C4_X8_Y6_N0_I1->LOCAL_INTERCONNECT_X8_Y9_N0_I1",
+   "C4_X8_Y6_N0_I19->LOCAL_INTERCONNECT_X8_Y9_N0_I3",
+   "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I6",
+   "IO_DATAIN_X3_Y0_N1_I0->C16_X4_Y1_N0_I2",
+   "IO_DATAIN_X3_Y0_N2_I0->C16_X3_Y1_N0_I7",
+   "IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I7",
+   "LE_BUFFER_X6_Y10_N0_I28->R4_X6_Y10_N0_I11",
+   "LE_BUFFER_X6_Y8_N0_I0->C4_X6_Y9_N0_I0",
+   "LE_BUFFER_X6_Y8_N0_I1->C4_X5_Y4_N0_I12",
+   "LE_BUFFER_X6_Y8_N0_I14->C4_X6_Y4_N0_I17",
+   "LE_BUFFER_X8_Y9_N0_I0->C4_X8_Y5_N0_I12",
+   "R4_X3_Y8_N0_I14->LOCAL_INTERCONNECT_X6_Y8_N0_I37",
+   "R4_X3_Y8_N0_I3->LOCAL_INTERCONNECT_X6_Y8_N0_I31",
+   "R4_X4_Y8_N0_I6->LOCAL_INTERCONNECT_X6_Y8_N0_I21",
+   "R4_X5_Y4_N0_I23->C4_X5_Y5_N0_I5",
+   "R4_X5_Y4_N0_I23->C4_X6_Y5_N0_I5",
+   "R4_X5_Y8_N0_I10->LOCAL_INTERCONNECT_X6_Y8_N0_I24",
+   "R4_X6_Y10_N0_I11->C4_X8_Y6_N0_I19",
+   "R4_X6_Y5_N0_I1->C4_X8_Y6_N0_I1"
+  ],
+  "seconds": 18
+ },
+ "probe8_97": {
+  "key": "R4>C4|8|-1|18|0|-4|0|x6y2",
+  "hop": "R4_X5_Y10_N0_I8->C4_X6_Y6_N0_I18",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_98": {
+  "key": "LE_BUFFER|29|-1|0|28|x7y2",
+  "hop": "LE_BUFFER_X6_Y10_N0_I29->LOCAL_INTERCONNECT_X7_Y10_N0_I28",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_99": {
+  "key": "C4|21|0|-2|0|x7y0",
+  "hop": "C4_X7_Y6_N0_I21->LOCAL_INTERCONNECT_X7_Y8_N0_I0",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_100": {
+  "key": "R4>C4|12|-1|20|0|-4|3|x5y2",
+  "hop": "R4_X4_Y10_N0_I12->C4_X5_Y6_N0_I20",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_101": {
+  "key": "C4|7|-1|-3|23|x1y1",
+  "hop": "C4_X8_Y10_N0_I7->LOCAL_INTERCONNECT_X9_Y13_N0_I23",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_102": {
+  "key": "21|C4|8|0|1|x5y3",
+  "hop": "LE_BUFFER_X5_Y11_N0_I21->C4_X5_Y12_N0_I8",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_103": {
+  "key": "R4>C4|22|-1|15|0|-4|2|x3y3",
+  "hop": "R4_X2_Y11_N0_I22->C4_X3_Y7_N0_I15",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_104": {
+  "key": "R4|5|-3|0|19|x1y2",
+  "hop": "R4_X6_Y10_N0_I5->LOCAL_INTERCONNECT_X9_Y10_N0_I19",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_105": {
+  "key": "14|C4|5|0|1|x0y1",
+  "hop": "LE_BUFFER_X8_Y9_N0_I14->C4_X8_Y10_N0_I5",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_106": {
+  "key": "25|R4|11|1|0|x7y2",
+  "hop": "LE_BUFFER_X7_Y10_N0_I25->R4_X8_Y10_N0_I11",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_107": {
+  "key": "R4>C4|13|0|21|0|-4|1|x7y2",
+  "hop": "R4_X7_Y10_N0_I13->C4_X7_Y6_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_108": {
+  "key": "C4|19|-1|-3|31|x0y1",
+  "hop": "C4_X7_Y6_N0_I19->LOCAL_INTERCONNECT_X8_Y9_N0_I31",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 609
+ },
+ "probe8_109": {
+  "key": "R4|3|-1|0|3|x6y1",
+  "hop": "R4_X5_Y9_N0_I3->LOCAL_INTERCONNECT_X6_Y9_N0_I3",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_110": {
+  "key": "C4|16|-1|-3|24|x5y1",
+  "hop": "C4_X4_Y6_N0_I16->LOCAL_INTERCONNECT_X5_Y9_N0_I24",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 9
+ },
+ "probe8_111": {
+  "key": "C4|18|0|-3|2|x4y1",
+  "hop": "C4_X4_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y9_N0_I2",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 9
+ },
+ "probe8_112": {
+  "key": "R4>C4|2|-2|2|0|1|1|x0y1",
+  "hop": "R4_X6_Y9_N0_I2->C4_X8_Y10_N0_I2",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_113": {
+  "key": "13|C4|5|-1|1|x7y1",
+  "hop": "LE_BUFFER_X7_Y9_N0_I13->C4_X6_Y10_N0_I5",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_114": {
+  "key": "C4|20|0|-3|1|x4y1",
+  "hop": "C4_X4_Y6_N0_I20->LOCAL_INTERCONNECT_X4_Y9_N0_I1",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_115": {
+  "key": "C4|6|0|-2|8|x4y2",
+  "hop": "C4_X4_Y12_N0_I6->LOCAL_INTERCONNECT_X4_Y14_N0_I8",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_116": {
+  "key": "R4>C4|4|0|3|0|1|2|x0y2",
+  "hop": "R4_X8_Y10_N0_I4->C4_X8_Y11_N0_I3",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_117": {
+  "key": "0|C4|12|0|-4|x4y1",
+  "hop": "LE_BUFFER_X4_Y9_N0_I0->C4_X4_Y5_N0_I12",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_118": {
+  "key": "C4|20|-1|-2|28|x1y0",
+  "hop": "C4_X8_Y6_N0_I20->LOCAL_INTERCONNECT_X9_Y8_N0_I28",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_119": {
+  "key": "25|C4|21|0|-4|x0y2",
+  "hop": "LE_BUFFER_X8_Y10_N0_I25->C4_X8_Y6_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_120": {
+  "key": "4|C4|1|0|1|x4y1",
+  "hop": "LE_BUFFER_X4_Y9_N0_I4->C4_X4_Y10_N0_I1",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_121": {
+  "key": "25|R4|28|-3|0|x1y2",
+  "hop": "LE_BUFFER_X9_Y10_N0_I25->R4_X6_Y10_N0_I28",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_122": {
+  "key": "4|C4|1|0|1|x1y0",
+  "hop": "LE_BUFFER_X9_Y8_N0_I4->C4_X9_Y9_N0_I1",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_123": {
+  "key": "R4>C4|20|-2|2|0|1|2|x3y3",
+  "hop": "R4_X1_Y11_N0_I20->C4_X3_Y12_N0_I2",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_124": {
+  "key": "C4|1|-1|-2|16|x5y1",
+  "hop": "C4_X4_Y11_N0_I1->LOCAL_INTERCONNECT_X5_Y13_N0_I16",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_125": {
+  "key": "R4>C4|4|-2|15|0|-4|0|x6y2",
+  "hop": "R4_X4_Y10_N0_I4->C4_X6_Y6_N0_I15",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_126": {
+  "key": "C4|1|0|-2|1|x4y2",
+  "hop": "C4_X4_Y12_N0_I1->LOCAL_INTERCONNECT_X4_Y14_N0_I1",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_127": {
+  "key": "LE_BUFFER|23|-1|0|25|x5y2",
+  "hop": "LE_BUFFER_X4_Y10_N0_I23->LOCAL_INTERCONNECT_X5_Y10_N0_I25",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_128": {
+  "key": "R4>C4|1|-2|13|0|-4|1|x7y2",
+  "hop": "R4_X5_Y10_N0_I1->C4_X7_Y6_N0_I13",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_129": {
+  "key": "6|R4|22|-3|0|x1y2",
+  "hop": "LE_BUFFER_X9_Y10_N0_I6->R4_X6_Y10_N0_I22",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_130": {
+  "key": "R4>C4|11|-2|8|0|1|3|x1y2",
+  "hop": "R4_X7_Y10_N0_I11->C4_X9_Y11_N0_I8",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_131": {
+  "key": "R4>C4|12|0|9|0|1|0|x1y3",
+  "hop": "R4_X9_Y11_N0_I12->C4_X9_Y12_N0_I9",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_132": {
+  "key": "R4>C4|27|0|19|0|-4|1|x3y2",
+  "hop": "R4_X3_Y10_N0_I27->C4_X3_Y6_N0_I19",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_133": {
+  "key": "C4|5|-1|0|18|x6y0",
+  "hop": "C4_X5_Y12_N0_I5->LOCAL_INTERCONNECT_X6_Y12_N0_I18",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_134": {
+  "key": "2|C4|12|0|-4|x4y1",
+  "hop": "LE_BUFFER_X4_Y9_N0_I2->C4_X4_Y5_N0_I12",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_135": {
+  "key": "27|C4|22|0|-4|x4y2",
+  "hop": "LE_BUFFER_X4_Y10_N0_I27->C4_X4_Y6_N0_I22",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 8
+ },
+ "probe8_136": {
+  "key": "C4|11|-1|-1|30|x0y3",
+  "hop": "C4_X7_Y10_N0_I11->LOCAL_INTERCONNECT_X8_Y11_N0_I30",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_137": {
+  "key": "C4|0|0|-1|12|x7y1",
+  "hop": "C4_X7_Y12_N0_I0->LOCAL_INTERCONNECT_X7_Y13_N0_I12",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_138": {
+  "key": "R4>C4|1|-2|13|0|-4|3|x0y3",
+  "hop": "R4_X6_Y11_N0_I1->C4_X8_Y7_N0_I13",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 329
+ },
+ "probe8_139": {
+  "key": "R4>C4|20|-2|2|0|1|0|x5y3",
+  "hop": "R4_X3_Y11_N0_I20->C4_X5_Y12_N0_I2",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_140": {
+  "key": "R4>C4|13|0|21|0|-4|2|x0y2",
+  "hop": "R4_X8_Y10_N0_I13->C4_X8_Y6_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 5
+ },
+ "probe8_141": {
+  "key": "20|C4|7|-1|1|x1y3",
+  "hop": "LE_BUFFER_X9_Y11_N0_I20->C4_X8_Y12_N0_I7",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 6
+ },
+ "probe8_142": {
+  "key": "17|R4|28|-3|0|x7y2",
+  "hop": "LE_BUFFER_X7_Y10_N0_I17->R4_X4_Y10_N0_I28",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_143": {
+  "key": "C4|0|-1|-1|23|x1y0",
+  "hop": "C4_X8_Y11_N0_I0->LOCAL_INTERCONNECT_X9_Y12_N0_I23",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_144": {
+  "key": "14|C4|5|0|1|x5y3",
+  "hop": "LE_BUFFER_X5_Y11_N0_I14->C4_X5_Y12_N0_I5",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_145": {
+  "key": "R4>C4|13|0|21|0|-4|2|x5y1",
+  "hop": "R4_X5_Y9_N0_I13->C4_X5_Y5_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 4
+ },
+ "probe8_146": {
+  "key": "28|C4|21|-1|-4|x5y2",
+  "hop": "LE_BUFFER_X5_Y10_N0_I28->C4_X4_Y6_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_147": {
+  "key": "C4|18|0|-3|0|x4y2",
+  "hop": "C4_X4_Y7_N0_I18->LOCAL_INTERCONNECT_X4_Y10_N0_I0",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ },
+ "probe8_148": {
+  "key": "4|R4|21|-3|0|x1y0",
+  "hop": "LE_BUFFER_X9_Y8_N0_I4->R4_X6_Y8_N0_I21",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 197
+ },
+ "probe8_149": {
+  "key": "R4>C4|20|0|2|0|1|3|x3y0",
+  "hop": "R4_X3_Y8_N0_I20->C4_X3_Y9_N0_I2",
+  "certified": false,
+  "identical": false,
+  "why": "FAILED: nextpnr place / route, assemble",
+  "seconds": 7
+ }
+}
