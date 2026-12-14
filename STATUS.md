@@ -84,6 +84,10 @@ Mistral):**
    7 identical; **only 1 refused for unmeasured switches**; 12 failed routing in the few LABs next to the pins that
    the pin-path library reaches (X4-X7, Y5-Y6: pin-fed LUTs and the output LUT may sit only there). So for small
    designs the limit is pin access, not core coverage: step 3 comes before more core coverage for D3.
+   **Output pin (2026-12-14):** the library has 213 output paths (mostly X1-X20); 60 have every hop certified under
+   goal D (X2-X11 mostly), 79 are one hop short (54 distinct hops: 41 not measured, 8 next to the hole, 5 refused by
+   Quartus). r3-116 measures 49 of them directly (measurehop); their codes need a goal-D-only table (goal C takes
+   fail-closed fixes only). Inputs are not the limit: each input pin reaches 247-426 LABs over X1-X40.
 3. **Far-side reach (D4):** a long-wire (R24 / C16) and pin-path forcing campaign; today goal D certifies only where
    the pin paths reach (X0-X19).
 4. **Structural class audit:** find every row / column where codes or wire numbering change and give it its own class
@@ -102,6 +106,10 @@ and +spine keys: the specimens of all rows of a column class pool, which should 
 switches in special rows and special classes. Safety stays with the acceptance tests: a pooled key whose rows
 disagree shows as conflicting specimens and is not solved; held-out builds and the whole-window check judge the
 pooled codes as before; the result is a new solve (benny), compared key by key with today's table before any merge.
+**r3-115 (2026-12-14), pooled except LE_BUFFER -> R4: rejected.** Held-out failing keys 888 (per-row keys: 29), 39
+failing uses of 2.74 M (per-row: 3 of 2.95 M); all 31 evaluation-half failures and 854 of 888 selection-half failures
+were hops into R4 from any source. Other target kinds: 13,110 pooled keys, 0 evaluation-half failures. **r3-117**
+pools every kind except hops into R4 and is tested the same way; nothing pooled is merged before that test.
 Clean room stays: Mistral (Cyclone V) took its routing from Quartus's own databases; we measure everything instead.
 
 Milestones and where they stand (2026-12-13):
