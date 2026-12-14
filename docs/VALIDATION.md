@@ -96,6 +96,7 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | `strictval_probe_benny_s9` | 2026-12-14 16:47 | 150 | 10 | 10 | 0 | 0 | 0 | not recorded |
 | `strictval_probe_benny_s7` | 2026-12-14 16:47 | 150 | 17 | 17 | 0 | 0 | 0 | not recorded |
 | `strictval_probe_benny_s8` | 2026-12-14 16:47 | 150 | 7 | 7 | 0 | 0 | 0 | not recorded |
+| `strictval_goald_gate1` | 2026-12-14 22:43 | 100 | 91 | 91 | 0 | 0 | 0 | 91 on a dirty tree |
 
 ## Every false certificate, with its cause and fix
 

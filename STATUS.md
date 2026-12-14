@@ -46,10 +46,10 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   (certified without this check having judged them; bounded by direct measurement instead); direct
   measurement of random samples: one-data-source tier 0 wrong of 269 (95% bound 1.4%), keys the whole-window check
   can't judge 1 doubtful of 264 (2.1%), the new position classes 0 of 264 (1.4%).
-- **Goal D validation (D4):** 730 fresh designs with C10LP_GOALD=1: 628 certified, 617 Quartus-identical, **11
-  false**: rd81076 (#40, fixed); 9 in batch 5 from row-pooled keys (#46, withdrawn); rd89007 in batch 6 (#47, open: a
-  cell next to an async clear with enable; no direct code involved). Batch 6 (directly measured codes): 11 designs used
-  them, all identical.
+- **Goal D validation (D4):** 830 fresh designs with C10LP_GOALD=1: 719 certified, 708 Quartus-identical,
+  **11 false**: rd81076 (#40, fixed); 9 in batch 5 from row-pooled keys (#46, pooling dropped); rd89007 in batch 6
+  (#47: a registered LE's combinational output had no output select; fixed in the assembler, strict refusal until the
+  pattern batch). Batch 7 (existence gate, 2026-12-14): 91 / 91 identical in 48 regions, 0 false.
 - **Waiting for you:** the r3-114 merge (the permission check stopped it; it overwrites four tracked worker tables in
   out/ and the merged goal-D table, as after every campaign); whether goal D adds row-pooled keys (step 1b); whether goal D gets a table of directly
   measured codes (#45 part 2).
