@@ -225,7 +225,15 @@ def main() -> int:
     ref = F.Project(tpatch.job(tpl, [mm for _, mm in xdev.tpl_luts(tpl)]), E.ROOT).base_rbf
     ours = open(rbf, "rb").read()
     errs = gate.check(ref, ours, [], extra_cells=sorted(E.core_diff(ref, ours)))
-    board = open(os.path.join(OUT, "ypnr_blink_quartusbit.rbf"), "rb").read()
+    bp = os.path.join(OUT, "ypnr_blink_quartusbit.rbf")
+    if os.path.exists(bp):
+        board = open(bp, "rb").read()
+    else:
+        # no board-tested file here (a worker: bitstreams never go through the queue): the same periphery bytes from the
+        # generated baseline plus data/strict_periphery.json (equal to the board file over frames 1-36, 2026-12-14)
+        board = bytearray(open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read())
+        for o, v in json.load(open(os.path.join(HERE, "data", "strict_periphery.json")))["bytes"].items():
+            board[int(o)] = v
     peri = sum(ours[i] != board[i] for i in range(32 + 255, 32 + 37 * 255))
     print(f"gate: {'PASS' if not errs else errs}; periphery bytes differing from the board-tested files: {peri}")
     ok = exact and t and not errs and peri == 0
