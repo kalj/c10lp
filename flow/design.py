@@ -201,7 +201,7 @@ def main() -> int:
                     _uses.setdefault(_net, []).append(_k)
             _outs = {n for k_, v_ in _p.items() if _d.get(k_) == "output" for n in v_}
             _bad = [k_ for k_, dd in _des.items() if dd.get("registered") and (_uses.get(dd["net"]) or dd["net"] in _outs)]
-            if _bad:
+            if _bad and os.environ.get("C10LP_REGCOMB_TEST") != "1":   # (test switch while the assembler fix is checked)
                 why.append(f"a registered LE's combinational output also used ({', '.join(_bad[:4])}): its output select "
                            f"isn't modelled (issue #47)")
         except Exception as _ex:                         # noqa: BLE001  (fail closed if the check can't run)

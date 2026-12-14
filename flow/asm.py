@@ -303,11 +303,20 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
                 src_slot[d["q"]] = loc_of[inst]
                 if d.get("src_reg"):
                     src_slot[d["src_reg"]] = loc_of[inst]      # the register's own name (clock-net destinations)
+    # issue #47: the combinational output of a registered LE leaving the LE (to another LUT or the pin) needs its own
+    # output select; used_out below is per LE location and only applied to unregistered LEs
+    comb_of_reg = {d["net"]: loc_of[i] for i, d in insts.items() if i in loc_of and d.get("registered")}
+    comb_out = collections.defaultdict(set)
     for sig, bl in brs.items():
         for path, (dinst, lport, pport) in bl:
             for u, v in zip(path, path[1:]):
                 a.hop(u, v)
             s = src_slot.get(sig)
+            if sig in comb_of_reg and path:
+                if path[0].startswith("LOCAL_LINE"):
+                    comb_out[comb_of_reg[sig]].add("direct_line")
+                elif path[0].startswith("LE_BUFFER"):
+                    comb_out[comb_of_reg[sig]].add(("second_path", int(path[0].rsplit("_I", 1)[1]) % 2))
             # which LE output the net uses, for any destination (a LUT, or the pin for the output LUT)
             if path and path[0].startswith("LOCAL_LINE") and s:
                 used_out[s].add("direct_line")
@@ -330,6 +339,9 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
     for inst, d in insts.items():
         if inst in loc_of and not d.get("registered"):
             for w in used_out.get(loc_of[inst], ()):
+                a.output_select(*loc_of[inst], w)
+        elif inst in loc_of:
+            for w in comb_out.get(loc_of[inst], ()):        # #47: a registered LE's combinational output leaving it
                 a.output_select(*loc_of[inst], w)
     # registers: the pair select (ff_control.json, frame +11, set for every register in use, offsets per slot relative
     # to LE N0)
