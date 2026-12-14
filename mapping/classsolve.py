@@ -223,8 +223,10 @@ def key_of(u, v, anc, MA):
     # loses its row class, so the specimens of every row of a column class pool, as the tile-type projects key by tile
     # type.  Measured on the r3-113 table: with the same column class, codes agree across row classes in 98.6% of
     # comparisons and the special rows Y1 / Y2 / Y27 / Y28 in 6,928 of 6,929; kept per row: LE_BUFFER -> R4 (its R4
-    # driver is row-dependent: 437 of the 505 exceptions) and keys straddling a clock spine (+spine differs in 4%)
-    if ROWPOOL and not cross and not (pu[0] == "LE_BUFFER" and pv[0] == "R4"):
+    # driver is row-dependent: 437 of the 505 exceptions) and keys straddling a clock spine (+spine differs in 4%).
+    # r3-115 (pooled solve, held-out test): all 31 evaluation-half failures and 854 of 888 selection-half failures were
+    # hops into R4 from any source, so no hop into an R4 pools (its driver select depends on the row)
+    if ROWPOOL and not cross and pv[0] != "R4":
         cls = re.sub(r"[yY]\d+$", "", cls) + "*"
     return (pu[0], pu[3], pu[1] - pv[1], pu[2] - pv[2], pv[0], pv[3],
             cls + ("+spine" if cross else "") + ("+hole" if hole else "") + ("+sp" if sp else ""))
