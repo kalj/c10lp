@@ -61,6 +61,12 @@ def main() -> int:
         c = G.cell_of(*fr)
         return int((rbf[32 + c[0] * 255 + c[1]] >> c[2]) & 1) if c else None
 
+    # every build reads every hop's code cells and a control per hop (its cells one frame over: a code that is wrong
+    # on purpose, which the reading must report as wrong), so each cell is judged in builds with the hop and without it
+    # (Kepler on #45: set in every build with the hop, clear in every build without it, and a control)
+    probe = sorted({tuple(c) for e in hops.values() for c in e["model"]} |
+                   {(c[0] + 1, c[1]) for e in hops.values() for c in e["model"]})
+    res["_probe"] = [list(c) for c in probe]
     import threading
     from concurrent.futures import ThreadPoolExecutor
     lock = threading.Lock()
@@ -98,6 +104,7 @@ def main() -> int:
                 if rbf and b["honoured"]:
                     b["model cells"] = [bit(rbf, c) for c in model]
                     b["window set"] = sorted([f, r] for f in fr for r in rr if bit(rbf, (f, r)))
+                    b["probe set"] = [i for i, c in enumerate(probe) if bit(rbf, c)]
             except (Exception, SystemExit) as ex:         # noqa: BLE001  (a failed base build exits: one build lost, not the run)
                 b["error"] = f"{type(ex).__name__}: {ex}"[:200]
             rec["builds"].append(b)
@@ -114,7 +121,7 @@ def main() -> int:
             print(f"{hop}: {rec['honoured']} honoured of {nb}; model cells set {rec['model cells set']}", flush=True)
             json.dump(res, open(dst, "w"), indent=1)
 
-    todo = [h for h in sorted(hops) if h not in res]
+    todo = [h for h in sorted(hops) if h not in res and not h.startswith("_")]
     with ThreadPoolExecutor(int(opt(a, "--workers", "1"))) as ex:
         list(ex.map(one, todo))
     json.dump(res, open(dst, "w"), indent=1)
