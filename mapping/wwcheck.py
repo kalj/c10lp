@@ -35,9 +35,11 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 CORPUS = os.environ.get("C10LP_CORPUS", os.path.expanduser("~/.cache/c10lp-corpus"))
-BOX_F, BOX_R = 2, 6
+# the box around the switch's mux; C10LP_WW_BOX=F,R widens it (issue #47: a cell shared by a group of C4 -> line hops sat
+# 5 frames / 8-9 rows from the mux cells, outside the default box, and the solved code lacking it passed)
+BOX_F, BOX_R = (int(x) for x in os.environ.get("C10LP_WW_BOX", "2,6").split(","))
 GOALC = "--goalc" in sys.argv
-REPORT = "wwcheck_goalc_report.json" if GOALC else "wwcheck_report.json"
+REPORT = os.environ.get("C10LP_WW_REPORT") or ("wwcheck_goalc_report.json" if GOALC else "wwcheck_report.json")
 import re  # noqa: E402
 XY = re.compile(r"_X(\d+)_Y(\d+)")
 
