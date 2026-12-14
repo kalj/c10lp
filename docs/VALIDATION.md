@@ -86,6 +86,7 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | `strictval_goald_spread3` | 2026-12-14 00:03 | 100 | 88 | 88 | 0 | 0 | 0 | 3 on a dirty tree |
 | `strictval_goald_spread4` | 2026-12-14 05:15 | 100 | 89 | 89 | 0 | 0 | 0 | clean |
 | `strictval_goald_pooled1` | 2026-12-14 10:01 | 100 | 89 | 80 | 0 | 0 | 9 | 89 on a dirty tree |
+| `strictval_goald_direct1` | 2026-12-14 11:41 | 100 | 86 | 85 | 0 | 0 | 1 | 86 on a dirty tree |
 
 ## Every false certificate, with its cause and fix
 
@@ -124,3 +125,4 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | rd88088 | `strictval_goald_pooled1` | ? | not recorded |
 | rd88087 | `strictval_goald_pooled1` | ? | not recorded |
 | rd88090 | `strictval_goald_pooled1` | ? | not recorded |
+| rd89007 | `strictval_goald_direct1` | ? | not recorded |
