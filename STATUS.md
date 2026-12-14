@@ -89,7 +89,8 @@ Mistral):**
    goal D (X2-X11 mostly), 79 are one hop short (54 distinct hops: 41 not measured, 8 next to the hole, 5 refused by
    Quartus). Inputs are not the limit: each input pin reaches 247-426 LABs over X1-X40. **r3-116** (measurehop): only
    11 of 49 measurable (its planner can't route nets into R24 / the pin column / from far LE buffers: an output-side
-   forcemeasure is needed); 4 confirm the model, **7 contradict it** (R4 -> C4 into column X6: #44; never certified).
+   forcemeasure is needed: `mapping/outforce.py`, r3-118 queued); 4 confirm the model, 7 contradicted it, which led
+   to #44 (the model had copied the next hop's cells; never certified).
    Measured codes for these paths need a goal-D-only table (goal C takes fail-closed fixes only).
 3. **Far-side reach (D4):** a long-wire (R24 / C16) and pin-path forcing campaign; today goal D certifies only where
    the pin paths reach (X0-X19).
