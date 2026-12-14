@@ -31,6 +31,7 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   a broader one with multi-level logic, async / sync clears, enables, fan-out and many observed registers, #3; an
   enable-line batch, #4), in 25+ regions of the measured neighbourhood X4-X9 / Y8-Y14. Outside it nothing certifies in
   goal C (no certifiable pin path to D5 from there). The record has exercised 6,586 of the 199,283 strict switches (#5).
+- **Goal C gap found and closed fail-closed (#47, 2026-12-14):** a registered LE whose combinational output is also used got no output select from the assembler (Quartus sets one at the LE's frame +8). Goal C certified such a design (examples/combout_issue47.v) and only the equivalence check refused it; none of goal C's 2,230 certified validation designs has the configuration. Strict mode now refuses it.
 - **Scope of goal C's record (#5, the user's decision):** goal C certifies only inside its measured area X4-X9 / Y8-Y14; its 0-false validation and its rules / class codes are validated there only. The same tables used elsewhere (goal D) are not covered by goal C's record (#40).
 - **Goal D coverage** (chip-wide LAB routing switches, C10LP_GOALD=1, 2026-12-14): **36.0% with two tests**, **46.7%
   provisional**, **17.3% unverified** (after the r3-114 merge, 60,452 per-row keys). The row-pooled keys (which took
@@ -57,7 +58,7 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
 - **Open issues:** #5 (validation spread: 4,859 of goal C's 17,646 class keys exercised by validated designs, 27.5%; no goal-C certificate outside the measured area yet), #45 (directly measured codes: 36 in the goal-D table), #46 (row-pooled keys
-  withdrawn: a legality guard needed), #47 (false certificate rd89007, possibly goal C).
+  withdrawn: a legality guard needed), #47 (rd89007: an unmodelled output select, a goal-C gap, refused in strict mode now; the 1,718-key hold waits for Kepler).
 - **benny r3-114 done** (82,300 builds; 63,229 keys solved; held-out 3 failing of 2,952,123 uses, 29 failing keys,
   which the merge rejects). **Merge pending:** the merge overwrites tracked tables and the permission check stopped
   it; waiting for the user. r3-115 (the row-pooled solve) is queued on benny.
