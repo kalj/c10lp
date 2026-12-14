@@ -80,6 +80,12 @@ def main() -> int:
             nw += len(free)
         mine = {(f * CS.ROW + r + CS.ROW // 2) for f, r in code}
         cand = sorted(c for c, n in cu.items() if c not in mine and n >= 0.95 * len(uses) and cw[c] <= 0.05 * max(nw, 1))
+        # positive control (Kepler on #47): one code cell dropped on purpose must come back as a candidate, else a
+        # "no such cell" here says nothing
+        control = None
+        if len(mine) >= 2:
+            c0 = sorted(mine)[0]
+            control = bool(cu[c0] >= 0.95 * len(uses) and cw[c0] <= 0.05 * max(nw, 1))
         rel = lambda c: [c // CS.ROW, c % CS.ROW - CS.ROW // 2]
         # per position too (#47: rd89007's cell is set at X3Y6 only; pooled over the class's positions it was diluted)
         bypos = collections.defaultdict(list)
@@ -104,7 +110,9 @@ def main() -> int:
         res[k] = {"uses": len(uses), "without": nw, "code": code,
                   "cells set with the hop, not without (outside the code)": [[*rel(c), cu[c], cw[c]] for c in cand],
                   "per position [rel frame, rel row, set with, uses, set without, without]": per,
-                  "verdict": "possibly incomplete" if (cand or per) else "no such cell"}
+                  "positive control (a dropped code cell found)": control,
+                  "verdict": ("possibly incomplete" if (cand or per) else
+                              "no such cell" if control else "no such cell, but the control failed or couldn't run")}
         print(f"{k}: {len(uses)} uses, {nw} without; {res[k]['verdict']} pooled {res[k]['cells set with the hop, not without (outside the code)'][:3]} "
               f"per position {dict(list(per.items())[:3])}", flush=True)
     json.dump(res, open(os.path.join(OUT, "completeness.json"), "w"), indent=1, sort_keys=True)
