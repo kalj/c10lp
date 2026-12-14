@@ -154,7 +154,7 @@ def main() -> int:
     if strict:
         r = subprocess.run([sys.executable, "flow/certify.py", "--strict", top], cwd=HERE, capture_output=True, text=True)
         print("\n".join(r.stdout.strip().splitlines()[:1] + r.stdout.strip().splitlines()[-1:]
-                        + [ln for ln in r.stdout.splitlines() if ln.startswith("WARNING:")]))   # issue #38
+                        + [ln for ln in r.stdout.splitlines() if ln.startswith(("WARNING:", "NOTE:"))]))   # issue #38
         if "certified by construction" in r.stdout:
             # the independent check (C5): decode the file from its bits alone, decompile it and prove the netlist
             # equivalent to Yosys's (flow/snetlist.py); the decoder's switch cache is rebuilt first if a table changed

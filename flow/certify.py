@@ -460,11 +460,14 @@ def clear_warnings(top: str, path: str | None = None) -> list:
     """Async clears that reach several registers over ordinary routing (issue #38, the user's decision: warn, don't
     refuse).  Their release isn't timed: the flow's timing has no recovery / removal check, so registers may leave reset
     in different clock cycles if the clear is released near a clock edge.  Clock enables and sync clears are
-    synchronous: setup / hold covers them, no warning."""
+    synchronous: setup / hold covers them, no warning.
+    Assumption (Kepler on #38): the flow never puts an async clear on a global network, so every clear with >= 2
+    registers is on ordinary routing; if global routing for clears is added, check the routed net here instead.
+    A CLRN tied to a constant (nextpnr writes "0" / "1" / "x" strings) is no net and is skipped."""
     import json as _j
     p = path or os.path.join(HERE, "out", f"npnr_{top}.json")
     if not os.path.exists(p):
-        return []
+        return [f"NOTE: async-clear check skipped: {os.path.relpath(p, HERE)} not found"]
     mod = next(iter(_j.load(open(p))["modules"].values()))
     names = {}
     for nm, n in mod.get("netnames", {}).items():
@@ -472,7 +475,7 @@ def clear_warnings(top: str, path: str | None = None) -> list:
             names.setdefault(b_, nm)
     fan = collections.Counter()
     for c in mod["cells"].values():
-        if c["type"] == "DFF" and c["connections"].get("CLRN"):
+        if c["type"] == "DFF" and c["connections"].get("CLRN") and isinstance(c["connections"]["CLRN"][0], int):
             fan[c["connections"]["CLRN"][0]] += 1
     return [f"WARNING: async clear {names.get(b_, b_)} drives {n} registers over ordinary routing (no global network); "
             f"the certificate doesn't cover the clear's release timing (no recovery / removal check): registers may leave "
@@ -488,7 +491,7 @@ def main() -> int:
             print(f"  not measured: {u} -> {v} ({t})")
         if r["certified"]:
             for w in clear_warnings(sys.argv[2]):
-                print(w)
+                print(w)                                 # (a NOTE when the netlist is missing; design.py shows both)
         print("STRICT: certified by construction" if r["certified"] else
               f"STRICT: refused, {len(r['missing'])} hops neither rule nor measured here")
         return 0 if r["certified"] else 1
