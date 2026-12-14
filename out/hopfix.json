@@ -57,11 +57,6 @@
 "R4_X6_Y2_N0_I31->C4_X6_Y0_N0_I40": {
 "cells": [
 [
-277,
-6,
-6
-],
-[
 280,
 102,
 7
@@ -72,14 +67,7 @@
 7
 ]
 ],
-"dropped": [
-[
-276,
-8,
-7
-]
-],
-"evidence": "rd134 forced build 2026-11-27: 18/18 honoured; the exact solve had (276,8,7), Quartus (277,6,6), no other hop claims either"
+"evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [277, 257] (frame, row) set in none, the others in all; replaces an earlier entry: {\"cells\": [[277, 6, 6], [280, 102, 7], [281, 102, 7]], \"dropped\": [[276, 8, 7]], \"evidence\": \"rd134 forced build 2026-11"
 },
 "R4_X4_Y11_N0_I0->C4_X5_Y7_N0_I12": {
 "refused": true,
@@ -3352,5 +3340,65 @@
 "R4_X26_Y6_N0_I8->R24_X29_Y6_N0_I0": {
 "code_unknown": true,
 "evidence": "issue #44 (2026-12-14): priced by the long-wire model (one cell, (1553,155,6)) but routed by none of the 40,055 corpus builds; the mul cross-check after the first #44 fix routed it and Quartus also set (1556,164,6), which no hop of that route claims"
+},
+"C4_X14_Y11_N0_I17->R24_X0_Y11_N0_I20": {
+"cells": [
+[
+815,
+16,
+4
+],
+[
+817,
+12,
+4
+]
+],
+"evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [822, 1049] (frame, row) set in none, the others in all"
+},
+"C4_X14_Y7_N0_I17->R24_X0_Y7_N0_I20": {
+"cells": [
+[
+815,
+238,
+6
+],
+[
+817,
+234,
+6
+]
+],
+"evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [822, 768] (frame, row) set in none, the others in all"
+},
+"C4_X5_Y4_N0_I14->C4_X5_Y0_N0_I9": {
+"cells": [
+[
+245,
+41,
+6
+],
+[
+248,
+41,
+6
+]
+],
+"evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [248, 572] (frame, row) set in none, the others in all"
+},
+"C4_X6_Y6_N0_I20->C16_X6_Y0_N0_I6": {
+"cells": [
+[
+273,
+146,
+6
+],
+[
+276,
+159,
+6
+]
+],
+"evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [275, 14] (frame, row) set in none, the others in all"
 }
 }
