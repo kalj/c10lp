@@ -48,6 +48,12 @@ class Planner:
         self.li = {k for k in (dw.get("codes", dw) if isinstance(dw, dict) else dw) if k.startswith("LI|")}
         self.targets = [(u, v) for u, vs in self.g.items() for v, c in vs
                         if c and (HOLE_OK or (not HOLE(SG.S.parse(u)) and not HOLE(SG.S.parse(v))))]
+        # C10LP_FUZZ_TARGETS=FILE (a JSON list of "u->v"): fuzz exactly these switches instead (the existence campaign,
+        # 2026-12-14: goal-D certified switches at positions where the hop was never routed; mapping/existtargets.py)
+        if os.environ.get("C10LP_FUZZ_TARGETS"):
+            want = {tuple(h.split("->")) for h in json.load(open(os.environ["C10LP_FUZZ_TARGETS"]))}
+            have = {(u, v) for u, vs in self.g.items() for v, _c in vs}
+            self.targets = sorted(want & have)
         # by class key (the solver pools per key: about 6 specimens per key, not per position, are needed)
         import classsolve as CS
         import muxanalyse as MA
