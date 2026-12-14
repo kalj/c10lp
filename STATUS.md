@@ -31,11 +31,10 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   a broader one with multi-level logic, async / sync clears, enables, fan-out and many observed registers, #3; an
   enable-line batch, #4), in 25+ regions of the measured neighbourhood X4-X9 / Y8-Y14. Outside it nothing certifies in
   goal C (no certifiable pin path to D5 from there). The record has exercised 6,586 of the 199,283 strict switches (#5).
-- **Goal D coverage** (chip-wide LAB routing switches, C10LP_GOALD=1, 2026-12-14): **36.0% with two tests** (measured /
-  rules, or a solved code accepted from two data sources), **51.9% provisional** (one data source), **12.1%
-  unverified**. Was 17.3% after the r3-114 merge (60,452 per-row keys); the row-pooled keys (21,710, consulted where the
-  per-row table has no key; the user's decision) added 37,034 switches, all provisional until a validation batch and the
-  whole-window check have used them.
+- **Goal D coverage** (chip-wide LAB routing switches, C10LP_GOALD=1, 2026-12-14): **36.0% with two tests**, **46.7%
+  provisional**, **17.3% unverified** (after the r3-114 merge, 60,452 per-row keys). The row-pooled keys (which took
+  unverified to 12.1%) are **withdrawn**: validation batch 5 had 9 false certificates, all from two pooled-key hops
+  Quartus refuses at those rows (pooling offered a hop where it isn't legal; #46).
 - **Goal D error bounds:** held-out builds 1 failing of 2,240,725 uses (r3-110); whole-window check on Quartus's own
   bitstreams, over all 37,393 corpus builds: **0 failing of 508,991 conclusive uses** on the r3-113 table (30,344 keys
   tested, 2026-12-13; the corrected test, #27: an unknown routed hop at either end makes a use inconclusive), every key
