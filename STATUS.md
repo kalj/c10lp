@@ -42,9 +42,11 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   (certified without this check having judged them; bounded by direct measurement instead); direct
   measurement of random samples: one-data-source tier 0 wrong of 269 (95% bound 1.4%), keys the whole-window check
   can't judge 1 doubtful of 264 (2.1%), the new position classes 0 of 264 (1.4%).
-- **Goal D validation (D4):** 430 fresh designs with C10LP_GOALD=1: 364 certified, 363 Quartus-identical, 1 false
-  (rd81076, a goal-C edge rule, #40, fixed); since the fix 200 designs spread over the outside region boxes, 177
-  certified in 41+ regions, 177 identical, 0 false; 1 refused by the flow's own check after its certificate (#43). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
+- **Goal D validation (D4):** 530 fresh designs with C10LP_GOALD=1: 453 certified, 452 Quartus-identical, 1 false
+  (rd81076, a goal-C edge rule, #40, fixed), certified in 74 region boxes. Since the fix: 300 designs spread over the
+  outside region boxes, 266 certified, 266 identical, 0 false; 1 refused by the flow's own check after its certificate
+  (#43, fixed). D4 asks for 500 with 0 false all over the die: the count is there, "all over the die" is not yet
+  (goal D reaches X0-X19 well; the far side waits for plan step 3). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
   neighbourhood (goal C: 1).
 - **Waiting for you:** the r3-114 merge (the permission check stopped it; it overwrites four tracked worker tables in
   out/ and the merged goal-D table, as after every campaign).
