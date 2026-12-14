@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Issue #47: a completeness check for solved class codes, from Quartus's own corpus, with no decoder and no background
+subtraction (Kepler's point 3).
+
+For a class key (out/measured_classsolve_accepted.json or held), over the corpus builds (C10LP_SOLVE_SOURCE=corpus):
+  uses     = builds routing an instance u -> v of the key
+  without  = builds routing nothing into any line of v's LAB (sampled per position)
+and, in classsolve's window around v's anchor, every cell outside the key's code that is set in >= 95% of the uses and in
+<= 5% of the without builds at the same positions.  Such a cell is set when the hop is used and not otherwise: a cell the
+code lacks (or a cell of something every use also routes; the report says which instances and how often).
+
+  completeness.py KEY [KEY ...] [--min-uses N]          -> report on stdout and out/completeness.json
+  completeness.py --group REGEX [--limit N]             (every accepted or held key matching REGEX)
+"""
+from __future__ import annotations
+
+import collections
+import json
+import os
+import random
+import re
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+OUT = os.path.join(HERE, "out")
+
+
+def main() -> int:
+    import classsolve as CS
+    a = sys.argv[1:]
+    opt = lambda k, d: a[a.index(k) + 1] if k in a else d
+    acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
+    held = json.load(open(os.path.join(OUT, "reject_manual.json")))["fails"]
+    solved = {}
+    for f in ("measured_classsolve.json", "classsolve_worker.json"):
+        p = os.path.join(OUT, f)
+        if os.path.exists(p):
+            for k, e in json.load(open(p)).items():
+                if isinstance(e, dict) and e.get("code"):
+                    solved.setdefault(k, e["code"])
+    code_of = lambda k: (acc.get(k) or {}).get("code") or solved.get(k)
+    if "--group" in a:
+        rx = re.compile(opt("--group", ""))
+        keys = sorted(k for k in set(acc) | set(held) if rx.search(k))[:int(opt("--limit", "100000"))]
+    else:
+        keys = [x for x in a if not x.startswith("--") and "|" in x]
+    CS._IX = CS._load()
+    ix = CS._IX["ix"]
+    lab_of = lambda v: (CS.parse(v)[1], CS.parse(v)[2])
+    into_lab = collections.defaultdict(set)              # (x, y) -> builds routing anything into a line of that LAB
+    for b, vs in enumerate(ix["intos"]):
+        for v in vs:
+            if v.startswith("LOCAL_INTERCONNECT"):
+                into_lab[lab_of(v)].add(b)
+    nb = len(ix["names"])
+    rnd = random.Random(47)
+    res = {}
+    minu = int(opt("--min-uses", "8"))
+    for k in keys:
+        code = code_of(k)
+        if not code:
+            res[k] = {"verdict": "no code"}
+            continue
+        ks = tuple(int(x) if re.fullmatch(r"-?\d+", x) else x for x in k.split("|"))
+        uses = CS._IX["keyed"].get(ks, [])
+        if len(uses) < minu:
+            res[k] = {"verdict": f"{len(uses)} uses (< {minu})"}
+            continue
+        cu = collections.Counter()
+        for b, v in uses:
+            cu.update(CS.rel_window(b, v))
+        cw, nw = collections.Counter(), 0
+        for v in sorted({v for _b, v in uses}):
+            busy = into_lab[lab_of(v)]
+            free = [b for b in rnd.sample(range(nb), min(nb, 600)) if b not in busy][:150]
+            for b in free:
+                cw.update(CS.rel_window(b, v))
+            nw += len(free)
+        mine = {(f * CS.ROW + r + CS.ROW // 2) for f, r in code}
+        cand = sorted(c for c, n in cu.items() if c not in mine and n >= 0.95 * len(uses) and cw[c] <= 0.05 * max(nw, 1))
+        rel = lambda c: [c // CS.ROW, c % CS.ROW - CS.ROW // 2]
+        # per position too (#47: rd89007's cell is set at X3Y6 only; pooled over the class's positions it was diluted)
+        bypos = collections.defaultdict(list)
+        for b, v in uses:
+            bypos[lab_of(v)].append((b, v))
+        per = {}
+        for pos, us in sorted(bypos.items()):
+            if len(us) < minu:
+                continue
+            cp = collections.Counter()
+            for b, v in us:
+                cp.update(CS.rel_window(b, v))
+            v0 = us[0][1]
+            busy = into_lab[pos]
+            free = [b for b in rnd.sample(range(nb), min(nb, 900)) if b not in busy][:300]
+            cwp = collections.Counter()
+            for b in free:
+                cwp.update(CS.rel_window(b, v0))
+            cc = sorted(c for c, n in cp.items() if c not in mine and n >= 0.95 * len(us) and cwp[c] <= 0.05 * max(len(free), 1))
+            if cc:
+                per[f"X{pos[0]}Y{pos[1]}"] = [[*rel(c), cp[c], len(us), cwp[c], len(free)] for c in cc]
+        res[k] = {"uses": len(uses), "without": nw, "code": code,
+                  "cells set with the hop, not without (outside the code)": [[*rel(c), cu[c], cw[c]] for c in cand],
+                  "per position [rel frame, rel row, set with, uses, set without, without]": per,
+                  "verdict": "possibly incomplete" if (cand or per) else "no such cell"}
+        print(f"{k}: {len(uses)} uses, {nw} without; {res[k]['verdict']} pooled {res[k]['cells set with the hop, not without (outside the code)'][:3]} "
+              f"per position {dict(list(per.items())[:3])}", flush=True)
+    json.dump(res, open(os.path.join(OUT, "completeness.json"), "w"), indent=1, sort_keys=True)
+    c = collections.Counter(e["verdict"] for e in res.values())
+    print(dict(c))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
