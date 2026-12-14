@@ -32,6 +32,7 @@ out/*
 !out/dsp_taps.json
 !out/forcemeasure_c16r24.json
 !out/forcemeasure_r24.json
+!out/goald_exists.json
 !out/holdout_report_coordinator.json
 !out/holdout_report_worker.json
 !out/holdout_report_worker_b.json
