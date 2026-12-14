@@ -10,7 +10,8 @@ Reads the fuzz builds' route records (mapping/rcffuzz.py since 798cec4: "forced_
 and every hop of the corpus index's routes (Quartus routed it) counts as existing.  A hop with refusals and no
 existence evidence is "refused"; one with both is "conflicting" (a context-dependent refusal: re-test).
 
-  existence.py [DIR ...]      (default: $C10LP_FUZZ or out/fuzz_corpus)  -> out/existence.json
+  existence.py [DIR ...] [--only FILE]   (default: $C10LP_FUZZ or out/fuzz_corpus)  -> out/existence.json
+      --only FILE: report only the hops of FILE (a JSON list of "u->v", e.g. out/exist_targets.json)
       {"exists": [...], "refused": {hop: n}, "conflicting": {hop: [n_exists, n_refused]}} and counts on stdout
 """
 from __future__ import annotations
@@ -27,7 +28,13 @@ OUT = os.path.join(HERE, "out")
 
 
 def main() -> int:
-    dirs = [a for a in sys.argv[1:] if not a.startswith("--")] or [os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))]
+    args = sys.argv[1:]
+    only = None
+    if "--only" in args:
+        i = args.index("--only")
+        only = set(json.load(open(args[i + 1])))
+        del args[i:i + 2]
+    dirs = [a for a in args if not a.startswith("--")] or [os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))]
     yes, no = collections.Counter(), collections.Counter()
     n = collections.Counter()
     for d in dirs:
@@ -56,6 +63,11 @@ def main() -> int:
                     n["honoured probes"] += 1
                 else:
                     n[m or "?"] += 1
+    if only is not None:
+        yes = collections.Counter({h: c for h, c in yes.items() if h in only})
+        no = collections.Counter({h: c for h, c in no.items() if h in only})
+        n["targets"] = len(only)
+        n["targets never forced or seen"] = len(only - set(yes) - set(no))
     refused = {h: c for h, c in no.items() if h not in yes}
     conflicting = {h: [yes[h], c] for h, c in no.items() if h in yes}
     json.dump({"exists": sorted(yes), "refused": dict(sorted(refused.items())), "conflicting": dict(sorted(conflicting.items()))},
