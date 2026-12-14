@@ -60,14 +60,16 @@ def design3(seed: int) -> str:
     pins = ["A", "B", "C", "D"]
     regs = [f"r[{i}]" for i in range(nreg)]
     k = rnd.randrange(nreg)                                # r[k] <= w: the LE holding w's LUT and r[k]
-    to_q = rnd.random() < 0.5                              # w leaves to Q, or to another register's logic
+    # w leaves to Q: in this flow the other form (w read by another register's logic) never keeps the pattern after
+    # packing (ynet gives the register its own LE when its LUT also feeds other logic; 0 of 100 in the first batch)
+    to_q = True
     k_used = rnd.random() < 0.5                            # r[k] read by other logic, or only kept alive by Q
     others = [r for r in regs if r != regs[k]]
     w_terms = rnd.sample(pins, 2) + rnd.sample(others, min(2, len(others)))
     lines = [f"// random design {seed}, generator 3 (mapping/designcheck.py design3: issue #47's pattern)",
              f"module rd{seed}(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);",
              f"  reg [{nreg - 1}:0] r = 0;",
-             f"  wire w = ({' ^ '.join(w_terms[:2])}) {rnd.choice(['&', '|', '^'])} ({' ^ '.join(w_terms[2:]) or 'A'});",
+             f"  (* keep *) wire w = ({' ^ '.join(w_terms[:2])}) {rnd.choice(['&', '|', '^'])} ({' ^ '.join(w_terms[2:]) or 'A'});",
              f"  always @(posedge K) {regs[k]} <= w;"]
     for i, r in enumerate(regs):
         if i == k:
@@ -79,10 +81,13 @@ def design3(seed: int) -> str:
         if k_used and i == (k + 2) % nreg and regs[k] not in terms:
             terms = [regs[k]] + terms[:2]                   # r[k] read by other logic (else synthesis drops it)
         lines.append(f"  always @(posedge K) {r} <= {' ^ '.join(terms)};")
-    q = ["w"] if to_q else []
-    q += [regs[k]] if not k_used else []
-    q += rnd.sample(others, min(2, len(others)))
-    lines.append(f"  assign Q = {' ^ '.join(q)};")
+    # (the first batch: synthesis folded w into its readers' LUTs and no design kept the pattern; w is kept now, and in
+    # the "to Q" form Q is w itself, as in examples/combout_issue47.v)
+    if to_q:
+        lines.append("  assign Q = w;")
+    else:
+        q = ([regs[k]] if not k_used else []) + rnd.sample(others, min(2, len(others)))
+        lines.append(f"  assign Q = {' ^ '.join(q)};")
     lines.append("endmodule")
     return "\n".join(lines) + "\n"
 
