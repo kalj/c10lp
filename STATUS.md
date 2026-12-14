@@ -49,11 +49,13 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   (goal D reaches X0-X19 well; the far side waits for plan step 3). Certified in 50+ regions; goal D reaches 253 region boxes outside the measured
   neighbourhood (goal C: 1).
 - **Waiting for you:** the r3-114 merge (the permission check stopped it; it overwrites four tracked worker tables in
-  out/ and the merged goal-D table, as after every campaign); whether goal D adds row-pooled keys (step 1b).
+  out/ and the merged goal-D table, as after every campaign); whether goal D adds row-pooled keys (step 1b); whether goal D gets a table of directly
+  measured codes (#45 part 2).
 - **Running now:** the no-region-box experiment (plan step 2, 30 designs
   placed anywhere on the die); benny r3-114 (campaign A to 82,300 builds, aimed at the hole zone the planner had
   skipped).
-- **Open issues:** #5 (validation spread). Closed 2026-12-14: #43 (decoder refused designs reusing the empty design's
+- **Open issues:** #5 (validation spread), #45 (output-path hops measured directly, r3-119: 23 confirm the model,
+  5 over-claimed codes corrected; whether goal D gets a table of directly measured codes waits for the user). Closed 2026-12-14: #43 (decoder refused designs reusing the empty design's
   D5-driver LE; rd84073 Quartus-identical), #44 (76 model codes confounded with a neighbouring hop's, none certified:
   now unpriced, hopfix `code_unknown`). Closed 2026-12-14: #41 (a hand correction in hopfix.json had put two
   cells on the wrong hop; moved, M9K / DSP tables regenerated, regress 7 / 7), #42.
