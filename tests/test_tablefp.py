@@ -17,7 +17,7 @@ import tablefp  # noqa: E402
 
 READERS = ("flow/certify.py", "flow/sdecode.py", "flow/asm.py", "flow/router.py", "nextpnr/c10lp_arch_gen.py",
            "lib/switchmodel.py", "lib/routegraph.py", "lib/routemap.py", "lib/lutpos.py", "mapping/basegen.py")
-COVERED = {"measured_classsolve_accepted.json"}            # in the fingerprint when C10LP_GOALD=1
+COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_pooled.json", "measured_goald_direct.json"}            # in the fingerprint when C10LP_GOALD=1
 
 
 def main() -> int:

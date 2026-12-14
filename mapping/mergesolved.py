@@ -7,7 +7,7 @@ records `accepted_by` and `sources`, the data sources behind those tables (SOURC
 Quartus's own corpus only, C10LP_SOLVE_SOURCE=corpus; the worker from its fuzz builds).  A key accepted from two data
 sources has had two independent tests (different kinds of specimens; the user's decision, 2026-12-13: the source counts,
 not the machine); a key from one source is provisional.
-  mergesolved.py NAME=FILE [NAME=FILE ...]      e.g. coordinator=out/classsolve_accepted_coordinator.json
+  mergesolved.py NAME=FILE [NAME=FILE ...] [--out NAME]   e.g. coordinator=out/classsolve_accepted_coordinator.json
 """
 import collections
 import json
@@ -24,6 +24,11 @@ SOURCE = {"coordinator": "Quartus corpus", "worker": "fuzz", "worker_b": "fuzz"}
 def main() -> int:
     tabs, reject, solved = {}, {}, {}
     args = sys.argv[1:]
+    out_name = "measured_classsolve_accepted.json"         # --out NAME: another table in out/ (the row-pooled keys,
+    if "--out" in args:                                     # measured_classsolve_accepted_pooled.json, 2026-12-14)
+        i = args.index("--out")
+        out_name = args[i + 1]
+        del args[i:i + 2]
     while "--solved" in args:                            # NAME=FILE: a machine's solved table (accepted or not), issue #32:
         i = args.index("--solved")                       # a key another machine solved differently is a disagreement
         n_, f_ = args[i + 1].split("=", 1)               # even if that machine didn't accept it
@@ -93,8 +98,9 @@ def main() -> int:
             del merged[k]
     json.dump({"equal codes (both out)": sorted(same), "subset codes (reported)": subset,
                "another machine solved a different code (held out, issue #32)": solve_conflict},
-              open(os.path.join(HERE, "out", "mergesolved_conflicts.json"), "w"), indent=0)
-    json.dump(merged, open(os.path.join(HERE, "out", "measured_classsolve_accepted.json"), "w"), separators=(",", ":"))
+              open(os.path.join(HERE, "out", "mergesolved_conflicts.json" if out_name == "measured_classsolve_accepted.json"
+                                else out_name.replace(".json", "_conflicts.json")), "w"), indent=0)
+    json.dump(merged, open(os.path.join(HERE, "out", out_name), "w"), separators=(",", ":"))
     two = sum(1 for e in merged.values() if len(e["sources"]) >= 2)
     print(f"merged {len(merged)} keys: {two} accepted from two data sources (Quartus corpus + fuzz), {len(merged) - two} from one (provisional); "
           f"{dropped} dropped (the machines' codes differ), {rejected} rejected (failed the whole-window check or an evaluation half), "

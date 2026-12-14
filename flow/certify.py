@@ -252,6 +252,11 @@ class Strict:
         # changed strict mode away from the database goal C was validated on)
         # (only the keys that passed the acceptance test, mapping/holdout.py: held-out builds and known errors)
         self.csol = load("measured_classsolve_accepted.json") if os.environ.get("C10LP_GOALD") == "1" else {}
+        # goal D, the user's decisions of 2026-12-14 (docs/DECISIONS.md): row-pooled class keys (a second table, consulted
+        # only where the per-row table has no key) and codes measured directly at their position by forced builds
+        # (mapping/outforce.py, measurehop.py: >= 4 honoured builds, the same cells in each)
+        self.csol_pool = load("measured_classsolve_accepted_pooled.json") if os.environ.get("C10LP_GOALD") == "1" else {}
+        self.direct = load("measured_goald_direct.json") if os.environ.get("C10LP_GOALD") == "1" else {}
         # hops Quartus refused in a cross-check (hopfix.json "refused"): no other source may certify them (review T2:
         # three had a correlation code that won)
         _hf = load("hopfix.json")
@@ -379,16 +384,33 @@ class Strict:
         # corrections), used only where it also equals the switch model's cells at this position.  The two aren't
         # independent (the model was learnt from the same corpus; review D1 / D2); the held-out test is the check.
         # Contradictions above (a differing measurement here or for the class) come first.
-        if self.csol and not guarded and pu and pv:
+        if self.direct and pu and pv and f"{u}->{v}" in self.direct:
+            d_ = self.direct[f"{u}->{v}"]
+            model = self.m.bits(u, v)
+            if model and d_.get("builds", 0) >= 4 and sorted(map(tuple, model)) == sorted(map(tuple, d_["cells"])):
+                return "measured directly (goal D)"
+            return "not: the direct measurement differs from the model's cells"
+        if (self.csol or self.csol_pool) and not guarded and pu and pv:
             import classsolve as _CS                     # the solver's own key (one definition: classes, spine)
             _k = _CS.key_of(u, v, self.anc, MA)          # (also for a wire starting where there is no LAB: N classes)
             e = self.csol.get("|".join(map(str, _k))) if _k else None
+            pooled = False
+            if e is None and self.csol_pool:             # no per-row key: the row-pooled one (never overrides a per-row key)
+                _old = _CS.ROWPOOL
+                _CS.ROWPOOL = True
+                try:
+                    _kp = _CS.key_of(u, v, self.anc, MA)
+                finally:
+                    _CS.ROWPOOL = _old
+                e = self.csol_pool.get("|".join(map(str, _kp))) if _kp else None
+                pooled = e is not None
             if e:
                 model = self.m.bits(u, v)
                 f0, l0 = _CS.vanchor(pv[1], pv[2], self.anc)
                 rel = sorted([f - f0, i + self.lutpos.PLANE_START[p_] - l0] for f, i, p_ in cells)
                 if model and sorted(map(tuple, model)) == sorted(map(tuple, cells)) and rel == sorted(map(list, e["code"])):
-                    return "solved for its class (corpus, equal to the model)"
+                    return ("solved for its class (row-pooled key, corpus, equal to the model)" if pooled
+                            else "solved for its class (corpus, equal to the model)")
                 return "not: the class solution differs from these cells"
         if hole:
             return "not: next to the LAB grid's hole (class codes don't apply)"

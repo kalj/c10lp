@@ -8,6 +8,7 @@ out/*
 !out/classsolve_accepted_coordinator.json
 !out/classsolve_accepted_worker.json
 !out/classsolve_accepted_worker_b.json
+!out/classsolve_accepted_worker_pooled.json
 !out/classsolve_worker.json
 !out/clockmodel_blink24p_from_blink24q_global.json
 !out/corner.json
@@ -32,6 +33,7 @@ out/*
 !out/holdout_report_coordinator.json
 !out/holdout_report_worker.json
 !out/holdout_report_worker_b.json
+!out/holdout_report_worker_pooled.json
 !out/hopfix.json
 !out/hopsolve_flow.json
 !out/i44_dup.json
@@ -66,10 +68,13 @@ out/*
 !out/measured_class_hold.json
 !out/measured_classsolve.json
 !out/measured_classsolve_accepted.json
+!out/measured_classsolve_accepted_pooled.json
+!out/measured_classsolve_accepted_pooled_conflicts.json
 !out/measured_corner_class.json
 !out/measured_corner_pooled.json
 !out/measured_drv_class.json
 !out/measured_drv_here.json
+!out/measured_goald_direct.json
 !out/measured_iopath.json
 !out/measured_iopath_hold.json
 !out/measured_sel.json
