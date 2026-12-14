@@ -53,6 +53,12 @@ def main() -> int:
     bit = lambda n: bits.setdefault(n, len(bits) + 2)        # yosys uses 0/1 for constants
     cells, phys_of, pinned = {}, {}, set()
     out_x, out_y, out_n = out_le or ((6, 6, 30) if auto else ypnr.OUT_LE)   # auto: X6Y6 is the region centre
+    # C10LP_PIN_NETS=FILE: {net: [x, y, n]} pins the LUT driving that net (and its register) to LE slot n of LAB (x, y)
+    # (issue #5: probe designs whose two LUTs sit where a chosen switch is the natural route between them)
+    pin_nets = json.load(open(os.environ["C10LP_PIN_NETS"])) if os.environ.get("C10LP_PIN_NETS") else {}
+    if pin_nets:                                         # Verilog net names -> the packed design's n<bit> names
+        _nn = json.load(open(path))["modules"][top]["netnames"]
+        pin_nets = {(f"n{_nn[k]['bits'][0]}" if k in _nn else k): loc for k, loc in pin_nets.items()}
     for inst, d in sorted(design.items()):
         # logical LUT pins in port order; the router picks the physical inputs (pseudo-pips IN<i> -> L<j>)
         conn = {}
@@ -64,13 +70,17 @@ def main() -> int:
         if (not io or out_le) and (d["net"] == out_net or (d["registered"] and d["q"] == out_net)):
             attrs["BEL"] = f"X{out_x}Y{out_y}/LE{out_n // 2}_LUT"
             pinned.add(inst)
+        elif d["net"] in pin_nets or (d["registered"] and d["q"] in pin_nets):
+            px, py, pn = pin_nets.get(d["net"]) or pin_nets[d["q"]]
+            attrs["BEL"] = f"X{px}Y{py}/LE{pn // 2}_LUT"
+            pinned.add(inst)
         cells[inst] = dict(type="LUT4", parameters={"INIT": format(d["mask"], "016b")}, attributes=attrs,
                            port_directions={**{k: "input" for k in conn if k != "F"}, "F": "output"},
                            connections=conn)
         phys_of[inst] = assign
         if d["registered"]:
             # a pinned LUT's register is pinned too (nextpnr doesn't place a pinned cluster root's children)
-            fattrs = {"BEL": f"X{out_x}Y{out_y}/LE{out_n // 2}_FF"} if "BEL" in attrs else {}
+            fattrs = {"BEL": attrs["BEL"].replace("_LUT", "_FF")} if "BEL" in attrs else {}
             conn_r = {"D": [bit(d["net"])], "CLK": [bit(clk)], "Q": [bit(d["q"])]}
             if d.get("ena"):
                 conn_r["EN"] = [bit(d["ena"])]      # LAB-wide ENA wire (LAB_CONTROL_MUX slot 2)
