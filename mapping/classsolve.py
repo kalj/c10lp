@@ -35,7 +35,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 CORPUS = os.path.expanduser(os.environ.get("C10LP_CORPUS", "~/.cache/c10lp-corpus"))
-INDEX = os.path.join(OUT, "corpus_index.pkl")
+INDEX = os.environ.get("C10LP_INDEX", os.path.join(OUT, "corpus_index.pkl"))
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
 KINDS = ("LE_BUFFER", "R4", "C4", "LOCAL_INTERCONNECT")
 ROW = 1 << 16                                            # cell code = frame * ROW + row
@@ -96,15 +96,50 @@ def index(jobs: int):
     # the Quartus corpus and the fuzz corpus (mapping/rcffuzz.py: builds with routes forced through rare switches)
     dirs = [CORPUS, os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))]
     files = sorted(os.path.join(d, f) for d in dirs if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".route.json"))
+    # format 2 (#50): node names stored once ("nodes"), each build's hops an int32 (n, 2) array of node ids and its
+    # "into" nodes an int32 array: the parent no longer holds ~80 million unshared string tuples. load_index() returns
+    # the old shape (lists of (str, str) tuples, one object per distinct name and hop), so results are unchanged.
     names, cells, hops, intos = [], [], [], []
+    nid = {}
+    ids = lambda xs: np.fromiter((nid.setdefault(x, len(nid)) for x in xs), dtype=np.int32, count=len(xs))
     with ProcessPoolExecutor(jobs, initializer=_init) as ex:
         for r in ex.map(_one, files, chunksize=64):
             if r:
-                names.append(r[0]); cells.append(r[1]); hops.append(r[2]); intos.append(r[3])
-    pickle.dump({"names": names, "cells": cells, "hops": hops, "intos": intos}, open(INDEX + ".tmp", "wb"), protocol=5)
+                names.append(r[0]); cells.append(r[1])
+                hops.append(ids([x for h in r[2] for x in h]).reshape(-1, 2)); intos.append(ids(r[3]))
+    nodes = [None] * len(nid)
+    for x, i in nid.items():
+        nodes[i] = x
+    del nid
+    pickle.dump({"fmt": 2, "nodes": nodes, "names": names, "cells": cells, "hops": hops, "intos": intos},
+                open(INDEX + ".tmp", "wb"), protocol=5)
     os.replace(INDEX + ".tmp", INDEX)
     print(f"{len(names)} builds indexed ({sum(len(h) for h in hops)} routed hops, "
           f"{sum(len(c) for c in cells)} set cells) -> {INDEX}")
+
+
+def load_index(path: str = None) -> dict:
+    """The corpus index in its old shape: ix["hops"][b] a list of (u, v) node-name tuples, ix["intos"][b] a list of
+    names; one object per distinct name and per distinct hop. Reads format 2 (#50) and the old format."""
+    ix = pickle.load(open(path or INDEX, "rb"))
+    if ix.get("fmt") == 2:
+        nodes = ix.pop("nodes")
+        ht = {}
+        for b, a in enumerate(ix["hops"]):
+            ks = ((a[:, 0].astype(np.int64) << 32) | a[:, 1]).tolist() if len(a) else []
+            ix["hops"][b] = [ht.get(k) or ht.setdefault(k, (nodes[k >> 32], nodes[k & 0xFFFFFFFF])) for k in ks]
+        for b, a in enumerate(ix["intos"]):
+            ix["intos"][b] = [nodes[i] for i in a.tolist()]
+        return ix
+    # old format: one object per distinct node name and per distinct hop (memory, the worker's solve: unpickling makes
+    # a new string pair and tuple for each of ~80 million routed hops; values and types unchanged)
+    names_, hops_ = {}, {}
+    nm = lambda s_: names_.setdefault(s_, s_)
+    for b, hs in enumerate(ix["hops"]):
+        ix["hops"][b] = [hops_.get(h) or hops_.setdefault(h, (nm(h[0]), nm(h[1]))) for h in hs]
+    for b, vs in enumerate(ix["intos"]):
+        ix["intos"][b] = [nm(v) for v in vs]
+    return ix
 
 
 # ---------------------------------------------------------------- solve
@@ -115,16 +150,7 @@ def _load():
     import basegen as B
     import muxanalyse as MA
     import switchmodel as S
-    ix = pickle.load(open(INDEX, "rb"))
-    # one object per distinct node name and per distinct hop (memory, the worker's solve: unpickling makes a new
-    # string pair and tuple for each of ~80 million routed hops; values and types unchanged, so results are the same)
-    names_, hops_ = {}, {}
-    nm = lambda s_: names_.setdefault(s_, s_)
-    for b, hs in enumerate(ix["hops"]):
-        ix["hops"][b] = [hops_.get(h) or hops_.setdefault(h, (nm(h[0]), nm(h[1]))) for h in hs]
-    for b, vs in enumerate(ix["intos"]):
-        ix["intos"][b] = [nm(v) for v in vs]
-    del names_, hops_
+    ix = load_index()
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     every = collections.defaultdict(list)               # hop -> builds routing it
     into = collections.defaultdict(set)                  # v -> builds routing anything into it

@@ -57,8 +57,7 @@ def main() -> int:
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     # only the set of routed hops is needed: read the index's hop lists directly, not classsolve._load (which builds the
     # solver's per-hop, per-key and per-target tables over every routed hop: 30-40 GB at 82,300 builds, r3-126)
-    import pickle
-    ix = pickle.load(open(CS.INDEX, "rb"))
+    ix = CS.load_index()
     routed = set()                                      # every build counts (held-out builds are Quartus routes too)
     for hs in ix["hops"]:
         routed.update(map(tuple, hs))

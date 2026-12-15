@@ -25,7 +25,9 @@ W = re.compile(r"(R4|C4)_X(\d+)_Y(\d+)_N0_I(\d+)$")
 
 
 def main() -> int:
-    ix = pickle.load(open(os.path.join(OUT, "corpus_index.pkl"), "rb"))
+    sys.path.insert(0, os.path.join(HERE, "mapping"))
+    import classsolve as CS
+    ix = CS.load_index()
     col, row = collections.defaultdict(set), collections.defaultdict(set)
     for hs in ix["hops"]:
         for u, v in hs:
