@@ -21,7 +21,7 @@ import time
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 EXAMPLES = [("examples/pins.v", "pins"), ("examples/cnt_en.v", "cnt_en"), ("examples/cnt_clr.v", "cnt_clr"),
             ("examples/cnt_sclr.v", "cnt_sclr"), ("examples/lock.v", "lock"), ("examples/rom.v", "rom"),
-            ("examples/mul.v", "mul")]
+            ("examples/mul.v", "mul"), ("examples/combout_issue47.v", "combout")]   # #47: a registered LE's LUT output to Q
 
 
 def main() -> int:

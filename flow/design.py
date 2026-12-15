@@ -200,10 +200,16 @@ def main() -> int:
                 for _net in _dd["inputs"].values():
                     _uses.setdefault(_net, []).append(_k)
             _outs = {n for k_, v_ in _p.items() if _d.get(k_) == "output" for n in v_}
-            _bad = [k_ for k_, dd in _des.items() if dd.get("registered") and (_uses.get(dd["net"]) or dd["net"] in _outs)]
-            if _bad and os.environ.get("C10LP_REGCOMB_TEST") != "1":   # (test switch while the assembler fix is checked)
-                why.append(f"a registered LE's combinational output also used ({', '.join(_bad[:4])}): its output select "
-                           f"isn't modelled (issue #47)")
+            # validated (Kepler, #47, 2026-12-15): the LUT output is the design output (to the pin through an LE buffer;
+            # 44 / 44 pattern designs identical). Still refused: a LUT output read by other logic (the local-line branch
+            # of the fix has never met a Quartus comparison; today's packer never produces it)
+            _bad = [k_ for k_, dd in _des.items() if dd.get("registered") and _uses.get(dd["net"])]
+            _ok = [k_ for k_, dd in _des.items() if dd.get("registered") and not _uses.get(dd["net"]) and dd["net"] in _outs]
+            if _ok:
+                print(f"NOTE: a registered LE's LUT output is the design output ({', '.join(_ok[:4])}): the validated form of #47")
+            if _bad and os.environ.get("C10LP_REGCOMB_TEST") != "1":
+                why.append(f"a registered LE's combinational output read by other logic ({', '.join(_bad[:4])}): a form of "
+                           f"issue #47 never validated against Quartus")
         except Exception as _ex:                         # noqa: BLE001  (fail closed if the check can't run)
             why.append(f"the registered-LE output check failed to run: {_ex}")
         mm = re.search(r"not modelled: (\{.*?\})", out or "")
