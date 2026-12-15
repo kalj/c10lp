@@ -214,7 +214,9 @@ def main() -> int:
     # accepted: tested on the selection half at least 3 times at 2 or more positions, never failing there
     acc = {}
     for k in sol:
-        if tested[k] >= 3 and len(tpos[k]) >= 2 and not fail.get(k) and not contra.get(k) and not inconcl.get(k):
+        # (#51: a key with 1-2 switches on the die needs every one of them tested instead of 2 positions)
+        few = sol[k].get("die_positions")
+        if tested[k] >= 3 and (set(few) <= tpos[k] if few else len(tpos[k]) >= 2) and not fail.get(k) and not contra.get(k) and not inconcl.get(k):
             # (a key with an unattributable "missing" use stays out until those cells have an owner: review, PR #1)
             acc[k] = dict(sol[k], heldout_uses=tested[k], heldout_positions=len(tpos[k]))
     # the residual error rate: accepted keys' failures on the evaluation half

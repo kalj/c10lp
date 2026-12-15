@@ -444,8 +444,13 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
             if byp[v_] and len(pos) < maxpos:
                 pos.append(byp[v_].pop())
     positions = {v for _b, v in pos}
+    few = None
     if len({v for _b, v in inst}) < 3:
-        return k, None, "fewer than 3 positions"           # as goal C required (review D4)
+        # a key with 1-2 switches on the whole die (#51, out/fewpos_keys.json): no other position for its code to be
+        # applied at, so it may be solved when its specimens cover every one of its die positions
+        few = fewpos().get("|".join(map(str, k)))
+        if not few or not set(few) <= {v for _b, v in inst} or not set(few) <= positions:
+            return k, None, "fewer than 3 positions"       # as goal C required (review D4)
     win = model_window(k, pos[0][1])
     if win is None:
         return k, None, "no model location"
@@ -517,7 +522,10 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
         # codes into local lines made innocent keys look like they lacked a cell (test A, 2026-12-11)
         return k, None, "implausible size (> 4 cells)"
     code = sorted([c // ROW, c % ROW - ROW // 2] for c in code)
-    return k, {"code": code, "pos": len(pos), "positions": len(positions), "neg": len(neg)}, "accepted"
+    rec = {"code": code, "pos": len(pos), "positions": len(positions), "neg": len(neg)}
+    if few:
+        rec["die_positions"] = few                       # (#51) every position the key has on the die
+    return k, rec, "accepted"
 
 
 def lut_of_v_lab(v):
@@ -535,6 +543,19 @@ def lut_of_v_lab(v):
         except (ValueError, KeyError):
             pass
     return out
+
+
+_FEWPOS = None
+
+
+def fewpos() -> dict:
+    """{key: [v, ...]} for class keys with 1-2 switches on the die (mapping/fewpos.py; #51). Empty when the file is
+    missing or C10LP_FEWPOS=0."""
+    global _FEWPOS
+    if _FEWPOS is None:
+        p = os.path.join(OUT, "fewpos_keys.json")
+        _FEWPOS = json.load(open(p)) if os.path.exists(p) and os.environ.get("C10LP_FEWPOS") != "0" else {}
+    return _FEWPOS
 
 
 def _solve_many(ks):
