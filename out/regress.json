@@ -4,7 +4,7 @@
   "differing": 0,
   "certified": true,
   "tables": "73195237739bba32",
-  "seconds": 9
+  "seconds": 8
  },
  "cnt_en": {
   "pass": true,
@@ -25,7 +25,7 @@
   "differing": 0,
   "certified": true,
   "tables": "73195237739bba32",
-  "seconds": 10
+  "seconds": 9
  },
  "lock": {
   "pass": true,
@@ -47,5 +47,12 @@
   "certified": false,
   "tables": "73195237739bba32",
   "seconds": 16
+ },
+ "combout": {
+  "pass": true,
+  "differing": 0,
+  "certified": true,
+  "tables": "73195237739bba32",
+  "seconds": 8
  }
 }
