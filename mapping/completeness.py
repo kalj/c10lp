@@ -103,7 +103,7 @@ def main() -> int:
         # positive control (Kepler on #47): one code cell dropped on purpose must come back as a candidate, else a
         # "no such cell" here says nothing
         control = None
-        if len(mine) >= 2:
+        if mine:                                         # (a 1-cell code too: is its own cell found by this reading?)
             c0 = sorted(mine)[0]
             control = bool(cu[c0] >= 0.95 * len(uses) and cw[c0] <= 0.05 * max(nw, 1))
         rel = lambda c: [c // CS.ROW, c % CS.ROW - CS.ROW // 2]
