@@ -12,6 +12,7 @@ code lacks (or a cell of something every use also routes; the report says which 
 
   completeness.py KEY [KEY ...] [--min-uses N]          -> report on stdout and out/completeness.json
   completeness.py --group REGEX [--limit N]             (every accepted or held key matching REGEX)
+  completeness.py --few [--limit N] [--jobs J]          (keys solved under #51's rule: 1-2 switches on the die)
 """
 from __future__ import annotations
 
@@ -25,6 +26,13 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
+
+
+_CHECK = None
+
+
+def _check(k):
+    return _CHECK(k)
 
 
 def main() -> int:
@@ -45,6 +53,13 @@ def main() -> int:
     if "--group" in a:
         rx = re.compile(opt("--group", ""))
         keys = sorted(k for k in set(acc) | set(held) if rx.search(k))[:int(opt("--limit", "100000"))]
+    elif "--few" in a:                                   # keys solved under #51's rule (1-2 switches on the die)
+        keys = []
+        for f in ("measured_classsolve.json", "classsolve_worker.json"):
+            p = os.path.join(OUT, f)
+            if os.path.exists(p):
+                keys += [k for k, e in json.load(open(p)).items() if isinstance(e, dict) and e.get("die_positions")]
+        keys = sorted(set(keys))[:int(opt("--limit", "1000000"))]
     else:
         keys = [x for x in a if not x.startswith("--") and "|" in x]
     CS._IX = CS._load()
@@ -56,19 +71,19 @@ def main() -> int:
             if v.startswith("LOCAL_INTERCONNECT"):
                 into_lab[lab_of(v)].add(b)
     nb = len(ix["names"])
-    rnd = random.Random(47)
-    res = {}
     minu = int(opt("--min-uses", "8"))
-    for k in keys:
+
+    def check(k):
+        import zlib
+        rnd = random.Random(zlib.crc32(k.encode()))      # per key (parallel runs give the same result)
+        res = {}
         code = code_of(k)
         if not code:
-            res[k] = {"verdict": "no code"}
-            continue
+            return k, {"verdict": "no code"}
         ks = tuple(int(x) if re.fullmatch(r"-?\d+", x) else x for x in k.split("|"))
         uses = CS._IX["keyed"].get(ks, [])
         if len(uses) < minu:
-            res[k] = {"verdict": f"{len(uses)} uses (< {minu})"}
-            continue
+            return k, {"verdict": f"{len(uses)} uses (< {minu})"}
         # the window around the code's own cells (the positive control found the fixed window around v's anchor blind to
         # codes far from it: LE_BUFFER -> C4 codes at relative row ~258)
         win = ((min(f for f, _r in code) - 12, max(f for f, _r in code) + 12),
@@ -141,8 +156,23 @@ def main() -> int:
                   "positive control (a dropped code cell found)": control,
                   "verdict": ("possibly incomplete" if unexplained else "candidates all explained by co-routed hops" if cand else
                               "no such cell" if control else "no such cell, but the control failed or couldn't run")}
-        print(f"{k}: {len(uses)} uses, {nw} without; {res[k]['verdict']} pooled {res[k]['cells set with the hop, not without (outside the code)'][:3]} "
-              f"per position {dict(list(per.items())[:3])}", flush=True)
+        return k, res[k]
+
+    global _CHECK
+    _CHECK = check
+    jobs = int(opt("--jobs", "1"))
+    if jobs > 1:
+        import gc
+        import multiprocessing as mp
+        gc.collect()
+        gc.freeze()
+        with mp.get_context("fork").Pool(jobs) as pool:
+            out = pool.map(_check, keys, chunksize=16)
+    else:
+        out = [check(k) for k in keys]
+    res = dict(out)
+    for k, e in out if len(out) <= 200 else []:
+        print(f"{k}: {e.get('uses')} uses, {e.get('without')} without; {e['verdict']}", flush=True)
     json.dump(res, open(os.path.join(OUT, "completeness.json"), "w"), indent=1, sort_keys=True)
     c = collections.Counter(e["verdict"] for e in res.values())
     print(dict(c))
