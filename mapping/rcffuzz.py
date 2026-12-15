@@ -41,6 +41,13 @@ class Planner:
         self.SG = SG
         # every LAB of the die (the review's D7: X0-33 / Y0-26 left out X35, X39, X40, Y27, Y28, classes of their own)
         self.g = SG.graph(set(SG.labs))                   # u -> [(v, 0 accepted / 1 not)]
+        # C10LP_FUZZ_AVOID=FILE (mapping/existence.py's output, run without --only): hops Quartus refused in a forced
+        # path and never routed are left out of the graph, so routes to edge targets don't fail on the way (r3-136:
+        # 786,241 refusals, none at a target, only 3,205 of 13,436 targets reached)
+        if os.environ.get("C10LP_FUZZ_AVOID"):
+            bad = {tuple(h.split("->")) for h in json.load(open(os.environ["C10LP_FUZZ_AVOID"])).get("refused", {})}
+            self.g = {u: [(v, c) for v, c in vs if (u, v) not in bad] for u, vs in self.g.items()}
+            print(f"avoiding {len(bad)} refused hops", flush=True)
         self.rg = collections.defaultdict(list)
         for u, vs in self.g.items():
             for v, c in vs:
