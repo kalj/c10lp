@@ -44,7 +44,7 @@ placed in one measured area, the distribution the flow was tuned on, so read the
 - **Reproducible:** a fresh clone with Quartus unreachable rebuilds the examples byte for byte; routing is
   deterministic (no time limits decide a result) and two machines produce identical files.
 
-Details and the evidence behind each number: [`STATUS.md`](STATUS.md).
+Details and the evidence behind each number: [`docs/GOAL_C.md`](docs/GOAL_C.md); the current state: the pinned issue [#48 "Project status"](https://github.com/kalj/c10lp/issues/48).
 
 ## Getting started
 
@@ -205,7 +205,8 @@ the board, reproducible), reached and released as tag `goal-c` on 2026-12-11.
 **Clean-room:** only Quartus's outputs from our own designs are used (bitstreams, timing reports, routing
 back-annotation, error messages). Quartus's binaries and device databases are never read. See "Legal notes".
 
-- [`STATUS.md`](STATUS.md): the current state, the goal C criteria and how each was met, what's running.
+- [#48 "Project status"](https://github.com/kalj/c10lp/issues/48) (pinned issue): the current state, goals, open issues, plan.
+- [`docs/GOAL_C.md`](docs/GOAL_C.md): the goal C criteria and how each was met; [`docs/HISTORY.md`](docs/HISTORY.md): milestones and board results up to goal C.
 - [`RESEARCH_LOG.md`](RESEARCH_LOG.md): the chronological record of every campaign, result and decision.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md): the trade-offs behind certification, compared with Project X-Ray,
   Prjtrellis and IceStorm, and how to undo each.
