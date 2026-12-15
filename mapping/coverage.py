@@ -41,6 +41,7 @@ def main() -> int:
     kinds = collections.defaultdict(collections.Counter)     # u kind -> v kind: counts per group
     why = collections.Counter()                              # unverified: why
     keys_why = collections.defaultdict(collections.Counter)   # unverified, per class key: why -> key -> switches
+    unv = collections.defaultdict(list)                      # unverified switches by reason (targets for measurement)
     for (x, y) in sorted(SG.labs):
         import stwalk                                    # the shared walk (issue #23)
         for s_, d_ in stwalk.tile(x, y):
@@ -57,6 +58,7 @@ def main() -> int:
                 w_ = ("no class key" if not ks else "accepted, but certify refuses it" if ks in acc
                       else "solved, not accepted" if ks in solved else "never solved (too few specimens / positions)")
                 why[w_] += 1
+                unv[w_].append(f"{u}->{v}")
                 if ks:
                     keys_why[w_][ks] += 1                # the plan (2026-12-13): the tail per class key, not per switch
             elif st.startswith("solved for its class"):
@@ -83,6 +85,7 @@ def main() -> int:
         top = sum(ns[:max(1, len(ns) // 10)])
         print(f"  {w_}: {len(kc)} class keys ({sum(ns)} switches; the largest 10% of keys hold {top})")
     json.dump({w_: dict(kc) for w_, kc in keys_why.items()}, open(os.path.join(OUT, "coverage_keys.json"), "w"), indent=0)
+    json.dump(dict(unv), open(os.path.join(OUT, "coverage_unverified.json"), "w"))
     big = sorted(kinds.items(), key=lambda kv: -kv[1]["unverified"])[:8]
     for kd, cc in big:
         n = sum(cc.values())
