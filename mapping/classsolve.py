@@ -146,27 +146,107 @@ def load_index(path: str = None) -> dict:
 _IX = None                                               # the index and derived tables, shared by forked workers
 
 
+class _CSR:
+    """id -> builds, as one sorted int32 array with offsets (#50: the solver's tables were dicts of Python lists / sets,
+    tens of GB at 100,000 builds). Rows keep the order the builds were added in (ascending)."""
+    def __init__(self, rows, vals, n):
+        rows = np.frombuffer(rows, dtype=np.int32) if not isinstance(rows, np.ndarray) else rows
+        vals = np.frombuffer(vals, dtype=np.int32) if not isinstance(vals, np.ndarray) else vals
+        o = np.argsort(rows, kind="stable")
+        self.v = vals[o].copy()
+        self.p = np.zeros(n + 1, dtype=np.int64)
+        np.cumsum(np.bincount(rows, minlength=n), out=self.p[1:])
+
+    def row(self, i):
+        return self.v[self.p[i]:self.p[i + 1]]
+
+
+class _Every:                                            # hop -> builds routing it (non-held), as before: .get(h, [])
+    def __init__(self, hid, csr):
+        self.hid, self.c = hid, csr
+
+    def get(self, h, d=None):
+        i = self.hid.get(h)
+        return d if i is None or self.c.p[i] == self.c.p[i + 1] else self.c.row(i).tolist()
+
+
+class _Into:                                             # v -> builds routing anything into it: "b in into[v]"
+    class _Row:
+        def __init__(self, a):
+            self.a = a
+
+        def __contains__(self, b):
+            j = np.searchsorted(self.a, b)
+            return j < len(self.a) and self.a[j] == b
+
+    def __init__(self, nid, csr):
+        self.nid, self.c = nid, csr
+
+    def __getitem__(self, v):
+        i = self.nid.get(v)
+        return self._Row(self.c.row(i) if i is not None else np.zeros(0, dtype=np.int32))
+
+
+class _Keyed:                                            # key -> [(build, v)] in the old order (build, then hop order)
+    def __init__(self, kid, hv, kcsr, hcsr):
+        self.kid, self.hv, self.kc, self.hc = kid, hv, kcsr, hcsr
+
+    def __getitem__(self, k):
+        i = self.kid.get(k)                              # (a missing key: [], as the old defaultdict)
+        if i is None:
+            return []
+        return [(b, self.hv[h]) for b, h in zip(self.kc.row(i).tolist(), self.hc.row(i).tolist())]
+
+    def get(self, k, d=None):
+        return self[k] if k in self.kid else d
+
+    def __contains__(self, k):
+        return k in self.kid
+
+    def __iter__(self):
+        return iter(self.kid)
+
+    def __len__(self):
+        return len(self.kid)
+
+
 def _load():
+    import array
     import basegen as B
     import muxanalyse as MA
     import switchmodel as S
     ix = load_index()
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
-    every = collections.defaultdict(list)               # hop -> builds routing it
-    into = collections.defaultdict(set)                  # v -> builds routing anything into it
-    keyed = collections.defaultdict(list)                # key -> [(build, v)]
+    held = {b for b, n in enumerate(ix["names"]) if held_out(n) or not from_source(n)}   # (and other sources: out)
+    # compact tables (#50), same content as the dicts of lists / sets they replace (checked
+    # against them on the full local corpus, RESEARCH_LOG 2026-12-15)
+    nid, ib, iv = {}, array.array("i"), array.array("i")
     for b, vs in enumerate(ix["intos"]):
         for v in vs:
-            into[v].add(b)
-    held = {b for b, n in enumerate(ix["names"]) if held_out(n) or not from_source(n)}   # (and other sources: out)
+            iv.append(nid.setdefault(v, len(nid))); ib.append(b)
+    into = _Into(nid, _CSR(iv, ib, len(nid)))
+    del ib, iv
+    hid, hv, hkey = {}, [], []                           # distinct hop -> id; its v; its key id (-1: none)
+    kid = {}
+    eb, eh, kb, kh, kk = (array.array("i") for _ in range(5))
     for b, hs in enumerate(ix["hops"]):
         if b in held:                                    # held-out builds: never specimens (mapping/holdout.py)
             continue
-        for u, v in hs:
-            every[(u, v)].append(b)
-            k = key_of(u, v, anc, MA)
-            if k:
-                keyed[k].append((b, v))
+        for h in hs:
+            i = hid.get(h)
+            if i is None:
+                i = hid[h] = len(hv)
+                hv.append(h[1])
+                k = key_of(h[0], h[1], anc, MA)
+                hkey.append(kid.setdefault(k, len(kid)) if k else -1)
+            eb.append(b); eh.append(i)
+            if hkey[i] >= 0:
+                kk.append(hkey[i]); kb.append(b); kh.append(i)
+    every = _Every(hid, _CSR(eh, eb, len(hv)))
+    del eb, eh
+    kka = np.frombuffer(kk, dtype=np.int32)
+    keyed = _Keyed(kid, hv, _CSR(kka, kb, len(kid)), _CSR(kka, kh, len(kid)))
+    del kk, kb, kh, kka
     return dict(ix=ix, anc=anc, every=every, into=into, keyed=keyed, m=S.Model(), held=held)
 
 
