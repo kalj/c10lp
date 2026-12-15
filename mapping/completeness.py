@@ -145,16 +145,34 @@ def main() -> int:
                         n_ok[f"{a_}->{w_}"] += 1
             best = n_ok.most_common(1)
             return best[0] if best and best[0][1] >= 0.95 * len(us) else None
-        unexplained = []
+        # the solver's own subtractions (classsolve.solve_key): the source LE's configuration (le_config: output and
+        # second-path selects, used / feedback, its LUT; written by the assembler whenever the LE drives a route) and
+        # the destination LAB's LUT cells. A candidate counts as such only when it is one at every position of the key
+        # (r3-138: 4,228 of 4,294 "possibly incomplete" #51 keys were LE-driven with exactly one such cell)
+        subtr = None
+        for v_ in sorted({v for _b, v in uses}):
+            try:
+                s_ = set(CS.le_config(ks, v_)) | set(CS.lut_of_v_lab(v_))
+            except Exception:                            # noqa: BLE001
+                s_ = set()
+            subtr = s_ if subtr is None else subtr & s_
+        subtr = subtr or set()
+        unexplained, by_le = [], []
         for c in cand:
-            if owners_ok(rel(c), uses) is None:
+            if c in subtr:
+                by_le.append(rel(c))
+            elif owners_ok(rel(c), uses) is None:
                 unexplained.append(rel(c))
         res[k] = {"uses": len(uses), "without": nw, "code": code,
                   "unexplained (no hop routed in >= 95% of the uses owns it)": unexplained,
                   "cells set with the hop, not without (outside the code)": [[*rel(c), cu[c], cw[c]] for c in cand],
                   "per position [rel frame, rel row, set with, uses, set without, without]": per,
                   "positive control (a dropped code cell found)": control,
-                  "verdict": ("possibly incomplete" if unexplained else "candidates all explained by co-routed hops" if cand else
+                  "explained as the source LE's or the destination LUTs' configuration": by_le,
+                  "verdict": ("possibly incomplete" if unexplained else
+                              ("candidates explained by LE configuration" if by_le and control else
+                               "candidates explained by LE configuration, but the control failed or couldn't run") if by_le else
+                              "candidates all explained by co-routed hops" if cand else
                               "no such cell" if control else "no such cell, but the control failed or couldn't run")}
         return k, res[k]
 
