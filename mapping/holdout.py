@@ -30,6 +30,13 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 
 
+_SCAN = None
+
+
+def _scan(bs):
+    return _SCAN(bs)
+
+
 def main() -> int:
     import classsolve as CS
     import muxanalyse as MA
@@ -89,44 +96,76 @@ def main() -> int:
                     if m_ and abs(int(m_[1]) - pv_[1]) <= 1 and abs(int(m_[2]) - pv_[2]) <= 1:
                         return True
         return False
-    for b in held:
-        ev = half(ix["names"][b]) == "eval"
-        T, Fl = (etested, efail) if ev else (tested, fail)
-        for u, v in ix["hops"][b]:
-            k = CS.key_of(u, v, anc, MA)
-            ks = "|".join(map(str, k)) if k else None
-            if ks not in code:
-                continue
-            pv = CS.parse(v)
-            f0, l0 = CS.vanchor(pv[1], pv[2], anc)    # a LAB's anchor, or the grid's where there is none
-            c = ix["cells"][b]
-            have = set()
-            for cc in code[ks] | fam[(k[4], str(k[5]), k[6])]:
-                fr, row = cc // CS.ROW, cc % CS.ROW - CS.ROW // 2
-                t = (f0 + fr) * CS.ROW + (l0 + row)
-                i = np.searchsorted(c, t)
-                if i < len(c) and c[i] == t:
-                    have.add(cc)
-            T[ks] += 1
-            if not ev:
-                tpos[ks].add(v)
-            if code[ks] - have:
-                Fl[ks]["extra"] += 1
-                where[ks].append((ix["names"][b], v, "extra", sorted(code[ks] - have)))
-            # family cells set in the build but not in this code: a missing cell (unless v isn't this mux's only user:
-            # the family is per v, and only one hop drives v)
-            # the mux state Quartus left is exactly another input's code: one of the two codes is wrong (both out)
-            other = bycode[(k[4], str(k[5]), k[6])].get(frozenset(have))
-            if other and other != ks:
-                contra[other].append((ix["names"][b], v, ks))
-                contra[ks].append((ix["names"][b], v, other))
-            if (have - code[ks]) & fam[(k[4], str(k[5]), k[6])]:
-                if long_near(ix["names"][b], v):
-                    inconcl[ks] += 1                      # unattributable: neither a failure nor a pass
-                    T[ks] -= 1
+    def scan(bs):
+        """The held-out uses of builds bs (a chunk; the chunks run in parallel and merge in order: same result)."""
+        tested, fail, tpos = collections.Counter(), collections.defaultdict(collections.Counter), collections.defaultdict(set)
+        etested, efail = collections.Counter(), collections.defaultdict(collections.Counter)
+        where, contra, inconcl = collections.defaultdict(list), collections.defaultdict(list), collections.Counter()
+        for b in bs:
+            ev = half(ix["names"][b]) == "eval"
+            T, Fl = (etested, efail) if ev else (tested, fail)
+            for u, v in ix["hops"][b]:
+                k = CS.key_of(u, v, anc, MA)
+                ks = "|".join(map(str, k)) if k else None
+                if ks not in code:
                     continue
-                Fl[ks]["missing"] += 1
-                where[ks].append((ix["names"][b], v, "missing", sorted((have - code[ks]) & fam[(k[4], str(k[5]), k[6])])))
+                pv = CS.parse(v)
+                f0, l0 = CS.vanchor(pv[1], pv[2], anc)    # a LAB's anchor, or the grid's where there is none
+                c = ix["cells"][b]
+                have = set()
+                for cc in code[ks] | fam[(k[4], str(k[5]), k[6])]:
+                    fr, row = cc // CS.ROW, cc % CS.ROW - CS.ROW // 2
+                    t = (f0 + fr) * CS.ROW + (l0 + row)
+                    i = np.searchsorted(c, t)
+                    if i < len(c) and c[i] == t:
+                        have.add(cc)
+                T[ks] += 1
+                if not ev:
+                    tpos[ks].add(v)
+                if code[ks] - have:
+                    Fl[ks]["extra"] += 1
+                    where[ks].append((ix["names"][b], v, "extra", sorted(code[ks] - have)))
+                # family cells set in the build but not in this code: a missing cell (unless v isn't this mux's only user:
+                # the family is per v, and only one hop drives v)
+                # the mux state Quartus left is exactly another input's code: one of the two codes is wrong (both out)
+                other = bycode[(k[4], str(k[5]), k[6])].get(frozenset(have))
+                if other and other != ks:
+                    contra[other].append((ix["names"][b], v, ks))
+                    contra[ks].append((ix["names"][b], v, other))
+                if (have - code[ks]) & fam[(k[4], str(k[5]), k[6])]:
+                    if long_near(ix["names"][b], v):
+                        inconcl[ks] += 1                      # unattributable: neither a failure nor a pass
+                        T[ks] -= 1
+                        continue
+                    Fl[ks]["missing"] += 1
+                    where[ks].append((ix["names"][b], v, "missing", sorted((have - code[ks]) & fam[(k[4], str(k[5]), k[6])])))
+        return tested, fail, tpos, etested, efail, where, contra, inconcl
+
+    jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 1
+    chunks = [held[i_:i_ + 256] for i_ in range(0, len(held), 256)]
+    global _SCAN
+    _SCAN = scan
+    import multiprocessing as mp
+    if jobs > 1:
+        import gc
+        gc.collect()
+        gc.freeze()                                       # (forked workers share the tables: see classsolve.solve)
+        with mp.get_context("fork").Pool(jobs) as pool:
+            parts = pool.map(_scan, chunks, chunksize=1)
+    else:
+        parts = [scan(c) for c in chunks]
+    for t_, f_, p_, et_, ef_, w_, c_, i_ in parts:        # merged in build order: Counter.update keeps zero counts
+        tested.update(t_); etested.update(et_); inconcl.update(i_)
+        for k_, c2 in f_.items():
+            fail[k_].update(c2)
+        for k_, c2 in ef_.items():
+            efail[k_].update(c2)
+        for k_, s2 in p_.items():
+            tpos[k_] |= s2
+        for k_, l2 in w_.items():
+            where[k_] += l2
+        for k_, l2 in c_.items():
+            contra[k_] += l2
     # known errors: hopfix corrections with cells
     hf = json.load(open(os.path.join(OUT, "hopfix.json")))
     known = collections.Counter()
