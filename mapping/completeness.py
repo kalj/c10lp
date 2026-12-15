@@ -166,8 +166,12 @@ def main() -> int:
         import multiprocessing as mp
         gc.collect()
         gc.freeze()
+        out = []
         with mp.get_context("fork").Pool(jobs) as pool:
-            out = pool.map(_check, keys, chunksize=16)
+            for r in pool.imap(_check, keys, chunksize=16):      # (in order: same result as map)
+                out.append(r)
+                if len(out) % 500 == 0:
+                    print(f"  {len(out)}/{len(keys)} keys", flush=True)
     else:
         out = [check(k) for k in keys]
     res = dict(out)
