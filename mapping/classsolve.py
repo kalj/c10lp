@@ -524,8 +524,69 @@ def solve_key(k, minpos=6, maxpos=40, nneg=200):
     code = sorted([c // ROW, c % ROW - ROW // 2] for c in code)
     rec = {"code": code, "pos": len(pos), "positions": len(positions), "neg": len(neg)}
     if few:
-        rec["die_positions"] = few                       # (#51) every position the key has on the die
+        # (#51, Kepler) one or two positions with forced specimens: a neighbour hop present in every specimen can't be
+        # told from the switch by specimens alone (the #44 error). Required: varied paths on both sides, and no code cell
+        # owned by a hop routed in every specimen.
+        why = few_checks(k, inst, code, win)
+        if why:
+            return k, None, why
+        rec["die_positions"] = few                       # every position the key has on the die
     return k, rec, "accepted"
+
+
+def few_sides(k, inst):
+    """Distinct hops into u and out of v over a key's specimens (#51): (preds, succs, u is a source, v is a sink)."""
+    preds, succs = set(), set()
+    pv0 = parse(inst[0][1])
+    src = k[0] == "LE_BUFFER"                            # u is an LE's output: no routing hop before it
+    sink = k[4] == "LOCAL_INTERCONNECT"                  # v feeds LE inputs: no routing hop after it (in the index)
+    for b, v in inst:
+        pv = parse(v)
+        u = f"{k[0]}_X{pv[1] + k[2]}_Y{pv[2] + k[3]}_N0_I{k[1]}"
+        for h in _IX["ix"]["hops"][b]:
+            if h[1] == u:
+                preds.add(h[0])
+            elif h[0] == v:
+                succs.add(h[1])
+    return preds, succs, src, sink
+
+
+def few_checks(k, inst, code, win):
+    """None when a few-position key's code passes Kepler's conditions (#51), else the reason."""
+    preds, succs, src, sink = few_sides(k, inst)
+    if not src and len(preds) < 2:
+        return "few positions: one path into the switch"
+    if not sink and len(succs) < 2:
+        return "few positions: one path out of the switch"
+    # owner test, the other way round, per position: hops routed in every specimen there (but the switch itself) and
+    # their model cells (switchmodel after hopfix, as completeness.py's owners)
+    import lutpos
+    mine = {(f, r) for f, r in code}
+    byv = collections.defaultdict(list)
+    for b, v in inst:
+        byv[v].append(b)
+    for v0, bs in byv.items():
+        common = None
+        for b in bs:
+            hs = set(_IX["ix"]["hops"][b])
+            common = hs if common is None else common & hs
+            if not common:
+                break
+        if not common:
+            continue
+        pv = parse(v0)
+        u0 = f"{k[0]}_X{pv[1] + k[2]}_Y{pv[2] + k[3]}_N0_I{k[1]}"
+        fa, la = vanchor(pv[1], pv[2], _IX["anc"])
+        for h in common:
+            if h == (u0, v0):
+                continue
+            try:
+                cells = _IX["m"].bits(*h) or ()
+            except Exception:                            # noqa: BLE001
+                cells = ()
+            if any((f - fa, i + lutpos.PLANE_START[p] - la) in mine for f, i, p in cells):
+                return "few positions: a code cell belongs to a hop routed in every specimen"
+    return None
 
 
 def lut_of_v_lab(v):
