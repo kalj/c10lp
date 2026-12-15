@@ -27,7 +27,8 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextp
 OUT = os.path.join(HERE, "out")
 FUZZ = os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))
 ROOT = os.path.join(os.environ.get("CLAUDE_JOB_DIR", OUT), "tmp", "rcffuzz")
-PHYS = {0: "DATAC", 1: "DATAD", 2: "DATAB", 3: "DATAA"}             # as muxenum / flow/asm.py
+PHYS = {0: "DATAC", 1: "DATAD", 2: "DATAB", 3: "DATAA"}
+VARY = os.environ.get("C10LP_FUZZ_VARY") == "1"           # vary the hops next to the target switch (#51)             # as muxenum / flow/asm.py
 HOLE = lambda p: p and 1 <= p[1] <= 9 and 14 <= p[2] <= 20            # the LAB grid's hole and its border rows
 # targets next to the hole too (2026-12-13): goal D solves those switches in "+hole" classes of their own, so fuzz
 # builds there are useful now (C10LP_FUZZ_NO_HOLE=1: the old exclusion)
@@ -95,16 +96,30 @@ class Planner:
                 return best[found][1]
         return None
 
+    def _side(self, start, adj, goal, used, rnd):
+        """A path from start to goal; with C10LP_FUZZ_VARY=1 (#51, Kepler) its first hop is drawn at random among all of
+        start's neighbours, not only those on a shortest path, so the specimens of a switch with one or two positions
+        reach it (and leave it) by different hops and a neighbour's cells can be told from its own."""
+        if VARY and not goal(start):
+            nb = [m for m, _c in adj.get(start, ()) if m not in used and m != start]
+            rnd.shuffle(nb)
+            for m in nb[:4]:
+                rest = self._bfs(m, adj, goal, used | {start}, depth=2, rnd=rnd)
+                if rest:
+                    return [start] + rest
+            return None
+        return self._bfs(start, adj, goal, used, rnd=rnd)
+
     def net(self, u, v, used, used_le, rnd):
         S = self.SG.S
-        back = self._bfs(u, self.rg, lambda n: n.startswith("LE_BUFFER"), used, rnd=rnd)
+        back = self._side(u, self.rg, lambda n: n.startswith("LE_BUFFER"), used, rnd)
         if not back:
             return None
         pre = back[::-1]                                  # LE_BUFFER ... u
         if v.startswith("LOCAL_INTERCONNECT"):
             post = [v]
         else:
-            fw = self._bfs(v, self.g, lambda n: n.startswith("LOCAL_INTERCONNECT"), used | set(pre), rnd=rnd)
+            fw = self._side(v, self.g, lambda n: n.startswith("LOCAL_INTERCONNECT"), used | set(pre), rnd)
             if not fw:
                 return None
             post = fw
