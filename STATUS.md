@@ -33,12 +33,12 @@ Updated 2026-12-13 12:40. Day-by-day detail: RESEARCH_LOG.md; review points: Git
   goal C (no certifiable pin path to D5 from there). The record has exercised 6,586 of the 199,283 strict switches (#5).
 - **Goal C gap found and closed fail-closed (#47, 2026-12-14):** a registered LE whose combinational output is also used got no output select from the assembler (Quartus sets one at the LE's frame +8). Goal C certified such a design (examples/combout_issue47.v) and only the equivalence check refused it; none of goal C's 2,230 certified validation designs has the configuration. Strict mode now refuses it.
 - **Scope of goal C's record (#5, the user's decision):** goal C certifies only inside its measured area X4-X9 / Y8-Y14; its 0-false validation and its rules / class codes are validated there only. The same tables used elsewhere (goal D) are not covered by goal C's record (#40).
-- **Goal D coverage** (C10LP_GOALD=1, 2026-12-14 evening): **35.9% with two tests**, **44.3% provisional**, **19.8%
-  unverified**. Up from 17.3% because of today's fail-closed holds (#47's 1,718 keys, pending Kepler; #46's 271 short
-  C4-step keys) and the **existence gate**: a solved class code certifies a switch only where that key's switch is shown
-  to exist (routed in a corpus build or honoured when forced; out/goald_exists.json, ~4,900 switches removed). Row
-  pooling dropped (the user's decision). **"Two tests" is not completeness:** both data sources miss a cell shared by a
-  group of hops (#47's first reading); the two-source tier is not verified in the sense goal C's measured codes are.
+- **Goal D coverage** (C10LP_GOALD=1, 2026-12-15 02:30, after benny r3-127: 92,300 builds, 60,593 keys): **36.0% with two
+  tests**, **46.0% provisional**, **18.0% unverified**. The **existence gate** is on: a solved class code certifies a
+  switch only where that key's switch is shown to exist (routed in a corpus build or honoured when forced;
+  out/goald_exists.json, 45,967 keys; about 5,900 switches never shown). 271 short C4-step keys stay held (#46); row
+  pooling dropped. **"Two tests" is not completeness:** both data sources solve a code from the cells that distinguish a
+  hop from its neighbours; mapping/completeness.py (with a positive control) is the check for cells a code lacks.
 - **Goal D error bounds:** held-out builds 1 failing of 2,240,725 uses (r3-110); whole-window check on Quartus's own
   bitstreams, over all 37,393 corpus builds: **0 failing of 508,991 conclusive uses** on the r3-113 table (30,344 keys
   tested, 2026-12-13; the corrected test, #27: an unknown routed hop at either end makes a use inconclusive), every key
