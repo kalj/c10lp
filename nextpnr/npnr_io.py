@@ -78,6 +78,9 @@ def main() -> int:
         # log; the lowest seed that routes wins, so the result is the same as running them in order
         import concurrent.futures as cf
         par = int(os.environ.get("NPNR_PAR", "4"))
+        # C10LP_SEED_EARLY=K (#61; 0 = off, the default): stop the round once the first >= K seeds have all failed
+        # naming the same net (a refused design spent ~16 min on 20 seeds churning on one net; a route takes ~2 s)
+        early, failed_nets = int(os.environ.get("C10LP_SEED_EARLY", "0")), []
         for b0 in range(1, seeds + 1, par):
             batch = list(range(b0, min(b0 + par, seeds + 1)))
             with cf.ThreadPoolExecutor(len(batch)) as ex:
@@ -88,6 +91,7 @@ def main() -> int:
                 if not ok or sd != ok[0]:
                     mm = re.search(r"Failed to find a route for arc \d+ of net (\S+)\.", open(f"{log}.s{sd}").read())
                     net = mm.group(1) if mm else net
+                    failed_nets.append(mm.group(1) if mm else None)
             if ok:
                 sd = ok[0]
                 os.replace(f"{routed}.s{sd}", routed)
@@ -103,6 +107,10 @@ def main() -> int:
             for x in batch[:-1]:
                 if os.path.exists(f"{log}.s{x}"):
                     os.remove(f"{log}.s{x}")
+            if early and len(failed_nets) >= early and failed_nets[0] and len(set(failed_nets)) == 1:
+                print(f"round {rnd}: the first {len(failed_nets)} seeds all fail on net {failed_nets[0]}: "
+                      f"no more seeds (C10LP_SEED_EARLY={early})", flush=True)
+                break
         # router2 (negotiated congestion over all nets) on a few seeds before narrowing: router1 often churns to the
         # time limit with 1-3 arcs left (4 of 7 unroutable in the 60-design M6 measurement)
         # a fixed number of seeds (issue #10: it was NPNR_PAR, so the output could depend on a parallelism setting),
