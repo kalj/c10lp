@@ -1,0 +1,232 @@
+{
+ "C4_X14_Y7_N0_I17->R24_X0_Y7_N0_I20 (823, 769)": {
+  "neighbours": {
+   "C4_X14_Y9_N0_I12->C4_X14_Y7_N0_I17": [
+    7,
+    7
+   ],
+   "LE_BUFFER_X14_Y13_N0_I2->C4_X14_Y9_N0_I12": [
+    1,
+    1
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "C4_X5_Y4_N0_I14->C4_X5_Y0_N0_I9 (245, 572)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I9->LOCAL_INTERCONNECT_X6_Y0_N0_I13": [
+    0,
+    19
+   ],
+   "LE_BUFFER_X2_Y12_N0_I10->R4_X3_Y12_N0_I3": [
+    0,
+    3
+   ]
+  },
+  "with the hop (corpus)": [
+   1,
+   66
+  ]
+ },
+ "C4_X6_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I6 (283, 238)": {
+  "neighbours": {},
+  "with the hop (corpus)": [
+   1017,
+   1380
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (477, 240)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1462
+   ],
+   "R4_X5_Y3_N0_I17->C4_X5_Y0_N0_I2": [
+    0,
+    328
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    5
+   ]
+  },
+  "with the hop (corpus)": [
+   27,
+   67
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (477, 241)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1462
+   ],
+   "R4_X5_Y3_N0_I17->C4_X5_Y0_N0_I2": [
+    0,
+    328
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    5
+   ]
+  },
+  "with the hop (corpus)": [
+   18,
+   67
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (478, 240)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1462
+   ],
+   "R4_X5_Y3_N0_I17->C4_X5_Y0_N0_I2": [
+    0,
+    328
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    5
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   67
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (478, 241)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1462
+   ],
+   "R4_X5_Y3_N0_I17->C4_X5_Y0_N0_I2": [
+    0,
+    328
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    5
+   ]
+  },
+  "with the hop (corpus)": [
+   9,
+   67
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (479, 240)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1462
+   ],
+   "R4_X5_Y3_N0_I17->C4_X5_Y0_N0_I2": [
+    0,
+    328
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    5
+   ]
+  },
+  "with the hop (corpus)": [
+   67,
+   67
+  ]
+ },
+ "LE_BUFFER_X6_Y3_N0_I30->C4_X5_Y0_N0_I46 (244, 26)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": [
+    2177,
+    2177
+   ]
+  },
+  "with the hop (corpus)": [
+   374,
+   375
+  ]
+ },
+ "LE_BUFFER_X6_Y3_N0_I30->C4_X5_Y0_N0_I46 (246, 169)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": [
+    0,
+    2177
+   ]
+  },
+  "with the hop (corpus)": [
+   375,
+   375
+  ]
+ },
+ "LE_BUFFER_X7_Y2_N0_I30->C4_X6_Y0_N0_I40 (274, 10)": {
+  "neighbours": {
+   "C4_X6_Y0_N0_I40->LOCAL_INTERCONNECT_X6_Y0_N0_I2": [
+    851,
+    851
+   ]
+  },
+  "with the hop (corpus)": [
+   329,
+   329
+  ]
+ },
+ "LE_BUFFER_X7_Y2_N0_I30->C4_X6_Y0_N0_I40 (281, 103)": {
+  "neighbours": {
+   "C4_X6_Y0_N0_I40->LOCAL_INTERCONNECT_X6_Y0_N0_I2": [
+    0,
+    851
+   ]
+  },
+  "with the hop (corpus)": [
+   329,
+   329
+  ]
+ },
+ "R4_X15_Y10_N0_I29->R24_X0_Y10_N0_I20 (850, 670)": {
+  "neighbours": {
+   "LE_BUFFER_X19_Y10_N0_I30->R4_X15_Y10_N0_I29": [
+    11,
+    12
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20 (276, 690)": {
+  "neighbours": {},
+  "with the hop (corpus)": [
+   131,
+   131
+  ]
+ },
+ "R4_X7_Y1_N0_I31->C4_X6_Y0_N0_I41 (274, 18)": {
+  "neighbours": {
+   "C4_X6_Y0_N0_I41->LOCAL_INTERCONNECT_X6_Y0_N0_I6": [
+    900,
+    900
+   ]
+  },
+  "with the hop (corpus)": [
+   18,
+   18
+  ]
+ },
+ "R4_X7_Y1_N0_I31->C4_X6_Y0_N0_I41 (275, 19)": {
+  "neighbours": {
+   "C4_X6_Y0_N0_I41->LOCAL_INTERCONNECT_X6_Y0_N0_I6": [
+    900,
+    900
+   ]
+  },
+  "with the hop (corpus)": [
+   18,
+   18
+  ]
+ }
+}
