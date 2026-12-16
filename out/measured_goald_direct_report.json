@@ -1,5 +1,6 @@
 {
 "C4_X14_Y11_N0_I17->R24_X0_Y11_N0_I20": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -35,14 +36,14 @@
 "without": 282
 },
 "C4_X14_Y7_N0_I17->R24_X0_Y7_N0_I20": {
-"cells outside the code set with, clear without": [
+"cells explained as another hop's (directtable_explained.json)": [
 [
 823,
 769,
-6,
-0
+"the previous hop C4_X14_Y9_I12 -> C4_X14_Y7_I17's: set in 963 / 963 builds routing it without this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
 ]
 ],
+"cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
 815,
@@ -84,11 +85,12 @@
 0
 ]
 ],
-"verdict": "held: cells outside the code set with the hop and clear without it (incomplete code?)",
+"verdict": "measured: 6 builds with, 288 without; control rejected; no cell outside the code",
 "with": 6,
 "without": 288
 },
 "C4_X14_Y9_N0_I23->R24_X0_Y11_N0_I20": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -124,6 +126,7 @@
 "without": 282
 },
 "C4_X5_Y3_N0_I23->C4_X5_Y0_N0_I46": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -159,14 +162,14 @@
 "without": 282
 },
 "C4_X5_Y4_N0_I14->C4_X5_Y0_N0_I9": {
-"cells outside the code set with, clear without": [
+"cells explained as another hop's (directtable_explained.json)": [
 [
 245,
 572,
-6,
-0
+"the previous hop C4_X5_Y8_I14 -> C4_X5_Y4_I14's: 73 / 73 builds with it, without this hop; set in only 52 of 755 builds routing this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
 ]
 ],
+"cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
 245,
@@ -208,11 +211,12 @@
 0
 ]
 ],
-"verdict": "held: cells outside the code set with the hop and clear without it (incomplete code?)",
+"verdict": "measured: 6 builds with, 288 without; control rejected; no cell outside the code",
 "with": 6,
 "without": 288
 },
 "C4_X6_Y0_N0_I43->LOCAL_INTERCONNECT_X6_Y0_N0_I2": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -248,14 +252,14 @@
 "without": 240
 },
 "C4_X6_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I6": {
-"cells outside the code set with, clear without": [
+"cells explained as another hop's (directtable_explained.json)": [
 [
 283,
 238,
-6,
-0
+"the previous hop C4_X6_Y4_I23 -> C4_X6_Y0_I46's: 22 / 22 builds with it, without this hop; set in 941 of 1,413 builds routing this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
 ]
 ],
+"cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
 276,
@@ -285,11 +289,12 @@
 0
 ]
 ],
-"verdict": "held: cells outside the code set with the hop and clear without it (incomplete code?)",
+"verdict": "measured: 6 builds with, 252 without; control rejected; no cell outside the code",
 "with": 6,
 "without": 252
 },
 "C4_X6_Y4_N0_I20->C4_X6_Y0_N0_I34": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -325,6 +330,7 @@
 "without": 276
 },
 "C4_X6_Y6_N0_I20->C16_X6_Y0_N0_I6": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -372,6 +378,7 @@
 "without": 288
 },
 "LE_BUFFER_X10_Y10_N0_I30->R4_X6_Y10_N0_I31": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -407,6 +414,7 @@
 "without": 288
 },
 "LE_BUFFER_X10_Y6_N0_I30->R4_X6_Y6_N0_I31": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -442,6 +450,7 @@
 "without": 288
 },
 "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [
 [
 477,
@@ -508,6 +517,7 @@
 "without": 288
 },
 "LE_BUFFER_X6_Y11_N0_I30->C4_X5_Y7_N0_I23": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -543,6 +553,7 @@
 "without": 276
 },
 "LE_BUFFER_X6_Y3_N0_I30->C4_X5_Y0_N0_I46": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [
 [
 244,
@@ -591,6 +602,7 @@
 "without": 282
 },
 "LE_BUFFER_X6_Y9_N0_I31->C4_X6_Y5_N0_I23": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -626,6 +638,7 @@
 "without": 288
 },
 "LE_BUFFER_X7_Y14_N0_I24->C4_X6_Y10_N0_I20": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -661,6 +674,7 @@
 "without": 276
 },
 "LE_BUFFER_X7_Y14_N0_I26->C4_X6_Y10_N0_I22": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -696,6 +710,7 @@
 "without": 276
 },
 "LE_BUFFER_X7_Y14_N0_I30->C4_X6_Y10_N0_I22": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -731,6 +746,7 @@
 "without": 276
 },
 "LE_BUFFER_X7_Y2_N0_I30->C4_X6_Y0_N0_I40": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [
 [
 274,
@@ -779,6 +795,7 @@
 "without": 240
 },
 "LE_BUFFER_X7_Y4_N0_I30->C4_X6_Y0_N0_I42": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -814,6 +831,7 @@
 "without": 282
 },
 "R4_X12_Y4_N0_I30->R24_X0_Y4_N0_I19": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -849,6 +867,7 @@
 "without": 288
 },
 "R4_X14_Y2_N0_I27->R4_X11_Y2_N0_I31": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -872,6 +891,7 @@
 "without": 288
 },
 "R4_X15_Y10_N0_I29->R24_X0_Y10_N0_I20": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [
 [
 850,
@@ -902,6 +922,7 @@
 "without": 288
 },
 "R4_X23_Y2_N0_I29->R24_X0_Y2_N0_I12": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -937,6 +958,7 @@
 "without": 288
 },
 "R4_X3_Y2_N0_I1->C4_X5_Y0_N0_I7": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [
 [
 246,
@@ -967,6 +989,7 @@
 "without": 288
 },
 "R4_X4_Y14_N0_I15->C4_X5_Y10_N0_I23": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1003,14 +1026,14 @@
 },
 "R4_X5_Y12_N0_I20->C4_X6_Y8_N0_I14": "no model cells (unpriced)",
 "R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20": {
-"cells outside the code set with, clear without": [
+"cells explained as another hop's (directtable_explained.json)": [
 [
 276,
 690,
-6,
-6
+"not this hop's: set in 147 of 244 builds routing it; r3-122: 12 / 12 and 18 / 18 with neighbouring hops of the path (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
 ]
 ],
+"cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
 273,
@@ -1028,7 +1051,7 @@
 0
 ]
 ],
-"verdict": "held: cells outside the code set with the hop and clear without it (incomplete code?)",
+"verdict": "measured: 6 builds with, 276 without; control rejected; no cell outside the code",
 "with": 6,
 "without": 276
 },
@@ -1036,6 +1059,7 @@
 "R4_X5_Y8_N0_I20->C4_X6_Y4_N0_I14": "no model cells (unpriced)",
 "R4_X6_Y2_N0_I28->C4_X5_Y0_N0_I35": "no model cells (unpriced)",
 "R4_X6_Y2_N0_I31->C4_X6_Y0_N0_I40": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1077,6 +1101,7 @@
 "R4_X7_Y12_N0_I31->C4_X6_Y8_N0_I22": "no model cells (unpriced)",
 "R4_X7_Y14_N0_I31->C4_X6_Y10_N0_I22": "no model cells (unpriced)",
 "R4_X7_Y14_N0_I33->C4_X6_Y10_N0_I20": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1112,6 +1137,7 @@
 "without": 276
 },
 "R4_X7_Y1_N0_I18->C4_X6_Y0_N0_I1": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1147,20 +1173,19 @@
 "without": 288
 },
 "R4_X7_Y1_N0_I31->C4_X6_Y0_N0_I41": {
-"cells outside the code set with, clear without": [
+"cells explained as another hop's (directtable_explained.json)": [
 [
 274,
 18,
-6,
-6
+"the next hop C4_X6_Y0_I41 -> LOCAL_INTERCONNECT_X6_Y0_I6's: 4,739 / 4,739 builds with it, without this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
 ],
 [
 275,
 19,
-6,
-0
+"the next hop C4_X6_Y0_I41 -> LOCAL_INTERCONNECT_X6_Y0_I6's: 4,739 / 4,739 builds with it, without this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
 ]
 ],
+"cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
 281,
@@ -1178,11 +1203,12 @@
 0
 ]
 ],
-"verdict": "held: cells outside the code set with the hop and clear without it (incomplete code?)",
+"verdict": "measured: 6 builds with, 288 without; control rejected; no cell outside the code",
 "with": 6,
 "without": 288
 },
 "R4_X7_Y2_N0_I29->C4_X6_Y0_N0_I36": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1206,6 +1232,7 @@
 "without": 276
 },
 "R4_X7_Y4_N0_I28->C4_X6_Y0_N0_I34": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1241,6 +1268,7 @@
 "without": 276
 },
 "R4_X7_Y4_N0_I33->C4_X6_Y0_N0_I34": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1278,6 +1306,7 @@
 "R4_X7_Y6_N0_I29->C4_X6_Y2_N0_I21": "no model cells (unpriced)",
 "R4_X7_Y7_N0_I31->C4_X6_Y3_N0_I22": "no model cells (unpriced)",
 "R4_X8_Y14_N0_I31->R4_X5_Y14_N0_I32": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1301,6 +1330,7 @@
 "without": 288
 },
 "R4_X8_Y8_N0_I31->R4_X5_Y8_N0_I32": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [
@@ -1324,6 +1354,7 @@
 "without": 288
 },
 "R4_X9_Y12_N0_I22->R4_X6_Y12_N0_I23": {
+"cells explained as another hop's (directtable_explained.json)": [],
 "cells outside the code set with, clear without": [],
 "code cells [frame, row, set with, set without]": [
 [

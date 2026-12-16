@@ -1,0 +1,18 @@
+{
+ "C4_X14_Y7_N0_I17->R24_X0_Y7_N0_I20": {
+  "823,769": "the previous hop C4_X14_Y9_I12 -> C4_X14_Y7_I17's: set in 963 / 963 builds routing it without this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
+ },
+ "C4_X5_Y4_N0_I14->C4_X5_Y0_N0_I9": {
+  "245,572": "the previous hop C4_X5_Y8_I14 -> C4_X5_Y4_I14's: 73 / 73 builds with it, without this hop; set in only 52 of 755 builds routing this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
+ },
+ "C4_X6_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I6": {
+  "283,238": "the previous hop C4_X6_Y4_I23 -> C4_X6_Y0_I46's: 22 / 22 builds with it, without this hop; set in 941 of 1,413 builds routing this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
+ },
+ "R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20": {
+  "276,690": "not this hop's: set in 147 of 244 builds routing it; r3-122: 12 / 12 and 18 / 18 with neighbouring hops of the path (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
+ },
+ "R4_X7_Y1_N0_I31->C4_X6_Y0_N0_I41": {
+  "274,18": "the next hop C4_X6_Y0_I41 -> LOCAL_INTERCONNECT_X6_Y0_I6's: 4,739 / 4,739 builds with it, without this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))",
+  "275,19": "the next hop C4_X6_Y0_I41 -> LOCAL_INTERCONNECT_X6_Y0_I6's: 4,739 / 4,739 builds with it, without this hop (mapping/outattr.py; local index (40,055 builds, out/outattr.json) and benny's (133,300 fuzz builds, r3-145 results/r3-145/outattr145.json))"
+ }
+}

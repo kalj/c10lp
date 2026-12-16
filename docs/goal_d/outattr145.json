@@ -1,0 +1,229 @@
+{
+ "C4_X14_Y7_N0_I17->R24_X0_Y7_N0_I20 (823, 769)": {
+  "neighbours": {
+   "C4_X14_Y9_N0_I12->C4_X14_Y7_N0_I17": [
+    963,
+    963
+   ],
+   "LE_BUFFER_X14_Y13_N0_I2->C4_X14_Y9_N0_I12": [
+    7,
+    154
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "C4_X5_Y4_N0_I14->C4_X5_Y0_N0_I9 (245, 572)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I9->LOCAL_INTERCONNECT_X6_Y0_N0_I13": [
+    3,
+    2201
+   ],
+   "C4_X5_Y8_N0_I14->C4_X5_Y4_N0_I14": [
+    73,
+    73
+   ],
+   "LE_BUFFER_X2_Y12_N0_I10->R4_X3_Y12_N0_I3": [
+    3,
+    800
+   ],
+   "R4_X3_Y12_N0_I3->C4_X5_Y8_N0_I14": [
+    3,
+    44
+   ]
+  },
+  "with the hop (corpus)": [
+   52,
+   755
+  ]
+ },
+ "C4_X6_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I6 (283, 238)": {
+  "neighbours": {
+   "C4_X6_Y4_N0_I23->C4_X6_Y0_N0_I46": [
+    22,
+    22
+   ],
+   "C4_X6_Y8_N0_I23->C4_X6_Y4_N0_I23": [
+    5,
+    18
+   ]
+  },
+  "with the hop (corpus)": [
+   941,
+   1413
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (477, 240)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1191
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    2
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (477, 241)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1191
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    2
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (478, 240)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1191
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    2
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (478, 241)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1191
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    2
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "LE_BUFFER_X12_Y4_N0_I31->R4_X9_Y3_N0_I17 (479, 240)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I2->LOCAL_INTERCONNECT_X6_Y0_N0_I18": [
+    0,
+    1191
+   ],
+   "R4_X9_Y3_N0_I17->R4_X5_Y3_N0_I17": [
+    0,
+    2
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "LE_BUFFER_X6_Y3_N0_I30->C4_X5_Y0_N0_I46 (244, 26)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": [
+    2366,
+    2366
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "LE_BUFFER_X6_Y3_N0_I30->C4_X5_Y0_N0_I46 (246, 169)": {
+  "neighbours": {
+   "C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": [
+    0,
+    2366
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "LE_BUFFER_X7_Y2_N0_I30->C4_X6_Y0_N0_I40 (274, 10)": {
+  "neighbours": {
+   "C4_X6_Y0_N0_I40->LOCAL_INTERCONNECT_X6_Y0_N0_I2": [
+    1678,
+    1678
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "LE_BUFFER_X7_Y2_N0_I30->C4_X6_Y0_N0_I40 (281, 103)": {
+  "neighbours": {
+   "C4_X6_Y0_N0_I40->LOCAL_INTERCONNECT_X6_Y0_N0_I2": [
+    0,
+    1678
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "R4_X15_Y10_N0_I29->R24_X0_Y10_N0_I20 (850, 670)": {
+  "neighbours": {
+   "LE_BUFFER_X19_Y10_N0_I30->R4_X15_Y10_N0_I29": [
+    95,
+    99
+   ]
+  },
+  "with the hop (corpus)": [
+   0,
+   0
+  ]
+ },
+ "R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20 (276, 690)": {
+  "neighbours": {},
+  "with the hop (corpus)": [
+   147,
+   244
+  ]
+ },
+ "R4_X7_Y1_N0_I31->C4_X6_Y0_N0_I41 (274, 18)": {
+  "neighbours": {
+   "C4_X6_Y0_N0_I41->LOCAL_INTERCONNECT_X6_Y0_N0_I6": [
+    4739,
+    4739
+   ]
+  },
+  "with the hop (corpus)": [
+   3,
+   3
+  ]
+ },
+ "R4_X7_Y1_N0_I31->C4_X6_Y0_N0_I41 (275, 19)": {
+  "neighbours": {
+   "C4_X6_Y0_N0_I41->LOCAL_INTERCONNECT_X6_Y0_N0_I6": [
+    4739,
+    4739
+   ]
+  },
+  "with the hop (corpus)": [
+   3,
+   3
+  ]
+ }
+}

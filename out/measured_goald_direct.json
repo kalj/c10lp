@@ -16,6 +16,28 @@
 "evidence": "docs/goal_d/outforce122.json",
 "without": 282
 },
+"C4_X14_Y7_N0_I17->R24_X0_Y7_N0_I20": {
+"builds": 6,
+"cells": [
+[
+815,
+238,
+6
+],
+[
+817,
+234,
+6
+],
+[
+822,
+15,
+4
+]
+],
+"evidence": "docs/goal_d/outforce122.json",
+"without": 288
+},
 "C4_X14_Y9_N0_I23->R24_X0_Y11_N0_I20": {
 "builds": 6,
 "cells": [
@@ -50,6 +72,28 @@
 "evidence": "docs/goal_d/outforce122.json",
 "without": 282
 },
+"C4_X5_Y4_N0_I14->C4_X5_Y0_N0_I9": {
+"builds": 6,
+"cells": [
+[
+245,
+41,
+6
+],
+[
+248,
+41,
+6
+],
+[
+248,
+70,
+5
+]
+],
+"evidence": "docs/goal_d/outforce122.json",
+"without": 288
+},
 "C4_X6_Y0_N0_I43->LOCAL_INTERCONNECT_X6_Y0_N0_I2": {
 "builds": 6,
 "cells": [
@@ -66,6 +110,23 @@
 ],
 "evidence": "docs/goal_d/outforce122.json",
 "without": 240
+},
+"C4_X6_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I6": {
+"builds": 6,
+"cells": [
+[
+276,
+18,
+7
+],
+[
+280,
+238,
+7
+]
+],
+"evidence": "docs/goal_d/outforce122.json",
+"without": 252
 },
 "C4_X6_Y4_N0_I20->C4_X6_Y0_N0_I34": {
 "builds": 6,
@@ -305,6 +366,18 @@
 "evidence": "docs/goal_d/outforce122.json",
 "without": 282
 },
+"R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20": {
+"builds": 6,
+"cells": [
+[
+273,
+175,
+5
+]
+],
+"evidence": "docs/goal_d/outforce122.json",
+"without": 276
+},
 "R4_X6_Y2_N0_I31->C4_X6_Y0_N0_I40": {
 "builds": 6,
 "cells": [
@@ -350,6 +423,18 @@
 [
 281,
 95,
+7
+]
+],
+"evidence": "docs/goal_d/outforce122.json",
+"without": 288
+},
+"R4_X7_Y1_N0_I31->C4_X6_Y0_N0_I41": {
+"builds": 6,
+"cells": [
+[
+281,
+32,
 7
 ]
 ],

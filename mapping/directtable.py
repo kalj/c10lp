@@ -42,6 +42,9 @@ def judge(cells, idx, builds_with, builds_without):
             not any(any(i in b for i in ii) for b in builds_without))
 
 
+EXPLAINED = {}
+
+
 def main() -> int:
     import lutpos
     import switchmodel as S
@@ -49,6 +52,13 @@ def main() -> int:
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
     table, report = {}, {}
+    global EXPLAINED
+    xf = os.path.join("out", "directtable_explained.json")
+    if os.path.exists(os.path.join(HERE, xf)):
+        if not tracked(xf):
+            raise SystemExit(f"{xf} must be a tracked file")
+        EXPLAINED = json.load(open(os.path.join(HERE, xf)))
+    explained_here = {}
     for f in sys.argv[1:]:
         if not tracked(f):
             raise SystemExit(f"{f} must be a tracked file")
@@ -86,6 +96,13 @@ def main() -> int:
                 extra = sorted([c[0], c[1], *cnt(c)] for c in near - set(cells)
                                if c in idx and all(idx[c] in b for b in w)
                                and sum(1 for b in wo if idx[c] in b) <= 0.05 * max(len(wo), 1))
+                # cells shown to be another hop's (#45: out/directtable_explained.json, a tracked file with the evidence
+                # per cell: mapping/outattr.py counts over the corpus index) leave the list
+                xp = EXPLAINED.get(hop, {})
+                if xp:
+                    rec_x = [c for c in extra if f"{c[0]},{c[1]}" in xp]
+                    extra = [c for c in extra if f"{c[0]},{c[1]}" not in xp]
+                    explained_here[hop] = [[c[0], c[1], xp[f"{c[0]},{c[1]}"]] for c in rec_x]
             # the completeness reading must be able to fail: a code cell dropped on purpose must show as such a cell
             cdrop = None
             if win and w and len(cells) >= 2:
@@ -95,7 +112,8 @@ def main() -> int:
             rec = {"completeness control (a dropped code cell is found)": cdrop,
                    "with": len(w), "without": len(wo), "code cells [frame, row, set with, set without]":
                    [[c[0], c[1], *cnt(c)] for c in cells], "control": [[c[0], c[1], *cnt(c)] for c in ctrl],
-                   "cells outside the code set with, clear without": extra}
+                   "cells outside the code set with, clear without": extra,
+                   "cells explained as another hop's (directtable_explained.json)": explained_here.get(hop, [])}
             if len(w) < 4:
                 rec["verdict"] = f"{len(w)} builds with the hop (< 4)"
             elif not judge(cells, idx, w, wo):
