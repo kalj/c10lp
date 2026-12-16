@@ -15,7 +15,9 @@ so the net s -> t has the target switch on its natural path.  Each probe runs th
 file actually contains the target switch (the router stays free).
 
   probegen.py [--n N] [--seed S]                  -> out/probe/probeK.v, probeK_pins.json, out/probe/probes.json
-  probegen.py --run [--jobs J]                    -> out/strictval_probe.json (design.py per probe; decode; cross-check)
+  probegen.py --run [--jobs J] [--out NAME]       -> out/strictval_probe.json (design.py per probe; decode; cross-check)
+  probegen.py --few KEYS.json [--n N] [--seed S]  (#51: goal-D keys with 1-2 switches on the die, at their positions;
+                                                   run both steps with C10LP_GOALD=1)
 """
 from __future__ import annotations
 
@@ -37,23 +39,39 @@ def ok(st, u, v):
     return not st.status(u, v).startswith("not")
 
 
-def plan(n, seed):
+def plan(n, seed, few=None):
     import stwalk
     import strictgap as SG
     st = SG.st
-    keys = json.load(open(os.path.join(OUT, "strict_class_keys.json")))
-    todo = set(keys["strict_class_keys"]) - set(keys["exercised"])
-    labs = sorted(p for p in SG.labs if AREA[0] <= p[0] <= AREA[2] and AREA[1] <= p[1] <= AREA[3])
     inst = {}
-    for (x, y) in labs:
-        for s_, d_ in stwalk.tile(x, y, strict=True):
-            u, v = SG.absn(s_, x, y), SG.absn(d_, x, y)
-            if not (u and v):
-                continue
-            k = st.class_key(u, v)[0]
-            if k in todo and k not in inst and ok(st, u, v):
-                inst[k] = (u, v)
-    print(f"{len(todo)} unexercised class keys; {len(inst)} with an instance inside the measured area")
+    if few:
+        # #51 (Kepler): goal-D keys with 1-2 switches on the die (a JSON list of keys), at their own die positions;
+        # source and destination searched over the whole die (run with C10LP_GOALD=1)
+        import classsolve as CS
+        acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
+        labs = sorted(SG.labs)
+        for k in json.load(open(few)):
+            f = k.split("|")
+            for v in acc.get(k, {}).get("die_positions", []):
+                pv = CS.parse(v)
+                u = f"{f[0]}_X{pv[1] + int(f[2])}_Y{pv[2] + int(f[3])}_N0_I{f[1]}"
+                if ok(st, u, v):
+                    inst[k] = (u, v)
+                    break
+        print(f"{len(json.load(open(few)))} keys from {few}; {len(inst)} with a certifiable instance")
+    else:
+        keys = json.load(open(os.path.join(OUT, "strict_class_keys.json")))
+        todo = set(keys["strict_class_keys"]) - set(keys["exercised"])
+        labs = sorted(p for p in SG.labs if AREA[0] <= p[0] <= AREA[2] and AREA[1] <= p[1] <= AREA[3])
+        for (x, y) in labs:
+            for s_, d_ in stwalk.tile(x, y, strict=True):
+                u, v = SG.absn(s_, x, y), SG.absn(d_, x, y)
+                if not (u and v):
+                    continue
+                k = st.class_key(u, v)[0]
+                if k in todo and k not in inst and ok(st, u, v):
+                    inst[k] = (u, v)
+        print(f"{len(todo)} unexercised class keys; {len(inst)} with an instance inside the measured area")
     rnd = random.Random(seed)
     keys_ = sorted(inst)
     rnd.shuffle(keys_)
@@ -130,10 +148,10 @@ def main() -> int:
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     if "--run" not in a:
-        plan(int(opt("--n", "100")), int(opt("--seed", "1")))
+        plan(int(opt("--n", "100")), int(opt("--seed", "1")), opt("--few", None))
         return 0
     probes = json.load(open(os.path.join(PD, "probes.json")))
-    dst = os.path.join(OUT, "strictval_probe.json")
+    dst = os.path.join(OUT, opt("--out", "strictval_probe.json"))
     res = json.load(open(dst)) if os.path.exists(dst) else {}
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(int(opt("--jobs", "3"))) as ex:
