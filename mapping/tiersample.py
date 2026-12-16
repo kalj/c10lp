@@ -19,6 +19,7 @@ The error rate's 95% upper bound (Clopper-Pearson) over the measured keys is pri
 
   tiersample.py [--keys N] [--builds B] [--nets K] [--seed S] [--workers W] [--from FILE] [--out F]  -> out/tiersample.json
   (--from: sample these keys instead of the one-machine tier: a JSON list, or a wwcheck report's "keys inconclusive only")
+  (--at FILE: a JSON list of switches "u->v": each key measured at that switch's position, one per key; #52)
 Builds go to C10LP_FUZZ (default out/tiersample_builds/): bitstreams, never pushed.
 """
 from __future__ import annotations
@@ -67,8 +68,20 @@ def main() -> int:
         src = src.get("keys inconclusive only", []) if isinstance(src, dict) else src
         prov = sorted(k for k in set(src) if k in acc)
     rnd = random.Random(seed)
-    sample = rnd.sample(prov, min(nkeys, len(prov)))
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    at = {}
+    if "--at" in a:
+        # #52: measure the accepted class code at exactly these switches ("u->v"; one per key), e.g. where the code and
+        # the switch model disagree: a confirmed code there says the model is wrong at that position
+        for h in json.load(open(a[a.index("--at") + 1])):
+            u_, v_ = h.split("->")
+            k_ = CS.key_of(u_, v_, anc, MA)
+            ks_ = "|".join(map(str, k_)) if k_ else None
+            if ks_ in acc and ks_ not in at:
+                pv_ = CS.parse(v_)
+                at[ks_] = (u_, v_, pv_[1], pv_[2])
+        prov = sorted(at)
+    sample = rnd.sample(prov, min(nkeys, len(prov)))
     P = rcffuzz.Planner()
     jobs, keyinfo = [], {}
     for ki, ks in enumerate(sample):
@@ -76,8 +89,8 @@ def main() -> int:
         # every grid position, not only LABs: keys of wires starting where there is no LAB (N classes) live there
         cands = [(x, y) for x in range(0, 42) for y in range(1, 29)]
         rnd.shuffle(cands)
-        pos = None
-        for (x, y) in cands:
+        pos = at.get(ks)
+        for (x, y) in ([] if pos else cands):
             u = f"{f[0]}_X{x + int(f[2])}_Y{y + int(f[3])}_N0_I{f[1]}"
             v = f"{f[4]}_X{x}_Y{y}_N0_I{f[5]}"
             k = CS.key_of(u, v, anc, MA)
