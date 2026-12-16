@@ -16,6 +16,8 @@ file actually contains the target switch (the router stays free).
 
   probegen.py [--n N] [--seed S]                  -> out/probe/probeK.v, probeK_pins.json, out/probe/probes.json
   probegen.py --run [--jobs J] [--out NAME]       -> out/strictval_probe.json (design.py per probe; decode; cross-check)
+  probegen.py --lecfg HELD.json [--n N] [--seed S] then --run --standard [--out NAME]   (#51, Kepler's point 3: keys
+                                                   held for the LE-configuration verdict; standard mode, no certificate)
   probegen.py --few KEYS.json [--n N] [--seed S]  (#51: goal-D keys with 1-2 switches on the die, at their positions;
                                                    run both steps with C10LP_GOALD=1)
 """
@@ -39,12 +41,24 @@ def ok(st, u, v):
     return not st.status(u, v).startswith("not")
 
 
-def plan(n, seed, few=None):
+def plan(n, seed, few=None, lecfg=None):
     import stwalk
     import strictgap as SG
     st = SG.st
     inst = {}
-    if few:
+    if lecfg:
+        # #51, Kepler's point 3: keys held because their only unexplained cells are the source LE's configuration
+        # (a JSON {key: solved entry with die_positions}); run in standard mode (--standard): the switch isn't
+        # certified, the Quartus cross-check shows whether our assembler writes what Quartus writes
+        import classsolve as CS
+        labs = sorted(SG.labs)
+        for k, e in json.load(open(lecfg)).items():
+            f = k.split("|")
+            v = e["die_positions"][0]
+            pv = CS.parse(v)
+            inst[k] = (f"{f[0]}_X{pv[1] + int(f[2])}_Y{pv[2] + int(f[3])}_N0_I{f[1]}", v)
+        print(f"{len(inst)} held keys from {lecfg}")
+    elif few:
         # #51 (Kepler): goal-D keys with 1-2 switches on the die (a JSON list of keys), at their own die positions;
         # source and destination searched over the whole die (run with C10LP_GOALD=1)
         import classsolve as CS
@@ -119,7 +133,31 @@ def plan(n, seed, few=None):
             "  assign Q = t & ~p;\nendmodule\n")
         json.dump({"s": p["src"], "t": p["dst"]}, open(os.path.join(PD, f"{name}_pins.json"), "w"))
     json.dump(probes, open(os.path.join(PD, "probes.json"), "w"), indent=1)
+    json.dump(sorted(p["hop"] for p in probes), open(os.path.join(PD, "prefer.json"), "w"))   # (C10LP_PREFER)
     print(f"{len(probes)} probes -> out/probe/")
+
+
+STANDARD = False
+
+
+def routed_hops(top):
+    """The hops (u -> v, our node names) of nextpnr's routed design out/npnr_<top>_routed.json (as npnr2asm reads it)."""
+    import npnr2asm as NA
+    p = os.path.join(OUT, f"npnr_{top}_routed.json")
+    if not os.path.exists(p):
+        return set()
+    mod = next(iter(json.load(open(p))["modules"].values()))
+    out = set()
+    for n in mod["netnames"].values():
+        parts = n.get("attributes", {}).get("ROUTING", "").split(";")
+        for i in range(0, len(parts) - 2, 3):
+            if parts[i + 1]:
+                t, dst, src = parts[i + 1].split("/")
+                cv = lambda w: (lambda m: NA.node(int(m[1]), int(m[2]), m[3]) if m else None)(NA.TW.match(f"{t}/{w}"))
+                a_, b_ = cv(src), cv(dst)
+                if a_ and b_:
+                    out.add(f"{a_}->{b_}")
+    return out
 
 
 def run_one(p):
@@ -130,7 +168,8 @@ def run_one(p):
     env = dict(os.environ, C10LP_PIN_NETS=os.path.join(PD, f"{top}_pins.json"), NPNR_PAR="2")
     # its own process group: on the time limit the whole build (design.py, nextpnr and its helpers) is stopped, and the
     # probe is recorded as timed out (2026-12-16: an uncaught timeout ended the run and left nextpnr orphans)
-    pr = subprocess.Popen([sys.executable, "flow/design.py", os.path.join(PD, f"{top}.v"), top, "--strict"], cwd=HERE,
+    cmd = [sys.executable, "flow/design.py", os.path.join(PD, f"{top}.v"), top] + ([] if STANDARD else ["--strict"])
+    pr = subprocess.Popen(cmd, cwd=HERE,
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env, start_new_session=True)
     try:
         out_, err_ = pr.communicate(timeout=3600)
@@ -142,6 +181,15 @@ def run_one(p):
         return top, rec
     r = subprocess.CompletedProcess(pr.args, pr.returncode, out_, err_)
     o = r.stdout + r.stderr
+    if STANDARD:
+        # standard mode: nothing is certified; identical = the Quartus cross-check passed; the target's use read from
+        # nextpnr's routed design (the decoder can't see a switch outside its tables)
+        rec["certified"] = None
+        rec["identical"] = r.returncode == 0 and "all checks PASS" in o
+        rec["why"] = next((ln for ln in o.splitlines() if "FAILED" in ln or "refused" in ln), "")[:200]
+        rec["target used"] = p["hop"] in routed_hops(top)
+        rec["seconds"] = round(time.time() - t0)
+        return top, rec
     rec["certified"] = "certified by construction" in o and "STRICT: REFUSED" not in o
     rec["identical"] = r.returncode == 0 and rec["certified"]
     rec["why"] = next((ln for ln in o.splitlines() if "FAILED" in ln or "REFUSED" in ln or "refused" in ln), "")[:200]
@@ -159,8 +207,10 @@ def main() -> int:
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     if "--run" not in a:
-        plan(int(opt("--n", "100")), int(opt("--seed", "1")), opt("--few", None))
+        plan(int(opt("--n", "100")), int(opt("--seed", "1")), opt("--few", None), opt("--lecfg", None))
         return 0
+    global STANDARD
+    STANDARD = "--standard" in a
     probes = json.load(open(os.path.join(PD, "probes.json")))
     dst = os.path.join(OUT, opt("--out", "strictval_probe.json"))
     res = json.load(open(dst)) if os.path.exists(dst) else {}
@@ -172,6 +222,11 @@ def main() -> int:
             res[top] = rec
             print(top, {k: rec[k] for k in ("certified", "identical", "target used") if k in rec}, rec["why"][:80], flush=True)
             json.dump(res, open(dst, "w"), indent=1)
+    if STANDARD:
+        i_ = [r for r in res.values() if r["identical"]]
+        print(f"{len(res)} probes (standard mode): {len(i_)} Quartus-identical, "
+              f"{sum(1 for r in i_ if r.get('target used'))} of them routed their target switch")
+        return 0
     c = [r for r in res.values() if r["certified"]]
     print(f"{len(res)} probes: {len(c)} certified, {sum(1 for r in c if r['identical'])} Quartus-identical, "
           f"{sum(1 for r in c if r.get('target used'))} used their target switch")
