@@ -31,6 +31,8 @@ out/*
 !out/dsp_port.json
 !out/dsp_taps.json
 !out/fewpos_keys.json
+!out/fewsample_lesink.json
+!out/fewsample_rest.json
 !out/forcemeasure_c16r24.json
 !out/forcemeasure_r24.json
 !out/goald_exists.json
