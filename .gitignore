@@ -31,6 +31,7 @@ out/*
 !out/dsp_port.json
 !out/dsp_taps.json
 !out/fewpos_keys.json
+!out/fewsample_flagged142.json
 !out/fewsample_lesink.json
 !out/fewsample_rest.json
 !out/forcemeasure_c16r24.json
@@ -213,6 +214,8 @@ out/*
 !out/tapmap_orig.json
 !out/tiersample106.json
 !out/tiersample112.json
+!out/tiersample142_lesink.json
+!out/tiersample142_rest.json
 !out/tiersample_r3098.json
 !out/validated_switches.json
 !out/validation_manifest.json
