@@ -138,7 +138,8 @@ def main() -> int:
     builds = list(range(len(ix["names"])))[:int(opt("--limit", "100000000"))]
     jobs = int(opt("--jobs", "1"))
     per_hop = collections.defaultdict(list)                # switch -> [residue set per build]
-    sizes, all_res = [], []
+    sizes, all_res, per_build = [], [], {}
+    names_ = ix["names"]
     if jobs > 1:
         import gc
         import multiprocessing as mp
@@ -152,6 +153,7 @@ def main() -> int:
                     sizes.append(len(left))
                     ls = frozenset(map(tuple, left))
                     all_res.append(ls)
+                    per_build[b] = ls
                     for h in hops:
                         per_hop[h].append(ls)
                 if k % 5000 == 0:
@@ -164,6 +166,7 @@ def main() -> int:
                 sizes.append(len(left))
                 ls = frozenset(map(tuple, left))
                 all_res.append(ls)
+                per_build[_b] = ls
                 for h in hops:
                     per_hop[h].append(ls)
     mn = int(opt("--min", "2"))
@@ -176,7 +179,10 @@ def main() -> int:
     seen_b = collections.Counter()
     for ls in all_res:
         seen_b.update(ls)
-    bg = {c for c, n in seen_b.items() if n > float(opt("--background", "0.02")) * max(len(all_res), 1)}
+    # (not with --decoder, Kepler on #60: a missing cell of a very common switch would be in many builds' residue and
+    # dropped as background; the decoder residue is small, so frequent residue cells are reported instead, #49-like)
+    frequent = {c: n for c, n in seen_b.items() if n > float(opt("--background", "0.02")) * max(len(all_res), 1)}
+    bg = set() if _G.get("decoder") else set(frequent)
     flagged = {}
     for h, sets in per_hop.items():
         if len(sets) >= mn:
@@ -185,7 +191,12 @@ def main() -> int:
                 flagged[h] = {"builds": len(sets), "cells": sorted(list(c) for c in common)}
     ctl = {h: (h in flagged and list(c) in flagged[h]["cells"]) for h, c in CONTROLS.items() if h in per_hop}
     sizes.sort()
-    json.dump({"_controls": ctl, "_builds": len(sizes), "_background cells": len(bg), "flagged": flagged}, open(os.path.join(OUT, "residue.json"), "w"),
+    # every build's residue (name -> cells), so the attribution can be re-done and re-checked (Kepler on #60)
+    json.dump({names_[k]: sorted(list(c) for c in v) for k, v in per_build.items() if v},
+              open(os.path.join(OUT, "residue_builds.json"), "w"), separators=(",", ":"))
+    json.dump({"_controls": ctl, "_builds": len(sizes), "_builds with residue 0": sum(1 for x in sizes if x == 0),
+               "_background cells (dropped)": len(bg), "_frequent residue cells": {f"{c[0]},{c[1]}": n for c, n in frequent.items()},
+               "flagged": flagged}, open(os.path.join(OUT, "residue.json"), "w"),
               indent=0, sort_keys=True)
     print(f"{len(sizes)} builds; residue per build median {sizes[len(sizes) // 2] if sizes else 0}; switches with >= {mn} "
           f"builds: {sum(1 for s in per_hop.values() if len(s) >= mn)}; flagged {len(flagged)}; positive controls: {ctl}")

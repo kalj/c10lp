@@ -228,10 +228,14 @@ def main() -> int:
             e["far verdict"] = ("far cell set in every honoured build, in no control: the code lacks it" if always - fcs
                                 else "far cells not with the hop (refuted)" if not always
                                 else "far cell set with the hop and in a control (u's, not the hop's)")
+            # (Kepler on #60: "confirmed" must mean complete, not only "the code's own cells are set")
+            if always - fcs and v_ == "confirmed":
+                v_ = "code lacks a far cell"
         e["verdict"] = v_
         verdicts[v_] = verdicts.get(v_, 0) + 1
-    n = verdicts.get("confirmed", 0) + verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
-    k = verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
+    n = (verdicts.get("confirmed", 0) + verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
+         + verdicts.get("code lacks a far cell", 0))
+    k = verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0) + verdicts.get("code lacks a far cell", 0)
     dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json")
     json.dump(res, open(dst, "w"), indent=1, default=list)
     print(f"{len(sample)} sampled of {len(prov)} {"keys from " + a[a.index("--from") + 1] if "--from" in a else "one-machine keys"}: {verdicts}")
