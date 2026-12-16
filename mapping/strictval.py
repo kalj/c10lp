@@ -258,7 +258,17 @@ def main() -> int:
     K = k
     rs_ = "regionscore_goald.json" if os.environ.get("C10LP_GOALD") == "1" else "regionscore.json"   # goal D: its own
     regions = json.load(open(os.path.join(OUT, rs_)))
-    if os.environ.get("SV_REGIONS"):
+    if os.environ.get("SV_GRID"):
+        # #53: boxes of W x H LABs tiling the whole die (every box with LABs in it), in a fixed spread order; pair with
+        # C10LP_OUT_REGION (the output LE's box, e.g. the whole die) so the logic can sit far from the output pin
+        import basegen as _B
+        labs_ = {(x_, y_) for (x_, y_), _f, _l in _B.labs()}
+        w_, h_ = map(int, os.environ["SV_GRID"].split(","))
+        regions = [{"box": f"{x_},{y_},{x_ + w_ - 1},{y_ + h_ - 1}", "pins": "ABCD"}
+                   for y_ in range(1, 29, h_) for x_ in range(1, 41, w_)
+                   if sum((xx, yy) in labs_ for xx in range(x_, x_ + w_) for yy in range(y_, y_ + h_)) >= w_ * h_ // 2]
+        print(f"SV_GRID: {len(regions)} boxes of {w_} x {h_} LABs over the die", flush=True)
+    elif os.environ.get("SV_REGIONS"):
         # issue #5: only these boxes ("x0,y0,x1,y1;..."), in this order (e.g. outside the measured area)
         want = os.environ["SV_REGIONS"].split(";")
         regions = sorted((r for r in regions if r["box"] in want), key=lambda r: want.index(r["box"]))
