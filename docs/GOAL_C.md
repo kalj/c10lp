@@ -56,3 +56,15 @@ How the other open toolchains do it (sources read 2026-12-01, RESEARCH_LOG.md): 
 proves it equivalent to the source in Yosys, and trusts its database because every vendor bitstream decompiles to
 equivalent Verilog; Trellis and X-Ray decode vendor builds and flag bits no database entry explains ("unknown"), and
 their fuzzers enumerate every setting of a mux rather than sampling random designs. R2-R4 are that enumeration.
+
+## Flaws found after the release
+
+Goal-C mode is frozen on master since 2026-12-16 (docs/DECISIONS.md): the tag `goal-c` stays as released, and flaws
+found later are recorded here rather than patched. Goal C's record and claims apply to its measured area,
+X4-X9 / Y8-Y14; the released strict database also certifies switches outside it, which designs routed outside the
+area can use.
+
+| Found | Flaw | Inside the measured area? | Where it is handled |
+|---|---|---|---|
+| 2026-12-16 | 394 certified switches that Quartus refuses in forced routes and never routes (likely absent at that position; 375 along the LAB grid's hole). The only validation designs that ever used one are the known false certificates rd81076 and the #46 pooled ones | no | #54: certify refuses them (out/d1_excluded.json) |
+| 2026-12-16 | 4 certified switches whose code lacks a cell far from it (measured in fresh builds, r3-148): C4_X19_Y24_I10 -> LOCAL_INTERCONNECT_X20_Y26_I37, LE_BUFFER_X30_Y11_I1 -> R4_X26_Y11_I20 (measured for their class), R4_X11_Y4_I28 -> LOCAL_INTERCONNECT_X11_Y4_I25 (measured here), R4_X36_Y18_I29 -> R4_X32_Y18_I27 (rule) | no | #60: held in goal D |
