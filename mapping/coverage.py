@@ -42,6 +42,7 @@ def main() -> int:
             solved |= set(json.load(open(os.path.join(OUT, f))))
     c = collections.Counter()
     cx = collections.Counter()                               # #54: the excluded switches, per group
+    seen = set()
     global EXCL
     xp = os.path.join(OUT, "d1_excluded.json")
     EXCL = set(json.load(open(xp))["excluded"]) if os.path.exists(xp) else set()
@@ -55,6 +56,11 @@ def main() -> int:
             u, v = SG.absn(s_, x, y), SG.absn(d_, x, y)
             if not (u and v):
                 continue
+            # each switch once (#54, 2026-12-16): 94,502 R4 -> C4 and C4 -> C4 switches are listed by both neighbouring
+            # LABs' walks (711,376 listings, 616,874 switches); a switch's status doesn't depend on the listing LAB
+            if (u, v) in seen:
+                continue
+            seen.add((u, v))
             st = SG.st.status(u, v)
             kd = f"{u.split('_X')[0]} -> {v.split('_X')[0]}"
             gone = f"{u}->{v}" in EXCL                    # #54: refused >= 2 times, never routed (out/d1_excluded.json)
