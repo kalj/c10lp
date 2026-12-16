@@ -4,8 +4,7 @@
 
 A key carrying "die_positions" in the accepted file stays only when mapping/completeness.py found no cell outside its
 code that is set with the hop and clear without it, with the positive control passing ("no such cell"), or found only
-cells a co-routed hop owns ("candidates all explained by co-routed hops"), or only the source LE's or the
-destination LUTs' configuration with the control passing ("candidates explained by LE configuration").  Anything else (possibly incomplete, too few
+cells a co-routed hop owns ("candidates all explained by co-routed hops").  Anything else (possibly incomplete, too few
 uses, the control failed or missing, not checked) drops the key.  Keys without "die_positions" pass unchanged.  (The
 solver's own conditions, varied paths and the reversed owner test, ran when the key was solved.)
 
@@ -17,7 +16,9 @@ import collections
 import json
 import sys
 
-OK = ("no such cell", "candidates all explained by co-routed hops", "candidates explained by LE configuration")
+# "candidates explained by LE configuration" (b371168) is not accepted until it is tested (Kepler on #51, 2026-12-16:
+# the assembler must be shown to write those cells for this use, and the verdict needs a positive control of its own)
+OK = ("no such cell", "candidates all explained by co-routed hops")
 
 
 def main() -> int:
