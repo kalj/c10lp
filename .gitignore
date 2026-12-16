@@ -2,6 +2,7 @@ out/*
 # derived tables the open flow (make blinky) reads; everything else in out/ is local
 !out/assoc.json
 !out/assoc_hold.json
+!out/assoc_remeasure149.json
 !out/c16measure.json
 !out/c3set.json
 !out/c3set_r73.json
@@ -235,6 +236,7 @@ out/*
 !out/tiersample143_rest.json
 !out/tiersample144_ctldep.json
 !out/tiersample147_disagree.json
+!out/tiersample148_assoc.json
 !out/tiersample_r3098.json
 !out/validated_switches.json
 !out/validation_manifest.json
