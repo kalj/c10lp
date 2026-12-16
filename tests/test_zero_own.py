@@ -25,6 +25,17 @@ def main() -> int:
     if not os.path.exists(p):
         print("SKIP: out/ypnr_cnt_en.rbf not built (make examples)")
         return 0
+    # decode in the mode the file was built in (its settings record, flow/design.py): the example on disk may be a
+    # goal-D strict build, a goal-C one, or a standard-mode build from make regress (not decodable strictly)
+    sp = os.path.join(OUT, "ypnr_cnt_en.settings.json")
+    st = (json.load(open(sp)) if os.path.exists(sp) else {}).get("db settings", {})
+    if st.get("C10LP_STRICT") != "1":
+        print("SKIP: out/ypnr_cnt_en.rbf is not a strict build (run flow/examples_check.py, or make examples)")
+        return 0
+    if st.get("C10LP_GOALD") == "1":
+        os.environ["C10LP_GOALD"] = "1"
+    else:
+        os.environ.pop("C10LP_GOALD", None)
     import sdecode
     dec = sdecode.Decoder()
     clean = open(p, "rb").read()
