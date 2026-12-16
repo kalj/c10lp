@@ -276,6 +276,9 @@ class Strict:
         # goal D only (Karl, 2026-12-16: goal C is done and stays as released; a confirmed finding that touches it gets
         # its own issue)
         self.assoc_held = set((load("assoc_hold.json") or {}).get("held", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
+        # and whole class keys (a class measured at some rows and applied at others lacked a cell 278 rows away:
+        # rd99532, 2026-12-16)
+        self.class_held = set((load("assoc_hold.json") or {}).get("held_class_keys", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
         # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
@@ -388,6 +391,8 @@ class Strict:
         # (goal D: a solved code of the "+hole" class, learnt next to the hole only, still applies below; 2026-12-13)
         hole = any(p_ and 1 <= p_[1] <= 9 and 14 <= p_[2] <= 20 for p_ in (pu, pv))
         key, lab, table = (None, None, None) if hole or sp_col else self.class_key(u, v, pu, pv)
+        if key and key in self.class_held:
+            return "not: class key held by the chip-wide association check (assoc_hold.json, #60)"
         if key and key in table and lab in self.anc:
             ok = self.rel(cells, lab) == sorted(table[key]["code"])
             return "measured for its class" if ok else "not: cells differ from the class measurement"

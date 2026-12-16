@@ -264,9 +264,13 @@ def main() -> int:
         import basegen as _B
         labs_ = {(x_, y_) for (x_, y_), _f, _l in _B.labs()}
         w_, h_ = map(int, os.environ["SV_GRID"].split(","))
+        x_start = int(os.environ.get("SV_GRID_X", "1,0").split(",")[0]) if os.environ.get("SV_GRID_X") else 1
         regions = [{"box": f"{x_},{y_},{x_ + w_ - 1},{y_ + h_ - 1}", "pins": "ABCD"}
-                   for y_ in range(1, 29, h_) for x_ in range(1, 41, w_)
+                   for y_ in range(1, 29, h_) for x_ in range(x_start, 41, w_)
                    if sum((xx, yy) in labs_ for xx in range(x_, x_ + w_) for yy in range(y_, y_ + h_)) >= w_ * h_ // 2]
+        if os.environ.get("SV_GRID_X"):                 # only boxes overlapping these columns ("x0,x1"), e.g. a boundary
+            gx0, gx1 = map(int, os.environ["SV_GRID_X"].split(","))
+            regions = [r for r in regions if int(r["box"].split(",")[0]) <= gx1 and int(r["box"].split(",")[2]) >= gx0]
         print(f"SV_GRID: {len(regions)} boxes of {w_} x {h_} LABs over the die", flush=True)
     elif os.environ.get("SV_REGIONS"):
         # issue #5: only these boxes ("x0,y0,x1,y1;..."), in this order (e.g. outside the measured area)

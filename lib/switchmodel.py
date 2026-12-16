@@ -408,7 +408,11 @@ class Model:
             return None
         try:
             c = lutpos._predict_phys(x, y, slot)
-            f0 = min(v[0] for v in lutpos._predict_phys(x, y, 0))
+            # the driver cells lie in the destination LAB's frames: the table's df counts from the source column's
+            # slot-0 frame where columns are 35 frames apart, so anchor on the destination column minus that pitch
+            # (#52, 2026-12-16: across the clock spine between X29 and X30 the step is 39 frames, and 524 neighbour
+            # links' model cells were 4 frames off there; measured codes confirm the destination's frames)
+            f0 = min(v[0] for v in lutpos._predict_phys(x + (1 if dx > 0 else -1), y, 0)) - (35 if dx > 0 else -35)
         except ValueError:
             return None
         sf0, lo, bit = lutpos.le_base(c)
