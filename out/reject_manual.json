@@ -1,3 +1,22 @@
 {
- "fails": {}
+ "fails": {
+  "LE_BUFFER|28|1|0|LOCAL_INTERCONNECT|13|X2y0+hole": {
+   "why": "issue #51 direct sample r3-142 (tiersample): 'possible extra cell' (a window cell outside the code set in every honoured fresh build; no control build) - held until followed up"
+  },
+  "LE_BUFFER|1|1|0|LOCAL_INTERCONNECT|0|x0y2+hole": {
+   "why": "issue #51 direct sample r3-142 (tiersample): 'possible extra cell' (a window cell outside the code set in every honoured fresh build; no control build) - held until followed up"
+  },
+  "C4|3|0|0|LOCAL_INTERCONNECT|5|x4y2+hole": {
+   "why": "issue #51 direct sample r3-142 (tiersample): 'possible extra cell' (a window cell outside the code set in every honoured fresh build; no control build) - held until followed up"
+  },
+  "R4|26|4|0|R4|27|x1Y28+spine": {
+   "why": "issue #51 direct sample r3-142 (tiersample): 'possible extra cell' (a window cell outside the code set in every honoured fresh build; no control build) - held until followed up"
+  },
+  "C4|10|0|-2|LOCAL_INTERCONNECT|13|X17Y27": {
+   "why": "issue #51 direct sample r3-142 (tiersample): 'possible extra cell' (a window cell outside the code set in every honoured fresh build; no control build) - held until followed up"
+  },
+  "R4|31|4|0|R4|30|x6Y2+sp": {
+   "why": "issue #51 direct sample r3-142 (tiersample): 'possible extra cell' (a window cell outside the code set in every honoured fresh build; no control build) - held until followed up"
+  }
+ }
 }
