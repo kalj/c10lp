@@ -128,7 +128,13 @@ def main() -> int:
         if not os.path.exists(rp):
             return
         u, v, x, y = e["position"]
-        if not json.load(open(rp)).get("forced", {}).get(f"{u}->{v2 or v}"):
+        rj = json.load(open(rp))
+        if not rj.get("forced", {}).get(f"{u}->{v2 or v}"):
+            return
+        if v2 and any(isinstance(n_, list) and n_ and n_[0] == v for pth in rj.get("paths", {}).values() for n_ in pth):
+            # a control must route nothing into v (Kepler on #51, 2026-12-16): else a cell of the hop itself, or of
+            # v's mux, would be discounted as u's
+            e["controls rejected (v routed)"] = e.get("controls rejected (v routed)", 0) + 1
             return
         rbf = open(rp[:-len(".route.json")] + ".rbf", "rb").read()
         f0, l0 = CS.vanchor(x, y, anc)                    # also where there is no LAB (N classes)
