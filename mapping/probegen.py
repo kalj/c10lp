@@ -128,8 +128,19 @@ def run_one(p):
     rec = {"key": p["key"], "hop": p["hop"]}
     t0 = time.time()
     env = dict(os.environ, C10LP_PIN_NETS=os.path.join(PD, f"{top}_pins.json"), NPNR_PAR="2")
-    r = subprocess.run([sys.executable, "flow/design.py", os.path.join(PD, f"{top}.v"), top, "--strict"], cwd=HERE,
-                       capture_output=True, text=True, env=env, timeout=3600)
+    # its own process group: on the time limit the whole build (design.py, nextpnr and its helpers) is stopped, and the
+    # probe is recorded as timed out (2026-12-16: an uncaught timeout ended the run and left nextpnr orphans)
+    pr = subprocess.Popen([sys.executable, "flow/design.py", os.path.join(PD, f"{top}.v"), top, "--strict"], cwd=HERE,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env, start_new_session=True)
+    try:
+        out_, err_ = pr.communicate(timeout=3600)
+    except subprocess.TimeoutExpired:
+        import signal
+        os.killpg(pr.pid, signal.SIGKILL)
+        pr.communicate()
+        rec.update(certified=False, identical=False, why="timed out (3600 s)", seconds=round(time.time() - t0))
+        return top, rec
+    r = subprocess.CompletedProcess(pr.args, pr.returncode, out_, err_)
     o = r.stdout + r.stderr
     rec["certified"] = "certified by construction" in o and "STRICT: REFUSED" not in o
     rec["identical"] = r.returncode == 0 and rec["certified"]
@@ -153,9 +164,11 @@ def main() -> int:
     probes = json.load(open(os.path.join(PD, "probes.json")))
     dst = os.path.join(OUT, opt("--out", "strictval_probe.json"))
     res = json.load(open(dst)) if os.path.exists(dst) else {}
-    from concurrent.futures import ThreadPoolExecutor
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     with ThreadPoolExecutor(int(opt("--jobs", "3"))) as ex:
-        for top, rec in ex.map(run_one, [p for p in probes if p["top"] not in res]):
+        # saved as each probe finishes (in order, one slow probe held back every later result)
+        for fu in as_completed([ex.submit(run_one, p) for p in probes if p["top"] not in res]):
+            top, rec = fu.result()
             res[top] = rec
             print(top, {k: rec[k] for k in ("certified", "identical", "target used") if k in rec}, rec["why"][:80], flush=True)
             json.dump(res, open(dst, "w"), indent=1)
