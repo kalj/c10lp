@@ -38,10 +38,15 @@ def main() -> int:
     io = "--io" in args
     auto = "--out-le" in args and args[args.index("--out-le") + 1] == "auto"
     ox0, oy0, ox1, oy1 = map(int, (args[args.index("--out-region") + 1] if "--out-region" in args else "4,5,8,8").split(","))
+    # --pin-region X0,Y0,X1,Y1 (#53): pin-fed cells inside the design's own box (sorted by distance to its centre), not
+    # near the output LE: with the output LE in a box of its own (C10LP_OUT_REGION), pin-fed logic near X6Y6 made every
+    # net from a far design cross the die, and 16 of 18 big designs failed on one of them
+    pin_box = "--pin-region" in args
+    px0, py0, px1, py1 = map(int, args[args.index("--pin-region") + 1].split(",")) if pin_box else (0, 0, 0, 0)
     out_le = (tuple(map(int, args[args.index("--out-le") + 1].split(","))) if "--out-le" in args and not auto
               else None)
     path, top, out = [a for i, a in enumerate(args) if not a.startswith("--")
-                      and (i == 0 or args[i - 1] not in ("--out-le", "--out-region"))][:3]
+                      and (i == 0 or args[i - 1] not in ("--out-le", "--out-region", "--pin-region"))][:3]
     luts, regs, ports, dirs = ynet.read(path, top)
     design, clocks = ynet.pack(luts, regs)
     out_net = ports[[p for p, d in dirs.items() if d == "output"][0]][0]
@@ -190,7 +195,8 @@ def main() -> int:
             # which the database lacks below row 2 (the bottom edge's C4s)
             # with --out-le auto: inside the placement rectangle (--out-region) as the output LE; a pin-fed register
             # the placer put at X9Y4 (in the radius-6 set, outside the rectangle) was the start of most unroutable nets
-            near = (lambda ls: {l for l in ls if ox0 <= l[0] <= ox1 and oy0 <= l[1] <= oy1}) if auto else \
+            near = (lambda ls: {l for l in ls if px0 <= l[0] <= px1 and py0 <= l[1] <= py1}) if pin_box else \
+                (lambda ls: {l for l in ls if ox0 <= l[0] <= ox1 and oy0 <= l[1] <= oy1}) if auto else \
                 (lambda ls: {l for l in ls if (l[1] <= out_y or l[1] - 4 >= 2)
                              and abs(l[0] - out_x) + abs(l[1] - out_y) <= RADIUS})
             ok = near(labs)
@@ -206,8 +212,9 @@ def main() -> int:
         # cells with the same pins share their nearest LABs: enough for the group (16 LEs a LAB) and three more (the
         # LAB control rule may keep some apart, e.g. enabled and free-running registers), so a counter with a pin
         # enable stays in a few LABs instead of spreading over every reachable one
+        cx_, cy_ = ((px0 + px1) / 2, (py0 + py1) / 2) if pin_box else (out_x, out_y)
         for (_p, ok), insts in groups.items():
-            near = sorted(ok, key=lambda l: (abs(l[0] - out_x) + abs(l[1] - out_y), l))[:-(-len(insts) // 16) + 3]
+            near = sorted(ok, key=lambda l: (abs(l[0] - cx_) + abs(l[1] - cy_), l))[:-(-len(insts) // 16) + 3]
             for inst in insts:
                 regions[inst] = [list(l) for l in near]
         # registers whose enable / sync clear differ from the output register's can't share its LAB (the uarch's LAB

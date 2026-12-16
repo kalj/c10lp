@@ -109,7 +109,8 @@ def main() -> int:
             env.update(C10LP_STRICT="1", NEXTPNR_BIN=os.path.join(HERE, "..", "nextpnr", "build-strict", "nextpnr-himbaechel"))
         print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
                    "--out-le", "auto"] + (["--out-region", os.environ.get("C10LP_OUT_REGION", REGIONS.split(";")[0])]
-                                    if "C10LP_REGIONS" in os.environ or "C10LP_OUT_REGION" in os.environ else []),
+                                    if "C10LP_REGIONS" in os.environ or "C10LP_OUT_REGION" in os.environ else [])
+                   + (["--pin-region", REGIONS.split(";")[0]] if "C10LP_OUT_REGION" in os.environ else []),
                   "netlist", env).strip().splitlines()[0 if is_rom else -1])
         if strict and os.environ.get("C10LP_STRICTPLACE") == "1":
             # connectivity-aware LE assignment (nextpnr/strictplace.py) into the regions file nextpnr reads; several
