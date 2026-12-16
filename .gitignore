@@ -34,6 +34,7 @@ out/*
 !out/fewsample_ctldep.json
 !out/fewsample_flagged142.json
 !out/fewsample_flagged143.json
+!out/fewsample_flagged144.json
 !out/fewsample_lesink.json
 !out/fewsample_rest.json
 !out/forcemeasure_c16r24.json
@@ -220,6 +221,7 @@ out/*
 !out/tiersample142_rest.json
 !out/tiersample143_flagged.json
 !out/tiersample143_rest.json
+!out/tiersample144_ctldep.json
 !out/tiersample_r3098.json
 !out/validated_switches.json
 !out/validation_manifest.json

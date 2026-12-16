@@ -19622,6 +19622,24 @@
   },
   "R4|9|0|0|LOCAL_INTERCONNECT|9|x3y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
+  },
+  "R4|16|-2|0|LOCAL_INTERCONNECT|3|x2Y28": {
+   "why": "issue #51 r3-144 (re-measure of control-dependent sample keys, controls must route nothing into v): 'possible extra cell' - held until followed up"
+  },
+  "R4|32|-1|0|LOCAL_INTERCONNECT|14|x1Y2": {
+   "why": "issue #51 r3-144 (re-measure of control-dependent sample keys, controls must route nothing into v): 'possible extra cell' - held until followed up"
+  },
+  "LE_BUFFER|11|1|0|LOCAL_INTERCONNECT|5|X19Y28": {
+   "why": "issue #51 r3-144 (re-measure of control-dependent sample keys, controls must route nothing into v): 'possible extra cell' - held until followed up"
+  },
+  "R4|31|0|0|LOCAL_INTERCONNECT|14|X1Y1": {
+   "why": "issue #51 r3-144 (re-measure of control-dependent sample keys, controls must route nothing into v): 'possible extra cell' - held until followed up"
+  },
+  "LE_BUFFER|13|1|0|LOCAL_INTERCONNECT|6|X2Y28": {
+   "why": "issue #51 r3-144 (re-measure of control-dependent sample keys, controls must route nothing into v): 'possible extra cell' - held until followed up"
+  },
+  "R4|26|0|0|LOCAL_INTERCONNECT|9|x1Y2": {
+   "why": "issue #51 r3-144 (re-measure of control-dependent sample keys, controls must route nothing into v): 'possible extra cell' - held until followed up"
   }
  }
 }
