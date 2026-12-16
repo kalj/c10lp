@@ -29,7 +29,8 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 OUT = os.path.join(HERE, "out")
 REGIONS = "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10"
-# C10LP_REGIONS overrides the placement regions ("x0,y0,x1,y1;..." tried in turn), e.g. one LAB for a strict build
+# C10LP_REGIONS overrides the placement regions ("x0,y0,x1,y1;..." tried in turn), e.g. one LAB for a strict build;
+# C10LP_OUT_REGION the output LE's box (default the first region): logic far from the pin, output LE near it (#53)
 # (goal C: inside a LAB every connection is a proven rule)
 REGIONS = os.environ.get("C10LP_REGIONS", REGIONS)
 
@@ -107,7 +108,8 @@ def main() -> int:
             # C10LP_STRICT=1 nextpnr/c10lp_arch_gen.py into ../nextpnr/build-strict
             env.update(C10LP_STRICT="1", NEXTPNR_BIN=os.path.join(HERE, "..", "nextpnr", "build-strict", "nextpnr-himbaechel"))
         print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
-                   "--out-le", "auto"] + (["--out-region", REGIONS.split(";")[0]] if "C10LP_REGIONS" in os.environ else []),
+                   "--out-le", "auto"] + (["--out-region", os.environ.get("C10LP_OUT_REGION", REGIONS.split(";")[0])]
+                                    if "C10LP_REGIONS" in os.environ or "C10LP_OUT_REGION" in os.environ else []),
                   "netlist", env).strip().splitlines()[0 if is_rom else -1])
         if strict and os.environ.get("C10LP_STRICTPLACE") == "1":
             # connectivity-aware LE assignment (nextpnr/strictplace.py) into the regions file nextpnr reads; several

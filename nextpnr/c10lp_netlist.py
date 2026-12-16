@@ -230,6 +230,18 @@ def main() -> int:
             cand = sorted({(int(m_[1]), int(m_[2]), int(m_[3]) // 2) for b in lib_out
                            if (m_ := re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)$", b))
                            and ox0 <= int(m_[1]) <= ox1 and oy0 <= int(m_[2]) <= oy1})
+            # strict builds: only starts whose whole library path is certified in the active mode (the decoder's cache,
+            # out/strict_switches.json, built for goal C or goal D): with a large region the placer otherwise picked an
+            # uncertified start (X6Y6 N30, #53, 2026-12-16) and the output net couldn't be routed in the strict database
+            ssp = os.path.join(HERE, "out", "strict_switches.json")
+            if os.environ.get("C10LP_STRICT") == "1" and os.path.exists(ssp):
+                ok_ = set(json.load(open(ssp)))
+                good = set()
+                for b_, path_ in lib_out.items():
+                    m_ = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)$", b_)
+                    if m_ and all(f"{a_}->{c_}" in ok_ for a_, c_ in zip(path_, path_[1:])):
+                        good.add((int(m_[1]), int(m_[2]), int(m_[3]) // 2))
+                cand = sorted(set(cand) & good) or cand
             oi_ = next(i for i, d in design.items() if d["net"] == out_net or (d["registered"] and d["q"] == out_net))
             regions[oi_] = [list(c) for c in cand]
             # all the output LE's candidates in one LAB (a small --out-region, e.g. a strict build): the LAB control rule
