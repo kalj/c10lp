@@ -19,11 +19,14 @@ The error rate's 95% upper bound (Clopper-Pearson) over the measured keys is pri
 
   tiersample.py [--keys N] [--builds B] [--nets K] [--seed S] [--workers W] [--from FILE] [--out F]  -> out/tiersample.json
   (--from: sample these keys instead of the one-machine tier: a JSON list, or a wwcheck report's "keys inconclusive only")
+  (--cells FILE: #60, {"held": {hop: [[frame, row], ...]}}: each hop at its position, model cells as the code, the far
+   cells read chip-wide in every build and control)
   (--at FILE: a JSON list of switches "u->v": each key measured at that switch's position, one per key; #52)
 Builds go to C10LP_FUZZ (default out/tiersample_builds/): bitstreams, never pushed.
 """
 from __future__ import annotations
 
+import collections
 import json
 import os
 import random
@@ -81,6 +84,26 @@ def main() -> int:
                 pv_ = CS.parse(v_)
                 at[ks_] = (u_, v_, pv_[1], pv_[2])
         prov = sorted(at)
+    far, mcode = {}, {}
+    if "--cells" in a:
+        # #60: hops (any certification source) with cells far from their code that may belong to it ({"held": {hop:
+        # [[frame, row, ...], ...]}}, out/assoc_hold.json); each measured at its own position with its model cells as
+        # the code, and the far cells read in every honoured build and control wherever they are on the chip
+        import switchmodel as S_
+        import lutpos as LP_
+        m_ = S_.Model()
+        src_ = json.load(open(a[a.index("--cells") + 1]))
+        for h, cs in src_.get("held", src_).items():
+            u_, v_ = h.split("->")
+            pv_ = CS.parse(v_)
+            a0 = CS.vanchor(pv_[1], pv_[2], anc) if pv_ else None
+            mc = m_.bits(u_, v_) or []
+            if not (a0 and mc):
+                continue
+            at[h] = (u_, v_, pv_[1], pv_[2])
+            far[h] = [(c[0], c[1]) for c in cs]
+            mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
+        prov = sorted(at)
     sample = rnd.sample(prov, min(nkeys, len(prov)))
     P = rcffuzz.Planner()
     jobs, keyinfo = [], {}
@@ -122,8 +145,10 @@ def main() -> int:
             r = P.net(u, v2, used, used_le, r2)
             if r:
                 jobs.append((ks, [(u, v2) + tuple(r)] + ctx, s, v2))
-    res = {ks: {"position": keyinfo[ks]["position"], "code": acc[ks]["code"], "builds": 0, "honoured": 0, "no path": 0,
-                "observations": [], "controls": []} for ks in sample}
+    res = {ks: {"position": keyinfo[ks]["position"], "code": mcode[ks] if ks in mcode else acc[ks]["code"], "builds": 0,
+                "honoured": 0, "no path": 0, "observations": [], "controls": [],
+                **({"far cells": far[ks], "far set (builds)": [], "far set (controls)": []} if ks in far else {})}
+           for ks in sample}
 
     def one(job):
         ks, plan, s, v2 = job
@@ -170,6 +195,9 @@ def main() -> int:
                 c = G.cell_of(fr, row)
                 if c and (fr, row) not in lut and (rbf[32 + c[0] * 255 + c[1]] >> c[2]) & 1:
                     on.add((fr - f0, row - l0))
+        if "far cells" in e:
+            fs_ = [list(fc) for fc in e["far cells"] if (lambda c_: c_ and (rbf[32 + c_[0] * 255 + c_[1]] >> c_[2]) & 1)(G.cell_of(*fc))]
+            e["far set (controls)" if v2 else "far set (builds)"].append(fs_)
         if v2:
             e["controls"].append(sorted(on))
             return
@@ -193,6 +221,13 @@ def main() -> int:
             e["extra"] = sorted(set.intersection(*obs) - code - set().union(*[set(map(tuple, c)) for c in e["controls"]]))
         else:
             v_ = "confirmed"
+        if "far cells" in e and len(obs) >= 2:
+            fb = [set(map(tuple, x)) for x in e["far set (builds)"]]
+            fcs = set().union(*[set(map(tuple, x)) for x in e["far set (controls)"]]) if e["far set (controls)"] else set()
+            always = set.intersection(*fb) if fb else set()
+            e["far verdict"] = ("far cell set in every honoured build, in no control: the code lacks it" if always - fcs
+                                else "far cells not with the hop (refuted)" if not always
+                                else "far cell set with the hop and in a control (u's, not the hop's)")
         e["verdict"] = v_
         verdicts[v_] = verdicts.get(v_, 0) + 1
     n = verdicts.get("confirmed", 0) + verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
@@ -200,6 +235,9 @@ def main() -> int:
     dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json")
     json.dump(res, open(dst, "w"), indent=1, default=list)
     print(f"{len(sample)} sampled of {len(prov)} {"keys from " + a[a.index("--from") + 1] if "--from" in a else "one-machine keys"}: {verdicts}")
+    fv = collections.Counter(e.get("far verdict") for e in res.values() if e.get("far verdict"))
+    if fv:
+        print(f"far cells (#60): {dict(fv)}")
     print(f"measured {n}: wrong or doubtful {k} -> error rate {100 * k / max(n, 1):.2f}%, 95% upper bound "
           f"{100 * upper95(k, n):.2f}% (counting every 'possible extra cell' as an error until followed up)")
     return 0

@@ -1,5 +1,5 @@
 {
-"_rule": "#60 (2026-12-16): hops whose code may lack a cell: mapping/assoc.py found a cell set in every corpus build routing the hop and in <= 2 builds without it, anywhere on the chip, not explained by the hop's code, LUT or LE input-select cells, co-routed hops or driving LEs; never used in a Quartus-identical validation design. Held in every mode until measured directly (tiersample --cells).",
+"_rule": "#60 (2026-12-16): hops whose code may lack a cell: mapping/assoc.py found a cell set in every corpus build routing the hop and in <= 2 builds without it, anywhere on the chip, not explained by the hop's code, LUT or LE input-select cells, co-routed hops or driving LEs; never used in a Quartus-identical validation design. Held in every mode until measured directly (tiersample --cells). Hops the five board-tested examples use are left out (they are Quartus-identical and board-tested).",
 "held": {
 "C4_X10_Y12_N0_I1->C4_X10_Y16_N0_I1": [
 [

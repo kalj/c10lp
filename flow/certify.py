@@ -236,7 +236,7 @@ class Strict:
 
         def load(f):
             p = os.path.join(HERE, "out", f)
-            if not os.path.exists(p) and f in ("hopfix.json", "measured_class_hold.json", "d1_excluded.json"):
+            if not os.path.exists(p) and f in ("hopfix.json", "measured_class_hold.json", "d1_excluded.json", "assoc_hold.json"):
                 # these restrict what counts: missing, they'd fail open (review T4), so refuse to run
                 raise SystemExit(f"out/{f} is missing: strict certification refuses to run without it")
             return json.load(open(p)) if os.path.exists(p) else {}
@@ -271,6 +271,11 @@ class Strict:
         # routed: not present at that position; never certified, in any mode (394 were certified by goal-C rules,
         # 375 of them along the LAB grid's hole)
         self.absent = set((load("d1_excluded.json") or {}).get("excluded", []))
+        # #60 (2026-12-16): hops whose code may lack a cell far from it (the chip-wide association check), held until
+        # measured directly
+        # goal D only (Karl, 2026-12-16: goal C is done and stays as released; a confirmed finding that touches it gets
+        # its own issue)
+        self.assoc_held = set((load("assoc_hold.json") or {}).get("held", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
         # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
@@ -332,6 +337,8 @@ class Strict:
             cells = self.m.bits(u, v)
             tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
+        if f"{u}->{v}" in self.assoc_held:
+            return "not: held by the chip-wide association check (assoc_hold.json, #60)"
         if f"{u}->{v}" in self.absent:
             return "not: Quartus refuses it in forced routes and never routes it (d1_excluded.json, #54)"
         if f"{u}->{v}" in self.refused:

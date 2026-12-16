@@ -63,7 +63,7 @@ def fingerprint(env=None) -> str:
     if goald(env):
         # goal D's tables: the solved per-row keys, the row-pooled keys and the directly measured codes (2026-12-14)
         names += ["measured_classsolve_accepted.json", "measured_classsolve_accepted_pooled.json", "measured_goald_direct.json",
-                  "goald_exists.json"]
+                  "goald_exists.json", "assoc_hold.json"]          # (#60: the association check's hold, goal D only)
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
     for f in names:
