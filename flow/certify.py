@@ -236,8 +236,8 @@ class Strict:
 
         def load(f):
             p = os.path.join(HERE, "out", f)
-            if not os.path.exists(p) and f in ("hopfix.json", "measured_class_hold.json"):
-                # these two restrict what counts: missing, they'd fail open (review T4), so refuse to run
+            if not os.path.exists(p) and f in ("hopfix.json", "measured_class_hold.json", "d1_excluded.json"):
+                # these restrict what counts: missing, they'd fail open (review T4), so refuse to run
                 raise SystemExit(f"out/{f} is missing: strict certification refuses to run without it")
             return json.load(open(p)) if os.path.exists(p) else {}
         self.meas, self.cls, self.dcls = load("measured_sel.json"), load("measured_class.json"), load("measured_drv_class.json")
@@ -267,6 +267,10 @@ class Strict:
         # three had a correlation code that won)
         _hf = load("hopfix.json")
         self.refused = {h for h, e in _hf.items() if isinstance(e, dict) and e.get("refused")}
+        # #54 (2026-12-16): switches Quartus refused in >= 2 forced routes (an RCF error at that hop) and no build ever
+        # routed: not present at that position; never certified, in any mode (394 were certified by goal-C rules,
+        # 375 of them along the LAB grid's hole)
+        self.absent = set((load("d1_excluded.json") or {}).get("excluded", []))
         # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
@@ -328,6 +332,8 @@ class Strict:
             cells = self.m.bits(u, v)
             tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
+        if f"{u}->{v}" in self.absent:
+            return "not: Quartus refuses it in forced routes and never routes it (d1_excluded.json, #54)"
         if f"{u}->{v}" in self.refused:
             return "not: refused by Quartus in a cross-check (hopfix.json)"
         sk = u.split("_X")[0]

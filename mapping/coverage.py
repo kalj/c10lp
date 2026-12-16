@@ -26,6 +26,9 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("mapping", "lib", "flow", "nextp
 OUT = os.path.join(HERE, "out")
 
 
+EXCL = set()
+
+
 def main() -> int:
     os.chdir(HERE)
     import classsolve as CS
@@ -38,6 +41,10 @@ def main() -> int:
         if os.path.exists(os.path.join(OUT, f)):
             solved |= set(json.load(open(os.path.join(OUT, f))))
     c = collections.Counter()
+    cx = collections.Counter()                               # #54: the excluded switches, per group
+    global EXCL
+    xp = os.path.join(OUT, "d1_excluded.json")
+    EXCL = set(json.load(open(xp))["excluded"]) if os.path.exists(xp) else set()
     kinds = collections.defaultdict(collections.Counter)     # u kind -> v kind: counts per group
     why = collections.Counter()                              # unverified: why
     keys_why = collections.defaultdict(collections.Counter)   # unverified, per class key: why -> key -> switches
@@ -50,8 +57,10 @@ def main() -> int:
                 continue
             st = SG.st.status(u, v)
             kd = f"{u.split('_X')[0]} -> {v.split('_X')[0]}"
+            gone = f"{u}->{v}" in EXCL                    # #54: refused >= 2 times, never routed (out/d1_excluded.json)
             if st.startswith("not"):
                 c["unverified"] += 1
+                cx["unverified"] += gone
                 kinds[kd]["unverified"] += 1
                 k = CS.key_of(u, v, SG.st.anc, MA)
                 ks = "|".join(map(str, k)) if k else None
@@ -67,9 +76,11 @@ def main() -> int:
                 g = ("solved, two data sources agree" if e and len(e.get("sources", [])) >= 2
                      else "solved, one machine (provisional)")
                 c[g] += 1
+                cx[g] += gone
                 kinds[kd][g] += 1
             else:
                 c["verified without solved codes"] += 1
+                cx["verified without solved codes"] += gone
                 kinds[kd]["verified without solved codes"] += 1
         SG.m.clear_cache()                               # the per-tile cache grows without bound otherwise
     tot = sum(c.values())
@@ -79,6 +90,12 @@ def main() -> int:
     two = c[groups[0]] + c[groups[1]]
     print(f"total {tot}: two tests {100 * two / tot:.2f}%, provisional {100 * c[groups[2]] / tot:.2f}%, "
           f"unverified {100 * c[groups[3]] / tot:.2f}%; peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024} MB")
+    # #54 (Karl, 2026-12-16): D1 over the model minus the switches Quartus refuses and never routes
+    tx = tot - sum(cx.values())
+    d1x = {g: c[g] - cx[g] for g in groups}
+    print(f"D1 without the {sum(cx.values())} excluded switches (#54; {dict(cx)}): total {tx}: two tests "
+          f"{100 * (d1x[groups[0]] + d1x[groups[1]]) / tx:.2f}%, provisional {100 * d1x[groups[2]] / tx:.2f}%, "
+          f"unverified {100 * d1x[groups[3]] / tx:.2f}%")
     print("unverified, why:", dict(why.most_common()))
     for w_, kc in sorted(keys_why.items(), key=lambda t: -sum(t[1].values())):
         ns = sorted(kc.values(), reverse=True)
@@ -91,6 +108,7 @@ def main() -> int:
         n = sum(cc.values())
         print(f"  {kd}: {n} switches, unverified {cc['unverified']} ({100 * cc['unverified'] / n:.0f}%)")
     json.dump({"total": tot, **{g: c[g] for g in groups}, "unverified, why": dict(why),
+               "d1 without excluded switches (#54)": {"total": tx, **d1x, "excluded": dict(cx)},
                "by kind": {kd: dict(cc) for kd, cc in sorted(kinds.items())}},
               open(os.path.join(OUT, "coverage.json"), "w"), indent=1)
     return 0
