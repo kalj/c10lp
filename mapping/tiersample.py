@@ -152,10 +152,15 @@ def main() -> int:
                     cells_ |= {(f_, r_) for f_ in range(f0_ - 22, f0_ + 27) for r_ in range(l0_ - 68, l0_ + 4)}
             pv_ = CS.parse(v_)
             a0 = CS.vanchor(pv_[1], pv_[2], anc) if pv_ else None
+            ax_, ay_ = (pv_[1], pv_[2]) if pv_ else (None, None)
+            if not a0:                                   # v in the I/O row (C4 at Y0): the anchor of u's LAB
+                pu_ = CS.parse(u_)
+                a0 = CS.vanchor(pu_[1], pu_[2], anc) if pu_ else None
+                ax_, ay_ = (pu_[1], pu_[2]) if pu_ else (None, None)
             mc = m_.bits(u_, v_) or []
             if not (cells_ and a0 and mc):
                 continue
-            at[h] = (u_, v_, pv_[1], pv_[2])
+            at[h] = (u_, v_, ax_, ay_)
             far[h] = sorted(c for c in cells_ - lutset if _zone_r(*c) == "routing")
             mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
         prov = sorted(at)

@@ -37,7 +37,9 @@ out/*
 !out/dsp_port.json
 !out/dsp_taps.json
 !out/examples_expected.json
+!out/farspan155_zone_flags.json
 !out/farspan_hops154.json
+!out/farspan_recheck.json
 !out/farspan_sample.json
 !out/fewpos_keys.json
 !out/fewsample_ctldep.json
@@ -106,6 +108,7 @@ out/*
 !out/measurehop_r3101_controls.json
 !out/mergesolved_conflicts.json
 !out/missdiag_worker_r3085.json
+!out/muxcheck_gross.json
 !out/nb_combos.json
 !out/nbdrv.json
 !out/neighbour_pairs.json
@@ -247,6 +250,8 @@ out/*
 !out/tiersample144_ctldep.json
 !out/tiersample147_disagree.json
 !out/tiersample148_assoc.json
+!out/tiersample155_farspan.json
+!out/tiersample_muxgross.json
 !out/tiersample_r3098.json
 !out/validated_switches.json
 !out/validation_manifest.json
