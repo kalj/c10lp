@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""#52: correct the switch model's over-claims (goal D).  At positions where the switch exists (r3-141, the disagreement
+list out/disagree52.json) and the accepted class code is a strict subset of the model's cells, the model claims extra
+cells.  Measured directly (tiersample --farspan, the model's code checked; r3-161 and its local part, 2026-12-17):
+for the rules below the class code's cells are set in every build and no extra cell is; so there the class code's cells
+are the code.  Rules where an extra cell was set (c4drv: 38 / 40, oracle: 5 / 40) are left out (their switches stay
+refused) and their measured class keys held (assoc_hold.json held_class_keys).
+
+  overclaimfix.py   -> out/overclaim_fix.json {"u->v": [[frame, byte, plane], ...]}  (read by switchmodel, goal D)
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+OUT = os.path.join(HERE, "out")
+RULES = ("table99", "corner", "corner+shift", "c4sel", "table2")     # measured: model over-claims, class code right
+
+
+def main() -> int:
+    os.environ["C10LP_GOALD"] = "1"
+    p = os.path.join(OUT, "overclaim_fix.json")
+    if os.path.exists(p):
+        os.remove(p)                                     # the model's own cells, not a previous correction
+    import certify
+    import classsolve as CS
+    import lutpos as LP
+    import muxanalyse as MA
+    import routegraph as G
+    import switchmodel as S
+    m = S.Model()
+    st = certify.Strict(m)
+    fix = {}
+    for h in json.load(open(os.path.join(OUT, "disagree52.json"))):
+        u, v = h.split("->")
+        b = m.bits(u, v)
+        if not b or m.why.get((u, v)) not in RULES:
+            continue
+        k = CS.key_of(u, v, st.anc, MA)
+        e = st.csol.get("|".join(map(str, k))) if k else None
+        if not e:
+            continue
+        pv = S.parse(v)
+        f0, l0 = CS.vanchor(pv[1], pv[2], st.anc)
+        rel = {(f - f0, i + LP.PLANE_START[p_] - l0) for f, i, p_ in b}
+        code = {tuple(c) for c in e["code"]}
+        if code < rel:
+            cells = [G.cell_of(f0 + f, l0 + r) for f, r in sorted(code)]
+            if None not in cells:
+                fix[h] = [list(c) for c in cells]
+    json.dump({"_rule": "#52: model over-claims, class code measured right (r3-161); rules " + ", ".join(RULES), **fix},
+              open(p, "w"), indent=0, sort_keys=True)
+    print(f"{len(fix)} over-claims corrected -> out/overclaim_fix.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

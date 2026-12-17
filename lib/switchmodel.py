@@ -330,6 +330,7 @@ class Model:
         self._exact_io = None                            # and of hops into an I/O block's lines (row 0)
         self._exact_edge = None                          # and of hops onto / off the bottom edge's C4s
         self._fix = None                                 # cross-check corrections (hopfix.json)
+        self._oc = None                                  # #52 over-claim corrections (overclaim_fix.json, goal D)
         self._iop = None                                 # long-wire hops by correlation (measured_iopath.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
         self._longwire = None                            # hops onto / off R24 and C16 (longwire.json)
@@ -478,6 +479,16 @@ class Model:
                 # a corner turn across the right clock spine: the turn's cells sit 4 frames further (the X29 -> X30
                 # frame step is 39, not 35): 35 switches' class codes, #52, 2026-12-17
                 b = [(f + 4, p, pl) for f, p, pl in b]
+            if b and os.environ.get("C10LP_GOALD") == "1":
+                # #52 over-claims (goal D only; mapping/overclaimfix.py): where the switch model claims the accepted
+                # class code's cells plus more, and direct measurement (r3-161 and its local part) showed the extra
+                # cells are never set by the switch for that rule, the class code's cells.  The tag stays the rule's,
+                # so certification still compares them with the class code
+                if self._oc is None:
+                    self._oc = {k: [tuple(c) for c in e] for k, e in _opt(os.path.join(OUT, "overclaim_fix.json"), {}).items()
+                                if not k.startswith("_")}
+                if f"{u}->{v}" in self._oc:
+                    b = list(self._oc[f"{u}->{v}"])
             if b:
                 # one spelling for every source (issue #13): routegraph.cell_of's, as the decoder and readers use;
                 # a cell with no valid byte stays as it is (asm.finish refuses it)
