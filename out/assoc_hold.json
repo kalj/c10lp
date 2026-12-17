@@ -7,6 +7,8 @@
     865
    ]
   ],
+  "C16_X11_Y6_N0_I0->C4_X11_Y20_N0_I2": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X19_Y6_N0_I0->C4_X19_Y20_N0_I2": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "C16_X1_Y1_N0_I3->R24_X2_Y4_N0_I0": [
    [
     923,
@@ -39,6 +41,15 @@
     861
    ]
   ],
+  "C16_X1_Y5_N0_I0->C4_X1_Y21_N0_I10": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X1_Y9_N0_I0->R24_X2_Y24_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X26_Y10_N0_I0->C4_X26_Y23_N0_I7": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X26_Y10_N0_I0->R4_X27_Y15_N0_I2": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X26_Y2_N0_I0->C4_X26_Y16_N0_I3": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X26_Y6_N0_I0->C4_X26_Y22_N0_I7": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X26_Y6_N0_I0->R24_X27_Y21_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X26_Y6_N0_I0->R4_X27_Y21_N0_I6": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X2_Y12_N0_I0->R24_X3_Y25_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "C16_X2_Y1_N0_I1->R24_X3_Y1_N0_I0": [
    [
     1057,
@@ -97,6 +108,11 @@
     955
    ]
   ],
+  "C16_X2_Y2_N0_I0->R4_X3_Y7_N0_I2": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X2_Y8_N0_I0->R4_X3_Y23_N0_I9": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X35_Y2_N0_I0->C4_X35_Y18_N0_I11": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X3_Y12_N0_I0->C4_X3_Y28_N0_I7": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X3_Y12_N0_I0->R4_X4_Y24_N0_I6": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "C16_X3_Y1_N0_I0->R4_X4_Y11_N0_I0": [
    [
     282,
@@ -183,6 +199,8 @@
     955
    ]
   ],
+  "C16_X4_Y15_N0_I0->R4_X5_Y22_N0_I12": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X4_Y15_N0_I0->R4_X5_Y27_N0_I14": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "C16_X4_Y1_N0_I0->R24_X5_Y10_N0_I0": [
    [
     850,
@@ -239,6 +257,9 @@
     406
    ]
   ],
+  "C16_X4_Y5_N0_I0->C4_X4_Y21_N0_I11": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X4_Y7_N0_I0->R24_X5_Y22_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "C16_X4_Y7_N0_I0->R4_X5_Y20_N0_I16": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "C16_X6_Y0_N0_I0->LOCAL_INTERCONNECT_X6_Y0_N0_I6": [
    [
     282,
@@ -2306,12 +2327,29 @@
     397
    ]
   ],
+  "R24_X27_Y1_N0_I0->C16_X35_Y2_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X27_Y1_N0_I0->C4_X33_Y2_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X27_Y1_N0_I0->C4_X35_Y2_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X27_Y22_N0_I0->C4_X39_Y23_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X27_Y5_N0_I0->C4_X35_Y6_N0_I5": [
    [
     1701,
     397
    ]
   ],
+  "R24_X28_Y23_N0_I0->C4_X36_Y24_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X28_Y23_N0_I0->C4_X38_Y24_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y12_N0_I0->R4_X17_Y12_N0_I9": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y12_N0_I0->R4_X26_Y12_N0_I8": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y20_N0_I0->C4_X14_Y21_N0_I7": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y20_N0_I0->C4_X22_Y21_N0_I6": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y20_N0_I0->C4_X23_Y21_N0_I7": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y20_N0_I0->R4_X21_Y20_N0_I9": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y20_N0_I0->R4_X26_Y20_N0_I8": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y24_N0_I0->C4_X14_Y25_N0_I7": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y24_N0_I0->C4_X22_Y25_N0_I6": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y24_N0_I0->C4_X23_Y25_N0_I7": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X2_Y24_N0_I0->R4_X26_Y24_N0_I8": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X2_Y4_N0_I0->C4_X14_Y5_N0_I7": [
    [
     923,
@@ -2348,6 +2386,7 @@
     865
    ]
   ],
+  "R24_X3_Y1_N0_I0->C16_X26_Y2_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X3_Y1_N0_I0->C4_X21_Y2_N0_I5": [
    [
     1057,
@@ -2358,6 +2397,17 @@
     110
    ]
   ],
+  "R24_X3_Y1_N0_I0->C4_X23_Y2_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y1_N0_I0->R24_X27_Y1_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y21_N0_I0->C4_X21_Y22_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y21_N0_I0->C4_X23_Y22_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y25_N0_I0->C4_X15_Y26_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y25_N0_I0->C4_X17_Y26_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y25_N0_I0->C4_X19_Y26_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y25_N0_I0->C4_X21_Y26_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y25_N0_I0->C4_X23_Y26_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y25_N0_I0->C4_X26_Y26_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y5_N0_I0->C16_X11_Y6_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X3_Y5_N0_I0->C4_X13_Y6_N0_I5": [
    [
     923,
@@ -2396,12 +2446,16 @@
     397
    ]
   ],
+  "R24_X3_Y9_N0_I0->C4_X15_Y10_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X3_Y9_N0_I0->C4_X21_Y10_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X4_Y11_N0_I0->C4_X16_Y12_N0_I5": [
    [
     825,
     865
    ]
   ],
+  "R24_X4_Y23_N0_I0->C4_X14_Y19_N0_I16": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X4_Y23_N0_I0->C4_X24_Y24_N0_I5": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X4_Y3_N0_I0->C4_X14_Y4_N0_I5": [
    [
     923,
@@ -2428,12 +2482,16 @@
     861
    ]
   ],
+  "R24_X4_Y7_N0_I0->R4_X28_Y7_N0_I6": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X5_Y14_N0_I0->C4_X15_Y15_N0_I10": [
    [
     825,
     865
    ]
   ],
+  "R24_X5_Y22_N0_I0->C4_X11_Y23_N0_I10": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X5_Y22_N0_I0->C4_X19_Y23_N0_I9": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
+  "R24_X5_Y22_N0_I0->C4_X23_Y23_N0_I9": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X5_Y22_N0_I0->C4_X28_Y23_N0_I9": [
    [
     1560,
@@ -2443,6 +2501,7 @@
     0
    ]
   ],
+  "R24_X5_Y22_N0_I0->R24_X27_Y22_N0_I0": "#60 (2026-12-17): certified R24 / C16 pin-path switch never in a Quartus-identical design; the far-end measurement can't build it (LE-to-LE planner)",
   "R24_X5_Y6_N0_I0->C4_X11_Y7_N0_I10": [
    [
     420,
