@@ -146,7 +146,8 @@ def main() -> int:
             far[h] = sorted(cells_ - lutset)
             mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
         prov = sorted(at)
-        _LIM = {tuple(c) for c in json.load(open(os.path.join(OUT, "limux_cells.json")))}
+        import limuxcells as LMC
+        _LIM = {tuple(c) for c in json.load(open(LMC.ensure()))}
         _BITS = {}
     sample = rnd.sample(prov, min(nkeys, len(prov)))
     P = rcffuzz.Planner()

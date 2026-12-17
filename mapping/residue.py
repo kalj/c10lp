@@ -128,9 +128,8 @@ def main() -> int:
                 lut |= {(f, i + lutpos.PLANE_START[p]) for f, i, p in lutpos._predict_phys(x, y, n)}
             except (ValueError, KeyError):
                 pass
-    lp = os.path.join(OUT, "limux_cells.json")
-    if not os.path.exists(lp):
-        raise SystemExit("out/limux_cells.json missing (the LE input-select cells; see RESEARCH_LOG 2026-12-16)")
+    import limuxcells as LMC
+    lp = LMC.ensure()
     _G.update(ix=ix, m=S.Model(), dec=SD.Decoder(), lut=lut, lim={tuple(c) for c in json.load(open(lp))}, le={},
               bits={}, z={}, CS=CS, dirs=[os.environ.get("C10LP_CORPUS", os.path.expanduser("~/.cache/c10lp-corpus")),
                                           os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))])
