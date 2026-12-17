@@ -123,6 +123,19 @@ def main() -> int:
                     lutset |= {(f_, i_ + LP_.PLANE_START[p_]) for f_, i_, p_ in LP_._predict_phys(x_, y_, n_)}
                 except (ValueError, KeyError):
                     pass
+        import sdecode as SD_
+        dec_, zc_ = SD_.Decoder(), {}
+
+        def _zone_r(f, r):
+            # only routing-zone cells are read: LE / LAB configuration cells (osel, used, clocks) are the decoder's
+            z = zc_.get((f, r))
+            if z is None:
+                for pp, st in sorted(LP_.PLANE_START.items(), key=lambda t: -t[1]):
+                    if r >= st:
+                        z = dec_.zone((f, r - st, pp))
+                        break
+                zc_[(f, r)] = z
+            return z
         for h in json.load(open(a[a.index("--hops") + 1])):
             u_, v_ = h.split("->")
             labs_ = set()
@@ -143,7 +156,7 @@ def main() -> int:
             if not (cells_ and a0 and mc):
                 continue
             at[h] = (u_, v_, pv_[1], pv_[2])
-            far[h] = sorted(cells_ - lutset)
+            far[h] = sorted(c for c in cells_ - lutset if _zone_r(*c) == "routing")
             mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
         prov = sorted(at)
         import limuxcells as LMC
