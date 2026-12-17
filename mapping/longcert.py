@@ -75,10 +75,10 @@ def main() -> int:
                 bad_keys.add("|".join(map(str, k)))
     codes, pos = {}, collections.defaultdict(list)
     # step 4b (r3-168): positions of these keys Quartus honoured in forced builds (exist) join the routed ones
-    ex = os.path.join(D, "existence168_long.json")
     shown = list(json.load(open(os.path.join(OUT, "longhops_seen.json"))))
-    if os.path.exists(ex):
-        shown += json.load(open(ex)).get("exists", [])
+    for ex in ("existence168_long.json", "existence169_long.json"):     # r3-168, r3-169
+        if os.path.exists(os.path.join(D, ex)):
+            shown += json.load(open(os.path.join(D, ex))).get("exists", [])
     for h in sorted(set(shown)):
         u, v = h.split("->")
         k = CS.key_of(u, v, anc, MA)
