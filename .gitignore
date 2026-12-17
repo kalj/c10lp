@@ -140,6 +140,7 @@ out/*
 !out/probe_few_keys2.json
 !out/r4drv_model.json
 !out/r4drv_right.json
+!out/r4r4_guarded.json
 !out/r4r4_model.json
 !out/regionscore.json
 !out/regionscore_goald.json
@@ -282,6 +283,7 @@ out/*
 !out/tiersample_muxgross.json
 !out/tiersample_overclaim_local.json
 !out/tiersample_r3098.json
+!out/tiersample_r4r4g.json
 !out/tiersample_under52.json
 !out/validated_switches.json
 !out/validation_manifest.json
