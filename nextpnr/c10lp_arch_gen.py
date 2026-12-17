@@ -55,8 +55,22 @@ C4_R = range(-1, 5)
 # the target wire's start) become pips
 LONG_ON = os.environ.get("C10LP_LONG", "1") == "1"
 _lw = json.load(open(os.path.join(OUT, "longwire.json"))) if LONG_ON and os.path.exists(os.path.join(OUT, "longwire.json")) else {}
-R24_IDX = sorted({int(k.split("|")[i]) for k in _lw for i, t in ((1, 0), (3, 2)) if k.split("|")[t] == "R24"})
-C16_IDX = sorted({int(k.split("|")[i]) for k in _lw for i, t in ((1, 0), (3, 2)) if k.split("|")[t] == "C16"})
+# #59 step 4 (opt-in, C10LP_GOALD=1 C10LP_GOALD_LONG=1): routed long-wire hops with an accepted, far-end-checked class
+# code (mapping/longcert.py); in a strict database where certify passes them
+_lc = {}
+if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_GOALD_LONG") == "1":
+    _lcp = os.path.join(OUT, "longcodes_goald.json")
+    _lc = {k: e for k, e in json.load(open(_lcp)).items() if not k.startswith("_")} if os.path.exists(_lcp) else {}
+_LC_BY_V = {}
+for _h in _lc:
+    _mm = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N\d+_I(\d+)->(\w+?)_X(\d+)_Y(\d+)_N\d+_I(\d+)$", _h)
+    if _mm:
+        _LC_BY_V.setdefault((int(_mm[6]), int(_mm[7])), []).append(
+            (_mm[1], int(_mm[4]), int(_mm[2]), int(_mm[3]), _mm[5], int(_mm[8])))
+_LC_IDX = {t: {i for e in _LC_BY_V.values() for a, ai, _x, _y, b, bi in e for tt, i in ((a, ai), (b, bi)) if tt == t}
+           for t in ("R24", "C16")}
+R24_IDX = sorted({int(k.split("|")[i]) for k in _lw for i, t in ((1, 0), (3, 2)) if k.split("|")[t] == "R24"} | _LC_IDX["R24"])
+C16_IDX = sorted({int(k.split("|")[i]) for k in _lw for i, t in ((1, 0), (3, 2)) if k.split("|")[t] == "C16"} | _LC_IDX["C16"])
 R24_K = range(0, 25)
 C16_A = (0, 1)
 C16_R = range(-1, 17)
@@ -221,6 +235,13 @@ def tile_pips(m, dw, seen_nb, x, y, st=None):
         # the absolute hop priced (so a refusal in hopfix.json removes it: own tile types near refused hops)
         if su and sv and m.bits(f"{ut}_X{x + int(dx)}_Y{y + int(dy)}_N0_I{ui}", f"{vt}_X{x}_Y{y}_N0_I{vi}") is not None:
             pips.append((su, sv))
+    if st is not None:
+        # #59 step 4: the certified long-wire hops whose target wire starts here
+        for ut, ui, ux, uy, vt, vi in _LC_BY_V.get((x, y), ()):
+            su, sv = tw(ut, ui, ux, uy), tw(vt, vi, x, y)
+            un, vn = f"{ut}_X{ux}_Y{uy}_N0_I{ui}", f"{vt}_X{x}_Y{y}_N0_I{vi}"
+            if su and sv and not st.status(un, vn).startswith("not"):
+                pips.append((su, sv))
     pips.append(("GCLK", "CLK"))
     return sorted(set(pips))
 

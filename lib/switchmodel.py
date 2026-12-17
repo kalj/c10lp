@@ -331,6 +331,7 @@ class Model:
         self._exact_edge = None                          # and of hops onto / off the bottom edge's C4s
         self._fix = None                                 # cross-check corrections (hopfix.json)
         self._oc = None                                  # #52 over-claim corrections (overclaim_fix.json, goal D)
+        self._lc = None                                  # #59 long-wire codes (longcodes_goald.json, C10LP_GOALD_LONG)
         self._iop = None                                 # long-wire hops by correlation (measured_iopath.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
         self._longwire = None                            # hops onto / off R24 and C16 (longwire.json)
@@ -479,6 +480,15 @@ class Model:
                 # a corner turn across the right clock spine: the turn's cells sit 4 frames further (the X29 -> X30
                 # frame step is 39, not 35): 35 switches' class codes, #52, 2026-12-17
                 b = [(f + 4, p, pl) for f, p, pl in b]
+            if b is None and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_GOALD_LONG") == "1":
+                # #59 step 4 (opt-in): a routed long-wire hop the model has no code for, whose class key the solver
+                # accepted and the far-end check passed: the class code at its position (mapping/longcert.py)
+                if self._lc is None:
+                    self._lc = {k: [tuple(c) for c in e] for k, e in _opt(os.path.join(OUT, "longcodes_goald.json"), {}).items()
+                                if not k.startswith("_")}
+                if f"{u}->{v}" in self._lc:
+                    b = list(self._lc[f"{u}->{v}"])
+                    self._w = "longsolve"
             if b and os.environ.get("C10LP_GOALD") == "1":
                 # #52 over-claims (goal D only; mapping/overclaimfix.py): where the switch model claims the accepted
                 # class code's cells plus more, and direct measurement (r3-161 and its local part) showed the extra

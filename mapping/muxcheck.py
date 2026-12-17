@@ -89,7 +89,9 @@ def main() -> int:
         e["rows outside"], e["frames outside"] = dr, df
         # #60 point 18: also a code sharing no cell with any sibling and > 3 frames outside the block (X30_Y11's shape;
         # the 'short' shape of rd106027 isn't separable statically: 2,907 certified, 340 used in identical designs)
-        if dr > 3 or (e.get("lonely") and df > 3):
+        # (#60 point 21, Kepler: the rows criterion doesn't describe long-wire muxes, whose second cell sits 13 or 24 rows
+        # away by design: on R24 / C16 targets it refused 36 switches proven end to end; exempt, 0 then)
+        if (dr > 3 and not h.split("->")[1].startswith(("R24", "C16"))) or (e.get("lonely") and df > 3):
             gross[h] = {"cells": e["cells"], "block": e["block"], "rows outside": dr, "frames outside": df,
                         "lonely": bool(e.get("lonely"))}
     json.dump({"_rule": "#60: codes with a cell > 3 rows outside their target mux's block, or sharing no cell with any sibling "
