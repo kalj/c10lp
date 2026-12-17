@@ -645,6 +645,8 @@ def solve(jobs: int, minpos: int, keys_file=None):
     if keys_file:
         want = {tuple(json.loads(l)) for l in open(keys_file) if l.strip()}
         ks = [k for k in ks if k in want]
+    if os.environ.get("C10LP_CS_LONG_ONLY") == "1":     # #59: only keys onto / off a long wire
+        ks = [k for k in ks if k[0] in ("R24", "C16") or k[4] in ("R24", "C16")]
     print(f"{len(_IX['ix']['names'])} builds, {len(ks)} class keys", flush=True)
     chunks = [ks[i:i + 200] for i in range(0, len(ks), 200)]
     res, st = {}, collections.Counter()
