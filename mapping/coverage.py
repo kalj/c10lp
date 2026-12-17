@@ -29,6 +29,10 @@ OUT = os.path.join(HERE, "out")
 EXCL = set()
 
 
+OCFIX = set(k for k in (json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "out",
+                                                  "overclaim_fix.json"))) if os.path.exists(os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "out", "overclaim_fix.json")) else {}) if not k.startswith("_"))
+
 def main() -> int:
     os.chdir(HERE)
     import classsolve as CS
@@ -79,7 +83,9 @@ def main() -> int:
             elif st.startswith("solved for its class"):
                 k = CS.key_of(u, v, SG.st.anc, MA)
                 e = acc.get("|".join(map(str, k))) if k else None
-                g = ("solved, two data sources agree" if e and len(e.get("sources", [])) >= 2
+                # a switch whose model code was corrected to its class code (#52, overclaim_fix.json) stays provisional
+                # until it's used end to end (Kepler on #52): one data source plus a per-rule sample
+                g = ("solved, two data sources agree" if e and len(e.get("sources", [])) >= 2 and f"{u}->{v}" not in OCFIX
                      else "solved, one machine (provisional)")
                 c[g] += 1
                 cx[g] += gone
