@@ -458,7 +458,9 @@ class Model:
             absolute = (self._w or "") == "corr" or (self._w or "").startswith("solve")
             for xc in (() if absolute else (12, 29)):
                 if (b and v.startswith(f"R4_X{xc + 1}_") and not f"{u}->{v}" in (self._fix or {})
-                        and (xc == 12 or u.startswith("LE_BUFFER"))):   # X29: drivers only (R4 -> R4 into X30 isn't)
+                        and (xc == 12 or u.startswith(f"LE_BUFFER_X{xc}_"))):
+                    # X29: drivers in X29 only (R4 -> R4 into X30 isn't; an LE of X30 driving its own R4 isn't either:
+                    # 92 such switches' class codes have no shift, #52, 2026-12-17)
                     # an R4 starting in the next column, driven from xc (mul at X18Y6: our X12 + 16 / + 18, Quartus's
                     # + 20 / + 22, 3 hops; X29: all 50 corpus uses of right-going drivers, 2026-12-01)
                     fx = R._col_frame(xc)
@@ -472,6 +474,10 @@ class Model:
                     b2 = [(f + 4, p, pl) if fx + 19 <= f <= fx + 22 else (f, p, pl) for f, p, pl in b]
                     self._w = f"{self._w}+shift" if b2 != b else self._w
                     b = b2
+            if b and self._w == "corner" and u.startswith("C4_X29_") and v.startswith("R4_X30_"):
+                # a corner turn across the right clock spine: the turn's cells sit 4 frames further (the X29 -> X30
+                # frame step is 39, not 35): 35 switches' class codes, #52, 2026-12-17
+                b = [(f + 4, p, pl) for f, p, pl in b]
             if b:
                 # one spelling for every source (issue #13): routegraph.cell_of's, as the decoder and readers use;
                 # a cell with no valid byte stays as it is (asm.finish refuses it)
