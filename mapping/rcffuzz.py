@@ -48,6 +48,19 @@ class Planner:
             bad = {tuple(h.split("->")) for h in json.load(open(os.environ["C10LP_FUZZ_AVOID"])).get("refused", {})}
             self.g = {u: [(v, c) for v, c in vs if (u, v) not in bad] for u, vs in self.g.items()}
             print(f"avoiding {len(bad)} refused hops", flush=True)
+        # C10LP_FUZZ_LONG=FILE (#59, mapping/longseen.py): R24 / C16 hops Quartus has routed, as edges (cost by
+        # certification), so forced paths can go through long wires; without it the graph has none (r3-158)
+        if os.environ.get("C10LP_FUZZ_LONG"):
+            g2 = collections.defaultdict(list, {u: list(vs) for u, vs in self.g.items()})
+            n_ = 0
+            for h in json.load(open(os.environ["C10LP_FUZZ_LONG"])):
+                u, v = h.split("->")
+                if not (SG.S.parse(u) and SG.S.parse(v)) or any(v == x for x, _c in g2.get(u, ())):
+                    continue
+                g2[u].append((v, 0 if not SG.st.status(u, v).startswith("not") else 1))
+                n_ += 1
+            self.g = dict(g2)
+            print(f"long wires: {n_} R24 / C16 hops added", flush=True)
         self.rg = collections.defaultdict(list)
         for u, vs in self.g.items():
             for v, c in vs:

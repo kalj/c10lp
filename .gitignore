@@ -81,6 +81,7 @@ out/*
 !out/line_rows.json
 !out/localfb_oracle.json
 !out/localfb_oracle_blink.json
+!out/longhops_seen.json
 !out/longwire.json
 !out/m9k_addr.json
 !out/m9k_drv.json
@@ -261,6 +262,7 @@ out/*
 !out/tiersample148_assoc.json
 !out/tiersample156_farspan.json
 !out/tiersample_muxgross.json
+!out/tiersample_overclaim_local.json
 !out/tiersample_r3098.json
 !out/validated_switches.json
 !out/validation_manifest.json
