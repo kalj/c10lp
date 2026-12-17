@@ -13,15 +13,35 @@ labs = {(x, y) for (x, y), _f, _l in A.B.labs()} if hasattr(A, 'B') else None
 import basegen as B
 labs = {(x, y) for (x, y), _f, _l in B.labs()}
 from tilenames import absn  # noqa: E402,F401  (one definition, lib/tilenames.py)
-def graph(window):
-    g = collections.defaultdict(list)
-    for (x, y) in sorted(window & labs):
-        import stwalk                                    # the shared walk (issue #23)
+def _graph_part(xys):
+    import stwalk                                        # the shared walk (issue #23)
+    out = []
+    for (x, y) in xys:
         for s, d in stwalk.tile(x, y):
             u, v = absn(s, x, y), absn(d, x, y)
             if u and v:
-                g[u].append((v, 0 if not st.status(u, v).startswith('not') else 1))
+                out.append((u, v, 0 if not st.status(u, v).startswith('not') else 1))
         m.clear_cache()                                  # review P2: the model cached every miss of the walk
+    return out
+def graph(window, jobs=None):
+    """u -> [(v, 0 certified / 1 not)] over the LABs of window.  jobs (default C10LP_PLAN_JOBS, else 1): LAB chunks in
+    a fork pool (#61: the fuzz planner spent ~80 s here on one core; the walk is filled first, in parallel too)."""
+    xys = sorted(window & labs)
+    jobs = int(jobs or os.environ.get('C10LP_PLAN_JOBS', '1'))
+    g = collections.defaultdict(list)
+    if jobs > 1 and len(xys) > jobs:
+        import stwalk, multiprocessing as mp
+        stwalk.fill(xys, True, jobs)
+        n_ = -(-len(xys) // (jobs * 4))                 # contiguous chunks, joined in order: the serial result exactly
+        chunks = [xys[i:i + n_] for i in range(0, len(xys), n_)]
+        with mp.get_context('fork').Pool(jobs) as pool:
+            parts = pool.map(_graph_part, chunks)
+        for part in parts:
+            for u, v, c in part:
+                g[u].append((v, c))
+        return g
+    for u, v, c in _graph_part(xys):
+        g[u].append((v, c))
     return g
 def gap(g, src, dst_lab):
     sx, sy, sl = src

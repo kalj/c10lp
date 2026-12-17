@@ -40,7 +40,8 @@ class Planner:
         import strictgap as SG
         self.SG = SG
         # every LAB of the die (the review's D7: X0-33 / Y0-26 left out X35, X39, X40, Y27, Y28, classes of their own)
-        self.g = SG.graph(set(SG.labs))                   # u -> [(v, 0 accepted / 1 not)]
+        # u -> [(v, 0 accepted / 1 not)]; C10LP_PLAN_JOBS (default 8) LAB chunks in parallel, same result (#61)
+        self.g = SG.graph(set(SG.labs), jobs=int(os.environ.get("C10LP_PLAN_JOBS", "8")))
         # C10LP_FUZZ_AVOID=FILE (mapping/existence.py's output, run without --only): hops Quartus refused in a forced
         # path and never routed are left out of the graph, so routes to edge targets don't fail on the way (r3-136:
         # 786,241 refusals, none at a target, only 3,205 of 13,436 targets reached)
