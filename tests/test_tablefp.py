@@ -18,7 +18,8 @@ import tablefp  # noqa: E402
 READERS = ("flow/certify.py", "flow/sdecode.py", "flow/asm.py", "flow/router.py", "nextpnr/c10lp_arch_gen.py",
            "lib/switchmodel.py", "lib/routegraph.py", "lib/routemap.py", "lib/lutpos.py", "mapping/basegen.py")
 COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_pooled.json", "measured_goald_direct.json",
-           "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json"}            # in the fingerprint when C10LP_GOALD=1
+           "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json",
+           "longcodes_goald.json", "longcodes_goald_keys.json"}   # in the fingerprint when C10LP_GOALD=1 (the last two: and C10LP_GOALD_LONG=1)
 
 
 def main() -> int:

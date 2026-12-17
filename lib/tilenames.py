@@ -11,4 +11,9 @@ def absn(t: str, x: int, y: int):
     if m_ := re.fullmatch(r'NB([WE])(\d+)', t): return f"LE_BUFFER_X{x - 1 if m_[1] == 'W' else x + 1}_Y{y}_N0_I{m_[2]}"
     if m_ := re.fullmatch(r'R4_(\d+)_(-?\d+)', t): return f"R4_X{x - int(m_[2])}_Y{y}_N0_I{m_[1]}"
     if m_ := re.fullmatch(r'C4_(\d+)_(-?\d+)_(-?\d+)', t): return f"C4_X{x - int(m_[2])}_Y{y - int(m_[3])}_N0_I{m_[1]}"
+    # long wires (the database generator's tw(): R24_<i>_<k>, k = tile - start column; C16_<i>_<a>_<r>, a / r = tile -
+    # start column / row).  Missing, the decoder's cache dropped every long-wire pip a strict database offered, and a
+    # design using one was refused by the independent check (rd111010, #59 step 4, 2026-12-17)
+    if m_ := re.fullmatch(r'R24_(\d+)_(-?\d+)', t): return f"R24_X{x - int(m_[2])}_Y{y}_N0_I{m_[1]}"
+    if m_ := re.fullmatch(r'C16_(\d+)_(-?\d+)_(-?\d+)', t): return f"C16_X{x - int(m_[2])}_Y{y - int(m_[3])}_N0_I{m_[1]}"
     return None
