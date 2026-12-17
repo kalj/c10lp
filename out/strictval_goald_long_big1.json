@@ -1,0 +1,169 @@
+{
+"rd111000": {
+"tried": [
+"1,1,8,6",
+"9,1,16,6"
+],
+"certified": false,
+"seconds": 31
+},
+"rd111002": {
+"tried": [
+"1,19,8,24",
+"9,19,16,24"
+],
+"certified": false,
+"seconds": 32
+},
+"rd111005": {
+"tried": [
+"17,13,24,18",
+"25,13,32,18"
+],
+"certified": false,
+"seconds": 101
+},
+"rd111001": {
+"tried": [
+"17,7,24,12",
+"25,7,32,12"
+],
+"certified": false,
+"seconds": 222
+},
+"rd111007": {
+"tried": [
+"9,1,16,6",
+"17,1,24,6"
+],
+"certified": false,
+"seconds": 30
+},
+"rd111003": {
+"tried": [
+"17,25,24,30",
+"25,25,32,30"
+],
+"certified": false,
+"seconds": 876
+},
+"rd111004": {
+"tried": [
+"33,1,40,6",
+"1,7,8,12"
+],
+"certified": false,
+"seconds": 924
+},
+"rd111009": {
+"tried": [
+"9,19,16,24",
+"17,19,24,24"
+],
+"certified": false,
+"seconds": 90
+},
+"rd111006": {
+"tried": [
+"33,19,40,24",
+"1,25,8,30"
+],
+"certified": false,
+"seconds": 921
+},
+"rd111008": {
+"tried": [
+"25,7,32,12",
+"33,7,40,12"
+],
+"certified": false,
+"seconds": 907
+},
+"rd111010": {
+"tried": [
+"25,25,32,30 refused by the independent check",
+"33,25,40,30"
+],
+"refused_after_certificate": [
+{
+"region": "25,25,32,30",
+"why": "STRICT: REFUSED (decode incomplete (unknown cells or ambiguous destinations)); the file is /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_rd111010.rbf.refused, not to be loaded",
+"decode": "decode: 603 switches decoded, 0 ambiguous destinations; cells: {'routing': 1036, 'lut mask': 266, 'unknown (routing area)': 24, 'other': 19, 'cleared (explained)': 63}"
+}
+],
+"certified": false,
+"seconds": 513
+},
+"rd111014": {
+"tried": [
+"17,1,24,6",
+"25,1,32,6"
+],
+"certified": false,
+"seconds": 26
+},
+"rd111012": {
+"tried": [
+"25,13,32,18",
+"33,13,40,18"
+],
+"certified": false,
+"seconds": 919
+},
+"rd111016": {
+"tried": [
+"17,19,24,24",
+"25,19,32,24"
+],
+"certified": false,
+"seconds": 32
+},
+"rd111011": {
+"tried": [
+"1,7,8,12",
+"9,7,16,12"
+],
+"certified": false,
+"seconds": 1200
+},
+"rd111013": {
+"tried": [
+"1,25,8,30",
+"9,25,16,30"
+],
+"certified": false,
+"seconds": 1200
+},
+"rd111019": {
+"tried": [
+"33,13,40,18",
+"1,19,8,24"
+],
+"certified": false,
+"seconds": 7
+},
+"rd111015": {
+"tried": [
+"33,7,40,12",
+"9,13,16,18"
+],
+"certified": false,
+"seconds": 1200
+},
+"rd111017": {
+"tried": [
+"33,25,40,30",
+"1,1,8,6"
+],
+"certified": false,
+"seconds": 920
+},
+"rd111018": {
+"tried": [
+"9,7,16,12",
+"17,7,24,12"
+],
+"certified": false,
+"seconds": 1200
+}
+}
