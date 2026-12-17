@@ -56,3 +56,4 @@ database entry explains ("unknown bits").
 The end-to-end safety net the anchor projects rely on is planned here as R5 (decoder with unknown-bit report,
 decompile and equivalence proof) and R6 (300 strict-certified designs cross-checked by Quartus).
 | 2026-12-17 | **#60 exit criterion (Karl):** (1) a far-end measurement per kind of certified long-wire switch, with every flagged switch held, including the R24 / C16 kinds; (2) 500 die-wide designs with 0 false certificates, counted from 2026-12-17 05:39. **The static mux check becomes a certification rule** (goal D): a code with a cell more than 3 rows outside its target mux's block is refused (out/mux_outliers.json, mapping/muxcheck.py). #60 closes after Kepler's review once both parts pass. |
+| 2026-12-17 | **#59 into Now (Karl):** P1, after #52 (long-wire certification blocks #53's designs of >= 100 registers anywhere). |
