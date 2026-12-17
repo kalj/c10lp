@@ -19,13 +19,17 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 RULES = ("table99", "corner", "corner+shift", "c4sel", "table2")     # measured: model over-claims, class code right
+# under-claims (the model has a strict subset of the class code's cells), measured 2026-12-17 (tiersample --codes, 55
+# switches): every class-code cell set in every build for these rules, so the class code is the code there too
+UNDER = ("c4sel", "r4drv_right", "r4drv_right+shift")
 
 
 def main() -> int:
     os.environ["C10LP_GOALD"] = "1"
     p = os.path.join(OUT, "overclaim_fix.json")
-    if os.path.exists(p):
-        os.remove(p)                                     # the model's own cells, not a previous correction
+    # the model's own cells, not a previous correction: an empty table first (the file is tracked: missing, the model
+    # refuses to run)
+    json.dump({"_rule": "being regenerated"}, open(p, "w"))
     import certify
     import classsolve as CS
     import lutpos as LP
@@ -38,7 +42,8 @@ def main() -> int:
     for h in json.load(open(os.path.join(OUT, "disagree52.json"))):
         u, v = h.split("->")
         b = m.bits(u, v)
-        if not b or m.why.get((u, v)) not in RULES:
+        w = m.why.get((u, v))
+        if not b or w not in RULES + UNDER:
             continue
         k = CS.key_of(u, v, st.anc, MA)
         e = st.csol.get("|".join(map(str, k))) if k else None
@@ -48,11 +53,11 @@ def main() -> int:
         f0, l0 = CS.vanchor(pv[1], pv[2], st.anc)
         rel = {(f - f0, i + LP.PLANE_START[p_] - l0) for f, i, p_ in b}
         code = {tuple(c) for c in e["code"]}
-        if code < rel:
+        if (code < rel and w in RULES) or (rel < code and w in UNDER):
             cells = [G.cell_of(f0 + f, l0 + r) for f, r in sorted(code)]
             if None not in cells:
                 fix[h] = [list(c) for c in cells]
-    json.dump({"_rule": "#52: model over-claims, class code measured right (r3-161); rules " + ", ".join(RULES), **fix},
+    json.dump({"_rule": "#52: class code measured right where the model over-claims (r3-161; rules " + ", ".join(RULES) + ") or under-claims (rules " + ", ".join(UNDER) + ")", **fix},
               open(p, "w"), indent=0, sort_keys=True)
     print(f"{len(fix)} over-claims corrected -> out/overclaim_fix.json")
     return 0
