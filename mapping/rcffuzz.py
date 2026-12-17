@@ -57,6 +57,9 @@ class Planner:
                 u, v = h.split("->")
                 if not (SG.S.parse(u) and SG.S.parse(v)) or any(v == x for x, _c in g2.get(u, ())):
                     continue
+                pv_ = SG.S.parse(v)
+                if pv_[0] == "LOCAL_INTERCONNECT" and (pv_[1], pv_[2]) not in SG.labs:
+                    continue                             # a line outside the LAB grid (row 0) feeds no LE (r3-162)
                 g2[u].append((v, 0 if not SG.st.status(u, v).startswith("not") else 1))
                 n_ += 1
             self.g = dict(g2)
