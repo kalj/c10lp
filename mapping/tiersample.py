@@ -21,6 +21,8 @@ The error rate's 95% upper bound (Clopper-Pearson) over the measured keys is pri
   (--from: sample these keys instead of the one-machine tier: a JSON list, or a wwcheck report's "keys inconclusive only")
   (--cells FILE: #60, {"held": {hop: [[frame, row], ...]}}: each hop at its position, model cells as the code, the far
    cells read chip-wide in every build and control)
+  (--farspan N --hops FILE: #60's far-end measurement: every routing-zone cell of the LABs along each switch's long
+   wire, up to N LABs either way, read in every build and control, minus what the build's own routes explain)
   (--at FILE: a JSON list of switches "u->v": each key measured at that switch's position, one per key; #52)
 Builds go to C10LP_FUZZ (default out/tiersample_builds/): bitstreams, never pushed.
 """
@@ -104,6 +106,48 @@ def main() -> int:
             far[h] = [(c[0], c[1]) for c in cs]
             mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
         prov = sorted(at)
+    farspan = int(a[a.index("--farspan") + 1]) if "--farspan" in a else 0
+    if farspan:
+        # #60: the far-end measurement: for each switch "u->v" of --hops FILE on a long wire, the cells to read are every
+        # routing-zone cell of the LABs along that wire (up to --farspan LABs either way), not a flagged list; in each
+        # build the cells its own routes, LUTs and LE input selects account for are subtracted (below)
+        import re as re_
+        import switchmodel as S_
+        import lutpos as LP_
+        m_ = S_.Model()
+        NODE_ = re_.compile(r"(\w+?)_X(\d+)_Y(\d+)_N\d+_I\d+$")
+        lutset = set()
+        for (x_, y_) in anc:
+            for n_ in range(0, 32, 2):
+                try:
+                    lutset |= {(f_, i_ + LP_.PLANE_START[p_]) for f_, i_, p_ in LP_._predict_phys(x_, y_, n_)}
+                except (ValueError, KeyError):
+                    pass
+        for h in json.load(open(a[a.index("--hops") + 1])):
+            u_, v_ = h.split("->")
+            labs_ = set()
+            for w_ in (u_, v_):
+                mm = NODE_.match(w_)
+                if mm and mm[1] in ("C4", "C16"):
+                    labs_ |= {(int(mm[2]) + dx, int(mm[3]) + dy) for dy in range(-farspan, farspan + 1) for dx in (-1, 0, 1)}
+                elif mm and mm[1] in ("R4", "R24"):
+                    labs_ |= {(int(mm[2]) + dx, int(mm[3]) + dy) for dx in range(-farspan, farspan + 1) for dy in (-1, 0, 1)}
+            cells_ = set()
+            for xy in labs_:
+                if xy in anc:
+                    f0_, l0_ = anc[xy]
+                    cells_ |= {(f_, r_) for f_ in range(f0_ - 22, f0_ + 27) for r_ in range(l0_ - 68, l0_ + 4)}
+            pv_ = CS.parse(v_)
+            a0 = CS.vanchor(pv_[1], pv_[2], anc) if pv_ else None
+            mc = m_.bits(u_, v_) or []
+            if not (cells_ and a0 and mc):
+                continue
+            at[h] = (u_, v_, pv_[1], pv_[2])
+            far[h] = sorted(cells_ - lutset)
+            mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
+        prov = sorted(at)
+        _LIM = {tuple(c) for c in json.load(open(os.path.join(OUT, "limux_cells.json")))}
+        _BITS = {}
     sample = rnd.sample(prov, min(nkeys, len(prov)))
     P = rcffuzz.Planner()
     jobs, keyinfo = [], {}
@@ -197,6 +241,20 @@ def main() -> int:
                     on.add((fr - f0, row - l0))
         if "far cells" in e:
             fs_ = [list(fc) for fc in e["far cells"] if (lambda c_: c_ and (rbf[32 + c_[0] * 255 + c_[1]] >> c_[2]) & 1)(G.cell_of(*fc))]
+            if farspan:
+                # subtract what this build's own routes (every net), LE input selects and LUTs account for
+                import lutpos as LP2
+                expl = set(_LIM)
+                for pth in rj.get("paths", {}).values():
+                    ns = [x[0] for x in pth if isinstance(x, list) and x and isinstance(x[0], str)]
+                    for hh in zip(ns, ns[1:]):
+                        if hh not in _BITS:
+                            try:
+                                _BITS[hh] = {(f_, i_ + LP2.PLANE_START[p_]) for f_, i_, p_ in (m_.bits(*hh) or [])}
+                            except Exception:            # noqa: BLE001
+                                _BITS[hh] = set()
+                        expl |= _BITS[hh]
+                fs_ = [c for c in fs_ if tuple(c) not in expl]
             e["far set (controls)" if v2 else "far set (builds)"].append(fs_)
         if v2:
             e["controls"].append(sorted(on))
@@ -206,6 +264,15 @@ def main() -> int:
 
     with ThreadPoolExecutor(workers) as ex:
         list(ex.map(one, [j for j in jobs]))
+    # far-span background (#60): cells set in at least half of all honoured builds of the run, across switches, are the
+    # fuzz designs' own (set whatever is routed); a switch without control builds would otherwise keep them all
+    bgfar = set()
+    if farspan:
+        cnt_, nb_ = collections.Counter(), 0
+        for e in res.values():
+            for x in e.get("far set (builds)", []):
+                cnt_.update(map(tuple, x)); nb_ += 1
+        bgfar = {c for c, k in cnt_.items() if k >= 0.5 * max(nb_, 1)} if nb_ >= 8 else set()
     verdicts = {}
     for ks, e in res.items():
         obs = [set(map(tuple, o)) for o in e["observations"]]
@@ -224,6 +291,7 @@ def main() -> int:
         if "far cells" in e and len(obs) >= 2:
             fb = [set(map(tuple, x)) for x in e["far set (builds)"]]
             fcs = set().union(*[set(map(tuple, x)) for x in e["far set (controls)"]]) if e["far set (controls)"] else set()
+            fcs |= bgfar
             always = set.intersection(*fb) if fb else set()
             e["far verdict"] = ("far cell set in every honoured build, in no control: the code lacks it" if always - fcs
                                 else "far cells not with the hop (refuted)" if not always
@@ -237,6 +305,10 @@ def main() -> int:
          + verdicts.get("code lacks a far cell", 0))
     k = verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0) + verdicts.get("code lacks a far cell", 0)
     dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json")
+    if farspan:                                          # (the read lists are ~35,000 cells per switch: keep the count)
+        for e in res.values():
+            if isinstance(e.get("far cells"), list):
+                e["far cells"] = len(e["far cells"])
     json.dump(res, open(dst, "w"), indent=1, default=list)
     print(f"{len(sample)} sampled of {len(prov)} {"keys from " + a[a.index("--from") + 1] if "--from" in a else "one-machine keys"}: {verdicts}")
     fv = collections.Counter(e.get("far verdict") for e in res.values() if e.get("far verdict"))
