@@ -178,7 +178,6 @@ def main() -> int:
         prov = sorted(at)
         import limuxcells as LMC
         _LIM = {tuple(c) for c in json.load(open(LMC.ensure()))}
-        _BITS = {}
     sample = rnd.sample(prov, min(nkeys, len(prov)))
     P = rcffuzz.Planner()
     jobs, keyinfo = [], {}
@@ -284,6 +283,16 @@ def main() -> int:
                                 _BITS[hh] = {(f_, i_ + LP2.PLANE_START[p_]) for f_, i_, p_ in (m_.bits(*hh) or [])}
                             except Exception:            # noqa: BLE001
                                 _BITS[hh] = set()
+                            if not _BITS[hh] and "_codes" in _BITS:
+                                # a routed hop the model doesn't price (long wires): its solved class code, if any
+                                # (r3-165: the next hop off a long wire looked like a missing far cell)
+                                tab_, MA_ = _BITS["_codes"]
+                                k_ = CS.key_of(hh[0], hh[1], anc, MA_)
+                                e_ = tab_.get("|".join(map(str, k_))) if k_ else None
+                                pv2 = CS.parse(hh[1])
+                                a2 = CS.vanchor(pv2[1], pv2[2], anc) if (e_ and pv2) else None
+                                if a2:
+                                    _BITS[hh] = {(a2[0] + c_[0], a2[1] + c_[1]) for c_ in e_["code"]}
                         expl |= _BITS[hh]
                 expl |= {tuple(c) for c in code}         # the code under test explains its own cells (--codes)
                 fs_ = [c for c in fs_ if tuple(c) not in expl]
