@@ -309,6 +309,11 @@ def main() -> int:
         for e in res.values():
             if isinstance(e.get("far cells"), list):
                 e["far cells"] = len(e["far cells"])
+            # and the background (~1,000 cells a build) left out of the stored sets: the verdicts above already used it
+            for k_ in ("far set (builds)", "far set (controls)"):
+                if k_ in e:
+                    e[k_] = [[c for c in x if tuple(c) not in bgfar] for x in e[k_]]
+            e["far background cells"] = len(bgfar)
     json.dump(res, open(dst, "w"), indent=1, default=list)
     print(f"{len(sample)} sampled of {len(prov)} {"keys from " + a[a.index("--from") + 1] if "--from" in a else "one-machine keys"}: {verdicts}")
     fv = collections.Counter(e.get("far verdict") for e in res.values() if e.get("far verdict"))
