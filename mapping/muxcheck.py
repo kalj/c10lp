@@ -36,6 +36,13 @@ def main() -> int:
     for hs in CS.load_index()["hops"]:
         for a, b in hs:
             ins[b].add(a)
+    # the long-wire hops Quartus has routed (#60 point 18: without them an R24 / C16 input, rd106027's, was never compared
+    # with its siblings)
+    pl = os.path.join(OUT, "longhops_seen.json")
+    if os.path.exists(pl):
+        for h in json.load(open(pl)):
+            a, b = h.split("->")
+            ins[b].add(a)
     st = None
     if os.environ.get("C10LP_GOALD") and os.path.exists(os.path.join(OUT, "mux_outliers.json")):
         import certify
@@ -63,10 +70,14 @@ def main() -> int:
         r0, r1 = min(c[1] for c in core), max(c[1] for c in core)
         for u, cs in code.items():
             out = [c for c in cs if not (f0 - 1 <= c[0] <= f1 + 1 and r0 - 1 <= c[1] <= r1 + 1)]
-            if len(cs) < size or out:
+            # #60 point 18: all three real far-cell failures share no cell with any sibling input (their siblings share
+            # group cells); recorded for every input, flagged or not
+            others = set().union(*[c for w, c in code.items() if w != u])
+            lonely = size >= 2 and not (cs & others)
+            if len(cs) < size or out or lonely:
                 h = f"{u}->{v}"
                 flagged[h] = {"cells": sorted(cs), "outside block": sorted(out), "siblings' size": size,
-                              "block": [f0, f1, r0, r1], "status": st.status(u, v) if st else None}
+                              "block": [f0, f1, r0, r1], "status": st.status(u, v) if st else None, "lonely": lonely}
     cert = {h for h, e in flagged.items() if e["status"] and not e["status"].startswith("not")}
     # the certification rule (Karl, 2026-12-17): a code with a cell more than 3 rows outside its mux block is refused
     # in goal D (flow/certify.py), whatever its source; the smaller offsets need a better block estimate first
@@ -74,9 +85,15 @@ def main() -> int:
     for h, e in flagged.items():
         f0, f1, r0, r1 = e["block"]
         dr = max([max(r0 - c[1], c[1] - r1, 0) for c in e["outside block"]] or [0])
-        if dr > 3:
-            gross[h] = {"cells": e["cells"], "block": e["block"], "rows outside": dr}
-    json.dump({"_rule": "#60: codes with a cell > 3 rows outside their target mux's block (mapping/muxcheck.py); refused "
+        df = max([max(f0 - c[0], c[0] - f1, 0) for c in e["outside block"]] or [0])
+        e["rows outside"], e["frames outside"] = dr, df
+        # #60 point 18: also a code sharing no cell with any sibling and > 3 frames outside the block (X30_Y11's shape;
+        # the 'short' shape of rd106027 isn't separable statically: 2,907 certified, 340 used in identical designs)
+        if dr > 3 or (e.get("lonely") and df > 3):
+            gross[h] = {"cells": e["cells"], "block": e["block"], "rows outside": dr, "frames outside": df,
+                        "lonely": bool(e.get("lonely"))}
+    json.dump({"_rule": "#60: codes with a cell > 3 rows outside their target mux's block, or sharing no cell with any sibling "
+                        "and > 3 frames outside it (mapping/muxcheck.py); refused "
                         "in goal D by flow/certify.py", "outliers": gross},
               open(os.path.join(OUT, "mux_outliers.json"), "w"), indent=0, sort_keys=True)
     ctl = ["R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20", "LE_BUFFER_X30_Y11_N0_I1->R4_X26_Y11_N0_I20",
