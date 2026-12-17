@@ -285,6 +285,7 @@ def main() -> int:
                             except Exception:            # noqa: BLE001
                                 _BITS[hh] = set()
                         expl |= _BITS[hh]
+                expl |= {tuple(c) for c in code}         # the code under test explains its own cells (--codes)
                 fs_ = [c for c in fs_ if tuple(c) not in expl]
             e["far set (controls)" if v2 else "far set (builds)"].append(fs_)
         if v2:
