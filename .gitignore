@@ -37,6 +37,8 @@ out/*
 !out/dsp_port.json
 !out/dsp_taps.json
 !out/examples_expected.json
+!out/farspan_hops154.json
+!out/farspan_sample.json
 !out/fewpos_keys.json
 !out/fewsample_ctldep.json
 !out/fewsample_flagged142.json
