@@ -115,6 +115,7 @@ def main() -> int:
         import switchmodel as S_
         import lutpos as LP_
         m_ = S_.Model()
+        _BITS = {}
         NODE_ = re_.compile(r"(\w+?)_X(\d+)_Y(\d+)_N\d+_I\d+$")
         lutset = set()
         for (x_, y_) in anc:
@@ -158,11 +159,22 @@ def main() -> int:
                 a0 = CS.vanchor(pu_[1], pu_[2], anc) if pu_ else None
                 ax_, ay_ = (pu_[1], pu_[2]) if pu_ else (None, None)
             mc = m_.bits(u_, v_) or []
-            if not (cells_ and a0 and mc):
+            # --codes FILE (#59): check the solved class code of the switch's key (a classsolve accepted table, codes
+            # relative to v's anchor) instead of the switch model's, e.g. for long-wire keys the model doesn't price
+            ccode = None
+            if "--codes" in a and pv_ and (pv_[1], pv_[2]) == (ax_, ay_):
+                if "_codes" not in _BITS:
+                    import muxanalyse as MA_
+                    _BITS["_codes"] = (json.load(open(a[a.index("--codes") + 1])), MA_)
+                tab_, MA_ = _BITS["_codes"]
+                k_ = CS.key_of(u_, v_, anc, MA_)
+                ccode = (tab_.get("|".join(map(str, k_))) or {}).get("code") if k_ else None
+            if not (cells_ and a0 and (mc or ccode)):
                 continue
             at[h] = (u_, v_, ax_, ay_)
             far[h] = sorted(c for c in cells_ - lutset if _zone_r(*c) == "routing")
-            mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
+            mcode[h] = ([list(c) for c in ccode] if ccode else
+                        [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc])
         prov = sorted(at)
         import limuxcells as LMC
         _LIM = {tuple(c) for c in json.load(open(LMC.ensure()))}
