@@ -38,6 +38,10 @@ CORPUS = os.path.expanduser(os.environ.get("C10LP_CORPUS", "~/.cache/c10lp-corpu
 INDEX = os.environ.get("C10LP_INDEX", os.path.join(OUT, "corpus_index.pkl"))
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
 KINDS = ("LE_BUFFER", "R4", "C4", "LOCAL_INTERCONNECT")
+# #59 (opt-in until the long-wire solve is checked): C10LP_CS_LONG=1 indexes and solves hops onto / off the long wires
+# too; with it, use a separate C10LP_INDEX, and C10LP_FUZZ_EXTRA=DIR[:DIR] adds corpus directories (out/fuzz_long)
+if os.environ.get("C10LP_CS_LONG") == "1":
+    KINDS = KINDS + ("R24", "C16")
 ROW = 1 << 16                                            # cell code = frame * ROW + row
 FR, RR = (-30, 34), (-170, 10)                          # the window around v's anchor (frames, rows)
 
@@ -95,6 +99,7 @@ def _init():
 def index(jobs: int):
     # the Quartus corpus and the fuzz corpus (mapping/rcffuzz.py: builds with routes forced through rare switches)
     dirs = [CORPUS, os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))]
+    dirs += [d for d in os.environ.get("C10LP_FUZZ_EXTRA", "").split(":") if d]
     files = sorted(os.path.join(d, f) for d in dirs if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".route.json"))
     # format 2 (#50): node names stored once ("nodes"), each build's hops an int32 (n, 2) array of node ids and its
     # "into" nodes an int32 array: the parent no longer holds ~80 million unshared string tuples. load_index() returns
