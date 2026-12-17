@@ -37,7 +37,7 @@ def main() -> int:
         for a, b in hs:
             ins[b].add(a)
     st = None
-    if os.environ.get("C10LP_GOALD"):
+    if os.environ.get("C10LP_GOALD") and os.path.exists(os.path.join(OUT, "mux_outliers.json")):
         import certify
         st = certify.Strict(m)
     flagged, nmux = {}, 0
@@ -68,11 +68,23 @@ def main() -> int:
                 flagged[h] = {"cells": sorted(cs), "outside block": sorted(out), "siblings' size": size,
                               "block": [f0, f1, r0, r1], "status": st.status(u, v) if st else None}
     cert = {h for h, e in flagged.items() if e["status"] and not e["status"].startswith("not")}
+    # the certification rule (Karl, 2026-12-17): a code with a cell more than 3 rows outside its mux block is refused
+    # in goal D (flow/certify.py), whatever its source; the smaller offsets need a better block estimate first
+    gross = {}
+    for h, e in flagged.items():
+        f0, f1, r0, r1 = e["block"]
+        dr = max([max(r0 - c[1], c[1] - r1, 0) for c in e["outside block"]] or [0])
+        if dr > 3:
+            gross[h] = {"cells": e["cells"], "block": e["block"], "rows outside": dr}
+    json.dump({"_rule": "#60: codes with a cell > 3 rows outside their target mux's block (mapping/muxcheck.py); refused "
+                        "in goal D by flow/certify.py", "outliers": gross},
+              open(os.path.join(OUT, "mux_outliers.json"), "w"), indent=0, sort_keys=True)
     ctl = ["R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20", "LE_BUFFER_X30_Y11_N0_I1->R4_X26_Y11_N0_I20",
            "R24_X5_Y22_N0_I0->C4_X28_Y23_N0_I9"]
     json.dump({"_controls": {h: h in flagged for h in ctl}, "_muxes": nmux, "_certified flagged": sorted(cert),
                "flagged": flagged}, open(os.path.join(OUT, "muxcheck.json"), "w"), indent=0, sort_keys=True)
-    print(f"{nmux} muxes; flagged {len(flagged)} inputs, {len(cert)} certified; controls {[h in flagged for h in ctl]}")
+    print(f"{nmux} muxes; flagged {len(flagged)} inputs, {len(cert)} certified; gross outliers {len(gross)} "
+          f"-> out/mux_outliers.json; controls {[h in flagged for h in ctl]}")
     return 0
 
 

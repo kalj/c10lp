@@ -236,7 +236,8 @@ class Strict:
 
         def load(f):
             p = os.path.join(HERE, "out", f)
-            if not os.path.exists(p) and f in ("hopfix.json", "measured_class_hold.json", "d1_excluded.json", "assoc_hold.json"):
+            if not os.path.exists(p) and f in ("hopfix.json", "measured_class_hold.json", "d1_excluded.json", "assoc_hold.json") + (
+                    ("mux_outliers.json",) if os.environ.get("C10LP_GOALD") == "1" else ()):
                 # these restrict what counts: missing, they'd fail open (review T4), so refuse to run
                 raise SystemExit(f"out/{f} is missing: strict certification refuses to run without it")
             return json.load(open(p)) if os.path.exists(p) else {}
@@ -279,6 +280,9 @@ class Strict:
         # and whole class keys (a class measured at some rows and applied at others lacked a cell 278 rows away:
         # rd99532, 2026-12-16)
         self.class_held = set((load("assoc_hold.json") or {}).get("held_class_keys", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
+        # #60 static rule (Karl, 2026-12-17): codes with a cell > 3 rows outside their target mux's block (the shape of
+        # all three real far-cell failures), from mapping/muxcheck.py; goal D only
+        self.mux_out = set((load("mux_outliers.json") or {}).get("outliers", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
         # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):
@@ -342,6 +346,8 @@ class Strict:
         t0 = str(tag).split(":")[-1].replace("+shift", "")
         if f"{u}->{v}" in self.assoc_held:
             return "not: held by the chip-wide association check (assoc_hold.json, #60)"
+        if f"{u}->{v}" in self.mux_out:
+            return "not: code outside its mux block (mux_outliers.json, #60)"
         if f"{u}->{v}" in self.absent:
             return "not: Quartus refuses it in forced routes and never routes it (d1_excluded.json, #54)"
         if f"{u}->{v}" in self.refused:
