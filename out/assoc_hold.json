@@ -1,6 +1,324 @@
 {
-"_rule": "#60 (2026-12-16): hops whose code may lack a cell: mapping/assoc.py found a cell set in every corpus build routing the hop and in <= 2 builds without it, anywhere on the chip, not explained by the hop's code, LUT or LE input-select cells, co-routed hops or driving LEs; never used in a Quartus-identical validation design. Held in every mode until measured directly (tiersample --cells). Hops the five board-tested examples use are left out (they are Quartus-identical and board-tested). After r3-148 (2026-12-16): the hops whose far cells were refuted in fresh builds (never with the hop, or also in a control) are released; held are the confirmed ones (the code lacks the cell), those not measured, and those whose code or window reading failed.",
+"_rule": "#60 (2026-12-16): hops whose code may lack a cell: mapping/assoc.py found a cell set in every corpus build routing the hop and in <= 2 builds without it, anywhere on the chip, not explained by the hop's code, LUT or LE input-select cells, co-routed hops or driving LEs; never used in a Quartus-identical validation design. Held in every mode until measured directly (tiersample --cells). Hops the five board-tested examples use are left out (they are Quartus-identical and board-tested). After r3-148 (2026-12-16): the hops whose far cells were refuted in fresh builds (never with the hop, or also in a control) are released; held are the confirmed ones (the code lacks the cell), those not measured, and those whose code or window reading failed. 2026-12-17: R24_X5_Y22_I0 -> C4_X28_Y23_I9 (an input-pin path switch, 'measured here (correlation)') held after the false certificate rd106027: (1560, 1511) is unexplained in 31 corpus builds and this switch is in all 31. 2026-12-17: the 156 certified candidate switches for the 19 unexplained cells of the residue run's clean subset (docs/goal_d/residue_clean_r1.json; #58's two cells excluded) held until attributed (most are innocent: 2-41 candidates per cell).",
 "held": {
+"C16_X0_Y1_N0_I7->R24_X1_Y14_N0_I0": [
+[
+825,
+865
+]
+],
+"C16_X1_Y1_N0_I3->R24_X2_Y4_N0_I0": [
+[
+923,
+386
+],
+[
+1701,
+397
+],
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"C16_X1_Y1_N0_I5->R24_X2_Y8_N0_I0": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+]
+],
+"C16_X2_Y1_N0_I1->R24_X3_Y1_N0_I0": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"C16_X2_Y1_N0_I3->R24_X3_Y5_N0_I0": [
+[
+1092,
+769
+],
+[
+1095,
+769
+],
+[
+923,
+386
+],
+[
+1701,
+397
+],
+[
+1057,
+111
+],
+[
+1060,
+110
+],
+[
+1158,
+406
+]
+],
+"C16_X2_Y1_N0_I6->R4_X3_Y11_N0_I9": [
+[
+282,
+955
+]
+],
+"C16_X2_Y1_N0_I7->R24_X3_Y13_N0_I0": [
+[
+825,
+865
+]
+],
+"C16_X2_Y1_N0_I7->R4_X3_Y11_N0_I10": [
+[
+282,
+955
+]
+],
+"C16_X3_Y1_N0_I0->R4_X4_Y11_N0_I0": [
+[
+282,
+955
+]
+],
+"C16_X3_Y1_N0_I3->R24_X4_Y3_N0_I0": [
+[
+923,
+386
+],
+[
+1701,
+397
+],
+[
+1158,
+406
+]
+],
+"C16_X3_Y1_N0_I5->R24_X4_Y7_N0_I0": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+],
+[
+850,
+670
+]
+],
+"C16_X3_Y1_N0_I7->R24_X4_Y11_N0_I0": [
+[
+1092,
+769
+],
+[
+1095,
+769
+],
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+822,
+864
+],
+[
+823,
+654
+],
+[
+420,
+861
+],
+[
+822,
+1145
+],
+[
+823,
+1144
+],
+[
+825,
+865
+]
+],
+"C16_X3_Y1_N0_I7->R4_X4_Y11_N0_I10": [
+[
+282,
+955
+]
+],
+"C16_X4_Y1_N0_I0->R24_X5_Y10_N0_I0": [
+[
+850,
+670
+]
+],
+"C16_X4_Y1_N0_I2->R24_X5_Y14_N0_I0": [
+[
+825,
+865
+]
+],
+"C16_X4_Y1_N0_I4->R24_X5_Y2_N0_I0": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"C16_X4_Y1_N0_I6->R24_X5_Y6_N0_I0": [
+[
+1092,
+769
+],
+[
+1095,
+769
+],
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+],
+[
+923,
+386
+],
+[
+1701,
+397
+],
+[
+1158,
+406
+]
+],
+"C16_X6_Y0_N0_I0->LOCAL_INTERCONNECT_X6_Y0_N0_I6": [
+[
+282,
+955
+],
+[
+850,
+670
+]
+],
+"C16_X7_Y0_N0_I2->R4_X4_Y1_N0_I31": [
+[
+308,
+860
+],
+[
+310,
+830
+]
+],
+"C4_X10_Y11_N0_I4->LOCAL_INTERCONNECT_X11_Y12_N0_I21": [
+[
+420,
+861
+]
+],
+"C4_X10_Y7_N0_I16->LOCAL_INTERCONNECT_X11_Y10_N0_I35": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+]
+],
+"C4_X10_Y8_N0_I5->LOCAL_INTERCONNECT_X11_Y10_N0_I32": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+]
+],
+"C4_X10_Y9_N0_I7->LOCAL_INTERCONNECT_X11_Y10_N0_I30": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+]
+],
+"C4_X11_Y11_N0_I0->LOCAL_INTERCONNECT_X11_Y12_N0_I9": [
+[
+420,
+861
+]
+],
+"C4_X11_Y11_N0_I7->LOCAL_INTERCONNECT_X11_Y12_N0_I3": [
+[
+420,
+861
+]
+],
 "C4_X11_Y15_N0_I11->LOCAL_INTERCONNECT_X12_Y18_N0_I28": [
 [
 458,
@@ -24,6 +342,90 @@
 9,
 9,
 1
+]
+],
+"C4_X11_Y7_N0_I10->LOCAL_INTERCONNECT_X11_Y10_N0_I12": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+]
+],
+"C4_X13_Y6_N0_I5->LOCAL_INTERCONNECT_X14_Y6_N0_I33": [
+[
+923,
+386
+]
+],
+"C4_X14_Y4_N0_I5->LOCAL_INTERCONNECT_X14_Y6_N0_I6": [
+[
+923,
+386
+]
+],
+"C4_X14_Y5_N0_I12->C4_X14_Y3_N0_I17": [
+[
+822,
+864
+],
+[
+823,
+654
+],
+[
+822,
+1145
+],
+[
+823,
+1144
+],
+[
+825,
+865
+]
+],
+"C4_X14_Y5_N0_I7->LOCAL_INTERCONNECT_X14_Y6_N0_I0": [
+[
+923,
+386
+]
+],
+"C4_X15_Y14_N0_I5->LOCAL_INTERCONNECT_X16_Y15_N0_I20": [
+[
+825,
+865
+]
+],
+"C4_X15_Y15_N0_I10->LOCAL_INTERCONNECT_X16_Y15_N0_I21": [
+[
+825,
+865
+]
+],
+"C4_X15_Y15_N0_I6->LOCAL_INTERCONNECT_X16_Y15_N0_I27": [
+[
+825,
+865
+]
+],
+"C4_X15_Y16_N0_I1->LOCAL_INTERCONNECT_X15_Y16_N0_I1": [
+[
+825,
+865
+]
+],
+"C4_X16_Y12_N0_I5->LOCAL_INTERCONNECT_X16_Y15_N0_I6": [
+[
+825,
+865
 ]
 ],
 "C4_X16_Y20_N0_I23->C4_X16_Y16_N0_I23": [
@@ -108,6 +510,56 @@
 0
 ]
 ],
+"C4_X21_Y2_N0_I5->LOCAL_INTERCONNECT_X21_Y4_N0_I6": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"C4_X21_Y3_N0_I9->LOCAL_INTERCONNECT_X21_Y4_N0_I10": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"C4_X21_Y6_N0_I5->LOCAL_INTERCONNECT_X22_Y8_N0_I21": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
+"C4_X21_Y7_N0_I6->LOCAL_INTERCONNECT_X22_Y8_N0_I32": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
+"C4_X21_Y7_N0_I9->LOCAL_INTERCONNECT_X22_Y8_N0_I35": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
 "C4_X22_Y3_N0_I16->LOCAL_INTERCONNECT_X23_Y4_N0_I20": [
 [
 1092,
@@ -115,6 +567,76 @@
 9,
 9,
 2
+]
+],
+"C4_X22_Y7_N0_I17->LOCAL_INTERCONNECT_X22_Y8_N0_I7": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
+"C4_X23_Y6_N0_I5->LOCAL_INTERCONNECT_X24_Y6_N0_I21": [
+[
+1158,
+406
+]
+],
+"C4_X23_Y7_N0_I1->LOCAL_INTERCONNECT_X24_Y9_N0_I16": [
+[
+1158,
+406
+]
+],
+"C4_X23_Y7_N0_I10->LOCAL_INTERCONNECT_X24_Y9_N0_I37": [
+[
+1158,
+406
+]
+],
+"C4_X23_Y7_N0_I11->LOCAL_INTERCONNECT_X24_Y9_N0_I28": [
+[
+1158,
+406
+]
+],
+"C4_X23_Y7_N0_I3->LOCAL_INTERCONNECT_X24_Y9_N0_I18": [
+[
+1158,
+406
+]
+],
+"C4_X23_Y7_N0_I8->LOCAL_INTERCONNECT_X24_Y9_N0_I24": [
+[
+1158,
+406
+]
+],
+"C4_X24_Y4_N0_I5->LOCAL_INTERCONNECT_X24_Y6_N0_I6": [
+[
+1158,
+406
+]
+],
+"C4_X24_Y7_N0_I1->LOCAL_INTERCONNECT_X24_Y9_N0_I1": [
+[
+1158,
+406
+]
+],
+"C4_X24_Y7_N0_I6->LOCAL_INTERCONNECT_X24_Y9_N0_I8": [
+[
+1158,
+406
+]
+],
+"C4_X24_Y7_N0_I8->LOCAL_INTERCONNECT_X24_Y9_N0_I11": [
+[
+1158,
+406
 ]
 ],
 "C4_X26_Y11_N0_I23->C4_X26_Y8_N0_I23": [
@@ -169,6 +691,42 @@
 0
 ]
 ],
+"C4_X34_Y2_N0_I13->LOCAL_INTERCONNECT_X35_Y5_N0_I28": [
+[
+1701,
+397
+]
+],
+"C4_X34_Y2_N0_I15->LOCAL_INTERCONNECT_X35_Y5_N0_I24": [
+[
+1701,
+397
+]
+],
+"C4_X34_Y2_N0_I19->LOCAL_INTERCONNECT_X35_Y5_N0_I18": [
+[
+1701,
+397
+]
+],
+"C4_X34_Y2_N0_I20->LOCAL_INTERCONNECT_X35_Y5_N0_I30": [
+[
+1701,
+397
+]
+],
+"C4_X34_Y4_N0_I7->LOCAL_INTERCONNECT_X35_Y6_N0_I23": [
+[
+1701,
+397
+]
+],
+"C4_X34_Y5_N0_I7->LOCAL_INTERCONNECT_X35_Y6_N0_I30": [
+[
+1701,
+397
+]
+],
 "C4_X35_Y21_N0_I22->LOCAL_INTERCONNECT_X36_Y22_N0_I28": [
 [
 1800,
@@ -183,6 +741,36 @@
 10,
 10,
 2
+]
+],
+"C4_X35_Y2_N0_I14->LOCAL_INTERCONNECT_X35_Y5_N0_I9": [
+[
+1701,
+397
+]
+],
+"C4_X35_Y2_N0_I16->LOCAL_INTERCONNECT_X35_Y5_N0_I11": [
+[
+1701,
+397
+]
+],
+"C4_X35_Y2_N0_I18->LOCAL_INTERCONNECT_X35_Y5_N0_I2": [
+[
+1701,
+397
+]
+],
+"C4_X35_Y2_N0_I22->LOCAL_INTERCONNECT_X35_Y5_N0_I13": [
+[
+1701,
+397
+]
+],
+"C4_X35_Y6_N0_I5->LOCAL_INTERCONNECT_X35_Y6_N0_I6": [
+[
+1701,
+397
 ]
 ],
 "C4_X39_Y19_N0_I10->LOCAL_INTERCONNECT_X39_Y22_N0_I13": [
@@ -251,6 +839,52 @@
 1
 ]
 ],
+"C4_X5_Y0_N0_I9->LOCAL_INTERCONNECT_X6_Y0_N0_I21": [
+[
+1701,
+397
+],
+[
+1158,
+406
+]
+],
+"C4_X6_Y0_N0_I22->LOCAL_INTERCONNECT_X6_Y0_N0_I5": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"C4_X6_Y0_N0_I22->LOCAL_INTERCONNECT_X6_Y0_N0_I9": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
+"C4_X6_Y0_N0_I34->LOCAL_INTERCONNECT_X6_Y0_N0_I9": [
+[
+420,
+861
+]
+],
+"C4_X6_Y0_N0_I41->LOCAL_INTERCONNECT_X6_Y0_N0_I6": [
+[
+308,
+860
+],
+[
+310,
+830
+]
+],
 "C4_X6_Y0_N0_I47->LOCAL_INTERCONNECT_X6_Y0_N0_I10": [
 [
 280,
@@ -265,6 +899,12 @@
 8,
 8,
 1
+]
+],
+"C4_X6_Y10_N0_I20->C16_X6_Y0_N0_I0": [
+[
+282,
+955
 ]
 ],
 "C4_X6_Y11_N0_I17->C4_X6_Y7_N0_I17": [
@@ -336,6 +976,16 @@
 0
 ]
 ],
+"C4_X6_Y4_N0_I17->C4_X6_Y0_N0_I22": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
 "C4_X6_Y7_N0_I23->C4_X6_Y3_N0_I23": [
 [
 280,
@@ -359,6 +1009,30 @@
 1
 ]
 ],
+"C4_X6_Y8_N0_I20->C4_X6_Y4_N0_I20": [
+[
+420,
+861
+]
+],
+"C4_X7_Y12_N0_I11->LOCAL_INTERCONNECT_X8_Y14_N0_I28": [
+[
+282,
+955
+]
+],
+"C4_X7_Y12_N0_I3->LOCAL_INTERCONNECT_X8_Y14_N0_I18": [
+[
+282,
+955
+]
+],
+"C4_X7_Y12_N0_I9->LOCAL_INTERCONNECT_X8_Y14_N0_I26": [
+[
+282,
+955
+]
+],
 "LE_BUFFER_X10_Y13_N0_I30->R4_X6_Y13_N0_I28": [
 [
 281,
@@ -366,6 +1040,18 @@
 82,
 82,
 0
+]
+],
+"LE_BUFFER_X11_Y10_N0_I17->C4_X11_Y11_N0_I7": [
+[
+420,
+861
+]
+],
+"LE_BUFFER_X11_Y12_N0_I30->R4_X7_Y12_N0_I28": [
+[
+420,
+861
 ]
 ],
 "LE_BUFFER_X11_Y13_N0_I30->R4_X7_Y13_N0_I31": [
@@ -473,6 +1159,18 @@
 133,
 133,
 2
+]
+],
+"LE_BUFFER_X15_Y16_N0_I1->C4_X14_Y12_N0_I12": [
+[
+825,
+865
+]
+],
+"LE_BUFFER_X16_Y15_N0_I5->C4_X15_Y16_N0_I1": [
+[
+825,
+865
 ]
 ],
 "LE_BUFFER_X16_Y18_N0_I31->R4_X13_Y17_N0_I17": [
@@ -583,6 +1281,12 @@
 0
 ]
 ],
+"LE_BUFFER_X19_Y10_N0_I30->R4_X15_Y10_N0_I29": [
+[
+850,
+670
+]
+],
 "LE_BUFFER_X19_Y14_N0_I31->R4_X16_Y14_N0_I31": [
 [
 887,
@@ -599,6 +1303,26 @@
 9,
 9,
 2
+]
+],
+"LE_BUFFER_X19_Y4_N0_I24->LOCAL_INTERCONNECT_X19_Y4_N0_I36": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"LE_BUFFER_X19_Y4_N0_I30->R4_X15_Y4_N0_I28": [
+[
+1057,
+111
+],
+[
+1060,
+110
 ]
 ],
 "LE_BUFFER_X19_Y6_N0_I30->R4_X15_Y6_N0_I29": [
@@ -624,6 +1348,16 @@
 8,
 8,
 0
+]
+],
+"LE_BUFFER_X19_Y8_N0_I30->R4_X15_Y8_N0_I28": [
+[
+1092,
+769
+],
+[
+1095,
+769
 ]
 ],
 "LE_BUFFER_X19_Y9_N0_I30->C4_X18_Y5_N0_I22": [
@@ -683,6 +1417,86 @@
 30,
 30,
 0
+]
+],
+"LE_BUFFER_X21_Y4_N0_I12->R4_X18_Y4_N0_I23": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"LE_BUFFER_X21_Y4_N0_I14->R4_X18_Y4_N0_I22": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"LE_BUFFER_X21_Y4_N0_I17->R4_X18_Y4_N0_I24": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"LE_BUFFER_X21_Y4_N0_I23->R4_X18_Y4_N0_I33": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"LE_BUFFER_X21_Y4_N0_I29->R4_X18_Y4_N0_I31": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"LE_BUFFER_X21_Y4_N0_I30->R4_X17_Y4_N0_I29": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"LE_BUFFER_X21_Y4_N0_I6->R4_X18_Y4_N0_I18": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"LE_BUFFER_X21_Y4_N0_I8->R4_X18_Y4_N0_I20": [
+[
+1057,
+111
+],
+[
+1060,
+110
 ]
 ],
 "LE_BUFFER_X22_Y10_N0_I31->C4_X22_Y6_N0_I23": [
@@ -763,6 +1577,60 @@
 16,
 16,
 1
+]
+],
+"LE_BUFFER_X24_Y6_N0_I1->C4_X23_Y7_N0_I1": [
+[
+1158,
+406
+]
+],
+"LE_BUFFER_X24_Y6_N0_I17->C4_X24_Y7_N0_I6": [
+[
+1158,
+406
+]
+],
+"LE_BUFFER_X24_Y6_N0_I21->C4_X24_Y7_N0_I8": [
+[
+1158,
+406
+]
+],
+"LE_BUFFER_X24_Y6_N0_I22->C4_X23_Y7_N0_I8": [
+[
+1158,
+406
+]
+],
+"LE_BUFFER_X24_Y6_N0_I28->C4_X23_Y7_N0_I10": [
+[
+1158,
+406
+]
+],
+"LE_BUFFER_X24_Y6_N0_I4->C4_X24_Y7_N0_I1": [
+[
+1158,
+406
+]
+],
+"LE_BUFFER_X24_Y6_N0_I7->C4_X23_Y7_N0_I3": [
+[
+1158,
+406
+]
+],
+"LE_BUFFER_X24_Y9_N0_I3->LOCAL_INTERCONNECT_X24_Y9_N0_I15": [
+[
+1158,
+406
+]
+],
+"LE_BUFFER_X24_Y9_N0_I31->R4_X21_Y8_N0_I20": [
+[
+1158,
+406
 ]
 ],
 "LE_BUFFER_X26_Y15_N0_I31->C4_X26_Y11_N0_I23": [
@@ -1082,6 +1950,30 @@
 1
 ]
 ],
+"LE_BUFFER_X35_Y5_N0_I31->R4_X32_Y4_N0_I17": [
+[
+1701,
+397
+]
+],
+"LE_BUFFER_X35_Y6_N0_I22->C4_X34_Y2_N0_I19": [
+[
+1701,
+397
+]
+],
+"LE_BUFFER_X35_Y6_N0_I24->C4_X34_Y2_N0_I20": [
+[
+1701,
+397
+]
+],
+"LE_BUFFER_X35_Y6_N0_I9->C4_X34_Y2_N0_I15": [
+[
+1701,
+397
+]
+],
 "LE_BUFFER_X35_Y8_N0_I30->R4_X31_Y8_N0_I28": [
 [
 1155,
@@ -1293,6 +2185,12 @@
 0
 ]
 ],
+"LE_BUFFER_X8_Y14_N0_I31->R4_X5_Y14_N0_I28": [
+[
+282,
+955
+]
+],
 "LE_BUFFER_X8_Y26_N0_I31->R4_X5_Y25_N0_I17": [
 [
 280,
@@ -1321,6 +2219,235 @@
 26,
 26,
 1
+]
+],
+"R24_X0_Y10_N0_I20->C16_X6_Y0_N0_I0": [
+[
+850,
+670
+]
+],
+"R24_X0_Y3_N0_I20->C4_X5_Y0_N0_I10": [
+[
+822,
+864
+],
+[
+823,
+654
+],
+[
+822,
+1145
+],
+[
+823,
+1144
+],
+[
+825,
+865
+]
+],
+"R24_X0_Y4_N0_I20->C4_X5_Y0_N0_I9": [
+[
+1701,
+397
+]
+],
+"R24_X1_Y14_N0_I0->C4_X15_Y15_N0_I6": [
+[
+825,
+865
+]
+],
+"R24_X1_Y6_N0_I0->C4_X21_Y7_N0_I6": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
+"R24_X26_Y3_N0_I0->C4_X34_Y4_N0_I7": [
+[
+1701,
+397
+]
+],
+"R24_X26_Y4_N0_I0->C4_X34_Y5_N0_I7": [
+[
+1701,
+397
+]
+],
+"R24_X27_Y5_N0_I0->C4_X35_Y6_N0_I5": [
+[
+1701,
+397
+]
+],
+"R24_X2_Y4_N0_I0->C4_X14_Y5_N0_I7": [
+[
+923,
+386
+]
+],
+"R24_X2_Y4_N0_I0->R4_X20_Y4_N0_I33": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R24_X2_Y8_N0_I0->C4_X10_Y9_N0_I7": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+]
+],
+"R24_X3_Y13_N0_I0->C4_X15_Y14_N0_I5": [
+[
+825,
+865
+]
+],
+"R24_X3_Y1_N0_I0->C4_X21_Y2_N0_I5": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R24_X3_Y5_N0_I0->C4_X13_Y6_N0_I5": [
+[
+923,
+386
+]
+],
+"R24_X3_Y5_N0_I0->C4_X21_Y1_N0_I53": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R24_X3_Y5_N0_I0->C4_X21_Y6_N0_I5": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
+"R24_X3_Y5_N0_I0->C4_X23_Y6_N0_I5": [
+[
+1158,
+406
+]
+],
+"R24_X3_Y5_N0_I0->R24_X27_Y5_N0_I0": [
+[
+1701,
+397
+]
+],
+"R24_X4_Y11_N0_I0->C4_X16_Y12_N0_I5": [
+[
+825,
+865
+]
+],
+"R24_X4_Y3_N0_I0->C4_X14_Y4_N0_I5": [
+[
+923,
+386
+]
+],
+"R24_X4_Y3_N0_I0->C4_X24_Y4_N0_I5": [
+[
+1158,
+406
+]
+],
+"R24_X4_Y7_N0_I0->C4_X10_Y8_N0_I5": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+]
+],
+"R24_X5_Y14_N0_I0->C4_X15_Y15_N0_I10": [
+[
+825,
+865
+]
+],
+"R24_X5_Y22_N0_I0->C4_X28_Y23_N0_I9": [
+[
+1560,
+1511,
+31,
+31,
+0
+]
+],
+"R24_X5_Y6_N0_I0->C4_X11_Y7_N0_I10": [
+[
+420,
+772
+],
+[
+423,
+773
+],
+[
+420,
+861
+]
+],
+"R24_X5_Y6_N0_I0->C4_X21_Y7_N0_I9": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
+"R24_X5_Y6_N0_I0->R4_X29_Y6_N0_I11": [
+[
+1701,
+397
 ]
 ],
 "R4_X10_Y13_N0_I22->LOCAL_INTERCONNECT_X12_Y13_N0_I32": [
@@ -1407,6 +2534,16 @@
 1
 ]
 ],
+"R4_X11_Y4_N0_I26->R4_X7_Y4_N0_I24": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
 "R4_X11_Y4_N0_I28->LOCAL_INTERCONNECT_X11_Y4_N0_I25": [
 [
 817,
@@ -1414,6 +2551,16 @@
 11,
 11,
 0
+]
+],
+"R4_X11_Y8_N0_I26->R4_X7_Y8_N0_I24": [
+[
+1092,
+769
+],
+[
+1095,
+769
 ]
 ],
 "R4_X12_Y17_N0_I12->LOCAL_INTERCONNECT_X15_Y17_N0_I36": [
@@ -1466,6 +2613,12 @@
 9,
 9,
 0
+]
+],
+"R4_X14_Y6_N0_I29->LOCAL_INTERCONNECT_X14_Y6_N0_I37": [
+[
+923,
+386
 ]
 ],
 "R4_X15_Y14_N0_I33->C4_X14_Y10_N0_I20": [
@@ -1713,6 +2866,16 @@
 1
 ]
 ],
+"R4_X15_Y4_N0_I28->R4_X11_Y4_N0_I26": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
 "R4_X15_Y8_N0_I27->R4_X11_Y8_N0_I33": [
 [
 946,
@@ -1720,6 +2883,16 @@
 8,
 8,
 2
+]
+],
+"R4_X15_Y8_N0_I28->R4_X11_Y8_N0_I26": [
+[
+1092,
+769
+],
+[
+1095,
+769
 ]
 ],
 "R4_X16_Y14_N0_I31->C4_X18_Y10_N0_I22": [
@@ -1800,6 +2973,16 @@
 0
 ]
 ],
+"R4_X17_Y4_N0_I29->LOCAL_INTERCONNECT_X19_Y4_N0_I26": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
 "R4_X18_Y24_N0_I31->R4_X14_Y24_N0_I29": [
 [
 1051,
@@ -1807,6 +2990,76 @@
 8,
 8,
 0
+]
+],
+"R4_X18_Y4_N0_I18->LOCAL_INTERCONNECT_X19_Y4_N0_I16": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R4_X18_Y4_N0_I20->LOCAL_INTERCONNECT_X19_Y4_N0_I31": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R4_X18_Y4_N0_I22->LOCAL_INTERCONNECT_X19_Y4_N0_I19": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R4_X18_Y4_N0_I23->LOCAL_INTERCONNECT_X19_Y4_N0_I20": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R4_X18_Y4_N0_I24->LOCAL_INTERCONNECT_X19_Y4_N0_I33": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R4_X18_Y4_N0_I31->LOCAL_INTERCONNECT_X19_Y4_N0_I28": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R4_X18_Y4_N0_I33->LOCAL_INTERCONNECT_X19_Y4_N0_I25": [
+[
+1057,
+111
+],
+[
+1060,
+110
 ]
 ],
 "R4_X19_Y19_N0_I15->LOCAL_INTERCONNECT_X22_Y19_N0_I37": [
@@ -1888,6 +3141,34 @@
 1
 ]
 ],
+"R4_X20_Y4_N0_I33->LOCAL_INTERCONNECT_X21_Y4_N0_I36": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R4_X21_Y4_N0_I20->R4_X17_Y4_N0_I22": [
+[
+1701,
+397
+]
+],
+"R4_X21_Y6_N0_I25->LOCAL_INTERCONNECT_X24_Y6_N0_I34": [
+[
+1158,
+406
+]
+],
+"R4_X21_Y8_N0_I20->R4_X17_Y8_N0_I22": [
+[
+1158,
+406
+]
+],
 "R4_X22_Y12_N0_I19->R4_X18_Y12_N0_I21": [
 [
 1450,
@@ -1936,6 +3217,12 @@
 12,
 12,
 0
+]
+],
+"R4_X22_Y6_N0_I13->LOCAL_INTERCONNECT_X24_Y6_N0_I37": [
+[
+1158,
+406
 ]
 ],
 "R4_X22_Y6_N0_I19->R4_X19_Y6_N0_I19": [
@@ -2096,6 +3383,12 @@
 10,
 10,
 0
+]
+],
+"R4_X28_Y4_N0_I17->R4_X24_Y4_N0_I17": [
+[
+1701,
+397
 ]
 ],
 "R4_X28_Y9_N0_I1->LOCAL_INTERCONNECT_X31_Y9_N0_I1": [
@@ -2313,6 +3606,18 @@
 2
 ]
 ],
+"R4_X32_Y4_N0_I17->R4_X28_Y4_N0_I17": [
+[
+1701,
+397
+]
+],
+"R4_X33_Y6_N0_I14->LOCAL_INTERCONNECT_X35_Y6_N0_I37": [
+[
+1701,
+397
+]
+],
 "R4_X35_Y7_N0_I15->LOCAL_INTERCONNECT_X38_Y7_N0_I37": [
 [
 1761,
@@ -2365,6 +3670,12 @@
 0
 ]
 ],
+"R4_X3_Y11_N0_I9->LOCAL_INTERCONNECT_X7_Y11_N0_I22": [
+[
+282,
+955
+]
+],
 "R4_X3_Y3_N0_I11->R4_X7_Y3_N0_I9": [
 [
 312,
@@ -2395,6 +3706,18 @@
 151,
 151,
 2
+]
+],
+"R4_X4_Y11_N0_I0->LOCAL_INTERCONNECT_X7_Y11_N0_I30": [
+[
+282,
+955
+]
+],
+"R4_X4_Y11_N0_I10->LOCAL_INTERCONNECT_X7_Y11_N0_I35": [
+[
+282,
+955
 ]
 ],
 "R4_X4_Y21_N0_I12->LOCAL_INTERCONNECT_X7_Y21_N0_I11": [
@@ -2479,6 +3802,32 @@
 0
 ]
 ],
+"R4_X7_Y12_N0_I28->C4_X6_Y8_N0_I20": [
+[
+420,
+861
+]
+],
+"R4_X7_Y4_N0_I24->C4_X6_Y0_N0_I22": [
+[
+1057,
+111
+],
+[
+1060,
+110
+]
+],
+"R4_X7_Y8_N0_I24->C4_X6_Y4_N0_I17": [
+[
+1092,
+769
+],
+[
+1095,
+769
+]
+],
 "R4_X8_Y22_N0_I15->LOCAL_INTERCONNECT_X11_Y22_N0_I29": [
 [
 313,
@@ -2520,6 +3869,6 @@
 ]
 },
 "held_class_keys": {
-"C4|9|0|-3|12|x4y2": "rd99532 (whole-die spine batch, 2026-12-16): false certificate; C4_X28_Y23_I9 -> LI_X28_Y26_I12 lacks (1560, 1511), 6 frames / 278 rows from its class code; the class was measured at rows 10, 14, 18 only"
+"C4|9|0|-3|12|x4y2": "rd99532 (whole-die spine batch, 2026-12-16): false certificate; C4_X28_Y23_I9 -> LI_X28_Y26_I12 lacks (1560, 1511), 6 frames / 278 rows from its class code; the class was measured at rows 10, 14, 18 only (2026-12-17: rd106027 shows the same missing cell with the input-path switch R24_X5_Y22_I0 -> C4_X28_Y23_I9, present in all 31 corpus builds where the cell is unexplained: likely that switch's, not this key's; the key stays held until checked)"
 }
 }
