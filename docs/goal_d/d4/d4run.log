@@ -1,0 +1,47 @@
+== blink (33,22,36,24, af5b6c59b16ac424): blinktest.py --fresh
+ypnr_blink.rbf: 478 core cells differ from Quartus's build of the same netlist, gate PASS; predicted D5 2.8610 Hz
+  control: D5 low, ok
+  D5: 2.8645 Hz from 57 edges (poll rate 998/s); predicted 2.8610 -> PASS
+  control: D5 low, ok
+Log: /home/kalle/dev/fpga/vidor4000/c10lp/out/blinktest_20261218_174132.json
+== cnt_en (28,16,31,18, 38dc295b72c2a47a): cntentest.py
+ypnr_cnt_en.rbf: 445 core cells differ from Quartus's build of the same netlist, gate PASS
+  control: D5 low, ok
+  running: 2.8642 Hz (57 edges); stopped: 0 edges; running again: 29 edges; held low: True; predicted 2.8610 Hz / 0 edges -> PASS
+  control: D5 low, ok
+Log: /home/kalle/dev/fpga/vidor4000/c10lp/out/cnt_entest_20261218_174253.json
+== cnt_clr (24,12,27,14, ffc56dc8a9827ba9): cntentest.py --clr
+ypnr_cnt_clr.rbf: 549 core cells differ from Quartus's build of the same netlist, gate PASS
+  control: D5 low, ok
+  running: 2.8642 Hz (57 edges); stopped: 0 edges; running again: 28 edges; held low: True; predicted 2.8610 Hz / 0 edges -> PASS
+  control: D5 low, ok
+Log: /home/kalle/dev/fpga/vidor4000/c10lp/out/cnt_clrtest_20261218_174355.json
+== pins (17,8,20,10, 95aff392c0ab8beb): pinstest.py
+ypnr_pins.rbf: 96 core cells differ from Quartus's build of the same netlist, gate PASS
+  control: D5 low, ok
+  A..D 1111: D5 [1, 1, 1] want 1
+  A..D 0111: D5 [1, 1, 1] want 1
+  A..D 0011: D5 [1, 1, 1] want 1
+  A..D 1011: D5 [1, 1, 1] want 1
+  A..D 1001: D5 [1, 1, 1] want 1
+  A..D 0001: D5 [0, 0, 0] want 0
+  A..D 0101: D5 [1, 1, 1] want 1
+  A..D 1101: D5 [0, 0, 0] want 0
+  A..D 1100: D5 [0, 0, 0] want 0
+  A..D 0100: D5 [1, 1, 1] want 1
+  A..D 0000: D5 [0, 0, 0] want 0
+  A..D 1000: D5 [1, 1, 1] want 1
+  A..D 1010: D5 [1, 1, 1] want 1
+  A..D 0010: D5 [0, 0, 0] want 0
+  A..D 0110: D5 [1, 1, 1] want 1
+  A..D 1110: D5 [0, 0, 0] want 0
+  truth table: 16/16 combinations right -> PASS
+  control: D5 low, ok
+Log: /home/kalle/dev/fpga/vidor4000/c10lp/out/pinstest_20261218_174430.json
+== cnt_sclr (17,24,20,26, ad70af875c9f94ef): cntentest.py --sclr
+ypnr_cnt_sclr.rbf: 472 core cells differ from Quartus's build of the same netlist, gate PASS
+  control: D5 low, ok
+  running: 2.8643 Hz (57 edges); stopped: 0 edges; running again: 28 edges; held low: True; predicted 2.8610 Hz / 0 edges -> PASS
+  control: D5 low, ok
+Log: /home/kalle/dev/fpga/vidor4000/c10lp/out/cnt_sclrtest_20261218_174545.json
+D4: all five passed
