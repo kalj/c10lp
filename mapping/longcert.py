@@ -94,6 +94,32 @@ def main() -> int:
             continue
         codes[h] = [list(c) for c in cells]
         pos[ks].append([pv[1], pv[2]])
+    # Kepler on #59 (2026-12-18, blocking for the default): a one-cell code is rd106027's shape. Left out unless its
+    # siblings into the same target show it consistent (mapping: out/longcodes_onecell_suspect.json = siblings share a
+    # group cell it lacks; no two-cell siblings known = can't tell), or it has been used in a Quartus-identical design.
+    # Also left out: positions certify refuses anyway (mux_outliers.json, assoc_hold.json), so the count is certifiable.
+    import glob as glob_
+    used = set()
+    for f in glob_.glob(os.path.join(OUT, "strictval*.json")):
+        for r in json.load(open(f)).values():
+            if isinstance(r, dict) and r.get("certified") and r.get("identical"):
+                used |= set(r.get("switches") or {})
+    sus = set(json.load(open(os.path.join(OUT, "longcodes_onecell_suspect.json")))) if os.path.exists(
+        os.path.join(OUT, "longcodes_onecell_suspect.json")) else set()
+    unk = set(json.load(open(os.path.join(OUT, "longcodes_onecell_unknown.json")))) if os.path.exists(
+        os.path.join(OUT, "longcodes_onecell_unknown.json")) else set()
+    refused = set(json.load(open(os.path.join(OUT, "mux_outliers.json")))["outliers"]) | set(
+        json.load(open(os.path.join(OUT, "assoc_hold.json")))["held"])
+    drop = {h for h, c in codes.items() if (len(c) == 1 and (h in sus or h in unk) and h not in used) or h in refused}
+    for h in drop:
+        u_, v_ = h.split("->")
+        pv_ = CS.parse(v_)
+        ks_ = "|".join(map(str, CS.key_of(u_, v_, anc, MA)))
+        del codes[h]
+        if [pv_[1], pv_[2]] in pos.get(ks_, []):
+            pos[ks_].remove([pv_[1], pv_[2]])
+    pos = {k: ps for k, ps in pos.items() if ps}
+    print(f"left out: {len(drop)} positions (one-cell suspect / unknown and not used end to end; refused anyway)")
     keys = {k: dict(acc[k], die_positions_routed=sorted(map(list, {tuple(p) for p in ps}))) for k, ps in pos.items()}
     json.dump({"_rule": "#59 step 4: routed long-wire hops with an accepted, far-end-checked class key; class code at "
                         "the hop's position (C10LP_GOALD_LONG=1)", **codes},
