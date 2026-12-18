@@ -127,6 +127,24 @@ def plan(n, seed, few=None, lecfg=None, targets=None):
                 if any(ok(st, v, f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{j}") for j in range(48)):
                     dst = (x, y)
                     break
+            if dst is None and targets:
+                # (#55: an R4 / C4 target often feeds no line directly: a LAB reached through one more certified hop;
+                # the router is steered onto the target by prefer.json, so the destination only has to be reachable)
+                import stwalk
+                cand = set()
+                for (x, y) in sorted(labs, key=lambda p: abs(p[0] - xv) + abs(p[1] - yv))[:9]:
+                    for s_, d_ in stwalk.tile(x, y, strict=True):
+                        a_, b_ = SG.absn(s_, x, y), SG.absn(d_, x, y)
+                        if a_ == v and b_:
+                            cand.add(b_)
+                for w in sorted(cand):
+                    pw = parse(w)
+                    for (x, y) in sorted(labs, key=lambda p: abs(p[0] - pw[1]) + abs(p[1] - pw[2]))[:4]:
+                        if any(ok(st, w, f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{j}") for j in range(48)):
+                            dst = (x, y)
+                            break
+                    if dst:
+                        break
         if not (src and dst):
             continue
         dn = 0 if (dst[0], dst[1], 0) != src else 2
