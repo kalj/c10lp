@@ -156,6 +156,9 @@ out/*
 !out/r4g_probe_targets3.json
 !out/r4r4_guarded.json
 !out/r4r4_model.json
+!out/refused_differ.json
+!out/refused_differ_rules.json
+!out/refused_differ_targets.json
 !out/regionscore.json
 !out/regionscore_goald.json
 !out/regress.json
