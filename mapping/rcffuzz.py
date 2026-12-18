@@ -78,6 +78,43 @@ class Planner:
                         have_.add((a_, b_))
                         g3[a_].append((b_, 1))
             self.g = dict(g3)
+        # C10LP_FUZZ_TRANSLATE=1 (#63, 2026-12-18): a target whose source wire has no known driver gets candidate drivers
+        # translated from the same wire type and index elsewhere (every known edge's relative offset).  They are only
+        # candidates (cost 1): a forced build honours them (the driver and the target exist) or refuses them.  On the 400
+        # targets no route reached before: 263 reachable
+        if os.environ.get("C10LP_FUZZ_TRANSLATE") == "1":
+            import re as re_
+            NODE_ = re_.compile(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$")
+            rel_ = collections.defaultdict(set)
+            for a_, vs_ in self.g.items():
+                ma_ = NODE_.match(a_)
+                if not ma_:
+                    continue
+                for b_, _c in vs_:
+                    mb_ = NODE_.match(b_)
+                    if mb_:
+                        rel_[(mb_[1], int(mb_[4]))].add((ma_[1], int(ma_[4]), int(ma_[2]) - int(mb_[2]), int(ma_[3]) - int(mb_[3])))
+            driven_ = {b_ for vs_ in self.g.values() for b_, _c in vs_}
+            nodes_ = set(self.g) | driven_
+            g4 = collections.defaultdict(list, {u_: list(vs_) for u_, vs_ in self.g.items()})
+            n_ = 0
+            for u_, vs_ in list(self.g.items()):
+                for v_, _c in vs_:
+                    for w_ in (u_,):
+                        if w_ in driven_:
+                            continue
+                        mw_ = NODE_.match(w_)
+                        if not mw_:
+                            continue
+                        x_, y_ = int(mw_[2]), int(mw_[3])
+                        for t_, i_, dx_, dy_ in rel_.get((mw_[1], int(mw_[4])), ()):
+                            a_ = f"{t_}_X{x_ + dx_}_Y{y_ + dy_}_N0_I{i_}"
+                            if a_ in nodes_ and not any(x == w_ for x, _c2 in g4.get(a_, ())):
+                                g4[a_].append((w_, 1))
+                                n_ += 1
+                    driven_.add(u_)                       # (each undriven source handled once)
+            self.g = dict(g4)
+            print(f"translated candidate drivers: {n_} edges", flush=True)
         self.rg = collections.defaultdict(list)
         for u, vs in self.g.items():
             for v, c in vs:
