@@ -65,6 +65,19 @@ class Planner:
                 n_ += 1
             self.g = dict(g2)
             print(f"long wires: {n_} R24 / C16 hops added", flush=True)
+        # C10LP_FUZZ_ROUTED=1 (D1 tail, 2026-12-18): every hop Quartus routed in the corpus index as an edge (cost 1): the
+        # graph holds only switches the model prices, so a wire whose drivers aren't priced had no way in (5,421 of
+        # r3-173's 5,620 existence targets; reach 19 -> 41 of 400 sampled with this)
+        if os.environ.get("C10LP_FUZZ_ROUTED") == "1":
+            import classsolve as CS_
+            g3 = collections.defaultdict(list, {u: list(vs) for u, vs in self.g.items()})
+            have_ = {(u, v) for u, vs in g3.items() for v, _c in vs}
+            for hs in CS_.load_index()["hops"]:
+                for a_, b_ in hs:
+                    if (a_, b_) not in have_:
+                        have_.add((a_, b_))
+                        g3[a_].append((b_, 1))
+            self.g = dict(g3)
         self.rg = collections.defaultdict(list)
         for u, vs in self.g.items():
             for v, c in vs:
