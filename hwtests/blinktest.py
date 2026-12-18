@@ -11,6 +11,8 @@ read low).  D5 = s[23] of a 24-bit counter on the 48 MHz iCLK: predicted 48e6 / 
       --blind-r: the blinky at X27/X28 Y9, assembled with no measurement at its own position
       --yosys: the open flow's file (make blinky: Yosys -> ypnr.py), out/ypnr_blink.rbf
       --yosys-qbit: the same with cell (346,194,7) set as in Quartus's forced build (diagnostic)
+      --fresh: out/ypnr_blink.rbf from make design (anywhere on the die), checked against Quartus's fresh build of the same
+               netlist and placement (D4, 2026-12-18)
 """
 from __future__ import annotations
 
@@ -38,12 +40,29 @@ def main() -> int:
     ref = F.Project(tpatch.job(name, [masks[i] for i, _ in xdev.tpl_luts(name)]), E.ROOT).base_rbf
     yos = "--yosys" in sys.argv or "--yosys-qbit" in sys.argv
     own = "--own" in sys.argv or "--own-dw" in sys.argv or "--blind-r" in sys.argv or yos
+    yos = yos or "--fresh" in sys.argv
     fname = ("ypnr_blink_quartusbit.rbf" if "--yosys-qbit" in sys.argv else "ypnr_blink.rbf" if yos
              else "asm_blink24r_blind.rbf" if "--blind-r" in sys.argv
              else "asm_blink24p_counter_ownroute_dw.rbf" if "--own-dw" in sys.argv
              else "asm_blink24p_counter_ownroute.rbf" if own else "asm_blink24p_counter.rbf")
     ours = open(os.path.join(OUT, fname), "rb").read()
-    if own:
+    if "--fresh" in sys.argv:
+        # D4 (2026-12-18): the flow's own blink (make design V=examples/blink.v TOP=blink, anywhere on the die), checked
+        # against Quartus's fresh build of the same netlist and placement, as pinstest / cntentest do
+        import gate
+        import ycheck
+        tpl, _x = ycheck.fresh_template("blink")
+        if not os.path.isdir(os.path.join(HERE, "templates", tpl)):
+            raise SystemExit(f"STOP: no template {tpl}: run flow/ycheck.py out/blink.json blink --timing --fresh first")
+        ref = F.Project(tpatch.job(tpl, [m for _, m in xdev.tpl_luts(tpl)]), E.ROOT).base_rbf
+        ours = open(os.path.join(OUT, "ypnr_blink.rbf"), "rb").read()
+        cells = sorted(E.core_diff(ref, ours))
+        errs = gate.check(ref, ours, [], extra_cells=cells)
+        if errs:
+            raise SystemExit(f"STOP: gate refuses ypnr_blink.rbf: {errs}")
+        print(f"ypnr_blink.rbf: {len(cells)} core cells differ from Quartus's build of the same netlist, gate PASS; "
+              f"predicted D5 {WANT:.4f} Hz")
+    elif own:
         # our own routing (router.py): gate-checked against Quartus's build with exactly the differing cells declared
         import gate
         cells = sorted(E.core_diff(ref, ours))
