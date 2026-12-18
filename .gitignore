@@ -290,6 +290,7 @@ out/*
 !out/strictval_probe_benny_s9.json
 !out/strictval_probe_few1.json
 !out/strictval_probe_few2.json
+!out/strictval_probe_oc52.json
 !out/strictval_probe_r4g.json
 !out/strictval_probe_r4g2.json
 !out/strictval_probe_r4g3b.json
@@ -350,6 +351,7 @@ out/*
 !out/tiersample_under2_52.json
 !out/tiersample_under2le.json
 !out/tiersample_under52.json
+!out/undriven_nodriver.json
 !out/validated_switches.json
 !out/validation_manifest.json
 !out/verified_hops.json
