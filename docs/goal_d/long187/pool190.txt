@@ -1,0 +1,4 @@
+class keys: {'no model location': 6378, 'fewer than 3 positions': 9599, 'accepted': 862, 'fewer than 6 specimens': 851, 'halves disagree': 3, 'empty code': 41} -> /home/kalle/claude-c10lp-workdir/c10lp-r3-187/out/measured_classsolve.json
+per use (evaluation half): 0 failing of 292752 uses of accepted keys (0.000%); chance a design with N solved hops has one: N=10: 0.0%, N=50: 0.0%, N=200: 0.0%
+contradicted keys (another routed input left exactly their code): 101; inconclusive 'missing' uses next to an R24 / C16 hop: 0 (0 keys)
+residual (evaluation half): 0 of 747 accepted keys met there failed (0.00%) {}; by uses there {('1', False): 2, ('2', False): 2, ('3-5', False): 9, ('6+', False): 734}
