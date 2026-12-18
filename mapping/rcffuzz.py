@@ -149,7 +149,10 @@ class Planner:
 
     def net(self, u, v, used, used_le, rnd):
         S = self.SG.S
-        back = self._side(u, self.rg, lambda n: n.startswith("LE_BUFFER"), used, rnd)
+        # the source must be an LE buffer of a usable slot (not 26 / 30, refused below): searching for any LE buffer
+        # found one of those first and gave up on 90 of 400 D1 tail targets (#63)
+        back = self._side(u, self.rg, lambda n: n.startswith("LE_BUFFER") and (lambda i: i - i % 2 not in (26, 30))(
+            int(n.rsplit("_I", 1)[1])), used, rnd)
         if not back:
             return None
         pre = back[::-1]                                  # LE_BUFFER ... u
