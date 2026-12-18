@@ -427,7 +427,9 @@ class Strict:
             if model and d_.get("builds", 0) >= 4 and sorted(map(tuple, model)) == sorted(map(tuple, d_["cells"])):
                 return "measured directly (goal D)"
             return "not: the direct measurement differs from the model's cells"
-        if (self.csol or self.csol_pool) and not guarded and pu and pv:
+        # #55 (Kepler's three conditions, Karl's planning 2026-12-18; goal D only): a guarded r4r4 switch may certify
+        # through an accepted class code, with every gate below; without one it stays refused (tests/test_r4r4guard.py)
+        if (self.csol or self.csol_pool) and (not guarded or os.environ.get("C10LP_GOALD") == "1") and pu and pv:
             import classsolve as _CS                     # the solver's own key (one definition: classes, spine)
             _k = _CS.key_of(u, v, self.anc, MA)          # (also for a wire starting where there is no LAB: N classes)
             e = self.csol.get("|".join(map(str, _k))) if _k else None

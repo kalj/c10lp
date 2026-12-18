@@ -2,10 +2,10 @@
  "total": 621746,
  "verified without solved codes": 196036,
  "solved, two data sources agree": 6317,
- "solved, one machine (provisional)": 330992,
- "unverified": 88401,
+ "solved, one machine (provisional)": 331177,
+ "unverified": 88216,
  "unverified, why": {
-  "accepted, but certify refuses it": 12601,
+  "accepted, but certify refuses it": 12416,
   "never solved (too few specimens / positions)": 54415,
   "solved, not accepted": 15364,
   "no class key": 6021
@@ -14,8 +14,8 @@
   "total": 614024,
   "verified without solved codes": 196036,
   "solved, two data sources agree": 6317,
-  "solved, one machine (provisional)": 330992,
-  "unverified": 80679,
+  "solved, one machine (provisional)": 331177,
+  "unverified": 80494,
   "excluded": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -98,9 +98,9 @@
    "verified without solved codes": 1
   },
   "R4 -> R4": {
-   "unverified": 6886,
+   "unverified": 6701,
    "verified without solved codes": 21326,
-   "solved, one machine (provisional)": 5128,
+   "solved, one machine (provisional)": 5313,
    "solved, two data sources agree": 46
   }
  }

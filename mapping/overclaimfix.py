@@ -44,11 +44,15 @@ def main() -> int:
     fix = {}
     uk = os.path.join(OUT, UNDER_KEYS_FILE)
     under_keys = set(json.load(open(uk))["keys"]) if os.path.exists(uk) else set()
-    for h in json.load(open(os.path.join(OUT, "disagree52.json"))):
+    # #55: the guarded r4r4 switches whose class code has the second cell the rule lacks (out/r4r4_guarded.json,
+    # measured 54 / 54 judged right, 2026-12-17)
+    r4g = os.path.join(OUT, "r4r4_guarded.json")
+    extra_r4 = set(json.load(open(r4g)).get("class has more cells", [])) if os.path.exists(r4g) else set()
+    for h in sorted(set(json.load(open(os.path.join(OUT, "disagree52.json")))) | extra_r4):
         u, v = h.split("->")
         b = m.bits(u, v)
         w = m.why.get((u, v))
-        if not b or (w not in RULES + UNDER and w != "table2"):
+        if not b or (w not in RULES + UNDER and w != "table2" and h not in extra_r4):
             continue
         k = CS.key_of(u, v, st.anc, MA)
         e = st.csol.get("|".join(map(str, k))) if k else None
@@ -58,7 +62,7 @@ def main() -> int:
         f0, l0 = CS.vanchor(pv[1], pv[2], st.anc)
         rel = {(f - f0, i + LP.PLANE_START[p_] - l0) for f, i, p_ in b}
         code = {tuple(c) for c in e["code"]}
-        if (code < rel and w in RULES) or (rel < code and (w in UNDER or "|".join(map(str, k)) in under_keys)):
+        if (code < rel and w in RULES) or (rel < code and (w in UNDER or "|".join(map(str, k)) in under_keys or h in extra_r4)):
             cells = [G.cell_of(f0 + f, l0 + r) for f, r in sorted(code)]
             if None not in cells:
                 fix[h] = [list(c) for c in cells]
