@@ -149,6 +149,7 @@ out/*
 !out/probe_few_keys2.json
 !out/r4drv_model.json
 !out/r4drv_right.json
+!out/r4g_probe_targets.json
 !out/r4r4_guarded.json
 !out/r4r4_model.json
 !out/regionscore.json
@@ -262,6 +263,7 @@ out/*
 !out/strictval_probe_benny_s9.json
 !out/strictval_probe_few1.json
 !out/strictval_probe_few2.json
+!out/strictval_probe_r4g.json
 !out/strictval_r10_benny.json
 !out/strictval_r10a.json
 !out/strictval_r11_benny.json

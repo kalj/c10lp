@@ -18,6 +18,7 @@ file actually contains the target switch (the router stays free).
   probegen.py --run [--jobs J] [--out NAME]       -> out/strictval_probe.json (design.py per probe; decode; cross-check)
   probegen.py --lecfg HELD.json [--n N] [--seed S] then --run --standard [--out NAME]   (#51, Kepler's point 3: keys
                                                    held for the LE-configuration verdict; standard mode, no certificate)
+  probegen.py --targets SWITCHES.json [--n N] [--seed S]  (#55: given switches, one probe each; C10LP_GOALD=1)
   probegen.py --few KEYS.json [--n N] [--seed S]  (#51: goal-D keys with 1-2 switches on the die, at their positions;
                                                    run both steps with C10LP_GOALD=1)
 """
@@ -41,7 +42,7 @@ def ok(st, u, v):
     return not st.status(u, v).startswith("not")
 
 
-def plan(n, seed, few=None, lecfg=None):
+def plan(n, seed, few=None, lecfg=None, targets=None):
     import stwalk
     import strictgap as SG
     st = SG.st
@@ -58,6 +59,15 @@ def plan(n, seed, few=None, lecfg=None):
             pv = CS.parse(v)
             inst[k] = (f"{f[0]}_X{pv[1] + int(f[2])}_Y{pv[2] + int(f[3])}_N0_I{f[1]}", v)
         print(f"{len(inst)} held keys from {lecfg}")
+    elif targets:
+        # #55 (Kepler's condition 3): given switches (a JSON list of "u->v"), each a probe of its own, so designs use
+        # switches random batches rarely reach (run with C10LP_GOALD=1)
+        labs = sorted(SG.labs)
+        for h in json.load(open(targets)):
+            u, v = h.split("->")
+            if ok(st, u, v):
+                inst[h] = (u, v)
+        print(f"{len(json.load(open(targets)))} target switches from {targets}; {len(inst)} certifiable")
     elif few:
         # #51 (Kepler): goal-D keys with 1-2 switches on the die (a JSON list of keys), at their own die positions;
         # source and destination searched over the whole die (run with C10LP_GOALD=1)
@@ -207,7 +217,7 @@ def main() -> int:
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     if "--run" not in a:
-        plan(int(opt("--n", "100")), int(opt("--seed", "1")), opt("--few", None), opt("--lecfg", None))
+        plan(int(opt("--n", "100")), int(opt("--seed", "1")), opt("--few", None), opt("--lecfg", None), opt("--targets", None))
         return 0
     global STANDARD
     STANDARD = "--standard" in a
