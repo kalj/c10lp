@@ -159,6 +159,26 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | `strictval_goald_benny_longsmall3` | 2026-12-18 19:56 | 200 | 129 | 129 | 0 | 0 | 0 | clean |
 | `strictval_probe_r4g3b` | 2026-12-18 21:26 | 20 | 12 | 12 | 0 | 0 | 0 | not recorded |
 | `strictval_goald_benny_wd30` | 2026-12-18 22:14 | 300 | 228 | 228 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill505` | 2026-12-18 22:27 | 249 | 144 | 144 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill506` | 2026-12-18 22:27 | 400 | 296 | 296 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill602` | 2026-12-18 22:27 | 300 | 174 | 174 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill601` | 2026-12-18 22:27 | 99 | 59 | 59 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill2` | 2026-12-18 22:27 | 100 | 50 | 50 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill5` | 2026-12-18 22:27 | 65 | 31 | 31 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill401` | 2026-12-18 22:27 | 93 | 45 | 45 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill402` | 2026-12-18 22:27 | 171 | 84 | 84 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill101` | 2026-12-18 22:27 | 100 | 47 | 47 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill501` | 2026-12-18 22:27 | 57 | 34 | 34 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill503` | 2026-12-18 22:27 | 100 | 66 | 66 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill4` | 2026-12-18 22:27 | 100 | 51 | 51 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill102` | 2026-12-18 22:27 | 100 | 53 | 53 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill3` | 2026-12-18 22:27 | 38 | 21 | 21 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill504` | 2026-12-18 22:27 | 100 | 63 | 63 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill201` | 2026-12-18 22:27 | 26 | 12 | 12 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill603` | 2026-12-18 22:27 | 400 | 289 | 289 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill103` | 2026-12-18 22:27 | 76 | 33 | 33 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill502` | 2026-12-18 22:27 | 97 | 53 | 53 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill1` | 2026-12-18 22:27 | 17 | 8 | 8 | 0 | 0 | 0 | clean |
 
 ## Every false certificate, with its cause and fix
 

@@ -1,0 +1,3254 @@
+{
+"rd190203": {
+"tried": [
+"5,22,8,24",
+"9,22,12,24"
+],
+"certified": false,
+"seconds": 7
+},
+"rd190208": {
+"tried": [
+"25,4,28,6",
+"29,4,32,6"
+],
+"certified": false,
+"seconds": 6
+},
+"rd190205": {
+"tried": [
+"21,25,24,27",
+"25,25,28,27"
+],
+"certified": false,
+"seconds": 24
+},
+"rd190206": {
+"tried": [
+"9,1,12,3",
+"13,1,16,3"
+],
+"certified": false,
+"seconds": 35
+},
+"rd190211": {
+"tried": [
+"29,10,32,12",
+"33,10,36,12"
+],
+"certified": false,
+"seconds": 5
+},
+"rd190200": {
+"tried": [
+"33,13,36,15"
+],
+"region": "33,13,36,15",
+"noena": false,
+"certified": true,
+"decode": "decode: 18 switches decoded, 0 ambiguous destinations; cells: {'routing': 29, 'other': 23, 'lut mask': 4, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "33,13,36,15",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"R4_X7_Y13_N0_I4->C4_X9_Y9_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|4|-2|15|0|-4|2|x1y1",
+"solved key": "R4|4|-2|4|C4|15|x1y1"
+},
+"R4_X2_Y7_N0_I26->C4_X2_Y3_N0_I18": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4>C4|26|0|18|0|-4|1|X2y3",
+"solved key": "R4|26|0|4|C4|18|X2y3"
+},
+"C4_X9_Y6_N0_I15->R4_X6_Y7_N0_I25": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|15|1|0|25|0|x1y3",
+"solved key": "C4|15|3|-1|R4|25|x6y3"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"R4_X6_Y7_N0_I25->R4_X2_Y7_N0_I26": {
+"status": "not measured",
+"class key": null,
+"solved key": "R4|25|4|0|R4|26|X2y3"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|0|X2Y1"
+},
+"R4_X3_Y13_N0_I3->R4_X7_Y13_N0_I4": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1"
+},
+"C16_X2_Y1_N0_I0->R4_X3_Y13_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R4|3|x3y1"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X9_Y9_N0_I15->C4_X9_Y6_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|1|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|3|C4|15|x1y2"
+},
+"C4_X2_Y3_N0_I18->LOCAL_INTERCONNECT_X2_Y3_N0_I9": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|18|0|0|9|X2y3",
+"solved key": "C4|18|0|0|LOCAL_INTERCONNECT|9|X2y3"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+6,
+6
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 51
+},
+"rd190202": {
+"tried": [
+"17,19,20,21"
+],
+"region": "17,19,20,21",
+"noena": false,
+"certified": true,
+"decode": "decode: 21 switches decoded, 0 ambiguous destinations; cells: {'routing': 35, 'lut mask': 4, 'other': 15, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "17,19,20,21",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"R4_X2_Y3_N0_I26->LOCAL_INTERCONNECT_X2_Y3_N0_I23": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|26|0|0|23|X2y3",
+"solved key": "R4|26|0|0|LOCAL_INTERCONNECT|23|X2y3"
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"R4_X7_Y13_N0_I4->C4_X9_Y9_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|4|-2|15|0|-4|2|x1y1",
+"solved key": "R4|4|-2|4|C4|15|x1y1"
+},
+"C4_X9_Y6_N0_I15->C4_X9_Y2_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|0|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|4|C4|15|x1Y2"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"R4_X6_Y3_N0_I25->R4_X2_Y3_N0_I26": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|26|X2y3"
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|0|X2Y1"
+},
+"C4_X9_Y9_N0_I15->C4_X9_Y6_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|1|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|3|C4|15|x1y2"
+},
+"C4_X9_Y2_N0_I15->R4_X6_Y3_N0_I25": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|15|1|0|25|0|x1y3",
+"solved key": "C4|15|3|-1|R4|25|x6y3"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|1|X2Y1"
+},
+"C16_X2_Y1_N0_I0->R4_X3_Y13_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R4|3|x3y1"
+},
+"R4_X3_Y13_N0_I3->R4_X7_Y13_N0_I4": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 51
+},
+"rd190201": {
+"tried": [
+"29,16,32,18"
+],
+"region": "29,16,32,18",
+"noena": false,
+"certified": true,
+"decode": "decode: 17 switches decoded, 0 ambiguous destinations; cells: {'routing': 26, 'other': 17, 'lut mask': 8, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "29,16,32,18",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|5|X2Y1"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"C16_X2_Y1_N0_I5->R4_X3_Y6_N0_I14": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|5|-1|-5|R4|14|x3y2"
+},
+"C4_X5_Y2_N0_I22->R4_X2_Y3_N0_I32": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|22|1|0|32|0|x5y3",
+"solved key": "C4|22|3|-1|R4|32|X2y3"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|1|X2Y1"
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"R4_X2_Y3_N0_I32->LOCAL_INTERCONNECT_X2_Y3_N0_I29": {
+"status": "measured here",
+"class key": "R4|32|0|0|29|X2y3",
+"solved key": "R4|32|0|0|LOCAL_INTERCONNECT|29|X2y3"
+},
+"R4_X3_Y6_N0_I14->C4_X5_Y2_N0_I22": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|14|-2|22|0|-4|3|x5y2",
+"solved key": "R4|14|-2|4|C4|22|x5Y2"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 51
+},
+"rd190207": {
+"tried": [
+"37,1,40,3",
+"1,4,4,6"
+],
+"region": "1,4,4,6",
+"noena": false,
+"certified": true,
+"decode": "decode: 24 switches decoded, 0 ambiguous destinations; cells: {'routing': 36, 'lut mask': 14, 'other': 18, 'cleared (explained)': 57}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "1,4,4,6",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C4_X6_Y0_N0_I44->LOCAL_INTERCONNECT_X6_Y0_N0_I3": {
+"status": "measured here (correlation)",
+"class key": "C4|44|0|0|3|x6y0",
+"solved key": null
+},
+"IO_DATAIN_X1_Y0_N0_I1->C16_X1_Y1_N0_I4": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|0|-1|C16|4|X1Y1"
+},
+"C16_X1_Y1_N0_I4->R4_X2_Y6_N0_I9": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|4|-1|-5|R4|9|X2y2"
+},
+"C4_X2_Y6_N0_I7->LOCAL_INTERCONNECT_X3_Y6_N0_I28": {
+"status": "measured here",
+"class key": "C4|7|-1|0|28|x3y2",
+"solved key": "C4|7|-1|0|LOCAL_INTERCONNECT|28|x3y2"
+},
+"LE_BUFFER_X3_Y6_N0_I31->R4_X4_Y6_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|x3y2",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x4y2"
+},
+"R4_X4_Y6_N0_I15->C4_X6_Y2_N0_I23": {
+"status": "measured for its class",
+"class key": "R4>C4|15|-2|23|0|-4|0|x6y2",
+"solved key": "R4|15|-2|4|C4|23|x6Y2"
+},
+"C4_X6_Y2_N0_I23->C4_X6_Y0_N0_I44": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C16_X2_Y1_N0_I3->C4_X2_Y6_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|3|0|-5|C4|7|X2y2"
+},
+"C16_X3_Y1_N0_I3->C4_X3_Y4_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|3|0|-3|C4|7|x3y0"
+},
+"R4_X2_Y6_N0_I9->LOCAL_INTERCONNECT_X3_Y6_N0_I35": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|9|-1|0|35|x3y2",
+"solved key": "R4|9|-1|0|LOCAL_INTERCONNECT|35|x3y2"
+},
+"C4_X3_Y4_N0_I7->LOCAL_INTERCONNECT_X3_Y6_N0_I10": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-2|10|x3y2",
+"solved key": "C4|7|0|-2|LOCAL_INTERCONNECT|10|x3y2"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|3|X2Y1"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X3_Y1_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|0|-1|C16|3|x3Y1"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+11,
+11
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 57
+},
+"rd190204": {
+"tried": [
+"33,22,36,24"
+],
+"region": "33,22,36,24",
+"noena": false,
+"certified": true,
+"decode": "decode: 106 switches decoded, 0 ambiguous destinations; cells: {'routing': 181, 'lut mask': 39, 'other': 17, 'cleared (explained)': 59}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "33,22,36,24",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C16_X3_Y1_N0_I7->R24_X4_Y11_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|7|-1|-10|R24|0|x4y3"
+},
+"C4_X35_Y22_N0_I2->LOCAL_INTERCONNECT_X35_Y23_N0_I12": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|2|0|-1|12|X35y3",
+"solved key": "C4|2|0|-1|LOCAL_INTERCONNECT|12|X35y3"
+},
+"C4_X28_Y5_N0_I6->C4_X28_Y8_N0_I6": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|6|2|0|6|0|-1|3|x4y3",
+"solved key": "C4|6|0|-3|C4|6|x4y0"
+},
+"R4_X13_Y10_N0_I25->R4_X9_Y10_N0_I25": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|25|x1y2+spine"
+},
+"C4_X35_Y22_N0_I2->LOCAL_INTERCONNECT_X36_Y24_N0_I31": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|2|-1|-2|31|x4y0",
+"solved key": "C4|2|-1|-2|LOCAL_INTERCONNECT|31|x4y0"
+},
+"C16_X4_Y1_N0_I0->R4_X5_Y10_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-9|R4|5|x5y2"
+},
+"C16_X4_Y5_N0_I0->R4_X5_Y12_N0_I10": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-7|R4|10|x5y0"
+},
+"R4_X20_Y10_N0_I3->R4_X24_Y10_N0_I16": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|16|X24y2"
+},
+"C4_X32_Y3_N0_I15->R4_X29_Y4_N0_I25": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|15|1|0|25|0|x0y0",
+"solved key": "C4|15|3|-1|R4|25|X29y0+spine"
+},
+"C16_X4_Y1_N0_I4->C16_X4_Y3_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|4|0|-2|C16|0|x4y3"
+},
+"C4_X35_Y18_N0_I5->C4_X35_Y22_N0_I5": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>C4|5|3|0|5|0|-1|0|X35y1",
+"solved key": "C4|5|0|-4|C4|5|X35y2"
+},
+"LE_BUFFER_X33_Y23_N0_I0->R4_X34_Y23_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "0|R4|1|1|0|X33y3",
+"solved key": "LE_BUFFER|0|-1|0|R4|1|N34y3"
+},
+"R4_X24_Y10_N0_I16->R4_X28_Y10_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|16|-4|0|R4|1|x4y2+sp"
+},
+"R24_X3_Y13_N0_I0->C4_X26_Y14_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-23|-1|C4|5|X26y2+spine"
+},
+"R4_X29_Y21_N0_I0->R4_X33_Y21_N0_I2": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|0|-4|0|R4|2|X33y1+spine"
+},
+"IO_DATAIN_X1_Y0_N0_I1->C16_X2_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|-1|-1|C16|0|X2Y1"
+},
+"R4_X36_Y23_N0_I1->C4_X36_Y24_N0_I1": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|1|0|1|0|1|3|x4y3",
+"solved key": "R4|1|0|-1|C4|1|x4y0"
+},
+"R4_X28_Y10_N0_I1->C4_X28_Y11_N0_I1": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|1|0|1|0|1|2|x4y2",
+"solved key": "R4|1|0|-1|C4|1|x4y3"
+},
+"C4_X33_Y23_N0_I5->LOCAL_INTERCONNECT_X33_Y23_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|5|0|0|1|X33y3",
+"solved key": "C4|5|0|0|LOCAL_INTERCONNECT|1|X33y3"
+},
+"R4_X17_Y10_N0_I25->R4_X13_Y10_N0_I25": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|25|4|0|R4|25|N13y2+sp"
+},
+"R4_X25_Y10_N0_I25->R4_X21_Y10_N0_I25": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|25|x5y2"
+},
+"C4_X32_Y10_N0_I15->C4_X32_Y7_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>C4|15|1|0|15|0|4|3|x0y3",
+"solved key": "C4|15|0|3|C4|15|x0y3"
+},
+"C16_X5_Y0_N0_I7->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X9_Y11_N0_I6->LOCAL_INTERCONNECT_X10_Y14_N0_I34": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|6|-1|-3|34|x2y2",
+"solved key": "C4|6|-1|-3|LOCAL_INTERCONNECT|34|x2y2"
+},
+"C4_X35_Y14_N0_I5->C4_X35_Y18_N0_I5": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>C4|5|3|0|5|0|-1|0|X35y1",
+"solved key": "C4|5|0|-4|C4|5|X35y2"
+},
+"IO_DATAIN_X3_Y0_N4_I1->C16_X4_Y1_N0_I4": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|-1|-1|C16|4|x4Y1"
+},
+"C4_X28_Y8_N0_I6->R4_X25_Y10_N0_I25": {
+"status": "measured for its class",
+"class key": "C4>R4|6|2|0|25|2|x4y2",
+"solved key": "C4|6|3|-2|R4|25|N25y2"
+},
+"C4_X32_Y7_N0_I15->C4_X32_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>C4|15|0|0|15|0|4|3|x0y3",
+"solved key": "C4|15|0|4|C4|15|x0y3"
+},
+"C4_X36_Y24_N0_I1->LOCAL_INTERCONNECT_X36_Y24_N0_I1": {
+"status": "measured here",
+"class key": "C4|1|0|0|1|x4y0",
+"solved key": "C4|1|0|0|LOCAL_INTERCONNECT|1|x4y0"
+},
+"R4_X29_Y4_N0_I25->C4_X28_Y5_N0_I6": {
+"status": "measured for its class",
+"class key": "R4>C4|25|1|6|0|1|0|x4y0",
+"solved key": "R4|25|1|-1|C4|6|x4y1"
+},
+"R4_X33_Y21_N0_I2->C4_X35_Y22_N0_I2": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4>C4|2|-2|2|0|1|0|X35y1",
+"solved key": "R4|2|-2|-1|C4|2|X35y2"
+},
+"R4_X31_Y17_N0_I4->C4_X32_Y13_N0_I15": {
+"status": "measured for its class",
+"class key": "R4>C4|4|-1|15|0|-4|1|x0y1",
+"solved key": "R4|4|-1|4|C4|15|x0y1"
+},
+"C16_X4_Y1_N0_I4->C16_X4_Y5_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|4|0|-4|C16|0|x4y1"
+},
+"C4_X10_Y13_N0_I9->LOCAL_INTERCONNECT_X10_Y14_N0_I11": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|9|0|-1|11|x2y2",
+"solved key": "C4|9|0|-1|LOCAL_INTERCONNECT|11|x2y2"
+},
+"C4_X28_Y11_N0_I1->C4_X28_Y15_N0_I1": {
+"status": "measured for its class",
+"class key": "C4>C4|1|3|0|1|0|-1|2|x4y2",
+"solved key": "C4|1|0|-4|C4|1|x4y3"
+},
+"LE_BUFFER_X35_Y23_N0_I0->R4_X36_Y23_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "0|R4|1|1|0|X35y3",
+"solved key": "LE_BUFFER|0|-1|0|R4|1|x4y3"
+},
+"C4_X9_Y14_N0_I5->LOCAL_INTERCONNECT_X10_Y14_N0_I33": {
+"status": "measured here",
+"class key": "C4|5|-1|0|33|x2y2",
+"solved key": "C4|5|-1|0|LOCAL_INTERCONNECT|33|x2y2+hole"
+},
+"R24_X27_Y13_N0_I0->C4_X35_Y14_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-8|-1|C4|5|X35y2+spine"
+},
+"R24_X27_Y10_N0_I0->C4_X33_Y11_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-6|-1|C4|5|X33y3+spine"
+},
+"C4_X28_Y19_N0_I1->R4_X29_Y21_N0_I0": {
+"status": "measured for its class",
+"class key": "C4>R4|1|2|0|0|1|x4y1",
+"solved key": "C4|1|-1|-2|R4|0|X29y1"
+},
+"R4_X12_Y10_N0_I6->R4_X16_Y10_N0_I5": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|6|-4|0|R4|5|x0y2+spine"
+},
+"C4_X33_Y15_N0_I5->C4_X33_Y19_N0_I5": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>C4|5|3|0|5|0|-1|3|X33y2",
+"solved key": "C4|5|0|-4|C4|5|X33y3"
+},
+"C16_X2_Y1_N0_I0->R24_X3_Y13_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R24|0|x3y1"
+},
+"C4_X33_Y11_N0_I5->C4_X33_Y15_N0_I5": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>C4|5|3|0|5|0|-1|3|X33y2",
+"solved key": "C4|5|0|-4|C4|5|X33y3"
+},
+"C4_X5_Y7_N0_I23->C16_X5_Y0_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X32_Y13_N0_I15->C4_X32_Y10_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>C4|15|1|0|15|0|4|2|x0y2",
+"solved key": "C4|15|0|3|C4|15|x0y2"
+},
+"R4_X33_Y21_N0_I19->R4_X30_Y21_N0_I19": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|19|3|0|R4|19|x6y1+sp"
+},
+"R4_X8_Y12_N0_I12->C4_X10_Y13_N0_I9": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-2|9|0|1|2|x2y0",
+"solved key": "R4|12|-2|-1|C4|9|x2y1"
+},
+"R4_X21_Y10_N0_I25->R4_X17_Y10_N0_I25": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|25|X17y2"
+},
+"C4_X36_Y20_N0_I12->R4_X33_Y21_N0_I19": {
+"status": "measured for its class",
+"class key": "C4>R4|12|1|0|19|1|x4y1",
+"solved key": "C4|12|3|-1|R4|19|X33y1"
+},
+"C4_X33_Y22_N0_I1->LOCAL_INTERCONNECT_X33_Y23_N0_I3": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|1|0|-1|3|X33y3",
+"solved key": "C4|1|0|-1|LOCAL_INTERCONNECT|3|X33y3"
+},
+"R4_X5_Y10_N0_I5->R4_X9_Y10_N0_I9": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|5|-4|0|R4|9|x1y2"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X3_Y1_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|0|-1|C16|7|x3Y1"
+},
+"C4_X28_Y15_N0_I1->C4_X28_Y19_N0_I1": {
+"status": "measured for its class",
+"class key": "C4>C4|1|3|0|1|0|-1|2|x4y2",
+"solved key": "C4|1|0|-4|C4|1|x4y3"
+},
+"R4_X5_Y12_N0_I10->R4_X8_Y12_N0_I12": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|10|-3|0|R4|12|x0y0"
+},
+"R4_X27_Y17_N0_I3->R4_X31_Y17_N0_I4": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1+spine+sp"
+},
+"C4_X33_Y19_N0_I5->C4_X33_Y23_N0_I5": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>C4|5|3|0|5|0|-1|3|X33y2",
+"solved key": "C4|5|0|-4|C4|5|X33y3"
+},
+"LE_BUFFER_X36_Y24_N0_I0->C4_X36_Y20_N0_I12": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "0|C4|12|0|-4|x4y0",
+"solved key": "LE_BUFFER|0|0|4|C4|12|x4y0"
+},
+"C4_X26_Y14_N0_I5->R4_X27_Y17_N0_I5": {
+"status": "measured for its class",
+"class key": "C4>R4|5|3|0|5|3|X26y1",
+"solved key": "C4|5|-1|-3|R4|5|x3y1"
+},
+"R24_X3_Y13_N0_I0->C4_X9_Y14_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-6|-1|C4|5|x1y2+hole"
+},
+"R24_X3_Y13_N0_I0->R24_X27_Y13_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-24|0|R24|0|x3y1+spine"
+},
+"C16_X4_Y3_N0_I0->R24_X5_Y10_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-7|R24|0|x5y2"
+},
+"C4_X9_Y10_N0_I22->R4_X6_Y11_N0_I32": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|22|1|0|32|0|x1y3",
+"solved key": "C4|22|3|-1|R4|32|x6y3"
+},
+"R24_X4_Y11_N0_I0->C4_X10_Y12_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-6|-1|C4|5|x2y0"
+},
+"R4_X6_Y11_N0_I32->C4_X5_Y7_N0_I23": {
+"status": "measured for its class",
+"class key": "R4>C4|32|1|23|0|-4|0|x5y3",
+"solved key": "R4|32|1|4|C4|23|x5y3"
+},
+"LE_BUFFER_X10_Y14_N0_I30->C4_X9_Y10_N0_I22": {
+"status": "measured for its class",
+"class key": "30|C4|22|-1|-4|x2y2",
+"solved key": "LE_BUFFER|30|1|4|C4|22|x1y2"
+},
+"R4_X34_Y23_N0_I1->LOCAL_INTERCONNECT_X35_Y23_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|1|-1|0|1|X35y3",
+"solved key": "R4|1|-1|0|LOCAL_INTERCONNECT|1|X35y3"
+},
+"C4_X35_Y22_N0_I5->LOCAL_INTERCONNECT_X36_Y24_N0_I20": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|5|-1|-2|20|x4y0",
+"solved key": "C4|5|-1|-2|LOCAL_INTERCONNECT|20|x4y0"
+},
+"R4_X9_Y10_N0_I9->R4_X12_Y10_N0_I6": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|9|-3|0|R4|6|X12y2+sp"
+},
+"R4_X9_Y10_N0_I25->C4_X9_Y11_N0_I6": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4>C4|25|0|6|0|1|3|x1y2",
+"solved key": "R4|25|0|-1|C4|6|x1y3"
+},
+"R4_X27_Y17_N0_I5->R4_X31_Y17_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|5|-4|0|R4|1|x7y1+spine+sp"
+},
+"C4_X10_Y12_N0_I5->LOCAL_INTERCONNECT_X10_Y14_N0_I6": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|5|0|-2|6|x2y2",
+"solved key": "C4|5|0|-2|LOCAL_INTERCONNECT|6|x2y2"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X4_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|-1|-1|C16|0|x4Y1"
+},
+"R4_X26_Y21_N0_I19->C4_X26_Y17_N0_I13": {
+"status": "measured for its class",
+"class key": "R4>C4|19|0|13|0|-4|3|X26y1",
+"solved key": "R4|19|0|4|C4|13|X26y1"
+},
+"R4_X30_Y21_N0_I19->R4_X26_Y21_N0_I19": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|19|4|0|R4|19|X26y1+spine"
+},
+"R4_X16_Y10_N0_I5->R4_X20_Y10_N0_I3": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|5|-4|0|R4|3|x4y2"
+},
+"C4_X26_Y17_N0_I13->R4_X27_Y17_N0_I3": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>R4|13|0|0|3|3|X26y1",
+"solved key": "C4|13|-1|0|R4|3|x3y1"
+},
+"R24_X5_Y10_N0_I0->R24_X27_Y10_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-22|0|R24|0|x3y2+spine"
+},
+"R4_X31_Y17_N0_I1->C4_X33_Y18_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4>C4|1|-2|1|0|1|2|X33y1",
+"solved key": "R4|1|-2|-1|C4|1|X33y2"
+},
+"C4_X33_Y18_N0_I1->C4_X33_Y22_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>C4|1|3|0|1|0|-1|2|X33y1",
+"solved key": "C4|1|0|-4|C4|1|X33y2"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+19,
+19
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 58
+},
+"rd190209": {
+"tried": [
+"13,7,16,9",
+"17,7,20,9"
+],
+"certified": false,
+"seconds": 66
+},
+"rd190218": {
+"tried": [
+"33,25,36,27",
+"37,25,40,27"
+],
+"certified": false,
+"seconds": 6
+},
+"rd190212": {
+"tried": [
+"17,13,20,15"
+],
+"region": "17,13,20,15",
+"noena": false,
+"certified": true,
+"decode": "decode: 19 switches decoded, 0 ambiguous destinations; cells: {'routing': 30, 'lut mask': 8, 'other': 15, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "17,13,20,15",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"IO_DATAIN_X3_Y0_N2_I0->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|6|x3Y1"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|1|X2Y1"
+},
+"R4_X2_Y3_N0_I28->LOCAL_INTERCONNECT_X2_Y3_N0_I25": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|28|0|0|25|X2y3",
+"solved key": "R4|28|0|0|LOCAL_INTERCONNECT|25|X2y3"
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"C4_X5_Y2_N0_I20->R4_X2_Y3_N0_I28": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>R4|20|1|0|28|0|x5y3",
+"solved key": "C4|20|3|-1|R4|28|X2y3"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"C16_X3_Y1_N0_I6->R4_X4_Y9_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-8|R4|12|x4y1"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X5_Y5_N0_I20->C4_X5_Y2_N0_I20": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|20|1|0|20|0|4|3|x5y2",
+"solved key": "C4|20|0|3|C4|20|x5Y2"
+},
+"R4_X4_Y9_N0_I12->C4_X5_Y5_N0_I20": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-1|20|0|-4|2|x5y1",
+"solved key": "R4|12|-1|4|C4|20|x5y1"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 47
+},
+"rd190210": {
+"tried": [
+"1,10,4,12 refused by the independent check",
+"5,10,8,12"
+],
+"refused_after_certificate": [
+{
+"region": "1,10,4,12",
+"why": "STRICT: REFUSED (decode incomplete (unknown cells or ambiguous destinations)); the file is /home/kalle/claude-c10lp-workdir/c10lp-fill/out/ypnr_rd190210.rbf.refused, not to be loaded",
+"decode": "decode: 73 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 35, 'routing': 117, 'other': 17, 'cleared (explained)': 56, 'required cell not as written': 1}"
+}
+],
+"region": "5,10,8,12",
+"noena": false,
+"certified": true,
+"decode": "decode: 67 switches decoded, 0 ambiguous destinations; cells: {'routing': 99, 'lut mask': 35, 'other': 17, 'cleared (explained)': 59}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "5,10,8,12",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"LE_BUFFER_X6_Y10_N0_I2->C4_X6_Y11_N0_I1": {
+"status": "measured here (correlation)",
+"class key": "2|C4|1|0|1|x6y2",
+"solved key": "LE_BUFFER|2|0|-1|C4|1|x6y3"
+},
+"LE_BUFFER_X6_Y11_N0_I3->C4_X5_Y7_N0_I13": {
+"status": "measured here (correlation)",
+"class key": "3|C4|13|-1|-4|x6y3",
+"solved key": "LE_BUFFER|3|1|4|C4|13|x5y3"
+},
+"C4_X5_Y7_N0_I12->LOCAL_INTERCONNECT_X6_Y10_N0_I28": {
+"status": "measured here (correlation)",
+"class key": "C4|12|-1|-3|28|x6y2",
+"solved key": "C4|12|-1|-3|LOCAL_INTERCONNECT|28|x6y2"
+},
+"C4_X5_Y10_N0_I10->LOCAL_INTERCONNECT_X5_Y11_N0_I11": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|10|0|-1|11|x5y3",
+"solved key": "C4|10|0|-1|LOCAL_INTERCONNECT|11|x5y3"
+},
+"R4_X3_Y11_N0_I9->LOCAL_INTERCONNECT_X6_Y11_N0_I34": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|9|-3|0|34|x6y3",
+"solved key": "R4|9|-3|0|LOCAL_INTERCONNECT|34|x6y3"
+},
+"C16_X2_Y1_N0_I6->R4_X3_Y11_N0_I9": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-10|R4|9|x3y3"
+},
+"R4_X5_Y10_N0_I5->C4_X5_Y11_N0_I4": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|5|0|4|0|1|3|x5y2",
+"solved key": "R4|5|0|-1|C4|4|x5y3"
+},
+"LE_BUFFER_X6_Y10_N0_I3->LOCAL_INTERCONNECT_X6_Y10_N0_I15": {
+"status": "rule",
+"class key": null,
+"solved key": "LE_BUFFER|3|0|0|LOCAL_INTERCONNECT|15|x6y2"
+},
+"C16_X4_Y1_N0_I0->R4_X5_Y10_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-9|R4|5|x5y2"
+},
+"C4_X4_Y9_N0_I8->LOCAL_INTERCONNECT_X5_Y11_N0_I24": {
+"status": "measured here (correlation)",
+"class key": "C4|8|-1|-2|24|x5y3",
+"solved key": "C4|8|-1|-2|LOCAL_INTERCONNECT|24|x5y3"
+},
+"LE_BUFFER_X6_Y10_N0_I1->C4_X5_Y11_N0_I1": {
+"status": "measured here (driver)",
+"class key": "1|C4|1|-1|1|x6y2",
+"solved key": "LE_BUFFER|1|1|-1|C4|1|x5y3"
+},
+"IO_DATAIN_X3_Y0_N2_I0->C16_X4_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|0|x4Y1"
+},
+"LE_BUFFER_X6_Y11_N0_I3->LOCAL_INTERCONNECT_X6_Y11_N0_I15": {
+"status": "rule",
+"class key": null,
+"solved key": "LE_BUFFER|3|0|0|LOCAL_INTERCONNECT|15|x6y3"
+},
+"C4_X5_Y11_N0_I4->LOCAL_INTERCONNECT_X6_Y11_N0_I32": {
+"status": "measured here (correlation)",
+"class key": "C4|4|-1|0|32|x6y3",
+"solved key": "C4|4|-1|0|LOCAL_INTERCONNECT|32|x6y3"
+},
+"C4_X6_Y11_N0_I1->LOCAL_INTERCONNECT_X6_Y11_N0_I3": {
+"status": "measured for its class",
+"class key": "C4|1|0|0|3|x6y3",
+"solved key": "C4|1|0|0|LOCAL_INTERCONNECT|3|x6y3"
+},
+"C4_X5_Y11_N0_I1->LOCAL_INTERCONNECT_X6_Y11_N0_I18": {
+"status": "measured for its class",
+"class key": "C4|1|-1|0|18|x6y3",
+"solved key": "C4|1|-1|0|LOCAL_INTERCONNECT|18|x6y3"
+},
+"C4_X6_Y2_N0_I23->C4_X6_Y0_N0_I44": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"LE_BUFFER_X6_Y11_N0_I1->LOCAL_INTERCONNECT_X5_Y11_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "LE_BUFFER|1|1|0|0|x5y3",
+"solved key": "LE_BUFFER|1|1|0|LOCAL_INTERCONNECT|0|x5y3"
+},
+"C4_X6_Y5_N0_I23->C4_X6_Y2_N0_I23": {
+"status": "measured for its class",
+"class key": "C4>C4|23|1|0|23|0|4|0|x6y2",
+"solved key": "C4|23|0|3|C4|23|x6Y2"
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|6|X2Y1"
+},
+"LE_BUFFER_X6_Y11_N0_I0->C4_X6_Y7_N0_I12": {
+"status": "measured here (correlation)",
+"class key": "0|C4|12|0|-4|x6y3",
+"solved key": "LE_BUFFER|0|0|4|C4|12|x6y3"
+},
+"C4_X6_Y7_N0_I12->LOCAL_INTERCONNECT_X6_Y9_N0_I9": {
+"status": "measured here (correlation)",
+"class key": "C4|12|0|-2|9|x6y1",
+"solved key": "C4|12|0|-2|LOCAL_INTERCONNECT|9|x6y1"
+},
+"C4_X5_Y7_N0_I13->LOCAL_INTERCONNECT_X6_Y10_N0_I29": {
+"status": "measured for its class",
+"class key": "C4|13|-1|-3|29|x6y2",
+"solved key": "C4|13|-1|-3|LOCAL_INTERCONNECT|29|x6y2"
+},
+"R4_X2_Y8_N0_I11->C4_X4_Y9_N0_I8": {
+"status": "measured for its class",
+"class key": "R4>C4|11|-2|8|0|1|0|x4y0",
+"solved key": "R4|11|-2|-1|C4|8|x4y1"
+},
+"C16_X1_Y1_N0_I5->R4_X2_Y8_N0_I11": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|5|-1|-7|R4|11|X2y0"
+},
+"C4_X5_Y7_N0_I13->LOCAL_INTERCONNECT_X6_Y9_N0_I30": {
+"status": "measured here (correlation)",
+"class key": "C4|13|-1|-2|30|x6y1",
+"solved key": "C4|13|-1|-2|LOCAL_INTERCONNECT|30|x6y1"
+},
+"LE_BUFFER_X6_Y9_N0_I29->C4_X6_Y5_N0_I23": {
+"status": "measured here (correlation)",
+"class key": "29|C4|23|0|-4|x6y1",
+"solved key": "LE_BUFFER|29|0|4|C4|23|x6y1"
+},
+"C4_X6_Y0_N0_I44->LOCAL_INTERCONNECT_X6_Y0_N0_I3": {
+"status": "measured here (correlation)",
+"class key": "C4|44|0|0|3|x6y0",
+"solved key": null
+},
+"LE_BUFFER_X5_Y11_N0_I0->C4_X5_Y7_N0_I12": {
+"status": "measured here (correlation)",
+"class key": "0|C4|12|0|-4|x5y3",
+"solved key": "LE_BUFFER|0|0|4|C4|12|x5y3"
+},
+"IO_DATAIN_X1_Y0_N0_I1->C16_X1_Y1_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|0|-1|C16|5|X1Y1"
+},
+"LE_BUFFER_X6_Y9_N0_I28->C4_X5_Y10_N0_I10": {
+"status": "measured here (correlation)",
+"class key": "28|C4|10|-1|1|x6y1",
+"solved key": "LE_BUFFER|28|1|-1|C4|10|x5y2"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+25,
+25
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 64
+},
+"rd190219": {
+"tried": [
+"21,1,24,3",
+"25,1,28,3"
+],
+"certified": false,
+"seconds": 13
+},
+"rd190214": {
+"tried": [
+"1,19,4,21"
+],
+"region": "1,19,4,21",
+"noena": false,
+"certified": true,
+"decode": "decode: 19 switches decoded, 0 ambiguous destinations; cells: {'routing': 30, 'lut mask': 10, 'other': 16, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "1,19,4,21",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C16_X3_Y1_N0_I6->R4_X4_Y9_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-8|R4|12|x4y1"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"R4_X4_Y9_N0_I12->C4_X5_Y5_N0_I20": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-1|20|0|-4|2|x5y1",
+"solved key": "R4|12|-1|4|C4|20|x5y1"
+},
+"IO_DATAIN_X3_Y0_N2_I0->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|6|x3Y1"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|1|X2Y1"
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"C4_X5_Y2_N0_I20->R4_X2_Y3_N0_I28": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>R4|20|1|0|28|0|x5y3",
+"solved key": "C4|20|3|-1|R4|28|X2y3"
+},
+"C4_X5_Y5_N0_I20->C4_X5_Y2_N0_I20": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|20|1|0|20|0|4|3|x5y2",
+"solved key": "C4|20|0|3|C4|20|x5Y2"
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"R4_X2_Y3_N0_I28->LOCAL_INTERCONNECT_X2_Y3_N0_I25": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|28|0|0|25|X2y3",
+"solved key": "R4|28|0|0|LOCAL_INTERCONNECT|25|X2y3"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 49
+},
+"rd190216": {
+"tried": [
+"17,22,20,24"
+],
+"region": "17,22,20,24",
+"noena": false,
+"certified": true,
+"decode": "decode: 24 switches decoded, 0 ambiguous destinations; cells: {'routing': 41, 'lut mask': 8, 'other': 19, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "17,22,20,24",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"R4_X7_Y13_N0_I4->C4_X9_Y9_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|4|-2|15|0|-4|2|x1y1",
+"solved key": "R4|4|-2|4|C4|15|x1y1"
+},
+"C4_X9_Y9_N0_I15->C4_X9_Y6_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|1|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|3|C4|15|x1y2"
+},
+"C16_X3_Y1_N0_I6->R4_X4_Y9_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-8|R4|12|x4y1"
+},
+"IO_DATAIN_X3_Y0_N2_I0->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|6|x3Y1"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|0|X2Y1"
+},
+"C4_X9_Y2_N0_I15->R4_X6_Y3_N0_I25": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|15|1|0|25|0|x1y3",
+"solved key": "C4|15|3|-1|R4|25|x6y3"
+},
+"R4_X4_Y9_N0_I12->C4_X5_Y5_N0_I20": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-1|20|0|-4|2|x5y1",
+"solved key": "R4|12|-1|4|C4|20|x5y1"
+},
+"R4_X6_Y3_N0_I25->R4_X2_Y3_N0_I26": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|26|X2y3"
+},
+"R4_X2_Y3_N0_I26->LOCAL_INTERCONNECT_X2_Y3_N0_I35": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|26|0|0|35|X2y3",
+"solved key": "R4|26|0|0|LOCAL_INTERCONNECT|35|X2y3"
+},
+"R4_X2_Y3_N0_I28->LOCAL_INTERCONNECT_X2_Y3_N0_I25": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|28|0|0|25|X2y3",
+"solved key": "R4|28|0|0|LOCAL_INTERCONNECT|25|X2y3"
+},
+"C4_X5_Y2_N0_I20->R4_X2_Y3_N0_I28": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>R4|20|1|0|28|0|x5y3",
+"solved key": "C4|20|3|-1|R4|28|X2y3"
+},
+"C16_X2_Y1_N0_I0->R4_X3_Y13_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R4|3|x3y1"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"R4_X3_Y13_N0_I3->R4_X7_Y13_N0_I4": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"C4_X9_Y6_N0_I15->C4_X9_Y2_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|0|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|4|C4|15|x1Y2"
+},
+"C4_X5_Y5_N0_I20->C4_X5_Y2_N0_I20": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|20|1|0|20|0|4|3|x5y2",
+"solved key": "C4|20|0|3|C4|20|x5Y2"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 50
+},
+"rd190217": {
+"tried": [
+"5,25,8,27"
+],
+"region": "5,25,8,27",
+"noena": false,
+"certified": true,
+"decode": "decode: 74 switches decoded, 0 ambiguous destinations; cells: {'routing': 117, 'lut mask': 27, 'other': 17, 'cleared (explained)': 58}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "5,25,8,27",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"LE_BUFFER_X6_Y25_N0_I0->LOCAL_INTERCONNECT_X7_Y25_N0_I15": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "LE_BUFFER|0|-1|0|15|x7y1",
+"solved key": "LE_BUFFER|0|-1|0|LOCAL_INTERCONNECT|15|x7y1"
+},
+"C16_X3_Y1_N0_I5->C16_X3_Y8_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|5|0|-7|C16|0|x3y0"
+},
+"C16_X2_Y1_N0_I4->C16_X2_Y8_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|4|0|-7|C16|0|X2y0"
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I4": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|4|X2Y1"
+},
+"C16_X4_Y11_N0_I0->R4_X5_Y24_N0_I16": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-13|R4|16|x5y0"
+},
+"R4_X5_Y24_N0_I16->C4_X5_Y25_N0_I2": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|16|0|2|0|1|1|x5y0",
+"solved key": "R4|16|0|-1|C4|2|x5y1"
+},
+"C4_X5_Y7_N0_I23->C16_X5_Y0_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C16_X2_Y1_N0_I7->R4_X3_Y11_N0_I10": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|7|-1|-10|R4|10|x3y3"
+},
+"C16_X3_Y8_N0_I0->R4_X4_Y23_N0_I10": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-15|R4|10|x4y3"
+},
+"C16_X4_Y1_N0_I0->C16_X4_Y11_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|0|-10|C16|0|x4y3"
+},
+"R4_X15_Y21_N0_I4->C4_X15_Y17_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|4|0|15|0|-4|0|x7y1",
+"solved key": "R4|4|0|4|C4|15|x7y1"
+},
+"LE_BUFFER_X6_Y25_N0_I2->LOCAL_INTERCONNECT_X7_Y25_N0_I16": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "LE_BUFFER|2|-1|0|16|x7y1",
+"solved key": "LE_BUFFER|2|-1|0|LOCAL_INTERCONNECT|16|x7y1"
+},
+"C4_X5_Y25_N0_I2->LOCAL_INTERCONNECT_X6_Y25_N0_I37": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|2|-1|0|37|x6y1",
+"solved key": "C4|2|-1|0|LOCAL_INTERCONNECT|37|x6y1"
+},
+"R4_X8_Y25_N0_I1->C4_X10_Y21_N0_I13": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|1|-2|13|0|-4|3|x2y1",
+"solved key": "R4|1|-2|4|C4|13|x2y1"
+},
+"C16_X4_Y3_N0_I0->R4_X5_Y10_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-7|R4|12|x5y2"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|7|X2Y1"
+},
+"C4_X15_Y17_N0_I15->C4_X15_Y14_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>C4|15|1|0|15|0|4|1|x7y2",
+"solved key": "C4|15|0|3|C4|15|x7y2"
+},
+"R4_X3_Y11_N0_I10->R4_X6_Y11_N0_I7": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|10|-3|0|R4|7|x6y3"
+},
+"C16_X2_Y8_N0_I0->R4_X3_Y21_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-13|R4|3|x3y1"
+},
+"C4_X10_Y21_N0_I13->R4_X11_Y21_N0_I3": {
+"status": "measured for its class",
+"class key": "C4>R4|13|0|0|3|3|x2y1",
+"solved key": "C4|13|-1|0|R4|3|x3y1"
+},
+"R4_X8_Y11_N0_I25->C4_X8_Y12_N0_I6": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|25|0|6|0|1|3|x0y3",
+"solved key": "R4|25|0|-1|C4|6|x0y0"
+},
+"C4_X15_Y14_N0_I15->C4_X15_Y11_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>C4|15|1|0|15|0|4|2|x7y3",
+"solved key": "C4|15|0|3|C4|15|x7y3"
+},
+"C4_X7_Y24_N0_I9->LOCAL_INTERCONNECT_X7_Y25_N0_I11": {
+"status": "measured for its class",
+"class key": "C4|9|0|-1|11|x7y1",
+"solved key": "C4|9|0|-1|LOCAL_INTERCONNECT|11|x7y1"
+},
+"C16_X4_Y1_N0_I4->C16_X4_Y3_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|4|0|-2|C16|0|x4y3"
+},
+"C4_X5_Y22_N0_I3->LOCAL_INTERCONNECT_X6_Y25_N0_I18": {
+"status": "measured for its class",
+"class key": "C4|3|-1|-3|18|x6y1",
+"solved key": "C4|3|-1|-3|LOCAL_INTERCONNECT|18|x6y1"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X3_Y1_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|5|x3Y1"
+},
+"R4_X5_Y10_N0_I12->C4_X7_Y11_N0_I9": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-2|9|0|1|1|x7y2",
+"solved key": "R4|12|-2|-1|C4|9|x7y3"
+},
+"R4_X6_Y11_N0_I7->C4_X7_Y12_N0_I5": {
+"status": "measured for its class",
+"class key": "R4>C4|7|-1|5|0|1|2|x7y3",
+"solved key": "R4|7|-1|-1|C4|5|x7y0"
+},
+"IO_DATAIN_X3_Y0_N2_I0->C16_X4_Y1_N0_I4": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|4|x4Y1"
+},
+"C4_X8_Y12_N0_I6->LOCAL_INTERCONNECT_X8_Y14_N0_I8": {
+"status": "measured here (correlation)",
+"class key": "C4|6|0|-2|8|x0y2",
+"solved key": "C4|6|0|-2|LOCAL_INTERCONNECT|8|x0y2+hole"
+},
+"R4_X7_Y23_N0_I12->C4_X7_Y24_N0_I9": {
+"status": "measured for its class",
+"class key": "R4>C4|12|0|9|0|1|2|x7y3",
+"solved key": "R4|12|0|-1|C4|9|x7y0"
+},
+"R4_X5_Y14_N0_I32->C4_X5_Y10_N0_I23": {
+"status": "measured here (correlation)",
+"class key": "R4>C4|32|0|23|0|-4|3|x5y2",
+"solved key": "R4|32|0|4|C4|23|x5y2+hole"
+},
+"C4_X7_Y11_N0_I9->LOCAL_INTERCONNECT_X8_Y14_N0_I26": {
+"status": "measured here (correlation)",
+"class key": "C4|9|-1|-3|26|x0y2",
+"solved key": "C4|9|-1|-3|LOCAL_INTERCONNECT|26|x0y2+hole"
+},
+"C4_X11_Y9_N0_I6->R4_X8_Y11_N0_I25": {
+"status": "measured for its class",
+"class key": "C4>R4|6|2|0|25|2|x3y3",
+"solved key": "C4|6|3|-2|R4|25|x0y3"
+},
+"IO_DATAIN_X3_Y0_N4_I1->C16_X4_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|-1|-1|C16|0|x4Y1"
+},
+"R4_X3_Y21_N0_I3->C4_X5_Y22_N0_I3": {
+"status": "measured for its class",
+"class key": "R4>C4|3|-2|3|0|1|2|x5y1",
+"solved key": "R4|3|-2|-1|C4|3|x5y2"
+},
+"R4_X4_Y23_N0_I10->R4_X7_Y23_N0_I12": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|10|-3|0|R4|12|x7y3"
+},
+"C4_X11_Y6_N0_I6->C4_X11_Y9_N0_I6": {
+"status": "measured for its class",
+"class key": "C4>C4|6|2|0|6|0|-1|3|x3y0",
+"solved key": "C4|6|0|-3|C4|6|x3y1"
+},
+"C4_X15_Y8_N0_I15->C4_X15_Y4_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>C4|15|0|0|15|0|4|3|x7y0",
+"solved key": "C4|15|0|4|C4|15|x7y0"
+},
+"C4_X15_Y4_N0_I15->R4_X12_Y5_N0_I25": {
+"status": "measured for its class",
+"class key": "C4>R4|15|1|0|25|0|x7y1",
+"solved key": "C4|15|3|-1|R4|25|X12y1+spine"
+},
+"R4_X12_Y5_N0_I25->C4_X11_Y6_N0_I6": {
+"status": "measured for its class",
+"class key": "R4>C4|25|1|6|0|1|0|x3y1",
+"solved key": "R4|25|1|-1|C4|6|x3y2"
+},
+"C4_X7_Y12_N0_I5->LOCAL_INTERCONNECT_X8_Y14_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|5|-1|-2|21|x0y2",
+"solved key": "C4|5|-1|-2|LOCAL_INTERCONNECT|21|x0y2+hole"
+},
+"C16_X5_Y0_N0_I7->LOCAL_INTERCONNECT_X6_Y0_N0_I16": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X5_Y10_N0_I23->C4_X5_Y7_N0_I23": {
+"status": "measured for its class",
+"class key": "C4>C4|23|1|0|23|0|4|0|x5y3",
+"solved key": "C4|23|0|3|C4|23|x5y3"
+},
+"R4_X11_Y21_N0_I3->R4_X15_Y21_N0_I4": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1+spine"
+},
+"LE_BUFFER_X8_Y14_N0_I29->R4_X5_Y14_N0_I32": {
+"status": "rule",
+"class key": "29|R4|32|-3|0|x0y2",
+"solved key": "LE_BUFFER|29|3|0|R4|32|x5y2+hole"
+},
+"C4_X15_Y11_N0_I15->C4_X15_Y8_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>C4|15|1|0|15|0|4|3|x7y0",
+"solved key": "C4|15|0|3|C4|15|x7y0"
+},
+"LE_BUFFER_X7_Y25_N0_I0->R4_X8_Y25_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "0|R4|1|1|0|x7y1",
+"solved key": "LE_BUFFER|0|-1|0|R4|1|x0y1"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+18,
+18
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 57
+},
+"rd190222": {
+"tried": [
+"25,7,28,9",
+"29,7,32,9"
+],
+"certified": false,
+"seconds": 27
+},
+"rd190223": {
+"tried": [
+"13,10,16,12",
+"17,10,20,12"
+],
+"certified": false,
+"seconds": 31
+},
+"rd190221": {
+"tried": [
+"37,4,40,6"
+],
+"region": "37,4,40,6",
+"noena": false,
+"certified": true,
+"decode": "decode: 28 switches decoded, 0 ambiguous destinations; cells: {'routing': 45, 'lut mask': 8, 'other': 16, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "37,4,40,6",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"R4_X2_Y3_N0_I26->LOCAL_INTERCONNECT_X2_Y3_N0_I35": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|26|0|0|35|X2y3",
+"solved key": "R4|26|0|0|LOCAL_INTERCONNECT|35|X2y3"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|1|X2Y1"
+},
+"R4_X6_Y3_N0_I25->R4_X2_Y3_N0_I26": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|26|X2y3"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|5|X2Y1"
+},
+"R4_X7_Y13_N0_I4->C4_X9_Y9_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|4|-2|15|0|-4|2|x1y1",
+"solved key": "R4|4|-2|4|C4|15|x1y1"
+},
+"C4_X9_Y9_N0_I15->C4_X9_Y6_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|1|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|3|C4|15|x1y2"
+},
+"C4_X9_Y6_N0_I15->C4_X9_Y2_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|0|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|4|C4|15|x1Y2"
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|0|X2Y1"
+},
+"C16_X2_Y1_N0_I5->R4_X3_Y6_N0_I14": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|5|-1|-5|R4|14|x3y2"
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"C4_X5_Y2_N0_I22->R4_X2_Y3_N0_I32": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|22|1|0|32|0|x5y3",
+"solved key": "C4|22|3|-1|R4|32|X2y3"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"R4_X3_Y13_N0_I3->R4_X7_Y13_N0_I4": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"R4_X2_Y3_N0_I32->LOCAL_INTERCONNECT_X2_Y3_N0_I29": {
+"status": "measured here",
+"class key": "R4|32|0|0|29|X2y3",
+"solved key": "R4|32|0|0|LOCAL_INTERCONNECT|29|X2y3"
+},
+"C16_X2_Y1_N0_I0->R4_X3_Y13_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R4|3|x3y1"
+},
+"C4_X9_Y2_N0_I15->R4_X6_Y3_N0_I25": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|15|1|0|25|0|x1y3",
+"solved key": "C4|15|3|-1|R4|25|x6y3"
+},
+"R4_X3_Y6_N0_I14->C4_X5_Y2_N0_I22": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|14|-2|22|0|-4|3|x5y2",
+"solved key": "R4|14|-2|4|C4|22|x5Y2"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+8,
+8
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 53
+},
+"rd190228": {
+"tried": [
+"1,22,4,24",
+"5,22,8,24"
+],
+"certified": false,
+"seconds": 15
+},
+"rd190220": {
+"tried": [
+"9,4,12,6",
+"13,4,16,6"
+],
+"region": "13,4,16,6",
+"noena": false,
+"certified": true,
+"decode": "decode: 59 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 16, 'routing': 88, 'other': 17, 'cleared (explained)': 59}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "13,4,16,6",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C4_X8_Y4_N0_I2->LOCAL_INTERCONNECT_X9_Y6_N0_I31": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|2|-1|-2|31|x1y2",
+"solved key": "C4|2|-1|-2|LOCAL_INTERCONNECT|31|x1y2"
+},
+"LE_BUFFER_X15_Y6_N0_I1->C4_X14_Y2_N0_I12": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "1|C4|12|-1|-4|x7y2",
+"solved key": "LE_BUFFER|1|1|4|C4|12|X14Y2"
+},
+"R4_X3_Y6_N0_I14->R4_X6_Y6_N0_I11": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|14|-3|0|R4|11|x6y2"
+},
+"C4_X14_Y6_N0_I1->LOCAL_INTERCONNECT_X15_Y6_N0_I18": {
+"status": "measured for its class",
+"class key": "C4|1|-1|0|18|x7y2",
+"solved key": "C4|1|-1|0|LOCAL_INTERCONNECT|18|x7y2"
+},
+"C4_X15_Y4_N0_I4->LOCAL_INTERCONNECT_X15_Y6_N0_I5": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|4|0|-2|5|x7y2",
+"solved key": "C4|4|0|-2|LOCAL_INTERCONNECT|5|x7y2"
+},
+"R24_X4_Y3_N0_I0->C4_X14_Y4_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-10|-1|C4|5|X14y0+spine"
+},
+"C4_X6_Y2_N0_I22->C4_X6_Y0_N0_I40": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X15_Y6_N0_I5->LOCAL_INTERCONNECT_X15_Y6_N0_I6": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|5|0|0|6|x7y2",
+"solved key": "C4|5|0|0|LOCAL_INTERCONNECT|6|x7y2"
+},
+"R4_X6_Y6_N0_I31->C4_X6_Y2_N0_I22": {
+"status": "measured for its class",
+"class key": "R4>C4|31|0|22|0|-4|0|x6y2",
+"solved key": "R4|31|0|4|C4|22|x6Y2"
+},
+"R4_X6_Y6_N0_I11->LOCAL_INTERCONNECT_X9_Y6_N0_I35": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|11|-3|0|35|x1y2",
+"solved key": "R4|11|-3|0|LOCAL_INTERCONNECT|35|x1y2"
+},
+"R4_X8_Y3_N0_I19->C4_X8_Y4_N0_I2": {
+"status": "measured for its class",
+"class key": "R4>C4|19|0|2|0|1|3|x0y3",
+"solved key": "R4|19|0|-1|C4|2|x0y0"
+},
+"C16_X3_Y1_N0_I6->R4_X4_Y6_N0_I15": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-5|R4|15|x4y2"
+},
+"R4_X6_Y6_N0_I31->C4_X7_Y2_N0_I22": {
+"status": "measured for its class",
+"class key": "R4>C4|31|-1|22|0|-4|1|x7y2",
+"solved key": "R4|31|-1|4|C4|22|x7Y2"
+},
+"C4_X7_Y2_N0_I22->R4_X8_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>R4|22|1|0|15|2|x7y3",
+"solved key": "C4|22|-1|-1|R4|15|x0y3"
+},
+"R24_X3_Y5_N0_I0->C4_X15_Y6_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-12|-1|C4|5|x7y2+spine"
+},
+"C16_X3_Y1_N0_I3->R24_X4_Y3_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|3|-1|-2|R24|0|x4y3"
+},
+"C16_X2_Y1_N0_I5->R4_X3_Y6_N0_I14": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|5|-1|-5|R4|14|x3y2"
+},
+"LE_BUFFER_X9_Y6_N0_I31->R4_X6_Y6_N0_I31": {
+"status": "rule",
+"class key": "31|R4|31|-3|0|x1y2",
+"solved key": "LE_BUFFER|31|3|0|R4|31|x6y2"
+},
+"LE_BUFFER_X15_Y5_N0_I1->C4_X14_Y6_N0_I1": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "1|C4|1|-1|1|x7y1",
+"solved key": "LE_BUFFER|1|1|-1|C4|1|X14y2"
+},
+"C16_X2_Y1_N0_I3->R24_X3_Y5_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|3|-1|-4|R24|0|x3y1"
+},
+"_control": [
+"ctlmux|15|6|5|2",
+"ctlmux|15|6|0|3",
+"ctlport|15|6|ENA"
+],
+"IO_DATAIN_X3_Y0_N4_I0->C16_X3_Y1_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|3|x3Y1"
+},
+"C4_X6_Y0_N0_I40->LOCAL_INTERCONNECT_X6_Y0_N0_I2": {
+"status": "measured here (correlation)",
+"class key": "C4|40|0|0|2|x6y0",
+"solved key": null
+},
+"IO_DATAIN_X3_Y0_N2_I1->C16_X2_Y1_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|3|X2Y1"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|0|-1|C16|6|x3Y1"
+},
+"R4_X4_Y6_N0_I15->R4_X7_Y6_N0_I12": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|15|-3|0|R4|12|x7y2"
+},
+"R4_X7_Y6_N0_I12->LOCAL_INTERCONNECT_X9_Y6_N0_I26": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|12|-2|0|26|x1y2",
+"solved key": "R4|12|-2|0|LOCAL_INTERCONNECT|26|x1y2"
+},
+"C4_X14_Y4_N0_I5->LOCAL_INTERCONNECT_X15_Y5_N0_I16": {
+"status": "measured for its class",
+"class key": "C4|5|-1|-1|16|x7y1",
+"solved key": "C4|5|-1|-1|LOCAL_INTERCONNECT|16|x7y1"
+},
+"C4_X15_Y4_N0_I9->LOCAL_INTERCONNECT_X15_Y5_N0_I11": {
+"status": "measured for its class",
+"class key": "C4|9|0|-1|11|x7y1",
+"solved key": "C4|9|0|-1|LOCAL_INTERCONNECT|11|x7y1"
+},
+"R4_X11_Y3_N0_I15->R4_X14_Y3_N0_I12": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|15|-3|0|R4|12|X14y3+spine+sp"
+},
+"R4_X11_Y3_N0_I19->R4_X8_Y3_N0_I19": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|19|3|0|R4|19|x0y3"
+},
+"R4_X8_Y3_N0_I15->R4_X11_Y3_N0_I15": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|15|-3|0|R4|15|x3y3+sp"
+},
+"R4_X14_Y3_N0_I12->C4_X15_Y4_N0_I9": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-1|9|0|1|2|x7y3",
+"solved key": "R4|12|-1|-1|C4|9|x7y0"
+},
+"R4_X15_Y3_N0_I5->C4_X15_Y4_N0_I4": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|5|0|4|0|1|2|x7y3",
+"solved key": "R4|5|0|-1|C4|4|x7y0"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|5|X2Y1"
+},
+"C4_X14_Y2_N0_I12->R4_X11_Y3_N0_I19": {
+"status": "measured for its class",
+"class key": "C4>R4|12|1|0|19|1|X14y3",
+"solved key": "C4|12|3|-1|R4|19|x3y3+spine"
+},
+"R24_X4_Y3_N0_I0->R4_X15_Y3_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-11|0|R4|5|x7y3+spine"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+15,
+15
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 72
+},
+"rd190224": {
+"tried": [
+"1,13,4,15",
+"5,13,8,15"
+],
+"region": "5,13,8,15",
+"noena": false,
+"certified": true,
+"decode": "decode: 48 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 44, 'routing': 73, 'other': 18, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "5,13,8,15",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C16_X3_Y1_N0_I0->R4_X4_Y13_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R4|12|x4y1"
+},
+"R4_X4_Y13_N0_I12->LOCAL_INTERCONNECT_X6_Y13_N0_I26": {
+"status": "measured for its class",
+"class key": "R4|12|-2|0|26|x6y1",
+"solved key": "R4|12|-2|0|LOCAL_INTERCONNECT|26|x6y1"
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I4": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|4|X2Y1"
+},
+"R4_X5_Y10_N0_I5->C4_X5_Y11_N0_I4": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|5|0|4|0|1|3|x5y2",
+"solved key": "R4|5|0|-1|C4|4|x5y3"
+},
+"C16_X5_Y0_N0_I7->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X5_Y10_N0_I3->LOCAL_INTERCONNECT_X6_Y13_N0_I18": {
+"status": "measured here",
+"class key": "C4|3|-1|-3|18|x6y1",
+"solved key": "C4|3|-1|-3|LOCAL_INTERCONNECT|18|x6y1"
+},
+"C16_X4_Y1_N0_I0->R4_X5_Y10_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-9|R4|5|x5y2"
+},
+"R4_X3_Y5_N0_I3->C4_X5_Y6_N0_I3": {
+"status": "measured for its class",
+"class key": "R4>C4|3|-2|3|0|1|2|x5y1",
+"solved key": "R4|3|-2|-1|C4|3|x5y2"
+},
+"R4_X4_Y13_N0_I16->LOCAL_INTERCONNECT_X6_Y13_N0_I3": {
+"status": "measured for its class",
+"class key": "R4|16|-2|0|3|x6y1",
+"solved key": "R4|16|-2|0|LOCAL_INTERCONNECT|3|x6y1"
+},
+"C4_X5_Y9_N0_I22->C4_X5_Y7_N0_I23": {
+"status": "measured for its class",
+"class key": "C4>C4|22|2|0|23|0|4|0|x5y3",
+"solved key": "C4|22|0|2|C4|23|x5y3"
+},
+"IO_DATAIN_X3_Y0_N4_I1->C16_X4_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|-1|-1|C16|0|x4Y1"
+},
+"C4_X5_Y6_N0_I3->C4_X5_Y10_N0_I3": {
+"status": "measured for its class",
+"class key": "C4>C4|3|3|0|3|0|-1|2|x5y1",
+"solved key": "C4|3|0|-4|C4|3|x5y2"
+},
+"R4_X4_Y13_N0_I12->LOCAL_INTERCONNECT_X6_Y13_N0_I36": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|12|-2|0|36|x6y1",
+"solved key": "R4|12|-2|0|LOCAL_INTERCONNECT|36|x6y1"
+},
+"C4_X5_Y7_N0_I23->C16_X5_Y0_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X5_Y11_N0_I4->LOCAL_INTERCONNECT_X6_Y13_N0_I19": {
+"status": "measured for its class",
+"class key": "C4|4|-1|-2|19|x6y1",
+"solved key": "C4|4|-1|-2|LOCAL_INTERCONNECT|19|x6y1"
+},
+"IO_DATAIN_X3_Y0_N2_I1->C16_X3_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|0|-1|C16|0|x3Y1"
+},
+"LE_BUFFER_X6_Y13_N0_I30->C4_X5_Y9_N0_I22": {
+"status": "measured here (driver)",
+"class key": "30|C4|22|-1|-4|x6y1",
+"solved key": "LE_BUFFER|30|1|4|C4|22|x5y1"
+},
+"C16_X2_Y1_N0_I4->R4_X3_Y5_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|4|-1|-4|R4|3|x3y1"
+},
+"IO_DATAIN_X3_Y0_N1_I0->C16_X3_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|1|x3Y1"
+},
+"C16_X3_Y1_N0_I1->R4_X4_Y13_N0_I16": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|-1|-12|R4|16|x4y1"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+24,
+24
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 56
+},
+"rd190225": {
+"tried": [
+"29,13,32,15"
+],
+"region": "29,13,32,15",
+"noena": false,
+"certified": true,
+"decode": "decode: 21 switches decoded, 0 ambiguous destinations; cells: {'routing': 35, 'other': 14, 'lut mask': 4, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "29,13,32,15",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"R4_X3_Y13_N0_I3->R4_X7_Y13_N0_I4": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|0|X2Y1"
+},
+"R4_X6_Y3_N0_I25->R4_X2_Y3_N0_I26": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|26|X2y3"
+},
+"R4_X7_Y13_N0_I4->C4_X9_Y9_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|4|-2|15|0|-4|2|x1y1",
+"solved key": "R4|4|-2|4|C4|15|x1y1"
+},
+"C16_X2_Y1_N0_I0->R4_X3_Y13_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R4|3|x3y1"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|1|X2Y1"
+},
+"C4_X9_Y2_N0_I15->R4_X6_Y3_N0_I25": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|15|1|0|25|0|x1y3",
+"solved key": "C4|15|3|-1|R4|25|x6y3"
+},
+"C4_X9_Y9_N0_I15->C4_X9_Y6_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|1|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|3|C4|15|x1y2"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"R4_X2_Y3_N0_I26->LOCAL_INTERCONNECT_X2_Y3_N0_I23": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|26|0|0|23|X2y3",
+"solved key": "R4|26|0|0|LOCAL_INTERCONNECT|23|X2y3"
+},
+"C4_X9_Y6_N0_I15->C4_X9_Y2_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|0|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|4|C4|15|x1Y2"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 50
+},
+"rd190231": {
+"tried": [
+"5,1,8,3",
+"9,1,12,3"
+],
+"certified": false,
+"seconds": 18
+},
+"rd190227": {
+"tried": [
+"13,19,16,21"
+],
+"region": "13,19,16,21",
+"noena": false,
+"certified": true,
+"decode": "decode: 28 switches decoded, 0 ambiguous destinations; cells: {'routing': 48, 'lut mask': 10, 'other': 15, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "13,19,16,21",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C4_X2_Y2_N0_I19->LOCAL_INTERCONNECT_X2_Y3_N0_I10": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|19|0|-1|10|X2y3",
+"solved key": "C4|19|0|-1|LOCAL_INTERCONNECT|10|X2y3"
+},
+"C4_X5_Y5_N0_I20->R4_X2_Y6_N0_I27": {
+"status": "measured for its class",
+"class key": "C4>R4|20|1|0|27|3|x5y2",
+"solved key": "C4|20|3|-1|R4|27|X2y2"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"R4_X6_Y3_N0_I25->R4_X2_Y3_N0_I26": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|26|X2y3"
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"C16_X2_Y1_N0_I0->R4_X3_Y13_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R4|3|x3y1"
+},
+"IO_DATAIN_X1_Y0_N0_I1->C16_X2_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|-1|-1|C16|0|X2Y1"
+},
+"IO_DATAIN_X3_Y0_N2_I0->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|6|x3Y1"
+},
+"C4_X9_Y6_N0_I15->C4_X9_Y2_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|0|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|4|C4|15|x1Y2"
+},
+"C4_X9_Y9_N0_I15->C4_X9_Y6_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|1|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|3|C4|15|x1y2"
+},
+"C4_X9_Y2_N0_I15->R4_X6_Y3_N0_I25": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|15|1|0|25|0|x1y3",
+"solved key": "C4|15|3|-1|R4|25|x6y3"
+},
+"R4_X2_Y3_N0_I26->LOCAL_INTERCONNECT_X2_Y3_N0_I23": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|26|0|0|23|X2y3",
+"solved key": "R4|26|0|0|LOCAL_INTERCONNECT|23|X2y3"
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"R4_X7_Y13_N0_I4->C4_X9_Y9_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|4|-2|15|0|-4|2|x1y1",
+"solved key": "R4|4|-2|4|C4|15|x1y1"
+},
+"R4_X2_Y6_N0_I27->C4_X2_Y2_N0_I19": {
+"status": "measured for its class",
+"class key": "R4>C4|27|0|19|0|-4|0|X2y2",
+"solved key": "R4|27|0|4|C4|19|X2Y2"
+},
+"R4_X4_Y9_N0_I12->C4_X5_Y5_N0_I20": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-1|20|0|-4|2|x5y1",
+"solved key": "R4|12|-1|4|C4|20|x5y1"
+},
+"C16_X3_Y1_N0_I6->R4_X4_Y9_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-8|R4|12|x4y1"
+},
+"R4_X3_Y13_N0_I3->R4_X7_Y13_N0_I4": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|1|X2Y1"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+8,
+8
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 56
+},
+"rd190229": {
+"tried": [
+"29,22,32,24"
+],
+"region": "29,22,32,24",
+"noena": false,
+"certified": true,
+"decode": "decode: 17 switches decoded, 0 ambiguous destinations; cells: {'routing': 26, 'lut mask': 8, 'other': 17, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "29,22,32,24",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"R4_X2_Y3_N0_I32->LOCAL_INTERCONNECT_X2_Y3_N0_I29": {
+"status": "measured here",
+"class key": "R4|32|0|0|29|X2y3",
+"solved key": "R4|32|0|0|LOCAL_INTERCONNECT|29|X2y3"
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"IO_DATAIN_X3_Y0_N1_I1->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|1|X2Y1"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"C16_X2_Y1_N0_I5->R4_X3_Y6_N0_I14": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|5|-1|-5|R4|14|x3y2"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"C4_X5_Y2_N0_I22->R4_X2_Y3_N0_I32": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|22|1|0|32|0|x5y3",
+"solved key": "C4|22|3|-1|R4|32|X2y3"
+},
+"R4_X3_Y6_N0_I14->C4_X5_Y2_N0_I22": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|14|-2|22|0|-4|3|x5y2",
+"solved key": "R4|14|-2|4|C4|22|x5Y2"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|5|X2Y1"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 47
+},
+"rd190226": {
+"tried": [
+"25,16,28,18",
+"29,16,32,18"
+],
+"certified": false,
+"seconds": 81
+},
+"rd190232": {
+"tried": [
+"33,1,36,3"
+],
+"region": "33,1,36,3",
+"noena": false,
+"certified": true,
+"decode": "decode: 18 switches decoded, 0 ambiguous destinations; cells: {'routing': 29, 'lut mask': 12, 'other': 15, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "33,1,36,3",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"IO_DATAIN_X3_Y0_N2_I0->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|6|x3Y1"
+},
+"C16_X3_Y1_N0_I6->R4_X4_Y9_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-8|R4|12|x4y1"
+},
+"C4_X5_Y5_N0_I20->C4_X5_Y2_N0_I20": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|20|1|0|20|0|4|3|x5y2",
+"solved key": "C4|20|0|3|C4|20|x5Y2"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"R4_X2_Y3_N0_I28->LOCAL_INTERCONNECT_X2_Y3_N0_I25": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|28|0|0|25|X2y3",
+"solved key": "R4|28|0|0|LOCAL_INTERCONNECT|25|X2y3"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X5_Y2_N0_I20->R4_X2_Y3_N0_I28": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>R4|20|1|0|28|0|x5y3",
+"solved key": "C4|20|3|-1|R4|28|X2y3"
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|1|X2Y1"
+},
+"R4_X4_Y9_N0_I12->C4_X5_Y5_N0_I20": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-1|20|0|-4|2|x5y1",
+"solved key": "R4|12|-1|4|C4|20|x5y1"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 55
+},
+"rd190236": {
+"tried": [
+"25,10,28,12",
+"29,10,32,12"
+],
+"certified": false,
+"seconds": 18
+},
+"rd190238": {
+"tried": [
+"9,16,12,18",
+"13,16,16,18"
+],
+"certified": false,
+"seconds": 10
+},
+"rd190234": {
+"tried": [
+"9,7,12,9"
+],
+"region": "9,7,12,9",
+"noena": false,
+"certified": true,
+"decode": "decode: 12 switches decoded, 0 ambiguous destinations; cells: {'routing': 18, 'lut mask': 12, 'other': 15, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "9,7,12,9",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"IO_DATAIN_X3_Y0_N1_I1->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|1|X2Y1"
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+6,
+6
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 51
+},
+"rd190233": {
+"tried": [
+"21,4,24,6",
+"25,4,28,6"
+],
+"region": "25,4,28,6",
+"noena": false,
+"certified": true,
+"decode": "decode: 47 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 14, 'routing': 74, 'other': 18, 'cleared (explained)': 58}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "25,4,28,6",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"R4_X15_Y3_N0_I15->R4_X19_Y3_N0_I15": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|15|-4|0|R4|15|X19y3"
+},
+"R4_X12_Y3_N0_I19->R4_X8_Y3_N0_I19": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|19|4|0|R4|19|x0y3"
+},
+"C4_X26_Y4_N0_I9->LOCAL_INTERCONNECT_X27_Y6_N0_I36": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|9|-1|-2|36|x3y2",
+"solved key": "C4|9|-1|-2|LOCAL_INTERCONNECT|36|x3y2"
+},
+"R4_X6_Y6_N0_I31->C4_X6_Y2_N0_I22": {
+"status": "measured for its class",
+"class key": "R4>C4|31|0|22|0|-4|0|x6y2",
+"solved key": "R4|31|0|4|C4|22|x6Y2"
+},
+"IO_DATAIN_X3_Y0_N2_I1->C16_X2_Y1_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|1|-1|C16|3|X2Y1"
+},
+"C4_X26_Y6_N0_I5->LOCAL_INTERCONNECT_X27_Y6_N0_I20": {
+"status": "measured for its class",
+"class key": "C4|5|-1|0|20|x3y2",
+"solved key": "C4|5|-1|0|LOCAL_INTERCONNECT|20|x3y2"
+},
+"C16_X3_Y1_N0_I6->R4_X4_Y6_N0_I15": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-5|R4|15|x4y2"
+},
+"LE_BUFFER_X27_Y6_N0_I1->C4_X26_Y2_N0_I12": {
+"status": "measured for its class",
+"class key": "1|C4|12|-1|-4|x3y2",
+"solved key": "LE_BUFFER|1|1|4|C4|12|X26Y2"
+},
+"C16_X2_Y1_N0_I3->R24_X3_Y5_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|3|-1|-4|R24|0|x3y1"
+},
+"R4_X26_Y3_N0_I12->C4_X26_Y4_N0_I9": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4>C4|12|0|9|0|1|1|X26y3",
+"solved key": "R4|12|0|-1|C4|9|X26y0"
+},
+"IO_DATAIN_X3_Y0_N4_I1->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|1|0|-1|C16|6|x3Y1"
+},
+"R4_X16_Y3_N0_I19->R4_X12_Y3_N0_I19": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|19|4|0|R4|19|X12y3+spine+sp"
+},
+"R4_X6_Y6_N0_I31->C4_X7_Y2_N0_I22": {
+"status": "measured for its class",
+"class key": "R4>C4|31|-1|22|0|-4|1|x7y2",
+"solved key": "R4|31|-1|4|C4|22|x7Y2"
+},
+"C4_X7_Y2_N0_I22->R4_X8_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "C4>R4|22|1|0|15|2|x7y3",
+"solved key": "C4|22|-1|-1|R4|15|x0y3"
+},
+"R4_X11_Y3_N0_I15->R4_X15_Y3_N0_I15": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|15|-4|0|R4|15|x7y3+spine"
+},
+"R4_X8_Y3_N0_I19->C4_X8_Y4_N0_I2": {
+"status": "measured for its class",
+"class key": "R4>C4|19|0|2|0|1|3|x0y3",
+"solved key": "R4|19|0|-1|C4|2|x0y0"
+},
+"R4_X23_Y3_N0_I15->R4_X26_Y3_N0_I12": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|15|-3|0|R4|12|X26y3"
+},
+"C4_X8_Y4_N0_I2->LOCAL_INTERCONNECT_X9_Y6_N0_I31": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|2|-1|-2|31|x1y2",
+"solved key": "C4|2|-1|-2|LOCAL_INTERCONNECT|31|x1y2"
+},
+"R4_X8_Y3_N0_I15->R4_X11_Y3_N0_I15": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": null,
+"solved key": "R4|15|-3|0|R4|15|x3y3+sp"
+},
+"R4_X19_Y3_N0_I15->R4_X23_Y3_N0_I15": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|15|-4|0|R4|15|x7y3"
+},
+"R4_X5_Y6_N0_I5->R4_X9_Y6_N0_I9": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|5|-4|0|R4|9|x1y2"
+},
+"C4_X6_Y2_N0_I22->C4_X6_Y0_N0_I40": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"IO_DATAIN_X3_Y0_N1_I0->C16_X4_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|6|x4Y1"
+},
+"R24_X3_Y5_N0_I0->C4_X26_Y6_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "R24|0|-23|-1|C4|5|X26y2+spine"
+},
+"C4_X6_Y0_N0_I40->LOCAL_INTERCONNECT_X6_Y0_N0_I2": {
+"status": "measured here (correlation)",
+"class key": "C4|40|0|0|2|x6y0",
+"solved key": null
+},
+"R4_X23_Y3_N0_I19->R4_X20_Y3_N0_I19": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|19|3|0|R4|19|x4y3"
+},
+"R4_X4_Y6_N0_I15->R4_X7_Y6_N0_I12": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|15|-3|0|R4|12|x7y2"
+},
+"R4_X9_Y6_N0_I9->LOCAL_INTERCONNECT_X9_Y6_N0_I35": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|9|0|0|35|x1y2",
+"solved key": "R4|9|0|0|LOCAL_INTERCONNECT|35|x1y2"
+},
+"LE_BUFFER_X9_Y6_N0_I31->R4_X6_Y6_N0_I31": {
+"status": "rule",
+"class key": "31|R4|31|-3|0|x1y2",
+"solved key": "LE_BUFFER|31|3|0|R4|31|x6y2"
+},
+"R4_X20_Y3_N0_I19->R4_X16_Y3_N0_I19": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|19|4|0|R4|19|x0y3"
+},
+"C4_X26_Y2_N0_I12->R4_X23_Y3_N0_I19": {
+"status": "measured for its class",
+"class key": "C4>R4|12|1|0|19|1|X26y3",
+"solved key": "C4|12|3|-1|R4|19|x7y3"
+},
+"R4_X7_Y6_N0_I12->LOCAL_INTERCONNECT_X9_Y6_N0_I26": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|12|-2|0|26|x1y2",
+"solved key": "R4|12|-2|0|LOCAL_INTERCONNECT|26|x1y2"
+},
+"C16_X4_Y1_N0_I6->R4_X5_Y6_N0_I5": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-5|R4|5|x5y2"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+11,
+11
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 65
+},
+"rd190235": {
+"tried": [
+"37,7,40,9"
+],
+"region": "37,7,40,9",
+"noena": false,
+"certified": true,
+"decode": "decode: 24 switches decoded, 0 ambiguous destinations; cells: {'routing': 41, 'lut mask': 4, 'other': 17, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "37,7,40,9",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"R4_X2_Y3_N0_I28->LOCAL_INTERCONNECT_X2_Y3_N0_I25": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|28|0|0|25|X2y3",
+"solved key": "R4|28|0|0|LOCAL_INTERCONNECT|25|X2y3"
+},
+"R4_X6_Y3_N0_I25->R4_X2_Y3_N0_I26": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|25|4|0|R4|26|X2y3"
+},
+"IO_DATAIN_X3_Y0_N2_I0->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|6|x3Y1"
+},
+"C16_X3_Y1_N0_I6->R4_X4_Y9_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-8|R4|12|x4y1"
+},
+"IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I0": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|-1|-1|C16|0|X2Y1"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"R4_X4_Y9_N0_I12->C4_X5_Y5_N0_I20": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-1|20|0|-4|2|x5y1",
+"solved key": "R4|12|-1|4|C4|20|x5y1"
+},
+"R4_X3_Y13_N0_I3->R4_X7_Y13_N0_I4": {
+"status": "rule",
+"class key": null,
+"solved key": "R4|3|-4|0|R4|4|x7y1"
+},
+"C4_X9_Y9_N0_I15->C4_X9_Y6_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|1|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|3|C4|15|x1y2"
+},
+"R4_X7_Y13_N0_I4->C4_X9_Y9_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "R4>C4|4|-2|15|0|-4|2|x1y1",
+"solved key": "R4|4|-2|4|C4|15|x1y1"
+},
+"C4_X5_Y5_N0_I20->C4_X5_Y2_N0_I20": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|20|1|0|20|0|4|3|x5y2",
+"solved key": "C4|20|0|3|C4|20|x5Y2"
+},
+"C16_X2_Y1_N0_I0->R4_X3_Y13_N0_I3": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|0|-1|-12|R4|3|x3y1"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"R4_X2_Y3_N0_I26->LOCAL_INTERCONNECT_X2_Y3_N0_I35": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|26|0|0|35|X2y3",
+"solved key": "R4|26|0|0|LOCAL_INTERCONNECT|35|X2y3"
+},
+"C4_X5_Y2_N0_I20->R4_X2_Y3_N0_I28": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>R4|20|1|0|28|0|x5y3",
+"solved key": "C4|20|3|-1|R4|28|X2y3"
+},
+"C4_X9_Y2_N0_I15->R4_X6_Y3_N0_I25": {
+"status": "measured (pooled corner)",
+"class key": "C4>R4|15|1|0|25|0|x1y3",
+"solved key": "C4|15|3|-1|R4|25|x6y3"
+},
+"C4_X9_Y6_N0_I15->C4_X9_Y2_N0_I15": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|15|0|0|15|0|4|3|x1y2",
+"solved key": "C4|15|0|4|C4|15|x1Y2"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 53
+},
+"rd190230": {
+"tried": [
+"17,25,20,27",
+"21,25,24,27"
+],
+"certified": false,
+"seconds": 119
+},
+"rd190239": {
+"tried": [
+"37,16,40,18"
+],
+"region": "37,16,40,18",
+"noena": false,
+"certified": true,
+"decode": "decode: 18 switches decoded, 0 ambiguous destinations; cells: {'routing': 29, 'lut mask': 12, 'other': 15, 'cleared (explained)': 56}",
+"equivalent": true,
+"tables": "1b7eab2d38878e75",
+"settings": {
+"C10LP_GOALD": "1",
+"C10LP_M9K_GENERAL": "1",
+"C10LP_OUT_REGION": "1,1,40,28",
+"C10LP_REGIONS": "37,16,40,18",
+"C10LP_ROM_SKIP": "0",
+"C10LP_SEED_EARLY": "6",
+"C10LP_STRICT": "1",
+"NPNR_PAR": "2"
+},
+"commit": "51df901",
+"dirty": [],
+"switches": {
+"C4_X5_Y2_N0_I20->R4_X2_Y3_N0_I28": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4>R4|20|1|0|28|0|x5y3",
+"solved key": "C4|20|3|-1|R4|28|X2y3"
+},
+"IO_DATAIN_X3_Y0_N4_I0->C16_X2_Y1_N0_I1": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|1|-1|C16|1|X2Y1"
+},
+"C4_X2_Y2_N0_I7->LOCAL_INTERCONNECT_X2_Y3_N0_I0": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "C4|7|0|-1|0|X2y3",
+"solved key": "C4|7|0|-1|LOCAL_INTERCONNECT|0|X2y3"
+},
+"IO_DATAIN_X3_Y0_N2_I0->C16_X3_Y1_N0_I6": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "IO_DATAIN|0|0|-1|C16|6|x3Y1"
+},
+"C16_X3_Y1_N0_I6->R4_X4_Y9_N0_I12": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|6|-1|-8|R4|12|x4y1"
+},
+"C4_X5_Y5_N0_I20->C4_X5_Y2_N0_I20": {
+"status": "measured (pooled corner)",
+"class key": "C4>C4|20|1|0|20|0|4|3|x5y2",
+"solved key": "C4|20|0|3|C4|20|x5Y2"
+},
+"C4_X5_Y0_N0_I46->LOCAL_INTERCONNECT_X6_Y0_N0_I21": {
+"status": "measured here (correlation)",
+"class key": "C4|46|-1|0|21|x6y0",
+"solved key": null
+},
+"R4_X4_Y9_N0_I12->C4_X5_Y5_N0_I20": {
+"status": "measured for its class",
+"class key": "R4>C4|12|-1|20|0|-4|2|x5y1",
+"solved key": "R4|12|-1|4|C4|20|x5y1"
+},
+"LE_BUFFER_X2_Y3_N0_I31->R4_X3_Y3_N0_I15": {
+"status": "measured for its class",
+"class key": "31|R4|15|1|0|X2y3",
+"solved key": "LE_BUFFER|31|-1|0|R4|15|x3y3"
+},
+"R4_X2_Y3_N0_I28->LOCAL_INTERCONNECT_X2_Y3_N0_I25": {
+"status": "solved for its class (corpus, equal to the model)",
+"class key": "R4|28|0|0|25|X2y3",
+"solved key": "R4|28|0|0|LOCAL_INTERCONNECT|25|X2y3"
+},
+"R4_X3_Y3_N0_I15->C4_X5_Y0_N0_I46": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": null
+},
+"C16_X2_Y1_N0_I1->C4_X2_Y2_N0_I7": {
+"status": "measured here (correlation)",
+"class key": null,
+"solved key": "C16|1|0|-1|C4|7|X2Y2"
+}
+},
+"xcheck_rc": 0,
+"xcheck_stderr": "",
+"xcheck": {
+"honoured": [
+7,
+7
+],
+"core_differing": 1,
+"periphery": 0,
+"timing": "not run"
+},
+"identical": true,
+"false_certificate": false,
+"seconds": 57
+},
+"rd190244": {
+"tried": [
+"17,1,20,3",
+"21,1,24,3"
+],
+"certified": false,
+"seconds": 10
+}
+}
