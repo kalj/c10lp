@@ -22,6 +22,9 @@ RULES = ("table99", "corner", "corner+shift", "c4sel", "table2")     # measured:
 # under-claims (the model has a strict subset of the class code's cells), measured 2026-12-17 (tiersample --codes, 55
 # switches): every class-code cell set in every build for these rules, so the class code is the code there too
 UNDER = ("c4sel", "r4drv_right", "r4drv_right+shift")
+# and per measured key (2026-12-18: table2 neighbour links, tiersample --at, one switch per key; a key with a doubtful or
+# too-thin measurement isn't listed): out/overclaim_under_keys.json
+UNDER_KEYS_FILE = "overclaim_under_keys.json"
 
 
 def main() -> int:
@@ -39,11 +42,13 @@ def main() -> int:
     m = S.Model()
     st = certify.Strict(m)
     fix = {}
+    uk = os.path.join(OUT, UNDER_KEYS_FILE)
+    under_keys = set(json.load(open(uk))["keys"]) if os.path.exists(uk) else set()
     for h in json.load(open(os.path.join(OUT, "disagree52.json"))):
         u, v = h.split("->")
         b = m.bits(u, v)
         w = m.why.get((u, v))
-        if not b or w not in RULES + UNDER:
+        if not b or (w not in RULES + UNDER and w != "table2"):
             continue
         k = CS.key_of(u, v, st.anc, MA)
         e = st.csol.get("|".join(map(str, k))) if k else None
@@ -53,7 +58,7 @@ def main() -> int:
         f0, l0 = CS.vanchor(pv[1], pv[2], st.anc)
         rel = {(f - f0, i + LP.PLANE_START[p_] - l0) for f, i, p_ in b}
         code = {tuple(c) for c in e["code"]}
-        if (code < rel and w in RULES) or (rel < code and w in UNDER):
+        if (code < rel and w in RULES) or (rel < code and (w in UNDER or "|".join(map(str, k)) in under_keys)):
             cells = [G.cell_of(f0 + f, l0 + r) for f, r in sorted(code)]
             if None not in cells:
                 fix[h] = [list(c) for c in cells]

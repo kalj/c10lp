@@ -1,0 +1,366 @@
+{
+ "R4_X1_Y25_N0_I9->LOCAL_INTERCONNECT_X1_Y25_N0_I35": {
+  "position": [
+   "R4_X1_Y25_N0_I9",
+   "LOCAL_INTERCONNECT_X1_Y25_N0_I35",
+   1,
+   25
+  ],
+  "code": [
+   [
+    -18,
+    -48
+   ],
+   [
+    -16,
+    -43
+   ],
+   [
+    -14,
+    -43
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y9_N0_I9->LOCAL_INTERCONNECT_X1_Y9_N0_I35": {
+  "position": [
+   "R4_X1_Y9_N0_I9",
+   "LOCAL_INTERCONNECT_X1_Y9_N0_I35",
+   1,
+   9
+  ],
+  "code": [
+   [
+    -18,
+    -48
+   ],
+   [
+    -16,
+    -43
+   ],
+   [
+    -14,
+    -43
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y22_N0_I9->LOCAL_INTERCONNECT_X1_Y22_N0_I35": {
+  "position": [
+   "R4_X1_Y22_N0_I9",
+   "LOCAL_INTERCONNECT_X1_Y22_N0_I35",
+   1,
+   22
+  ],
+  "code": [
+   [
+    -19,
+    -20
+   ],
+   [
+    -16,
+    -43
+   ],
+   [
+    -14,
+    -43
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y10_N0_I9->LOCAL_INTERCONNECT_X1_Y10_N0_I35": {
+  "position": [
+   "R4_X1_Y10_N0_I9",
+   "LOCAL_INTERCONNECT_X1_Y10_N0_I35",
+   1,
+   10
+  ],
+  "code": [
+   [
+    -19,
+    -20
+   ],
+   [
+    -16,
+    -43
+   ],
+   [
+    -14,
+    -43
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y6_N0_I12->LOCAL_INTERCONNECT_X1_Y6_N0_I36": {
+  "position": [
+   "R4_X1_Y6_N0_I12",
+   "LOCAL_INTERCONNECT_X1_Y6_N0_I36",
+   1,
+   6
+  ],
+  "code": [
+   [
+    -18,
+    -55
+   ],
+   [
+    -17,
+    -56
+   ],
+   [
+    -16,
+    -52
+   ],
+   [
+    -14,
+    -52
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y5_N0_I9->LOCAL_INTERCONNECT_X1_Y5_N0_I35": {
+  "position": [
+   "R4_X1_Y5_N0_I9",
+   "LOCAL_INTERCONNECT_X1_Y5_N0_I35",
+   1,
+   5
+  ],
+  "code": [
+   [
+    -18,
+    -48
+   ],
+   [
+    -16,
+    -43
+   ],
+   [
+    -14,
+    -43
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y21_N0_I9->LOCAL_INTERCONNECT_X1_Y21_N0_I35": {
+  "position": [
+   "R4_X1_Y21_N0_I9",
+   "LOCAL_INTERCONNECT_X1_Y21_N0_I35",
+   1,
+   21
+  ],
+  "code": [
+   [
+    -18,
+    -48
+   ],
+   [
+    -16,
+    -43
+   ],
+   [
+    -14,
+    -43
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y26_N0_I9->LOCAL_INTERCONNECT_X1_Y26_N0_I35": {
+  "position": [
+   "R4_X1_Y26_N0_I9",
+   "LOCAL_INTERCONNECT_X1_Y26_N0_I35",
+   1,
+   26
+  ],
+  "code": [
+   [
+    -19,
+    -20
+   ],
+   [
+    -16,
+    -43
+   ],
+   [
+    -14,
+    -43
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y22_N0_I12->LOCAL_INTERCONNECT_X1_Y22_N0_I36": {
+  "position": [
+   "R4_X1_Y22_N0_I12",
+   "LOCAL_INTERCONNECT_X1_Y22_N0_I36",
+   1,
+   22
+  ],
+  "code": [
+   [
+    -18,
+    -55
+   ],
+   [
+    -17,
+    -56
+   ],
+   [
+    -16,
+    -52
+   ],
+   [
+    -14,
+    -52
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y26_N0_I12->LOCAL_INTERCONNECT_X1_Y26_N0_I36": {
+  "position": [
+   "R4_X1_Y26_N0_I12",
+   "LOCAL_INTERCONNECT_X1_Y26_N0_I36",
+   1,
+   26
+  ],
+  "code": [
+   [
+    -18,
+    -55
+   ],
+   [
+    -17,
+    -56
+   ],
+   [
+    -16,
+    -52
+   ],
+   [
+    -14,
+    -52
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ },
+ "R4_X1_Y13_N0_I9->LOCAL_INTERCONNECT_X1_Y13_N0_I35": {
+  "position": [
+   "R4_X1_Y13_N0_I9",
+   "LOCAL_INTERCONNECT_X1_Y13_N0_I35",
+   1,
+   13
+  ],
+  "code": [
+   [
+    -18,
+    -48
+   ],
+   [
+    -16,
+    -43
+   ],
+   [
+    -14,
+    -43
+   ]
+  ],
+  "builds": 0,
+  "honoured": 0,
+  "no path": 4,
+  "observations": [],
+  "controls": [],
+  "far cells": 16112,
+  "far set (builds)": [],
+  "far set (controls)": [],
+  "verdict": "not measured",
+  "far background cells": 0
+ }
+}

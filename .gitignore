@@ -136,6 +136,7 @@ out/*
 !out/overclaim_fix.json
 !out/overclaim_sample52.json
 !out/overclaim_sample52_b.json
+!out/overclaim_under_keys.json
 !out/padmap.json
 !out/peeled.json
 !out/peeled_drv.json
@@ -302,6 +303,8 @@ out/*
 !out/tiersample_r3098.json
 !out/tiersample_r4r4g.json
 !out/tiersample_r4r4g2.json
+!out/tiersample_under2_52.json
+!out/tiersample_under2le.json
 !out/tiersample_under52.json
 !out/validated_switches.json
 !out/validation_manifest.json
