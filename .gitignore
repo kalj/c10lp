@@ -101,6 +101,7 @@ out/*
 !out/measured_class_hold.json
 !out/measured_classsolve.json
 !out/measured_classsolve_accepted.json
+!out/measured_classsolve_accepted_merged.json
 !out/measured_classsolve_accepted_pooled.json
 !out/measured_classsolve_accepted_pooled_conflicts.json
 !out/measured_corner_class.json
