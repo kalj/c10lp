@@ -149,6 +149,8 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | `strictval_goald_benny_wd27` | 2026-12-18 12:56 | 300 | 155 | 155 | 0 | 0 | 0 | clean |
 | `strictval_goald_benny_wd29` | 2026-12-18 14:26 | 300 | 142 | 142 | 0 | 0 | 0 | clean |
 | `strictval_goald_benny_wd28` | 2026-12-18 14:26 | 300 | 140 | 140 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_longbig2` | 2026-12-18 16:56 | 100 | 16 | 16 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_longsmall1` | 2026-12-18 16:56 | 300 | 194 | 194 | 0 | 0 | 0 | clean |
 
 ## Every false certificate, with its cause and fix
 
