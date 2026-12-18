@@ -264,7 +264,7 @@ class Strict:
         _ex = load("goald_exists.json") if os.environ.get("C10LP_GOALD") == "1" else {}
         # {"by_key": {solved key: [[x, y], ...]}}: the positions (v's LAB) where that key's switch is shown to exist
         self.exists = {k: {tuple(p_) for p_ in ps} for k, ps in _ex.get("by_key", {}).items()} if isinstance(_ex, dict) else {}
-        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_GOALD_LONG") == "1":
+        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_GOALD_LONG", "1") == "1":
             # #59 step 4 (opt-in): the accepted, far-end-checked long-wire keys, existing where Quartus routed them
             _lk = load("longcodes_goald_keys.json").get("keys", {})
             for k_, e_ in _lk.items():

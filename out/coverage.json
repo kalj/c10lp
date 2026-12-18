@@ -1,21 +1,21 @@
 {
- "total": 621746,
+ "total": 621747,
  "verified without solved codes": 196036,
  "solved, two data sources agree": 6335,
- "solved, one machine (provisional)": 333278,
- "unverified": 86097,
+ "solved, one machine (provisional)": 334821,
+ "unverified": 84555,
  "unverified, why": {
   "accepted, but certify refuses it": 10297,
-  "never solved (too few specimens / positions)": 54415,
+  "never solved (too few specimens / positions)": 52873,
   "solved, not accepted": 15364,
   "no class key": 6021
  },
  "d1 without excluded switches (#54)": {
-  "total": 614024,
+  "total": 614025,
   "verified without solved codes": 196036,
   "solved, two data sources agree": 6335,
-  "solved, one machine (provisional)": 333278,
-  "unverified": 78375,
+  "solved, one machine (provisional)": 334821,
+  "unverified": 76833,
   "excluded": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -25,15 +25,18 @@
  },
  "by kind": {
   "C16 -> C4": {
-   "unverified": 314,
-   "verified without solved codes": 23
+   "unverified": 194,
+   "verified without solved codes": 23,
+   "solved, one machine (provisional)": 120
   },
   "C16 -> R24": {
-   "unverified": 588,
-   "verified without solved codes": 24
+   "unverified": 440,
+   "verified without solved codes": 24,
+   "solved, one machine (provisional)": 148
   },
   "C4 -> C16": {
-   "unverified": 440
+   "unverified": 195,
+   "solved, one machine (provisional)": 245
   },
   "C4 -> C4": {
    "solved, one machine (provisional)": 8539,
@@ -47,7 +50,8 @@
    "verified without solved codes": 30749
   },
   "C4 -> R24": {
-   "unverified": 506,
+   "unverified": 364,
+   "solved, one machine (provisional)": 142,
    "verified without solved codes": 4
   },
   "C4 -> R4": {
@@ -74,11 +78,13 @@
    "solved, two data sources agree": 134
   },
   "R24 -> R24": {
-   "unverified": 34,
+   "solved, one machine (provisional)": 10,
+   "unverified": 24,
    "verified without solved codes": 8
   },
   "R24 -> R4": {
-   "unverified": 1053,
+   "unverified": 710,
+   "solved, one machine (provisional)": 343,
    "verified without solved codes": 42
   },
   "R4 -> C4": {
@@ -94,7 +100,8 @@
    "solved, two data sources agree": 46
   },
   "R4 -> R24": {
-   "unverified": 1835,
+   "unverified": 1301,
+   "solved, one machine (provisional)": 535,
    "verified without solved codes": 1
   },
   "R4 -> R4": {

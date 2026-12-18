@@ -119,6 +119,27 @@ def plan(n, seed, few=None, lecfg=None, targets=None):
                         break
                 if src:
                     break
+        if src is None and targets:
+            # (#55, mirror of the destination search: an R4 / C4 source no LE drives directly: an LE that reaches it
+            # through one more certified hop w -> u; the router is steered by prefer.json)
+            import stwalk
+            for (x, y) in sorted(labs, key=lambda p: abs(p[0] - xu) + abs(p[1] - yu))[:9]:
+                for s_, d_ in stwalk.tile(x, y, strict=True):
+                    w_, b2 = SG.absn(s_, x, y), SG.absn(d_, x, y)
+                    if b2 != u or not w_ or w_.startswith("LE_BUFFER"):
+                        continue
+                    pw = parse(w_)
+                    for (x2, y2) in sorted(labs, key=lambda p: abs(p[0] - pw[1]) + abs(p[1] - pw[2]))[:4]:
+                        for bb in range(32):
+                            if ok(st, f"LE_BUFFER_X{x2}_Y{y2}_N0_I{bb}", w_):
+                                src = (x2, y2, bb & ~1)
+                                break
+                        if src:
+                            break
+                    if src:
+                        break
+                if src:
+                    break
         dst = None
         if kv == "LOCAL_INTERCONNECT" and (xv, yv) in SG.labs:
             dst = (xv, yv)

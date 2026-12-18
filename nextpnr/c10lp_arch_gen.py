@@ -58,7 +58,7 @@ _lw = json.load(open(os.path.join(OUT, "longwire.json"))) if LONG_ON and os.path
 # #59 step 4 (opt-in, C10LP_GOALD=1 C10LP_GOALD_LONG=1): routed long-wire hops with an accepted, far-end-checked class
 # code (mapping/longcert.py); in a strict database where certify passes them
 _lc = {}
-if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_GOALD_LONG") == "1":
+if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_GOALD_LONG", "1") == "1":
     _lcp = os.path.join(OUT, "longcodes_goald.json")
     _lc = {k: e for k, e in json.load(open(_lcp)).items() if not k.startswith("_")} if os.path.exists(_lcp) else {}
 _LC_BY_V = {}

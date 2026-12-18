@@ -38,7 +38,7 @@ TABLES = (
 # the settings that shape a chip database or decoder cache, with their defaults (issue #17): part of the fingerprint
 DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10LP_NO_C4R4": "0", "C10LP_M9K": "1",
                "C10LP_M9K_GENERAL": "1", "C10LP_DSP": "1", "C10LP_TIMING": "1", "C10LP_FULL_HOPSOLVE": "0",
-               "C10LP_PREFER": "", "C10LP_GOALD_LONG": "0"}
+               "C10LP_PREFER": "", "C10LP_GOALD_LONG": "1"}   # (#59: on by default in goal D since 2026-12-18, Karl)
 
 
 def settings(env=None) -> dict:
@@ -64,7 +64,7 @@ def fingerprint(env=None) -> str:
         # goal D's tables: the solved per-row keys, the row-pooled keys and the directly measured codes (2026-12-14)
         names += ["measured_classsolve_accepted.json", "measured_classsolve_accepted_pooled.json", "measured_goald_direct.json",
                   "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json"]  # (#60, #52: goal D only)
-        if settings(env)["C10LP_GOALD_LONG"] == "1":                # #59 step 4, opt-in
+        if settings(env)["C10LP_GOALD_LONG"] == "1":                # #59: default on (Karl, 2026-12-18); =0 turns it off
             names += ["longcodes_goald.json", "longcodes_goald_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")

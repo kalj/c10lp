@@ -480,7 +480,7 @@ class Model:
                 # a corner turn across the right clock spine: the turn's cells sit 4 frames further (the X29 -> X30
                 # frame step is 39, not 35): 35 switches' class codes, #52, 2026-12-17
                 b = [(f + 4, p, pl) for f, p, pl in b]
-            if b is None and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_GOALD_LONG") == "1":
+            if b is None and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_GOALD_LONG", "1") == "1":
                 # #59 step 4 (opt-in): a routed long-wire hop the model has no code for, whose class key the solver
                 # accepted and the far-end check passed: the class code at its position (mapping/longcert.py)
                 if self._lc is None:
