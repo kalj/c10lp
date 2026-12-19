@@ -10,7 +10,7 @@ wire exists) or refuses it.  Candidates: every (kind, index, dx, dy) relative to
 the same side and slot drove in r3-201 / r3-202, applied to each pad.  Builds are only compiled, never loaded.
 
   iomux.py --plan [--pads N]                -> the probe list and its size, no builds
-  iomux.py [--pads N] [--jobs J] [--only PIN] [--part K/N] [--exhaustive | --targeted] [--skip F] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
+  iomux.py [--pads N] [--jobs J] [--only PIN] [--part K/N] [--exhaustive | --targeted | --wires FILE [--radius R]] [--skip F] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
 """
 from __future__ import annotations
 
@@ -26,6 +26,8 @@ OUT = os.path.join(HERE, "out")
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
 EXHAUSTIVE = "--exhaustive" in sys.argv
 TARGETED = "--targeted" in sys.argv
+WIRES = json.load(open(sys.argv[sys.argv.index("--wires") + 1])) if "--wires" in sys.argv else []
+WIRES_R = int(sys.argv[sys.argv.index("--radius") + 1]) if "--radius" in sys.argv else 6
 UNSUP = sorted({h.split("->")[0] for h in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                 "out", "d1_unsupported.json")))["switches"]}) if TARGETED else []
 
@@ -63,7 +65,15 @@ def plan(npads: int | None = None, only: str | None = None, part: tuple | None =
         a = NODE.match(io)
         x, y = int(a[2]), int(a[3])
         cands = set(pat.get((side(x, y), int(a[4]), int(a[5])), ()))
-        if TARGETED:
+        if WIRES:
+            # #65 second-slot probes: these wires from every pin whose I/O tile is within WIRES_R tiles (the targeted
+            # window, a wire's span, left 323 wires with one bonded slot tried)
+            for w in WIRES:
+                m_ = NODE.match(w)
+                wx, wy = int(m_[2]), int(m_[3])
+                if abs(wx - x) + abs(wy - y) <= WIRES_R:
+                    cands.add((m_[1], int(m_[5]), wx - x, wy - y))
+        elif TARGETED:
             # #65 (2026-12-19, corrected): the not-yet-supported source wires within a wire's span of the I/O tile.  A
             # wire is named by its lowest coordinate, so one driven inward from the north row (Y29) is C4_*_Y25..Y28 and
             # one driven west from the east column is R4_X37..X41 (the --exhaustive set, the adjacent row only, missed
