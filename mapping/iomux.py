@@ -10,7 +10,7 @@ wire exists) or refuses it.  Candidates: every (kind, index, dx, dy) relative to
 the same side and slot drove in r3-201 / r3-202, applied to each pad.  Builds are only compiled, never loaded.
 
   iomux.py --plan [--pads N]                -> the probe list and its size, no builds
-  iomux.py [--pads N] [--jobs J] [--only PIN] [--part K/N] [--exhaustive] [--skip F] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
+  iomux.py [--pads N] [--jobs J] [--only PIN] [--part K/N] [--exhaustive | --targeted] [--skip F] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
 """
 from __future__ import annotations
 
@@ -25,6 +25,9 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
 EXHAUSTIVE = "--exhaustive" in sys.argv
+TARGETED = "--targeted" in sys.argv
+UNSUP = sorted({h.split("->")[0] for h in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                "out", "d1_unsupported.json")))["switches"]}) if TARGETED else []
 
 
 def side(x: int, y: int) -> str:
@@ -60,7 +63,22 @@ def plan(npads: int | None = None, only: str | None = None, part: tuple | None =
         a = NODE.match(io)
         x, y = int(a[2]), int(a[3])
         cands = set(pat.get((side(x, y), int(a[4]), int(a[5])), ()))
-        if EXHAUSTIVE:
+        if TARGETED:
+            # #65 (2026-12-19, corrected): the not-yet-supported source wires within a wire's span of the I/O tile.  A
+            # wire is named by its lowest coordinate, so one driven inward from the north row (Y29) is C4_*_Y25..Y28 and
+            # one driven west from the east column is R4_X37..X41 (the --exhaustive set, the adjacent row only, missed
+            # them: r3-212 tested 864 of ~4,600 such wires)
+            sd = side(x, y)
+            for w in UNSUP:
+                m_ = NODE.match(w)
+                if not m_:
+                    continue
+                wx, wy = int(m_[2]), int(m_[3])
+                near_ = ((sd == "W" and wx <= 1 and abs(wy - y) <= 1) or (sd == "E" and wx >= 37 and abs(wy - y) <= 1)
+                         or (sd == "N" and wy >= 25 and abs(wx - x) <= 1) or (sd == "S" and wy <= 1 and abs(wx - x) <= 1))
+                if near_:
+                    cands.add((m_[1], int(m_[5]), wx - x, wy - y))
+        elif EXHAUSTIVE:
             # #65 (2026-12-19): every R4 / C4 wire starting in the LABs next to the I/O tile (the observed patterns only
             # held what Quartus happened to choose: 20,949 edge switches' wires were never a candidate)
             sd = side(x, y)
@@ -153,6 +171,8 @@ def main() -> int:
     with cf.ProcessPoolExecutor(jobs) as ex:
         for r in ex.map(one, *zip(*probes), range(7780000, 7780000 + len(probes))):
             res[f"{r['pin']}|{r['io']}->{r['wire']}"] = r
+            if len(res) % 200 == 0:                      # saved as it goes: a stopped run keeps its results (2026-12-19)
+                json.dump(res, open(dst, "w"), indent=0)
     json.dump(res, open(dst, "w"), indent=0)
     cr = [r for r in res.values() if r.get("control") and "error" not in r]
     print(f"negative controls: {len(cr)} run, {sum(1 for r in cr if r.get('honoured'))} honoured (must be 0)")
