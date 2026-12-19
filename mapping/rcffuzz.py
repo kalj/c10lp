@@ -309,8 +309,8 @@ def build(plan, seed):
     import xdev
     mk = xdev.FZ_MASKS.index("6969")
     # a pin net's source LUT gets mask 6969 (all four inputs used, so the moved input reaches it: #65)
-    spec = "-".join(f"{p_[3][0]}_{p_[3][1]}_{p_[3][2]}_{p_[4][0]}_{p_[4][1]}_{p_[4][2]}" + (f"_{mk}" if len(p_) > 7 else "")
-                    for p_ in plan)
+    spec = "-".join(f"{p_[3][0]}_{p_[3][1]}_{p_[3][2]}_{p_[4][0]}_{p_[4][1]}_{p_[4][2]}"
+                    + (f"_{mk}_{'ABCD'.index(p_[7])}" if len(p_) > 7 else "") for p_ in plan)
     moved = [f"{p_[7]}-{p_[6]}" for p_ in plan if len(p_) > 7]
     job = xdev.Job("c10_016", f"fz:{seed}:{spec}", (10, 10, 0), "vidor+" + ",".join(moved) if moved else "vidor")
     try:
@@ -324,7 +324,8 @@ def build(plan, seed):
         u, v, path, port = p_[0], p_[1], p_[2], p_[5]
         if len(p_) > 7:                                  # #65: input p_[7] on its pin, the branch into src i's LUT
             sig = f"{p_[7]}~input"
-            br = [b for b in brs.get(sig, ()) if re.search(rf"(^|\|)src{i}($|~|\|)", str(b[1][0]))]
+            # the RCF names a branch's destination by the LUT's output net (dest = ( s[i], DATAD )), not its instance
+            br = [b for b in brs.get(sig, ()) if str(b[1][0]) == f"s[{i}]"]
             if len(br) != 1:
                 continue
             # the forced route is the planned path without its IO_DATAIN node (branches() leaves the I/O block's RCF line

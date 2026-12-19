@@ -96,7 +96,7 @@ def one(pin: str, io: str, w: str, control: bool = False, seed: int = 778):
     (sx, sy), suffix = conts[0]
     mk = xdev.FZ_MASKS.index("6969")
     # one build per probe (its own seed: probes sharing a pin and a LAB ran in the same work directory at once, r3-206)
-    job = xdev.Job("c10_016", f"fz:{seed}:" + "_".join(map(str, (sx, sy, 16, sx, sy, 20, mk))), (10, 10, 0),
+    job = xdev.Job("c10_016", f"fz:{seed}:" + "_".join(map(str, (sx, sy, 16, sx, sy, 20, mk, 3))), (10, 10, 0),
                    f"vidor+D-{pin}")
     try:
         pr = F.Project(job, R.ROOT)

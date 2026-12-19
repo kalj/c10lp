@@ -468,8 +468,14 @@ endmodule
             mk = rnd.choice(FZ_MASKS)
             if len(ent[i]) > 6:                          # a 7th field pins the mask (mapping/fzreduce.py: a subset of a
                 mk = FZ_MASKS[ent[i][6]]                 # build keeps each net's original mask)
+            # #65: an 8th field K (0..3) marks a pin net: input "ABCD"[K] is moved to a pin (pin set "vidor+X-PIN") and
+            # feeds this source LUT only; every other net's LUT gets a constant there, so the pin's route has one branch
+            # and can be forced as one path
+            own = "ABCD"[ent[i][7]] if len(ent[i]) > 7 else None
+            moved = {o.split("-", 1)[0] for o in job.pins[len("vidor+"):].split(",")} if job.pins.startswith("vidor+") else set()
+            ins = [c if (c not in moved or c == own) else "1'b0" for c in "ABCD"]
             cells.append(f"""  {p}_lcell_comb #(.lut_mask(16'h{mk}), .sum_lutc_input("datac"), .dont_touch("on"))
-    src{i} (.dataa(A), .datab(B), .datac(C), .datad(D), .combout(s[{i}]));
+    src{i} (.dataa({ins[0]}), .datab({ins[1]}), .datac({ins[2]}), .datad({ins[3]}), .combout(s[{i}]));
   {p}_lcell_comb #(.lut_mask(16'h5555), .sum_lutc_input("datac"), .dont_touch("on")) dst{i} (.dataa(s[{i}]), .combout(d[{i}]));""")
             outs.append(f"d[{i}]")
         lvl, k = outs, 0
