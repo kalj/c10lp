@@ -51,8 +51,10 @@ def observations():
 def plan(npads: int | None = None, only: str | None = None, part: tuple | None = None):
     pin_io, pat = observations()
     probes = []
+    import xdev
+    taken = set(xdev.VIDOR_PINS.values())               # the design's other pins: moving D onto one fails (r3-208)
     for pin, io in sorted(pin_io.items()):
-        if only and pin != only:
+        if (only and pin != only) or pin in taken:
             continue
         a = NODE.match(io)
         x, y = int(a[2]), int(a[3])
@@ -113,7 +115,7 @@ def one(pin: str, io: str, w: str, control: bool = False, seed: int = 778):
         rec["honoured"] = bool(fits and fits[0][0])
         rec["message"] = (fits[0][1] if fits else "")[:200]
         rec["path"] = path
-    except Exception as ex:                               # noqa: BLE001
+    except (SystemExit, Exception) as ex:                 # noqa: BLE001  (a failed base build raises SystemExit: r3-208)
         rec["error"] = str(ex)[:200]
     return rec
 

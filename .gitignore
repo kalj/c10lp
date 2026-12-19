@@ -78,7 +78,9 @@ out/*
 !out/i44_dup.json
 !out/i44_dup_subset.json
 !out/ioe.json
+!out/iomux208.json
 !out/iomux208a.json
+!out/iomux208b.json
 !out/iomux_smoke2.json
 !out/iopath_support.json
 !out/iopaths.json
@@ -156,6 +158,7 @@ out/*
 !out/padmap.json
 !out/peeled.json
 !out/peeled_drv.json
+!out/pin_targets_208.json
 !out/pin_targets_208a.json
 !out/pinattr.json
 !out/primloc.json

@@ -126,8 +126,10 @@ class Planner:
         if os.environ.get("C10LP_FUZZ_PINS"):
             g5 = collections.defaultdict(list, {u: list(vs) for u, vs in self.g.items()})
             n_ = 0
+            import xdev as X_
+            taken_ = set(X_.VIDOR_PINS.values())          # the design's own pins can't take a moved input (r3-208)
             for r_ in json.load(open(os.environ["C10LP_FUZZ_PINS"])).values():
-                if r_.get("honoured"):
+                if r_.get("honoured") and not r_.get("control") and r_["pin"] not in taken_:
                     self.pin_of_io.setdefault(r_["io"], r_["pin"])
                     if not any(x == r_["wire"] for x, _c in g5.get(r_["io"], ())):
                         g5[r_["io"]].append((r_["wire"], 0))
