@@ -10,7 +10,7 @@ wire exists) or refuses it.  Candidates: every (kind, index, dx, dy) relative to
 the same side and slot drove in r3-201 / r3-202, applied to each pad.  Builds are only compiled, never loaded.
 
   iomux.py --plan [--pads N]                -> the probe list and its size, no builds
-  iomux.py [--pads N] [--jobs J] [--only PIN] [--part K/N] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
+  iomux.py [--pads N] [--jobs J] [--only PIN] [--part K/N] [--exhaustive] [--skip F] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
+EXHAUSTIVE = "--exhaustive" in sys.argv
 
 
 def side(x: int, y: int) -> str:
@@ -58,7 +59,18 @@ def plan(npads: int | None = None, only: str | None = None, part: tuple | None =
             continue
         a = NODE.match(io)
         x, y = int(a[2]), int(a[3])
-        for kind, idx, dx, dy in sorted(pat.get((side(x, y), int(a[4]), int(a[5])), ())):
+        cands = set(pat.get((side(x, y), int(a[4]), int(a[5])), ()))
+        if EXHAUSTIVE:
+            # #65 (2026-12-19): every R4 / C4 wire starting in the LABs next to the I/O tile (the observed patterns only
+            # held what Quartus happened to choose: 20,949 edge switches' wires were never a candidate)
+            sd = side(x, y)
+            near = ([(1, y + d) for d in (-1, 0, 1)] if sd == "W" else [(40, y + d) for d in (-1, 0, 1)] if sd == "E"
+                    else [(x + d, 1) for d in (-1, 0, 1)] if sd == "S" else [(x + d, 28) for d in (-1, 0, 1)])
+            for (lx, ly) in near:
+                for kind, n in (("R4", 32), ("C4", 32)):
+                    for i in range(n):
+                        cands.add((kind, i, lx - x, ly - y))
+        for kind, idx, dx, dy in sorted(cands):
             probes.append((pin, io, f"{kind}_X{x + dx}_Y{y + dy}_N0_I{idx}"))
     # negative controls (r3-206 smoke: 8 / 8 honoured, nothing showed a refusal can be seen): per pin, two wires far
     # from its I/O block (the same kind and index 8 LABs inward) that no I/O block can drive; tagged "control"
@@ -126,6 +138,9 @@ def main() -> int:
     only = a[a.index("--only") + 1] if "--only" in a else None
     part = tuple(int(x) for x in a[a.index("--part") + 1].split("/")) if "--part" in a else None   # K/N: every Nth pin from K
     probes = plan(npads, only, part)
+    if "--skip" in a:                                    # probes already run (an earlier iomux output)
+        done = set(json.load(open(os.path.join(OUT, a[a.index("--skip") + 1]))))
+        probes = [p_ for p_ in probes if f"{p_[0]}|{p_[1]}->{p_[2]}" not in done]
     pins = sorted({p[0] for p in probes})
     if "--plan" in a:
         print(f"{len(probes)} probes over {len(pins)} pins; candidates per pin: "
