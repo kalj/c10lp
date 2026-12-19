@@ -43,6 +43,7 @@ out/*
 !out/dsp_fixed.json
 !out/dsp_port.json
 !out/dsp_taps.json
+!out/edgeio.json
 !out/examples_expected.json
 !out/exist_targets_d1c1.json
 !out/exist_targets_d1c2.json
