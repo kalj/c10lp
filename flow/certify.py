@@ -454,6 +454,10 @@ class Strict:
                     _CS.ROWPOOL = _old
                 e = self.csol_pool.get("|".join(map(str, _kp))) if _kp else None
                 pooled = e is not None
+            if e and "|".join(map(str, _kp if pooled else _k)) in self.class_held:
+                # assoc_hold.json's held_class_keys are goal-D keys (classsolve's key_of); the check further up compares
+                # the goal-C key only, so without this a held key still certified through its solved code (2026-12-19)
+                return "not: class key held by the chip-wide association check (assoc_hold.json, #60)"
             if e:
                 model = self.m.bits(u, v)
                 f0, l0 = _CS.vanchor(pv[1], pv[2], self.anc)

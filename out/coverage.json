@@ -2,20 +2,20 @@
  "total": 621747,
  "verified without solved codes": 196394,
  "solved, two data sources agree": 6370,
- "solved, one machine (provisional)": 335246,
- "unverified": 83737,
+ "solved, one machine (provisional)": 335245,
+ "unverified": 83738,
  "unverified, why": {
   "never solved (too few specimens / positions)": 52777,
   "solved, not accepted": 15365,
-  "accepted, but certify refuses it": 9574,
+  "accepted, but certify refuses it": 9575,
   "no class key": 6021
  },
  "d1 without excluded switches (#54)": {
   "total": 614025,
   "verified without solved codes": 196394,
   "solved, two data sources agree": 6370,
-  "solved, one machine (provisional)": 335246,
-  "unverified": 76015,
+  "solved, one machine (provisional)": 335245,
+  "unverified": 76016,
   "excluded": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -27,8 +27,8 @@
   "total": 589184,
   "verified without solved codes": 196394,
   "solved, two data sources agree": 6370,
-  "solved, one machine (provisional)": 335246,
-  "unverified": 51174,
+  "solved, one machine (provisional)": 335245,
+  "unverified": 51175,
   "not yet supported": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -57,8 +57,8 @@
    "verified without solved codes": 15096
   },
   "C4 -> LOCAL_INTERCONNECT": {
-   "unverified": 13587,
-   "solved, one machine (provisional)": 87971,
+   "unverified": 13588,
+   "solved, one machine (provisional)": 87970,
    "solved, two data sources agree": 3842,
    "verified without solved codes": 30910
   },
