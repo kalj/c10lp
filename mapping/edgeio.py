@@ -69,6 +69,9 @@ def main() -> int:
                 errors[name] = err or "no route for A"
                 continue
             builds[name] = locs
+            if len(builds) % 50 == 0:                    # saved as it goes (2026-12-19): a stopped run keeps its routes
+                json.dump({"builds": builds, "errors": errors, "partial": True}, open(os.path.join(OUT, (a[a.index("--out") + 1]
+                          if "--out" in a else "edgeio.json") + ".partial"), "w"))
             for i, w in enumerate(locs):
                 if w.startswith("IO_DATAIN") and i + 1 < len(locs):
                     driven.setdefault(locs[i + 1], []).append(name)

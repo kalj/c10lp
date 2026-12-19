@@ -306,7 +306,12 @@ def main() -> int:
         e["observations"].append(sorted(on))
 
     with ThreadPoolExecutor(workers) as ex:
-        list(ex.map(one, [j for j in jobs]))
+        # the raw observations are saved as they come (DST.partial, every 25 builds), so a stopped run keeps them
+        # (2026-12-19); the verdicts below are computed at the end
+        for n_, _ in enumerate(ex.map(one, [j for j in jobs]), 1):
+            if n_ % 25 == 0:
+                json.dump(res, open((a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json"))
+                                    + ".partial", "w"), default=list)
     # far-span background (#60): cells set in at least half of all honoured builds of the run, across switches, are the
     # fuzz designs' own (set whatever is routed); a switch without control builds would otherwise keep them all
     bgfar = set()
