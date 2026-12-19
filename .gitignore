@@ -88,6 +88,9 @@ out/*
 !out/iomux212b.json
 !out/iomux216a.json
 !out/iomux216b.json
+!out/iomux217a.json
+!out/iomux217c.json
+!out/iomux217d.json
 !out/iomux_done2.json
 !out/iomux_smoke2.json
 !out/iopath_support.json
@@ -100,6 +103,7 @@ out/*
 !out/iopcheck_r3097_negatives.json
 !out/iopcheck_rederived_wide.json
 !out/iopcheck_ucontrol.json
+!out/iosettle.json
 !out/issue26_verdicts.json
 !out/issue36_verdicts.json
 !out/labconn.json

@@ -24,15 +24,15 @@
   }
  },
  "d1 over the supported switches (#54, #63)": {
-  "total": 589512,
+  "total": 589921,
   "verified without solved codes": 196394,
   "solved, two data sources agree": 6343,
-  "solved, one machine (provisional)": 336661,
-  "unverified": 50114,
+  "solved, one machine (provisional)": 336668,
+  "unverified": 50516,
   "not yet supported": {
-   "solved, one machine (provisional)": 17,
+   "solved, one machine (provisional)": 10,
    "verified without solved codes": 0,
-   "unverified": 24496,
+   "unverified": 24094,
    "solved, two data sources agree": 0
   }
  },
