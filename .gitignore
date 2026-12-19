@@ -44,6 +44,7 @@ out/*
 !out/dsp_port.json
 !out/dsp_taps.json
 !out/edgeio.json
+!out/edgeio202.json
 !out/examples_expected.json
 !out/exist_targets_d1c1.json
 !out/exist_targets_d1c2.json
@@ -362,6 +363,7 @@ out/*
 !out/strictval_r9a.json
 !out/strictval_regcomb1.json
 !out/strictval_regcomb2.json
+!out/superseded_goald.json
 !out/switchmodel.json
 !out/tapmap.json
 !out/tapmap_orig.json
@@ -378,6 +380,7 @@ out/*
 !out/tiersample198_differ.json
 !out/tiersample199_far.json
 !out/tiersample200_far.json
+!out/tiersample203_farlack.json
 !out/tiersample_muxgross.json
 !out/tiersample_overclaim_local.json
 !out/tiersample_r3098.json
