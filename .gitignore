@@ -43,6 +43,7 @@ out/*
 !out/dsp_fixed.json
 !out/dsp_port.json
 !out/dsp_taps.json
+!out/edge_tail_targets.json
 !out/edgeio.json
 !out/edgeio202.json
 !out/examples_expected.json
@@ -52,6 +53,7 @@ out/*
 !out/exist_targets_oc63.json
 !out/exist_targets_r4g.json
 !out/exist_targets_r4g_never.json
+!out/existence_edge1.json
 !out/existence_pin1.json
 !out/farlack_recheck.json
 !out/farspan155_zone_flags.json

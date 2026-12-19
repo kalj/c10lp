@@ -1,21 +1,21 @@
 {
  "total": 621747,
  "verified without solved codes": 196394,
- "solved, two data sources agree": 6372,
- "solved, one machine (provisional)": 335489,
- "unverified": 83492,
+ "solved, two data sources agree": 6374,
+ "solved, one machine (provisional)": 336339,
+ "unverified": 82640,
  "unverified, why": {
   "never solved (too few specimens / positions)": 52777,
   "solved, not accepted": 15365,
-  "accepted, but certify refuses it": 9329,
+  "accepted, but certify refuses it": 8477,
   "no class key": 6021
  },
  "d1 without excluded switches (#54)": {
   "total": 614025,
   "verified without solved codes": 196394,
-  "solved, two data sources agree": 6372,
-  "solved, one machine (provisional)": 335489,
-  "unverified": 75770,
+  "solved, two data sources agree": 6374,
+  "solved, one machine (provisional)": 336339,
+  "unverified": 74918,
   "excluded": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -26,9 +26,9 @@
  "d1 over the supported switches (#54, #63)": {
   "total": 589512,
   "verified without solved codes": 196394,
-  "solved, two data sources agree": 6372,
-  "solved, one machine (provisional)": 335489,
-  "unverified": 51257,
+  "solved, two data sources agree": 6374,
+  "solved, one machine (provisional)": 336339,
+  "unverified": 50405,
   "not yet supported": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -52,14 +52,14 @@
    "solved, one machine (provisional)": 245
   },
   "C4 -> C4": {
-   "solved, one machine (provisional)": 8582,
-   "unverified": 9419,
+   "solved, one machine (provisional)": 8599,
+   "unverified": 9402,
    "verified without solved codes": 15096
   },
   "C4 -> LOCAL_INTERCONNECT": {
-   "unverified": 13371,
-   "solved, one machine (provisional)": 88185,
-   "solved, two data sources agree": 3844,
+   "unverified": 13234,
+   "solved, one machine (provisional)": 88320,
+   "solved, two data sources agree": 3846,
    "verified without solved codes": 30910
   },
   "C4 -> R24": {
@@ -68,14 +68,14 @@
    "verified without solved codes": 4
   },
   "C4 -> R4": {
-   "solved, one machine (provisional)": 1461,
-   "unverified": 1560,
+   "solved, one machine (provisional)": 1467,
+   "unverified": 1554,
    "verified without solved codes": 2653
   },
   "LE_BUFFER -> C4": {
-   "solved, one machine (provisional)": 47065,
+   "solved, one machine (provisional)": 47102,
    "verified without solved codes": 17782,
-   "unverified": 14955,
+   "unverified": 14918,
    "solved, two data sources agree": 1024
   },
   "LE_BUFFER -> LOCAL_INTERCONNECT": {
@@ -85,8 +85,8 @@
    "solved, two data sources agree": 1186
   },
   "LE_BUFFER -> R4": {
-   "solved, one machine (provisional)": 14878,
-   "unverified": 4819,
+   "solved, one machine (provisional)": 15072,
+   "unverified": 4625,
    "verified without solved codes": 32052,
    "solved, two data sources agree": 178
   },
@@ -101,14 +101,14 @@
    "verified without solved codes": 42
   },
   "R4 -> C4": {
-   "unverified": 14959,
-   "solved, one machine (provisional)": 37661,
+   "unverified": 14954,
+   "solved, one machine (provisional)": 37666,
    "verified without solved codes": 39489,
    "solved, two data sources agree": 30
   },
   "R4 -> LOCAL_INTERCONNECT": {
-   "unverified": 13474,
-   "solved, one machine (provisional)": 108374,
+   "unverified": 13019,
+   "solved, one machine (provisional)": 108829,
    "verified without solved codes": 23169,
    "solved, two data sources agree": 46
   },
@@ -118,9 +118,9 @@
    "verified without solved codes": 1
   },
   "R4 -> R4": {
-   "unverified": 4569,
+   "unverified": 4568,
    "verified without solved codes": 21326,
-   "solved, one machine (provisional)": 7427,
+   "solved, one machine (provisional)": 7428,
    "solved, two data sources agree": 64
   }
  }
