@@ -441,6 +441,21 @@ endmodule
     .dont_touch("on")) lf (.dataa(t[0]), .datab(t[1]), .datac(t[2]), .datad(t[3]), .combout(Q));""")
         return ("module fuzz_top(input wire A, B, C, D, output wire Q);\n  wire [3:0] t;\n"
                 + "\n".join(cells) + "\nendmodule\n")
+    if job.design.startswith("prim:"):
+        # prim:KIND (#65, the LAB grid's hole): one hard block of the configuration logic, its output through a LUT to Q,
+        # so the back-annotated route of that output shows where Quartus placed the block (mapping/primloc.py).  Port
+        # names as in the device family's primitive library; a wrong one fails analysis, which mapping/primloc.py reports
+        p = PRIM[fam]
+        kind = job.design.split(":")[1]
+        inst = {
+            "osc": f"  {p}_oscillator o (.oscena(A), .clkout(w));",
+            "crc": f"  {p}_crcblock o (.clk(A), .shiftnld(B), .ldsrc(C), .crcerror(w));",
+            "rub": f"  {p}_rublock o (.clk(A), .shiftnld(B), .captnupdt(C), .regin(D), .rsttimer(1'b0), .rconfig(1'b0), .regout(w));",
+            "jtag": f"  {p}_jtag o (.tdouser(A), .tdiutap(w));",
+        }[kind]
+        return (f"module fuzz_top(input wire A, B, C, D, output wire Q);\n  wire w;\n{inst}\n"
+                f"  {p}_lcell_comb #(.lut_mask(16'h6996), .sum_lutc_input(\"datac\"), .dont_touch(\"on\")) l "
+                f"(.dataa(w), .datab(B), .datac(C), .datad(D), .combout(Q));\nendmodule\n")
     if job.design.startswith("fz:"):
         # fz:SEED:SX_SY_SN_TX_TY_TN-...: a routing fuzz base (goal D, D-R2; mapping/rcffuzz.py): net i runs from src i
         # (a LUT of the pins, its own mask) to dst i (a single-input LUT), each at a given LE anywhere on the die, so
