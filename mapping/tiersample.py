@@ -12,7 +12,8 @@ Per key:
   - "code cell not set": a code cell clear in some honoured build: the code is wrong;
   - "possible extra cell": a window cell outside the code set in every honoured build and in none of the controls (up
     to two builds routing the same source u to another target: a cell set there belongs to u's use, not to the hop);
-  - "too few honoured builds": fewer than 2 (one build can't separate the key's cells from its surroundings);
+  - "too few honoured builds": fewer than MIN_HONOURED = 4 (Kepler on #63, 2026-12-19: verdicts from 2-3 builds were
+    false alarms twice; was 2);
   - "not measured": no planned path, or no honoured build.
 LUT cells of the LABs around the switch are left out of the window (data, never routing).
 The error rate's 95% upper bound (Clopper-Pearson) over the measured keys is printed.
@@ -28,6 +29,7 @@ Builds go to C10LP_FUZZ (default out/tiersample_builds/): bitstreams, never push
 """
 from __future__ import annotations
 
+MIN_HONOURED = 4                                       # see "too few honoured builds" above
 import collections
 import json
 import os
@@ -322,14 +324,16 @@ def main() -> int:
             v_ = "not measured"
         elif any(not code <= o for o in obs):
             v_ = "code cell not set"
-        elif len(obs) < 2:
-            v_ = "too few honoured builds"                # one build can't tell a key's cell from its surroundings
+        elif len(obs) < MIN_HONOURED:
+            # Kepler on #63 (2026-12-19): two of three "lacks a far cell" verdicts from 2-3 honoured builds were false
+            # alarms, so no "confirmed", "possible extra cell" or "lacks" from fewer than MIN_HONOURED builds
+            v_ = "too few honoured builds"
         elif set.intersection(*obs) - code - set().union(*[set(map(tuple, c)) for c in e["controls"]]):
             v_ = "possible extra cell"
             e["extra"] = sorted(set.intersection(*obs) - code - set().union(*[set(map(tuple, c)) for c in e["controls"]]))
         else:
             v_ = "confirmed"
-        if "far cells" in e and len(obs) >= 2:
+        if "far cells" in e and len(obs) >= MIN_HONOURED:
             fb = [set(map(tuple, x)) for x in e["far set (builds)"]]
             fcs = set().union(*[set(map(tuple, x)) for x in e["far set (controls)"]]) if e["far set (controls)"] else set()
             fcs |= bgfar

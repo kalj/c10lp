@@ -287,6 +287,7 @@ class Strict:
         # and whole class keys (a class measured at some rows and applied at others lacked a cell 278 rows away:
         # rd99532, 2026-12-16)
         self.class_held = set((load("assoc_hold.json") or {}).get("held_class_keys", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
+        self._held_check = os.environ.get("C10LP_GOALD") == "1"   # checked once the goal-C tables are loaded (#66)
         # #60 static rule (Karl, 2026-12-17): codes with a cell > 3 rows outside their target mux's block (the shape of
         # all three real far-cell failures), from mapping/muxcheck.py; goal D only
         self.mux_out = set((load("mux_outliers.json") or {}).get("outliers", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
@@ -307,6 +308,13 @@ class Strict:
                 for k_ in ks_:
                     _tab[f_].pop(k_, None)
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+        if self._held_check:
+            # #66 (Kepler): a held key that matches nothing (neither a goal-C class key nor an accepted goal-D key) is a
+            # typo or a key-format drift, and such a hold holds nothing: refuse to run, as for a missing mandatory file
+            known = set(self.csol) | set(self.csol_pool) | set(self.cls) | set(self.dcls) | set(self.ccls)
+            bad = sorted(k for k in self.class_held if k not in known)
+            if bad:
+                raise SystemExit(f"out/assoc_hold.json: held_class_keys match no class key (format drift or a typo): {bad[:5]}")
 
     def _r4r4_contradicted(self, u: str, v: str) -> bool:
         if not hasattr(self, "_r4bad"):

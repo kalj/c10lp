@@ -31,7 +31,23 @@ if probe:
     s2 = st.status(*probe)
     st.class_held.discard(k)
     ok_new = s2.startswith("not: class key held")
-ok = ok_old and ok_new
+# a held key that matches no class key must stop certify (#66 point 2): a patched loader adds one
+import json as _j                                         # noqa: E402
+_orig = _j.load
+def _load(f, *a, **k):                                    # noqa: E302
+    d = _orig(f, *a, **k)
+    if getattr(f, "name", "").endswith("assoc_hold.json"):
+        d.setdefault("held_class_keys", {})["NO|SUCH|KEY"] = "test"
+    return d
+_j.load = _load
+try:
+    certify.Strict(S.Model())
+    ok_bad = False
+except SystemExit as e_:
+    ok_bad = "match no class key" in str(e_)
+finally:
+    _j.load = _orig
+ok = ok_old and ok_new and ok_bad
 print(f"held before the fix: {old[:60]!r}; a solved switch with its key held: "
-      f"{'refused' if ok_new else 'not refused / no probe'} -> {'PASS' if ok else 'FAIL'}")
+      f"{'refused' if ok_new else 'not refused / no probe'}; an unknown held key stops certify: {ok_bad} -> {'PASS' if ok else 'FAIL'}")
 sys.exit(0 if ok else 1)
