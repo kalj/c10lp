@@ -10,7 +10,7 @@ wire exists) or refuses it.  Candidates: every (kind, index, dx, dy) relative to
 the same side and slot drove in r3-201 / r3-202, applied to each pad.  Builds are only compiled, never loaded.
 
   iomux.py --plan [--pads N]                -> the probe list and its size, no builds
-  iomux.py [--pads N] [--jobs J] [--only PIN] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
+  iomux.py [--pads N] [--jobs J] [--only PIN] [--part K/N] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def observations():
     return pin_io, pat
 
 
-def plan(npads: int | None = None, only: str | None = None):
+def plan(npads: int | None = None, only: str | None = None, part: tuple | None = None):
     pin_io, pat = observations()
     probes = []
     for pin, io in sorted(pin_io.items()):
@@ -58,18 +58,34 @@ def plan(npads: int | None = None, only: str | None = None):
         x, y = int(a[2]), int(a[3])
         for kind, idx, dx, dy in sorted(pat.get((side(x, y), int(a[4]), int(a[5])), ())):
             probes.append((pin, io, f"{kind}_X{x + dx}_Y{y + dy}_N0_I{idx}"))
+    # negative controls (r3-206 smoke: 8 / 8 honoured, nothing showed a refusal can be seen): per pin, two wires far
+    # from its I/O block (the same kind and index 8 LABs inward) that no I/O block can drive; tagged "control"
+    ctl = []
+    for pin in sorted({p[0] for p in probes}):
+        mine = [p for p in probes if p[0] == pin]
+        for _pin, io, w in mine[:2]:
+            m_, a = NODE.match(w), NODE.match(io)
+            x, y = int(m_[2]), int(m_[3])
+            dx, dy = {"W": (8, 0), "E": (-8, 0), "S": (0, 8), "N": (0, -8)}[side(int(a[2]), int(a[3]))]
+            ctl.append((pin, io, f"{m_[1]}_X{x + dx}_Y{y + dy}_N0_I{m_[5]}", True))
+    probes = [p + (False,) for p in probes] + ctl
     if npads:
         keep = sorted({p[0] for p in probes})[:npads]
+        probes = [p for p in probes if p[0] in keep]
+    if part:
+        k, n = part
+        pins = sorted({p[0] for p in probes})
+        keep = set(pins[k::n])
         probes = [p for p in probes if p[0] in keep]
     return probes
 
 
-def one(pin: str, io: str, w: str):
+def one(pin: str, io: str, w: str, control: bool = False, seed: int = 778):
     import forcemeasure as FM
     import fzreduce as R
     import rcfforce as F
     import xdev
-    rec = {"pin": pin, "io": io, "wire": w}
+    rec = {"pin": pin, "io": io, "wire": w, "control": control}
     try:
         conts = FM.continuations(w)
     except Exception as ex:                               # noqa: BLE001
@@ -79,15 +95,16 @@ def one(pin: str, io: str, w: str):
         return rec
     (sx, sy), suffix = conts[0]
     mk = xdev.FZ_MASKS.index("6969")
-    job = xdev.Job("c10_016", "fz:778:" + "_".join(map(str, (sx, sy, 16, sx, sy, 20, mk))), (10, 10, 0),
+    # one build per probe (its own seed: probes sharing a pin and a LAB ran in the same work directory at once, r3-206)
+    job = xdev.Job("c10_016", f"fz:{seed}:" + "_".join(map(str, (sx, sy, 16, sx, sy, 20, mk))), (10, 10, 0),
                    f"vidor+D-{pin}")
     try:
         pr = F.Project(job, R.ROOT)
         old = F.branches(pr.base_rcf)["D~input"][0][0]
-        if io not in old:
-            rec["error"] = f"D's base route doesn't pass {io}: {old[:6]}"
-            return rec
-        path = old[:old.index(io) + 1] + [w] + suffix
+        # the RCF lists a pin's route from the first wire after its I/O block (the block is the signal's source), so
+        # the forced route is the candidate wire, then the continuation (r3-206's smoke test)
+        path = [w] + suffix
+        rec["base first wire"] = old[0] if old else None
         fits = pr.force_batch([("D~input", old, path, "DATAD")])
         rec["honoured"] = bool(fits and fits[0][0])
         rec["message"] = (fits[0][1] if fits else "")[:200]
@@ -101,7 +118,8 @@ def main() -> int:
     a = sys.argv[1:]
     npads = int(a[a.index("--pads") + 1]) if "--pads" in a else None
     only = a[a.index("--only") + 1] if "--only" in a else None
-    probes = plan(npads, only)
+    part = tuple(int(x) for x in a[a.index("--part") + 1].split("/")) if "--part" in a else None   # K/N: every Nth pin from K
+    probes = plan(npads, only, part)
     pins = sorted({p[0] for p in probes})
     if "--plan" in a:
         print(f"{len(probes)} probes over {len(pins)} pins; candidates per pin: "
@@ -112,10 +130,13 @@ def main() -> int:
     dst = os.path.join(OUT, a[a.index("--out") + 1] if "--out" in a else "iomux.json")
     res = {}
     with cf.ProcessPoolExecutor(jobs) as ex:
-        for r in ex.map(one, *zip(*probes)):
+        for r in ex.map(one, *zip(*probes), range(7780000, 7780000 + len(probes))):
             res[f"{r['pin']}|{r['io']}->{r['wire']}"] = r
     json.dump(res, open(dst, "w"), indent=0)
-    h = sum(1 for r in res.values() if r.get("honoured"))
+    cr = [r for r in res.values() if r.get("control") and "error" not in r]
+    print(f"negative controls: {len(cr)} run, {sum(1 for r in cr if r.get('honoured'))} honoured (must be 0)")
+    res = {k: r for k, r in res.items()}
+    h = sum(1 for r in res.values() if r.get("honoured") and not r.get("control"))
     rf = sum(1 for r in res.values() if r.get("honoured") is False)
     er = sum(1 for r in res.values() if "error" in r)
     print(f"{len(res)} probes over {len(pins)} pins: honoured {h}, refused {rf}, not run {er} -> {dst}")

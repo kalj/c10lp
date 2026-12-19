@@ -324,10 +324,11 @@ def build(plan, seed):
         if len(p_) > 7:                                  # #65: input p_[7] on its pin, the branch into src i's LUT
             sig = f"{p_[7]}~input"
             br = [b for b in brs.get(sig, ()) if re.search(rf"(^|\|)src{i}($|~|\|)", str(b[1][0]))]
-            if len(br) != 1 or path[0] not in br[0][0]:
-                continue                                 # (the pin's base route must pass that I/O block)
-            old_ = br[0][0]
-            probes.append((sig, old_, old_[:old_.index(path[0])] + path, port))
+            if len(br) != 1:
+                continue
+            # the RCF lists a pin's route from the first wire after its I/O block (the block is the source): the forced
+            # route is the planned path without its IO_DATAIN node (r3-206's smoke test)
+            probes.append((sig, br[0][0], path[1:] if path[0].startswith("IO_DATAIN") else path, port))
             tags.append(f"{u}->{v}")
             continue
         sig = f"s[{i}]" if f"s[{i}]" in brs else None    # net i is s[i] (the RCF names cells by output net, d[i])

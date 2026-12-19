@@ -1,0 +1,104 @@
+{
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X26_Y25_N0_I12": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X26_Y25_N0_I12",
+"base first wire": "C4_X26_Y25_N0_I22",
+"honoured": true,
+"message": "honoured",
+"path": [
+"C4_X26_Y25_N0_I12",
+"LOCAL_INTERCONNECT_X26_Y28_N0_I12"
+]
+},
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X25_Y25_N0_I13": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X25_Y25_N0_I13",
+"error": "no continuation from the wire in the switch model"
+},
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X26_Y25_N0_I13": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X26_Y25_N0_I13",
+"base first wire": "C4_X26_Y25_N0_I13",
+"honoured": true,
+"message": "honoured",
+"path": [
+"C4_X26_Y25_N0_I13",
+"LOCAL_INTERCONNECT_X26_Y25_N0_I1"
+]
+},
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X25_Y25_N0_I15": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X25_Y25_N0_I15",
+"base first wire": "C4_X26_Y25_N0_I13",
+"honoured": true,
+"message": "honoured",
+"path": [
+"C4_X25_Y25_N0_I15",
+"LOCAL_INTERCONNECT_X26_Y25_N0_I19"
+]
+},
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X25_Y25_N0_I17": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X25_Y25_N0_I17",
+"base first wire": "C4_X26_Y25_N0_I13",
+"honoured": true,
+"message": "honoured",
+"path": [
+"C4_X25_Y25_N0_I17",
+"LOCAL_INTERCONNECT_X26_Y25_N0_I33"
+]
+},
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X26_Y25_N0_I17": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X26_Y25_N0_I17",
+"base first wire": "C4_X26_Y25_N0_I13",
+"honoured": true,
+"message": "honoured",
+"path": [
+"C4_X26_Y25_N0_I17",
+"LOCAL_INTERCONNECT_X26_Y27_N0_I13"
+]
+},
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X25_Y25_N0_I19": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X25_Y25_N0_I19",
+"base first wire": "C4_X26_Y25_N0_I13",
+"honoured": true,
+"message": "honoured",
+"path": [
+"C4_X25_Y25_N0_I19",
+"LOCAL_INTERCONNECT_X26_Y25_N0_I24"
+]
+},
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X26_Y25_N0_I20": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X26_Y25_N0_I20",
+"base first wire": "C4_X26_Y25_N0_I13",
+"honoured": true,
+"message": "honoured",
+"path": [
+"C4_X26_Y25_N0_I20",
+"LOCAL_INTERCONNECT_X26_Y25_N0_I11"
+]
+},
+"PIN_A10|IO_DATAIN_X26_Y29_N3_I0->C4_X26_Y25_N0_I22": {
+"pin": "PIN_A10",
+"io": "IO_DATAIN_X26_Y29_N3_I0",
+"wire": "C4_X26_Y25_N0_I22",
+"base first wire": "C4_X26_Y25_N0_I22",
+"honoured": true,
+"message": "honoured",
+"path": [
+"C4_X26_Y25_N0_I22",
+"LOCAL_INTERCONNECT_X26_Y26_N0_I13"
+]
+}
+}

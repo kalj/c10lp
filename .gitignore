@@ -78,6 +78,7 @@ out/*
 !out/i44_dup.json
 !out/i44_dup_subset.json
 !out/ioe.json
+!out/iomux_smoke2.json
 !out/iopath_support.json
 !out/iopaths.json
 !out/iopcheck.json
@@ -155,6 +156,7 @@ out/*
 !out/peeled.json
 !out/peeled_drv.json
 !out/pinattr.json
+!out/primloc.json
 !out/probe_few_keys.json
 !out/probe_few_keys2.json
 !out/r4drv_model.json
