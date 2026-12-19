@@ -1004,8 +1004,15 @@ IO_VARIANTS.update({
 
 def qsf(job: Job) -> str:
     fam, part = DEVICES[job.dev]
-    vidor = job.pins in ("vidor", "vidorlo")
+    vidor = job.pins in ("vidor", "vidorlo") or job.pins.startswith("vidor+")
     pins = VIDOR_PINS if vidor else AX301_PINS
+    if job.pins.startswith("vidor+"):
+        # #65: "vidor+D-PIN_A10[,A-PIN_B3]": the Vidor's pins with these inputs moved to other package pins (the pin set
+        # is part of the build's name, so these builds never share a cache entry with the plain "vidor" ones).  For
+        # Quartus builds that are only compiled, never loaded on the board (the board rules allow D1..D5 only)
+        for o in job.pins[len("vidor+"):].split(","):
+            sig, pin = o.split("-", 1)
+            pins = dict(pins, **{sig: pin})
     if job.design.startswith("iopin:"):            # iopin:PIN:PU: input A moved to PIN, pull-up PU (0/1)
         pins = dict(pins, A=job.design.split(":")[1])
     if job.design.startswith(("pll:", "pllc:", "pll5:", "pllcnt:")):    # input clock on a dedicated clock pin (CLK1 = PIN_E2, the Vidor's 48 MHz)

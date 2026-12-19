@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""#65 step 2 (Kepler's nit on #65): enumerate what each I/O block's input (IO_DATAIN) can drive, by forcing it.
+
+r3-201 / r3-202 (mapping/edgeio.py) let Quartus route freely and saw which wire each IO_DATAIN drove first: a sample.
+Here every candidate is forced: one fz design per probe with input D moved to the pad's pin (xdev pin set
+"vidor+D-PIN_x"), D's route forced along its base route up to IO_DATAIN, then the candidate wire, then a continuation the
+switch model finds to a LUT input (forcemeasure.continuations).  Quartus honours the route (the switch IO_DATAIN ->
+wire exists) or refuses it.  Candidates: every (kind, index, dx, dy) relative to the I/O tile that any IO_DATAIN with
+the same side and slot drove in r3-201 / r3-202, applied to each pad.  Builds are only compiled, never loaded.
+
+  iomux.py --plan [--pads N]                -> the probe list and its size, no builds
+  iomux.py [--pads N] [--jobs J] [--only PIN] [--out F]   -> out/iomux.json {"PIN|IO_DATAIN->wire": {honoured, message}}
+"""
+from __future__ import annotations
+
+import concurrent.futures as cf
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+OUT = os.path.join(HERE, "out")
+NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
+
+
+def side(x: int, y: int) -> str:
+    return "W" if x == 0 else "E" if x >= 41 else "S" if y == 0 else "N"
+
+
+def observations():
+    """{pin: IO_DATAIN node} and {(side, slot N, I): {(kind, index, dx, dy)}} from the edge-pin builds."""
+    pin_io, pat = {}, {}
+    for f in ("edgeio.json", "edgeio202.json"):
+        p = os.path.join(OUT, f)
+        if not os.path.exists(p):
+            continue
+        for name, locs in json.load(open(p))["builds"].items():
+            for i, w in enumerate(locs):
+                if w.startswith("IO_DATAIN") and i + 1 < len(locs):
+                    pin_io[name.split("@")[0]] = w
+                    a, b = NODE.match(w), NODE.match(locs[i + 1])
+                    if a and b:
+                        k = (side(int(a[2]), int(a[3])), int(a[4]), int(a[5]))
+                        pat.setdefault(k, set()).add((b[1], int(b[5]), int(b[2]) - int(a[2]), int(b[3]) - int(a[3])))
+    return pin_io, pat
+
+
+def plan(npads: int | None = None, only: str | None = None):
+    pin_io, pat = observations()
+    probes = []
+    for pin, io in sorted(pin_io.items()):
+        if only and pin != only:
+            continue
+        a = NODE.match(io)
+        x, y = int(a[2]), int(a[3])
+        for kind, idx, dx, dy in sorted(pat.get((side(x, y), int(a[4]), int(a[5])), ())):
+            probes.append((pin, io, f"{kind}_X{x + dx}_Y{y + dy}_N0_I{idx}"))
+    if npads:
+        keep = sorted({p[0] for p in probes})[:npads]
+        probes = [p for p in probes if p[0] in keep]
+    return probes
+
+
+def one(pin: str, io: str, w: str):
+    import forcemeasure as FM
+    import fzreduce as R
+    import rcfforce as F
+    import xdev
+    rec = {"pin": pin, "io": io, "wire": w}
+    try:
+        conts = FM.continuations(w)
+    except Exception as ex:                               # noqa: BLE001
+        conts, rec["error"] = [], f"continuations: {str(ex)[:120]}"
+    if not conts:
+        rec.setdefault("error", "no continuation from the wire in the switch model")
+        return rec
+    (sx, sy), suffix = conts[0]
+    mk = xdev.FZ_MASKS.index("6969")
+    job = xdev.Job("c10_016", "fz:778:" + "_".join(map(str, (sx, sy, 16, sx, sy, 20, mk))), (10, 10, 0),
+                   f"vidor+D-{pin}")
+    try:
+        pr = F.Project(job, R.ROOT)
+        old = F.branches(pr.base_rcf)["D~input"][0][0]
+        if io not in old:
+            rec["error"] = f"D's base route doesn't pass {io}: {old[:6]}"
+            return rec
+        path = old[:old.index(io) + 1] + [w] + suffix
+        fits = pr.force_batch([("D~input", old, path, "DATAD")])
+        rec["honoured"] = bool(fits and fits[0][0])
+        rec["message"] = (fits[0][1] if fits else "")[:200]
+        rec["path"] = path
+    except Exception as ex:                               # noqa: BLE001
+        rec["error"] = str(ex)[:200]
+    return rec
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    npads = int(a[a.index("--pads") + 1]) if "--pads" in a else None
+    only = a[a.index("--only") + 1] if "--only" in a else None
+    probes = plan(npads, only)
+    pins = sorted({p[0] for p in probes})
+    if "--plan" in a:
+        print(f"{len(probes)} probes over {len(pins)} pins; candidates per pin: "
+              f"{min((sum(p[0] == q for p in probes) for q in pins), default=0)}-"
+              f"{max((sum(p[0] == q for p in probes) for q in pins), default=0)}")
+        return 0
+    jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 8
+    dst = os.path.join(OUT, a[a.index("--out") + 1] if "--out" in a else "iomux.json")
+    res = {}
+    with cf.ProcessPoolExecutor(jobs) as ex:
+        for r in ex.map(one, *zip(*probes)):
+            res[f"{r['pin']}|{r['io']}->{r['wire']}"] = r
+    json.dump(res, open(dst, "w"), indent=0)
+    h = sum(1 for r in res.values() if r.get("honoured"))
+    rf = sum(1 for r in res.values() if r.get("honoured") is False)
+    er = sum(1 for r in res.values() if "error" in r)
+    print(f"{len(res)} probes over {len(pins)} pins: honoured {h}, refused {rf}, not run {er} -> {dst}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
