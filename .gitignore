@@ -85,6 +85,7 @@ out/*
 !out/iomux208.json
 !out/iomux208a.json
 !out/iomux208b.json
+!out/iomux212b.json
 !out/iomux_smoke2.json
 !out/iopath_support.json
 !out/iopaths.json
@@ -297,6 +298,7 @@ out/*
 !out/strictval_goald_gate3.json
 !out/strictval_goald_gate4.json
 !out/strictval_goald_gen2.json
+!out/strictval_goald_local_big33l.json
 !out/strictval_goald_local_wd33l.json
 !out/strictval_goald_long_big1.json
 !out/strictval_goald_long_big2.json
