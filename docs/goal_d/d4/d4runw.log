@@ -1,0 +1,33 @@
+# D4 west-side runs (#64), 2026-12-18. The runs were in the foreground and only their last lines were kept; this
+# file holds those lines verbatim plus the region search output. Per-test logs: blinktest_20261218_213056.json, cnt_clrtest_20261218_214325.json.
+
+## region search (d4west.sh)
+blink    3,21,6,23    failed
+blink    2,21,5,23    failed
+blink    6,21,9,23    failed
+blink    3,10,6,12    c32bec2f78712fe5 | all checks PASS
+cnt_clr  3,3,6,5      failed
+
+[process exited while detached; exit code unknown]
+cnt_clr  2,2,5,4      failed
+cnt_clr  6,3,9,5      948e535e6d7706d4 | all checks PASS
+d4west-done
+
+
+## run 1 (d4runw.sh, 21:30)
+== blink (3,10,6,12, c32bec2f78712fe5): blinktest.py --fresh
+ypnr_blink.rbf: 354 core cells differ from Quartus's build of the same netlist, gate PASS; predicted D5 2.8610 Hz
+  control: D5 low, ok
+  D5: 2.8615 Hz from 57 edges (poll rate 997/s); predicted 2.8610 -> PASS
+  control: D5 low, ok
+Log: /home/kalle/dev/fpga/vidor4000/c10lp/out/blinktest_20261218_213056.json
+D4 west: passed
+
+## run 2 (d4runw.sh, 21:43)
+== cnt_clr (6,3,9,5, 948e535e6d7706d4): cntentest.py --clr
+ypnr_cnt_clr.rbf: 481 core cells differ from Quartus's build of the same netlist, gate PASS
+  control: D5 low, ok
+  running: 2.8616 Hz (57 edges); stopped: 0 edges; running again: 28 edges; held low: True; predicted 2.8610 Hz / 0 edges -> PASS
+  control: D5 low, ok
+Log: /home/kalle/dev/fpga/vidor4000/c10lp/out/cnt_clrtest_20261218_214325.json
+D4 west: passed
