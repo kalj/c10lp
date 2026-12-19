@@ -9,7 +9,7 @@ design (input A on a package pin, one LUT) with the LUT placed right next to the
 every mapped pin (out/padmap.json, 138 pins on all four sides).  Quartus routes freely; the timing report's route says
 which wires the I/O block drives.  These builds are only compiled, never loaded on the board.
 
-  edgeio.py [--jobs N] [--depth 0,1,3]  -> out/edgeio.json {"builds": {job: [locs of the A path]},
+  edgeio.py [--jobs N] [--depth 0,1,3] [--along 0] [--out F]  -> out/edgeio.json {"builds": {job: [locs of the A path]},
                                           "driven": {wire: [jobs]}, "unreachable driven": {wire: [jobs]}}
 """
 from __future__ import annotations
@@ -24,16 +24,17 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 
 
-def inward(x: int, y: int, d: int, labs: set):
-    """The LAB d steps inward from the pad at (x, y) (the nearest LAB when d = 0), or None."""
+def inward(x: int, y: int, d: int, labs: set, s: int = 0):
+    """The LAB d steps inward from the pad at (x, y) (the nearest LAB when d = 0), shifted s steps along the edge,
+    or None."""
     if x == 0:
-        c = (1 + d, y)
+        c = (1 + d, y + s)
     elif x >= 41:
-        c = (40 - d, y)
+        c = (40 - d, y + s)
     elif y == 0:
-        c = (x, 1 + d)
+        c = (x + s, 1 + d)
     else:
-        c = (x, 28 - d)
+        c = (x + s, 28 - d)
     return c if c in labs else None
 
 
@@ -52,11 +53,13 @@ def main() -> int:
     a = sys.argv[1:]
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 8
     depth = [int(d) for d in (a[a.index("--depth") + 1] if "--depth" in a else "0,1,3").split(",")]
+    # --along -2,-1,1,2: also shift the LUT along the edge (r3-201 sampled each I/O block's mux with 1-3 wires only)
+    along = [int(d) for d in (a[a.index("--along") + 1] if "--along" in a else "0").split(",")]
     import basegen as B
     labs = {(x, y) for (x, y), _f0, _l0 in B.labs()}
     pads = json.load(open(os.path.join(OUT, "padmap.json")))
-    todo = sorted({(pin, c + (0,)) for pin, (x, y, _n) in pads.items() for d in depth
-                   for c in [inward(x, y, d, labs)] if c})
+    todo = sorted({(pin, c + (0,)) for pin, (x, y, _n) in pads.items() for d in depth for s_ in along
+                   for c in [inward(x, y, d, labs, s_)] if c})
     unr = {h.split("->")[0] for h in json.load(open(os.path.join(OUT, "d1_unreachable.json")))["switches"]}
     builds, driven, errors = {}, {}, {}
     with cf.ProcessPoolExecutor(jobs) as ex:
@@ -72,7 +75,7 @@ def main() -> int:
     hit = {w: js for w, js in driven.items() if w in unr}
     seen_unr = sorted(w for b in builds.values() for w in b if w in unr)
     json.dump({"builds": builds, "errors": errors, "driven": driven, "unreachable driven": hit,
-               "unreachable on a route": sorted(set(seen_unr))}, open(os.path.join(OUT, "edgeio.json"), "w"), indent=0)
+               "unreachable on a route": sorted(set(seen_unr))}, open(os.path.join(OUT, a[a.index("--out") + 1] if "--out" in a else "edgeio.json"), "w"), indent=0)
     kinds = {}
     for w in driven:
         kinds[w.split("_X")[0]] = kinds.get(w.split("_X")[0], 0) + 1
