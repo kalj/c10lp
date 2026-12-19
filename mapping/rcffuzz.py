@@ -12,11 +12,15 @@ forced routes it honoured, its own where it didn't - is a valid specimen: the bu
 routes go to the fuzz corpus (out/fuzz_corpus/, the corpus format), which classsolve.py indexes with the corpus.
 
   rcffuzz.py run [--builds B] [--nets N] [--workers W] [--seed S]
+
+C10LP_FUZZ_PINS=FILE (#65): mapping/iomux.py's output; nets may start at a pin (inputs A..D moved to it, up to four
+per build), for switches out of wires only I/O blocks drive.
 """
 from __future__ import annotations
 
 import collections
 import json
+import re
 import os
 import random
 import sys
@@ -115,6 +119,21 @@ class Planner:
                     driven_.add(u_)                       # (each undriven source handled once)
             self.g = dict(g4)
             print(f"translated candidate drivers: {n_} edges", flush=True)
+        # C10LP_FUZZ_PINS=FILE (#65, Karl 2026-12-19: edge switches probed Quartus-side): mapping/iomux.py's output; each
+        # honoured IO_DATAIN -> wire becomes an edge, and a net may start at a pin (its I/O block): a forced route
+        # pin -> I/O block -> ... -> u -> v -> a line of a source LUT's LAB, on input A..D moved to that pin
+        self.pin_of_io = {}
+        if os.environ.get("C10LP_FUZZ_PINS"):
+            g5 = collections.defaultdict(list, {u: list(vs) for u, vs in self.g.items()})
+            n_ = 0
+            for r_ in json.load(open(os.environ["C10LP_FUZZ_PINS"])).values():
+                if r_.get("honoured"):
+                    self.pin_of_io.setdefault(r_["io"], r_["pin"])
+                    if not any(x == r_["wire"] for x, _c in g5.get(r_["io"], ())):
+                        g5[r_["io"]].append((r_["wire"], 0))
+                        n_ += 1
+            self.g = dict(g5)
+            print(f"pin sources: {len(self.pin_of_io)} I/O blocks, {n_} edges into the fabric", flush=True)
         self.rg = collections.defaultdict(list)
         for u, vs in self.g.items():
             for v, c in vs:
@@ -184,6 +203,35 @@ class Planner:
             return None
         return self._bfs(start, adj, goal, used, rnd=rnd)
 
+    def pin_net(self, u, v, used, used_le, rnd, pins_used):
+        """#65: a net from a pin (its I/O block) through u -> v to a local line that feeds a free input port of a new
+        source LUT in that line's LAB: (path, pin, src LE, dst LE, port) or None."""
+        S = self.SG.S
+        back = self._side(u, self.rg, lambda n: n in self.pin_of_io and self.pin_of_io[n] not in pins_used, used, rnd)
+        if not back:
+            return None
+        pre = back[::-1]                                  # IO_DATAIN ... u
+        post = [v] if v.startswith("LOCAL_INTERCONNECT") else \
+            self._side(v, self.g, lambda n: n.startswith("LOCAL_INTERCONNECT"), used | set(pre), rnd)
+        if not post:
+            return None
+        path = pre + post
+        if len(set(path)) != len(path) or any(n in used for n in path):
+            return None
+        pl = S.parse(path[-1])
+        if (pl[1], pl[2]) not in self.SG.labs:
+            return None
+        for n in range(0, 26, 2):
+            le = (pl[1], pl[2], n)
+            if le in used_le:
+                continue
+            ports = [q for q in range(4) if f"LI|{pl[3]}|{q}|{(n // 2) % 2}" in self.li]
+            if ports:
+                dst = next(((pl[1], pl[2], m) for m in range(0, 26, 2) if (pl[1], pl[2], m) not in used_le | {le}), None)
+                if dst:
+                    return path, self.pin_of_io[path[0]], le, dst, ports
+        return None
+
     def net(self, u, v, used, used_le, rnd):
         S = self.SG.S
         # the source must be an LE buffer of a usable slot (not 26 / 30, refused below): searching for any LE buffer
@@ -240,21 +288,48 @@ class Planner:
                 used |= set(path)
                 used_le |= {src_le, dst_le}
                 out.append((u, v, path, src_le, dst_le, port))
+            elif self.pin_of_io and len(self.pins_free(out)) > 0:
+                r = self.pin_net(u, v, used, used_le, rnd, {p_[6] for p_ in out if len(p_) > 6})
+                if r:
+                    path, pin, src_le, dst_le, ports = r
+                    used |= set(path)
+                    used_le |= {src_le, dst_le}
+                    # (u, v, path, src, dst, port, pin, input): the forced net is input A..D (the first free one;
+                    # Quartus permutes LUT inputs, so any physical port the line feeds will do), moved to the pin
+                    out.append((u, v, path, src_le, dst_le, PHYS[ports[0]], pin, self.pins_free(out)[0]))
         return out
+
+    @staticmethod
+    def pins_free(out):
+        return [c for c in "ABCD" if c not in {p_[7] for p_ in out if len(p_) > 7}]
 
 
 def build(plan, seed):
     import rcfforce as F
     import xdev
-    spec = "-".join(f"{s[0]}_{s[1]}_{s[2]}_{d[0]}_{d[1]}_{d[2]}" for _u, _v, _p, s, d, _q in plan)
-    job = xdev.Job("c10_016", f"fz:{seed}:{spec}", (10, 10, 0), "vidor")
+    mk = xdev.FZ_MASKS.index("6969")
+    # a pin net's source LUT gets mask 6969 (all four inputs used, so the moved input reaches it: #65)
+    spec = "-".join(f"{p_[3][0]}_{p_[3][1]}_{p_[3][2]}_{p_[4][0]}_{p_[4][1]}_{p_[4][2]}" + (f"_{mk}" if len(p_) > 7 else "")
+                    for p_ in plan)
+    moved = [f"{p_[7]}-{p_[6]}" for p_ in plan if len(p_) > 7]
+    job = xdev.Job("c10_016", f"fz:{seed}:{spec}", (10, 10, 0), "vidor+" + ",".join(moved) if moved else "vidor")
     try:
         pr = F.Project(job, ROOT)
     except (SystemExit, Exception) as e:                 # noqa: BLE001
         return {"seed": seed, "error": f"base: {str(e)[:160]}"}
     brs = F.branches(pr.base_rcf)
     probes, tags = [], []
-    for i, (u, v, path, _s, _d, port) in enumerate(plan):
+    for i, p_ in enumerate(plan):
+        u, v, path, port = p_[0], p_[1], p_[2], p_[5]
+        if len(p_) > 7:                                  # #65: input p_[7] on its pin, the branch into src i's LUT
+            sig = f"{p_[7]}~input"
+            br = [b for b in brs.get(sig, ()) if re.search(rf"(^|\|)src{i}($|~|\|)", str(b[1][0]))]
+            if len(br) != 1 or path[0] not in br[0][0]:
+                continue                                 # (the pin's base route must pass that I/O block)
+            old_ = br[0][0]
+            probes.append((sig, old_, old_[:old_.index(path[0])] + path, port))
+            tags.append(f"{u}->{v}")
+            continue
         sig = f"s[{i}]" if f"s[{i}]" in brs else None    # net i is s[i] (the RCF names cells by output net, d[i])
         if sig is None or len(brs[sig]) != 1:
             continue
