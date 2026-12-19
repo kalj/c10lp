@@ -63,7 +63,7 @@ def fingerprint(env=None) -> str:
     if goald(env):
         # goal D's tables: the solved per-row keys, the row-pooled keys and the directly measured codes (2026-12-14)
         names += ["measured_classsolve_accepted.json", "measured_classsolve_accepted_pooled.json", "measured_goald_direct.json",
-                  "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json"]  # (#60, #52: goal D only)
+                  "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json", "superseded_goald.json"]  # (#60, #52: goal D only)
         if settings(env)["C10LP_GOALD_LONG"] == "1":                # #59: default on (Karl, 2026-12-18); =0 turns it off
             names += ["longcodes_goald.json", "longcodes_goald_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":

@@ -1,0 +1,1271 @@
+{
+"_rule": "#63 (Kepler, 2026-12-19): older measurements that disagree with an accepted goal-D class code re-measured right at its key (r3-198 own cells; r3-199 / r3-200 far span where the model's cells equal or exceed the code). certify.py drops these entries in goal D only; goal C stays as released.",
+"evidence": {
+"measured_class.json:R4|13|0|0|12|x5y1": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y13_N0_I13->LOCAL_INTERCONNECT_X21_Y13_N0_I12",
+"r3-199 far span: confirmed at R4_X21_Y13_N0_I13->LOCAL_INTERCONNECT_X21_Y13_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x5y1"
+},
+"measured_class.json:R4|13|0|0|12|x5y2": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I13->LOCAL_INTERCONNECT_X21_Y10_N0_I12",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I13->LOCAL_INTERCONNECT_X21_Y10_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x5y2"
+},
+"measured_class.json:R4|13|0|0|12|x6y0": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y12_N0_I13->LOCAL_INTERCONNECT_X22_Y12_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y12_N0_I13->LOCAL_INTERCONNECT_X22_Y12_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y0"
+},
+"measured_class.json:R4|13|0|0|12|x6y1": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y1"
+},
+"measured_class.json:R4|18|-3|0|16|x4y2": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y10_N0_I18->LOCAL_INTERCONNECT_X20_Y10_N0_I16",
+"r3-199 far span: confirmed at R4_X17_Y10_N0_I18->LOCAL_INTERCONNECT_X20_Y10_N0_I16"
+],
+"goal-D key": "R4|18|-3|0|LOCAL_INTERCONNECT|16|x4y2"
+},
+"measured_class.json:R4|1|0|0|1|x5y2": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I1->LOCAL_INTERCONNECT_X21_Y10_N0_I1",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I1->LOCAL_INTERCONNECT_X21_Y10_N0_I1"
+],
+"goal-D key": "R4|1|0|0|LOCAL_INTERCONNECT|1|x5y2"
+},
+"measured_class.json:R4|1|0|0|30|x6y3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X22_Y11_N0_I30",
+"r3-199 far span: confirmed at R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X22_Y11_N0_I30"
+],
+"goal-D key": "R4|1|0|0|LOCAL_INTERCONNECT|30|x6y3"
+},
+"measured_class.json:R4|21|-3|0|18|x6y2": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y10_N0_I21->LOCAL_INTERCONNECT_X22_Y10_N0_I18",
+"r3-199 far span: confirmed at R4_X19_Y10_N0_I21->LOCAL_INTERCONNECT_X22_Y10_N0_I18"
+],
+"goal-D key": "R4|21|-3|0|LOCAL_INTERCONNECT|18|x6y2"
+},
+"measured_class.json:R4|22|-3|0|19|x4y0": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y12_N0_I22->LOCAL_INTERCONNECT_X20_Y12_N0_I19",
+"r3-199 far span: confirmed at R4_X17_Y12_N0_I22->LOCAL_INTERCONNECT_X20_Y12_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y0"
+},
+"measured_class.json:R4|22|-3|0|19|x4y2": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y10_N0_I22->LOCAL_INTERCONNECT_X20_Y10_N0_I19",
+"r3-199 far span: confirmed at R4_X17_Y10_N0_I22->LOCAL_INTERCONNECT_X20_Y10_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y2"
+},
+"measured_class.json:R4|22|-3|0|19|x4y3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y11_N0_I22->LOCAL_INTERCONNECT_X20_Y11_N0_I19",
+"r3-199 far span: confirmed at R4_X17_Y11_N0_I22->LOCAL_INTERCONNECT_X20_Y11_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y3"
+},
+"measured_class.json:R4|22|-3|0|19|x6y1": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y13_N0_I22->LOCAL_INTERCONNECT_X22_Y13_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y13_N0_I22->LOCAL_INTERCONNECT_X22_Y13_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y1"
+},
+"measured_class.json:R4|22|-3|0|19|x6y2": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y10_N0_I22->LOCAL_INTERCONNECT_X22_Y10_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y10_N0_I22->LOCAL_INTERCONNECT_X22_Y10_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y2"
+},
+"measured_class.json:R4|22|-3|0|19|x6y3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y11_N0_I22->LOCAL_INTERCONNECT_X22_Y11_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y11_N0_I22->LOCAL_INTERCONNECT_X22_Y11_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y3"
+},
+"measured_class.json:R4|22|-3|0|19|x7y2": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y10_N0_I22->LOCAL_INTERCONNECT_X15_Y10_N0_I19",
+"r3-199 far span: confirmed at R4_X12_Y10_N0_I22->LOCAL_INTERCONNECT_X15_Y10_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x7y2+spine"
+},
+"measured_class.json:R4|22|-3|0|19|x7y3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y11_N0_I22->LOCAL_INTERCONNECT_X15_Y11_N0_I19",
+"r3-199 far span: confirmed at R4_X12_Y11_N0_I22->LOCAL_INTERCONNECT_X15_Y11_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x7y3+spine"
+},
+"measured_class.json:R4|24|-3|0|33|x7y3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y11_N0_I24->LOCAL_INTERCONNECT_X15_Y11_N0_I33",
+"r3-199 far span: confirmed at R4_X12_Y11_N0_I24->LOCAL_INTERCONNECT_X15_Y11_N0_I33"
+],
+"goal-D key": "R4|24|-3|0|LOCAL_INTERCONNECT|33|x7y3+spine"
+},
+"measured_class.json:R4|27|-3|0|24|x5y0": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X18_Y12_N0_I27->LOCAL_INTERCONNECT_X21_Y12_N0_I24",
+"r3-199 far span: confirmed at R4_X18_Y12_N0_I27->LOCAL_INTERCONNECT_X21_Y12_N0_I24"
+],
+"goal-D key": "R4|27|-3|0|LOCAL_INTERCONNECT|24|x5y0"
+},
+"measured_class.json:R4|32|-3|0|29|x7y3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y11_N0_I32->LOCAL_INTERCONNECT_X15_Y11_N0_I29",
+"r3-199 far span: confirmed at R4_X12_Y11_N0_I32->LOCAL_INTERCONNECT_X15_Y11_N0_I29"
+],
+"goal-D key": "R4|32|-3|0|LOCAL_INTERCONNECT|29|x7y3+spine"
+},
+"measured_class.json:R4|33|-3|0|25|x7y2": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y10_N0_I33->LOCAL_INTERCONNECT_X15_Y10_N0_I25",
+"r3-199 far span: confirmed at R4_X12_Y10_N0_I33->LOCAL_INTERCONNECT_X15_Y10_N0_I25"
+],
+"goal-D key": "R4|33|-3|0|LOCAL_INTERCONNECT|25|x7y2+spine"
+},
+"measured_drv_class.json:11|R4|16|0|0|x6y3": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y11_N0_I11->R4_X22_Y11_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y11_N0_I11->R4_X22_Y11_N0_I16"
+],
+"goal-D key": "LE_BUFFER|11|0|0|R4|16|x6y3"
+},
+"measured_drv_class.json:11|R4|16|0|0|x7y2": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X15_Y10_N0_I11->R4_X15_Y10_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X15_Y10_N0_I11->R4_X15_Y10_N0_I16"
+],
+"goal-D key": "LE_BUFFER|11|0|0|R4|16|x7y2"
+},
+"measured_drv_class.json:11|R4|3|0|0|x4y2": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X20_Y10_N0_I11->R4_X20_Y10_N0_I3",
+"r3-199 far span: confirmed at LE_BUFFER_X20_Y10_N0_I11->R4_X20_Y10_N0_I3"
+],
+"goal-D key": "LE_BUFFER|11|0|0|R4|3|x4y2"
+},
+"measured_drv_class.json:13|R4|5|0|0|x6Y2": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y2_N0_I13->R4_X22_Y2_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y2_N0_I13->R4_X22_Y2_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6Y2"
+},
+"measured_drv_class.json:13|R4|5|0|0|x6y2": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y10_N0_I13->R4_X22_Y10_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y10_N0_I13->R4_X22_Y10_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6y2"
+},
+"measured_drv_class.json:15|R4|7|0|0|x6y0": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y12_N0_I15->R4_X22_Y12_N0_I7",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y12_N0_I15->R4_X22_Y12_N0_I7"
+],
+"goal-D key": "LE_BUFFER|15|0|0|R4|7|x6y0"
+},
+"measured_drv_class.json:8|C4|15|0|-4|x4y0": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X20_Y12_N0_I8->C4_X20_Y8_N0_I15",
+"r3-199 far span: confirmed at LE_BUFFER_X20_Y12_N0_I8->C4_X20_Y8_N0_I15"
+],
+"goal-D key": "LE_BUFFER|8|0|4|C4|15|x4y0"
+},
+"measured_drv_class.json:8|C4|15|0|-4|x7y1": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X15_Y13_N0_I8->C4_X15_Y9_N0_I15",
+"r3-199 far span: confirmed at LE_BUFFER_X15_Y13_N0_I8->C4_X15_Y9_N0_I15"
+],
+"goal-D key": "LE_BUFFER|8|0|4|C4|15|x7y1"
+},
+"measured_drv_class.json:9|R4|16|0|0|x0y1": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X16_Y13_N0_I9->R4_X16_Y13_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X16_Y13_N0_I9->R4_X16_Y13_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|x0y1"
+},
+"measured_drv_class.json:9|R4|16|0|0|x5y0": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X21_Y12_N0_I9->R4_X21_Y12_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X21_Y12_N0_I9->R4_X21_Y12_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|x5y0"
+},
+"measured_drv_class.json:9|R4|16|0|0|x6y0": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y12_N0_I9->R4_X22_Y12_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y12_N0_I9->R4_X22_Y12_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|x6y0"
+},
+"measured_drv_class.json:9|R4|16|0|0|x6y3": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y11_N0_I9->R4_X22_Y11_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y11_N0_I9->R4_X22_Y11_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|x6y3"
+},
+"measured_drv_here.json:LE_BUFFER_X10_Y7_N0_I9->R4_X10_Y7_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X10_Y7_N0_I9->R4_X10_Y7_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X10_Y7_N0_I9->R4_X10_Y7_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|x2y3"
+},
+"measured_drv_here.json:LE_BUFFER_X12_Y21_N0_I11->R4_X12_Y21_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X12_Y21_N0_I11->R4_X12_Y21_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X12_Y21_N0_I11->R4_X12_Y21_N0_I16"
+],
+"goal-D key": "LE_BUFFER|11|0|0|R4|16|X12y1"
+},
+"measured_drv_here.json:LE_BUFFER_X12_Y22_N0_I13->R4_X12_Y22_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X12_Y22_N0_I13->R4_X12_Y22_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X12_Y22_N0_I13->R4_X12_Y22_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|X12y2"
+},
+"measured_drv_here.json:LE_BUFFER_X14_Y20_N0_I22->R4_X14_Y20_N0_I14": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X14_Y20_N0_I22->R4_X14_Y20_N0_I14",
+"r3-199 far span: confirmed at LE_BUFFER_X14_Y20_N0_I22->R4_X14_Y20_N0_I14"
+],
+"goal-D key": "LE_BUFFER|22|0|0|R4|14|X14y0"
+},
+"measured_drv_here.json:LE_BUFFER_X14_Y20_N0_I9->R4_X14_Y20_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X14_Y20_N0_I9->R4_X14_Y20_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X14_Y20_N0_I9->R4_X14_Y20_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|X14y0"
+},
+"measured_drv_here.json:LE_BUFFER_X14_Y2_N0_I13->R4_X14_Y2_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X14_Y2_N0_I13->R4_X14_Y2_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X14_Y2_N0_I13->R4_X14_Y2_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|X14Y2"
+},
+"measured_drv_here.json:LE_BUFFER_X15_Y10_N0_I1->R4_X15_Y10_N0_I1": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X15_Y10_N0_I1->R4_X15_Y10_N0_I1",
+"r3-199 far span: confirmed at LE_BUFFER_X15_Y10_N0_I1->R4_X15_Y10_N0_I1"
+],
+"goal-D key": "LE_BUFFER|1|0|0|R4|1|x7y2"
+},
+"measured_drv_here.json:LE_BUFFER_X15_Y13_N0_I8->C4_X15_Y9_N0_I15": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X15_Y13_N0_I8->C4_X15_Y9_N0_I15",
+"r3-199 far span: confirmed at LE_BUFFER_X15_Y13_N0_I8->C4_X15_Y9_N0_I15"
+],
+"goal-D key": "LE_BUFFER|8|0|4|C4|15|x7y1"
+},
+"measured_drv_here.json:LE_BUFFER_X15_Y21_N0_I13->R4_X15_Y21_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X15_Y21_N0_I13->R4_X15_Y21_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X15_Y21_N0_I13->R4_X15_Y21_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x7y1"
+},
+"measured_drv_here.json:LE_BUFFER_X16_Y6_N0_I13->R4_X16_Y6_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X16_Y6_N0_I13->R4_X16_Y6_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X16_Y6_N0_I13->R4_X16_Y6_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x0y2"
+},
+"measured_drv_here.json:LE_BUFFER_X19_Y11_N0_I7->R4_X19_Y11_N0_I4": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X19_Y11_N0_I7->R4_X19_Y11_N0_I4",
+"r3-199 far span: confirmed at LE_BUFFER_X19_Y11_N0_I7->R4_X19_Y11_N0_I4"
+],
+"goal-D key": "LE_BUFFER|7|0|0|R4|4|X19y3"
+},
+"measured_drv_here.json:LE_BUFFER_X19_Y1_N0_I13->R4_X19_Y1_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X19_Y1_N0_I13->R4_X19_Y1_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X19_Y1_N0_I13->R4_X19_Y1_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|X19Y1"
+},
+"measured_drv_here.json:LE_BUFFER_X19_Y21_N0_I13->R4_X19_Y21_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X19_Y21_N0_I13->R4_X19_Y21_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X19_Y21_N0_I13->R4_X19_Y21_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|X19y1"
+},
+"measured_drv_here.json:LE_BUFFER_X20_Y2_N0_I7->R4_X20_Y2_N0_I4": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X20_Y2_N0_I7->R4_X20_Y2_N0_I4",
+"r3-199 far span: confirmed at LE_BUFFER_X20_Y2_N0_I7->R4_X20_Y2_N0_I4"
+],
+"goal-D key": "LE_BUFFER|7|0|0|R4|4|x4Y2"
+},
+"measured_drv_here.json:LE_BUFFER_X20_Y8_N0_I13->R4_X20_Y8_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X20_Y8_N0_I13->R4_X20_Y8_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X20_Y8_N0_I13->R4_X20_Y8_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x4y0"
+},
+"measured_drv_here.json:LE_BUFFER_X22_Y10_N0_I13->R4_X22_Y10_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y10_N0_I13->R4_X22_Y10_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y10_N0_I13->R4_X22_Y10_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6y2"
+},
+"measured_drv_here.json:LE_BUFFER_X22_Y28_N0_I9->R4_X22_Y28_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y28_N0_I9->R4_X22_Y28_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y28_N0_I9->R4_X22_Y28_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|x6Y28"
+},
+"measured_drv_here.json:LE_BUFFER_X22_Y4_N0_I13->R4_X22_Y4_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y4_N0_I13->R4_X22_Y4_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y4_N0_I13->R4_X22_Y4_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6y0"
+},
+"measured_drv_here.json:LE_BUFFER_X27_Y10_N0_I1->R4_X27_Y10_N0_I1": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X27_Y10_N0_I1->R4_X27_Y10_N0_I1",
+"r3-199 far span: confirmed at LE_BUFFER_X27_Y10_N0_I1->R4_X27_Y10_N0_I1"
+],
+"goal-D key": "LE_BUFFER|1|0|0|R4|1|x3y2"
+},
+"measured_drv_here.json:LE_BUFFER_X27_Y9_N0_I13->R4_X27_Y9_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X27_Y9_N0_I13->R4_X27_Y9_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X27_Y9_N0_I13->R4_X27_Y9_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x3y1"
+},
+"measured_drv_here.json:LE_BUFFER_X28_Y14_N0_I22->R4_X28_Y14_N0_I14": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X28_Y14_N0_I22->R4_X28_Y14_N0_I14",
+"r3-199 far span: confirmed at LE_BUFFER_X28_Y14_N0_I22->R4_X28_Y14_N0_I14"
+],
+"goal-D key": "LE_BUFFER|22|0|0|R4|14|x4y2"
+},
+"measured_drv_here.json:LE_BUFFER_X28_Y16_N0_I13->R4_X28_Y16_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X20_Y8_N0_I13->R4_X20_Y8_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X20_Y8_N0_I13->R4_X20_Y8_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x4y0"
+},
+"measured_drv_here.json:LE_BUFFER_X30_Y12_N0_I13->C4_X29_Y13_N0_I4": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X30_Y12_N0_I13->C4_X29_Y13_N0_I4",
+"r3-199 far span: confirmed at LE_BUFFER_X30_Y12_N0_I13->C4_X29_Y13_N0_I4"
+],
+"goal-D key": "LE_BUFFER|13|1|-1|C4|4|X29y1+spine"
+},
+"measured_drv_here.json:LE_BUFFER_X30_Y16_N0_I13->R4_X30_Y16_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y4_N0_I13->R4_X22_Y4_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y4_N0_I13->R4_X22_Y4_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6y0"
+},
+"measured_drv_here.json:LE_BUFFER_X32_Y10_N0_I5->R4_X32_Y10_N0_I4": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X32_Y10_N0_I5->R4_X32_Y10_N0_I4",
+"r3-199 far span: confirmed at LE_BUFFER_X32_Y10_N0_I5->R4_X32_Y10_N0_I4"
+],
+"goal-D key": "LE_BUFFER|5|0|0|R4|4|x0y2"
+},
+"measured_drv_here.json:LE_BUFFER_X32_Y22_N0_I5->R4_X32_Y22_N0_I4": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X32_Y10_N0_I5->R4_X32_Y10_N0_I4",
+"r3-199 far span: confirmed at LE_BUFFER_X32_Y10_N0_I5->R4_X32_Y10_N0_I4"
+],
+"goal-D key": "LE_BUFFER|5|0|0|R4|4|x0y2"
+},
+"measured_drv_here.json:LE_BUFFER_X32_Y2_N0_I13->R4_X32_Y2_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X32_Y2_N0_I13->R4_X32_Y2_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X32_Y2_N0_I13->R4_X32_Y2_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x0Y2"
+},
+"measured_drv_here.json:LE_BUFFER_X36_Y22_N0_I13->R4_X36_Y22_N0_I3": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X36_Y22_N0_I13->R4_X36_Y22_N0_I3",
+"r3-199 far span: confirmed at LE_BUFFER_X36_Y22_N0_I13->R4_X36_Y22_N0_I3"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|3|x4y2"
+},
+"measured_drv_here.json:LE_BUFFER_X37_Y1_N0_I13->R4_X37_Y1_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X37_Y1_N0_I13->R4_X37_Y1_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X37_Y1_N0_I13->R4_X37_Y1_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x5Y1"
+},
+"measured_drv_here.json:LE_BUFFER_X38_Y22_N0_I13->R4_X38_Y22_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y10_N0_I13->R4_X22_Y10_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y10_N0_I13->R4_X22_Y10_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6y2"
+},
+"measured_drv_here.json:LE_BUFFER_X38_Y24_N0_I13->R4_X38_Y24_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y4_N0_I13->R4_X22_Y4_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y4_N0_I13->R4_X22_Y4_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6y0"
+},
+"measured_drv_here.json:LE_BUFFER_X38_Y2_N0_I13->R4_X38_Y2_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y2_N0_I13->R4_X22_Y2_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y2_N0_I13->R4_X22_Y2_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6Y2"
+},
+"measured_drv_here.json:LE_BUFFER_X3_Y10_N0_I1->R4_X3_Y10_N0_I1": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X27_Y10_N0_I1->R4_X27_Y10_N0_I1",
+"r3-199 far span: confirmed at LE_BUFFER_X27_Y10_N0_I1->R4_X27_Y10_N0_I1"
+],
+"goal-D key": "LE_BUFFER|1|0|0|R4|1|x3y2"
+},
+"measured_drv_here.json:LE_BUFFER_X3_Y10_N0_I9->R4_X3_Y10_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X3_Y10_N0_I9->R4_X3_Y10_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X3_Y10_N0_I9->R4_X3_Y10_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|x3y2"
+},
+"measured_drv_here.json:LE_BUFFER_X3_Y21_N0_I13->R4_X3_Y21_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X27_Y9_N0_I13->R4_X27_Y9_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X27_Y9_N0_I13->R4_X27_Y9_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x3y1"
+},
+"measured_drv_here.json:LE_BUFFER_X3_Y2_N0_I1->R4_X3_Y2_N0_I1": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X3_Y2_N0_I1->R4_X3_Y2_N0_I1",
+"r3-199 far span: confirmed at LE_BUFFER_X3_Y2_N0_I1->R4_X3_Y2_N0_I1"
+],
+"goal-D key": "LE_BUFFER|1|0|0|R4|1|x3Y2"
+},
+"measured_drv_here.json:LE_BUFFER_X3_Y3_N0_I13->R4_X3_Y3_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X3_Y3_N0_I13->R4_X3_Y3_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X3_Y3_N0_I13->R4_X3_Y3_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x3y3"
+},
+"measured_drv_here.json:LE_BUFFER_X4_Y10_N0_I11->R4_X4_Y10_N0_I3": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X20_Y10_N0_I11->R4_X20_Y10_N0_I3",
+"r3-199 far span: confirmed at LE_BUFFER_X20_Y10_N0_I11->R4_X20_Y10_N0_I3"
+],
+"goal-D key": "LE_BUFFER|11|0|0|R4|3|x4y2"
+},
+"measured_drv_here.json:LE_BUFFER_X4_Y5_N0_I9->R4_X4_Y5_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X4_Y5_N0_I9->R4_X4_Y5_N0_I16",
+"r3-199 far span: confirmed at LE_BUFFER_X4_Y5_N0_I9->R4_X4_Y5_N0_I16"
+],
+"goal-D key": "LE_BUFFER|9|0|0|R4|16|x4y1"
+},
+"measured_drv_here.json:LE_BUFFER_X5_Y1_N0_I13->R4_X5_Y1_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X37_Y1_N0_I13->R4_X37_Y1_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X37_Y1_N0_I13->R4_X37_Y1_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x5Y1"
+},
+"measured_drv_here.json:LE_BUFFER_X6_Y2_N0_I13->R4_X6_Y2_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X22_Y2_N0_I13->R4_X22_Y2_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X22_Y2_N0_I13->R4_X22_Y2_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x6Y2"
+},
+"measured_drv_here.json:LE_BUFFER_X7_Y1_N0_I13->R4_X7_Y1_N0_I5": {
+"evidence": [
+"r3-198 own cells: confirmed at LE_BUFFER_X7_Y1_N0_I13->R4_X7_Y1_N0_I5",
+"r3-199 far span: confirmed at LE_BUFFER_X7_Y1_N0_I13->R4_X7_Y1_N0_I5"
+],
+"goal-D key": "LE_BUFFER|13|0|0|R4|5|x7Y1"
+},
+"measured_sel.json:C4_X17_Y5_N0_I10->LOCAL_INTERCONNECT_X17_Y6_N0_I2": {
+"evidence": [
+"r3-198 own cells: confirmed at C4_X17_Y5_N0_I10->LOCAL_INTERCONNECT_X17_Y6_N0_I2",
+"r3-199 far span: confirmed at C4_X17_Y5_N0_I10->LOCAL_INTERCONNECT_X17_Y6_N0_I2"
+],
+"goal-D key": "C4|10|0|-1|LOCAL_INTERCONNECT|2|X17y2"
+},
+"measured_sel.json:R4_X12_Y18_N0_I33->LOCAL_INTERCONNECT_X15_Y18_N0_I25": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y10_N0_I33->LOCAL_INTERCONNECT_X15_Y10_N0_I25",
+"r3-199 far span: confirmed at R4_X12_Y10_N0_I33->LOCAL_INTERCONNECT_X15_Y10_N0_I25"
+],
+"goal-D key": "R4|33|-3|0|LOCAL_INTERCONNECT|25|x7y2+spine"
+},
+"measured_sel.json:R4_X12_Y25_N0_I22->LOCAL_INTERCONNECT_X15_Y25_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y25_N0_I22->LOCAL_INTERCONNECT_X15_Y25_N0_I19",
+"r3-199 far span: confirmed at R4_X12_Y25_N0_I22->LOCAL_INTERCONNECT_X15_Y25_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x7y1+spine"
+},
+"measured_sel.json:R4_X13_Y13_N0_I22->LOCAL_INTERCONNECT_X16_Y13_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X13_Y13_N0_I22->LOCAL_INTERCONNECT_X16_Y13_N0_I19",
+"r3-199 far span: confirmed at R4_X13_Y13_N0_I22->LOCAL_INTERCONNECT_X16_Y13_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x0y1"
+},
+"measured_sel.json:R4_X13_Y18_N0_I21->LOCAL_INTERCONNECT_X16_Y18_N0_I18": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X13_Y18_N0_I21->LOCAL_INTERCONNECT_X16_Y18_N0_I18",
+"r3-199 far span: confirmed at R4_X13_Y18_N0_I21->LOCAL_INTERCONNECT_X16_Y18_N0_I18"
+],
+"goal-D key": "R4|21|-3|0|LOCAL_INTERCONNECT|18|x0y2"
+},
+"measured_sel.json:R4_X13_Y18_N0_I31->LOCAL_INTERCONNECT_X16_Y18_N0_I37": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X13_Y18_N0_I31->LOCAL_INTERCONNECT_X16_Y18_N0_I37",
+"r3-199 far span: confirmed at R4_X13_Y18_N0_I31->LOCAL_INTERCONNECT_X16_Y18_N0_I37"
+],
+"goal-D key": "R4|31|-3|0|LOCAL_INTERCONNECT|37|x0y2"
+},
+"measured_sel.json:R4_X15_Y14_N0_I8->LOCAL_INTERCONNECT_X15_Y14_N0_I8": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X15_Y14_N0_I8->LOCAL_INTERCONNECT_X15_Y14_N0_I8",
+"r3-199 far span: confirmed at R4_X15_Y14_N0_I8->LOCAL_INTERCONNECT_X15_Y14_N0_I8"
+],
+"goal-D key": "R4|8|0|0|LOCAL_INTERCONNECT|8|x7y2"
+},
+"measured_sel.json:R4_X15_Y25_N0_I8->LOCAL_INTERCONNECT_X15_Y25_N0_I8": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X15_Y25_N0_I8->LOCAL_INTERCONNECT_X15_Y25_N0_I8",
+"r3-199 far span: confirmed at R4_X15_Y25_N0_I8->LOCAL_INTERCONNECT_X15_Y25_N0_I8"
+],
+"goal-D key": "R4|8|0|0|LOCAL_INTERCONNECT|8|x7y1"
+},
+"measured_sel.json:R4_X17_Y14_N0_I18->LOCAL_INTERCONNECT_X20_Y14_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y10_N0_I18->LOCAL_INTERCONNECT_X20_Y10_N0_I16",
+"r3-199 far span: confirmed at R4_X17_Y10_N0_I18->LOCAL_INTERCONNECT_X20_Y10_N0_I16"
+],
+"goal-D key": "R4|18|-3|0|LOCAL_INTERCONNECT|16|x4y2"
+},
+"measured_sel.json:R4_X17_Y14_N0_I22->LOCAL_INTERCONNECT_X20_Y14_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y10_N0_I22->LOCAL_INTERCONNECT_X20_Y10_N0_I19",
+"r3-199 far span: confirmed at R4_X17_Y10_N0_I22->LOCAL_INTERCONNECT_X20_Y10_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y2"
+},
+"measured_sel.json:R4_X18_Y10_N0_I28->LOCAL_INTERCONNECT_X21_Y10_N0_I25": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X18_Y10_N0_I28->LOCAL_INTERCONNECT_X21_Y10_N0_I25",
+"r3-199 far span: confirmed at R4_X18_Y10_N0_I28->LOCAL_INTERCONNECT_X21_Y10_N0_I25"
+],
+"goal-D key": "R4|28|-3|0|LOCAL_INTERCONNECT|25|x5y2"
+},
+"measured_sel.json:R4_X19_Y14_N0_I21->LOCAL_INTERCONNECT_X22_Y14_N0_I18": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y10_N0_I21->LOCAL_INTERCONNECT_X22_Y10_N0_I18",
+"r3-199 far span: confirmed at R4_X19_Y10_N0_I21->LOCAL_INTERCONNECT_X22_Y10_N0_I18"
+],
+"goal-D key": "R4|21|-3|0|LOCAL_INTERCONNECT|18|x6y2"
+},
+"measured_sel.json:R4_X19_Y18_N0_I22->LOCAL_INTERCONNECT_X22_Y18_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y10_N0_I22->LOCAL_INTERCONNECT_X22_Y10_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y10_N0_I22->LOCAL_INTERCONNECT_X22_Y10_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y2"
+},
+"measured_sel.json:R4_X19_Y20_N0_I20->LOCAL_INTERCONNECT_X22_Y20_N0_I31": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y20_N0_I20->LOCAL_INTERCONNECT_X22_Y20_N0_I31",
+"r3-199 far span: confirmed at R4_X19_Y20_N0_I20->LOCAL_INTERCONNECT_X22_Y20_N0_I31"
+],
+"goal-D key": "R4|20|-3|0|LOCAL_INTERCONNECT|31|x6y0"
+},
+"measured_sel.json:R4_X1_Y11_N0_I22->LOCAL_INTERCONNECT_X4_Y11_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y11_N0_I22->LOCAL_INTERCONNECT_X20_Y11_N0_I19",
+"r3-199 far span: confirmed at R4_X17_Y11_N0_I22->LOCAL_INTERCONNECT_X20_Y11_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y3"
+},
+"measured_sel.json:R4_X1_Y12_N0_I22->LOCAL_INTERCONNECT_X4_Y12_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y12_N0_I22->LOCAL_INTERCONNECT_X20_Y12_N0_I19",
+"r3-199 far span: confirmed at R4_X17_Y12_N0_I22->LOCAL_INTERCONNECT_X20_Y12_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y0"
+},
+"measured_sel.json:R4_X1_Y25_N0_I22->LOCAL_INTERCONNECT_X4_Y25_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X1_Y25_N0_I22->LOCAL_INTERCONNECT_X4_Y25_N0_I19",
+"r3-199 far span: confirmed at R4_X1_Y25_N0_I22->LOCAL_INTERCONNECT_X4_Y25_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y1"
+},
+"measured_sel.json:R4_X1_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y6_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y10_N0_I18->LOCAL_INTERCONNECT_X20_Y10_N0_I16",
+"r3-199 far span: confirmed at R4_X17_Y10_N0_I18->LOCAL_INTERCONNECT_X20_Y10_N0_I16"
+],
+"goal-D key": "R4|18|-3|0|LOCAL_INTERCONNECT|16|x4y2"
+},
+"measured_sel.json:R4_X1_Y6_N0_I22->LOCAL_INTERCONNECT_X4_Y6_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y10_N0_I22->LOCAL_INTERCONNECT_X20_Y10_N0_I19",
+"r3-199 far span: confirmed at R4_X17_Y10_N0_I22->LOCAL_INTERCONNECT_X20_Y10_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y2"
+},
+"measured_sel.json:R4_X1_Y8_N0_I22->LOCAL_INTERCONNECT_X4_Y8_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X17_Y12_N0_I22->LOCAL_INTERCONNECT_X20_Y12_N0_I19",
+"r3-199 far span: confirmed at R4_X17_Y12_N0_I22->LOCAL_INTERCONNECT_X20_Y12_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x4y0"
+},
+"measured_sel.json:R4_X1_Y9_N0_I20->LOCAL_INTERCONNECT_X4_Y9_N0_I31": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X1_Y9_N0_I20->LOCAL_INTERCONNECT_X4_Y9_N0_I31",
+"r3-199 far span: confirmed at R4_X1_Y9_N0_I20->LOCAL_INTERCONNECT_X4_Y9_N0_I31"
+],
+"goal-D key": "R4|20|-3|0|LOCAL_INTERCONNECT|31|x4y1"
+},
+"measured_sel.json:R4_X20_Y23_N0_I24->LOCAL_INTERCONNECT_X23_Y23_N0_I33": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X20_Y11_N0_I24->LOCAL_INTERCONNECT_X23_Y11_N0_I33",
+"r3-199 far span: confirmed at R4_X20_Y11_N0_I24->LOCAL_INTERCONNECT_X23_Y11_N0_I33"
+],
+"goal-D key": "R4|24|-3|0|LOCAL_INTERCONNECT|33|x7y3"
+},
+"measured_sel.json:R4_X21_Y10_N0_I13->LOCAL_INTERCONNECT_X21_Y10_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I13->LOCAL_INTERCONNECT_X21_Y10_N0_I12",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I13->LOCAL_INTERCONNECT_X21_Y10_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x5y2"
+},
+"measured_sel.json:R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3"
+],
+"goal-D key": "R4|16|0|0|LOCAL_INTERCONNECT|3|x5y2"
+},
+"measured_sel.json:R4_X21_Y14_N0_I16->LOCAL_INTERCONNECT_X21_Y14_N0_I3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3"
+],
+"goal-D key": "R4|16|0|0|LOCAL_INTERCONNECT|3|x5y2"
+},
+"measured_sel.json:R4_X21_Y17_N0_I13->LOCAL_INTERCONNECT_X21_Y17_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y13_N0_I13->LOCAL_INTERCONNECT_X21_Y13_N0_I12",
+"r3-199 far span: confirmed at R4_X21_Y13_N0_I13->LOCAL_INTERCONNECT_X21_Y13_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x5y1"
+},
+"measured_sel.json:R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y1"
+},
+"measured_sel.json:R4_X22_Y17_N0_I13->LOCAL_INTERCONNECT_X22_Y17_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y1"
+},
+"measured_sel.json:R4_X22_Y19_N0_I1->LOCAL_INTERCONNECT_X22_Y19_N0_I30": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X22_Y11_N0_I30",
+"r3-199 far span: confirmed at R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X22_Y11_N0_I30"
+],
+"goal-D key": "R4|1|0|0|LOCAL_INTERCONNECT|30|x6y3"
+},
+"measured_sel.json:R4_X24_Y5_N0_I19->LOCAL_INTERCONNECT_X27_Y5_N0_I30": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X24_Y5_N0_I19->LOCAL_INTERCONNECT_X27_Y5_N0_I30",
+"r3-199 far span: confirmed at R4_X24_Y5_N0_I19->LOCAL_INTERCONNECT_X27_Y5_N0_I30"
+],
+"goal-D key": "R4|19|-3|0|LOCAL_INTERCONNECT|30|x3y1"
+},
+"measured_sel.json:R4_X24_Y5_N0_I22->LOCAL_INTERCONNECT_X27_Y5_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X24_Y5_N0_I22->LOCAL_INTERCONNECT_X27_Y5_N0_I19",
+"r3-199 far span: confirmed at R4_X24_Y5_N0_I22->LOCAL_INTERCONNECT_X27_Y5_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x3y1"
+},
+"measured_sel.json:R4_X27_Y25_N0_I13->LOCAL_INTERCONNECT_X27_Y25_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X27_Y25_N0_I13->LOCAL_INTERCONNECT_X27_Y25_N0_I12",
+"r3-199 far span: confirmed at R4_X27_Y25_N0_I13->LOCAL_INTERCONNECT_X27_Y25_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x3y1"
+},
+"measured_sel.json:R4_X27_Y5_N0_I13->LOCAL_INTERCONNECT_X27_Y5_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X27_Y25_N0_I13->LOCAL_INTERCONNECT_X27_Y25_N0_I12",
+"r3-199 far span: confirmed at R4_X27_Y25_N0_I13->LOCAL_INTERCONNECT_X27_Y25_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x3y1"
+},
+"measured_sel.json:R4_X28_Y26_N0_I22->LOCAL_INTERCONNECT_X31_Y26_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y10_N0_I22->LOCAL_INTERCONNECT_X15_Y10_N0_I19",
+"r3-199 far span: confirmed at R4_X12_Y10_N0_I22->LOCAL_INTERCONNECT_X15_Y10_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x7y2+spine"
+},
+"measured_sel.json:R4_X28_Y26_N0_I33->LOCAL_INTERCONNECT_X31_Y26_N0_I25": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y10_N0_I33->LOCAL_INTERCONNECT_X15_Y10_N0_I25",
+"r3-199 far span: confirmed at R4_X12_Y10_N0_I33->LOCAL_INTERCONNECT_X15_Y10_N0_I25"
+],
+"goal-D key": "R4|33|-3|0|LOCAL_INTERCONNECT|25|x7y2+spine"
+},
+"measured_sel.json:R4_X28_Y3_N0_I24->LOCAL_INTERCONNECT_X31_Y3_N0_I33": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y11_N0_I24->LOCAL_INTERCONNECT_X15_Y11_N0_I33",
+"r3-199 far span: confirmed at R4_X12_Y11_N0_I24->LOCAL_INTERCONNECT_X15_Y11_N0_I33"
+],
+"goal-D key": "R4|24|-3|0|LOCAL_INTERCONNECT|33|x7y3+spine"
+},
+"measured_sel.json:R4_X28_Y3_N0_I27->LOCAL_INTERCONNECT_X31_Y3_N0_I35": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X28_Y3_N0_I27->LOCAL_INTERCONNECT_X31_Y3_N0_I35",
+"r3-199 far span: confirmed at R4_X28_Y3_N0_I27->LOCAL_INTERCONNECT_X31_Y3_N0_I35"
+],
+"goal-D key": "R4|27|-3|0|LOCAL_INTERCONNECT|35|x7y3+spine"
+},
+"measured_sel.json:R4_X28_Y3_N0_I32->LOCAL_INTERCONNECT_X31_Y3_N0_I29": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X12_Y11_N0_I32->LOCAL_INTERCONNECT_X15_Y11_N0_I29",
+"r3-199 far span: confirmed at R4_X12_Y11_N0_I32->LOCAL_INTERCONNECT_X15_Y11_N0_I29"
+],
+"goal-D key": "R4|32|-3|0|LOCAL_INTERCONNECT|29|x7y3+spine"
+},
+"measured_sel.json:R4_X29_Y6_N0_I21->LOCAL_INTERCONNECT_X32_Y6_N0_I18": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X29_Y6_N0_I21->LOCAL_INTERCONNECT_X32_Y6_N0_I18",
+"r3-199 far span: confirmed at R4_X29_Y6_N0_I21->LOCAL_INTERCONNECT_X32_Y6_N0_I18"
+],
+"goal-D key": "R4|21|-3|0|LOCAL_INTERCONNECT|18|x0y2+spine"
+},
+"measured_sel.json:R4_X29_Y6_N0_I33->LOCAL_INTERCONNECT_X32_Y6_N0_I36": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X29_Y6_N0_I33->LOCAL_INTERCONNECT_X32_Y6_N0_I36",
+"r3-199 far span: confirmed at R4_X29_Y6_N0_I33->LOCAL_INTERCONNECT_X32_Y6_N0_I36"
+],
+"goal-D key": "R4|33|-3|0|LOCAL_INTERCONNECT|36|x0y2+spine"
+},
+"measured_sel.json:R4_X2_Y10_N0_I28->LOCAL_INTERCONNECT_X5_Y10_N0_I25": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X18_Y10_N0_I28->LOCAL_INTERCONNECT_X21_Y10_N0_I25",
+"r3-199 far span: confirmed at R4_X18_Y10_N0_I28->LOCAL_INTERCONNECT_X21_Y10_N0_I25"
+],
+"goal-D key": "R4|28|-3|0|LOCAL_INTERCONNECT|25|x5y2"
+},
+"measured_sel.json:R4_X2_Y8_N0_I27->LOCAL_INTERCONNECT_X5_Y8_N0_I24": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X18_Y12_N0_I27->LOCAL_INTERCONNECT_X21_Y12_N0_I24",
+"r3-199 far span: confirmed at R4_X18_Y12_N0_I27->LOCAL_INTERCONNECT_X21_Y12_N0_I24"
+],
+"goal-D key": "R4|27|-3|0|LOCAL_INTERCONNECT|24|x5y0"
+},
+"measured_sel.json:R4_X2_Y9_N0_I20->LOCAL_INTERCONNECT_X5_Y9_N0_I31": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X2_Y9_N0_I20->LOCAL_INTERCONNECT_X5_Y9_N0_I31",
+"r3-199 far span: confirmed at R4_X2_Y9_N0_I20->LOCAL_INTERCONNECT_X5_Y9_N0_I31"
+],
+"goal-D key": "R4|20|-3|0|LOCAL_INTERCONNECT|31|x5y1"
+},
+"measured_sel.json:R4_X30_Y19_N0_I1->LOCAL_INTERCONNECT_X30_Y19_N0_I30": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X22_Y11_N0_I30",
+"r3-199 far span: confirmed at R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X22_Y11_N0_I30"
+],
+"goal-D key": "R4|1|0|0|LOCAL_INTERCONNECT|30|x6y3"
+},
+"measured_sel.json:R4_X33_Y25_N0_I18->LOCAL_INTERCONNECT_X36_Y25_N0_I16": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X33_Y25_N0_I18->LOCAL_INTERCONNECT_X36_Y25_N0_I16",
+"r3-199 far span: confirmed at R4_X33_Y25_N0_I18->LOCAL_INTERCONNECT_X36_Y25_N0_I16"
+],
+"goal-D key": "R4|18|-3|0|LOCAL_INTERCONNECT|16|x4y1"
+},
+"measured_sel.json:R4_X34_Y20_N0_I27->LOCAL_INTERCONNECT_X37_Y20_N0_I24": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X18_Y12_N0_I27->LOCAL_INTERCONNECT_X21_Y12_N0_I24",
+"r3-199 far span: confirmed at R4_X18_Y12_N0_I27->LOCAL_INTERCONNECT_X21_Y12_N0_I24"
+],
+"goal-D key": "R4|27|-3|0|LOCAL_INTERCONNECT|24|x5y0"
+},
+"measured_sel.json:R4_X34_Y4_N0_I27->LOCAL_INTERCONNECT_X37_Y4_N0_I24": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X18_Y12_N0_I27->LOCAL_INTERCONNECT_X21_Y12_N0_I24",
+"r3-199 far span: confirmed at R4_X18_Y12_N0_I27->LOCAL_INTERCONNECT_X21_Y12_N0_I24"
+],
+"goal-D key": "R4|27|-3|0|LOCAL_INTERCONNECT|24|x5y0"
+},
+"measured_sel.json:R4_X35_Y24_N0_I20->LOCAL_INTERCONNECT_X38_Y24_N0_I31": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y20_N0_I20->LOCAL_INTERCONNECT_X22_Y20_N0_I31",
+"r3-199 far span: confirmed at R4_X19_Y20_N0_I20->LOCAL_INTERCONNECT_X22_Y20_N0_I31"
+],
+"goal-D key": "R4|20|-3|0|LOCAL_INTERCONNECT|31|x6y0"
+},
+"measured_sel.json:R4_X37_Y6_N0_I1->LOCAL_INTERCONNECT_X37_Y6_N0_I1": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I1->LOCAL_INTERCONNECT_X21_Y10_N0_I1",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I1->LOCAL_INTERCONNECT_X21_Y10_N0_I1"
+],
+"goal-D key": "R4|1|0|0|LOCAL_INTERCONNECT|1|x5y2"
+},
+"measured_sel.json:R4_X37_Y6_N0_I13->LOCAL_INTERCONNECT_X37_Y6_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I13->LOCAL_INTERCONNECT_X21_Y10_N0_I12",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I13->LOCAL_INTERCONNECT_X21_Y10_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x5y2"
+},
+"measured_sel.json:R4_X37_Y6_N0_I14->LOCAL_INTERCONNECT_X37_Y6_N0_I13": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X37_Y6_N0_I14->LOCAL_INTERCONNECT_X37_Y6_N0_I13",
+"r3-199 far span: confirmed at R4_X37_Y6_N0_I14->LOCAL_INTERCONNECT_X37_Y6_N0_I13"
+],
+"goal-D key": "R4|14|0|0|LOCAL_INTERCONNECT|13|x5y2"
+},
+"measured_sel.json:R4_X37_Y6_N0_I16->LOCAL_INTERCONNECT_X37_Y6_N0_I3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3"
+],
+"goal-D key": "R4|16|0|0|LOCAL_INTERCONNECT|3|x5y2"
+},
+"measured_sel.json:R4_X38_Y21_N0_I13->LOCAL_INTERCONNECT_X38_Y21_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y1"
+},
+"measured_sel.json:R4_X38_Y24_N0_I13->LOCAL_INTERCONNECT_X38_Y24_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y12_N0_I13->LOCAL_INTERCONNECT_X22_Y12_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y12_N0_I13->LOCAL_INTERCONNECT_X22_Y12_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y0"
+},
+"measured_sel.json:R4_X38_Y4_N0_I13->LOCAL_INTERCONNECT_X38_Y4_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y12_N0_I13->LOCAL_INTERCONNECT_X22_Y12_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y12_N0_I13->LOCAL_INTERCONNECT_X22_Y12_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y0"
+},
+"measured_sel.json:R4_X3_Y10_N0_I21->LOCAL_INTERCONNECT_X6_Y10_N0_I18": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y10_N0_I21->LOCAL_INTERCONNECT_X22_Y10_N0_I18",
+"r3-199 far span: confirmed at R4_X19_Y10_N0_I21->LOCAL_INTERCONNECT_X22_Y10_N0_I18"
+],
+"goal-D key": "R4|21|-3|0|LOCAL_INTERCONNECT|18|x6y2"
+},
+"measured_sel.json:R4_X3_Y10_N0_I22->LOCAL_INTERCONNECT_X6_Y10_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y10_N0_I22->LOCAL_INTERCONNECT_X22_Y10_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y10_N0_I22->LOCAL_INTERCONNECT_X22_Y10_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y2"
+},
+"measured_sel.json:R4_X3_Y11_N0_I22->LOCAL_INTERCONNECT_X6_Y11_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y11_N0_I22->LOCAL_INTERCONNECT_X22_Y11_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y11_N0_I22->LOCAL_INTERCONNECT_X22_Y11_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y3"
+},
+"measured_sel.json:R4_X3_Y12_N0_I21->LOCAL_INTERCONNECT_X6_Y12_N0_I18": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X3_Y12_N0_I21->LOCAL_INTERCONNECT_X6_Y12_N0_I18",
+"r3-199 far span: confirmed at R4_X3_Y12_N0_I21->LOCAL_INTERCONNECT_X6_Y12_N0_I18"
+],
+"goal-D key": "R4|21|-3|0|LOCAL_INTERCONNECT|18|x6y0"
+},
+"measured_sel.json:R4_X3_Y13_N0_I22->LOCAL_INTERCONNECT_X6_Y13_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y13_N0_I22->LOCAL_INTERCONNECT_X22_Y13_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y13_N0_I22->LOCAL_INTERCONNECT_X22_Y13_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y1"
+},
+"measured_sel.json:R4_X3_Y5_N0_I22->LOCAL_INTERCONNECT_X6_Y5_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y13_N0_I22->LOCAL_INTERCONNECT_X22_Y13_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y13_N0_I22->LOCAL_INTERCONNECT_X22_Y13_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y1"
+},
+"measured_sel.json:R4_X3_Y9_N0_I22->LOCAL_INTERCONNECT_X6_Y9_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X19_Y13_N0_I22->LOCAL_INTERCONNECT_X22_Y13_N0_I19",
+"r3-199 far span: confirmed at R4_X19_Y13_N0_I22->LOCAL_INTERCONNECT_X22_Y13_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x6y1"
+},
+"measured_sel.json:R4_X4_Y11_N0_I22->LOCAL_INTERCONNECT_X7_Y11_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X20_Y11_N0_I22->LOCAL_INTERCONNECT_X23_Y11_N0_I19",
+"r3-199 far span: confirmed at R4_X20_Y11_N0_I22->LOCAL_INTERCONNECT_X23_Y11_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x7y3"
+},
+"measured_sel.json:R4_X4_Y7_N0_I22->LOCAL_INTERCONNECT_X7_Y7_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X20_Y11_N0_I22->LOCAL_INTERCONNECT_X23_Y11_N0_I19",
+"r3-199 far span: confirmed at R4_X20_Y11_N0_I22->LOCAL_INTERCONNECT_X23_Y11_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x7y3"
+},
+"measured_sel.json:R4_X4_Y7_N0_I24->LOCAL_INTERCONNECT_X7_Y7_N0_I33": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X20_Y11_N0_I24->LOCAL_INTERCONNECT_X23_Y11_N0_I33",
+"r3-199 far span: confirmed at R4_X20_Y11_N0_I24->LOCAL_INTERCONNECT_X23_Y11_N0_I33"
+],
+"goal-D key": "R4|24|-3|0|LOCAL_INTERCONNECT|33|x7y3"
+},
+"measured_sel.json:R4_X4_Y7_N0_I27->LOCAL_INTERCONNECT_X7_Y7_N0_I35": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X4_Y7_N0_I27->LOCAL_INTERCONNECT_X7_Y7_N0_I35",
+"r3-199 far span: confirmed at R4_X4_Y7_N0_I27->LOCAL_INTERCONNECT_X7_Y7_N0_I35"
+],
+"goal-D key": "R4|27|-3|0|LOCAL_INTERCONNECT|35|x7y3"
+},
+"measured_sel.json:R4_X4_Y7_N0_I32->LOCAL_INTERCONNECT_X7_Y7_N0_I29": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X20_Y11_N0_I32->LOCAL_INTERCONNECT_X23_Y11_N0_I29",
+"r3-199 far span: confirmed at R4_X20_Y11_N0_I32->LOCAL_INTERCONNECT_X23_Y11_N0_I29"
+],
+"goal-D key": "R4|32|-3|0|LOCAL_INTERCONNECT|29|x7y3"
+},
+"measured_sel.json:R4_X4_Y9_N0_I22->LOCAL_INTERCONNECT_X7_Y9_N0_I19": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X4_Y9_N0_I22->LOCAL_INTERCONNECT_X7_Y9_N0_I19",
+"r3-199 far span: confirmed at R4_X4_Y9_N0_I22->LOCAL_INTERCONNECT_X7_Y9_N0_I19"
+],
+"goal-D key": "R4|22|-3|0|LOCAL_INTERCONNECT|19|x7y1"
+},
+"measured_sel.json:R4_X5_Y10_N0_I1->LOCAL_INTERCONNECT_X5_Y10_N0_I1": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I1->LOCAL_INTERCONNECT_X21_Y10_N0_I1",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I1->LOCAL_INTERCONNECT_X21_Y10_N0_I1"
+],
+"goal-D key": "R4|1|0|0|LOCAL_INTERCONNECT|1|x5y2"
+},
+"measured_sel.json:R4_X5_Y10_N0_I16->LOCAL_INTERCONNECT_X5_Y10_N0_I3": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3",
+"r3-199 far span: confirmed at R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3"
+],
+"goal-D key": "R4|16|0|0|LOCAL_INTERCONNECT|3|x5y2"
+},
+"measured_sel.json:R4_X5_Y11_N0_I13->LOCAL_INTERCONNECT_X5_Y11_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X5_Y11_N0_I13->LOCAL_INTERCONNECT_X5_Y11_N0_I12",
+"r3-199 far span: confirmed at R4_X5_Y11_N0_I13->LOCAL_INTERCONNECT_X5_Y11_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x5y3"
+},
+"measured_sel.json:R4_X5_Y11_N0_I7->LOCAL_INTERCONNECT_X5_Y11_N0_I33": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X5_Y11_N0_I7->LOCAL_INTERCONNECT_X5_Y11_N0_I33",
+"r3-199 far span: confirmed at R4_X5_Y11_N0_I7->LOCAL_INTERCONNECT_X5_Y11_N0_I33"
+],
+"goal-D key": "R4|7|0|0|LOCAL_INTERCONNECT|33|x5y3"
+},
+"measured_sel.json:R4_X5_Y9_N0_I1->LOCAL_INTERCONNECT_X5_Y9_N0_I1": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X5_Y9_N0_I1->LOCAL_INTERCONNECT_X5_Y9_N0_I1",
+"r3-199 far span: confirmed at R4_X5_Y9_N0_I1->LOCAL_INTERCONNECT_X5_Y9_N0_I1"
+],
+"goal-D key": "R4|1|0|0|LOCAL_INTERCONNECT|1|x5y1"
+},
+"measured_sel.json:R4_X6_Y10_N0_I13->LOCAL_INTERCONNECT_X6_Y10_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X6_Y10_N0_I13->LOCAL_INTERCONNECT_X6_Y10_N0_I12",
+"r3-199 far span: confirmed at R4_X6_Y10_N0_I13->LOCAL_INTERCONNECT_X6_Y10_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y2"
+},
+"measured_sel.json:R4_X6_Y23_N0_I25->LOCAL_INTERCONNECT_X9_Y23_N0_I34": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X6_Y23_N0_I25->LOCAL_INTERCONNECT_X9_Y23_N0_I34",
+"r3-199 far span: confirmed at R4_X6_Y23_N0_I25->LOCAL_INTERCONNECT_X9_Y23_N0_I34"
+],
+"goal-D key": "R4|25|-3|0|LOCAL_INTERCONNECT|34|x1y3"
+},
+"measured_sel.json:R4_X6_Y3_N0_I1->LOCAL_INTERCONNECT_X6_Y3_N0_I30": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X22_Y11_N0_I30",
+"r3-199 far span: confirmed at R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X22_Y11_N0_I30"
+],
+"goal-D key": "R4|1|0|0|LOCAL_INTERCONNECT|30|x6y3"
+},
+"measured_sel.json:R4_X6_Y5_N0_I13->LOCAL_INTERCONNECT_X6_Y5_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y1"
+},
+"measured_sel.json:R4_X6_Y9_N0_I13->LOCAL_INTERCONNECT_X6_Y9_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12",
+"r3-199 far span: confirmed at R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x6y1"
+},
+"measured_sel.json:R4_X7_Y5_N0_I8->LOCAL_INTERCONNECT_X7_Y5_N0_I8": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X15_Y25_N0_I8->LOCAL_INTERCONNECT_X15_Y25_N0_I8",
+"r3-199 far span: confirmed at R4_X15_Y25_N0_I8->LOCAL_INTERCONNECT_X15_Y25_N0_I8"
+],
+"goal-D key": "R4|8|0|0|LOCAL_INTERCONNECT|8|x7y1"
+},
+"measured_sel.json:R4_X7_Y8_N0_I8->LOCAL_INTERCONNECT_X7_Y8_N0_I8": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X7_Y8_N0_I8->LOCAL_INTERCONNECT_X7_Y8_N0_I8",
+"r3-199 far span: confirmed at R4_X7_Y8_N0_I8->LOCAL_INTERCONNECT_X7_Y8_N0_I8"
+],
+"goal-D key": "R4|8|0|0|LOCAL_INTERCONNECT|8|x7y0"
+},
+"measured_sel.json:R4_X9_Y22_N0_I8->LOCAL_INTERCONNECT_X9_Y22_N0_I8": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X9_Y22_N0_I8->LOCAL_INTERCONNECT_X9_Y22_N0_I8",
+"r3-199 far span: confirmed at R4_X9_Y22_N0_I8->LOCAL_INTERCONNECT_X9_Y22_N0_I8"
+],
+"goal-D key": "R4|8|0|0|LOCAL_INTERCONNECT|8|x1y2"
+},
+"measured_sel.json:R4_X9_Y23_N0_I13->LOCAL_INTERCONNECT_X9_Y23_N0_I12": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X9_Y23_N0_I13->LOCAL_INTERCONNECT_X9_Y23_N0_I12",
+"r3-199 far span: confirmed at R4_X9_Y23_N0_I13->LOCAL_INTERCONNECT_X9_Y23_N0_I12"
+],
+"goal-D key": "R4|13|0|0|LOCAL_INTERCONNECT|12|x1y3"
+},
+"measured_sel.json:R4_X9_Y23_N0_I8->LOCAL_INTERCONNECT_X9_Y23_N0_I8": {
+"evidence": [
+"r3-198 own cells: confirmed at R4_X9_Y23_N0_I8->LOCAL_INTERCONNECT_X9_Y23_N0_I8",
+"r3-199 far span: confirmed at R4_X9_Y23_N0_I8->LOCAL_INTERCONNECT_X9_Y23_N0_I8"
+],
+"goal-D key": "R4|8|0|0|LOCAL_INTERCONNECT|8|x1y3"
+}
+},
+"tables": {
+"measured_class.json": [
+"R4|13|0|0|12|x5y1",
+"R4|13|0|0|12|x5y2",
+"R4|13|0|0|12|x6y0",
+"R4|13|0|0|12|x6y1",
+"R4|18|-3|0|16|x4y2",
+"R4|1|0|0|1|x5y2",
+"R4|1|0|0|30|x6y3",
+"R4|21|-3|0|18|x6y2",
+"R4|22|-3|0|19|x4y0",
+"R4|22|-3|0|19|x4y2",
+"R4|22|-3|0|19|x4y3",
+"R4|22|-3|0|19|x6y1",
+"R4|22|-3|0|19|x6y2",
+"R4|22|-3|0|19|x6y3",
+"R4|22|-3|0|19|x7y2",
+"R4|22|-3|0|19|x7y3",
+"R4|24|-3|0|33|x7y3",
+"R4|27|-3|0|24|x5y0",
+"R4|32|-3|0|29|x7y3",
+"R4|33|-3|0|25|x7y2"
+],
+"measured_drv_class.json": [
+"11|R4|16|0|0|x6y3",
+"11|R4|16|0|0|x7y2",
+"11|R4|3|0|0|x4y2",
+"13|R4|5|0|0|x6Y2",
+"13|R4|5|0|0|x6y2",
+"15|R4|7|0|0|x6y0",
+"8|C4|15|0|-4|x4y0",
+"8|C4|15|0|-4|x7y1",
+"9|R4|16|0|0|x0y1",
+"9|R4|16|0|0|x5y0",
+"9|R4|16|0|0|x6y0",
+"9|R4|16|0|0|x6y3"
+],
+"measured_drv_here.json": [
+"LE_BUFFER_X10_Y7_N0_I9->R4_X10_Y7_N0_I16",
+"LE_BUFFER_X12_Y21_N0_I11->R4_X12_Y21_N0_I16",
+"LE_BUFFER_X12_Y22_N0_I13->R4_X12_Y22_N0_I5",
+"LE_BUFFER_X14_Y20_N0_I22->R4_X14_Y20_N0_I14",
+"LE_BUFFER_X14_Y20_N0_I9->R4_X14_Y20_N0_I16",
+"LE_BUFFER_X14_Y2_N0_I13->R4_X14_Y2_N0_I5",
+"LE_BUFFER_X15_Y10_N0_I1->R4_X15_Y10_N0_I1",
+"LE_BUFFER_X15_Y13_N0_I8->C4_X15_Y9_N0_I15",
+"LE_BUFFER_X15_Y21_N0_I13->R4_X15_Y21_N0_I5",
+"LE_BUFFER_X16_Y6_N0_I13->R4_X16_Y6_N0_I5",
+"LE_BUFFER_X19_Y11_N0_I7->R4_X19_Y11_N0_I4",
+"LE_BUFFER_X19_Y1_N0_I13->R4_X19_Y1_N0_I5",
+"LE_BUFFER_X19_Y21_N0_I13->R4_X19_Y21_N0_I5",
+"LE_BUFFER_X20_Y2_N0_I7->R4_X20_Y2_N0_I4",
+"LE_BUFFER_X20_Y8_N0_I13->R4_X20_Y8_N0_I5",
+"LE_BUFFER_X22_Y10_N0_I13->R4_X22_Y10_N0_I5",
+"LE_BUFFER_X22_Y28_N0_I9->R4_X22_Y28_N0_I16",
+"LE_BUFFER_X22_Y4_N0_I13->R4_X22_Y4_N0_I5",
+"LE_BUFFER_X27_Y10_N0_I1->R4_X27_Y10_N0_I1",
+"LE_BUFFER_X27_Y9_N0_I13->R4_X27_Y9_N0_I5",
+"LE_BUFFER_X28_Y14_N0_I22->R4_X28_Y14_N0_I14",
+"LE_BUFFER_X28_Y16_N0_I13->R4_X28_Y16_N0_I5",
+"LE_BUFFER_X30_Y12_N0_I13->C4_X29_Y13_N0_I4",
+"LE_BUFFER_X30_Y16_N0_I13->R4_X30_Y16_N0_I5",
+"LE_BUFFER_X32_Y10_N0_I5->R4_X32_Y10_N0_I4",
+"LE_BUFFER_X32_Y22_N0_I5->R4_X32_Y22_N0_I4",
+"LE_BUFFER_X32_Y2_N0_I13->R4_X32_Y2_N0_I5",
+"LE_BUFFER_X36_Y22_N0_I13->R4_X36_Y22_N0_I3",
+"LE_BUFFER_X37_Y1_N0_I13->R4_X37_Y1_N0_I5",
+"LE_BUFFER_X38_Y22_N0_I13->R4_X38_Y22_N0_I5",
+"LE_BUFFER_X38_Y24_N0_I13->R4_X38_Y24_N0_I5",
+"LE_BUFFER_X38_Y2_N0_I13->R4_X38_Y2_N0_I5",
+"LE_BUFFER_X3_Y10_N0_I1->R4_X3_Y10_N0_I1",
+"LE_BUFFER_X3_Y10_N0_I9->R4_X3_Y10_N0_I16",
+"LE_BUFFER_X3_Y21_N0_I13->R4_X3_Y21_N0_I5",
+"LE_BUFFER_X3_Y2_N0_I1->R4_X3_Y2_N0_I1",
+"LE_BUFFER_X3_Y3_N0_I13->R4_X3_Y3_N0_I5",
+"LE_BUFFER_X4_Y10_N0_I11->R4_X4_Y10_N0_I3",
+"LE_BUFFER_X4_Y5_N0_I9->R4_X4_Y5_N0_I16",
+"LE_BUFFER_X5_Y1_N0_I13->R4_X5_Y1_N0_I5",
+"LE_BUFFER_X6_Y2_N0_I13->R4_X6_Y2_N0_I5",
+"LE_BUFFER_X7_Y1_N0_I13->R4_X7_Y1_N0_I5"
+],
+"measured_sel.json": [
+"C4_X17_Y5_N0_I10->LOCAL_INTERCONNECT_X17_Y6_N0_I2",
+"R4_X12_Y18_N0_I33->LOCAL_INTERCONNECT_X15_Y18_N0_I25",
+"R4_X12_Y25_N0_I22->LOCAL_INTERCONNECT_X15_Y25_N0_I19",
+"R4_X13_Y13_N0_I22->LOCAL_INTERCONNECT_X16_Y13_N0_I19",
+"R4_X13_Y18_N0_I21->LOCAL_INTERCONNECT_X16_Y18_N0_I18",
+"R4_X13_Y18_N0_I31->LOCAL_INTERCONNECT_X16_Y18_N0_I37",
+"R4_X15_Y14_N0_I8->LOCAL_INTERCONNECT_X15_Y14_N0_I8",
+"R4_X15_Y25_N0_I8->LOCAL_INTERCONNECT_X15_Y25_N0_I8",
+"R4_X17_Y14_N0_I18->LOCAL_INTERCONNECT_X20_Y14_N0_I16",
+"R4_X17_Y14_N0_I22->LOCAL_INTERCONNECT_X20_Y14_N0_I19",
+"R4_X18_Y10_N0_I28->LOCAL_INTERCONNECT_X21_Y10_N0_I25",
+"R4_X19_Y14_N0_I21->LOCAL_INTERCONNECT_X22_Y14_N0_I18",
+"R4_X19_Y18_N0_I22->LOCAL_INTERCONNECT_X22_Y18_N0_I19",
+"R4_X19_Y20_N0_I20->LOCAL_INTERCONNECT_X22_Y20_N0_I31",
+"R4_X1_Y11_N0_I22->LOCAL_INTERCONNECT_X4_Y11_N0_I19",
+"R4_X1_Y12_N0_I22->LOCAL_INTERCONNECT_X4_Y12_N0_I19",
+"R4_X1_Y25_N0_I22->LOCAL_INTERCONNECT_X4_Y25_N0_I19",
+"R4_X1_Y6_N0_I18->LOCAL_INTERCONNECT_X4_Y6_N0_I16",
+"R4_X1_Y6_N0_I22->LOCAL_INTERCONNECT_X4_Y6_N0_I19",
+"R4_X1_Y8_N0_I22->LOCAL_INTERCONNECT_X4_Y8_N0_I19",
+"R4_X1_Y9_N0_I20->LOCAL_INTERCONNECT_X4_Y9_N0_I31",
+"R4_X20_Y23_N0_I24->LOCAL_INTERCONNECT_X23_Y23_N0_I33",
+"R4_X21_Y10_N0_I13->LOCAL_INTERCONNECT_X21_Y10_N0_I12",
+"R4_X21_Y10_N0_I16->LOCAL_INTERCONNECT_X21_Y10_N0_I3",
+"R4_X21_Y14_N0_I16->LOCAL_INTERCONNECT_X21_Y14_N0_I3",
+"R4_X21_Y17_N0_I13->LOCAL_INTERCONNECT_X21_Y17_N0_I12",
+"R4_X22_Y13_N0_I13->LOCAL_INTERCONNECT_X22_Y13_N0_I12",
+"R4_X22_Y17_N0_I13->LOCAL_INTERCONNECT_X22_Y17_N0_I12",
+"R4_X22_Y19_N0_I1->LOCAL_INTERCONNECT_X22_Y19_N0_I30",
+"R4_X24_Y5_N0_I19->LOCAL_INTERCONNECT_X27_Y5_N0_I30",
+"R4_X24_Y5_N0_I22->LOCAL_INTERCONNECT_X27_Y5_N0_I19",
+"R4_X27_Y25_N0_I13->LOCAL_INTERCONNECT_X27_Y25_N0_I12",
+"R4_X27_Y5_N0_I13->LOCAL_INTERCONNECT_X27_Y5_N0_I12",
+"R4_X28_Y26_N0_I22->LOCAL_INTERCONNECT_X31_Y26_N0_I19",
+"R4_X28_Y26_N0_I33->LOCAL_INTERCONNECT_X31_Y26_N0_I25",
+"R4_X28_Y3_N0_I24->LOCAL_INTERCONNECT_X31_Y3_N0_I33",
+"R4_X28_Y3_N0_I27->LOCAL_INTERCONNECT_X31_Y3_N0_I35",
+"R4_X28_Y3_N0_I32->LOCAL_INTERCONNECT_X31_Y3_N0_I29",
+"R4_X29_Y6_N0_I21->LOCAL_INTERCONNECT_X32_Y6_N0_I18",
+"R4_X29_Y6_N0_I33->LOCAL_INTERCONNECT_X32_Y6_N0_I36",
+"R4_X2_Y10_N0_I28->LOCAL_INTERCONNECT_X5_Y10_N0_I25",
+"R4_X2_Y8_N0_I27->LOCAL_INTERCONNECT_X5_Y8_N0_I24",
+"R4_X2_Y9_N0_I20->LOCAL_INTERCONNECT_X5_Y9_N0_I31",
+"R4_X30_Y19_N0_I1->LOCAL_INTERCONNECT_X30_Y19_N0_I30",
+"R4_X33_Y25_N0_I18->LOCAL_INTERCONNECT_X36_Y25_N0_I16",
+"R4_X34_Y20_N0_I27->LOCAL_INTERCONNECT_X37_Y20_N0_I24",
+"R4_X34_Y4_N0_I27->LOCAL_INTERCONNECT_X37_Y4_N0_I24",
+"R4_X35_Y24_N0_I20->LOCAL_INTERCONNECT_X38_Y24_N0_I31",
+"R4_X37_Y6_N0_I1->LOCAL_INTERCONNECT_X37_Y6_N0_I1",
+"R4_X37_Y6_N0_I13->LOCAL_INTERCONNECT_X37_Y6_N0_I12",
+"R4_X37_Y6_N0_I14->LOCAL_INTERCONNECT_X37_Y6_N0_I13",
+"R4_X37_Y6_N0_I16->LOCAL_INTERCONNECT_X37_Y6_N0_I3",
+"R4_X38_Y21_N0_I13->LOCAL_INTERCONNECT_X38_Y21_N0_I12",
+"R4_X38_Y24_N0_I13->LOCAL_INTERCONNECT_X38_Y24_N0_I12",
+"R4_X38_Y4_N0_I13->LOCAL_INTERCONNECT_X38_Y4_N0_I12",
+"R4_X3_Y10_N0_I21->LOCAL_INTERCONNECT_X6_Y10_N0_I18",
+"R4_X3_Y10_N0_I22->LOCAL_INTERCONNECT_X6_Y10_N0_I19",
+"R4_X3_Y11_N0_I22->LOCAL_INTERCONNECT_X6_Y11_N0_I19",
+"R4_X3_Y12_N0_I21->LOCAL_INTERCONNECT_X6_Y12_N0_I18",
+"R4_X3_Y13_N0_I22->LOCAL_INTERCONNECT_X6_Y13_N0_I19",
+"R4_X3_Y5_N0_I22->LOCAL_INTERCONNECT_X6_Y5_N0_I19",
+"R4_X3_Y9_N0_I22->LOCAL_INTERCONNECT_X6_Y9_N0_I19",
+"R4_X4_Y11_N0_I22->LOCAL_INTERCONNECT_X7_Y11_N0_I19",
+"R4_X4_Y7_N0_I22->LOCAL_INTERCONNECT_X7_Y7_N0_I19",
+"R4_X4_Y7_N0_I24->LOCAL_INTERCONNECT_X7_Y7_N0_I33",
+"R4_X4_Y7_N0_I27->LOCAL_INTERCONNECT_X7_Y7_N0_I35",
+"R4_X4_Y7_N0_I32->LOCAL_INTERCONNECT_X7_Y7_N0_I29",
+"R4_X4_Y9_N0_I22->LOCAL_INTERCONNECT_X7_Y9_N0_I19",
+"R4_X5_Y10_N0_I1->LOCAL_INTERCONNECT_X5_Y10_N0_I1",
+"R4_X5_Y10_N0_I16->LOCAL_INTERCONNECT_X5_Y10_N0_I3",
+"R4_X5_Y11_N0_I13->LOCAL_INTERCONNECT_X5_Y11_N0_I12",
+"R4_X5_Y11_N0_I7->LOCAL_INTERCONNECT_X5_Y11_N0_I33",
+"R4_X5_Y9_N0_I1->LOCAL_INTERCONNECT_X5_Y9_N0_I1",
+"R4_X6_Y10_N0_I13->LOCAL_INTERCONNECT_X6_Y10_N0_I12",
+"R4_X6_Y23_N0_I25->LOCAL_INTERCONNECT_X9_Y23_N0_I34",
+"R4_X6_Y3_N0_I1->LOCAL_INTERCONNECT_X6_Y3_N0_I30",
+"R4_X6_Y5_N0_I13->LOCAL_INTERCONNECT_X6_Y5_N0_I12",
+"R4_X6_Y9_N0_I13->LOCAL_INTERCONNECT_X6_Y9_N0_I12",
+"R4_X7_Y5_N0_I8->LOCAL_INTERCONNECT_X7_Y5_N0_I8",
+"R4_X7_Y8_N0_I8->LOCAL_INTERCONNECT_X7_Y8_N0_I8",
+"R4_X9_Y22_N0_I8->LOCAL_INTERCONNECT_X9_Y22_N0_I8",
+"R4_X9_Y23_N0_I13->LOCAL_INTERCONNECT_X9_Y23_N0_I12",
+"R4_X9_Y23_N0_I8->LOCAL_INTERCONNECT_X9_Y23_N0_I8"
+]
+}
+}

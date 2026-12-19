@@ -48,11 +48,17 @@ def main() -> int:
     # measured 54 / 54 judged right, 2026-12-17)
     r4g = os.path.join(OUT, "r4r4_guarded.json")
     extra_r4 = set(json.load(open(r4g)).get("class has more cells", [])) if os.path.exists(r4g) else set()
-    for h in sorted(set(json.load(open(os.path.join(OUT, "disagree52.json")))) | extra_r4):
+    # #63 (Kepler agreed, 2026-12-19): refused switches whose cells differ from a measurement, at the 178 keys where the
+    # accepted class code was re-measured right (r3-198 own cells; r3-199 / r3-200 far span unless an under-claim):
+    # out/differ_fix_candidates.json.  Where the model's cells differ from the class code, the class code's cells
+    # (where they're equal, mapping/supersede.py retires the older measurement instead)
+    dfp = os.path.join(OUT, "differ_fix_candidates.json")
+    differ = set(json.load(open(dfp))["switches"]) if os.path.exists(dfp) else set()
+    for h in sorted(set(json.load(open(os.path.join(OUT, "disagree52.json")))) | extra_r4 | differ):
         u, v = h.split("->")
         b = m.bits(u, v)
         w = m.why.get((u, v))
-        if not b or (w not in RULES + UNDER and w != "table2" and h not in extra_r4):
+        if not b or (w not in RULES + UNDER and w != "table2" and h not in extra_r4 and h not in differ):
             continue
         k = CS.key_of(u, v, st.anc, MA)
         e = st.csol.get("|".join(map(str, k))) if k else None
@@ -62,7 +68,8 @@ def main() -> int:
         f0, l0 = CS.vanchor(pv[1], pv[2], st.anc)
         rel = {(f - f0, i + LP.PLANE_START[p_] - l0) for f, i, p_ in b}
         code = {tuple(c) for c in e["code"]}
-        if (code < rel and w in RULES) or (rel < code and (w in UNDER or "|".join(map(str, k)) in under_keys or h in extra_r4)):
+        if (code < rel and w in RULES) or (rel < code and (w in UNDER or "|".join(map(str, k)) in under_keys or h in extra_r4)) \
+                or (h in differ and code != rel):
             cells = [G.cell_of(f0 + f, l0 + r) for f, r in sorted(code)]
             if None not in cells:
                 fix[h] = [list(c) for c in cells]

@@ -295,6 +295,17 @@ class Strict:
         for k in load("measured_class_hold.json"):
             self.cls.pop(k, None)
             self.dcls.pop(k, None)                       # driver class codes too (issue #7; the key formats differ)
+        # #63 (Kepler, 2026-12-19; goal D only): older measurements re-measured wrong where they disagree with an
+        # accepted goal-D class code (out/superseded_goald.json, mapping/supersede.py, with the evidence per entry);
+        # retired, not overridden: the normal comparison runs against what is left
+        if os.environ.get("C10LP_GOALD") == "1":
+            _tab = {"measured_class.json": self.cls, "measured_drv_class.json": self.dcls,
+                    "measured_corner_class.json": self.ccls, "measured_corner_pooled.json": self.cpool,
+                    "measured_sel.json": self.meas, "measured_drv_here.json": self.dhere,
+                    "measured_iopath.json": self.iop}
+            for f_, ks_ in (load("superseded_goald.json") or {}).get("tables", {}).items():
+                for k_ in ks_:
+                    _tab[f_].pop(k_, None)
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
 
     def _r4r4_contradicted(self, u: str, v: str) -> bool:
