@@ -35,6 +35,7 @@ out/*
 !out/design_keys.json
 !out/differ_farspan_hops.json
 !out/differ_farspan_hops2.json
+!out/differ_fix_candidates.json
 !out/directtable_explained.json
 !out/disagree52.json
 !out/dsp_drv.json
@@ -358,6 +359,7 @@ out/*
 !out/tiersample156_farspan.json
 !out/tiersample198_differ.json
 !out/tiersample199_far.json
+!out/tiersample200_far.json
 !out/tiersample_muxgross.json
 !out/tiersample_overclaim_local.json
 !out/tiersample_r3098.json
