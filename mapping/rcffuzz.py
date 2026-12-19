@@ -319,6 +319,7 @@ def build(plan, seed):
         return {"seed": seed, "error": f"base: {str(e)[:160]}"}
     brs = F.branches(pr.base_rcf)
     probes, tags = [], []
+    rec_path = {}                                        # probe index -> the path as written (pin nets: #65)
     for i, p_ in enumerate(plan):
         u, v, path, port = p_[0], p_[1], p_[2], p_[5]
         if len(p_) > 7:                                  # #65: input p_[7] on its pin, the branch into src i's LUT
@@ -326,9 +327,15 @@ def build(plan, seed):
             br = [b for b in brs.get(sig, ()) if re.search(rf"(^|\|)src{i}($|~|\|)", str(b[1][0]))]
             if len(br) != 1:
                 continue
-            # the RCF lists a pin's route from the first wire after its I/O block (the block is the source): the forced
-            # route is the planned path without its IO_DATAIN node (r3-206's smoke test)
-            probes.append((sig, br[0][0], path[1:] if path[0].startswith("IO_DATAIN") else path, port))
+            # the forced route is the planned path without its IO_DATAIN node (branches() leaves the I/O block's RCF line
+            # out, and force_batch keeps it in place where the base route has it).  "rcf error at hop K" counts the
+            # written block's lines, so the recorded path (forced_path below) starts with IO_DATAIN exactly when the
+            # base block does (iomux r3-208: hop 1 with the line, hop 0 without, both the I/O block -> wire hop)
+            new_ = path[1:] if path[0].startswith("IO_DATAIN") else path
+            m_ = re.search(rf"signal_name = {re.escape(sig)} {{\n\s*(\S+)", pr.base_rcf)
+            has_io = bool(m_ and m_[1].startswith("IO_DATAIN"))
+            probes.append((sig, br[0][0], new_, port))
+            rec_path[len(probes) - 1] = ([path[0]] if has_io and path[0].startswith("IO_DATAIN") else []) + new_
             tags.append(f"{u}->{v}")
             continue
         sig = f"s[{i}]" if f"s[{i}]" in brs else None    # net i is s[i] (the RCF names cells by output net, d[i])
@@ -355,7 +362,7 @@ def build(plan, seed):
     # pins a refusal to one hop, the existence oracle (the user's OK, 2026-12-14: pass / fail per hop and position)
     json.dump({"job": name, "paths": paths, "forced": dict(zip(tags, [bool(ok) for ok, _m in fits])),
                "forced_msg": dict(zip(tags, [m for _ok, m in fits])),
-               "forced_path": dict(zip(tags, [p_[2] for p_ in probes]))},
+               "forced_path": dict(zip(tags, [rec_path.get(j, p_[2]) for j, p_ in enumerate(probes)]))},
               open(os.path.join(FUZZ, name + ".route.json"), "w"))
     return {"seed": seed, "nets": len(probes), "honoured": sum(bool(ok) for ok, _m in fits)}
 

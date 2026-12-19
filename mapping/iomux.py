@@ -105,6 +105,10 @@ def one(pin: str, io: str, w: str, control: bool = False, seed: int = 778):
         # the forced route is the candidate wire, then the continuation (r3-206's smoke test)
         path = [w] + suffix
         rec["base first wire"] = old[0] if old else None
+        # "rcf error at hop K" counts the written block's lines: hop 1 is the I/O block -> wire hop where the base
+        # block starts with the IO_DATAIN line (force_batch keeps it), hop 0 where it doesn't (r3-208)
+        m_ = re.search(r"signal_name = D~input \{\n\s*(\S+)", pr.base_rcf)
+        rec["wire hop"] = 1 if (m_ and m_[1].startswith("IO_DATAIN")) else 0
         fits = pr.force_batch([("D~input", old, path, "DATAD")])
         rec["honoured"] = bool(fits and fits[0][0])
         rec["message"] = (fits[0][1] if fits else "")[:200]
