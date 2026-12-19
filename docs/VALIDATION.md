@@ -188,6 +188,21 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | `strictval_goald_benny_fill511` | 2026-12-19 01:56 | 400 | 291 | 291 | 0 | 0 | 0 | clean |
 | `strictval_goald_benny_fillbig702` | 2026-12-19 01:56 | 100 | 37 | 37 | 0 | 0 | 0 | clean |
 | `strictval_goald_benny_fill508` | 2026-12-19 01:56 | 400 | 300 | 300 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill514` | 2026-12-19 06:56 | 400 | 282 | 282 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillbig801` | 2026-12-19 06:56 | 100 | 33 | 33 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill516` | 2026-12-19 06:56 | 400 | 297 | 297 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillsmall1001` | 2026-12-19 06:56 | 400 | 283 | 283 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill513` | 2026-12-19 06:56 | 400 | 308 | 308 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill517` | 2026-12-19 06:56 | 400 | 293 | 293 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillbig704` | 2026-12-19 06:56 | 100 | 32 | 32 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillbig803` | 2026-12-19 06:56 | 100 | 28 | 28 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillbig703` | 2026-12-19 06:56 | 100 | 31 | 31 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillbig802` | 2026-12-19 06:56 | 100 | 41 | 41 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillbig705` | 2026-12-19 06:56 | 100 | 24 | 24 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill512` | 2026-12-19 06:56 | 400 | 299 | 299 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillsmall1002` | 2026-12-19 06:56 | 400 | 295 | 295 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fill515` | 2026-12-19 06:56 | 400 | 307 | 307 | 0 | 0 | 0 | clean |
+| `strictval_goald_benny_fillbig804` | 2026-12-19 06:56 | 100 | 34 | 34 | 0 | 0 | 0 | clean |
 
 ## Every false certificate, with its cause and fix
 
