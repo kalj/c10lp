@@ -1,5 +1,5 @@
 {
-"_rule": "Karl, 2026-12-19 (#63): D1 counts the switches the flow can currently route. A switch leaves D1's denominator while its source wire has no driver in the model (no switch of the strict model leads into it) and no build of benny's corpus index (155,331 builds, r3-197) ever drove it: die edges, the LAB grid's hole, a few long wires. It returns as soon as the model gains a driver for the wire or a build routes into it (#65). Revisable, as #54.",
+"_rule": "Karl, 2026-12-19 (#63, #65): D1 counts the switches the flow can currently route. These switches are NOT SUPPORTED YET, not absent on the chip (unlike #54's d1_excluded.json): their source wire has no driver in our model, and no corpus build (155,331, r3-197; the corpus used the Vidor's 4 test pins only) drove it. Most are at the die edges and driven from I/O blocks (r3-201: I/O blocks drive short edge wires directly), i.e. they come back with general I/O (goal F onward); 3,020 border the LAB grid's hole (beside the JTAG pins; what drives them is open). A switch returns as soon as a build routes into its source wire (#65).",
 "switches": [
 "C16_X0_Y17_N0_I0->R24_X1_Y22_N0_I0",
 "C16_X0_Y19_N0_I0->R24_X1_Y26_N0_I0",

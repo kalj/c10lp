@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#65 step 1 (Kepler's Quartus-side test, #63): do I/O blocks drive the wires D1 counts as unreachable?
+"""#65 step 1 (Kepler's Quartus-side test, #63): do I/O blocks drive the wires D1 counts as not yet supported (out/d1_unsupported.json)?
 
-out/d1_unreachable.json lists switches whose source wire no switch of the model drives and no corpus build ever drove;
+out/d1_unsupported.json lists switches whose source wire no switch of the model drives and no corpus build ever drove;
 most are at the die edges, next to the I/O columns and rows.  The corpus used only the Vidor's test pins (two pad
 positions at the bottom-left), so it says little about the edges.  Here: unforced Quartus builds of padmap.py's iopin
 design (input A on a package pin, one LUT) with the LUT placed right next to the pin's pad and a few LABs inward, for
@@ -60,7 +60,7 @@ def main() -> int:
     pads = json.load(open(os.path.join(OUT, "padmap.json")))
     todo = sorted({(pin, c + (0,)) for pin, (x, y, _n) in pads.items() for d in depth for s_ in along
                    for c in [inward(x, y, d, labs, s_)] if c})
-    unr = {h.split("->")[0] for h in json.load(open(os.path.join(OUT, "d1_unreachable.json")))["switches"]}
+    unr = {h.split("->")[0] for h in json.load(open(os.path.join(OUT, "d1_unsupported.json")))["switches"]}
     builds, driven, errors = {}, {}, {}
     with cf.ProcessPoolExecutor(jobs) as ex:
         for pin, loc, locs, err in ex.map(one, *zip(*todo)):

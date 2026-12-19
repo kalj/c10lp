@@ -53,9 +53,9 @@ def main() -> int:
     # Karl, 2026-12-19 (#63): D1 counts the switches the flow can currently route; switches whose source wire no switch
     # of the model drives (die edges, the grid's hole) leave the denominator until #65 unlocks or settles them
     global UNREACH
-    up = os.path.join(OUT, "d1_unreachable.json")
+    up = os.path.join(OUT, "d1_unsupported.json")
     UNREACH = set(json.load(open(up))["switches"]) if os.path.exists(up) else set()
-    cu = collections.Counter()                               # #63: the unreachable switches (not already #54's), per group
+    cu = collections.Counter()                               # #63 / #65: the not-yet-supported switches (not already #54's), per group
     kinds = collections.defaultdict(collections.Counter)     # u kind -> v kind: counts per group
     why = collections.Counter()                              # unverified: why
     keys_why = collections.defaultdict(collections.Counter)   # unverified, per class key: why -> key -> switches
@@ -118,10 +118,10 @@ def main() -> int:
     print(f"D1 without the {sum(cx.values())} excluded switches (#54; {dict(cx)}): total {tx}: two tests "
           f"{100 * (d1x[groups[0]] + d1x[groups[1]]) / tx:.2f}%, provisional {100 * d1x[groups[2]] / tx:.2f}%, "
           f"unverified {100 * d1x[groups[3]] / tx:.2f}%")
-    # Karl, 2026-12-19 (#63): D1 = the switches the flow can currently route (#54's and the unreachable ones out)
+    # Karl, 2026-12-19 (#63): D1 = the switches the flow can currently route (#54's and the not-yet-supported ones out, #65)
     ts = tx - sum(cu.values())
     d1s = {g: d1x[g] - cu[g] for g in groups}
-    print(f"D1 over the supported switches (also without the {sum(cu.values())} unreachable ones, #63; {dict(cu)}): total "
+    print(f"D1 over the supported switches (also without the {sum(cu.values())} not yet supported ones (driven from I/O / the hole), #63 #65; {dict(cu)}): total "
           f"{ts}: verified {100 * (d1s[groups[0]] + d1s[groups[1]] + d1s[groups[2]]) / ts:.2f}%, two tests "
           f"{100 * (d1s[groups[0]] + d1s[groups[1]]) / ts:.2f}%, unverified {100 * d1s[groups[3]] / ts:.2f}%")
     print("unverified, why:", dict(why.most_common()))
@@ -137,7 +137,7 @@ def main() -> int:
         print(f"  {kd}: {n} switches, unverified {cc['unverified']} ({100 * cc['unverified'] / n:.0f}%)")
     json.dump({"total": tot, **{g: c[g] for g in groups}, "unverified, why": dict(why),
                "d1 without excluded switches (#54)": {"total": tx, **d1x, "excluded": dict(cx)},
-               "d1 over the supported switches (#54, #63)": {"total": ts, **d1s, "unreachable": dict(cu)},
+               "d1 over the supported switches (#54, #63)": {"total": ts, **d1s, "not yet supported": dict(cu)},
                "by kind": {kd: dict(cc) for kd, cc in sorted(kinds.items())}},
               open(os.path.join(OUT, "coverage.json"), "w"), indent=1)
     return 0
