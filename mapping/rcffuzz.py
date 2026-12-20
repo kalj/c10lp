@@ -309,6 +309,10 @@ class Planner:
 def build(plan, seed):
     import rcfforce as F
     import xdev
+    if not plan:
+        # no target reachable from an LE through the planner's graph (r3-231: the 161 hole-edge suspects, whose source
+        # wires have no driver in it): say so instead of failing in xdev on an empty net list
+        return {"seed": seed, "error": "no plan: no target reachable"}
     mk = xdev.FZ_MASKS.index("6969")
     # a pin net's source LUT gets mask 6969 (all four inputs used, so the moved input reaches it: #65)
     spec = "-".join(f"{p_[3][0]}_{p_[3][1]}_{p_[3][2]}_{p_[4][0]}_{p_[4][1]}_{p_[4][2]}"
@@ -318,7 +322,10 @@ def build(plan, seed):
     try:
         pr = F.Project(job, ROOT)
     except (SystemExit, Exception) as e:                 # noqa: BLE001
-        return {"seed": seed, "error": f"base: {str(e)[:160]}"}
+        import traceback
+        tb = traceback.extract_tb(e.__traceback__)[-1] if e.__traceback__ else None
+        where = f" [{os.path.basename(tb.filename)}:{tb.lineno}]" if tb else ""
+        return {"seed": seed, "error": f"base: {str(e)[:160]}{where}"}
     brs = F.branches(pr.base_rcf)
     probes, tags = [], []
     rec_path = {}                                        # probe index -> the path as written (pin nets: #65)

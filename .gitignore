@@ -87,6 +87,8 @@ out/*
 !out/holdout_report_worker_b.json
 !out/holdout_report_worker_pooled.json
 !out/hole_r4w_unseen.json
+!out/hole_suspects.json
+!out/hole_suspects_switches.json
 !out/hopfix.json
 !out/hopsolve_flow.json
 !out/i44_dup.json
