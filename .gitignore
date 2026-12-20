@@ -111,6 +111,7 @@ out/*
 !out/iopcheck_rederived_wide.json
 !out/iopcheck_ucontrol.json
 !out/iosettle.json
+!out/iosettle_final.json
 !out/iosettle_reach.json
 !out/issue26_verdicts.json
 !out/issue36_verdicts.json
@@ -182,6 +183,7 @@ out/*
 !out/pin_targets_208a.json
 !out/pin_targets_ret.json
 !out/pinattr.json
+!out/pllmux.json
 !out/primloc.json
 !out/probe_few_keys.json
 !out/probe_few_keys2.json
