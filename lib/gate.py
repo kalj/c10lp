@@ -5,7 +5,9 @@
 A patched file may differ from its Quartus template only in
   - the LUT cells of the LEs it declares (lutpos.py positions),
   - frame CRC bytes (frames 37..2002), which must all be valid,
-  - the header sum bits (bit 0 of 0x29..0x48) and header CRC (0x49..0x4A),
+  - the header sum bits (bit 0 of 0x29..0x48), which must equal those of a named reference build that must have the
+    same header (#70: e.g. Quartus's build of the same placement and routing); without one, a changed file is
+    refused; and the header CRC (0x49..0x4A),
   - when declared (periph_bits): those logical periphery bits (all 4 copies, periph.py) and the
     periphery CRC bytes, which must then all be valid.
 Anything else (routing, undeclared I/O, periphery) means the file is not gold-anchored
@@ -26,7 +28,22 @@ import rbfgeom  # noqa: E402
 SIZE = 510_856
 
 
-def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=()) -> list[str]:
+def xcheck_ref(ours: bytes) -> bytes:
+    """#70: the header reference for a file of the flow's own: Quartus's build of the same placement and routing, saved
+    by flow/ycheck.py (out/quartus_yblink_forced.rbf, the last cross-check run).  It must be byte-identical to the file
+    to load (ycheck.whole_file), which also proves it is this file's cross-check; else SystemExit (don't load)."""
+    import ycheck
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "out", "quartus_yblink_forced.rbf")
+    if not os.path.exists(p):
+        raise SystemExit("STOP: no cross-check build (out/quartus_yblink_forced.rbf): run the design's cross-check first (#70)")
+    q = open(p, "rb").read()
+    wf = ycheck.whole_file(ours, q)
+    if wf:
+        raise SystemExit(f"STOP: the last cross-check build is not this file's (or differs): {'; '.join(wf)[:200]} (#70)")
+    return q
+
+
+def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=(), header_ref: bytes | None = None) -> list[str]:
     """Problems found; empty means safe to load.  extra_cells: (frame, byte, bit) cells that may also
     differ (the select bits of an approved single-input rewire, rewire.py); empty by default.
     periph_bits: logical periphery bits (k, byte, bit) that may differ (periph.py); empty by default."""
@@ -86,6 +103,18 @@ def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=()) -> 
     if bad:
         errs.append(f"{len(bad)} bits differ outside the declared LUT cells, e.g. "
                     + ", ".join(f"0x{i:05X}.{b}" for i, b in bad[:5]))
+    # #70: the header sum (bit 0 of 0x29..0x48) must be what the configuration implies, not just carry a valid CRC.
+    # No formula for it is validated (two Quartus compiles always differ in the periphery as well, so a per-bit model
+    # couldn't be checked on real pairs; 2026-12-20), so it is validated only against a reference build that must have
+    # the same header sum (header_ref: e.g. Quartus's build of the same placement and routing, the cross-check build).
+    # Without one, a candidate whose configuration differs from the template is refused: fail-closed.
+    changed = any(a != c for i_, (a, c) in enumerate(zip(template, cand)) if i_ >= g.preamble and i_ not in crc_bytes)
+    if header_ref is not None:
+        if lutpatch.header_sum(cand) != lutpatch.header_sum(header_ref):
+            errs.append(f"header sum 0x{lutpatch.header_sum(cand):08X} differs from the reference build's "
+                        f"0x{lutpatch.header_sum(header_ref):08X} (#70)")
+    elif changed or lutpatch.header_sum(cand) != lutpatch.header_sum(template):
+        errs.append("header sum can't be validated without a reference build (header_ref) whose header must match (#70)")
     hc = rbfgeom.crc16(cand[33:lutpatch.HDR_CRC], 0xFFFF).to_bytes(2, "little")
     if cand[lutpatch.HDR_CRC:lutpatch.HDR_CRC + 2] != hc:
         errs.append("header CRC (0x49..0x4A) invalid")

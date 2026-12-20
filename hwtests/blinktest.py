@@ -57,7 +57,7 @@ def main() -> int:
         ref = F.Project(tpatch.job(tpl, [m for _, m in xdev.tpl_luts(tpl)]), E.ROOT).base_rbf
         ours = open(os.path.join(OUT, "ypnr_blink.rbf"), "rb").read()
         cells = sorted(E.core_diff(ref, ours))
-        errs = gate.check(ref, ours, [], extra_cells=cells)
+        errs = gate.check(ref, ours, [], extra_cells=cells, header_ref=gate.xcheck_ref(ours))   # #70
         if errs:
             raise SystemExit(f"STOP: gate refuses ypnr_blink.rbf: {errs}")
         print(f"ypnr_blink.rbf: {len(cells)} core cells differ from Quartus's build of the same netlist, gate PASS; "

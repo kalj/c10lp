@@ -53,7 +53,7 @@ def main() -> int:
         fname = f"ypnr_{TOP}.rbf"
         ours = open(os.path.join(OUT, fname), "rb").read()
         cells = sorted(E.core_diff(ref, ours))
-        errs = gate.check(ref, ours, [], extra_cells=cells)
+        errs = gate.check(ref, ours, [], extra_cells=cells, header_ref=gate.xcheck_ref(ours))   # #70
         if errs:
             raise SystemExit(f"STOP: gate refuses {fname}: {errs}")
         print(f"{fname}: {len(cells)} core cells differ from Quartus's build of the same netlist, gate PASS")
