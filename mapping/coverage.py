@@ -62,6 +62,7 @@ def main() -> int:
     NOTDRV = set(json.load(open(nd))["switches"]) if os.path.exists(nd) else set()
     UNREACH = UNREACH | NOTDRV
     cu = collections.Counter()
+    verified = set()                                         # every verified model switch (#71)
     cnd = {}                                                 # #65: of them, not drivable on this package                               # #63 / #65: the not-yet-supported switches (not already #54's), per group
     kinds = collections.defaultdict(collections.Counter)     # u kind -> v kind: counts per group
     why = collections.Counter()                              # unverified: why
@@ -79,6 +80,8 @@ def main() -> int:
                 continue
             seen.add((u, v))
             st = SG.st.status(u, v)
+            if not st.startswith("not"):
+                verified.add(f"{u}->{v}")                # #71: for D1 over the hops Quartus is seen to use
             kd = f"{u.split('_X')[0]} -> {v.split('_X')[0]}"
             gone = f"{u}->{v}" in EXCL                    # #54: refused >= 2 times, never routed (out/d1_excluded.json)
             unr = not gone and f"{u}->{v}" in UNREACH     # #63: no switch of the model drives its source wire
@@ -144,7 +147,22 @@ def main() -> int:
     for kd, cc in big:
         n = sum(cc.values())
         print(f"  {kd}: {n} switches, unverified {cc['unverified']} ({100 * cc['unverified'] / n:.0f}%)")
-    json.dump({"total": tot, **{g: c[g] for g in groups}, "unverified, why": dict(why),
+    # Karl, 2026-12-20 (#71): D1 counts the switches Quartus is seen to use: the distinct hops between LAB routing wires
+    # (R4 / C4 / R24 / C16 / LE outputs / local lines) that Quartus routed or accepted in a forced route (every committed
+    # docs/goal_d/existence* file); a hop is verified when it is a verified model switch.  It grows with the corpus.
+    import gzip as _gz
+    import glob as _gl
+    obs = set()
+    for f_ in _gl.glob(os.path.join(HERE, "docs", "goal_d", "existence*.json*")):
+        obs |= set(json.load(_gz.open(f_) if f_.endswith(".gz") else open(f_)).get("exists", []))
+    labk = {"R4", "C4", "R24", "C16", "LE_BUFFER", "LOCAL_INTERCONNECT"}
+    obs = {h for h in obs if h.split("->")[0].split("_X")[0] in labk and h.split("->")[1].split("_X")[0] in labk}
+    vobs = len(verified & obs)
+    print(f"D1 over the hops Quartus is seen to use (#71): {vobs} verified of {len(obs)} = {100 * vobs / max(len(obs), 1):.2f}% "
+          f"(verified model switches never seen used: {len(verified - obs)})")
+    json.dump({"d1 over the hops Quartus is seen to use (#71)": {"observed": len(obs), "verified": vobs,
+                                                                  "verified model switches never seen": len(verified - obs)},
+               "total": tot, **{g: c[g] for g in groups}, "unverified, why": dict(why),
                "d1 without excluded switches (#54)": {"total": tx, **d1x, "excluded": dict(cx)},
                "d1 over the supported switches (#54, #63)": {"total": ts, **d1s, "not yet supported": dict(cu),
                                                             "of them not drivable on this package (#65)": len(cnd)},

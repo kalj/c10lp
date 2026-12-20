@@ -1,0 +1,212 @@
+{
+ "C16": {
+  "edge": {
+   "wires": 291,
+   "sources": [
+    12,
+    14,
+    15
+   ],
+   "hops": 3165,
+   "in model": 22
+  },
+  "hole": {
+   "wires": 41,
+   "sources": [
+    10,
+    13,
+    14
+   ],
+   "hops": 306,
+   "in model": 13
+  },
+  "interior": {
+   "wires": 349,
+   "sources": [
+    11,
+    13,
+    15
+   ],
+   "hops": 3902,
+   "in model": 221
+  },
+  "next to M9K / mult": {
+   "wires": 198,
+   "sources": [
+    12.0,
+    13,
+    15
+   ],
+   "hops": 2264,
+   "in model": 89
+  }
+ },
+ "C4": {
+  "edge": {
+   "wires": 6466,
+   "sources": [
+    13.0,
+    16,
+    18
+   ],
+   "hops": 77257,
+   "in model": 28487
+  },
+  "hole": {
+   "wires": 1968,
+   "sources": [
+    14.0,
+    18,
+    18
+   ],
+   "hops": 21475,
+   "in model": 7007
+  },
+  "interior": {
+   "wires": 11304,
+   "sources": [
+    15.0,
+    18,
+    18
+   ],
+   "hops": 169057,
+   "in model": 92602
+  },
+  "next to M9K / mult": {
+   "wires": 6624,
+   "sources": [
+    14.0,
+    17,
+    18
+   ],
+   "hops": 93427,
+   "in model": 48609
+  }
+ },
+ "LOCAL_INTERCONNECT": {
+  "edge": {
+   "wires": 10016,
+   "sources": [
+    10.0,
+    14,
+    18
+   ],
+   "hops": 99915,
+   "in model": 67890
+  },
+  "hole": {
+   "wires": 1710,
+   "sources": [
+    12.0,
+    17,
+    18
+   ],
+   "hops": 19936,
+   "in model": 11631
+  },
+  "interior": {
+   "wires": 17898,
+   "sources": [
+    12.0,
+    17,
+    18
+   ],
+   "hops": 216250,
+   "in model": 152428
+  },
+  "next to M9K / mult": {
+   "wires": 6992,
+   "sources": [
+    11.0,
+    17,
+    18
+   ],
+   "hops": 83498,
+   "in model": 58733
+  }
+ },
+ "R24": {
+  "edge": {
+   "wires": 337,
+   "sources": [
+    12,
+    15,
+    16
+   ],
+   "hops": 3891,
+   "in model": 381
+  },
+  "hole": {
+   "wires": 88,
+   "sources": [
+    12.0,
+    14,
+    14
+   ],
+   "hops": 1052,
+   "in model": 89
+  },
+  "interior": {
+   "wires": 310,
+   "sources": [
+    12.0,
+    14,
+    16
+   ],
+   "hops": 3732,
+   "in model": 1221
+  },
+  "next to M9K / mult": {
+   "wires": 173,
+   "sources": [
+    12,
+    14,
+    16
+   ],
+   "hops": 1999,
+   "in model": 485
+  }
+ },
+ "R4": {
+  "edge": {
+   "wires": 9386,
+   "sources": [
+    8.0,
+    10,
+    12
+   ],
+   "hops": 71842,
+   "in model": 18438
+  },
+  "hole": {
+   "wires": 1795,
+   "sources": [
+    10,
+    12,
+    12
+   ],
+   "hops": 17789,
+   "in model": 3320
+  },
+  "interior": {
+   "wires": 16014,
+   "sources": [
+    10.0,
+    12,
+    12
+   ],
+   "hops": 154928,
+   "in model": 39457
+  },
+  "next to M9K / mult": {
+   "wires": 9384,
+   "sources": [
+    10.0,
+    12,
+    12
+   ],
+   "hops": 89908,
+   "in model": 21380
+  }
+ }
+}

@@ -1,4 +1,9 @@
 {
+ "d1 over the hops Quartus is seen to use (#71)": {
+  "observed": 1135593,
+  "verified": 522999,
+  "verified model switches never seen": 17615
+ },
  "total": 621747,
  "verified without solved codes": 196394,
  "solved, two data sources agree": 6379,
@@ -24,18 +29,18 @@
   }
  },
  "d1 over the supported switches (#54, #63)": {
-  "total": 589921,
+  "total": 590024,
   "verified without solved codes": 196394,
   "solved, two data sources agree": 6379,
-  "solved, one machine (provisional)": 337831,
-  "unverified": 49317,
+  "solved, one machine (provisional)": 337839,
+  "unverified": 49412,
   "not yet supported": {
-   "solved, one machine (provisional)": 10,
+   "solved, one machine (provisional)": 2,
    "verified without solved codes": 0,
-   "unverified": 24094,
+   "unverified": 23999,
    "solved, two data sources agree": 0
   },
-  "of them not drivable on this package (#65)": 18145
+  "of them not drivable on this package (#65)": 18042
  },
  "by kind": {
   "C16 -> C4": {
