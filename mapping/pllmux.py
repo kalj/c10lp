@@ -8,7 +8,7 @@ probe (the LUT l placed in the LAB where the continuation ends), `locked` forced
 Candidates: the wires on out/d1_unsupported.json within 5 tiles of the corner; negative controls: 2 per PLL (the same
 kind and index 8 tiles inward).  Compiled only, never loaded.
 
-  pllmux.py [--jobs J] [--out F]      -> out/pllmux.json {"PLL_K->wire": {honoured, message, wire hop, control}}
+  pllmux.py [--jobs J] [--out F] [--retry EARLIER.json [--alt N]]      -> out/pllmux.json {"PLL_K->wire": {honoured, message, wire hop, control}}
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def plan():
     return probes
 
 
-def one(k: int, w: str, control: bool):
+def one(k: int, w: str, control: bool, alt: int = 0):
     import forcemeasure as FM
     import fzreduce as R
     import rcfforce as F
@@ -52,7 +52,7 @@ def one(k: int, w: str, control: bool):
     if not conts:
         rec.setdefault("error", "no continuation from the wire in the switch model")
         return rec
-    (sx, sy), suffix = conts[0]
+    (sx, sy), suffix = conts[min(alt, len(conts) - 1)]   # --retry: another continuation (another LAB and line)
     job = xdev.Job("c10_016", f"plllock:{k}:{sx}_{sy}", (10, 10, 0))
     try:
         pr = F.Project(job, R.ROOT)
@@ -89,10 +89,19 @@ def main() -> int:
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 6
     dst = os.path.join(OUT, a[a.index("--out") + 1] if "--out" in a else "pllmux.json")
     probes = plan()
+    alt = 0
+    if "--retry" in a:
+        # #65: the inconclusive probes of an earlier run (rerouted without the hop, failed build), with the next
+        # continuation, so the wire gets a clean answer
+        prev = json.load(open(os.path.join(OUT, a[a.index("--retry") + 1])))
+        again = {(r["pll"], r["wire"]) for r in prev.values() if not r["control"] and not r.get("honoured")
+                 and r.get("refused at") != "the PLL -> wire hop" and "error" not in r}
+        probes = [p_ for p_ in probes if (p_[0], p_[1]) in again or p_[2]]
+        alt = int(a[a.index("--alt") + 1]) if "--alt" in a else 1
     print(f"{len(probes)} probes ({sum(1 for p in probes if p[2])} controls)", flush=True)
     res = {}
     with cf.ProcessPoolExecutor(jobs) as ex:
-        for r in ex.map(one, *zip(*probes)):
+        for r in ex.map(one, *zip(*probes), [alt] * len(probes)):
             res[f"PLL_{r['pll']}->{r['wire']}"] = r
             if len(res) % 20 == 0:
                 json.dump(res, open(dst, "w"), indent=0)

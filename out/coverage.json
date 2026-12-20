@@ -1,21 +1,21 @@
 {
  "total": 621747,
  "verified without solved codes": 196394,
- "solved, two data sources agree": 6344,
- "solved, one machine (provisional)": 336774,
- "unverified": 82235,
+ "solved, two data sources agree": 6347,
+ "solved, one machine (provisional)": 336906,
+ "unverified": 82100,
  "unverified, why": {
-  "never solved (too few specimens / positions)": 52788,
+  "never solved (too few specimens / positions)": 52713,
   "solved, not accepted": 15186,
   "no class key": 6021,
-  "accepted, but certify refuses it": 8240
+  "accepted, but certify refuses it": 8180
  },
  "d1 without excluded switches (#54)": {
   "total": 614025,
   "verified without solved codes": 196394,
-  "solved, two data sources agree": 6344,
-  "solved, one machine (provisional)": 336774,
-  "unverified": 74513,
+  "solved, two data sources agree": 6347,
+  "solved, one machine (provisional)": 336906,
+  "unverified": 74378,
   "excluded": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -26,9 +26,9 @@
  "d1 over the supported switches (#54, #63)": {
   "total": 589921,
   "verified without solved codes": 196394,
-  "solved, two data sources agree": 6344,
-  "solved, one machine (provisional)": 336764,
-  "unverified": 50419,
+  "solved, two data sources agree": 6347,
+  "solved, one machine (provisional)": 336896,
+  "unverified": 50284,
   "not yet supported": {
    "solved, one machine (provisional)": 10,
    "verified without solved codes": 0,
@@ -52,14 +52,14 @@
    "solved, one machine (provisional)": 245
   },
   "C4 -> C4": {
-   "solved, one machine (provisional)": 8653,
-   "unverified": 9348,
+   "solved, one machine (provisional)": 8696,
+   "unverified": 9305,
    "verified without solved codes": 15096
   },
   "C4 -> LOCAL_INTERCONNECT": {
-   "unverified": 13066,
-   "solved, one machine (provisional)": 88487,
-   "solved, two data sources agree": 3847,
+   "unverified": 13002,
+   "solved, one machine (provisional)": 88548,
+   "solved, two data sources agree": 3850,
    "verified without solved codes": 30910
   },
   "C4 -> R24": {
@@ -68,25 +68,25 @@
    "verified without solved codes": 4
   },
   "C4 -> R4": {
-   "solved, one machine (provisional)": 1469,
-   "unverified": 1552,
+   "solved, one machine (provisional)": 1471,
+   "unverified": 1550,
    "verified without solved codes": 2653
   },
   "LE_BUFFER -> C4": {
-   "solved, one machine (provisional)": 47218,
+   "solved, one machine (provisional)": 47254,
    "verified without solved codes": 17782,
-   "unverified": 14833,
+   "unverified": 14797,
    "solved, two data sources agree": 993
   },
   "LE_BUFFER -> LOCAL_INTERCONNECT": {
-   "solved, one machine (provisional)": 20251,
+   "solved, one machine (provisional)": 20232,
    "verified without solved codes": 13815,
-   "unverified": 3200,
+   "unverified": 3219,
    "solved, two data sources agree": 1186
   },
   "LE_BUFFER -> R4": {
-   "solved, one machine (provisional)": 15134,
-   "unverified": 4563,
+   "solved, one machine (provisional)": 15148,
+   "unverified": 4549,
    "verified without solved codes": 32052,
    "solved, two data sources agree": 178
   },
@@ -101,14 +101,14 @@
    "verified without solved codes": 42
   },
   "R4 -> C4": {
-   "unverified": 14909,
-   "solved, one machine (provisional)": 37711,
+   "unverified": 14908,
+   "solved, one machine (provisional)": 37712,
    "verified without solved codes": 39489,
    "solved, two data sources agree": 30
   },
   "R4 -> LOCAL_INTERCONNECT": {
-   "unverified": 12975,
-   "solved, one machine (provisional)": 108873,
+   "unverified": 12982,
+   "solved, one machine (provisional)": 108866,
    "verified without solved codes": 23169,
    "solved, two data sources agree": 46
   },
@@ -118,9 +118,9 @@
    "verified without solved codes": 1
   },
   "R4 -> R4": {
-   "unverified": 4563,
+   "unverified": 4562,
    "verified without solved codes": 21326,
-   "solved, one machine (provisional)": 7433,
+   "solved, one machine (provisional)": 7434,
    "solved, two data sources agree": 64
   }
  }
