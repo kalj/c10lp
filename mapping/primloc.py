@@ -25,7 +25,7 @@ def one(kind: str) -> dict:
     import fzreduce as R
     import rcfforce as F
     import xdev
-    job = xdev.Job("c10_016", f"prim:{kind}", (10, 10, 0))
+    job = xdev.Job("c10_016", kind if ":" in kind else f"prim:{kind}", (10, 10, 0))
     try:
         pr = F.Project(job, R.ROOT)
     except (SystemExit, Exception) as e:                 # noqa: BLE001
@@ -40,7 +40,7 @@ def one(kind: str) -> dict:
 
 
 def main() -> int:
-    kinds = sys.argv[1:] or ["osc", "crc", "rub", "jtag"]
+    kinds = sys.argv[1:] or ["osc", "crc", "rub", "jtag"]      # also "plllock:1".."plllock:4" (#65, Kepler)
     res = {k: one(k) for k in kinds}
     json.dump(res, open(os.path.join(OUT, "primloc.json"), "w"), indent=1)
     for k, r in res.items():

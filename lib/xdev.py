@@ -391,6 +391,21 @@ endmodule
   assign Q = r0 ^ rk;
 endmodule
 """
+    if job.design.startswith("plllock:"):
+        # plllock:K (#65, Kepler: other drivers at the die edges): a PLL at location PLL_K whose `locked` output feeds a
+        # LUT, so the back-annotated route of `locked` shows where the PLL enters the routing (mapping/primloc.py)
+        p = PRIM[fam]
+        return f"""module fuzz_top(input wire A, B, C, D, output wire Q);
+  wire [4:0] c; wire lk;
+  altpll #(.operation_mode("NORMAL"), .inclk0_input_frequency(20833), .intended_device_family("{fam}"),
+    .lpm_type("altpll"), .pll_type("AUTO"), .compensate_clock("CLK0"),
+    .clk0_multiply_by(1), .clk0_divide_by(1), .clk0_duty_cycle(50), .clk0_phase_shift("0"),
+    .port_inclk0("PORT_USED"), .port_clk0("PORT_USED"), .port_areset("PORT_UNUSED"), .port_locked("PORT_USED"))
+    pll (.inclk({{1'b0, B}}), .clk(c), .locked(lk));
+  {p}_lcell_comb #(.lut_mask(16'h6996), .sum_lutc_input("datac"), .dont_touch("on")) l
+    (.dataa(lk), .datab(A), .datac(C), .datad(D), .combout(Q));
+endmodule
+"""
     if job.design.startswith("pll:"):
         # pll:M:D: altpll from B (48 MHz input assumed), c0 = B * M / D clocks a toggle register r -> Q
         _, mm, dd, *mode = job.design.split(":")          # optional: operation_mode (default NORMAL), phase (ps), duty (%)
@@ -1036,7 +1051,7 @@ def qsf(job: Job) -> str:
             pins = dict(pins, **{sig: pin})
     if job.design.startswith("iopin:"):            # iopin:PIN:PU: input A moved to PIN, pull-up PU (0/1)
         pins = dict(pins, A=job.design.split(":")[1])
-    if job.design.startswith(("pll:", "pllc:", "pll5:", "pllcnt:")):    # input clock on a dedicated clock pin (CLK1 = PIN_E2, the Vidor's 48 MHz)
+    if job.design.startswith(("pll:", "pllc:", "pll5:", "pllcnt:", "plllock:")):    # input clock on a dedicated clock pin (CLK1 = PIN_E2, the Vidor's 48 MHz)
         pins = dict(pins, B="PIN_E2")
     if job.design.startswith("romxk:"):            # romx: with the clock B on the Vidor's 48 MHz pin (a global)
         pins = dict(pins, B="PIN_E2")
@@ -1059,9 +1074,16 @@ def qsf(job: Job) -> str:
     L += [f"set_global_assignment -name {k} {v}" for k, v in QSF_OPTIMIZATIONS_OFF]
     for sig, pin in pins.items():
         L.append(f"set_location_assignment {pin} -to {sig}")
+    if job.design.startswith("plllock:"):          # the PLL at PLL_K (#65; the instance name per Quartus's altpll atom,
+        L.append(f"set_location_assignment PLL_{job.design.split(':')[1]} -to *pll1")   # a wrong one: the fitter says so)
+        if len(job.design.split(":")) > 2:             # plllock:K:X_Y: the LUT l in LAB (X, Y) (forced probes: pllmux.py;
+            lx, ly = job.design.split(":")[2].split("_")  # "_" keeps build names unique once the colons are dropped)
+            L.append(f"set_location_assignment LCCOMB_X{lx}_Y{ly}_N0 -to l")
     if vidor:
         # Inputs float on the MKR header; pull-ups let a jumper to GND drive them.
         for sig in "ABCD":
+            if job.design.startswith("plllock:") and sig == "B":
+                continue                                 # the dedicated clock pin E2 has no weak pull-up (fitter error 169057)
             L.append(f"set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to {sig}")
     if job.pins == "vidorlo":
         # Hardware-test variant: the header pins are shared with SAMD21 GPIOs, so
