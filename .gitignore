@@ -86,6 +86,7 @@ out/*
 !out/holdout_report_worker.json
 !out/holdout_report_worker_b.json
 !out/holdout_report_worker_pooled.json
+!out/hole_r4w_unseen.json
 !out/hopfix.json
 !out/hopsolve_flow.json
 !out/i44_dup.json
@@ -168,11 +169,14 @@ out/*
 !out/measurehop_r3101_controls.json
 !out/mergesolved_conflicts.json
 !out/missdiag_worker_r3085.json
+!out/mux71_candidates6.json
+!out/mux71_passing.json
 !out/mux_outliers.json
 !out/muxcheck_gross.json
 !out/nb_combos.json
 !out/nbdrv.json
 !out/neighbour_pairs.json
+!out/neverseen_targets.json
 !out/newclass_keys.json
 !out/oc52_probe_targets.json
 !out/ocfix_sample167.json
