@@ -349,6 +349,25 @@ def key_of(u, v, anc, MA):
             cls + ("+spine" if cross else "") + ("+hole" if hole else "") + ("+sp" if sp else ""))
 
 
+_SIB = None
+
+
+def _siblings():
+    """target wire -> the model's sources into it (strict switches and the unverified list), for C10LP_SIBLING_WINDOW."""
+    global _SIB
+    if _SIB is None:
+        import collections as _c
+        _SIB = _c.defaultdict(list)
+        hs = set(json.load(open(os.path.join(OUT, "strict_switches_goald.json"))))
+        p_ = os.path.join(OUT, "coverage_unverified.json")
+        if os.path.exists(p_):
+            hs |= {h for v_ in json.load(open(p_)).values() for h in v_}
+        for h in hs:
+            a_, b_ = h.split("->")
+            _SIB[b_].append(a_)
+    return _SIB
+
+
 def model_window(k, v):
     """The window (frames, rows relative to v's anchor) around where the switch model puts this switch's mux: the
     model locates every mux, even where its bit codes aren't trusted.  None: the model has no cells for it."""
@@ -359,6 +378,17 @@ def model_window(k, v):
         cells = _IX["m"].bits(u, v)
     except Exception:                                    # noqa: BLE001
         cells = None
+    if not cells and os.environ.get("C10LP_SIBLING_WINDOW") == "1":
+        # #71 (analysis): a switch the model lacks (about half of the hops Quartus uses) has no cells of its own, but its
+        # mux is located by the target v: take the cells of a model switch into the same v.  Off by default: the
+        # solver's acceptance (hold-out, gate) applies as usual; certifying such switches is a separate decision
+        for u2 in _siblings().get(v, ()):
+            try:
+                cells = _IX["m"].bits(u2, v)
+            except Exception:                            # noqa: BLE001
+                cells = None
+            if cells:
+                break
     if not cells:
         return None
     fa, la = vanchor(pv[1], pv[2], _IX["anc"])
