@@ -238,7 +238,8 @@ class Planner:
         S = self.SG.S
         # the source must be an LE buffer of a usable slot (not 26 / 30, refused below): searching for any LE buffer
         # found one of those first and gave up on 90 of 400 D1 tail targets (#63)
-        back = self._side(u, self.rg, lambda n: n.startswith("LE_BUFFER") and (lambda i: i - i % 2 not in (26, 30))(
+        bad_slots = () if os.environ.get("C10LP_FUZZ_ALLSLOTS") == "1" else (26, 30)
+        back = self._side(u, self.rg, lambda n: n.startswith("LE_BUFFER") and (lambda i: i - i % 2 not in bad_slots)(
             int(n.rsplit("_I", 1)[1])), used, rnd)
         if not back:
             return None
@@ -255,7 +256,9 @@ class Planner:
             return None
         pb, pl = S.parse(path[0]), S.parse(path[-1])
         src_le = (pb[1], pb[2], pb[3] - pb[3] % 2)
-        if src_le in used_le or src_le[2] in (26, 30):
+        # slots 26 / 30 as sources: excluded since the fuzzer's first version (28da53f, no reason recorded);
+        # C10LP_FUZZ_ALLSLOTS=1 (2026-12-20) tests them: 2,792 never-seen certified switches start there
+        if src_le in used_le or src_le[2] in bad_slots:
             return None
         # the destination LE in the line's LAB, on an input the line feeds at that slot's parity
         opts = []
