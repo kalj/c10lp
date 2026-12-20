@@ -262,6 +262,7 @@ out/*
 !out/strictval_goald_benny_big1.json
 !out/strictval_goald_benny_big215.json
 !out/strictval_goald_benny_big227.json
+!out/strictval_goald_benny_big231.json
 !out/strictval_goald_benny_big32.json
 !out/strictval_goald_benny_big33.json
 !out/strictval_goald_benny_fill1.json
@@ -318,6 +319,7 @@ out/*
 !out/strictval_goald_benny_wd17.json
 !out/strictval_goald_benny_wd22.json
 !out/strictval_goald_benny_wd23.json
+!out/strictval_goald_benny_wd231.json
 !out/strictval_goald_benny_wd24.json
 !out/strictval_goald_benny_wd25.json
 !out/strictval_goald_benny_wd26.json
@@ -462,6 +464,7 @@ out/*
 !out/tiersample_under2le.json
 !out/tiersample_under52.json
 !out/undriven_nodriver.json
+!out/unresolved_targets.json
 !out/validated_switches.json
 !out/validation_manifest.json
 !out/verified_hops.json
