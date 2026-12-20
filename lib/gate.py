@@ -110,9 +110,16 @@ def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=(), hea
     # Without one, a candidate whose configuration differs from the template is refused: fail-closed.
     changed = any(a != c for i_, (a, c) in enumerate(zip(template, cand)) if i_ >= g.preamble and i_ not in crc_bytes)
     if header_ref is not None:
-        if lutpatch.header_sum(cand) != lutpatch.header_sum(header_ref):
-            errs.append(f"header sum 0x{lutpatch.header_sum(cand):08X} differs from the reference build's "
-                        f"0x{lutpatch.header_sum(header_ref):08X} (#70)")
+        # the reference is Quartus's cross-check build: it lacks our RCF-mode bit, whose weight in the sum is known
+        # (ycheck.RCF_MODE_WEIGHT, +32 in 31 / 31 pairs); exactly that one adjustment, as in ycheck.whole_file
+        import ycheck
+        f_, by_, b_ = ycheck.RCF_MODE_BIT
+        o_ = g.preamble + f_ * g.frame + by_
+        want = (lutpatch.header_sum(header_ref)
+                + ycheck.RCF_MODE_WEIGHT * ((cand[o_] >> b_ & 1) - (header_ref[o_] >> b_ & 1))) % (1 << 32)
+        if lutpatch.header_sum(cand) != want:
+            errs.append(f"header sum 0x{lutpatch.header_sum(cand):08X} is not the reference build's adjusted for the RCF-mode "
+                        f"bit (0x{want:08X}) (#70)")
     elif changed or lutpatch.header_sum(cand) != lutpatch.header_sum(template):
         errs.append("header sum can't be validated without a reference build (header_ref) whose header must match (#70)")
     hc = rbfgeom.crc16(cand[33:lutpatch.HDR_CRC], 0xFFFF).to_bytes(2, "little")

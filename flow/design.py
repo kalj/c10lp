@@ -251,7 +251,12 @@ def main() -> int:
     tpl, _x = ycheck.fresh_template(top)
     ref = F.Project(tpatch.job(tpl, [mm for _, mm in xdev.tpl_luts(tpl)]), E.ROOT).base_rbf
     ours = open(rbf, "rb").read()
-    errs = gate.check(ref, ours, [], extra_cells=sorted(E.core_diff(ref, ours)))
+    # #70: the header sum is validated against this design's own cross-check build (step 4 above, same run)
+    try:
+        href = gate.xcheck_ref(ours)
+        errs = gate.check(ref, ours, [], extra_cells=sorted(E.core_diff(ref, ours)), header_ref=href)
+    except SystemExit as e_:
+        errs = [str(e_)]
     bp = os.path.join(OUT, "ypnr_blink_quartusbit.rbf")
     if os.path.exists(bp):
         board = open(bp, "rb").read()

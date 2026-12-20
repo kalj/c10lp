@@ -18,6 +18,13 @@ import lutpatch as L  # noqa: E402
 import rbfgeom       # noqa: E402
 
 
+def cells_of(a: bytes, b: bytes):
+    g = rbfgeom.infer(a)
+    crc = {g.preamble + f * g.frame + g.frame - k for f in g.crc_frames for k in (1, 2)}
+    return [divmod(off - g.preamble, g.frame) + (bit,) for off in range(g.preamble, len(a))
+            if off not in crc and a[off] != b[off] for bit in range(8) if (a[off] ^ b[off]) >> bit & 1]
+
+
 def main() -> int:
     zs = sorted(glob.glob(os.path.join(HERE, "out", "builds", "c10_016__lut0000_X*Y*N*__vidor.rbf")))
     pair = None
@@ -39,9 +46,21 @@ def main() -> int:
     L.set_header_sum(bad, L.header_sum(mb) ^ 1)          # one header-sum bit flipped, CRC recomputed
     ok2 = any("header sum" in e for e in gate.check(zb, bytes(bad), [], extra_cells=cells, header_ref=mb))
     ok3 = any("header sum" in e for e in gate.check(zb, mb, [], extra_cells=cells))
-    ok = ok1 and ok2 and ok3
+    # 4. a real (our file, its cross-check build) pair: the cross-check lacks our RCF-mode bit, whose weight the gate must
+    # allow for exactly (#70: the first fix didn't, and refused every file of the flow; caught by the examples tripwire)
+    ok4 = True
+    yp, qp = os.path.join(HERE, "out", "ypnr_pins.rbf"), os.path.join(HERE, "out", "quartus_yblink_forced.rbf")
+    if os.path.exists(yp) and os.path.exists(qp):
+        import ycheck
+        ours, q = open(yp, "rb").read(), open(qp, "rb").read()
+        if not ycheck.whole_file(ours, q):              # only if q is this file's cross-check (same run)
+            ok4 = not any("header" in e for e in gate.check(q, ours, [], extra_cells=[c for c in cells_of(q, ours)], header_ref=q))
+            wrong = bytearray(ours)
+            L.set_header_sum(wrong, (L.header_sum(ours) + 1) % (1 << 32))
+            ok4 &= any("header sum" in e for e in gate.check(q, bytes(wrong), [], extra_cells=cells_of(q, ours), header_ref=q))
+    ok = ok1 and ok2 and ok3 and ok4
     print(f"{os.path.basename(pair[1])[:40]} vs its mask-0000 template: real header accepted with the reference {ok1}; "
-          f"flipped header bit refused {ok2}; no reference refused {ok3} -> {'PASS' if ok else 'FAIL'}")
+          f"flipped header bit refused {ok2}; no reference refused {ok3}; real cross-check pair (RCF-mode bit) {ok4} -> {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
 
