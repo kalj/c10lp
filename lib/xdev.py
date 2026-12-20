@@ -1076,8 +1076,10 @@ def qsf(job: Job) -> str:
         L.append(f"set_location_assignment {pin} -to {sig}")
     if job.design.startswith("plllock:"):          # the PLL at PLL_K (#65; the instance name per Quartus's altpll atom,
         L.append(f"set_location_assignment PLL_{job.design.split(':')[1]} -to *pll1")   # a wrong one: the fitter says so)
-        if len(job.design.split(":")) > 2:             # plllock:K:X_Y: the LUT l in LAB (X, Y) (forced probes: pllmux.py;
-            lx, ly = job.design.split(":")[2].split("_")  # "_" keeps build names unique once the colons are dropped)
+        if len(job.design.split(":")) > 2:             # plllock:K:X_Y[_S]: the LUT l in LAB (X, Y) (forced probes: pllmux.py;
+            lx, ly = job.design.split(":")[2].split("_")[:2]   # "_" keeps build names unique once the colons are dropped;
+            # S, a probe number, only makes the build's name unique: two probes with the same PLL and LAB shared one work
+            # directory at once (Kepler on #65: 818 failed runs)
             L.append(f"set_location_assignment LCCOMB_X{lx}_Y{ly}_N0 -to l")
     if vidor:
         # Inputs float on the MKR header; pull-ups let a jumper to GND drive them.
