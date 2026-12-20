@@ -2,20 +2,20 @@
  "total": 621747,
  "verified without solved codes": 196394,
  "solved, two data sources agree": 6347,
- "solved, one machine (provisional)": 336906,
- "unverified": 82100,
+ "solved, one machine (provisional)": 336922,
+ "unverified": 82084,
  "unverified, why": {
-  "never solved (too few specimens / positions)": 52713,
+  "never solved (too few specimens / positions)": 52712,
   "solved, not accepted": 15186,
   "no class key": 6021,
-  "accepted, but certify refuses it": 8180
+  "accepted, but certify refuses it": 8165
  },
  "d1 without excluded switches (#54)": {
   "total": 614025,
   "verified without solved codes": 196394,
   "solved, two data sources agree": 6347,
-  "solved, one machine (provisional)": 336906,
-  "unverified": 74378,
+  "solved, one machine (provisional)": 336922,
+  "unverified": 74362,
   "excluded": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -27,8 +27,8 @@
   "total": 589921,
   "verified without solved codes": 196394,
   "solved, two data sources agree": 6347,
-  "solved, one machine (provisional)": 336896,
-  "unverified": 50284,
+  "solved, one machine (provisional)": 336912,
+  "unverified": 50268,
   "not yet supported": {
    "solved, one machine (provisional)": 10,
    "verified without solved codes": 0,
@@ -53,13 +53,13 @@
    "solved, one machine (provisional)": 245
   },
   "C4 -> C4": {
-   "solved, one machine (provisional)": 8696,
-   "unverified": 9305,
+   "solved, one machine (provisional)": 8698,
+   "unverified": 9303,
    "verified without solved codes": 15096
   },
   "C4 -> LOCAL_INTERCONNECT": {
-   "unverified": 13002,
-   "solved, one machine (provisional)": 88548,
+   "unverified": 12989,
+   "solved, one machine (provisional)": 88561,
    "solved, two data sources agree": 3850,
    "verified without solved codes": 30910
   },
@@ -97,8 +97,8 @@
    "verified without solved codes": 8
   },
   "R24 -> R4": {
-   "unverified": 709,
-   "solved, one machine (provisional)": 344,
+   "unverified": 708,
+   "solved, one machine (provisional)": 345,
    "verified without solved codes": 42
   },
   "R4 -> C4": {
