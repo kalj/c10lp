@@ -227,6 +227,31 @@ class Strict:
     drivers: the source LAB's; corners: their driver LAB's), whose measured cells are exactly the assembler's.
     Used by strict() for a routed design and by the strict chip database (nextpnr/c10lp_arch_gen.py, C10LP_STRICT)."""
 
+    _OBSERVED = None
+
+    def _irregular(self, status: str, u: str, v: str) -> str:
+        """#72 (Karl, 2026-12-20: P1): goal C's rule tier and the class-measurement tier carry interior codes; where the
+        wire set differs (an end in the LAB grid hole's surroundings X1-X10 Y13-Y21, or in the bottom row Y0) they
+        certified 73 switches Quartus refuses.  There, goal D accepts them only for a hop Quartus is seen to use (any
+        committed existence file: routed, or honoured in a forced route): Kepler's 'existence per input' on #71."""
+        if os.environ.get("C10LP_GOALD") != "1":
+            return status
+        ends = [re.search(r"_X(\d+)_Y(\d+)_", w + "_") for w in (u, v)]
+        xy = [(int(m_[1]), int(m_[2])) for m_ in ends if m_]
+        if not any((1 <= x <= 10 and 13 <= y <= 21) or y == 0 for x, y in xy):
+            return status
+        if Strict._OBSERVED is None:
+            import glob
+            import gzip
+            import json
+            obs = set()
+            for f in glob.glob(os.path.join(HERE, "docs", "goal_d", "existence*.json*")):
+                obs |= set(json.load(gzip.open(f) if f.endswith(".gz") else open(f)).get("exists", []))
+            Strict._OBSERVED = obs
+        if f"{u}->{v}" in Strict._OBSERVED:
+            return status
+        return "not: interior code at an irregular position, never seen used there (#72)"
+
     def __init__(self, m: S.Model):
         import json
         sys.path.insert(0, os.path.join(HERE, "mapping"))
@@ -403,7 +428,7 @@ class Strict:
             # solved code of the "+sp" class (learnt at these columns only) still applies (2026-12-13)
             sp_col = True
         elif t0 in RULES:
-            return "rule"
+            return self._irregular("rule", u, v)
         if not cells:
             return "not priced"
         if f"{u}->{v}" in self.iop:                       # a long-wire hop, measured here by correlation
@@ -427,7 +452,7 @@ class Strict:
             return "not: class key held by the chip-wide association check (assoc_hold.json, #60)"
         if key and key in table and lab in self.anc:
             ok = self.rel(cells, lab) == sorted(table[key]["code"])
-            return "measured for its class" if ok else "not: cells differ from the class measurement"
+            return self._irregular("measured for its class", u, v) if ok else "not: cells differ from the class measurement"
         if key and table is self.ccls and lab in self.anc:
             import cornanalyse as CA
             base, cl = key.rsplit("|", 1)
