@@ -1,0 +1,230 @@
+{
+ "_what": "Switches that certify (goal D, master 3364759) accepts although Quartus refused the hop in forced builds and no committed existence file shows it existing. Method: every hop in docs/goal_d/existence* 'refused' and in no 'exists' (23,722) passed to certify.Strict(S.Model()).status with C10LP_GOALD=1; kept when the status does not start with 'not'. Kepler, 2026-12-20.",
+ "switches": [
+  {
+   "switch": "LE_BUFFER_X23_Y4_N0_I25->C4_X23_Y0_N0_I21",
+   "refusals": 167,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X23_Y4_N0_I29->C4_X23_Y0_N0_I22",
+   "refusals": 162,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X7_Y4_N0_I29->C4_X7_Y0_N0_I22",
+   "refusals": 122,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X8_Y4_N0_I21->C4_X8_Y0_N0_I20",
+   "refusals": 95,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X3_Y4_N0_I28->C4_X2_Y0_N0_I22",
+   "refusals": 82,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X27_Y4_N0_I9->C4_X26_Y0_N0_I15",
+   "refusals": 69,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X7_Y4_N0_I2->C4_X7_Y0_N0_I12",
+   "refusals": 66,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X23_Y4_N0_I2->C4_X23_Y0_N0_I12",
+   "refusals": 65,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X23_Y4_N0_I21->C4_X23_Y0_N0_I20",
+   "refusals": 64,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X23_Y4_N0_I23->C4_X23_Y0_N0_I20",
+   "refusals": 52,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X7_Y4_N0_I21->C4_X7_Y0_N0_I20",
+   "refusals": 49,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X7_Y4_N0_I23->C4_X7_Y0_N0_I20",
+   "refusals": 47,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X16_Y4_N0_I3->C4_X15_Y0_N0_I13",
+   "refusals": 41,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X11_Y4_N0_I2->C4_X11_Y0_N0_I12",
+   "refusals": 40,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X23_Y4_N0_I6->C4_X23_Y0_N0_I14",
+   "refusals": 40,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X27_Y4_N0_I2->C4_X27_Y0_N0_I12",
+   "refusals": 36,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X15_Y4_N0_I29->C4_X15_Y0_N0_I22",
+   "refusals": 34,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X11_Y4_N0_I28->C4_X10_Y0_N0_I22",
+   "refusals": 33,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X6_Y4_N0_I28->C4_X5_Y0_N0_I22",
+   "refusals": 32,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X7_Y4_N0_I6->C4_X7_Y0_N0_I14",
+   "refusals": 32,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X11_Y4_N0_I29->C4_X11_Y0_N0_I22",
+   "refusals": 31,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X10_Y4_N0_I28->C4_X9_Y0_N0_I22",
+   "refusals": 29,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X30_Y4_N0_I28->C4_X29_Y0_N0_I22",
+   "refusals": 29,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X27_Y4_N0_I29->C4_X27_Y0_N0_I22",
+   "refusals": 26,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X27_Y4_N0_I28->C4_X26_Y0_N0_I22",
+   "refusals": 22,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X15_Y4_N0_I25->C4_X15_Y0_N0_I21",
+   "refusals": 21,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X28_Y4_N0_I3->C4_X27_Y0_N0_I13",
+   "refusals": 20,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X11_Y4_N0_I21->C4_X11_Y0_N0_I20",
+   "refusals": 18,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X11_Y4_N0_I23->C4_X11_Y0_N0_I20",
+   "refusals": 18,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X30_Y4_N0_I9->C4_X29_Y0_N0_I15",
+   "refusals": 16,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X8_Y4_N0_I6->C4_X8_Y0_N0_I13",
+   "refusals": 16,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X22_Y4_N0_I9->C4_X21_Y0_N0_I15",
+   "refusals": 14,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X27_Y4_N0_I23->C4_X27_Y0_N0_I20",
+   "refusals": 14,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X27_Y4_N0_I21->C4_X27_Y0_N0_I20",
+   "refusals": 12,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X6_Y4_N0_I9->C4_X5_Y0_N0_I15",
+   "refusals": 12,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X38_Y4_N0_I3->C4_X37_Y0_N0_I13",
+   "refusals": 5,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X22_Y4_N0_I3->C4_X21_Y0_N0_I13",
+   "refusals": 4,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X37_Y4_N0_I6->C4_X37_Y0_N0_I13",
+   "refusals": 4,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X15_Y4_N0_I21->C4_X15_Y0_N0_I20",
+   "refusals": 2,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X15_Y4_N0_I23->C4_X15_Y0_N0_I20",
+   "refusals": 2,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X21_Y4_N0_I6->C4_X21_Y0_N0_I13",
+   "refusals": 2,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X3_Y4_N0_I2->C4_X3_Y0_N0_I12",
+   "refusals": 2,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X6_Y4_N0_I3->C4_X5_Y0_N0_I13",
+   "refusals": 2,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X4_Y4_N0_I21->C4_X4_Y0_N0_I20",
+   "refusals": 1,
+   "certify status": "measured for its class"
+  },
+  {
+   "switch": "LE_BUFFER_X5_Y4_N0_I6->C4_X5_Y0_N0_I13",
+   "refusals": 1,
+   "certify status": "measured for its class"
+  }
+ ]
+}
