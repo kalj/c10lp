@@ -811,6 +811,7 @@
 0
 ]
 ],
+"LE_BUFFER_X10_Y4_N0_I28->C4_X9_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 29 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X11_Y10_N0_I17->C4_X11_Y11_N0_I7": [
 [
 420,
@@ -836,6 +837,11 @@
 ]
 ],
 "LE_BUFFER_X11_Y4_N0_I18->C4_X10_Y0_N0_I19": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X11_Y4_N0_I2->C4_X11_Y0_N0_I12": "#72 (Kepler, 2026-12-20): refused by Quartus in 40 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X11_Y4_N0_I21->C4_X11_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 18 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X11_Y4_N0_I23->C4_X11_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 18 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X11_Y4_N0_I28->C4_X10_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 33 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X11_Y4_N0_I29->C4_X11_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 31 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X11_Y4_N0_I9->C4_X10_Y0_N0_I15": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X12_Y10_N0_I30->C4_X11_Y6_N0_I22": [
 [
@@ -932,6 +938,10 @@
 865
 ]
 ],
+"LE_BUFFER_X15_Y4_N0_I21->C4_X15_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 2 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X15_Y4_N0_I23->C4_X15_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 2 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X15_Y4_N0_I25->C4_X15_Y0_N0_I21": "#72 (Kepler, 2026-12-20): refused by Quartus in 21 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X15_Y4_N0_I29->C4_X15_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 34 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X16_Y15_N0_I5->C4_X15_Y16_N0_I1": [
 [
 825,
@@ -968,6 +978,7 @@
 1
 ]
 ],
+"LE_BUFFER_X16_Y4_N0_I3->C4_X15_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 41 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X17_Y14_N0_I31->R4_X14_Y14_N0_I31": [
 [
 788,
@@ -1248,6 +1259,7 @@
 110
 ]
 ],
+"LE_BUFFER_X21_Y4_N0_I6->C4_X21_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 2 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X21_Y4_N0_I6->R4_X18_Y4_N0_I18": [
 [
 1057,
@@ -1291,7 +1303,14 @@
 0
 ]
 ],
+"LE_BUFFER_X22_Y4_N0_I3->C4_X21_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 4 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X22_Y4_N0_I6->C4_X22_Y0_N0_I14": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X22_Y4_N0_I9->C4_X21_Y0_N0_I15": "#72 (Kepler, 2026-12-20): refused by Quartus in 14 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X23_Y4_N0_I2->C4_X23_Y0_N0_I12": "#72 (Kepler, 2026-12-20): refused by Quartus in 65 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X23_Y4_N0_I21->C4_X23_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 64 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X23_Y4_N0_I23->C4_X23_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 52 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X23_Y4_N0_I25->C4_X23_Y0_N0_I21": "#72 (Kepler, 2026-12-20): refused by Quartus in 167 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X23_Y4_N0_I29->C4_X23_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 162 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X23_Y4_N0_I30->R4_X19_Y4_N0_I28": [
 [
 946,
@@ -1308,6 +1327,7 @@
 2
 ]
 ],
+"LE_BUFFER_X23_Y4_N0_I6->C4_X23_Y0_N0_I14": "#72 (Kepler, 2026-12-20): refused by Quartus in 40 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X24_Y11_N0_I31->R4_X21_Y10_N0_I20": [
 [
 1052,
@@ -1467,6 +1487,11 @@
 0
 ]
 ],
+"LE_BUFFER_X27_Y4_N0_I2->C4_X27_Y0_N0_I12": "#72 (Kepler, 2026-12-20): refused by Quartus in 36 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X27_Y4_N0_I21->C4_X27_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 12 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X27_Y4_N0_I23->C4_X27_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 14 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X27_Y4_N0_I28->C4_X26_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 22 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X27_Y4_N0_I29->C4_X27_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 26 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X27_Y4_N0_I30->R4_X23_Y4_N0_I28": [
 [
 1515,
@@ -1476,6 +1501,8 @@
 0
 ]
 ],
+"LE_BUFFER_X27_Y4_N0_I9->C4_X26_Y0_N0_I15": "#72 (Kepler, 2026-12-20): refused by Quartus in 69 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X28_Y4_N0_I3->C4_X27_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 20 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X28_Y4_N0_I31->C4_X28_Y0_N0_I23": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X28_Y5_N0_I31->R4_X25_Y4_N0_I20": [
 [
@@ -1571,7 +1598,9 @@
 0
 ]
 ],
+"LE_BUFFER_X30_Y4_N0_I28->C4_X29_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 29 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X30_Y4_N0_I6->C4_X30_Y0_N0_I14": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X30_Y4_N0_I9->C4_X29_Y0_N0_I15": "#72 (Kepler, 2026-12-20): refused by Quartus in 16 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X32_Y16_N0_I31->R4_X29_Y15_N0_I17": [
 [
 1155,
@@ -1774,6 +1803,7 @@
 "LE_BUFFER_X36_Y4_N0_I31->C4_X36_Y0_N0_I23": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X37_Y4_N0_I25->C4_X37_Y0_N0_I21": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X37_Y4_N0_I30->C4_X36_Y0_N0_I23": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X37_Y4_N0_I6->C4_X37_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 4 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X37_Y8_N0_I31->R4_X34_Y8_N0_I31": [
 [
 1697,
@@ -1783,6 +1813,7 @@
 0
 ]
 ],
+"LE_BUFFER_X38_Y4_N0_I3->C4_X37_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 5 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X38_Y4_N0_I6->C4_X38_Y0_N0_I14": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X38_Y7_N0_I31->R4_X35_Y6_N0_I20": [
 [
@@ -1937,6 +1968,8 @@
 ]
 ],
 "LE_BUFFER_X3_Y4_N0_I18->C4_X2_Y0_N0_I19": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X3_Y4_N0_I2->C4_X3_Y0_N0_I12": "#72 (Kepler, 2026-12-20): refused by Quartus in 2 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X3_Y4_N0_I28->C4_X2_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 82 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X3_Y4_N0_I9->C4_X2_Y0_N0_I15": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X4_Y12_N0_I30->C4_X3_Y8_N0_I22": [
 [
@@ -1954,12 +1987,22 @@
 1
 ]
 ],
+"LE_BUFFER_X4_Y4_N0_I21->C4_X4_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 1 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X4_Y4_N0_I3->C4_X3_Y0_N0_I13": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X4_Y4_N0_I31->C4_X4_Y0_N0_I23": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X5_Y4_N0_I25->C4_X5_Y0_N0_I21": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X5_Y4_N0_I30->C4_X4_Y0_N0_I23": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X5_Y4_N0_I6->C4_X5_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 1 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X6_Y4_N0_I28->C4_X5_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 32 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X6_Y4_N0_I3->C4_X5_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 2 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X6_Y4_N0_I6->C4_X6_Y0_N0_I14": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X6_Y4_N0_I9->C4_X5_Y0_N0_I15": "#72 (Kepler, 2026-12-20): refused by Quartus in 12 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X7_Y4_N0_I2->C4_X7_Y0_N0_I12": "#72 (Kepler, 2026-12-20): refused by Quartus in 66 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X7_Y4_N0_I21->C4_X7_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 49 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X7_Y4_N0_I23->C4_X7_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 47 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X7_Y4_N0_I25->C4_X7_Y0_N0_I21": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X7_Y4_N0_I29->C4_X7_Y0_N0_I22": "#72 (Kepler, 2026-12-20): refused by Quartus in 122 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X7_Y4_N0_I6->C4_X7_Y0_N0_I14": "#72 (Kepler, 2026-12-20): refused by Quartus in 32 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X8_Y13_N0_I31->R4_X5_Y12_N0_I20": [
 [
 283,
@@ -2005,7 +2048,9 @@
 1
 ]
 ],
+"LE_BUFFER_X8_Y4_N0_I21->C4_X8_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 95 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X8_Y4_N0_I3->C4_X7_Y0_N0_I13": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
+"LE_BUFFER_X8_Y4_N0_I6->C4_X8_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 16 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "R24_X0_Y10_N0_I20->C16_X6_Y0_N0_I0": [
 [
 850,
