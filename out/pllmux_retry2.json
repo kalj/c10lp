@@ -1,0 +1,972 @@
+{
+"PLL_1->R4_X0_Y1_N0_I23": {
+"pll": 1,
+"wire": "R4_X0_Y1_N0_I23",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_1->R4_X0_Y1_N0_I24": {
+"pll": 1,
+"wire": "R4_X0_Y1_N0_I24",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_1->R4_X0_Y1_N0_I30": {
+"pll": 1,
+"wire": "R4_X0_Y1_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_1->R4_X0_Y1_N0_I7": {
+"pll": 1,
+"wire": "R4_X0_Y1_N0_I7",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_1->R4_X0_Y4_N0_I4": {
+"pll": 1,
+"wire": "R4_X0_Y4_N0_I4",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_1->R4_X0_Y6_N0_I25": {
+"pll": 1,
+"wire": "R4_X0_Y6_N0_I25",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_1->R4_X0_Y6_N0_I8": {
+"pll": 1,
+"wire": "R4_X0_Y6_N0_I8",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_1->R4_X0_Y6_N0_I9": {
+"pll": 1,
+"wire": "R4_X0_Y6_N0_I9",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_1->C16_X8_Y9_N0_I0": {
+"pll": 1,
+"wire": "C16_X8_Y9_N0_I0",
+"control": true,
+"error": "no continuation from the wire in the switch model"
+},
+"PLL_1->C16_X10_Y8_N0_I1": {
+"pll": 1,
+"wire": "C16_X10_Y8_N0_I1",
+"control": true,
+"error": "no continuation from the wire in the switch model"
+},
+"PLL_2->C4_X36_Y26_N0_I20": {
+"pll": 2,
+"wire": "C4_X36_Y26_N0_I20",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X37_Y27_N0_I18": {
+"pll": 2,
+"wire": "C4_X37_Y27_N0_I18",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X37_Y27_N0_I20": {
+"pll": 2,
+"wire": "C4_X37_Y27_N0_I20",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X39_Y26_N0_I22": {
+"pll": 2,
+"wire": "C4_X39_Y26_N0_I22",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X40_Y26_N0_I16": {
+"pll": 2,
+"wire": "C4_X40_Y26_N0_I16",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X40_Y26_N0_I22": {
+"pll": 2,
+"wire": "C4_X40_Y26_N0_I22",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X40_Y27_N0_I17": {
+"pll": 2,
+"wire": "C4_X40_Y27_N0_I17",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X40_Y27_N0_I22": {
+"pll": 2,
+"wire": "C4_X40_Y27_N0_I22",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X40_Y28_N0_I17": {
+"pll": 2,
+"wire": "C4_X40_Y28_N0_I17",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y25_N0_I27": {
+"pll": 2,
+"wire": "R4_X38_Y25_N0_I27",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y25_N0_I30": {
+"pll": 2,
+"wire": "R4_X38_Y25_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y25_N0_I31": {
+"pll": 2,
+"wire": "R4_X38_Y25_N0_I31",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y25_N0_I32": {
+"pll": 2,
+"wire": "R4_X38_Y25_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y25_N0_I33": {
+"pll": 2,
+"wire": "R4_X38_Y25_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y26_N0_I23": {
+"pll": 2,
+"wire": "R4_X38_Y26_N0_I23",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y26_N0_I28": {
+"pll": 2,
+"wire": "R4_X38_Y26_N0_I28",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y26_N0_I31": {
+"pll": 2,
+"wire": "R4_X38_Y26_N0_I31",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y26_N0_I32": {
+"pll": 2,
+"wire": "R4_X38_Y26_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y26_N0_I33": {
+"pll": 2,
+"wire": "R4_X38_Y26_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y28_N0_I21": {
+"pll": 2,
+"wire": "R4_X38_Y28_N0_I21",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y28_N0_I23": {
+"pll": 2,
+"wire": "R4_X38_Y28_N0_I23",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y28_N0_I27": {
+"pll": 2,
+"wire": "R4_X38_Y28_N0_I27",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y28_N0_I30": {
+"pll": 2,
+"wire": "R4_X38_Y28_N0_I30",
+"control": false,
+"error": "[Errno 2] No such file or directory: '/home/kalle/.claude/jobs/0dca02a8/tmp/fzreduce/work/c10_016__plllock238_24_X10Y10N0__vidor/base.rbf'"
+},
+"PLL_2->R4_X38_Y28_N0_I31": {
+"pll": 2,
+"wire": "R4_X38_Y28_N0_I31",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y28_N0_I32": {
+"pll": 2,
+"wire": "R4_X38_Y28_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X38_Y28_N0_I33": {
+"pll": 2,
+"wire": "R4_X38_Y28_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X39_Y24_N0_I28": {
+"pll": 2,
+"wire": "R4_X39_Y24_N0_I28",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X39_Y24_N0_I32": {
+"pll": 2,
+"wire": "R4_X39_Y24_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X39_Y25_N0_I29": {
+"pll": 2,
+"wire": "R4_X39_Y25_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X39_Y25_N0_I30": {
+"pll": 2,
+"wire": "R4_X39_Y25_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X39_Y25_N0_I31": {
+"pll": 2,
+"wire": "R4_X39_Y25_N0_I31",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X39_Y26_N0_I32": {
+"pll": 2,
+"wire": "R4_X39_Y26_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X39_Y28_N0_I31": {
+"pll": 2,
+"wire": "R4_X39_Y28_N0_I31",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X39_Y28_N0_I32": {
+"pll": 2,
+"wire": "R4_X39_Y28_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X40_Y25_N0_I23": {
+"pll": 2,
+"wire": "R4_X40_Y25_N0_I23",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X40_Y25_N0_I24": {
+"pll": 2,
+"wire": "R4_X40_Y25_N0_I24",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X40_Y25_N0_I29": {
+"pll": 2,
+"wire": "R4_X40_Y25_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X40_Y25_N0_I30": {
+"pll": 2,
+"wire": "R4_X40_Y25_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X40_Y26_N0_I29": {
+"pll": 2,
+"wire": "R4_X40_Y26_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X40_Y27_N0_I23": {
+"pll": 2,
+"wire": "R4_X40_Y27_N0_I23",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X40_Y27_N0_I30": {
+"pll": 2,
+"wire": "R4_X40_Y27_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X40_Y28_N0_I30": {
+"pll": 2,
+"wire": "R4_X40_Y28_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X41_Y24_N0_I33": {
+"pll": 2,
+"wire": "R4_X41_Y24_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X41_Y26_N0_I29": {
+"pll": 2,
+"wire": "R4_X41_Y26_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X41_Y27_N0_I27": {
+"pll": 2,
+"wire": "R4_X41_Y27_N0_I27",
+"control": false,
+"wire hop": 1,
+"error": "back-annotation failed (exit 2): err_thread_wrapper(void* (*)(void*), void*) + 0x27 (ccl_err)\n     0x5b0f: thr_thread_wrapper + 0x15 (ccl_thr)\n    0x40ea1: msg_exe_main(int, char const**, int (*)(int,"
+},
+"PLL_2->R4_X41_Y27_N0_I29": {
+"pll": 2,
+"wire": "R4_X41_Y27_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X41_Y27_N0_I30": {
+"pll": 2,
+"wire": "R4_X41_Y27_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rerouted",
+"pll hop taken": false
+},
+"PLL_2->R4_X41_Y27_N0_I31": {
+"pll": 2,
+"wire": "R4_X41_Y27_N0_I31",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rerouted",
+"pll hop taken": false
+},
+"PLL_2->C4_X28_Y17_N0_I20": {
+"pll": 2,
+"wire": "C4_X28_Y17_N0_I20",
+"control": true,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X28_Y17_N0_I22": {
+"pll": 2,
+"wire": "C4_X28_Y17_N0_I22",
+"control": true,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->C4_X3_Y26_N0_I14": {
+"pll": 3,
+"wire": "C4_X3_Y26_N0_I14",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->C4_X3_Y26_N0_I22": {
+"pll": 3,
+"wire": "C4_X3_Y26_N0_I22",
+"control": false,
+"error": "[Errno 2] No such file or directory: '/home/kalle/.claude/jobs/0dca02a8/tmp/fzreduce/work/c10_016__plllock34_27_X10Y10N0__vidor/base.rbf'"
+},
+"PLL_3->C4_X3_Y28_N0_I23": {
+"pll": 3,
+"wire": "C4_X3_Y28_N0_I23",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->C4_X4_Y28_N0_I17": {
+"pll": 3,
+"wire": "C4_X4_Y28_N0_I17",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->C4_X5_Y27_N0_I14": {
+"pll": 3,
+"wire": "C4_X5_Y27_N0_I14",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rerouted",
+"pll hop taken": false
+},
+"PLL_3->C4_X5_Y27_N0_I18": {
+"pll": 3,
+"wire": "C4_X5_Y27_N0_I18",
+"control": false,
+"error": "[Errno 2] No such file or directory: '/home/kalle/.claude/jobs/0dca02a8/tmp/fzreduce/work/c10_016__plllock32_28_X10Y10N0__vidor/base.rbf'"
+},
+"PLL_3->R4_X0_Y23_N0_I7": {
+"pll": 3,
+"wire": "R4_X0_Y23_N0_I7",
+"control": false,
+"wire hop": 1,
+"error": "back-annotation failed (exit 3):  --back_annotate option\nError: Quartus Prime Compiler Database Interface was unsuccessful. 1 error, 1 warning\n    Error: Peak virtual memory: 605 megabytes\n    Error: "
+},
+"PLL_3->R4_X0_Y23_N0_I8": {
+"pll": 3,
+"wire": "R4_X0_Y23_N0_I8",
+"control": false,
+"wire hop": 1,
+"error": "back-annotation failed (exit 3):  --back_annotate option\nError: Quartus Prime Compiler Database Interface was unsuccessful. 1 error, 1 warning\n    Error: Peak virtual memory: 605 megabytes\n    Error: "
+},
+"PLL_3->R4_X0_Y23_N0_I9": {
+"pll": 3,
+"wire": "R4_X0_Y23_N0_I9",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rerouted",
+"pll hop taken": false
+},
+"PLL_3->R4_X0_Y25_N0_I7": {
+"pll": 3,
+"wire": "R4_X0_Y25_N0_I7",
+"control": false,
+"wire hop": 1,
+"error": "back-annotation failed (exit 2): err_thread_wrapper(void* (*)(void*), void*) + 0x27 (ccl_err)\n     0x5b0f: thr_thread_wrapper + 0x15 (ccl_thr)\n    0x40ea1: msg_exe_main(int, char const**, int (*)(int,"
+},
+"PLL_3->R4_X0_Y25_N0_I8": {
+"pll": 3,
+"wire": "R4_X0_Y25_N0_I8",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->R4_X0_Y25_N0_I9": {
+"pll": 3,
+"wire": "R4_X0_Y25_N0_I9",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rerouted",
+"pll hop taken": false
+},
+"PLL_3->R4_X0_Y26_N0_I4": {
+"pll": 3,
+"wire": "R4_X0_Y26_N0_I4",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->R4_X0_Y26_N0_I9": {
+"pll": 3,
+"wire": "R4_X0_Y26_N0_I9",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->R4_X0_Y27_N0_I7": {
+"pll": 3,
+"wire": "R4_X0_Y27_N0_I7",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->R4_X0_Y27_N0_I8": {
+"pll": 3,
+"wire": "R4_X0_Y27_N0_I8",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->R4_X0_Y27_N0_I9": {
+"pll": 3,
+"wire": "R4_X0_Y27_N0_I9",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "fit failed",
+"pll hop taken": false
+},
+"PLL_3->C16_X10_Y16_N0_I1": {
+"pll": 3,
+"wire": "C16_X10_Y16_N0_I1",
+"control": true,
+"error": "no continuation from the wire in the switch model"
+},
+"PLL_3->C4_X8_Y17_N0_I12": {
+"pll": 3,
+"wire": "C4_X8_Y17_N0_I12",
+"control": true,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X38_Y2_N0_I33": {
+"pll": 4,
+"wire": "R4_X38_Y2_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X38_Y3_N0_I22": {
+"pll": 4,
+"wire": "R4_X38_Y3_N0_I22",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X38_Y3_N0_I29": {
+"pll": 4,
+"wire": "R4_X38_Y3_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X38_Y3_N0_I32": {
+"pll": 4,
+"wire": "R4_X38_Y3_N0_I32",
+"control": false,
+"wire hop": 1,
+"error": "back-annotation failed (exit 2): err_thread_wrapper(void* (*)(void*), void*) + 0x27 (ccl_err)\n     0x5b0f: thr_thread_wrapper + 0x15 (ccl_thr)\n    0x40ea1: msg_exe_main(int, char const**, int (*)(int,"
+},
+"PLL_4->R4_X38_Y3_N0_I33": {
+"pll": 4,
+"wire": "R4_X38_Y3_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X39_Y2_N0_I32": {
+"pll": 4,
+"wire": "R4_X39_Y2_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rerouted",
+"pll hop taken": false
+},
+"PLL_4->R4_X39_Y4_N0_I33": {
+"pll": 4,
+"wire": "R4_X39_Y4_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X39_Y5_N0_I33": {
+"pll": 4,
+"wire": "R4_X39_Y5_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X39_Y6_N0_I32": {
+"pll": 4,
+"wire": "R4_X39_Y6_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X39_Y6_N0_I33": {
+"pll": 4,
+"wire": "R4_X39_Y6_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X40_Y4_N0_I30": {
+"pll": 4,
+"wire": "R4_X40_Y4_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y1_N0_I29": {
+"pll": 4,
+"wire": "R4_X41_Y1_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y2_N0_I29": {
+"pll": 4,
+"wire": "R4_X41_Y2_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y2_N0_I32": {
+"pll": 4,
+"wire": "R4_X41_Y2_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y3_N0_I24": {
+"pll": 4,
+"wire": "R4_X41_Y3_N0_I24",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y3_N0_I29": {
+"pll": 4,
+"wire": "R4_X41_Y3_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y3_N0_I31": {
+"pll": 4,
+"wire": "R4_X41_Y3_N0_I31",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y4_N0_I30": {
+"pll": 4,
+"wire": "R4_X41_Y4_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y4_N0_I33": {
+"pll": 4,
+"wire": "R4_X41_Y4_N0_I33",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y6_N0_I24": {
+"pll": 4,
+"wire": "R4_X41_Y6_N0_I24",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X41_Y6_N0_I29": {
+"pll": 4,
+"wire": "R4_X41_Y6_N0_I29",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->C16_X28_Y9_N0_I0": {
+"pll": 4,
+"wire": "C16_X28_Y9_N0_I0",
+"control": true,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->C16_X28_Y9_N0_I1": {
+"pll": 4,
+"wire": "C16_X28_Y9_N0_I1",
+"control": true,
+"error": "no continuation from the wire in the switch model"
+}
+}
