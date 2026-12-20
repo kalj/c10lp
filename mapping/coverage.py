@@ -55,7 +55,14 @@ def main() -> int:
     global UNREACH
     up = os.path.join(OUT, "d1_unsupported.json")
     UNREACH = set(json.load(open(up))["switches"]) if os.path.exists(up) else set()
-    cu = collections.Counter()                               # #63 / #65: the not-yet-supported switches (not already #54's), per group
+    # #65 (2026-12-20): the three states apart: d1_excluded (absent, #54), d1_not_drivable (not drivable on this package),
+    # d1_unsupported (not yet supported); the supported denominator leaves out all three
+    global NOTDRV
+    nd = os.path.join(OUT, "d1_not_drivable.json")
+    NOTDRV = set(json.load(open(nd))["switches"]) if os.path.exists(nd) else set()
+    UNREACH = UNREACH | NOTDRV
+    cu = collections.Counter()
+    cnd = {}                                                 # #65: of them, not drivable on this package                               # #63 / #65: the not-yet-supported switches (not already #54's), per group
     kinds = collections.defaultdict(collections.Counter)     # u kind -> v kind: counts per group
     why = collections.Counter()                              # unverified: why
     keys_why = collections.defaultdict(collections.Counter)   # unverified, per class key: why -> key -> switches
@@ -75,6 +82,8 @@ def main() -> int:
             kd = f"{u.split('_X')[0]} -> {v.split('_X')[0]}"
             gone = f"{u}->{v}" in EXCL                    # #54: refused >= 2 times, never routed (out/d1_excluded.json)
             unr = not gone and f"{u}->{v}" in UNREACH     # #63: no switch of the model drives its source wire
+            if unr and f"{u}->{v}" in NOTDRV:
+                cnd[f"{u}->{v}"] = 1
             if st.startswith("not"):
                 c["unverified"] += 1
                 cx["unverified"] += gone
@@ -137,7 +146,8 @@ def main() -> int:
         print(f"  {kd}: {n} switches, unverified {cc['unverified']} ({100 * cc['unverified'] / n:.0f}%)")
     json.dump({"total": tot, **{g: c[g] for g in groups}, "unverified, why": dict(why),
                "d1 without excluded switches (#54)": {"total": tx, **d1x, "excluded": dict(cx)},
-               "d1 over the supported switches (#54, #63)": {"total": ts, **d1s, "not yet supported": dict(cu)},
+               "d1 over the supported switches (#54, #63)": {"total": ts, **d1s, "not yet supported": dict(cu),
+                                                            "of them not drivable on this package (#65)": len(cnd)},
                "by kind": {kd: dict(cc) for kd, cc in sorted(kinds.items())}},
               open(os.path.join(OUT, "coverage.json"), "w"), indent=1)
     return 0

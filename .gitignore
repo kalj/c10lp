@@ -27,6 +27,7 @@ out/*
 !out/ctlmap.json
 !out/ctlmux.json
 !out/d1_excluded.json
+!out/d1_not_drivable.json
 !out/d1_unsupported.json
 !out/d1c1_targets.json
 !out/d1c2_targets.json
@@ -56,6 +57,7 @@ out/*
 !out/exist_targets_r4g_never.json
 !out/existence_edge1.json
 !out/existence_edge2.json
+!out/existence_edge3.json
 !out/existence_pin1.json
 !out/existence_pin2.json
 !out/farlack_recheck.json
@@ -184,7 +186,9 @@ out/*
 !out/pin_targets_208a.json
 !out/pin_targets_ret.json
 !out/pinattr.json
+!out/pll_erronly_wires.json
 !out/pllmux.json
+!out/pllmux_positive.json
 !out/pllmux_retry1.json
 !out/pllmux_retry2.json
 !out/pllmux_retry3.json

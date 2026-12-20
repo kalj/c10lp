@@ -1,0 +1,47 @@
+{
+"PLL_1->R4_X1_Y1_N0_I4": {
+"pll": 1,
+"wire": "R4_X1_Y1_N0_I4",
+"control": false,
+"wire hop": 1,
+"honoured": true,
+"message": "rerouted",
+"pll hop taken": true
+},
+"PLL_2->C4_X40_Y24_N0_I13": {
+"pll": 2,
+"wire": "C4_X40_Y24_N0_I13",
+"control": false,
+"wire hop": 1,
+"honoured": true,
+"message": "honoured",
+"pll hop taken": true
+},
+"PLL_2->R4_X37_Y28_N0_I19": {
+"pll": 2,
+"wire": "R4_X37_Y28_N0_I19",
+"control": false,
+"wire hop": 1,
+"honoured": true,
+"message": "honoured",
+"pll hop taken": true
+},
+"PLL_3->R4_X1_Y28_N0_I0": {
+"pll": 3,
+"wire": "R4_X1_Y28_N0_I0",
+"control": false,
+"wire hop": 1,
+"honoured": true,
+"message": "rerouted",
+"pll hop taken": true
+},
+"PLL_4->R4_X37_Y1_N0_I21": {
+"pll": 4,
+"wire": "R4_X37_Y1_N0_I21",
+"control": false,
+"wire hop": 1,
+"honoured": true,
+"message": "honoured",
+"pll hop taken": true
+}
+}
