@@ -98,6 +98,7 @@ out/*
 !out/iomux_done2.json
 !out/iomux_done3.json
 !out/iomux_oneslot_wires.json
+!out/iomux_reach.json
 !out/iomux_smoke2.json
 !out/iopath_support.json
 !out/iopaths.json
@@ -110,6 +111,7 @@ out/*
 !out/iopcheck_rederived_wide.json
 !out/iopcheck_ucontrol.json
 !out/iosettle.json
+!out/iosettle_reach.json
 !out/issue26_verdicts.json
 !out/issue36_verdicts.json
 !out/labconn.json
