@@ -187,8 +187,10 @@ out/*
 !out/pin_targets_ret.json
 !out/pinattr.json
 !out/pll_erronly_wires.json
+!out/pll_settle_basis.json
 !out/pllmux.json
 !out/pllmux_positive.json
+!out/pllmux_rerun.json
 !out/pllmux_retry1.json
 !out/pllmux_retry2.json
 !out/pllmux_retry3.json
