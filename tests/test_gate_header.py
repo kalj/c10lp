@@ -27,7 +27,7 @@ def main() -> int:
             pair = (z, others[0])
             break
     if not pair:
-        print("no cached pair of Quartus builds (fresh clone): skipped -> PASS")
+        print("no cached pair of Quartus builds (fresh clone) -> SKIP (no evidence either way)")
         return 0
     zb, mb = (open(p, "rb").read() for p in pair)
     g = rbfgeom.infer(zb)

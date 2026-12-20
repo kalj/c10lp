@@ -25,8 +25,8 @@ def main() -> int:
     f, by, b = ycheck.RCF_MODE_BIT
     ours[g.preamble + f * g.frame + by] |= 1 << b
     lutpatch.patch_crc(ours, g)
-    ours[lutpatch.HDR_SUM + 5] ^= 1                      # a one-bit header sum change, as Quartus makes for the RCF mode
-    ours[lutpatch.HDR_CRC:lutpatch.HDR_CRC + 2] = rbfgeom.crc16(bytes(ours[33:lutpatch.HDR_CRC]), 0xFFFF).to_bytes(2, "little")
+    # the RCF-mode bit's header-sum weight, +32 (#70: ours - Quartus's in 31 / 31 cross-check pairs); CRC recomputed
+    lutpatch.set_header_sum(ours, (lutpatch.header_sum(q) + ycheck.RCF_MODE_WEIGHT) % (1 << 32))
     cases = [("the RCF-mode bit and its checksums", bytes(ours), True)]
     for name, off in (("a core bit", g.preamble + 300 * g.frame + 10), ("a header byte", 5),
                       ("a frame-0 byte", g.preamble + 100), ("another frame's CRC byte", g.preamble + 300 * g.frame + 253)):
@@ -34,6 +34,11 @@ def main() -> int:
         t[off] ^= 4
         cases.append((name, bytes(t), False))
     cases.append(("an extra byte", bytes(ours) + b"\xff", False))
+    # #70 (Kepler): a wrong header sum with a recomputed header CRC must be caught (it was forgiven before)
+    for v in (0xFFF1FB36, 0, 0x12345678):
+        t = bytearray(ours)
+        lutpatch.set_header_sum(t, v)
+        cases.append((f"header sum 0x{v:08X} (CRC recomputed)", bytes(t), False))
     ok = True
     for name, data, want in cases:
         got = not ycheck.whole_file(data, q)

@@ -59,14 +59,15 @@ CHECK_QSF = ('set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to K\n
 RCF_MODE_BIT = (47, 197, 4)
 
 
+RCF_MODE_WEIGHT = 32   # the RCF-mode bit's weight in the header sum (#70: ours - Quartus's = +32 in 31 / 31 pairs)
 WHOLE_OK = "whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes"
 
 
 def whole_file(mine: bytes, q: bytes) -> list[str]:
     """Every byte of the two files compared (issue #9: the comparison skipped the header, frame 0, the CRC bytes and a
     length difference).  Quartus's file is brought to ours' RCF-mode bit, its frame CRCs recomputed, the header's
-    one-bit sum bytes taken from ours where they differ in bit 0 only, and its header CRC recomputed; then the files
-    must be byte-identical.  Returns the problems (empty: identical but for the RCF-mode bit's consequences)."""
+    header sum shifted by the RCF-mode bit's weight only (#70: no longer forgiven), and its header CRC recomputed;
+    then the files must be byte-identical.  Returns the problems (empty: identical but for the RCF-mode bit's consequences)."""
     import lutpatch
     import rbfgeom
     if len(mine) != len(q):
@@ -77,9 +78,13 @@ def whole_file(mine: bytes, q: bytes) -> list[str]:
     o = g.preamble + f * g.frame + by
     adj[o] = (adj[o] & ~(1 << b)) | (mine[o] & (1 << b))
     lutpatch.patch_crc(adj, g)
-    for i in range(lutpatch.HDR_SUM, lutpatch.HDR_SUM + 32):
-        if (adj[i] ^ mine[i]) in (0, 1):
-            adj[i] = mine[i]
+    # #70 (Kepler): the header sum is no longer forgiven.  Only the RCF-mode bit's own effect is applied to Quartus's
+    # sum: RCF_MODE_WEIGHT, measured as ours - Quartus's = +32 in 31 of 31 cross-check pairs (out/hdrpairs70.json and
+    # pins, 2026-12-20), with carries; then all 32 sum bits must be equal (before, every bit-0 difference was copied over)
+    qset, mset = q[o] >> b & 1, mine[o] >> b & 1          # (q: Quartus's own bit, before adj took ours above)
+    want = (lutpatch.header_sum(q) + RCF_MODE_WEIGHT * (int(mset) - int(qset))) % (1 << 32)
+    for i in range(32):
+        adj[lutpatch.HDR_SUM + i] = (adj[lutpatch.HDR_SUM + i] & 0xFE) | (want >> i & 1)
     adj[lutpatch.HDR_CRC:lutpatch.HDR_CRC + 2] = rbfgeom.crc16(bytes(adj[33:lutpatch.HDR_CRC]), 0xFFFF).to_bytes(2, "little")
     bad = [i for i in range(len(mine)) if mine[i] != adj[i]]
 
