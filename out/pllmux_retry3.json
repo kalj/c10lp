@@ -1,0 +1,132 @@
+{
+"PLL_1->C16_X8_Y9_N0_I0": {
+"pll": 1,
+"wire": "C16_X8_Y9_N0_I0",
+"control": true,
+"error": "no continuation from the wire in the switch model"
+},
+"PLL_1->C16_X10_Y8_N0_I1": {
+"pll": 1,
+"wire": "C16_X10_Y8_N0_I1",
+"control": true,
+"error": "no continuation from the wire in the switch model"
+},
+"PLL_2->R4_X41_Y27_N0_I30": {
+"pll": 2,
+"wire": "R4_X41_Y27_N0_I30",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->R4_X41_Y27_N0_I31": {
+"pll": 2,
+"wire": "R4_X41_Y27_N0_I31",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X28_Y17_N0_I20": {
+"pll": 2,
+"wire": "C4_X28_Y17_N0_I20",
+"control": true,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_2->C4_X28_Y17_N0_I22": {
+"pll": 2,
+"wire": "C4_X28_Y17_N0_I22",
+"control": true,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->C4_X5_Y27_N0_I14": {
+"pll": 3,
+"wire": "C4_X5_Y27_N0_I14",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->R4_X0_Y23_N0_I9": {
+"pll": 3,
+"wire": "R4_X0_Y23_N0_I9",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->R4_X0_Y25_N0_I9": {
+"pll": 3,
+"wire": "R4_X0_Y25_N0_I9",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_3->R4_X0_Y27_N0_I9": {
+"pll": 3,
+"wire": "R4_X0_Y27_N0_I9",
+"control": false,
+"error": "[Errno 2] No such file or directory: '/home/kalle/.claude/jobs/0dca02a8/tmp/fzreduce/work/c10_016__plllock34_27_X10Y10N0__vidor/base.rbf'"
+},
+"PLL_3->C16_X10_Y16_N0_I1": {
+"pll": 3,
+"wire": "C16_X10_Y16_N0_I1",
+"control": true,
+"error": "no continuation from the wire in the switch model"
+},
+"PLL_3->C4_X8_Y17_N0_I12": {
+"pll": 3,
+"wire": "C4_X8_Y17_N0_I12",
+"control": true,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->R4_X39_Y2_N0_I32": {
+"pll": 4,
+"wire": "R4_X39_Y2_N0_I32",
+"control": false,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->C16_X28_Y9_N0_I0": {
+"pll": 4,
+"wire": "C16_X28_Y9_N0_I0",
+"control": true,
+"wire hop": 1,
+"honoured": false,
+"message": "rcf error at hop 1",
+"pll hop taken": false,
+"refused at": "the PLL -> wire hop"
+},
+"PLL_4->C16_X28_Y9_N0_I1": {
+"pll": 4,
+"wire": "C16_X28_Y9_N0_I1",
+"control": true,
+"error": "no continuation from the wire in the switch model"
+}
+}
