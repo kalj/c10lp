@@ -64,6 +64,7 @@ def lut_cells() -> np.ndarray:
 
 _WIN = {}                                                # per mux: (build, f0, l0, frames) -> window (cleared per mux)
 _FR = {}                                                 # the current hop's frame range (set in check_one)
+_LAST = {}                                               # side results of the last check_one call (unowned cells)
 
 
 def lut_rel(f0: int, l0: int) -> frozenset:
@@ -210,10 +211,18 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     # cell set in another input's build and missed 39 of 52 seeded drops, all group cells); an input without a known code
     # explains nothing
     sib = sib or {}
+    pre = always - code                                  # always set with the hop, explained by no other route there
+    seen_oth = {}                                        # cell -> explained in every sibling build where it is set?
     for b, w_ in oth:
-        always = always - (window(ix["cells"][b], f0, l0, b) - sib.get(w_, frozenset()))
-        if not always - code:
-            break
+        wb_ = window(ix["cells"][b], f0, l0, b)
+        for c_ in (pre & wb_) - sib.get(w_, frozenset()):
+            if seen_oth.get(c_, True):
+                seen_oth[c_] = c_ in explained(b, (w_, v), f0, l0)
+        always = always - (wb_ - sib.get(w_, frozenset()))
+    # 'unowned' (Kepler: a cell no code writes, whichever hop it belongs to; #69 Part B in small): always set with the
+    # hop, removed by the sibling step (so not this hop's), and explained by no code in the sibling builds either.  An
+    # upstream hop's missing cell shows up here (r3-248: 369 of 456 missed upstream drops were removed by siblings)
+    _LAST["unowned"] = {c_ for c_, ok_ in seen_oth.items() if not ok_ and c_ not in always}
     for b in ctl:
         always = always - window(ix["cells"][b], f0, l0, b)
         if not always - code:
@@ -360,6 +369,8 @@ def main() -> int:
             sib = {w: c for w, c in M[v].items() if w != u}
             st, info = check_one(u, v, code, sub, ix, f0, l0, sib)
             res[st if st != "not checkable" else f"not checkable: {info}"] += 1
+            if st != "not checkable" and _LAST.get("unowned"):
+                res["(also: unowned cells seen next to the hop)"] += 1
             if st == "missing":
                 finds.append({"hop": f"{u}->{v}", "code": sorted(code), "always set, not explained": sorted(info)})
             if st == "not checkable" or len(code) < 2:
@@ -402,6 +413,10 @@ def main() -> int:
                 st2, info2 = check_one(u, v, code, sub2, ix, f0, l0, sib)
                 acc[k] = saved
                 _EXPL["memo"] = {}
+                if cell in _LAST.get("unowned", ()):
+                    seeded[("upstream", "caught as unowned")] += 1
+                    acc[k] = saved; _EXPL["memo"] = {}
+                    continue
                 seeded[("upstream", "caught" if st2 == "missing" and cell in info2 else
                         "not checkable (too few builds with that driver)" if st2 == "not checkable" else "missed")] += 1
                 if TRACE and st2 != "not checkable" and not (st2 == "missing" and cell in info2):
