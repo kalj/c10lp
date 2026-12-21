@@ -39,14 +39,19 @@ def check(codes: dict) -> dict:
     bad = {}
     if len(codes) < 4:
         return bad
-    cnt = collections.Counter(c for cs in codes.values() for c in cs)
-    core = [c for c, k in cnt.items() if k >= 2] or list(cnt)
-    f0, f1 = min(c[0] for c in core), max(c[0] for c in core)
-    r0, r1 = min(c[1] for c in core), max(c[1] for c in core)
+    # v3 (2026-12-21): the block is the mux's own shape, at most 4 frames x 2 rows (offsets 0-3 / 0-1: 33,283 of the
+    # 33,289 certified line muxes); an input is outside when its cells stretch its siblings' span beyond that.  (v2 took
+    # the box of the cells two inputs share: with one shared cell it shrank to one frame and refused 1,448 codes of
+    # 4-frame muxes, rule shape rather than faults.)
     for u, cs in codes.items():
         if len(cs) > 2:
             bad[u] = "too many cells"
-        elif any(not (f0 - 1 <= f <= f1 + 1 and r0 - 1 <= r <= r1 + 1) for f, r in cs):
+            continue
+        rest = [c for w, c2 in codes.items() if w != u for c in c2]
+        allc = rest + list(cs)
+        fs, rs = [c[0] for c in allc], [c[1] for c in allc]
+        if (max(fs) - min(fs) > 3 or max(rs) - min(rs) > 1) and \
+                (max(c[0] for c in rest) - min(c[0] for c in rest) <= 3 and max(c[1] for c in rest) - min(c[1] for c in rest) <= 1):
             bad[u] = "outside the block"
     items = list(codes.items())
     for i, (u, a) in enumerate(items):
