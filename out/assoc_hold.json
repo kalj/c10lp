@@ -3389,6 +3389,7 @@
 2
 ]
 ],
+"R4_X28_Y14_N0_I28->LOCAL_INTERCONNECT_X31_Y14_N0_I35": "#69 Part B (owntie.py, 2026-12-22): a cell no code owns is set exactly when this hop is used: (1665, 962), 10 / 10 builds; same row as R4_X30_Y14_I33's cell (shared owner suspected); held as a possible #60 case",
 "R4_X28_Y18_N0_I14->C4_X28_Y19_N0_I10": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
 "R4_X28_Y19_N0_I12->R4_X32_Y19_N0_I11": [
 [
