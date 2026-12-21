@@ -2827,6 +2827,7 @@
 2
 ]
 ],
+"R4_X15_Y26_N0_I33->C4_X14_Y22_N0_I20": "#69 Part B (ownership decode, 2026-12-21): a cell no code owns is set exactly when this hop is used: (815, 1517), 277 rows from its code, set in 35 / 35 builds with the hop; held as a possible #60 case",
 "R4_X15_Y3_N0_I27->R4_X11_Y3_N0_I26": [
 [
 946,
@@ -3461,6 +3462,7 @@
 0
 ]
 ],
+"R4_X30_Y14_N0_I33->LOCAL_INTERCONNECT_X33_Y14_N0_I36": "#69 Part B (ownership decode, 2026-12-21): a cell no code owns is set exactly when this hop is used: (1735, 962), 29 frames from its 1-cell code, set in 12 / 12 builds with the hop; held as a possible #60 case",
 "R4_X30_Y7_N0_I30->LOCAL_INTERCONNECT_X30_Y7_N0_I12": [
 [
 1734,

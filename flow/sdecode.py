@@ -30,6 +30,11 @@ OUT = os.path.join(HERE, "out")
 # with C10LP_GOALD=1 (solved class codes accepted) a cache of its own: the flag changes what certify accepts, and the
 # normal strict builds' cache must not be replaced by it (external review: the flag must reach every consumer)
 CACHE = os.path.join(OUT, "strict_switches_goald.json" if os.environ.get("C10LP_GOALD") == "1" else "strict_switches.json")
+# C10LP_OWN=1 (#69 Part B, cell ownership): every switch the model prices, certified or not, plus #71's candidate line-mux
+# codes: a cell then counts as unknown only if nothing we know of writes it.  A cache of its own; never used for strict
+OWN = os.environ.get("C10LP_OWN") == "1"
+if OWN:
+    CACHE = os.path.join(OUT, "own_switches_goald.json")
 
 
 def _tile(xy):
@@ -37,7 +42,7 @@ def _tile(xy):
     out = []
     try:
         import stwalk
-        pips = stwalk.tile(*xy, strict=True)     # the shared walk (issue #23)
+        pips = stwalk.tile(*xy, strict=not OWN)  # the shared walk (issue #23); OWN: every priced pip
     except Exception:                                    # noqa: BLE001
         return []
     for s, d in pips:
@@ -75,6 +80,49 @@ def build() -> int:
                     bb = SG.m.bits(a, b)
                     if bb:
                         sw[f"{a}->{b}"] = [list(c) for c in bb]
+    if OWN:
+        # #71's candidate line-mux codes (out/entry71_candidates.json, relative to the target's anchor), made absolute
+        import basegen as B_
+        import classsolve as CS_
+        import routegraph as G_
+        anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B_.labs()}
+        # every solved key (C10LP_OWN_SOLVED: an accepted-keys file, e.g. r3-226's sibling-window solve) at every position
+        # where Quartus is seen to use a hop of that key (docs/goal_d/existence*)
+        ps = os.environ.get("C10LP_OWN_SOLVED")
+        if ps:
+            import glob as glob_
+            import gzip as gz_
+            import muxanalyse as MA_
+            acc = json.load(gz_.open(ps) if ps.endswith(".gz") else open(ps))
+            seen = set()
+            for f_ in glob_.glob(os.path.join(HERE, "docs", "goal_d", "existence*.json*")):
+                seen |= set(json.load(gz_.open(f_) if f_.endswith(".gz") else open(f_)).get("exists", []))
+            nsol = 0
+            for h in seen:
+                if h in sw:
+                    continue
+                u, v = h.split("->")
+                k = CS_.key_of(u, v, anc, MA_)
+                ks = "|".join(map(str, k)) if k else None
+                if ks not in acc:
+                    continue
+                pv = CS_.parse(v)
+                an = CS_.vanchor(pv[1], pv[2], anc)
+                if not an:
+                    continue
+                cells = [G_.cell_of(an[0] + fr, an[1] + rr) for fr, rr in acc[ks]["code"]]
+                if all(cells):
+                    sw[h] = [list(c) for c in cells]
+                    nsol += 1
+            print(f"  + {nsol} observed hops with a solved code ({ps})", flush=True)
+        pc = os.path.join(OUT, "entry71_candidates.json")
+        for v, ins in (json.load(open(pc)).items() if os.path.exists(pc) else ()):
+            pv = CS_.parse(v)
+            an = CS_.vanchor(pv[1], pv[2], anc)
+            for u, code in ins.items():
+                cells = [G_.cell_of(an[0] + fr, an[1] + rr) for fr, rr in code]
+                if an and all(cells) and f"{u}->{v}" not in sw:
+                    sw[f"{u}->{v}"] = [list(c) for c in cells]
     json.dump(sw, open(CACHE, "w"), separators=(",", ":"))
     import tablefp                                       # the tables and flag the cache was built from (issue #15)
     tablefp.write(CACHE)
