@@ -297,7 +297,11 @@ def main() -> int:
         return fixed_members(a[a.index("--hops") + 1], anc, acc, CS, MA, L)
     tkind = a[a.index("--target") + 1] if "--target" in a else "LOCAL_INTERCONNECT"
     far = "--far" in a
-    M = L.muxes(os.path.join(OUT, "measured_classsolve_accepted.json"), tkind)
+    if "--entry" in a:
+        # #71 entry dry run: candidate muxes with the codes they would enter with ({v: {u: code}}), all checked
+        M = {v: {u: frozenset(map(tuple, c)) for u, c in cs.items()} for v, cs in json.load(open(a[a.index("--entry") + 1])).items()}
+    else:
+        M = L.muxes(os.path.join(OUT, "measured_classsolve_accepted.json"), tkind)
     if far:
         # long-wire inputs aren't solved keys (certified by correlation): add them with the cells certify writes for
         # them, the model's, relative to the target's anchor
@@ -314,7 +318,7 @@ def main() -> int:
                     M.setdefault(v_, {})[u_] = frozenset((f - an_[0], i + lutpos.PLANE_START[p] - an_[1]) for f, i, p in cells)
     pool = sorted(v for v, c in M.items() if (tkind != "LOCAL_INTERCONNECT" or not L.check(c))
                   and (not far or any(u.startswith(("R24", "C16")) for u in c)))
-    sample = rnd.sample(pool, min(nmux, len(pool)))
+    sample = rnd.sample(pool, min(nmux, len(pool))) if "--entry" not in a else pool
     want = set(sample)
     ix = CS.load_index()
     _EXPL.update(ix=ix, acc=acc, anc=anc, CS=CS, MA=MA, kof={})
