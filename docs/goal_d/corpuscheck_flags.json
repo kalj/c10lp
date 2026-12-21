@@ -490,7 +490,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "whatever starts the route at the wire (the far cells are set exactly when no hop drives it, 3,651 builds); not shown to be an I/O block: by the direction rule (index < 12) it is driven at its south end, Y22 (Kepler on #71); source still to identify from the RCF's first resource line",
+  "owner": "the long-wire hop C16_X37_Y7_I0 -> C4_X37_Y23_I11 that drives the wire (routes PIN_N3 -> R24_X23_Y6 -> C16_X37_Y7 -> C4_X37_Y23_I11 in the builds that use it); the corpus index holds no R24 / C16 hops, so 'no hop into the wire' there means 'driven by a long wire or a pin', not 'pin-sourced'",
   "held": false
  },
  {
