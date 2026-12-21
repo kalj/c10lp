@@ -36,6 +36,8 @@ WF, WR = (-30, 34), (-400, 400)
 MINWITH = 4
 CAP = 300
 WCAP = 40
+TRACE = os.environ.get("C10LP_CC_TRACE") == "1"
+NOCTL = os.environ.get("C10LP_CC_NOCTL") == "1"
 
 
 _LUT = None
@@ -117,6 +119,26 @@ def explained(b, skip, f0, l0):
     return E["memo"][key]
 
 
+def why_gone(c, u, v, uses, ix, f0, l0, sib):
+    """For a seeded drop the check missed: which step removed cell c (diagnostics, C10LP_CC_TRACE=1)."""
+    with_ = uses.get((u, v), [])
+    if len(with_) > WCAP:
+        with_ = random.Random(hash((u, v, 1)) & 0xFFFF).sample(with_, WCAP)
+    if not all(c in window(ix["cells"][b], f0, l0, b) for b in with_):
+        return "not set in every build with the hop"
+    if any(c in explained(b, (u, v), f0, l0) for b in with_):
+        return "explained by the builds' other routes"
+    wb = set(with_)
+    for (a, t), bs in uses.items():
+        if t == v and a != u and (sib or {}).get(a) and c not in sib[a]:
+            if any(x not in wb and c in window(ix["cells"][x], f0, l0, x) for x in bs[:CAP]):
+                return "set in a known sibling's build, not in its code"
+    if any(x not in wb and c in window(ix["cells"][x], f0, l0, x)
+           for (a, t), bs in uses.items() if a == u and t != v for x in bs[:CAP]):
+        return "set in a control build (u to another target)"
+    return "other"
+
+
 def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     """-> ("not checkable", reason) or ("ok", set()) or ("missing", cells)."""
     with_ = uses.get((u, v), [])
@@ -146,7 +168,11 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
         oth = rs.sample(oth, CAP)
     if len(ctl) > CAP:
         ctl = rs.sample(ctl, CAP)
-    if not ctl:
+    if NOCTL:
+        # C10LP_CC_NOCTL=1 (2026-12-21): no controls. A cell set when u feeds another line of the same LAB may still be
+        # needed by this hop (shared selection cells); u's driver cells are already removed by explained()
+        ctl = []
+    elif not ctl:
         return "not checkable", "no control (u routed elsewhere)"
     always = None
     for b in with_:
@@ -230,6 +256,8 @@ def main() -> int:
             st2, info2 = check_one(u, v, code - {c}, sub, ix, f0, l0, sib)
             inb = -1 <= c[0] - min(x[0] for x in code) <= 3 and abs(c[1] - min(x[1] for x in code)) <= 1
             seeded[("in block" if inb else "outside", "caught" if st2 == "missing" and c in info2 else "missed")] += 1
+            if TRACE and not (st2 == "missing" and c in info2):
+                seeded[("missed because", why_gone(c, u, v, sub, ix, f0, l0, sib))] += 1
     print("certified codes:", dict(res))
     print("seeded drops:", dict(seeded))
     json.dump({"certified": dict(res), "seeded": {f"{a}|{b}": n for (a, b), n in seeded.items()}, "findings": finds},
