@@ -1,0 +1,341 @@
+{
+ "plllock:1": {
+  "signals": {
+   "altpll:pll|altpll_8111:auto_generated|locked": [
+    [
+     "PLL_LOCKED_PIN_X0_Y1_N0_I0",
+     "R4_X1_Y1_N0_I4",
+     "LOCAL_INTERCONNECT_X2_Y1_N0_I4"
+    ]
+   ],
+   "altpll:pll|altpll_8111:auto_generated|pll1~FBOUT": [
+    [
+     "PLL_FBOUT_X0_Y1_N0_I0",
+     "PLL_FEEDBACK_IN_X0_Y1_N0_I0"
+    ]
+   ],
+   "l": [
+    [
+     "LE_BUFFER_X2_Y1_N0_I4",
+     "R4_X3_Y1_N0_I3",
+     "C4_X5_Y0_N0_I8",
+     "LOCAL_INTERCONNECT_X6_Y0_N0_I13"
+    ]
+   ],
+   "Q~output": [
+    []
+   ],
+   "A~input": [
+    [
+     "IO_DATAIN_X1_Y0_N0_I1",
+     "C4_X1_Y1_N0_I37",
+     "LOCAL_INTERCONNECT_X2_Y1_N0_I30"
+    ]
+   ],
+   "A": [
+    []
+   ],
+   "C~input": [
+    [
+     "C4_X2_Y1_N0_I46",
+     "LOCAL_INTERCONNECT_X2_Y1_N0_I11"
+    ]
+   ],
+   "C": [
+    []
+   ],
+   "D~input": [
+    [
+     "C4_X2_Y1_N0_I22",
+     "LOCAL_INTERCONNECT_X2_Y1_N0_I3"
+    ]
+   ],
+   "D": [
+    []
+   ],
+   "B~input": [
+    [
+     "CLK_BUFFER_X0_Y14_N0_I0",
+     "PLL_CLKIN_X0_Y1_N0_I0"
+    ]
+   ],
+   "B": [
+    []
+   ],
+   "~ALTERA_ASDO_DATA1~": [
+    []
+   ],
+   "~ALTERA_FLASH_nCE_nCSO~": [
+    []
+   ],
+   "~ALTERA_DCLK~~obuf": [
+    []
+   ],
+   "~ALTERA_DATA0~": [
+    []
+   ],
+   "~ALTERA_nCEO~~obuf": [
+    []
+   ]
+  }
+ },
+ "plllock:2": {
+  "signals": {
+   "altpll:pll|altpll_8111:auto_generated|locked": [
+    [
+     "PLL_LOCKED_PIN_X41_Y28_N0_I0",
+     "R4_X37_Y28_N0_I19",
+     "R24_X17_Y28_N0_I0",
+     "R24_X0_Y28_N0_I21"
+    ]
+   ],
+   "altpll:pll|altpll_8111:auto_generated|pll1~FBOUT": [
+    [
+     "PLL_FBOUT_X41_Y28_N0_I0",
+     "PLL_FEEDBACK_IN_X41_Y28_N0_I0"
+    ]
+   ],
+   "l": [
+    [
+     "LE_BUFFER_X4_Y1_N0_I29",
+     "R4_X5_Y1_N0_I13",
+     "C4_X5_Y0_N0_I36",
+     "LOCAL_INTERCONNECT_X6_Y0_N0_I20"
+    ]
+   ],
+   "Q~output": [
+    []
+   ],
+   "A~input": [
+    [
+     "IO_DATAIN_X1_Y0_N0_I1",
+     "C4_X1_Y1_N0_I37",
+     "R4_X2_Y1_N0_I1",
+     "LOCAL_INTERCONNECT_X4_Y1_N0_I30"
+    ]
+   ],
+   "A": [
+    []
+   ],
+   "C~input": [
+    [
+     "C4_X3_Y1_N0_I32",
+     "LOCAL_INTERCONNECT_X4_Y1_N0_I32"
+    ]
+   ],
+   "C": [
+    []
+   ],
+   "D~input": [
+    [
+     "C4_X3_Y1_N0_I44",
+     "LOCAL_INTERCONNECT_X4_Y1_N0_I36"
+    ]
+   ],
+   "D": [
+    []
+   ],
+   "B~input": [
+    [
+     "CLK_BUFFER_X0_Y14_N0_I0"
+    ]
+   ],
+   "B": [
+    []
+   ],
+   "~ALTERA_ASDO_DATA1~": [
+    []
+   ],
+   "~ALTERA_FLASH_nCE_nCSO~": [
+    []
+   ],
+   "~ALTERA_DCLK~~obuf": [
+    []
+   ],
+   "~ALTERA_DATA0~": [
+    []
+   ],
+   "~ALTERA_nCEO~~obuf": [
+    []
+   ],
+   "B~inputclkctrl": [
+    [
+     "GLOBAL_CLK_H_X0_Y14_N0_I4",
+     "GLOBAL_CLK_V_X29_Y15_N0_I4",
+     "SCLK_TO_ROWCLK_BUF_X29_Y15_N0_I14",
+     "LAB_CLK_X30_Y15_N0_I5"
+    ]
+   ]
+  }
+ },
+ "plllock:3": {
+  "signals": {
+   "altpll:pll|altpll_8111:auto_generated|locked": [
+    [
+     "PLL_LOCKED_PIN_X0_Y28_N0_I0",
+     "R4_X1_Y28_N0_I0",
+     "C4_X1_Y24_N0_I12",
+     "C4_X1_Y20_N0_I24"
+    ]
+   ],
+   "altpll:pll|altpll_8111:auto_generated|pll1~FBOUT": [
+    [
+     "PLL_FBOUT_X0_Y28_N0_I0",
+     "PLL_FEEDBACK_IN_X0_Y28_N0_I0"
+    ]
+   ],
+   "l": [
+    [
+     "LE_BUFFER_X2_Y1_N0_I4",
+     "R4_X3_Y1_N0_I3",
+     "C4_X5_Y0_N0_I8",
+     "LOCAL_INTERCONNECT_X6_Y0_N0_I13"
+    ]
+   ],
+   "Q~output": [
+    []
+   ],
+   "A~input": [
+    [
+     "IO_DATAIN_X1_Y0_N0_I1",
+     "C4_X1_Y1_N0_I37",
+     "LOCAL_INTERCONNECT_X2_Y1_N0_I30"
+    ]
+   ],
+   "A": [
+    []
+   ],
+   "C~input": [
+    [
+     "C4_X2_Y1_N0_I46",
+     "LOCAL_INTERCONNECT_X2_Y1_N0_I11"
+    ]
+   ],
+   "C": [
+    []
+   ],
+   "D~input": [
+    [
+     "C4_X2_Y1_N0_I22",
+     "LOCAL_INTERCONNECT_X2_Y1_N0_I3"
+    ]
+   ],
+   "D": [
+    []
+   ],
+   "B~input": [
+    [
+     "CLK_BUFFER_X0_Y14_N0_I0",
+     "CLKPIN_TO_PLLCLKIN_MUX_X0_Y14_N0_I0",
+     "PLL_CLKIN_X0_Y28_N0_I0"
+    ]
+   ],
+   "B": [
+    []
+   ],
+   "~ALTERA_ASDO_DATA1~": [
+    []
+   ],
+   "~ALTERA_FLASH_nCE_nCSO~": [
+    []
+   ],
+   "~ALTERA_DCLK~~obuf": [
+    []
+   ],
+   "~ALTERA_DATA0~": [
+    []
+   ],
+   "~ALTERA_nCEO~~obuf": [
+    []
+   ]
+  }
+ },
+ "plllock:4": {
+  "signals": {
+   "altpll:pll|altpll_8111:auto_generated|locked": [
+    [
+     "PLL_LOCKED_PIN_X41_Y1_N0_I0",
+     "R4_X37_Y1_N0_I21",
+     "R4_X33_Y1_N0_I20",
+     "R4_X30_Y1_N0_I21"
+    ]
+   ],
+   "altpll:pll|altpll_8111:auto_generated|pll1~FBOUT": [
+    [
+     "PLL_FBOUT_X41_Y1_N0_I0",
+     "PLL_FEEDBACK_IN_X41_Y1_N0_I0"
+    ]
+   ],
+   "l": [
+    [
+     "LE_BUFFER_X3_Y1_N0_I25",
+     "R4_X4_Y1_N0_I13",
+     "C4_X5_Y0_N0_I36",
+     "LOCAL_INTERCONNECT_X6_Y0_N0_I20"
+    ]
+   ],
+   "Q~output": [
+    []
+   ],
+   "A~input": [
+    [
+     "IO_DATAIN_X1_Y0_N0_I1",
+     "C4_X2_Y1_N0_I34",
+     "LOCAL_INTERCONNECT_X3_Y1_N0_I32"
+    ]
+   ],
+   "A": [
+    []
+   ],
+   "C~input": [
+    [
+     "C4_X2_Y1_N0_I38",
+     "LOCAL_INTERCONNECT_X3_Y1_N0_I16"
+    ]
+   ],
+   "C": [
+    []
+   ],
+   "D~input": [
+    [
+     "C4_X3_Y1_N0_I24",
+     "LOCAL_INTERCONNECT_X3_Y1_N0_I7"
+    ]
+   ],
+   "D": [
+    []
+   ],
+   "B~input": [
+    [
+     "CLK_BUFFER_X0_Y14_N0_I0"
+    ]
+   ],
+   "B": [
+    []
+   ],
+   "~ALTERA_ASDO_DATA1~": [
+    []
+   ],
+   "~ALTERA_FLASH_nCE_nCSO~": [
+    []
+   ],
+   "~ALTERA_DCLK~~obuf": [
+    []
+   ],
+   "~ALTERA_DATA0~": [
+    []
+   ],
+   "~ALTERA_nCEO~~obuf": [
+    []
+   ],
+   "B~inputclkctrl": [
+    [
+     "GLOBAL_CLK_H_X0_Y14_N0_I4",
+     "GLOBAL_CLK_V_X29_Y0_N0_I4",
+     "SCLK_TO_ROWCLK_BUF_X29_Y1_N0_I14",
+     "LAB_CLK_X21_Y1_N0_I5"
+    ]
+   ]
+  }
+ }
+}

@@ -3485,3 +3485,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-20 23:56 **Overnight validation r3-233 (after #72's guard):** 500 designs, 359 certified, 359 / 359 identical incl. the header sum, 0 false.
 - 2026-12-21 00:36 **r3-234:** 35 more contradicted keys confirmed (0 wrong), 376 switches released, 127 stay held; examples all checks PASS, re-recorded.
 - 2026-12-21 01:08 **D1 recount after r3-234's release and the slot-26/30 campaign:** 536,703 of 1,149,818 = **46.68%**; verified switches never seen used: 3,052 (all with source wires no known switch drives).
+- 2026-12-21 01:26 **Housekeeping:** out/primloc.json and out/iomux216a.json had been overwritten after their last commit (a later primloc run for plllock:1-4; a later iomux pass with one more record per probe). The committed versions (the evidence cited on #65) are restored; the later outputs are kept as out/primloc_plllock.json and out/iomux216a_late.json.

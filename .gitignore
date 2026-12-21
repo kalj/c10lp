@@ -103,6 +103,7 @@ out/*
 !out/iomux208b.json
 !out/iomux212b.json
 !out/iomux216a.json
+!out/iomux216a_late.json
 !out/iomux216b.json
 !out/iomux217a.json
 !out/iomux217c.json
@@ -211,6 +212,7 @@ out/*
 !out/pllmux_retry2.json
 !out/pllmux_retry3.json
 !out/primloc.json
+!out/primloc_plllock.json
 !out/probe_few_keys.json
 !out/probe_few_keys2.json
 !out/r4drv_model.json
