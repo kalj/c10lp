@@ -36,12 +36,65 @@ WF, WR = (-30, 34), (-400, 400)
 MINWITH = 4
 
 
+_LUT = None
+
+
+def lut_cells() -> np.ndarray:
+    """Every LUT-mask cell of every LAB on the die, as absolute cell codes (data, never routing: tiersample and
+    classsolve leave them out; the fuzz designs' fixed masks are set in every build and read as 'always set')."""
+    global _LUT
+    if _LUT is None:
+        import basegen as B
+        import lutpos
+        out = set()
+        for (x, y), _f0, _l0 in B.labs():
+            for n_ in range(0, 32, 2):
+                try:
+                    out |= {ff * ROW + ii + lutpos.PLANE_START[pp] for ff, ii, pp in lutpos._predict_phys(x, y, n_)}
+                except (ValueError, KeyError):
+                    pass
+        _LUT = np.array(sorted(out), dtype=np.int64)
+    return _LUT
+
+
 def window(cells: np.ndarray, f0: int, l0: int) -> frozenset:
     lo, hi = np.searchsorted(cells, [(f0 + WF[0]) * ROW, (f0 + WF[1] + 1) * ROW])
     w = cells[lo:hi]
+    w = w[~np.isin(w, lut_cells())]
     f, r = w // ROW, w % ROW
     sel = (r >= l0 + WR[0]) & (r <= l0 + WR[1])
     return frozenset(zip((f[sel] - f0).tolist(), (r[sel] - l0).tolist()))
+
+
+_EXPL = {}
+
+
+def explained(b, skip, f0, l0):
+    """The cells build b's other routes explain, relative to (f0, l0): every other hop of b with an accepted code, its
+    code moved from its own target's anchor to this one (tiersample's far-span reading subtracts the same).  Set by
+    main(): _EXPL["ix"], ["acc"], ["anc"], ["CS"], ["MA"]."""
+    E = _EXPL
+    key = (b, f0, l0)
+    if key in E.setdefault("memo", {}):
+        return E["memo"][key]
+    CS, out = E["CS"], set()
+    for h in E["ix"]["hops"][b]:
+        if h == skip:
+            continue
+        k = E["kof"].get(h)
+        if k is None:
+            k = E["kof"][h] = (lambda k_: "|".join(map(str, k_)) if k_ else "")(CS.key_of(h[0], h[1], E["anc"], E["MA"]))
+        c = E["acc"].get(k)
+        if not c:
+            continue
+        pv = CS.parse(h[1])
+        a = CS.vanchor(pv[1], pv[2], E["anc"]) if pv else None
+        if not a:
+            continue
+        for fr, rr in c["code"]:
+            out.add((a[0] + fr - f0, a[1] + rr - l0))
+    E["memo"][key] = frozenset(out)
+    return E["memo"][key]
 
 
 def check_one(u, v, code, uses, ix, f0, l0, sib=None):
@@ -63,7 +116,7 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
         return "not checkable", "no control (u routed elsewhere)"
     always = None
     for b in with_:
-        w = window(ix["cells"][b], f0, l0)
+        w = window(ix["cells"][b], f0, l0) - explained(b, (u, v), f0, l0)
         always = w if always is None else always & w
     # a cell set in a build routing another input w counts against it only where w's own code doesn't explain it: a group
     # cell shared with w is set whenever w is used, and dropping it from u's code must still be seen (v1 subtracted every
@@ -96,6 +149,7 @@ def main() -> int:
     sample = rnd.sample(sorted(v for v, c in M.items() if not L.check(c)), min(nmux, len(M)))
     want = set(sample)
     ix = CS.load_index()
+    _EXPL.update(ix=ix, acc=acc, anc=anc, CS=CS, MA=MA, kof={})
     # uses: (u, v) -> builds, for the sampled targets and for every hop out of their inputs (the controls)
     ins = {u for v in sample for u in M[v]}
     uses = collections.defaultdict(list)
