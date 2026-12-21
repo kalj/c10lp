@@ -158,6 +158,10 @@ def main() -> int:
             if h[1] in want or h[0] in ins:
                 uses[h].append(b)
     print(f"{len(sample)} certified line muxes sampled; {len(ix['hops'])} builds in the local index", flush=True)
+    by_v, by_u = collections.defaultdict(list), collections.defaultdict(list)
+    for k in uses:
+        by_v[k[1]].append(k)
+        by_u[k[0]].append(k)
     res = collections.Counter(); seeded = collections.Counter(); finds = []
     for v in sample:
         pv = CS.parse(v)
@@ -165,7 +169,11 @@ def main() -> int:
         if not an:
             continue
         f0, l0 = an
-        sub = {k: bs for k, bs in uses.items() if k[1] == v or k[0] in M[v]}
+        # (by_v / by_u: was a scan of all of 'uses' per mux, quadratic: r3-237 ran > 3 h)
+        sub = {k: uses[k] for k in by_v.get(v, ())}
+        for u_ in M[v]:
+            for k in by_u.get(u_, ()):
+                sub[k] = uses[k]
         for u, code in M[v].items():
             sib = {w: c for w, c in M[v].items() if w != u}
             st, info = check_one(u, v, code, sub, ix, f0, l0, sib)

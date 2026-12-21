@@ -3496,3 +3496,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-21 04:34 **corpuscheck v2:** subtracts the cells each build's other routes explain (accepted codes, moved to this target's anchor) and leaves out LUT-mask cells: false flags on certified line codes 11 -> 6 of 84 checkable; seeded drops 40 / 52. The local index (40,055 builds) leaves 95% unchecked; next run on benny's 161,911-build index.
 - 2026-12-21 05:30 **Validation after the die-wide guard (f2e1c5e tables, local wd42):** 200 designs, 149 certified, 149 / 149 identical incl. the header sum, 0 false.
 - 2026-12-21 06:30 **Big-design validation after the die-wide guard (local big43):** 
+- 2026-12-21 08:04 **corpuscheck:** the per-mux selection scanned all of 'uses' for every mux (quadratic; r3-237 at > 3 h); now indexed by target and source. Same results on the local 200-mux run (78 ok, 6 flagged, seeded 40 / 52), 7.5 min.
