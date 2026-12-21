@@ -1,26 +1,26 @@
 {
  "d1 over the hops Quartus is seen to use (#71)": {
-  "observed": 1146721,
-  "verified": 533238,
-  "verified model switches never seen": 6141
+  "observed": 1149818,
+  "verified": 536703,
+  "verified model switches never seen": 3052
  },
  "total": 621747,
- "verified without solved codes": 195570,
+ "verified without solved codes": 195619,
  "solved, two data sources agree": 6367,
- "solved, one machine (provisional)": 337442,
- "unverified": 82368,
+ "solved, one machine (provisional)": 337769,
+ "unverified": 81992,
  "unverified, why": {
   "never solved (too few specimens / positions)": 52637,
   "solved, not accepted": 14660,
   "no class key": 6197,
-  "accepted, but certify refuses it": 8874
+  "accepted, but certify refuses it": 8498
  },
  "d1 without excluded switches (#54)": {
   "total": 614025,
-  "verified without solved codes": 195570,
+  "verified without solved codes": 195619,
   "solved, two data sources agree": 6367,
-  "solved, one machine (provisional)": 337442,
-  "unverified": 74646,
+  "solved, one machine (provisional)": 337769,
+  "unverified": 74270,
   "excluded": {
    "solved, one machine (provisional)": 0,
    "verified without solved codes": 0,
@@ -30,10 +30,10 @@
  },
  "d1 over the supported switches (#54, #63)": {
   "total": 590052,
-  "verified without solved codes": 195570,
+  "verified without solved codes": 195619,
   "solved, two data sources agree": 6367,
-  "solved, one machine (provisional)": 337440,
-  "unverified": 50675,
+  "solved, one machine (provisional)": 337767,
+  "unverified": 50299,
   "not yet supported": {
    "solved, one machine (provisional)": 2,
    "verified without solved codes": 0,
@@ -63,10 +63,10 @@
    "verified without solved codes": 14999
   },
   "C4 -> LOCAL_INTERCONNECT": {
-   "unverified": 13383,
-   "solved, one machine (provisional)": 88260,
+   "unverified": 13033,
+   "solved, one machine (provisional)": 88561,
    "solved, two data sources agree": 3838,
-   "verified without solved codes": 30829
+   "verified without solved codes": 30878
   },
   "C4 -> R24": {
    "unverified": 364,
@@ -113,8 +113,8 @@
    "solved, two data sources agree": 30
   },
   "R4 -> LOCAL_INTERCONNECT": {
-   "solved, one machine (provisional)": 108878,
-   "unverified": 12988,
+   "solved, one machine (provisional)": 108904,
+   "unverified": 12962,
    "verified without solved codes": 23151,
    "solved, two data sources agree": 46
   },
