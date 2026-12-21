@@ -1,0 +1,795 @@
+[
+ {
+  "switch": "C4_X38_Y25_N0_I17->LOCAL_INTERCONNECT_X39_Y26_N0_I33",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -2,
+    -4
+   ],
+   [
+    9,
+    0
+   ]
+  ],
+  "code": [
+   [
+    -14,
+    -28
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "LE_BUFFER_X21_Y5_N0_I19->LOCAL_INTERCONNECT_X21_Y5_N0_I10",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -1,
+    -55
+   ],
+   [
+    0,
+    -55
+   ],
+   [
+    1,
+    -55
+   ],
+   [
+    2,
+    -56
+   ],
+   [
+    3,
+    -56
+   ],
+   [
+    4,
+    -56
+   ],
+   [
+    5,
+    -56
+   ],
+   [
+    6,
+    -55
+   ],
+   [
+    7,
+    -55
+   ],
+   [
+    9,
+    -55
+   ]
+  ],
+  "code": [
+   [
+    13,
+    -43
+   ],
+   [
+    14,
+    -44
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "rule",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "C4_X35_Y25_N0_I13->LOCAL_INTERCONNECT_X36_Y25_N0_I30",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    9,
+    0
+   ]
+  ],
+  "code": [
+   [
+    -13,
+    -4
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "C4_X25_Y25_N0_I13->LOCAL_INTERCONNECT_X26_Y26_N0_I30",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    9,
+    0
+   ]
+  ],
+  "code": [
+   [
+    -15,
+    -4
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "C4_X5_Y10_N0_I11->LOCAL_INTERCONNECT_X5_Y12_N0_I14",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -1,
+    -272
+   ]
+  ],
+  "code": [
+   [
+    15,
+    -63
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "C4_X39_Y25_N0_I22->LOCAL_INTERCONNECT_X40_Y26_N0_I28",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -25,
+    149
+   ],
+   [
+    -8,
+    -4
+   ],
+   [
+    -2,
+    -4
+   ],
+   [
+    9,
+    0
+   ]
+  ],
+  "code": [
+   [
+    -19,
+    -62
+   ],
+   [
+    -17,
+    -61
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "C4_X39_Y25_N0_I20->LOCAL_INTERCONNECT_X39_Y26_N0_I11",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    10,
+    158
+   ]
+  ],
+  "code": [
+   [
+    15,
+    -48
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "C4_X6_Y5_N0_I2->LOCAL_INTERCONNECT_X7_Y6_N0_I23",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -14,
+    -148
+   ]
+  ],
+  "code": [
+   [
+    -19,
+    -42
+   ]
+  ],
+  "in an identical validation design": true,
+  "status": "measured for its class",
+  "owner": "written by something (used in an identical validation design): an ownership gap in the check"
+ },
+ {
+  "switch": "C4_X1_Y25_N0_I21->LOCAL_INTERCONNECT_X1_Y25_N0_I12",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    20,
+    230
+   ]
+  ],
+  "code": [
+   [
+    13,
+    -55
+   ],
+   [
+    14,
+    -55
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "R4_X19_Y22_N0_I11->LOCAL_INTERCONNECT_X19_Y22_N0_I36",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -18,
+    -51
+   ],
+   [
+    -17,
+    -51
+   ]
+  ],
+  "code": [
+   [
+    -16,
+    -51
+   ],
+   [
+    -14,
+    -52
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "LE_BUFFER_X14_Y11_N0_I4->LOCAL_INTERCONNECT_X14_Y11_N0_I1",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -10,
+    -65
+   ]
+  ],
+  "code": [
+   [
+    13,
+    -3
+   ],
+   [
+    14,
+    -3
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "rule",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "LE_BUFFER_X27_Y15_N0_I15->LOCAL_INTERCONNECT_X27_Y15_N0_I33",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    9,
+    -47
+   ]
+  ],
+  "code": [
+   [
+    -16,
+    -27
+   ],
+   [
+    -15,
+    -27
+   ]
+  ],
+  "in an identical validation design": true,
+  "status": "rule",
+  "owner": "written by something (used in an identical validation design): an ownership gap in the check"
+ },
+ {
+  "switch": "C4_X4_Y23_N0_I7->LOCAL_INTERCONNECT_X4_Y26_N0_I9",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    22,
+    -322
+   ]
+  ],
+  "code": [
+   [
+    13,
+    -40
+   ],
+   [
+    14,
+    -40
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "LE_BUFFER_X2_Y22_N0_I19->LOCAL_INTERCONNECT_X2_Y22_N0_I10",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -2,
+    -55
+   ],
+   [
+    -2,
+    -24
+   ],
+   [
+    -2,
+    -21
+   ],
+   [
+    -1,
+    -55
+   ],
+   [
+    0,
+    -55
+   ],
+   [
+    1,
+    -55
+   ],
+   [
+    2,
+    -56
+   ],
+   [
+    3,
+    -56
+   ],
+   [
+    4,
+    -56
+   ],
+   [
+    5,
+    -56
+   ],
+   [
+    6,
+    -55
+   ],
+   [
+    7,
+    -55
+   ],
+   [
+    9,
+    -55
+   ]
+  ],
+  "code": [
+   [
+    13,
+    -43
+   ],
+   [
+    14,
+    -44
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "rule",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "C4_X8_Y25_N0_I13->LOCAL_INTERCONNECT_X9_Y25_N0_I30",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -13,
+    229
+   ],
+   [
+    -2,
+    -4
+   ],
+   [
+    9,
+    0
+   ]
+  ],
+  "code": [
+   [
+    -13,
+    -4
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "C4_X10_Y25_N0_I23->LOCAL_INTERCONNECT_X10_Y25_N0_I14",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    9,
+    0
+   ],
+   [
+    20,
+    221
+   ]
+  ],
+  "code": [
+   [
+    15,
+    -64
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "C4_X37_Y23_N0_I11->LOCAL_INTERCONNECT_X37_Y26_N0_I14",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    19,
+    -344
+   ],
+   [
+    22,
+    -343
+   ]
+  ],
+  "code": [
+   [
+    13,
+    -63
+   ],
+   [
+    15,
+    -63
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "C4_X7_Y25_N0_I14->LOCAL_INTERCONNECT_X8_Y26_N0_I31",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -23,
+    151
+   ],
+   [
+    9,
+    0
+   ]
+  ],
+  "code": [
+   [
+    -15,
+    -10
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "not: interior code at an irregular position, never seen used there (#72)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)"
+ },
+ {
+  "switch": "C4_X3_Y10_N0_I17->LOCAL_INTERCONNECT_X3_Y13_N0_I5",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    19,
+    45
+   ]
+  ],
+  "code": [
+   [
+    13,
+    -20
+   ],
+   [
+    15,
+    -20
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "C4_X11_Y25_N0_I13->LOCAL_INTERCONNECT_X12_Y26_N0_I30",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -13,
+    159
+   ],
+   [
+    -8,
+    -4
+   ],
+   [
+    -2,
+    -4
+   ]
+  ],
+  "code": [
+   [
+    -15,
+    -4
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "held": true
+ },
+ {
+  "switch": "LE_BUFFER_X22_Y8_N0_I15->LOCAL_INTERCONNECT_X22_Y8_N0_I33",
+  "run": "r3-242",
+  "extra cells (rel. to target anchor)": [
+   [
+    -9,
+    -44
+   ]
+  ],
+  "code": [
+   [
+    -16,
+    -27
+   ],
+   [
+    -15,
+    -27
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "rule",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "R4_X9_Y23_N0_I20->C4_X11_Y24_N0_I2",
+  "run": "r3-244",
+  "extra cells (rel. to target anchor)": [
+   [
+    -13,
+    -80
+   ]
+  ],
+  "code": [
+   [
+    19,
+    -78
+   ],
+   [
+    21,
+    -78
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "measured (pooled corner)",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "R4_X1_Y7_N0_I11->C4_X2_Y8_N0_I8",
+  "run": "r3-244",
+  "extra cells (rel. to target anchor)": [
+   [
+    -27,
+    -132
+   ]
+  ],
+  "code": [
+   [
+    19,
+    -118
+   ],
+   [
+    21,
+    -117
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "solved for its class (corpus, equal to the model)",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "R4_X25_Y11_N0_I14->C4_X27_Y12_N0_I10",
+  "run": "r3-244",
+  "extra cells (rel. to target anchor)": [
+   [
+    -347,
+    -133
+   ],
+   [
+    -345,
+    -133
+   ]
+  ],
+  "code": [
+   [
+    19,
+    -128
+   ],
+   [
+    20,
+    -128
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "measured for its class",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "R4_X28_Y18_N0_I14->C4_X28_Y19_N0_I10",
+  "run": "r3-244",
+  "extra cells (rel. to target anchor)": [
+   [
+    -18,
+    -122
+   ]
+  ],
+  "code": [
+   [
+    19,
+    -128
+   ],
+   [
+    21,
+    -128
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "measured for its class",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "R4_X18_Y18_N0_I14->C4_X20_Y19_N0_I10",
+  "run": "r3-244",
+  "extra cells (rel. to target anchor)": [
+   [
+    -79,
+    -133
+   ]
+  ],
+  "code": [
+   [
+    19,
+    -128
+   ],
+   [
+    20,
+    -128
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "measured for its class",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "R4_X18_Y26_N0_I14->C4_X20_Y27_N0_I10",
+  "run": "r3-244",
+  "extra cells (rel. to target anchor)": [
+   [
+    -79,
+    -133
+   ],
+   [
+    -77,
+    -133
+   ]
+  ],
+  "code": [
+   [
+    19,
+    -128
+   ],
+   [
+    20,
+    -128
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "measured for its class",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "R4_X25_Y14_N0_I4->C4_X27_Y15_N0_I3",
+  "run": "r3-244",
+  "extra cells (rel. to target anchor)": [
+   [
+    -345,
+    -80
+   ]
+  ],
+  "code": [
+   [
+    19,
+    -84
+   ],
+   [
+    20,
+    -83
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "measured (pooled corner)",
+  "owner": "unexplained",
+  "held": true
+ },
+ {
+  "switch": "R4_X19_Y11_N0_I6->R4_X23_Y11_N0_I5",
+  "run": "r3-244",
+  "extra cells (rel. to target anchor)": [
+   [
+    -157,
+    -40
+   ]
+  ],
+  "code": [
+   [
+    -19,
+    -24
+   ],
+   [
+    -17,
+    -23
+   ]
+  ],
+  "in an identical validation design": false,
+  "status": "rule",
+  "owner": "unexplained",
+  "held": true
+ }
+]

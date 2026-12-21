@@ -51,6 +51,7 @@
 "C4_X10_Y25_N0_I21->C4_X10_Y21_N0_I21": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
 "C4_X10_Y25_N0_I22->C4_X10_Y21_N0_I22": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
 "C4_X10_Y25_N0_I23->C4_X10_Y21_N0_I23": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
+"C4_X10_Y25_N0_I23->LOCAL_INTERCONNECT_X10_Y25_N0_I14": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X10_Y7_N0_I16->LOCAL_INTERCONNECT_X11_Y10_N0_I35": [
 [
 420,
@@ -119,6 +120,7 @@
 ],
 "C4_X11_Y20_N0_I22->LOCAL_INTERCONNECT_X11_Y23_N0_I11": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X11_Y25_N0_I13->C4_X11_Y21_N0_I13": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
+"C4_X11_Y25_N0_I13->LOCAL_INTERCONNECT_X12_Y26_N0_I30": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X11_Y25_N0_I14->C4_X11_Y21_N0_I14": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
 "C4_X11_Y25_N0_I15->C4_X11_Y21_N0_I15": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
 "C4_X11_Y25_N0_I16->C4_X11_Y21_N0_I16": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
@@ -254,6 +256,7 @@
 ]
 ],
 "C4_X19_Y8_N0_I12->LOCAL_INTERCONNECT_X20_Y11_N0_I27": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
+"C4_X1_Y25_N0_I21->LOCAL_INTERCONNECT_X1_Y25_N0_I12": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X20_Y16_N0_I18->LOCAL_INTERCONNECT_X21_Y19_N0_I31": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X20_Y20_N0_I18->LOCAL_INTERCONNECT_X21_Y23_N0_I31": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X20_Y24_N0_I11->LOCAL_INTERCONNECT_X20_Y26_N0_I14": [
@@ -455,6 +458,7 @@
 406
 ]
 ],
+"C4_X25_Y25_N0_I13->LOCAL_INTERCONNECT_X26_Y26_N0_I30": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X26_Y11_N0_I23->C4_X26_Y8_N0_I23": [
 [
 1480,
@@ -580,6 +584,7 @@
 2
 ]
 ],
+"C4_X35_Y25_N0_I13->LOCAL_INTERCONNECT_X36_Y25_N0_I30": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X35_Y2_N0_I14->LOCAL_INTERCONNECT_X35_Y5_N0_I9": [
 [
 1701,
@@ -623,6 +628,7 @@
 "C4_X37_Y20_N0_I14->LOCAL_INTERCONNECT_X38_Y23_N0_I23": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X37_Y21_N0_I13->LOCAL_INTERCONNECT_X37_Y23_N0_I13": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X37_Y21_N0_I13->LOCAL_INTERCONNECT_X38_Y24_N0_I28": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
+"C4_X37_Y23_N0_I11->LOCAL_INTERCONNECT_X37_Y26_N0_I14": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X37_Y5_N0_I13->LOCAL_INTERCONNECT_X38_Y8_N0_I28": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X37_Y5_N0_I15->LOCAL_INTERCONNECT_X38_Y8_N0_I35": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X37_Y8_N0_I14->LOCAL_INTERCONNECT_X38_Y11_N0_I23": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
@@ -635,6 +641,7 @@
 "C4_X38_Y17_N0_I23->LOCAL_INTERCONNECT_X38_Y19_N0_I9": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X38_Y21_N0_I22->LOCAL_INTERCONNECT_X38_Y23_N0_I14": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X38_Y21_N0_I23->LOCAL_INTERCONNECT_X38_Y23_N0_I9": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
+"C4_X38_Y25_N0_I17->LOCAL_INTERCONNECT_X39_Y26_N0_I33": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X38_Y5_N0_I22->LOCAL_INTERCONNECT_X38_Y7_N0_I14": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X38_Y5_N0_I23->LOCAL_INTERCONNECT_X38_Y7_N0_I9": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X38_Y9_N0_I22->LOCAL_INTERCONNECT_X38_Y11_N0_I14": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
@@ -655,6 +662,8 @@
 0
 ]
 ],
+"C4_X39_Y25_N0_I20->LOCAL_INTERCONNECT_X39_Y26_N0_I11": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
+"C4_X39_Y25_N0_I22->LOCAL_INTERCONNECT_X40_Y26_N0_I28": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X39_Y4_N0_I22->LOCAL_INTERCONNECT_X40_Y5_N0_I28": [
 [
 1939,
@@ -671,6 +680,7 @@
 2
 ]
 ],
+"C4_X3_Y10_N0_I17->LOCAL_INTERCONNECT_X3_Y13_N0_I5": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X3_Y2_N0_I11->LOCAL_INTERCONNECT_X4_Y5_N0_I28": [
 [
 173,
@@ -681,6 +691,7 @@
 ]
 ],
 "C4_X3_Y8_N0_I22->LOCAL_INTERCONNECT_X3_Y11_N0_I11": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
+"C4_X4_Y23_N0_I7->LOCAL_INTERCONNECT_X4_Y26_N0_I9": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X4_Y8_N0_I18->LOCAL_INTERCONNECT_X5_Y11_N0_I31": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X5_Y0_N0_I30->LOCAL_INTERCONNECT_X6_Y0_N0_I21": [
 [
@@ -717,6 +728,7 @@
 406
 ]
 ],
+"C4_X5_Y10_N0_I11->LOCAL_INTERCONNECT_X5_Y12_N0_I14": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X5_Y21_N0_I13->LOCAL_INTERCONNECT_X5_Y23_N0_I13": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X5_Y21_N0_I13->LOCAL_INTERCONNECT_X6_Y24_N0_I28": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X5_Y21_N0_I15->LOCAL_INTERCONNECT_X6_Y24_N0_I35": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
@@ -888,6 +900,7 @@
 "C4_X8_Y21_N0_I18->LOCAL_INTERCONNECT_X8_Y24_N0_I2": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X8_Y21_N0_I20->LOCAL_INTERCONNECT_X8_Y23_N0_I8": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X8_Y25_N0_I13->C4_X8_Y21_N0_I13": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
+"C4_X8_Y25_N0_I13->LOCAL_INTERCONNECT_X9_Y25_N0_I30": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X8_Y25_N0_I14->C4_X8_Y21_N0_I14": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
 "C4_X8_Y25_N0_I15->C4_X8_Y21_N0_I15": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
 "C4_X8_Y25_N0_I16->C4_X8_Y21_N0_I16": "precaution (2026-12-20, #72): certified shape at a hole-edge position where none of its switches has been seen existing; probe pending",
@@ -1027,6 +1040,7 @@
 0
 ]
 ],
+"LE_BUFFER_X14_Y11_N0_I4->LOCAL_INTERCONNECT_X14_Y11_N0_I1": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "LE_BUFFER_X14_Y15_N0_I30->C4_X13_Y11_N0_I23": [
 [
 780,
@@ -1398,6 +1412,7 @@
 110
 ]
 ],
+"LE_BUFFER_X21_Y5_N0_I19->LOCAL_INTERCONNECT_X21_Y5_N0_I10": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "LE_BUFFER_X22_Y10_N0_I31->C4_X22_Y6_N0_I23": [
 [
 1082,
@@ -1424,6 +1439,7 @@
 "LE_BUFFER_X22_Y4_N0_I3->C4_X21_Y0_N0_I13": "#72 (Kepler, 2026-12-20): refused by Quartus in 4 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X22_Y4_N0_I6->C4_X22_Y0_N0_I14": "#60 static mux check: code outside its mux block (muxcheck.py), bottom-edge family of #58",
 "LE_BUFFER_X22_Y4_N0_I9->C4_X21_Y0_N0_I15": "#72 (Kepler, 2026-12-20): refused by Quartus in 14 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
+"LE_BUFFER_X22_Y8_N0_I15->LOCAL_INTERCONNECT_X22_Y8_N0_I33": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "LE_BUFFER_X23_Y4_N0_I2->C4_X23_Y0_N0_I12": "#72 (Kepler, 2026-12-20): refused by Quartus in 65 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X23_Y4_N0_I21->C4_X23_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 64 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
 "LE_BUFFER_X23_Y4_N0_I23->C4_X23_Y0_N0_I20": "#72 (Kepler, 2026-12-20): refused by Quartus in 52 forced builds, never seen existing; LE_BUFFER Y4 -> C4 Y0 (bottom edge)",
@@ -1682,6 +1698,7 @@
 2
 ]
 ],
+"LE_BUFFER_X2_Y22_N0_I19->LOCAL_INTERCONNECT_X2_Y22_N0_I10": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "LE_BUFFER_X30_Y11_N0_I1->R4_X26_Y11_N0_I20": [
 [
 1589,
@@ -2984,6 +3001,7 @@
 110
 ]
 ],
+"R4_X18_Y18_N0_I14->C4_X20_Y19_N0_I10": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
 "R4_X18_Y24_N0_I31->R4_X14_Y24_N0_I29": [
 [
 1051,
@@ -2993,6 +3011,7 @@
 0
 ]
 ],
+"R4_X18_Y26_N0_I14->C4_X20_Y27_N0_I10": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
 "R4_X18_Y4_N0_I18->LOCAL_INTERCONNECT_X19_Y4_N0_I16": [
 [
 1057,
@@ -3063,6 +3082,7 @@
 110
 ]
 ],
+"R4_X19_Y11_N0_I6->R4_X23_Y11_N0_I5": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
 "R4_X19_Y19_N0_I15->LOCAL_INTERCONNECT_X22_Y19_N0_I37": [
 [
 950,
@@ -3081,6 +3101,7 @@
 2
 ]
 ],
+"R4_X19_Y22_N0_I11->LOCAL_INTERCONNECT_X19_Y22_N0_I36": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "R4_X1_Y10_N0_I31->LOCAL_INTERCONNECT_X1_Y10_N0_I28": [
 [
 71,
@@ -3099,6 +3120,7 @@
 0
 ]
 ],
+"R4_X1_Y7_N0_I11->C4_X2_Y8_N0_I8": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
 "R4_X20_Y22_N0_I15->LOCAL_INTERCONNECT_X23_Y22_N0_I37": [
 [
 1158,
@@ -3304,6 +3326,8 @@
 "R4_X24_Y22_N0_I19->LOCAL_INTERCONNECT_X27_Y22_N0_I30": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "R4_X24_Y26_N0_I19->LOCAL_INTERCONNECT_X27_Y26_N0_I30": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "R4_X24_Y6_N0_I19->LOCAL_INTERCONNECT_X27_Y6_N0_I30": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
+"R4_X25_Y11_N0_I14->C4_X27_Y12_N0_I10": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
+"R4_X25_Y14_N0_I4->C4_X27_Y15_N0_I3": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
 "R4_X26_Y11_N0_I4->C4_X28_Y12_N0_I4": [
 [
 144,
@@ -3366,6 +3390,7 @@
 2
 ]
 ],
+"R4_X28_Y18_N0_I14->C4_X28_Y19_N0_I10": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
 "R4_X28_Y19_N0_I12->R4_X32_Y19_N0_I11": [
 [
 1799,
@@ -3945,7 +3970,8 @@
 1
 ]
 ],
-"R4_X8_Y6_N0_I19->LOCAL_INTERCONNECT_X11_Y6_N0_I30": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending"
+"R4_X8_Y6_N0_I19->LOCAL_INTERCONNECT_X11_Y6_N0_I30": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
+"R4_X9_Y23_N0_I20->C4_X11_Y24_N0_I2": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner"
 },
 "held_class_keys": {
 "C4|19|-1|-2|LOCAL_INTERCONNECT|23|x6y2": "#52 r3-161: a model-only cell set in every build (the class code may lack it)",
