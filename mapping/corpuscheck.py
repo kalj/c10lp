@@ -36,6 +36,7 @@ WF, WR = (-30, 34), (-400, 400)
 MINWITH = 4
 CAP = 300
 WCAP = 40
+SEEDKIND = os.environ.get("C10LP_CC_SEED", "drop")
 TRACE = os.environ.get("C10LP_CC_TRACE") == "1"
 NOCTL = os.environ.get("C10LP_CC_NOCTL") == "1"
 
@@ -369,6 +370,41 @@ def main() -> int:
             # long-wire input's cell farthest from its other cells (13 / 24 rows away by design: an out-of-block drop,
             # the kind #60's real cases were; Kepler on #71, 2026-12-21)
             c = max(sorted(code), key=lambda x: sum(abs(x[1] - y[1]) for y in code)) if far else rnd.choice(sorted(code))
+            if SEEDKIND == "swap":
+                # Kepler (#71): two inputs' codes exchanged; the check should see the swapped-in cells unset
+                others = [w for w in sorted(M[v]) if w != u and M[v][w] != code]
+                if others:
+                    w = rnd.choice(others)
+                    st2, info2 = check_one(u, v, M[v][w], sub, ix, f0, l0, sib)
+                    seeded[("swap", "caught" if st2 == "missing" else "missed")] += 1
+                continue
+            if SEEDKIND == "upstream":
+                # Kepler (#71): a cell dropped from the code of the hop that drives u (as if that class code lacked it):
+                # in the builds using u -> v, the cell is then explained by nothing and must be reported as unowned
+                drv = collections.Counter(h for b in uses.get((u, v), [])[:WCAP] for h in ix["hops"][b] if h[1] == u)
+                if not drv:
+                    continue
+                dh = drv.most_common(1)[0][0]
+                k = _EXPL["kof"].get(dh) or "|".join(map(str, CS.key_of(dh[0], dh[1], anc, MA) or ()))
+                if not acc.get(k):
+                    continue
+                dpv = CS.parse(dh[1]); da = CS.vanchor(dpv[1], dpv[2], anc)
+                if not da:
+                    continue
+                dc = rnd.choice(sorted(map(tuple, acc[k]["code"])))
+                cell = (da[0] + dc[0] - f0, da[1] + dc[1] - l0)
+                saved = acc[k]
+                acc[k] = dict(saved, code=[x for x in saved["code"] if tuple(x) != dc])
+                _EXPL["memo"] = {}
+                # only the builds where dh drives u (Kepler: 'unowned for the builds that use it')
+                sub2 = dict(sub)
+                sub2[(u, v)] = [b for b in sub.get((u, v), []) if dh in ix["hops"][b]]
+                st2, info2 = check_one(u, v, code, sub2, ix, f0, l0, sib)
+                acc[k] = saved
+                _EXPL["memo"] = {}
+                seeded[("upstream", "caught" if st2 == "missing" and cell in info2 else
+                        "not checkable (too few builds with that driver)" if st2 == "not checkable" else "missed")] += 1
+                continue
             st2, info2 = check_one(u, v, code - {c}, sub, ix, f0, l0, sib)
             rest = [x for x in code if x != c]
             inb = all(abs(c[1] - y[1]) <= 1 and abs(c[0] - y[0]) <= 3 for y in rest)
