@@ -61,30 +61,32 @@ def lut_cells() -> np.ndarray:
     return _LUT
 
 
-_WIN = {}                                                # per mux: (build, f0, l0) -> window (cleared per mux)
+_WIN = {}                                                # per mux: (build, f0, l0, frames) -> window (cleared per mux)
+_FR = {}                                                 # the current hop's frame range (set in check_one)
 
 
 def lut_rel(f0: int, l0: int) -> frozenset:
     """The LUT cells inside the window around (f0, l0), relative to it (once per mux: np.isin against the die's ~250,000
     LUT cells on every window made r3-238 CPU-bound)."""
     lc = lut_cells()
-    lo, hi = np.searchsorted(lc, [(f0 + WF[0]) * ROW, (f0 + WF[1] + 1) * ROW])
+    lo, hi = np.searchsorted(lc, [(f0 - 1000) * ROW, (f0 + 1000) * ROW])
     w = lc[lo:hi]
     f, r = w // ROW, w % ROW
     sel = (r >= l0 + WR[0]) & (r <= l0 + WR[1])
     return frozenset(zip((f[sel] - f0).tolist(), (r[sel] - l0).tolist()))
 
 
-def window(cells: np.ndarray, f0: int, l0: int, b: int = None) -> frozenset:
-    if b is not None and (b, f0, l0) in _WIN:
-        return _WIN[(b, f0, l0)]
-    lo, hi = np.searchsorted(cells, [(f0 + WF[0]) * ROW, (f0 + WF[1] + 1) * ROW])
+def window(cells: np.ndarray, f0: int, l0: int, b: int = None, fr=None) -> frozenset:
+    fr = fr or _FR.get("cur") or WF
+    if b is not None and (b, f0, l0, fr) in _WIN:
+        return _WIN[(b, f0, l0, fr)]
+    lo, hi = np.searchsorted(cells, [(f0 + fr[0]) * ROW, (f0 + fr[1] + 1) * ROW])
     w = cells[lo:hi]
     f, r = w // ROW, w % ROW
     sel = (r >= l0 + WR[0]) & (r <= l0 + WR[1])
     out = frozenset(zip((f[sel] - f0).tolist(), (r[sel] - l0).tolist())) - _WIN.get(("lut", f0, l0), frozenset())
     if b is not None:
-        _WIN[(b, f0, l0)] = out
+        _WIN[(b, f0, l0, fr)] = out
     return out
 
 
@@ -148,6 +150,12 @@ def why_gone(c, u, v, uses, ix, f0, l0, sib):
 
 def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     """-> ("not checkable", reason) or ("ok", set()) or ("missing", cells)."""
+    # the window covers the source's position too (fixed member LE_BUFFER_X30_Y11_I1 -> R4_X26_Y11_I20, #60: its
+    # missing cell lies 118 frames from v, in the source's LAB; frames -30..34 around v never saw it)
+    E_ = _EXPL
+    pu = E_["CS"].parse(u) if E_.get("CS") else None
+    au = (E_["CS"].vanchor(pu[1], pu[2], E_["anc"]) or E_["CS"].vanchor(pu[1], max(pu[2], 1), E_["anc"])) if pu else None
+    _FR["cur"] = (min(WF[0], au[0] - f0 + WF[0]), max(WF[1], au[0] - f0 + WF[1])) if au else WF
     with_ = uses.get((u, v), [])
     # builds where u is pin-sourced (no hop into u: the route reader drops the I/O block's hop) carry the I/O switch's
     # own cells, which no code here can explain (r3-243: C4_X28_Y25_I19's far cell, set in all 6 pin-sourced builds
@@ -210,7 +218,7 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
         if not always - code:
             break
     miss = always - code
-    if miss and u.startswith("LE_BUFFER"):
+    if miss and u.startswith("LE_BUFFER") and os.environ.get("C10LP_CC_NOLEBAND") != "1":
         # the source LE's own configuration (switchmodel.LE_BAND, frames -12..+9 of the LE, its rows): output selects
         # are written with the LE, not by the hop's code. r3-241: 16 of 17 flags were exactly that (eastward links: the
         # second-path select at +8; westward: frame -1 of the LE, the direct select's row)
@@ -224,6 +232,57 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     return ("missing", miss) if miss else ("ok", set())
 
 
+def fixed_members(path, anc, acc, CS, MA, L) -> int:
+    """--hops FILE (Kepler on #71: #60's three and #58's two as fixed members): each named switch checked with the
+    model's cells as its code (the code that failed), its siblings with their accepted codes.  Caught = flagged with a
+    cell the model's code lacks."""
+    import lutpos
+    import switchmodel as S
+    m_ = S.Model()
+    import certify
+    st_ = certify.Strict(m_)
+    hops = json.load(open(path))
+    ix = CS.load_index()
+    _EXPL.update(ix=ix, acc=acc, anc=anc, CS=CS, MA=MA, kof={}, memo={})
+    want = {h.split("->")[1] for h in hops}
+    srcs = {h.split("->")[0] for h in hops}
+    uses = collections.defaultdict(list)
+    for b, hs in enumerate(ix["hops"]):
+        for h in hs:
+            if h[1] in want or h[0] in srcs:
+                uses[h].append(b)
+    out = {}
+    for h in hops:
+        u, v = h.split("->")
+        pv = CS.parse(v)
+        # row 0 (the I/O row) has no anchor of its own; any fixed point serves for relative codes: the LAB row above
+        an = CS.vanchor(pv[1], pv[2], anc) or (CS.vanchor(pv[1], 1, anc) if pv[2] == 0 else None)
+        cells = m_.bits(u, v)
+        if not (an and cells):
+            out[h] = "no anchor or no model cells"; continue
+        f0, l0 = an
+        code = frozenset((f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in cells)
+        sib = {}
+        for (a_, b_), _bs in uses.items():
+            if b_ == v and a_ != u:
+                k = CS.key_of(a_, v, anc, MA)
+                ks = "|".join(map(str, k)) if k else None
+                if ks in acc:
+                    sib[a_] = frozenset(map(tuple, acc[ks]["code"]))
+                elif st_.status(a_, v).startswith(("rule", "measured", "solved")):
+                    # no solved key (row 0: #58's targets): the cells certify writes for a certified sibling
+                    c_ = m_.bits(a_, v)
+                    if c_:
+                        sib[a_] = frozenset((f - f0, i + lutpos.PLANE_START[p_] - l0) for f, i, p_ in c_)
+        _WIN.clear(); _EXPL["memo"] = {}; _WIN[("lut", f0, l0)] = lut_rel(f0, l0)
+        st, info = check_one(u, v, code, uses, ix, f0, l0, sib)
+        out[h] = {"verdict": st, "detail": sorted(info) if isinstance(info, (set, frozenset)) else info,
+                  "model code": sorted(code), "builds with the hop": len(uses.get((u, v), []))}
+        print(h, "->", st, out[h]["detail"] if st != "ok" else "", f"({out[h]['builds with the hop']} builds)", flush=True)
+    json.dump(out, open(os.path.join(OUT, "corpuscheck_fixed.json"), "w"), indent=0)
+    return 0
+
+
 def main() -> int:
     import basegen as B
     import classsolve as CS
@@ -234,6 +293,8 @@ def main() -> int:
     rnd = random.Random(int(a[a.index("--seed") + 1]) if "--seed" in a else 71)
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
+    if "--hops" in a:
+        return fixed_members(a[a.index("--hops") + 1], anc, acc, CS, MA, L)
     tkind = a[a.index("--target") + 1] if "--target" in a else "LOCAL_INTERCONNECT"
     far = "--far" in a
     M = L.muxes(os.path.join(OUT, "measured_classsolve_accepted.json"), tkind)
