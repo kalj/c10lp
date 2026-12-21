@@ -332,6 +332,7 @@ class Model:
         self._fix = None                                 # cross-check corrections (hopfix.json)
         self._oc = None                                  # #52 over-claim corrections (overclaim_fix.json, goal D)
         self._lc = None                                  # #59 long-wire codes (longcodes_goald.json, C10LP_GOALD_LONG)
+        self._e71 = None                                 # #71 entry codes (entry71_codes.json, C10LP_ENTRY71, off by default)
         self._iop = None                                 # long-wire hops by correlation (measured_iopath.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
         self._longwire = None                            # hops onto / off R24 and C16 (longwire.json)
@@ -489,6 +490,15 @@ class Model:
                 if f"{u}->{v}" in self._lc:
                     b = list(self._lc[f"{u}->{v}"])
                     self._w = "longsolve"
+            if b is None and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "0") == "1":
+                # #71 entry (Kepler's conditions, Karl's option B, 2026-12-21): line-mux inputs the model lacks, whose
+                # mux passed the entry checks (static + corpus), at the position's code; behind a flag, OFF by default
+                if self._e71 is None:
+                    self._e71 = {k: [tuple(c) for c in e] for k, e in _opt(os.path.join(OUT, "entry71_codes.json"), {}).items()
+                                 if not k.startswith("_")}
+                if f"{u}->{v}" in self._e71:
+                    b = list(self._e71[f"{u}->{v}"])
+                    self._w = "entry71"
             if b and os.environ.get("C10LP_GOALD") == "1":
                 # #52 over-claims (goal D only; mapping/overclaimfix.py): where the switch model claims the accepted
                 # class code's cells plus more, and direct measurement (r3-161 and its local part) showed the extra

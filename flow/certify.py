@@ -299,6 +299,13 @@ class Strict:
                 self.csol.setdefault(k_, e_)
                 if self.exists is not None:
                     self.exists.setdefault(k_, set()).update(tuple(p_) for p_ in e_.get("die_positions_routed", ()))
+        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "0") == "1":
+            # #71 entry (off by default): the entered line-mux keys, with the positions where Quartus is seen to use them
+            _ek = load("entry71_keys.json").get("keys", {}) if load("entry71_keys.json") else {}
+            for k_, e_ in _ek.items():
+                self.csol.setdefault(k_, e_)
+                if self.exists is not None:
+                    self.exists.setdefault(k_, set()).update(tuple(p_) for p_ in e_.get("die_positions_routed", ()))
         # hops Quartus refused in a cross-check (hopfix.json "refused"): no other source may certify them (review T2:
         # three had a correlation code that won)
         _hf = load("hopfix.json")
