@@ -34,6 +34,7 @@ OUT = os.path.join(HERE, "out")
 ROW = 1 << 16
 WF, WR = (-30, 34), (-400, 400)
 MINWITH = 4
+CAP = 300
 
 
 _LUT = None
@@ -57,13 +58,31 @@ def lut_cells() -> np.ndarray:
     return _LUT
 
 
-def window(cells: np.ndarray, f0: int, l0: int) -> frozenset:
-    lo, hi = np.searchsorted(cells, [(f0 + WF[0]) * ROW, (f0 + WF[1] + 1) * ROW])
-    w = cells[lo:hi]
-    w = w[~np.isin(w, lut_cells())]
+_WIN = {}                                                # per mux: (build, f0, l0) -> window (cleared per mux)
+
+
+def lut_rel(f0: int, l0: int) -> frozenset:
+    """The LUT cells inside the window around (f0, l0), relative to it (once per mux: np.isin against the die's ~250,000
+    LUT cells on every window made r3-238 CPU-bound)."""
+    lc = lut_cells()
+    lo, hi = np.searchsorted(lc, [(f0 + WF[0]) * ROW, (f0 + WF[1] + 1) * ROW])
+    w = lc[lo:hi]
     f, r = w // ROW, w % ROW
     sel = (r >= l0 + WR[0]) & (r <= l0 + WR[1])
     return frozenset(zip((f[sel] - f0).tolist(), (r[sel] - l0).tolist()))
+
+
+def window(cells: np.ndarray, f0: int, l0: int, b: int = None) -> frozenset:
+    if b is not None and (b, f0, l0) in _WIN:
+        return _WIN[(b, f0, l0)]
+    lo, hi = np.searchsorted(cells, [(f0 + WF[0]) * ROW, (f0 + WF[1] + 1) * ROW])
+    w = cells[lo:hi]
+    f, r = w // ROW, w % ROW
+    sel = (r >= l0 + WR[0]) & (r <= l0 + WR[1])
+    out = frozenset(zip((f[sel] - f0).tolist(), (r[sel] - l0).tolist())) - _WIN.get(("lut", f0, l0), frozenset())
+    if b is not None:
+        _WIN[(b, f0, l0)] = out
+    return out
 
 
 _EXPL = {}
@@ -112,11 +131,17 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     if len(ws) < 2:
         return "not checkable", "fewer than 2 other inputs routed"
     ctl = [x for (a, b), bs in uses.items() if a == u and b != v for x in bs if x not in wb]
+    # at most CAP sibling and CAP control builds, drawn at random (a common input has thousands; r3-238 CPU-bound)
+    rs = random.Random(hash((u, v)) & 0xFFFF)
+    if len(oth) > CAP:
+        oth = rs.sample(oth, CAP)
+    if len(ctl) > CAP:
+        ctl = rs.sample(ctl, CAP)
     if not ctl:
         return "not checkable", "no control (u routed elsewhere)"
     always = None
     for b in with_:
-        w = window(ix["cells"][b], f0, l0) - explained(b, (u, v), f0, l0)
+        w = window(ix["cells"][b], f0, l0, b) - explained(b, (u, v), f0, l0)
         always = w if always is None else always & w
     # a cell set in a build routing another input w counts against it only where w's own code doesn't explain it: a group
     # cell shared with w is set whenever w is used, and dropping it from u's code must still be seen (v1 subtracted every
@@ -124,11 +149,11 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     # explains nothing
     sib = sib or {}
     for b, w_ in oth:
-        always = always - (window(ix["cells"][b], f0, l0) - sib.get(w_, frozenset()))
+        always = always - (window(ix["cells"][b], f0, l0, b) - sib.get(w_, frozenset()))
         if not always - code:
             break
     for b in ctl:
-        always = always - window(ix["cells"][b], f0, l0)
+        always = always - window(ix["cells"][b], f0, l0, b)
         if not always - code:
             break
     miss = always - code
@@ -169,8 +194,10 @@ def main() -> int:
         if not an:
             continue
         f0, l0 = an
+        _WIN[("lut", f0, l0)] = lut_rel(f0, l0)
         # (by_v / by_u: was a scan of all of 'uses' per mux, quadratic: r3-237 ran > 3 h)
         _EXPL["memo"] = {}                               # per mux: the memo grew without bound (r3-237: 45 GB)
+        _WIN.clear()
         if len(_EXPL["kof"]) > 2_000_000:
             _EXPL["kof"].clear()
         sub = {k: uses[k] for k in by_v.get(v, ())}
