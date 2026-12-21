@@ -466,6 +466,7 @@
 ],
 "C4_X27_Y20_N0_I22->LOCAL_INTERCONNECT_X27_Y23_N0_I11": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X27_Y8_N0_I22->LOCAL_INTERCONNECT_X27_Y11_N0_I11": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
+"C4_X28_Y25_N0_I19->LOCAL_INTERCONNECT_X29_Y26_N0_I35": "#71 (Kepler, 2026-12-21): the corpus check finds a cell 150 rows away always set with this hop and owned by no code; held as a possible #60 case until explained (r3-243: is the wire pin-sourced?)",
 "C4_X30_Y13_N0_I22->LOCAL_INTERCONNECT_X30_Y15_N0_I14": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X30_Y13_N0_I23->LOCAL_INTERCONNECT_X30_Y15_N0_I9": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X30_Y17_N0_I22->LOCAL_INTERCONNECT_X30_Y19_N0_I14": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
