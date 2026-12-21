@@ -170,6 +170,9 @@ def main() -> int:
             continue
         f0, l0 = an
         # (by_v / by_u: was a scan of all of 'uses' per mux, quadratic: r3-237 ran > 3 h)
+        _EXPL["memo"] = {}                               # per mux: the memo grew without bound (r3-237: 45 GB)
+        if len(_EXPL["kof"]) > 2_000_000:
+            _EXPL["kof"].clear()
         sub = {k: uses[k] for k in by_v.get(v, ())}
         for u_ in M[v]:
             for k in by_u.get(u_, ()):

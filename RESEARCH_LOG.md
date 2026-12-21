@@ -3497,3 +3497,4 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
 - 2026-12-21 05:30 **Validation after the die-wide guard (f2e1c5e tables, local wd42):** 200 designs, 149 certified, 149 / 149 identical incl. the header sum, 0 false.
 - 2026-12-21 06:30 **Big-design validation after the die-wide guard (local big43):** 
 - 2026-12-21 08:04 **corpuscheck:** the per-mux selection scanned all of 'uses' for every mux (quadratic; r3-237 at > 3 h); now indexed by target and source. Same results on the local 200-mux run (78 ok, 6 flagged, seeded 40 / 52), 7.5 min.
+- 2026-12-21 08:13 **r3-237 stopped by Karl at ~45 GB and growing:** corpuscheck's explained-cells memo (per build and anchor) and key cache were never cleared. Now the memo is per mux and the key cache capped; the full-index run goes in chunks of 250 muxes per process.
