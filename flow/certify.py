@@ -230,15 +230,18 @@ class Strict:
     _OBSERVED = None
 
     def _irregular(self, status: str, u: str, v: str) -> str:
-        """#72 (Karl, 2026-12-20: P1): goal C's rule tier and the class-measurement tier carry interior codes; where the
-        wire set differs (an end in the LAB grid hole's surroundings X1-X10 Y13-Y21, or in the bottom row Y0) they
-        certified 73 switches Quartus refuses.  There, goal D accepts them only for a hop Quartus is seen to use (any
-        committed existence file: routed, or honoured in a forced route): Kepler's 'existence per input' on #71."""
+        """#72 (Karl, 2026-12-20: P1): goal C's rule tier and the class-measurement tier carry codes measured elsewhere; at
+        the hole's surroundings (X1-X10 Y13-Y21) and the bottom row they certified 73 switches Quartus refuses.  Goal D
+        accepts them only for a hop Quartus is seen to use (any committed existence file: routed, honoured in a forced
+        route, or used in an identical certified design), die-wide since 2026-12-21 (Kepler on #72: the mechanism isn't
+        geographic; it removed 2,620 switches, all with source wires no known switch drives).  C10LP_GUARD_ALL=0: the
+        two regions only."""
         if os.environ.get("C10LP_GOALD") != "1":
             return status
         ends = [re.search(r"_X(\d+)_Y(\d+)_", w + "_") for w in (u, v)]
         xy = [(int(m_[1]), int(m_[2])) for m_ in ends if m_]
-        if not any((1 <= x <= 10 and 13 <= y <= 21) or y == 0 for x, y in xy):
+        if os.environ.get("C10LP_GUARD_ALL", "1") != "1" and \
+                not any((1 <= x <= 10 and 13 <= y <= 21) or y == 0 for x, y in xy):
             return status
         if Strict._OBSERVED is None:
             import glob

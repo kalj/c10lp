@@ -87,3 +87,4 @@ the periphery from `periph.py`'s per-pin models, then the I/O tile cells.
 
 Each task gets a time box; when it stops producing results it is parked with a note. Each milestone ends with a board
 run, or a byte-exact check where the board can't show it. The test bench stays as it is (D1..D5) until it limits us.
+| 2026-12-11 .. 2026-12-20 | The routing fuzzer (mapping/rcffuzz.py) never used LE slots 26 / 30 as route sources (since 28da53f, no reason recorded). Coverage and existence figures from that period could not reach switches sourced there (2,792 of the never-seen certified switches); lifted by C10LP_FUZZ_ALLSLOTS=1 (435ae58) |
