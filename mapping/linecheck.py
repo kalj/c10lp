@@ -61,7 +61,7 @@ def check(codes: dict) -> dict:
     return bad
 
 
-def muxes(accfile: str) -> dict:
+def muxes(accfile: str, prefix: str = "LOCAL_INTERCONNECT") -> dict:
     import basegen as B
     import classsolve as CS
     import muxanalyse as MA
@@ -70,7 +70,7 @@ def muxes(accfile: str) -> dict:
     ins = collections.defaultdict(list)
     for h in json.load(open(os.path.join(OUT, "strict_switches_goald.json"))):
         a, b = h.split("->")
-        if b.startswith("LOCAL_INTERCONNECT"):
+        if b.startswith(prefix):
             ins[b].append(a)
     out = {}
     for v, us in ins.items():

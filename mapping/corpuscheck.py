@@ -149,6 +149,11 @@ def why_gone(c, u, v, uses, ix, f0, l0, sib):
 def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     """-> ("not checkable", reason) or ("ok", set()) or ("missing", cells)."""
     with_ = uses.get((u, v), [])
+    # builds where u is pin-sourced (no hop into u: the route reader drops the I/O block's hop) carry the I/O switch's
+    # own cells, which no code here can explain (r3-243: C4_X28_Y25_I19's far cell, set in all 6 pin-sourced builds
+    # whatever the target); they say nothing about this hop's code
+    if not u.startswith("LE_BUFFER") and _EXPL.get("ix") is not None:
+        with_ = [b for b in with_ if any(h[1] == u for h in _EXPL["ix"]["hops"][b])]
     if len(with_) < MINWITH:
         return "not checkable", "fewer than 4 builds with the hop"
     # at most WCAP builds with the hop, random: each costs a walk over all of its hops in explained(); a common hop has
@@ -229,8 +234,26 @@ def main() -> int:
     rnd = random.Random(int(a[a.index("--seed") + 1]) if "--seed" in a else 71)
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
-    M = L.muxes(os.path.join(OUT, "measured_classsolve_accepted.json"))
-    sample = rnd.sample(sorted(v for v, c in M.items() if not L.check(c)), min(nmux, len(M)))
+    tkind = a[a.index("--target") + 1] if "--target" in a else "LOCAL_INTERCONNECT"
+    far = "--far" in a
+    M = L.muxes(os.path.join(OUT, "measured_classsolve_accepted.json"), tkind)
+    if far:
+        # long-wire inputs aren't solved keys (certified by correlation): add them with the cells certify writes for
+        # them, the model's, relative to the target's anchor
+        import lutpos
+        import switchmodel as S
+        m_ = S.Model()
+        for h in json.load(open(os.path.join(OUT, "strict_switches_goald.json"))):
+            u_, v_ = h.split("->")
+            if v_.startswith(tkind) and u_.startswith(("R24", "C16")):
+                pv_ = CS.parse(v_)
+                an_ = CS.vanchor(pv_[1], pv_[2], anc) if pv_ else None
+                cells = m_.bits(u_, v_) if an_ else None
+                if cells:
+                    M.setdefault(v_, {})[u_] = frozenset((f - an_[0], i + lutpos.PLANE_START[p] - an_[1]) for f, i, p in cells)
+    pool = sorted(v for v, c in M.items() if (tkind != "LOCAL_INTERCONNECT" or not L.check(c))
+                  and (not far or any(u.startswith(("R24", "C16")) for u in c)))
+    sample = rnd.sample(pool, min(nmux, len(pool)))
     want = set(sample)
     ix = CS.load_index()
     _EXPL.update(ix=ix, acc=acc, anc=anc, CS=CS, MA=MA, kof={})
@@ -275,10 +298,15 @@ def main() -> int:
                 finds.append({"hop": f"{u}->{v}", "code": sorted(code), "always set, not explained": sorted(info)})
             if st == "not checkable" or len(code) < 2:
                 continue
-            # class-level seeding: the code without one of its cells (as it would be at every position)
-            c = rnd.choice(sorted(code))
+            if far and not u.startswith(("R24", "C16")):
+                continue
+            # class-level seeding: the code without one of its cells (as it would be at every position); --far: the
+            # long-wire input's cell farthest from its other cells (13 / 24 rows away by design: an out-of-block drop,
+            # the kind #60's real cases were; Kepler on #71, 2026-12-21)
+            c = max(sorted(code), key=lambda x: sum(abs(x[1] - y[1]) for y in code)) if far else rnd.choice(sorted(code))
             st2, info2 = check_one(u, v, code - {c}, sub, ix, f0, l0, sib)
-            inb = -1 <= c[0] - min(x[0] for x in code) <= 3 and abs(c[1] - min(x[1] for x in code)) <= 1
+            rest = [x for x in code if x != c]
+            inb = all(abs(c[1] - y[1]) <= 1 and abs(c[0] - y[0]) <= 3 for y in rest)
             seeded[("in block" if inb else "outside", "caught" if st2 == "missing" and c in info2 else "missed")] += 1
             if TRACE and not (st2 == "missing" and c in info2):
                 seeded[("missed because", why_gone(c, u, v, sub, ix, f0, l0, sib))] += 1
