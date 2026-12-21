@@ -35,6 +35,7 @@ ROW = 1 << 16
 WF, WR = (-30, 34), (-400, 400)
 MINWITH = 4
 CAP = 300
+WCAP = 40
 
 
 _LUT = None
@@ -121,6 +122,10 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     with_ = uses.get((u, v), [])
     if len(with_) < MINWITH:
         return "not checkable", "fewer than 4 builds with the hop"
+    # at most WCAP builds with the hop, random: each costs a walk over all of its hops in explained(); a common hop has
+    # hundreds on the full index (r3-238 restart: chunk 1 past 28 min). 40 is plenty for an 'always set' intersection
+    if len(with_) > WCAP:
+        with_ = random.Random(hash((u, v, 1)) & 0xFFFF).sample(with_, WCAP)
     wb = set(with_)
     oth, ws = [], set()
     for (a, b), bs in uses.items():
@@ -188,7 +193,11 @@ def main() -> int:
         by_v[k[1]].append(k)
         by_u[k[0]].append(k)
     res = collections.Counter(); seeded = collections.Counter(); finds = []
-    for v in sample:
+    import time
+    t0 = time.time()
+    for i_, v in enumerate(sample):
+        if i_ % 25 == 0:
+            print(f"  {i_} / {len(sample)} muxes, {time.time() - t0:.0f} s", flush=True)
         pv = CS.parse(v)
         an = CS.vanchor(pv[1], pv[2], anc)
         if not an:
