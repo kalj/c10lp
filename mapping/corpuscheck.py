@@ -112,6 +112,22 @@ def explained(b, skip, f0, l0):
             k = E["kof"][h] = (lambda k_: "|".join(map(str, k_)) if k_ else "")(CS.key_of(h[0], h[1], E["anc"], E["MA"]))
         c = E["acc"].get(k)
         if not c:
+            # no solved code: the cells the assembler writes for it (the switch model's), so that 'unowned' means
+            # written by no code at all (with solved codes only, 123 of 142 certified hops had 'unowned' cells nearby)
+            if E.get("model") is None:
+                import switchmodel as S_
+                E["model"] = S_.Model()
+            mb = E["mcache"].get(h) if "mcache" in E else None
+            if mb is None:
+                E.setdefault("mcache", {})
+                try:
+                    mb = E["model"].bits(h[0], h[1]) or ()
+                except Exception:                        # noqa: BLE001
+                    mb = ()
+                import lutpos as lp_
+                mb = E["mcache"][h] = tuple((f, i + lp_.PLANE_START[p_]) for f, i, p_ in mb)
+            for f, r in mb:
+                out.add((f - f0, r - l0))
             continue
         pv = CS.parse(h[1])
         a = CS.vanchor(pv[1], pv[2], E["anc"]) if pv else None
@@ -361,6 +377,8 @@ def main() -> int:
         _WIN.clear()
         if len(_EXPL["kof"]) > 2_000_000:
             _EXPL["kof"].clear()
+        if len(_EXPL.get("mcache", ())) > 2_000_000:
+            _EXPL["mcache"].clear()
         sub = {k: uses[k] for k in by_v.get(v, ())}
         for u_ in M[v]:
             for k in by_u.get(u_, ()):

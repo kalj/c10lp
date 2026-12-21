@@ -1,0 +1,6 @@
+# swap: rc=0, 15 min, peak RSS 11 GB
+certified codes: {'ok': 1965, 'not checkable: fewer than 4 builds with the hop': 56, 'missing': 6}
+seeded drops: {('swap', 'caught'): 1290}
+# upstream: rc=0, 18 min, peak RSS 11 GB
+certified codes: {'ok': 1964, 'not checkable: fewer than 4 builds with the hop': 56, 'missing': 7}
+seeded drops: {('upstream', 'missed'): 456, ('upstream', 'caught'): 208, ('upstream', 'not checkable (too few builds with that driver)'): 5}
