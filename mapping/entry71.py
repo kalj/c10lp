@@ -64,7 +64,7 @@ def main() -> int:
             bs = uses.get((u, v), [])
             if not u.startswith("LE_BUFFER"):
                 bs = [b for b in bs if any(x[1] == u for x in ix["hops"][b])]
-            sibs = len(routed - {u})
+            sibs = len((routed & set(ins)) - {u})            # siblings with known codes (the candidate mux's inputs)
             if len(bs) < CC.MINWITH or sibs < 2:
                 n["inputs out: not checkable"] += 1
                 continue
