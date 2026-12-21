@@ -490,7 +490,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "the I/O block's switch: the far cell is set exactly when the wire is pin-sourced (r3-246)",
+  "owner": "whatever starts the route at the wire (the far cells are set exactly when no hop drives it, 3,651 builds); not shown to be an I/O block: by the direction rule (index < 12) it is driven at its south end, Y22 (Kepler on #71); source still to identify from the RCF's first resource line",
   "held": false
  },
  {

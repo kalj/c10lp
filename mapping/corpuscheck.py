@@ -41,6 +41,13 @@ TRACE = os.environ.get("C10LP_CC_TRACE") == "1"
 NOCTL = os.environ.get("C10LP_CC_NOCTL") == "1"
 
 
+def _seed(u: str, v: str, k: int) -> int:
+    """A per-hop seed that is the same in every run (Kepler on #71: the same chunk gave 6, 7 and 5 flags; Python's
+    hash() of a str is randomised per process, so the build samples differed between runs)."""
+    import zlib
+    return zlib.crc32(f"{u}->{v}#{k}".encode())
+
+
 _LUT = None
 
 
@@ -143,7 +150,7 @@ def why_gone(c, u, v, uses, ix, f0, l0, sib):
     """For a seeded drop the check missed: which step removed cell c (diagnostics, C10LP_CC_TRACE=1)."""
     with_ = uses.get((u, v), [])
     if len(with_) > WCAP:
-        with_ = random.Random(hash((u, v, 1)) & 0xFFFF).sample(with_, WCAP)
+        with_ = random.Random(_seed(u, v, 1)).sample(with_, WCAP)
     if not all(c in window(ix["cells"][b], f0, l0, b) for b in with_):
         return "not set in every build with the hop"
     if any(c in explained(b, (u, v), f0, l0) for b in with_):
@@ -185,7 +192,7 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     # at most WCAP builds with the hop, random: each costs a walk over all of its hops in explained(); a common hop has
     # hundreds on the full index (r3-238 restart: chunk 1 past 28 min). 40 is plenty for an 'always set' intersection
     if len(with_) > WCAP:
-        with_ = random.Random(hash((u, v, 1)) & 0xFFFF).sample(with_, WCAP)
+        with_ = random.Random(_seed(u, v, 1)).sample(with_, WCAP)
     wb = set(with_)
     oth, ws = [], set()
     sib_ = sib or {}
@@ -207,7 +214,7 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     lab = xy(v)
     ctl = [x for (a, b), bs in uses.items() if a == u and b != v and xy(b) != lab for x in bs if x not in wb]
     # at most CAP sibling and CAP control builds, drawn at random (a common input has thousands; r3-238 CPU-bound)
-    rs = random.Random(hash((u, v)) & 0xFFFF)
+    rs = random.Random(_seed(u, v, 0))
     if len(oth) > CAP:
         oth = rs.sample(oth, CAP)
     if len(ctl) > CAP:
