@@ -161,7 +161,13 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
                     oth.append((x, a)); ws.add(a)
     if len(ws) < 2:
         return "not checkable", "fewer than 2 other inputs with known codes routed"
-    ctl = [x for (a, b), bs in uses.items() if a == u and b != v for x in bs if x not in wb]
+    # controls: u feeding a target in another LAB only. r3-238's trace: 1,063 of 1,064 missed seeded drops were removed
+    # by controls in which u fed another line of the same LAB: u's entry cells into a LAB are shared by the lines it can
+    # feed there, set whenever u feeds any of them, and needed by this hop all the same
+    import re
+    xy = lambda n: re.search(r"_X(\d+)_Y(\d+)_", n + "_").groups()
+    lab = xy(v)
+    ctl = [x for (a, b), bs in uses.items() if a == u and b != v and xy(b) != lab for x in bs if x not in wb]
     # at most CAP sibling and CAP control builds, drawn at random (a common input has thousands; r3-238 CPU-bound)
     rs = random.Random(hash((u, v)) & 0xFFFF)
     if len(oth) > CAP:
