@@ -205,6 +205,17 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
         if not always - code:
             break
     miss = always - code
+    if miss and u.startswith("LE_BUFFER"):
+        # the source LE's own configuration (switchmodel.LE_BAND, frames -12..+9 of the LE, its rows): output selects
+        # are written with the LE, not by the hop's code. r3-241: 16 of 17 flags were exactly that (eastward links: the
+        # second-path select at +8; westward: frame -1 of the LE, the direct select's row)
+        import lutpos
+        import re as _re
+        m_ = _re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)", u)
+        x_, y_, i_ = int(m_[1]), int(m_[2]), int(m_[3])
+        fb, lo, pl = lutpos.le_base(lutpos._predict_phys(x_, y_, i_ - i_ % 2))
+        rb = lo + lutpos.PLANE_START[pl]
+        miss = {c for c in miss if not (fb - 12 <= c[0] + f0 <= fb + 9 and rb - 2 <= c[1] + l0 <= rb + 3)}
     return ("missing", miss) if miss else ("ok", set())
 
 
