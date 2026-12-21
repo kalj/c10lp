@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""#71 entry (Kepler's conditions, Karl's option B): from the dry run (r3-245: corpuscheck --entry over the candidate
+line muxes) to the files behind the C10LP_ENTRY71 flag (off by default).
+
+  - a mux with any input the corpus check flagged ('missing') stays out entirely;
+  - of the rest, only inputs the check could check enter (Kepler's condition 2): >= MINWITH builds with the hop that
+    aren't pin-sourced, and >= 2 sibling inputs with known codes routed into the target (corpuscheck's rules);
+  - only switches the strict table doesn't hold already (the others are certified as they are), and never a held one.
+
+  entry71.py CANDIDATES.json RESULTS_DIR    (RESULTS_DIR: the dry run's corpuscheck245_chunk*.json.gz)
+      -> out/entry71_codes.json ({u->v: absolute cells}, switchmodel's form) and out/entry71_keys.json
+         ({"keys": {class key: {code, die_positions_routed}}}, certify's form) and a summary
+"""
+from __future__ import annotations
+
+import collections
+import glob
+import gzip
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
+OUT = os.path.join(HERE, "out")
+
+
+def main() -> int:
+    import basegen as B
+    import classsolve as CS
+    import corpuscheck as CC
+    import lutpos
+    import muxanalyse as MA
+    import routegraph as G
+    cand = json.load(open(sys.argv[1]))
+    flagged = set()
+    for f in glob.glob(os.path.join(sys.argv[2], "corpuscheck245_chunk*.json.gz")):
+        for x in json.load(gzip.open(f))["findings"]:
+            flagged.add(x["hop"])
+    anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
+    strict = set(json.load(open(os.path.join(OUT, "strict_switches_goald.json"))))
+    held = set(json.load(open(os.path.join(OUT, "assoc_hold.json"))).get("held", {}))
+    ix = CS.load_index()
+    want = set(cand)
+    uses = collections.defaultdict(list)
+    for b, hs in enumerate(ix["hops"]):
+        for h in hs:
+            if h[1] in want:
+                uses[h].append(b)
+    n = collections.Counter()
+    codes, keys = {}, {}
+    for v, ins in cand.items():
+        hops = [f"{u}->{v}" for u in ins]
+        if any(h in flagged for h in hops):
+            n["muxes out: an input flagged by the corpus check"] += 1
+            continue
+        n["muxes in"] += 1
+        routed = {u for (u, t) in uses if t == v}
+        pv = CS.parse(v)
+        an = CS.vanchor(pv[1], pv[2], anc)
+        for u, code in ins.items():
+            h = f"{u}->{v}"
+            bs = uses.get((u, v), [])
+            if not u.startswith("LE_BUFFER"):
+                bs = [b for b in bs if any(x[1] == u for x in ix["hops"][b])]
+            sibs = len(routed - {u})
+            if len(bs) < CC.MINWITH or sibs < 2:
+                n["inputs out: not checkable"] += 1
+                continue
+            if h in strict:
+                n["inputs already certified"] += 1
+                continue
+            if h in held:
+                n["inputs out: held"] += 1                # entry never overrides a hold
+                continue
+            k = CS.key_of(u, v, anc, MA)
+            ks = "|".join(map(str, k))
+            cells = []
+            for fr, rr in code:
+                c = G.cell_of(an[0] + fr, an[1] + rr)
+                if c is None:
+                    break
+                cells.append(list(c))
+            else:
+                codes[h] = cells
+                e = keys.setdefault(ks, {"code": code, "die_positions_routed": []})
+                e["die_positions_routed"].append([pv[1], pv[2]])
+                n["inputs entered (new switches)"] += 1
+                continue
+            n["inputs out: a cell with no valid byte"] += 1
+    json.dump(dict(codes, _about="#71 entry (C10LP_ENTRY71, off by default): mapping/entry71.py"),
+              open(os.path.join(OUT, "entry71_codes.json"), "w"), indent=0, sort_keys=True)
+    json.dump({"_about": "#71 entry keys (C10LP_ENTRY71): mapping/entry71.py", "keys": keys},
+              open(os.path.join(OUT, "entry71_keys.json"), "w"), indent=0, sort_keys=True)
+    print(dict(n), "| keys:", len(keys))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
