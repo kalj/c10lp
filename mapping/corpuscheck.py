@@ -133,9 +133,16 @@ def why_gone(c, u, v, uses, ix, f0, l0, sib):
         if t == v and a != u and (sib or {}).get(a) and c not in sib[a]:
             if any(x not in wb and c in window(ix["cells"][x], f0, l0, x) for x in bs[:CAP]):
                 return "set in a known sibling's build, not in its code"
-    if any(x not in wb and c in window(ix["cells"][x], f0, l0, x)
-           for (a, t), bs in uses.items() if a == u and t != v for x in bs[:CAP]):
-        return "set in a control build (u to another target)"
+    import re
+    xy = lambda n: re.search(r"_X(\d+)_Y(\d+)_", n + "_").groups()
+    hit = collections.Counter()
+    for (a, t), bs in uses.items():
+        if a == u and t != v and xy(t) != xy(v):
+            if any(x not in wb and c in window(ix["cells"][x], f0, l0, x) for x in bs[:CAP]):
+                px, pv_ = xy(t), xy(v)
+                hit[f"control into {t.split('_X')[0]} dx {int(px[0]) - int(pv_[0])} dy {int(px[1]) - int(pv_[1])}"] += 1
+    if hit:
+        return "other-LAB control: " + hit.most_common(1)[0][0]
     return "other"
 
 
