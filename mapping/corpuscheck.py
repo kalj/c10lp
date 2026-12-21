@@ -404,6 +404,10 @@ def main() -> int:
                 _EXPL["memo"] = {}
                 seeded[("upstream", "caught" if st2 == "missing" and cell in info2 else
                         "not checkable (too few builds with that driver)" if st2 == "not checkable" else "missed")] += 1
+                if TRACE and st2 != "not checkable" and not (st2 == "missing" and cell in info2):
+                    acc[k] = dict(saved, code=[x for x in saved["code"] if tuple(x) != dc]); _EXPL["memo"] = {}
+                    seeded[("upstream missed because", why_gone(cell, u, v, sub2, ix, f0, l0, sib))] += 1
+                    acc[k] = saved; _EXPL["memo"] = {}
                 continue
             st2, info2 = check_one(u, v, code - {c}, sub, ix, f0, l0, sib)
             rest = [x for x in code if x != c]
