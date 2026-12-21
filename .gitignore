@@ -138,6 +138,7 @@ out/*
 !out/legality.json
 !out/limux_dw.json
 !out/line_rows.json
+!out/line_short_candidates.json
 !out/localfb_oracle.json
 !out/localfb_oracle_blink.json
 !out/longcand_4b.json
