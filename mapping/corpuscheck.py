@@ -128,13 +128,17 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
         with_ = random.Random(hash((u, v, 1)) & 0xFFFF).sample(with_, WCAP)
     wb = set(with_)
     oth, ws = [], set()
+    sib_ = sib or {}
     for (a, b), bs in uses.items():
-        if b == v and a != u:
+        # only siblings with a known code: an unknown input's build explains none of its cells, so every cell it sets
+        # (its own group cells too) was counted against the code, and on the full index (many uncertified inputs routed)
+        # seeded drops were caught 152 / 1,351 (r3-238 chunk 1)
+        if b == v and a != u and sib_.get(a):
             for x in bs:
                 if x not in wb:
                     oth.append((x, a)); ws.add(a)
     if len(ws) < 2:
-        return "not checkable", "fewer than 2 other inputs routed"
+        return "not checkable", "fewer than 2 other inputs with known codes routed"
     ctl = [x for (a, b), bs in uses.items() if a == u and b != v for x in bs if x not in wb]
     # at most CAP sibling and CAP control builds, drawn at random (a common input has thousands; r3-238 CPU-bound)
     rs = random.Random(hash((u, v)) & 0xFFFF)
