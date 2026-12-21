@@ -628,7 +628,6 @@
 "C4_X37_Y20_N0_I14->LOCAL_INTERCONNECT_X38_Y23_N0_I23": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X37_Y21_N0_I13->LOCAL_INTERCONNECT_X37_Y23_N0_I13": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X37_Y21_N0_I13->LOCAL_INTERCONNECT_X38_Y24_N0_I28": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
-"C4_X37_Y23_N0_I11->LOCAL_INTERCONNECT_X37_Y26_N0_I14": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X37_Y5_N0_I13->LOCAL_INTERCONNECT_X38_Y8_N0_I28": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X37_Y5_N0_I15->LOCAL_INTERCONNECT_X38_Y8_N0_I35": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
 "C4_X37_Y8_N0_I14->LOCAL_INTERCONNECT_X38_Y11_N0_I23": "#71 point 0 (Karl, 2026-12-20, option 1): its class key is contradicted (another routed input left exactly its code; r3-226) and the switch was never used in a checked design; probe pending",
@@ -662,7 +661,6 @@
 0
 ]
 ],
-"C4_X39_Y25_N0_I20->LOCAL_INTERCONNECT_X39_Y26_N0_I11": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X39_Y25_N0_I22->LOCAL_INTERCONNECT_X40_Y26_N0_I28": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-242); held until the cell has a named owner",
 "C4_X39_Y4_N0_I22->LOCAL_INTERCONNECT_X40_Y5_N0_I28": [
 [

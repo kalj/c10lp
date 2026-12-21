@@ -20,7 +20,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
@@ -100,7 +100,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
@@ -120,7 +120,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
@@ -176,7 +176,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
@@ -196,8 +196,8 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
-  "held": true
+  "owner": "the I/O block's switch: the far cell is set exactly when the wire is pin-sourced (r3-246)",
+  "held": false
  },
  {
   "switch": "C4_X6_Y5_N0_I2->LOCAL_INTERCONNECT_X7_Y6_N0_I23",
@@ -239,7 +239,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
@@ -338,7 +338,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
@@ -438,7 +438,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
@@ -462,7 +462,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
@@ -490,8 +490,8 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
-  "held": true
+  "owner": "the I/O block's switch: the far cell is set exactly when the wire is pin-sourced (r3-246)",
+  "held": false
  },
  {
   "switch": "C4_X7_Y25_N0_I14->LOCAL_INTERCONNECT_X8_Y26_N0_I31",
@@ -514,7 +514,7 @@
   ],
   "in an identical validation design": false,
   "status": "not: interior code at an irregular position, never seen used there (#72)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)"
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)"
  },
  {
   "switch": "C4_X3_Y10_N0_I17->LOCAL_INTERCONNECT_X3_Y13_N0_I5",
@@ -565,7 +565,7 @@
   ],
   "in an identical validation design": false,
   "status": "solved for its class (corpus, equal to the model)",
-  "owner": "unexplained (top edge: pin-sourced wire suspected, not measured)",
+  "owner": "unexplained (pin-sourced wire, but the far cell set in only some pin-sourced builds: likely depends on which pin, not recorded; r3-246)",
   "held": true
  },
  {
