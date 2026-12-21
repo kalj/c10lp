@@ -25,14 +25,21 @@ def records() -> list[str]:
     return [os.path.join(HERE, p) for p in out.split() if p]
 
 
+SKIPPED = {}                                             # why designs were left out (printed with the summary)
+
+
 def collect() -> tuple[set, int, int]:
     """-> (switches, records read, certified identical designs)."""
+    import collections
     sw, ndes = set(), 0
+    SKIPPED.clear()
+    sk = collections.Counter()
     files = records()
     for f in files:
         try:
             d = json.load(open(f))
         except (OSError, ValueError):
+            sk["records not readable"] += 1
             continue
         for _k, e in (d.items() if isinstance(d, dict) else ()):
             if not isinstance(e, dict) or str(e.get("certified")) != "True" or str(e.get("identical")) != "True":
@@ -43,9 +50,12 @@ def collect() -> tuple[set, int, int]:
             elif isinstance(s, list):
                 hs = [h if isinstance(h, str) else h[0] for h in s]
             else:
+                # Kepler counts 27,048 identical certified designs, this 15,331: older records keep no switch list
+                sk["identical certified designs without a switch list (older record format)"] += 1
                 continue
             ndes += 1
             sw |= {h for h in hs if isinstance(h, str) and h.count("->") == 1}
+    SKIPPED.update(sk)
     return sw, len(files), ndes
 
 
@@ -55,12 +65,13 @@ def main() -> int:
         have = set(json.load(gzip.open(DST))["exists"]) if os.path.exists(DST) else set()
         ok = have == sw
         print(f"existence_validation: {len(have)} in the file, {len(sw)} from {nd} identical certified designs in {nf} "
-              f"committed records; only in the file {len(have - sw)}, missing {len(sw - have)} -> {'PASS' if ok else 'FAIL'}")
+              f"committed records (skipped: {dict(SKIPPED)}); only in the file {len(have - sw)}, missing {len(sw - have)} "
+              f"-> {'PASS' if ok else 'FAIL'}")
         return 0 if ok else 1
     json.dump({"_what": "switches used in certified designs whose Quartus cross-check (our routing forced) was "
                         "byte-identical: Quartus honoured every hop (mapping/valexist.py, committed out/strictval*.json)",
                "exists": sorted(sw), "refused": {}}, gzip.open(DST, "wt"))
-    print(f"{len(sw)} switches from {nd} identical certified designs in {nf} committed records -> {DST}")
+    print(f"{len(sw)} switches from {nd} identical certified designs in {nf} committed records -> {DST}; skipped: {dict(SKIPPED)}")
     return 0
 
 
