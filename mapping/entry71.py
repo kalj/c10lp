@@ -8,7 +8,7 @@ line muxes) to the files behind the C10LP_ENTRY71 flag (off by default).
     aren't pin-sourced, and >= 2 sibling inputs with known codes routed into the target (corpuscheck's rules);
   - only switches the strict table doesn't hold already (the others are certified as they are), and never a held one.
 
-  entry71.py CANDIDATES.json RESULTS_DIR    (RESULTS_DIR: the dry run's corpuscheck245_chunk*.json.gz)
+  entry71.py CANDIDATES.json RESULTS_DIR[:DIR...]   (corpuscheck*_chunk*.json.gz of each run; a flag in any run counts)
       -> out/entry71_codes.json ({u->v: absolute cells}, switchmodel's form) and out/entry71_keys.json
          ({"keys": {class key: {code, die_positions_routed}}}, certify's form) and a summary
 """
@@ -34,10 +34,15 @@ def main() -> int:
     import muxanalyse as MA
     import routegraph as G
     cand = json.load(open(sys.argv[1]))
-    flagged = set()
-    for f in glob.glob(os.path.join(sys.argv[2], "corpuscheck245_chunk*.json.gz")):
-        for x in json.load(gzip.open(f))["findings"]:
-            flagged.add(x["hop"])
+    flagged, nfiles = set(), 0
+    # RESULTS_DIR may be several, ':'-separated: a mux flagged in ANY of the runs stays out (Karl / Kepler, 2026-12-22:
+    # r3-250's check was weaker than r3-245's, so the union of their flags is the conservative set)
+    for d in sys.argv[2].split(":"):
+        for f in glob.glob(os.path.join(d, "corpuscheck*_chunk*.json.gz")):
+            nfiles += 1
+            for x in json.load(gzip.open(f))["findings"]:
+                flagged.add(x["hop"])
+    print(f"{nfiles} result files, {len(flagged)} flagged inputs (union)", flush=True)
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     strict = set(json.load(open(os.path.join(OUT, "strict_switches_goald.json"))))
     held = set(json.load(open(os.path.join(OUT, "assoc_hold.json"))).get("held", {}))
