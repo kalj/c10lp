@@ -13,3 +13,26 @@ Setup (1 min): ok. `make strict-db` (shared ../nextpnr build-strict; chipdb sha2
 |---|---|---|---|
 | 12-22 10:01 | wdbl1 | 300 / 300 | `300 fresh designs: 224 certified (74%, C2); decompiled and proven equivalent 224/224 (C5); Quartus cross-check bit-identical 224/224; false certificates 0 (C4)` |
 | 12-22 10:25 | bigbl1 | 55 / 60 | `55 fresh designs: 21 certified (38%, C2); decompiled and proven equivalent 21/21 (C5); Quartus cross-check bit-identical 21/21; false certificates 0 (C4)` |
+| 12-22 10:39 | bigbl1 | 60 / 60 | `60 fresh designs: 21 certified (35%, C2); decompiled and proven equivalent 21/21 (C5); Quartus cross-check bit-identical 21/21; false certificates 0 (C4)` |
+
+| batch | rc | time | final --jobs |
+|---|---|---|---|
+| wdbl1 (300 whole-die from 170000) | 0 | 0 h 35 min | 10 |
+| bigbl1 (60 big from 171000) | 0 | 0 h 38 min | 10 |
+
+Lowest MemAvailable 28 GB. False certificates: none.
+
+`valbl1.txt`:
+```
+537784 strict switches (537267 LAB pips, 517 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-bl1/out/strict_switches_goald.json
+rd170269: not certified (2 regions), 910 s
+300 fresh designs: 224 certified (74%, C2); decompiled and proven equivalent 224/224 (C5); Quartus cross-check bit-identical 224/224; false certificates 0 (C4)
+rd171055: not certified (2 regions), 1200 s
+60 fresh designs: 21 certified (35%, C2); decompiled and proven equivalent 21/21 (C5); Quartus cross-check bit-identical 21/21; false certificates 0 (C4)
+```
+
+The shared strict chipdb stays the default built at `e208a59` (tables `9590688f4546c075`); the filler moved to it (fill-run/movebl1).
+
+Pushed: valbl1.txt strictval_goald_benny_bl_wd20261222.json strictval_goald_benny_bl_big20261222.json. Bitstreams and per-design files stay in ../c10lp-bl1/out/sv on benny. Tracked changes left in ../c10lp-bl1: 
+
+Done 2026-12-22 10:39.

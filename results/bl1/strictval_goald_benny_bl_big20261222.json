@@ -41717,5 +41717,45 @@
 "identical": true,
 "false_certificate": false,
 "seconds": 670
+},
+"rd171038": {
+"tried": [
+"17,1,24,6",
+"25,1,32,6"
+],
+"certified": false,
+"seconds": 905
+},
+"rd171041": {
+"tried": [
+"33,25,40,30",
+"1,1,8,6"
+],
+"certified": false,
+"seconds": 897
+},
+"rd171047": {
+"tried": [
+"25,19,32,24",
+"33,19,40,24"
+],
+"certified": false,
+"seconds": 912
+},
+"rd171052": {
+"tried": [
+"33,1,40,6",
+"1,7,8,12"
+],
+"certified": false,
+"seconds": 909
+},
+"rd171055": {
+"tried": [
+"9,1,16,6",
+"17,1,24,6"
+],
+"certified": false,
+"seconds": 1200
 }
 }
