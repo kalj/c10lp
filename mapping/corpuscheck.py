@@ -126,10 +126,11 @@ def long_hops(b: int) -> tuple:
                         if a_.startswith(("R24", "C16")) or b_.startswith(("R24", "C16"))]
         except (OSError, ValueError):
             pass
-    _LONG[b] = tuple(out)
-    if len(_LONG) > 50_000:                              # (r3-250 chunk01: MemoryError at 20 GB with 400,000 kept)
-        _LONG.clear()
-    return _LONG[b]
+    res = tuple(out)
+    if len(_LONG) >= 50_000:                             # (r3-250 chunk01: MemoryError at 20 GB with 400,000 kept)
+        _LONG.clear()                                    # (cleared before storing: clearing after it and then
+    _LONG[b] = res                                       # returning _LONG[b] raised KeyError in r3-250's second run)
+    return res
 
 
 _EXPL = {}
