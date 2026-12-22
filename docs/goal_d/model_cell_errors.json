@@ -1,0 +1,15 @@
+{
+ "_about": "switches whose switch-model cells are shown wrong (they cover another mux's cells): refused by certify today, listed so the model's codes can be corrected (Kepler on #71, 2026-12-22)",
+ "switches": [
+  {
+   "switch": "C16_X10_Y4_N0_I0->R4_X11_Y9_N0_I5",
+   "status": "not: the class solution differs",
+   "evidence": "r3-253 (whyexpl): its model cells explained away line-mux group cells in r3-251's seeded drops"
+  },
+  {
+   "switch": "R24_X5_Y10_N0_I0->R4_X14_Y10_N0_I29",
+   "status": "not: code outside its mux block",
+   "evidence": "as above"
+  }
+ ]
+}
