@@ -418,7 +418,7 @@ def main() -> int:
     for k in uses:
         by_v[k[1]].append(k)
         by_u[k[0]].append(k)
-    res = collections.Counter(); seeded = collections.Counter(); finds = []
+    res = collections.Counter(); seeded = collections.Counter(); finds = []; misses = []
     import time
     t0 = time.time()
     for i_, v in enumerate(sample):
@@ -504,11 +504,15 @@ def main() -> int:
             rest = [x for x in code if x != c]
             inb = all(abs(c[1] - y[1]) <= 1 and abs(c[0] - y[0]) <= 3 for y in rest)
             seeded[("in block" if inb else "outside", "caught" if st2 == "missing" and c in info2 else "missed")] += 1
+            if not (st2 == "missing" and c in info2):
+                # every missed seeded drop by name (r3-250 chunk01 had one and no record of which: 2026-12-22)
+                misses.append({"hop": f"{u}->{v}", "code": sorted(code), "dropped": list(c), "verdict": st2})
             if TRACE and not (st2 == "missing" and c in info2):
                 seeded[("missed because", why_gone(c, u, v, sub, ix, f0, l0, sib))] += 1
     print("certified codes:", dict(res))
     print("seeded drops:", dict(seeded))
-    json.dump({"certified": dict(res), "seeded": {f"{a}|{b}": n for (a, b), n in seeded.items()}, "findings": finds},
+    json.dump({"certified": dict(res), "seeded": {f"{a}|{b}": n for (a, b), n in seeded.items()}, "findings": finds,
+               "seeded misses": misses},
               open(os.path.join(OUT, "corpuscheck.json"), "w"), indent=0)
     return 0
 
