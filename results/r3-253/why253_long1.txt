@@ -1,0 +1,9 @@
+49 misses; explaining hops by (kind, source, certified): {('long', 'switch model', 'not certified'): 48, ('index', 'switch model', 'not certified'): 1}
+  R4_X10_Y9_N0_I23->LOCAL_INTERCONNECT_X12_Y9_N0_I20 [-17, -21] [('C16_X10_Y4_N0_I0->R4_X11_Y9_N0_I5', 'long', 'switch model', 'not: the class solut')]
+  R4_X8_Y9_N0_I6->LOCAL_INTERCONNECT_X12_Y9_N0_I20 [-18, -22] [('C16_X10_Y4_N0_I0->R4_X11_Y9_N0_I5', 'long', 'switch model', 'not: the class solut')]
+  C4_X14_Y8_N0_I0->LOCAL_INTERCONNECT_X14_Y10_N0_I0 [13, 1] [('R24_X5_Y10_N0_I0->R4_X14_Y10_N0_I29', 'long', 'switch model', 'not: code outside it')]
+  C4_X14_Y8_N0_I18->LOCAL_INTERCONNECT_X14_Y10_N0_I0 [13, 1] [('R24_X5_Y10_N0_I0->R4_X14_Y10_N0_I29', 'long', 'switch model', 'not: code outside it')]
+  C4_X14_Y9_N0_I7->LOCAL_INTERCONNECT_X14_Y10_N0_I0 [15, 0] [('R24_X5_Y10_N0_I0->R4_X14_Y10_N0_I29', 'long', 'switch model', 'not: code outside it')]
+  R4_X11_Y10_N0_I0->LOCAL_INTERCONNECT_X14_Y10_N0_I0 [13, 1] [('R24_X5_Y10_N0_I0->R4_X14_Y10_N0_I29', 'long', 'switch model', 'not: code outside it')]
+  R4_X15_Y10_N0_I18->LOCAL_INTERCONNECT_X14_Y10_N0_I0 [13, 0] [('R24_X5_Y10_N0_I0->R4_X14_Y10_N0_I29', 'long', 'switch model', 'not: code outside it')]
+  LE_BUFFER_X14_Y10_N0_I28->LOCAL_INTERCONNECT_X14_Y10_N0_I37 [-16, -59] [('R24_X5_Y10_N0_I0->R4_X14_Y10_N0_I29', 'long', 'switch model', 'not: code outside it')]
