@@ -161,9 +161,12 @@ def explained(b, skip, f0, l0):
     if key in E.setdefault("memo", {}):
         return E["memo"][key]
     CS, out = E["CS"], set()
-    for h in tuple(E["ix"]["hops"][b]) + (long_hops(b) if os.environ.get("C10LP_CC_LONG", "1") == "1" else ()):
+    longs = set(long_hops(b)) if os.environ.get("C10LP_CC_LONG", "1") == "1" else set()
+    lcells = set()                                       # cells only long hops explain (narrowed below)
+    for h in tuple(E["ix"]["hops"][b]) + tuple(longs):
         if h == skip:
             continue
+        tgt = lcells if h in longs else out
         k = E["kof"].get(h)
         if k is None:
             k = E["kof"][h] = (lambda k_: "|".join(map(str, k_)) if k_ else "")(CS.key_of(h[0], h[1], E["anc"], E["MA"]))
@@ -184,14 +187,18 @@ def explained(b, skip, f0, l0):
                 import lutpos as lp_
                 mb = E["mcache"][h] = tuple((f, i + lp_.PLANE_START[p_]) for f, i, p_ in mb)
             for f, r in mb:
-                out.add((f - f0, r - l0))
+                tgt.add((f - f0, r - l0))
             continue
         pv = CS.parse(h[1])
         a = CS.vanchor(pv[1], pv[2], E["anc"]) if pv else None
         if not a:
             continue
         for fr, rr in c["code"]:
-            out.add((a[0] + fr - f0, a[1] + rr - l0))
+            tgt.add((a[0] + fr - f0, a[1] + rr - l0))
+    # Kepler on #71 (2026-12-22): a long hop may explain a cell only outside the select area of the mux under test
+    # (frames -19..-13 / +12..+15, rows -66..+3 from its anchor): unnarrowed, long hops' model cells explained away
+    # dropped cells of the tested code (r3-250: 60 of 12,461 seeded drops missed; r3-245, without them, 0 of 28,792)
+    out |= {c for c in lcells if not ((-19 <= c[0] <= -13 or 12 <= c[0] <= 15) and -66 <= c[1] <= 3)}
     E["memo"][key] = frozenset(out)
     return E["memo"][key]
 
