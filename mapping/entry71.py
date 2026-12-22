@@ -48,11 +48,24 @@ def main() -> int:
     held = set(json.load(open(os.path.join(OUT, "assoc_hold.json"))).get("held", {}))
     ix = CS.load_index()
     want = set(cand)
+    inputs = {u for ins in cand.values() for u in ins}
+    # one pass (r3-255: per-mux and per-input rescans of the whole table never finished on benny's index):
+    # the builds using each candidate hop, the routed sources per target, and the builds where an input wire is driven
     uses = collections.defaultdict(list)
+    routed_by_v = collections.defaultdict(set)
+    driven = collections.defaultdict(set)
     for b, hs in enumerate(ix["hops"]):
         for h in hs:
             if h[1] in want:
                 uses[h].append(b)
+                routed_by_v[h[1]].add(h[0])
+            if h[1] in inputs:
+                driven[h[1]].add(b)
+    # long-wire hops count as drivers too, as in corpuscheck (its long-hop index; only consulted for the builds that
+    # would otherwise look pin-sourced)
+    CC._EXPL["ix"] = ix
+    def is_driven(b, u):
+        return b in driven[u] or any(x[1] == u for x in CC.long_hops(b))
     n = collections.Counter()
     codes, keys = {}, {}
     for v, ins in cand.items():
@@ -61,14 +74,14 @@ def main() -> int:
             n["muxes out: an input flagged by the corpus check"] += 1
             continue
         n["muxes in"] += 1
-        routed = {u for (u, t) in uses if t == v}
+        routed = routed_by_v[v]
         pv = CS.parse(v)
         an = CS.vanchor(pv[1], pv[2], anc)
         for u, code in ins.items():
             h = f"{u}->{v}"
             bs = uses.get((u, v), [])
             if not u.startswith("LE_BUFFER"):
-                bs = [b for b in bs if any(x[1] == u for x in ix["hops"][b])]
+                bs = [b for b in bs if is_driven(b, u)]
             sibs = len((routed & set(ins)) - {u})            # siblings with known codes (the candidate mux's inputs)
             if len(bs) < CC.MINWITH or sibs < 2:
                 n["inputs out: not checkable"] += 1
