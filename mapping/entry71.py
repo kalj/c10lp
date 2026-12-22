@@ -61,11 +61,27 @@ def main() -> int:
                 routed_by_v[h[1]].add(h[0])
             if h[1] in inputs:
                 driven[h[1]].add(b)
-    # long-wire hops count as drivers too, as in corpuscheck (its long-hop index; only consulted for the builds that
-    # would otherwise look pin-sourced)
-    CC._EXPL["ix"] = ix
+    # long-wire hops count as drivers too, as in corpuscheck: one pass over the long-hop index's arrays collects, per
+    # candidate input wire, the builds where a long hop drives it (benny on r3-255: calling long_hops() per input and
+    # build rebuilt each build's ~1,440-hop tuple millions of times on its 161,911-build index)
+    import numpy as np
+    import pickle
+    pi = os.path.join(OUT, "long_hops_index.pkl")
+    if os.path.exists(pi):
+        li = pickle.load(open(pi, "rb"))
+        if li.get("fmt") == 2:
+            ids = {i: n for i, n in enumerate(li["nodes"]) if n in inputs}
+            want_ids = np.array(sorted(ids), dtype=np.int32)
+            bidx = {n if n.endswith(".route.json") else n + ".route.json": b for b, n in enumerate(ix["names"])}
+            for name, arr in li["hops"].items():
+                b = bidx.get(name)
+                if b is None or not len(arr):
+                    continue
+                for i in np.unique(arr[np.isin(arr[:, 1], want_ids), 1]).tolist():
+                    driven[ids[i]].add(b)
+            del li
     def is_driven(b, u):
-        return b in driven[u] or any(x[1] == u for x in CC.long_hops(b))
+        return b in driven[u]
     n = collections.Counter()
     codes, keys = {}, {}
     for v, ins in cand.items():
