@@ -116,9 +116,14 @@ def long_hops(b: int) -> tuple:
         import pickle
         pi = os.path.join(OUT, "long_hops_index.pkl")
         d = pickle.load(open(pi, "rb")) if os.path.exists(pi) else None
-        _LONG["_index"] = d["hops"] if d and d["names"] == _EXPL["ix"]["names"] else None
+        _LONG["_index"] = d if d and d.get("fmt") == 2 else None     # v2: keyed by route-file basename, int32 node ids
     if _LONG["_index"] is not None:
-        return tuple(_LONG["_index"].get(b, ()))
+        nm = _EXPL["ix"]["names"][b]
+        arr = _LONG["_index"]["hops"].get(nm if nm.endswith(".route.json") else nm + ".route.json")
+        if arr is None:
+            return ()
+        nodes = _LONG["_index"]["nodes"]
+        return tuple((nodes[i], nodes[j]) for i, j in arr.tolist())
     if _PATHS is None:
         import classsolve as CS_
         dirs = [CS_.CORPUS, os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))]
