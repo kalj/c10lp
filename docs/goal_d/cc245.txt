@@ -1,0 +1,51 @@
+# chunk01: rc=0, 40 min, peak RSS 11 GB
+certified codes: {'ok': 6134, 'not checkable: fewer than 4 builds with the hop': 135, 'missing': 19}
+seeded drops: {('in block', 'caught'): 4055}
+# chunk02: rc=0, 39 min, peak RSS 11 GB
+certified codes: {'not checkable: fewer than 4 builds with the hop': 100, 'ok': 6467, 'missing': 13}
+seeded drops: {('in block', 'caught'): 4264}
+# chunk03: rc=0, 36 min, peak RSS 11 GB
+certified codes: {'ok': 6133, 'not checkable: fewer than 4 builds with the hop': 216, 'missing': 17}
+seeded drops: {('in block', 'caught'): 4024}
+# chunk04: rc=0, 39 min, peak RSS 11 GB
+certified codes: {'ok': 6397, 'not checkable: fewer than 4 builds with the hop': 127, 'missing': 11}
+seeded drops: {('in block', 'caught'): 4217}
+# chunk05: rc=0, 36 min, peak RSS 11 GB
+certified codes: {'ok': 6197, 'not checkable: fewer than 4 builds with the hop': 218, 'missing': 20}
+seeded drops: {('in block', 'caught'): 4088}
+# chunk06: rc=0, 37 min, peak RSS 11 GB
+certified codes: {'ok': 6216, 'not checkable: fewer than 4 builds with the hop': 202, 'missing': 15}
+seeded drops: {('in block', 'caught'): 4104}
+# chunk07: rc=0, 34 min, peak RSS 11 GB
+certified codes: {'ok': 6145, 'not checkable: fewer than 4 builds with the hop': 213, 'missing': 19}
+seeded drops: {('in block', 'caught'): 4040}
+# chunk08: rc=0, 38 min, peak RSS 11 GB
+certified codes: {'ok': 6273, 'not checkable: fewer than 4 builds with the hop': 164, 'missing': 18}
+seeded drops: {('in block', 'caught'): 4152}
+# chunk09: rc=0, 37 min, peak RSS 11 GB
+certified codes: {'ok': 6052, 'not checkable: fewer than 4 builds with the hop': 220, 'missing': 16}
+seeded drops: {('in block', 'caught'): 3978}
+# chunk10: rc=0, 33 min, peak RSS 11 GB
+certified codes: {'ok': 6138, 'not checkable: fewer than 4 builds with the hop': 248, 'missing': 14}
+seeded drops: {('in block', 'caught'): 4060}
+# chunk11: rc=0, 36 min, peak RSS 11 GB
+certified codes: {'ok': 6182, 'not checkable: fewer than 4 builds with the hop': 209, 'missing': 25}
+seeded drops: {('in block', 'caught'): 4072}
+# chunk12: rc=0, 30 min, peak RSS 11 GB
+certified codes: {'ok': 5993, 'not checkable: fewer than 4 builds with the hop': 376, 'missing': 24}
+seeded drops: {('in block', 'caught'): 3898}
+# chunk13: rc=0, 35 min, peak RSS 11 GB
+certified codes: {'ok': 6109, 'not checkable: fewer than 4 builds with the hop': 270, 'missing': 9}
+seeded drops: {('in block', 'caught'): 4000}
+# chunk14: rc=0, 27 min, peak RSS 11 GB
+certified codes: {'ok': 5816, 'not checkable: fewer than 4 builds with the hop': 519, 'missing': 54}
+seeded drops: {('in block', 'caught'): 3802}
+# chunk15: rc=0, 27 min, peak RSS 11 GB
+certified codes: {'ok': 5711, 'not checkable: fewer than 4 builds with the hop': 758, 'missing': 59}
+seeded drops: {('in block', 'caught'): 3742}
+# chunk16: rc=0, 28 min, peak RSS 11 GB
+certified codes: {'ok': 5831, 'not checkable: fewer than 4 builds with the hop': 516, 'missing': 36}
+seeded drops: {('in block', 'caught'): 3797}
+# chunk17: rc=0, 31 min, peak RSS 11 GB
+certified codes: {'ok': 5585, 'not checkable: fewer than 4 builds with the hop': 318, 'missing': 16}
+seeded drops: {('in block', 'caught'): 3650}
