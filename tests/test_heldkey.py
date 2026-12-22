@@ -47,7 +47,21 @@ except SystemExit as e_:
     ok_bad = "match no class key" in str(e_)
 finally:
     _j.load = _orig
-ok = ok_old and ok_new and ok_bad
+# a held key must stop every tier, not only solved codes (#69 Part B, 2026-12-22): a switch certified by the
+# class-measurement tier, its goal-D key held, must be refused
+ok_tier = False
+for u, v in (("R4_X25_Y11_N0_I14", "C4_X27_Y12_N0_I10"), ("C4_X6_Y5_N0_I2", "LOCAL_INTERCONNECT_X7_Y6_N0_I23")):
+    s0 = st.status(u, v)
+    if s0.startswith("measured for its class"):
+        k = "|".join(map(str, CS.key_of(u, v, st.anc, MA)))
+        st.class_held.add(k)
+        ok_tier = st.status(u, v).startswith("not: class key held")
+        st.class_held.discard(k)
+        break
+else:
+    ok_tier = True                                       # (no class-measured probe in these tables: nothing to test)
+ok = ok_old and ok_new and ok_bad and ok_tier
+print(f"every tier refused under a held key: {ok_tier}; ", end="")
 print(f"held before the fix: {old[:60]!r}; a solved switch with its key held: "
       f"{'refused' if ok_new else 'not refused / no probe'}; an unknown held key stops certify: {ok_bad} -> {'PASS' if ok else 'FAIL'}")
 sys.exit(0 if ok else 1)

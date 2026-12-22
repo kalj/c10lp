@@ -407,6 +407,14 @@ class Strict:
         t0 = str(tag).split(":")[-1].replace("+shift", "")
         if f"{u}->{v}" in self.assoc_held:
             return "not: held by the chip-wide association check (assoc_hold.json, #60)"
+        if self.class_held:
+            # a held class key (goal-D format: classsolve's key_of) stops every tier, not only the solved codes: the
+            # class-measurement tier compared its own goal-C key and still certified R4_X15_Y10_I33 -> C4_X14_Y6_I20
+            # under a held R4|33|1|4|C4|20 key (#69 Part B, 2026-12-22)
+            import classsolve as _CSH
+            _kh = _CSH.key_of(u, v, self.anc, MA)
+            if _kh and "|".join(map(str, _kh)) in self.class_held:
+                return "not: class key held by the chip-wide association check (assoc_hold.json, #60)"
         if f"{u}->{v}" in self.mux_out:
             return "not: code outside its mux block (mux_outliers.json, #60)"
         if f"{u}->{v}" in self.absent:
