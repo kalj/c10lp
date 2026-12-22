@@ -99,6 +99,38 @@ def window(cells: np.ndarray, f0: int, l0: int, b: int = None, fr=None) -> froze
     return out
 
 
+_LONG = {}                                               # build -> its R24 / C16 hops (from the route records)
+_PATHS = None
+
+
+def long_hops(b: int) -> tuple:
+    """The long-wire hops (onto / off R24 and C16) of corpus build b, read from its route record: the corpus index leaves
+    them out, so their cells were never subtracted and a wire they drive looked 'pin-sourced' (Kepler on #71: the
+    C4_X37_Y23_I11 case was a C16 hop)."""
+    global _PATHS
+    if b in _LONG:
+        return _LONG[b]
+    if _PATHS is None:
+        import classsolve as CS_
+        dirs = [CS_.CORPUS, os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))]
+        dirs += [d for d in os.environ.get("C10LP_FUZZ_EXTRA", "").split(":") if d]
+        _PATHS = {f: os.path.join(d, f) for d in dirs if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".route.json")}
+    name = _EXPL["ix"]["names"][b]
+    out = []
+    p = _PATHS.get(name if name.endswith(".route.json") else name + ".route.json")
+    if p:
+        try:
+            for path in json.load(open(p)).get("paths", {}).values():
+                ns = [x[0] for x in path if isinstance(x, list) and x and isinstance(x[0], str)]
+                out += [(a_, b_) for a_, b_ in zip(ns, ns[1:]) if a_.startswith(("R24", "C16")) or b_.startswith(("R24", "C16"))]
+        except (OSError, ValueError):
+            pass
+    _LONG[b] = tuple(out)
+    if len(_LONG) > 400_000:
+        _LONG.clear()
+    return _LONG[b]
+
+
 _EXPL = {}
 
 
@@ -111,7 +143,7 @@ def explained(b, skip, f0, l0):
     if key in E.setdefault("memo", {}):
         return E["memo"][key]
     CS, out = E["CS"], set()
-    for h in E["ix"]["hops"][b]:
+    for h in tuple(E["ix"]["hops"][b]) + (long_hops(b) if os.environ.get("C10LP_CC_LONG", "1") == "1" else ()):
         if h == skip:
             continue
         k = E["kof"].get(h)
@@ -186,7 +218,8 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     # own cells, which no code here can explain (r3-243: C4_X28_Y25_I19's far cell, set in all 6 pin-sourced builds
     # whatever the target); they say nothing about this hop's code
     if not u.startswith("LE_BUFFER") and _EXPL.get("ix") is not None:
-        with_ = [b for b in with_ if any(h[1] == u for h in _EXPL["ix"]["hops"][b])]
+        with_ = [b for b in with_ if any(h[1] == u for h in _EXPL["ix"]["hops"][b])
+                 or any(h[1] == u for h in long_hops(b))]
     if len(with_) < MINWITH:
         return "not checkable", "fewer than 4 builds with the hop"
     # at most WCAP builds with the hop, random: each costs a walk over all of its hops in explained(); a common hop has
