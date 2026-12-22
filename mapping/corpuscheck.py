@@ -173,8 +173,20 @@ def explained(b, skip, f0, l0):
         c = E["acc"].get(k)
         if not c:
             # no solved code: the cells the assembler writes for it (the switch model's), so that 'unowned' means
-            # written by no code at all (with solved codes only, 123 of 142 certified hops had 'unowned' cells nearby)
-            if E.get("model") is None:
+            # written by no code at all (with solved codes only, 123 of 142 certified hops had 'unowned' cells nearby).
+            # An UNCERTIFIED hop's model cells are unverified: like long hops they may explain cells only outside the
+            # tested mux's select area (r3-253 / whyexpl: all 55 missed seeded drops of r3-251 / r3-252 were explained
+            # away by uncertified hops' model cells, two long hops and some hops into neighbouring lines; 2026-12-22)
+            if E.get("strict") is None:
+                import certify as CF_
+                import switchmodel as SM_
+                E["strict"] = CF_.Strict(SM_.Model())
+            okc = E.setdefault("certok", {})
+            if h not in okc:
+                okc[h] = not E["strict"].status(h[0], h[1]).startswith("not")
+            if not okc[h]:
+                tgt = lcells                             # (only outside the tested mux's select area, as long hops;
+            if E.get("model") is None:                   #  certified-only made 35 of 84 certified codes 'missing' here)
                 import switchmodel as S_
                 E["model"] = S_.Model()
             mb = E["mcache"].get(h) if "mcache" in E else None
