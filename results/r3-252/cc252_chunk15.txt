@@ -1,0 +1,23 @@
+500 certified line muxes sampled; 161911 builds in the local index
+  0 / 500 muxes, 0 s
+  25 / 500 muxes, 64 s
+  50 / 500 muxes, 109 s
+  75 / 500 muxes, 165 s
+  100 / 500 muxes, 208 s
+  125 / 500 muxes, 256 s
+  150 / 500 muxes, 305 s
+  175 / 500 muxes, 358 s
+  200 / 500 muxes, 404 s
+  225 / 500 muxes, 459 s
+  250 / 500 muxes, 509 s
+  275 / 500 muxes, 558 s
+  300 / 500 muxes, 608 s
+  325 / 500 muxes, 663 s
+  350 / 500 muxes, 723 s
+  375 / 500 muxes, 772 s
+  400 / 500 muxes, 841 s
+  425 / 500 muxes, 887 s
+  450 / 500 muxes, 935 s
+  475 / 500 muxes, 985 s
+certified codes: {'ok': 5845, 'not checkable: fewer than 4 builds with the hop': 618, 'missing': 65, '(also: unowned cells seen next to the hop)': 500}
+seeded drops: {('in block', 'caught'): 3833}
