@@ -3389,7 +3389,6 @@
 2
 ]
 ],
-"R4_X28_Y14_N0_I28->LOCAL_INTERCONNECT_X31_Y14_N0_I35": "#69 Part B (owntie.py, 2026-12-22): a cell no code owns is set exactly when this hop is used: (1665, 962), 10 / 10 builds; same row as R4_X30_Y14_I33's cell (shared owner suspected); held as a possible #60 case",
 "R4_X28_Y18_N0_I14->C4_X28_Y19_N0_I10": "#71 point 0 (Kepler, 2026-12-21): the corpus check flags a cell always set with this hop and owned by no code (r3-244); held until the cell has a named owner",
 "R4_X28_Y19_N0_I12->R4_X32_Y19_N0_I11": [
 [
@@ -3463,14 +3462,6 @@
 0
 ]
 ],
-"R4_X30_Y14_N0_I33->C4_X29_Y10_N0_I20": "#69 Part B (Kepler): R4_X30_Y14_I33 has no other use in the corpus, so its far cell is undecided between the hop and the wire: the wire's other certified switches held until a control build decides",
-"R4_X30_Y14_N0_I33->C4_X31_Y10_N0_I20": "#69 Part B (Kepler): R4_X30_Y14_I33 has no other use in the corpus, so its far cell is undecided between the hop and the wire: the wire's other certified switches held until a control build decides",
-"R4_X30_Y14_N0_I33->LOCAL_INTERCONNECT_X30_Y14_N0_I25": "#69 Part B (Kepler): R4_X30_Y14_I33 has no other use in the corpus, so its far cell is undecided between the hop and the wire: the wire's other certified switches held until a control build decides",
-"R4_X30_Y14_N0_I33->LOCAL_INTERCONNECT_X30_Y14_N0_I36": "#69 Part B (Kepler): R4_X30_Y14_I33 has no other use in the corpus, so its far cell is undecided between the hop and the wire: the wire's other certified switches held until a control build decides",
-"R4_X30_Y14_N0_I33->LOCAL_INTERCONNECT_X31_Y14_N0_I25": "#69 Part B (Kepler): R4_X30_Y14_I33 has no other use in the corpus, so its far cell is undecided between the hop and the wire: the wire's other certified switches held until a control build decides",
-"R4_X30_Y14_N0_I33->LOCAL_INTERCONNECT_X31_Y14_N0_I36": "#69 Part B (Kepler): R4_X30_Y14_I33 has no other use in the corpus, so its far cell is undecided between the hop and the wire: the wire's other certified switches held until a control build decides",
-"R4_X30_Y14_N0_I33->LOCAL_INTERCONNECT_X33_Y14_N0_I36": "#69 Part B (ownership decode, 2026-12-21): a cell no code owns is set exactly when this hop is used: (1735, 962), 29 frames from its 1-cell code, set in 12 / 12 builds with the hop; held as a possible #60 case",
-"R4_X30_Y14_N0_I33->R4_X26_Y14_N0_I32": "#69 Part B (Kepler): R4_X30_Y14_I33 has no other use in the corpus, so its far cell is undecided between the hop and the wire: the wire's other certified switches held until a control build decides",
 "R4_X30_Y7_N0_I30->LOCAL_INTERCONNECT_X30_Y7_N0_I12": [
 [
 1734,
@@ -3992,8 +3983,6 @@
 "LE_BUFFER|1|1|4|C4|12|x6y2": "#52 r3-161: a model-only cell set in every build (the class code may lack it)",
 "LE_BUFFER|2|0|4|C4|12|x6y2": "#52 r3-161: a model-only cell set in every build (the class code may lack it)",
 "LE_BUFFER|9|0|0|R4|16|X14Y28": "#63 (Kepler, 2026-12-19): far cells set in every honoured build and in no control (r3-199 4 builds, r3-203 8 builds) at LE_BUFFER_X14_Y28_I9 -> R4_X14_Y28_I16; 24 cells in frames 488-489, 12 rows apart",
-"R4|28|-3|0|LOCAL_INTERCONNECT|35|x7y2+spine": "#69 Part B (Kepler, blocking, 2026-12-22): a cell no code owns comes with R4_X28_Y14_N0_I28->LOCAL_INTERCONNECT_X31_Y14_N0_I35 (set in every build with the hop, in none where the wire feeds another target): the class code lacks it at every position",
-"R4|33|-3|0|LOCAL_INTERCONNECT|36|X33y2": "#69 Part B (Kepler, blocking, 2026-12-22): a cell no code owns comes with R4_X30_Y14_N0_I33->LOCAL_INTERCONNECT_X33_Y14_N0_I36 (set in every build with the hop, in none where the wire feeds another target): the class code lacks it at every position",
 "R4|33|1|4|C4|20|X14y2": "#69 Part B (Kepler, blocking, 2026-12-22): a cell no code owns comes with R4_X15_Y26_N0_I33->C4_X14_Y22_N0_I20 (set in every build with the hop, in none where the wire feeds another target): the class code lacks it at every position"
 }
 }
