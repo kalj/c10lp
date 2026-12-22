@@ -110,6 +110,15 @@ def long_hops(b: int) -> tuple:
     global _PATHS
     if b in _LONG:
         return _LONG[b]
+    if "_index" not in _LONG:
+        # the precomputed index (mapping/longindex.py): no JSON parsed here (r3-250: ~3.5 h per chunk on benny's large
+        # fuzz route records otherwise); used only if it was built from this corpus index (same build names)
+        import pickle
+        pi = os.path.join(OUT, "long_hops_index.pkl")
+        d = pickle.load(open(pi, "rb")) if os.path.exists(pi) else None
+        _LONG["_index"] = d["hops"] if d and d["names"] == _EXPL["ix"]["names"] else None
+    if _LONG["_index"] is not None:
+        return tuple(_LONG["_index"].get(b, ()))
     if _PATHS is None:
         import classsolve as CS_
         dirs = [CS_.CORPUS, os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))]
@@ -128,7 +137,9 @@ def long_hops(b: int) -> tuple:
             pass
     res = tuple(out)
     if len(_LONG) >= 50_000:                             # (r3-250 chunk01: MemoryError at 20 GB with 400,000 kept)
-        _LONG.clear()                                    # (cleared before storing: clearing after it and then
+        idx = _LONG.get("_index")
+        _LONG.clear()
+        _LONG["_index"] = idx                                    # (cleared before storing: clearing after it and then
     _LONG[b] = res                                       # returning _LONG[b] raised KeyError in r3-250's second run)
     return res
 
