@@ -6,8 +6,10 @@
    codes): the unknown cells in a LAB routing area that lie only near hops we have a code for (the select area of the
    hop's target: frames -19..-13 / +12..+15, rows -66..+3 from its anchor).
 2. Across the corpus index, for each such cell, the coded hop whose use coincides with it best (Jaccard of the build
-   sets).  A cell set exactly with one hop (>= 0.9, >= MINB builds each) is a cell that hop's code lacks: if the hop is
-   certified, that is #60's kind and it must be held until measured.
+   sets).  A cell set exactly with one hop (>= 0.9, >= MINB builds each) may be a cell that hop's code lacks: if the hop
+   is certified, it is held until an aimed build decides (tiersample --farspan with controls).  A tie is a prompt for a
+   hold and a measurement, not a verdict: of the first three ties (about 10 builds each) two were shared context in
+   corpus designs, absent from aimed builds (Kepler on #69, 2026-12-22; docs/goal_d/unowned_cells.json).
 
   owntie.py [--builds N] [--minb B]   -> out/owntie.json and a summary (needs C10LP_GOALD=1 C10LP_OWN=1, the own cache)
 """

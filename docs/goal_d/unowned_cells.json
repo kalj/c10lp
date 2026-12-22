@@ -1,0 +1,23 @@
+{
+ "_about": "#69 Part B: cells seen set in Quartus builds that no code we have owns (Kepler on #69, 2026-12-22: keep them listed with what is known about their owner)",
+ "cells": [
+  {
+   "cell": [
+    1735,
+    962
+   ],
+   "seen with": "R4_X30_Y14_N0_I33 -> LOCAL_INTERCONNECT_X33_Y14_N0_I36",
+   "evidence": "corpus: set in 12 / 12 builds with the hop; aimed builds (tiersample69): in 0 of 5 honoured builds and not in the control",
+   "owner": "unknown: something that accompanies this hop in corpus designs and not in aimed ones (perhaps a hop without a code)"
+  },
+  {
+   "cell": [
+    1665,
+    962
+   ],
+   "seen with": "R4_X28_Y14_N0_I28 -> LOCAL_INTERCONNECT_X31_Y14_N0_I35",
+   "evidence": "corpus: set in 10 / 10 builds with the hop; aimed builds (tiersample69): in 0 of 6 honoured builds and not in the control",
+   "owner": "unknown: as above (same row 962, 70 frames apart)"
+  }
+ ]
+}

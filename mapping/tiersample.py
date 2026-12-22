@@ -340,10 +340,13 @@ def main() -> int:
             v_ = "confirmed"
         if "far cells" in e and len(obs) >= MIN_HONOURED:
             fb = [set(map(tuple, x)) for x in e["far set (builds)"]]
-            fcs = set().union(*[set(map(tuple, x)) for x in e["far set (controls)"]]) if e["far set (controls)"] else set()
-            fcs |= bgfar
-            always = set.intersection(*fb) if fb else set()
-            e["far verdict"] = ("far cell set in every honoured build, in no control: the code lacks it" if always - fcs
+            ctlc = set().union(*[set(map(tuple, x)) for x in e["far set (controls)"]]) if e["far set (controls)"] else set()
+            fcs = ctlc | bgfar
+            # background cells (set in most builds, with the hop or without) are removed first, as they are from the stored
+            # sets below (Kepler on #69, 2026-12-22: with them in, cells common to every build were only background, and
+            # the verdict read "u's, not the hop's" where the stored data shows no common far cell at all)
+            always = (set.intersection(*fb) if fb else set()) - bgfar
+            e["far verdict"] = ("far cell set in every honoured build, in no control: the code lacks it" if always - ctlc
                                 else "far cells not with the hop (refuted)" if not always
                                 else "far cell set with the hop and in a control (u's, not the hop's)")
             # (Kepler on #60: "confirmed" must mean complete, not only "the code's own cells are set")
