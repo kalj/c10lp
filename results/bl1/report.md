@@ -11,3 +11,5 @@ Setup (1 min): ok. `make strict-db` (shared ../nextpnr build-strict; chipdb sha2
 
 | time | batch | designs done | summary |
 |---|---|---|---|
+| 12-22 10:01 | wdbl1 | 300 / 300 | `300 fresh designs: 224 certified (74%, C2); decompiled and proven equivalent 224/224 (C5); Quartus cross-check bit-identical 224/224; false certificates 0 (C4)` |
+| 12-22 10:25 | bigbl1 | 55 / 60 | `55 fresh designs: 21 certified (38%, C2); decompiled and proven equivalent 21/21 (C5); Quartus cross-check bit-identical 21/21; false certificates 0 (C4)` |
