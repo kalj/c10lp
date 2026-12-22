@@ -67,6 +67,10 @@ def main() -> int:
     opt = lambda k, d: int(a[a.index(k) + 1]) if k in a else d
     nkeys, nb, nets, seed, workers = opt("--keys", 300), opt("--builds", 4), opt("--nets", 20), opt("--seed", 5150), opt("--workers", 8)
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
+    if os.environ.get("C10LP_ENTRY71") == "1" and os.path.exists(os.path.join(OUT, "entry71_keys.json")):
+        # #71 entry probes (Kepler's condition 4): the entered keys are measured like accepted ones, with the flag on
+        for k_, e_ in json.load(open(os.path.join(OUT, "entry71_keys.json")))["keys"].items():
+            acc.setdefault(k_, e_)
     prov = sorted(k for k, e in acc.items() if len(e.get("sources", e.get("accepted_by", []))) == 1)   # one data source
     if "--from" in a:
         # issue #27: the population from a file instead (a JSON list of keys, or a wwcheck report's "keys inconclusive
