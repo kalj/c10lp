@@ -1,0 +1,6 @@
+5 misses; explaining hops by (kind, source, certified): {('index', 'switch model', 'not certified'): 5}
+  C4_X22_Y3_N0_I7->LOCAL_INTERCONNECT_X23_Y6_N0_I23 [-18, -41] [('R4_X22_Y6_N0_I14->LOCAL_INTERCONNECT_X23_Y6_N0_I13', 'index', 'switch model', 'not: cells differ fr')]
+  R4_X20_Y10_N0_I4->LOCAL_INTERCONNECT_X24_Y10_N0_I19 [-19, -18] [('C4_X23_Y7_N0_I4->LOCAL_INTERCONNECT_X24_Y10_N0_I32', 'index', 'switch model', 'not measured')]
+  R4_X20_Y14_N0_I4->LOCAL_INTERCONNECT_X24_Y14_N0_I19 [-19, -18] [('C4_X23_Y11_N0_I4->LOCAL_INTERCONNECT_X24_Y14_N0_I32', 'index', 'switch model', 'not measured')]
+  LE_BUFFER_X23_Y22_N0_I10->LOCAL_INTERCONNECT_X24_Y22_N0_I19 [-19, -18] [('C4_X23_Y19_N0_I4->LOCAL_INTERCONNECT_X24_Y22_N0_I32', 'index', 'switch model', 'not measured')]
+  R4_X20_Y6_N0_I4->LOCAL_INTERCONNECT_X24_Y6_N0_I19 [-19, -18] [('C4_X23_Y3_N0_I4->LOCAL_INTERCONNECT_X24_Y6_N0_I32', 'index', 'switch model', 'not measured')]
