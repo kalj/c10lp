@@ -1,0 +1,2 @@
+1 misses; explaining hops by (kind, source, certified): {('index', 'switch model', 'not certified'): 1}
+  C4_X14_Y11_N0_I7->LOCAL_INTERCONNECT_X15_Y14_N0_I23 [-18, -41] [('R4_X14_Y14_N0_I14->LOCAL_INTERCONNECT_X15_Y14_N0_I13', 'index', 'switch model', 'not: cells differ fr')]
