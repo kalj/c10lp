@@ -333,6 +333,7 @@ class Model:
         self._oc = None                                  # #52 over-claim corrections (overclaim_fix.json, goal D)
         self._lc = None                                  # #59 long-wire codes (longcodes_goald.json, C10LP_GOALD_LONG)
         self._e71 = None                                 # #71 entry codes (entry71_codes.json, C10LP_ENTRY71, off by default)
+        self._e71_from = None                            # the same, indexed by source wire (fanout)
         self._iop = None                                 # long-wire hops by correlation (measured_iopath.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
         self._longwire = None                            # hops onto / off R24 and C16 (longwire.json)
@@ -800,6 +801,21 @@ class Model:
                 e = self.rr.get(RR.key(pu[3], pu[1], pu[2], pu[1] + step * span))
                 if e and e["bits"]:
                     v = f"R4_X{pu[1] + step * span}_Y{pu[2]}_N0_I{e['c']}"
+                    b = self.bits(u, v, min_inst)
+                    if b:
+                        res.append((v, b))
+        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "0") == "1":
+            # #71 entry: the entered switches out of u too (the chip database finds R4 taps through fanout(); without
+            # this 4,571 certified entered R4 -> line switches never reached it, 2026-12-22)
+            if self._e71_from is None:
+                self._e71_from = collections.defaultdict(list)
+                for k in _opt(os.path.join(OUT, "entry71_codes.json"), {}):
+                    if not k.startswith("_"):
+                        a, b_ = k.split("->")
+                        self._e71_from[a].append(b_)
+            have = {v for v, _b in res}
+            for v in self._e71_from.get(u, ()):
+                if v not in have:
                     b = self.bits(u, v, min_inst)
                     if b:
                         res.append((v, b))
