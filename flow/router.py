@@ -36,12 +36,26 @@ INV = {v: k for k, v in asm.PHYS.items()}            # lutpos input -> .rcf port
 PAIRS = os.path.join(OUT, "neighbour_pairs.json")
 
 
+def _entry71_pairs() -> set:
+    """#71 entry (#75), with C10LP_ENTRY71=1 in goal D only: the entered neighbour links (LE_BUFFER -> LAB line, one
+    column apart, same row) were seen used by Quartus too (existence data); certify still decides each switch."""
+    if os.environ.get("C10LP_GOALD") != "1" or os.environ.get("C10LP_ENTRY71", "0") != "1":
+        return set()
+    p = os.path.join(OUT, "entry71_codes.json")
+    out = set()
+    for k in (json.load(open(p)) if os.path.exists(p) else {}):
+        mm = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)->LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", k)
+        if mm and mm[2] == mm[5] and abs(int(mm[4]) - int(mm[1])) == 1:
+            out.add((int(mm[3]), int(mm[4]) - int(mm[1]), int(mm[6])))
+    return out
+
+
 def seen_neighbour_pairs(rebuild: bool = False) -> set:
     """(buffer index, dx, line index) of LE_BUFFER -> LAB line hops seen in a real route (corpus exact solves and every
     RCF project's routing).  Read from out/neighbour_pairs.json (shipped); rebuild=True rescans the sources (the
     corpus and this machine's RCF work dirs) and rewrites it."""
     if not rebuild and os.path.exists(PAIRS):
-        return {tuple(t) for t in json.load(open(PAIRS))}
+        return {tuple(t) for t in json.load(open(PAIRS))} | _entry71_pairs()
     import glob
     seen_nb = set()
     for k in json.load(open(os.path.join(OUT, "hopsolve.json"))):
