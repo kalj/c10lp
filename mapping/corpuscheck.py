@@ -122,11 +122,12 @@ def long_hops(b: int) -> tuple:
         try:
             for path in json.load(open(p)).get("paths", {}).values():
                 ns = [x[0] for x in path if isinstance(x, list) and x and isinstance(x[0], str)]
-                out += [(a_, b_) for a_, b_ in zip(ns, ns[1:]) if a_.startswith(("R24", "C16")) or b_.startswith(("R24", "C16"))]
+                out += [(sys.intern(a_), sys.intern(b_)) for a_, b_ in zip(ns, ns[1:])
+                        if a_.startswith(("R24", "C16")) or b_.startswith(("R24", "C16"))]
         except (OSError, ValueError):
             pass
     _LONG[b] = tuple(out)
-    if len(_LONG) > 400_000:
+    if len(_LONG) > 50_000:                              # (r3-250 chunk01: MemoryError at 20 GB with 400,000 kept)
         _LONG.clear()
     return _LONG[b]
 
