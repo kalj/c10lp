@@ -73,6 +73,12 @@ out/*
 !out/entry71/chunk16.json
 !out/entry71/chunk17.json
 !out/entry71_candidates.json
+!out/entry71_codes.json
+!out/entry71_keys.json
+!out/entry71_probes_edge.json
+!out/entry71_probes_hole.json
+!out/entry71_probes_interior.json
+!out/entry71_probes_next.json
 !out/examples_expected.json
 !out/exist_targets_d1c1.json
 !out/exist_targets_d1c2.json
