@@ -48,26 +48,38 @@ def main() -> int:
     cnt = collections.Counter(c for b in smp for c in set(ix["cells"][b].tolist()))
     base = {c for c, k in cnt.items() if k >= 0.95 * len(smp)}
     tot, fr_un, mc = collections.Counter(), collections.Counter(), {}
+    # Kepler on #71 (2026-12-22): an uncertified hop's model cells are unverified (r3-253 found two long hops whose model
+    # cells cover other muxes' cells), so letting them own cells makes 'unowned' a lower bound.  Split routing into
+    # certified hops' model cells and the rest: unowned without the rest is the upper bound.
+    import certify as CF
+    st, cert = CF.Strict(m), {}
     for b in smp[:nb]:
         cells = set(ix["cells"][b].tolist())
         tot["set"] += len(cells)
-        routing = set()
+        routing, unrouting = set(), set()
         for h in ix["hops"][b]:
             if h not in mc:
                 try:
                     mc[h] = {f * R + i + lutpos.PLANE_START[p] for f, i, p in (m.bits(h[0], h[1]) or ())}
                 except Exception:                        # noqa: BLE001
                     mc[h] = set()
-            routing |= mc[h]
-        for name, own in (("baseline", base), ("LUT", lut), ("routing (model)", routing), ("LE band", leband)):
+                try:
+                    cert[h] = not st.status(h[0], h[1]).startswith("not")
+                except Exception:                        # noqa: BLE001
+                    cert[h] = False
+            (routing if cert[h] else unrouting).update(mc[h])
+        for name, own in (("baseline", base), ("LUT", lut), ("routing (certified hops' model cells)", routing),
+                          ("LE band", leband), ("routing (uncertified hops' model cells only)", unrouting)):
             k = cells & own
             tot[name] += len(k)
             cells -= k
-        tot["unowned"] += len(cells)
+        tot["unowned"] += len(cells)                 # after every owner: the lower bound
         for c in cells:
             fr_un[c // R // 35] += 1
     print({k: f"{v} ({100 * v / tot['set']:.1f}%)" for k, v in tot.items()})
-    print(f"unowned per build: {tot['unowned'] / nb:.1f}; by 35-frame column band: {fr_un.most_common(10)}")
+    up = tot["unowned"] + tot["routing (uncertified hops' model cells only)"]
+    print(f"unowned per build: {tot['unowned'] / nb:.1f} (lower bound, uncertified model cells counted as owners); "
+          f"{up / nb:.1f} (upper bound, certified hops' cells only); by 35-frame column band: {fr_un.most_common(10)}")
     return 0
 
 

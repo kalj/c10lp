@@ -11,7 +11,8 @@
    hold and a measurement, not a verdict: of the first three ties (about 10 builds each) two were shared context in
    corpus designs, absent from aimed builds (Kepler on #69, 2026-12-22; docs/goal_d/unowned_cells.json).
 
-  owntie.py [--builds N] [--minb B]   -> out/owntie.json and a summary (needs C10LP_GOALD=1 C10LP_OWN=1, the own cache)
+  owntie.py [--builds N] [--minb B] [--strict]   -> out/owntie.json and a summary (needs C10LP_GOALD=1 C10LP_OWN=1, the
+  own cache; with --strict, C10LP_OWN unset: the strict decode's unknown cells, an upper bound)
 """
 from __future__ import annotations
 
@@ -34,9 +35,13 @@ def main() -> int:
     import lutpos
     import sdecode
     import switchmodel as S
-    if os.environ.get("C10LP_OWN") != "1" or os.environ.get("C10LP_GOALD") != "1":
-        raise SystemExit("needs C10LP_GOALD=1 C10LP_OWN=1 (sdecode's ownership cache)")
     a = sys.argv[1:]
+    # --strict (Kepler on #71, 2026-12-22): decode with the strict decoder (certified codes only) instead, so cells that
+    # only an uncertified hop's model code explains (r3-253: such codes can be wrong) stay unknown and are tested too;
+    # 'coded hops' are still every priced switch (the ownership cache)
+    strict_mode = "--strict" in a
+    if os.environ.get("C10LP_GOALD") != "1" or (os.environ.get("C10LP_OWN") == "1") == strict_mode:
+        raise SystemExit("needs C10LP_GOALD=1 and C10LP_OWN=1 (sdecode's ownership cache), or --strict without C10LP_OWN")
     nb = int(a[a.index("--builds") + 1]) if "--builds" in a else 40
     minb = int(a[a.index("--minb") + 1]) if "--minb" in a else 4
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
