@@ -231,6 +231,8 @@ def main() -> int:
                 **({"far cells": far[ks], "far set (builds)": [], "far set (controls)": []} if ks in far else {})}
            for ks in sample}
 
+    _FARIX = {}                                          # per switch: far cells' (list, byte offsets, bits)
+
     def one(job):
         ks, plan, s, v2 = job
         e = res[ks]
@@ -277,11 +279,24 @@ def main() -> int:
                 if c and (fr, row) not in lut and (rbf[32 + c[0] * 255 + c[1]] >> c[2]) & 1:
                     on.add((fr - f0, row - l0))
         if "far cells" in e:
-            fs_ = [list(fc) for fc in e["far cells"] if (lambda c_: c_ and (rbf[32 + c_[0] * 255 + c_[1]] >> c_[2]) & 1)(G.cell_of(*fc))]
+            # (r3-264: per-cell lookups and a copy of the 677,952-cell _LIM per build kept the main thread at ~92% of a
+            # core; the far cells' byte / bit positions are now computed once per switch and read with numpy)
+            import numpy as np_
+            if ks not in _FARIX:
+                fl_, ix_, bt_ = [], [], []
+                for fc in e["far cells"]:
+                    c_ = G.cell_of(*fc)
+                    if c_:
+                        fl_.append(list(fc)); ix_.append(32 + c_[0] * 255 + c_[1]); bt_.append(c_[2])
+                _FARIX[ks] = (fl_, np_.array(ix_, dtype=np_.int64), np_.array(bt_, dtype=np_.uint8))
+            fl_, ix_, bt_ = _FARIX[ks]
+            buf_ = np_.frombuffer(rbf, dtype=np_.uint8)
+            on_ = ((buf_[ix_] >> bt_) & 1).astype(bool) if len(ix_) else np_.zeros(0, dtype=bool)
+            fs_ = [fl_[i] for i in np_.flatnonzero(on_)]
             if farspan:
                 # subtract what this build's own routes (every net), LE input selects and LUTs account for
                 import lutpos as LP2
-                expl = set(_LIM)
+                expl = set()                             # (with _LIM tested separately: never copied)
                 for pth in rj.get("paths", {}).values():
                     ns = [x[0] for x in pth if isinstance(x, list) and x and isinstance(x[0], str)]
                     for hh in zip(ns, ns[1:]):
@@ -302,7 +317,7 @@ def main() -> int:
                                     _BITS[hh] = {(a2[0] + c_[0], a2[1] + c_[1]) for c_ in e_["code"]}
                         expl |= _BITS[hh]
                 expl |= {tuple(c) for c in code}         # the code under test explains its own cells (--codes)
-                fs_ = [c for c in fs_ if tuple(c) not in expl]
+                fs_ = [c for c in fs_ if tuple(c) not in expl and tuple(c) not in _LIM]
             e["far set (controls)" if v2 else "far set (builds)"].append(fs_)
         if v2:
             e["controls"].append(sorted(on))
