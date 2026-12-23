@@ -1,0 +1,3 @@
+537772 strict switches (537257 LAB pips, 515 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-259/out/strict_switches_goald.json
+== tp71_far1_20 (--farspan 4 --keys 20 --builds 6 --seed 71400): rc=1, 15 s (first build after 0 s), 0 builds, peak RSS 245996 kB (python main), MemAvailable lowest 48 GB 
+out/strict_switches_goald.json was built with C10LP_ENTRY71=0, now 1: rebuild it (C10LP_GOALD=1 python3 flow/sdecode.py build)
