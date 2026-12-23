@@ -1,0 +1,4 @@
+561696 strict switches (561180 LAB pips, 516 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-260/out/strict_switches_goald.json
+== tp71_reprobe2_interior (--at reprobe2_interior --keys 127 --builds 8 --seed 71601): rc=0, 436 s (first build after 210 s), 90 builds, peak RSS 1234308 kB (python main), MemAvailable lowest 44 GB 
+127 sampled of 127 one-machine keys: {'not measured': 118, 'confirmed': 9}
+measured 9: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 33.63% (counting every 'possible extra cell' as an error until followed up)
