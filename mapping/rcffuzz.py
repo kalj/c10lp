@@ -360,7 +360,7 @@ def build(plan, seed):
         return {"seed": seed, "error": "no net matched"}
     try:
         fits, rbf = pr.force_batch(probes, want_rbf=True)
-    except Exception as e:                               # noqa: BLE001
+    except (SystemExit, Exception) as e:                 # noqa: BLE001  (r3-261: a corrupt .sof made quartus_cpf raise SystemExit)
         return {"seed": seed, "error": f"fit: {str(e)[:160]}"}
     if not rbf:
         return {"seed": seed, "error": "no bitstream"}
