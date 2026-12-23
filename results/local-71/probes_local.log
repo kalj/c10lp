@@ -1,0 +1,9 @@
+18:35:15 start hole (501 keys, timeout 15570s)
+21:28:07 end hole: rc=0 elapsed=10372s peak_rss=10.6GB
+501 sampled of 501 one-machine keys: {'too few honoured builds': 66, 'confirmed': 375, 'not measured': 58, 'possible extra cell': 2}
+measured 377: wrong or doubtful 2 -> error rate 0.53%, 95% upper bound 1.90% (counting every 'possible extra cell' as an error until followed up)
+21:28:07 start edge (758 keys, timeout 23280s)
+01:49:48 end edge: rc=0 elapsed=15701s peak_rss=10.7GB
+758 sampled of 758 one-machine keys: {'confirmed': 643, 'not measured': 56, 'too few honoured builds': 56, 'possible extra cell': 3}
+measured 646: wrong or doubtful 3 -> error rate 0.46%, 95% upper bound 1.35% (counting every 'possible extra cell' as an error until followed up)
+01:49:48 start next (989 keys, timeout 30210s)
