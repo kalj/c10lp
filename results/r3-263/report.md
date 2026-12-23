@@ -51,3 +51,26 @@ rd183283: certified in 14,8,16,11, equivalent True, cross-check IDENTICAL, 1077 
 Pushed: val263.txt strictval_goald_benny_r263_edge.json strictval_goald_benny_r263_hole.json strictval_goald_benny_r263_m9k.json, sv263.py, cov263.py, boxes263.json, run.sh, setup.sh. Bitstreams and per-design files stay in ../c10lp-r3-263/out/sv on benny. Tracked changes left in the worktree: 
 
 Done 2026-12-23 18:17.
+
+## Group 1b: inside pclass's edge band (added at the coordinator's request, 2026-12-23 ~17:25)
+
+Group 1's entered switches all targeted pclass "interior" (mapping/indegree.pclass counts only x <= 1, x >= 38, y <= 1, y >= 25 as edge; many cells of group 1's boxes, X2-4 / X37 / Y2-3, are interior). Group 1b: 100 wd designs, seeds 183300+, boxes entirely inside that band: `edge1b: 443 boxes (351 small, 92 big)` (the usual 3x2 / 2x3 / 4x3 / 3x4 in X38-40 and Y25-28, plus 1x3..1x6 in column X1 and 3x1..6x1 in row Y1, where a 2-wide box would leave the band). sv263.py and cov263.py were extended for it (run.sh had finished; the edge / hole / m9k lists are unchanged, checked), boxes263.json now holds all four lists; driver run1b.sh.
+
+`C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_benny_r263_edge1b.json python3 sv263.py edge1b 100 183300 --jobs 10 --regions 6`: rc 0, 32 min (timeout 3482 s = 2x group 1), final --jobs 10, lowest MemAvailable 42 GB.
+
+`100 fresh designs: 91 certified (91%, C2); decompiled and proven equivalent 91/91 (C5); Quartus cross-check bit-identical 91/91; false certificates 0 (C4)`
+
+False certificates in group 1b: none.
+
+Per group, all four (certified designs; entered switches = keys of out/entry71_codes.json in the design's recorded switches; target pclass = mapping/indegree.pclass of the switch's target node):
+
+| group | designs | certified | identical | false | designs using >= 1 entered switch | distinct entered switches | by target pclass (distinct) | uses by target pclass |
+|---|---|---|---|---|---|---|---|---|
+| edge | 100 | 96 (96%) | 96 | 0 | 8 | 6 | interior 6 | interior 9 |
+| hole | 100 | 99 (99%) | 99 | 0 | 33 | 27 | hole 23, interior 4 | hole 45, interior 5 |
+| m9k | 100 | 100 (100%) | 100 | 0 | 55 | 77 | interior 53, next to M9K / mult 24 | interior 66, next to M9K / mult 25 |
+| edge1b | 100 | 91 (91%) | 91 | 0 | 15 | 10 | edge 4, interior 6 | edge 5, interior 11 |
+
+All groups: 110 distinct entered switches used (of 21601). The 21601 entered switches (out/entry71_codes.json) by target pclass: edge 1,102, hole 499, interior 16,056, next to M9K / mult 3,944.
+
+Done (with group 1b) 2026-12-23 18:50.

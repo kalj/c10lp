@@ -24,8 +24,8 @@ summ() { ( cd "$C" && SV_RES="$1" C10LP_GOALD=1 python3 mapping/strictval.py --s
 orphans() { ps -eo pid,ppid,pgid,args | awk -v p="V=$C/out/rd" '$2==1 && $4=="make" && $5=="design" && index($0,p) {print $3}' | sort -u; }
 stopall() { kill -TERM -$1 2>/dev/null; sleep 5; for g in $(orphans); do kill -TERM -$g 2>/dev/null; done; sleep 10
   kill -KILL -$1 2>/dev/null; for g in $(orphans); do kill -KILL -$g 2>/dev/null; done; }
-log "run1b: waiting for run.sh's driver finished"
-until grep -q "driver finished" "$L/driver.log"; do sleep 30; done
+log "run1b: waiting for run.sh to finish"
+until grep -q "CET 20[0-9][0-9] driver finished$" "$L/driver.log"; do sleep 30; done
 cd "$C" || exit 1
 unset C10LP_ENTRY71; export C10LP_GOALD=1
 [ -e "$RES4" ] && { log "run1b: $RES4 present"; exit 1; }
