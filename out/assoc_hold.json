@@ -3992,6 +3992,12 @@
     1087,
     164
    ]
+  ],
+  "R4_X7_Y7_N0_I16->C4_X7_Y8_N0_I2": [
+   [
+    277,
+    503
+   ]
   ]
  },
  "held_class_keys": {
@@ -4005,6 +4011,9 @@
   "LE_BUFFER|1|1|4|C4|12|x6y2": "#52 r3-161: a model-only cell set in every build (the class code may lack it)",
   "LE_BUFFER|2|0|4|C4|12|x6y2": "#52 r3-161: a model-only cell set in every build (the class code may lack it)",
   "LE_BUFFER|9|0|0|R4|16|X14Y28": "#63 (Kepler, 2026-12-19): far cells set in every honoured build and in no control (r3-199 4 builds, r3-203 8 builds) at LE_BUFFER_X14_Y28_I9 -> R4_X14_Y28_I16; 24 cells in frames 488-489, 12 rows apart",
-  "R4|33|1|4|C4|20|X14y2": "#69 Part B (Kepler, blocking, 2026-12-22): a cell no code owns comes with R4_X15_Y26_N0_I33->C4_X14_Y22_N0_I20 (set in every build with the hop, in none where the wire feeds another target): the class code lacks it at every position"
+  "R4|33|1|4|C4|20|X14y2": "#69 Part B (Kepler, blocking, 2026-12-22): a cell no code owns comes with R4_X15_Y26_N0_I33->C4_X14_Y22_N0_I20 (set in every build with the hop, in none where the wire feeds another target): the class code lacks it at every position",
+  "R4|6|-2|0|LOCAL_INTERCONNECT|6|x6Y27": "#77: owntie --strict tie of R4_X36_Y27_N0_I6->LOCAL_INTERCONNECT_X38_Y27_N0_I6 to an unexplained cell (2026-12-22); key held until an aimed build decides (Kepler on #71)",
+  "R4|11|-2|0|LOCAL_INTERCONNECT|11|x7y2+spine": "#77: owntie --strict tie of R4_X29_Y26_N0_I11->LOCAL_INTERCONNECT_X31_Y26_N0_I11 to an unexplained cell (2026-12-22); key held until an aimed build decides (Kepler on #71)",
+  "C4|26|0|-2|LOCAL_INTERCONNECT|0|x6Y2": "#77: owntie --strict tie of C4_X22_Y0_N0_I26->LOCAL_INTERCONNECT_X22_Y2_N0_I0 to an unexplained cell (2026-12-22); key held until an aimed build decides (Kepler on #71)"
  }
 }
