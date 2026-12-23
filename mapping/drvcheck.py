@@ -50,6 +50,10 @@ def flags(code: dict, v: str = "", refined: bool = False) -> set:
         others = set().union(*[c for w, c in code.items() if w != u])
         lonely = size >= 2 and not (cs & others)
         short = len(cs) < size and not (refined and any(cs < c for w, c in code.items() if w != u))
+        if refined and v.startswith("R4_") and len(cs) == 1:
+            # R4 targets: a 1-cell code sharing no cell is a normal shape (flagged ones are validated end to end at the
+            # base rate of their kind: R4 -> R4 326 / 1,268, C4 -> R4 71 / 88; 2026-12-23)
+            short = lonely = False
         if short or outside or lonely:
             out.add(u)
     return out
