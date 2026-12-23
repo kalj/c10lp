@@ -3,3 +3,10 @@
 20 sampled of 287 one-machine keys: {'confirmed': 20}
 far cells (#60): {'far cells not with the hop (refuted)': 19, "far cell set with the hop and in a control (u's, not the hop's)": 1}
 measured 20: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 16.84% (counting every 'possible extra cell' as an error until followed up)
+== tp71_far2 (--farspan 4 --keys 301 --builds 6 --seed 71701): rc=1, 5089 s (first build after 390 s), 1720 builds, peak RSS 3291064 kB (python main), MemAvailable lowest 42 GB 
+quartus_cpf failed: les/fuzz.sof is corrupted
+Error: Quartus Prime Convert_programming_file was unsuccessful. 1 error, 0 warnings
+    Error: Peak virtual memory: 315 megabytes
+    Error: Processing ended: Wed Dec 23 10:12:46 2026
+    Error: Elapsed time: 00:00:00
+    Error: Total CPU time (on all processors): 00:00:00
