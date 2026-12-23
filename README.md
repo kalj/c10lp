@@ -2,12 +2,11 @@
 
 **In short:**
 - **What:** Verilog to bitstream for the Vidor's FPGA (10CL016) with Yosys, nextpnr and our own assembler. No Quartus.
-- **Trust:** strict mode certifies a file only if every bit it sets is measured or proven, and refuses otherwise.
-  Validated: 100% of small and 98-99% of bigger fresh designs certified; since the last rule fix 830 certified, 0
-  false, each bit-identical to Quartus's build ([`docs/VALIDATION.md`](docs/VALIDATION.md)); certified files work on
-  the board.
-- **Scope:** LUT logic, registers (enable, clears), inputs D1..D4, output D5, up to about 37 registers. Not yet in
-  strict mode: block memory, multipliers, carry chains.
+- **Trust:** strict mode certifies a file only if every bit it sets comes from a switch code measured or proven on this
+  chip; anything else is refused, not guessed. Certified files are validated against Quartus's builds and on the
+  board.
+- **Status:** the current goal, coverage and validation figures are kept in the pinned issue
+  [#48 "Project status"](https://github.com/kalj/c10lp/issues/48); the evidence in [`docs/VALIDATION.md`](docs/VALIDATION.md).
 - **Start:** `make baseline chipdb strict-db`, then one `make design` line (see "Getting started").
 
 c10lp turns Verilog into a bitstream for the Intel/Altera Cyclone 10 LP 10CL016 on the Arduino MKR Vidor 4000 using
@@ -16,56 +15,46 @@ isn't needed to build or to trust a design. In **strict mode** a bitstream is *c
 it sets comes from a switch measured on this chip or a proven rule, the file is decoded and proven equivalent to your
 design, and anything that can't be certified is refused rather than guessed.
 
-## Capabilities
+## Modes
 
-| | Strict mode (certified) | Standard mode (graded) |
+| | Strict mode, goal D (`C10LP_GOALD=1`, current) | Standard mode |
 |---|---|---|
-| **Logic** | LUT logic, registers on the 48 MHz clock with clock enable, asynchronous and synchronous clear | the same |
-| **I/O** | inputs D1..D4, output D5 | the same |
-| **Block memory, multipliers** | not yet (refused) | one ROM up to 512 × 4 (`$readmemh`); an 8 × 8 unsigned multiply |
-| **Design size** | validated up to 37 registers (the measured area: 42 LABs, X4-X9 / Y8-Y14) | small designs (tens of LEs) |
-| **What you get** | "certified by construction", or a refusal naming the uncertified hops; a full decode and an equivalence proof | a graded verdict (the evidence behind every routing hop) and an optional Quartus cross-check |
+| **Result** | "certified by construction", or a refusal naming the uncertified hops; a full decode and an equivalence proof | a graded verdict (the evidence behind every routing hop), optionally cross-checked against Quartus |
+| **Placement** | anywhere on the die | anywhere on the die |
+| **Logic, I/O** | LUT logic, registers on the 48 MHz clock (enable, asynchronous and synchronous clear); inputs D1..D4, output D5 | the same, plus one ROM and an 8 x 8 multiply |
+| **Not yet** | block memory, multipliers, carry chains (refused) | |
 
-**How reliable is it?** Validated on fresh random designs, each certified file afterwards compared with Quartus's
-build of the same placement and routing. Every number below is reproduced from the committed result files by
-`mapping/valsummary.py` ([`docs/VALIDATION.md`](docs/VALIDATION.md)). The designs come from one generator and were
-placed in one measured area, the distribution the flow was tuned on, so read the rates as coverage there:
+Not every design certifies: strict mode uses only the switches certified so far, so a design whose routing needs
+others is refused (the share that certifies, by design size, is on [#48](https://github.com/kalj/c10lp/issues/48)). Goal C's strict mode (certified inside one
+measured area) is frozen at tag `goal-c`; its record is [`docs/GOAL_C.md`](docs/GOAL_C.md).
 
-- **Coverage:** 100% of small designs (3-8 registers; 300 / 300) and 98-99% of bigger ones (10-37 registers; 196 / 200
-  and 99 / 100) are certified.
-- **Correctness:** since the last fix to the certification rules, 830 certified designs, every one bit-identical to
-  Quartus's build, 0 false (the false-certificate rate on this distribution below about 0.4% per design). Earlier
-  rounds found false certificates; each is listed in `docs/VALIDATION.md` with its cause and fix.
-- **Self-consistency:** every certified file decodes completely (no unknown bits) and its decompiled netlist is
-  proven equivalent to Yosys's. This uses the same switch codes as the assembler, so it shows the file is consistent
-  with them, not that a code is right; the codes are tested by the Quartus comparisons and on silicon.
-- **Silicon:** strict-certified files that were never compared with Quartus passed on the board (5 / 5); twelve designs
-  in all have run on the Vidor, among them a combination lock, counters, a ROM and a multiply.
-- **Reproducible:** a fresh clone with Quartus unreachable rebuilds the examples byte for byte; routing is
-  deterministic (no time limits decide a result) and two machines produce identical files.
-
-Details and the evidence behind each number: [`docs/GOAL_C.md`](docs/GOAL_C.md); the current state: the pinned issue [#48 "Project status"](https://github.com/kalj/c10lp/issues/48).
+**How reliable is it?** Fresh random designs are built in strict mode and every certified file is compared bit for bit
+with Quartus's build of the same placement and routing; every false certificate ever found is listed in
+[`docs/VALIDATION.md`](docs/VALIDATION.md) with its cause and fix, and the current totals are on [#48](https://github.com/kalj/c10lp/issues/48). Every certified
+file also decodes completely and its decompiled netlist is proven equivalent to Yosys's; that shows the file is
+consistent with the switch codes, while the codes themselves are tested by the Quartus comparisons and on silicon.
 
 ## Getting started
 
-You need Python 3.10+, Yosys (0.66 used), and nextpnr built with this project's `c10lp` architecture: clone it next
-to this repository at the pinned commit and apply the routing patch, as in [`nextpnr/README.md`](nextpnr/README.md).
-To load designs you need the board with the test-bench sketch (see "Hardware").
+You need Python 3.10+, Yosys, and nextpnr built with this project's `c10lp` architecture: clone it next to this
+repository at the pinned commit and apply the routing patch, as in [`nextpnr/README.md`](nextpnr/README.md). To load
+designs you need the board with the test-bench sketch (see "Hardware").
 
 ```bash
 git clone https://github.com/kalj/c10lp && cd c10lp
-# nextpnr: see nextpnr/README.md (c54af70 + nextpnr/route-caps.patch, built in ../nextpnr/build)
+# nextpnr: see nextpnr/README.md (pinned commit + nextpnr/route-caps.patch, built in ../nextpnr/build)
+export C10LP_GOALD=1   # strict mode, goal D
 make baseline          # the empty design the assembler starts from (generated from our models, no Quartus)
-make chipdb            # nextpnr's chip database from our tables (a few minutes)
-make strict-db         # the strict database: measured and proven switches only (~5 minutes)
+make chipdb            # nextpnr's chip database from our tables
+make strict-db         # the strict database: certified switches only
 
 # a strict, certified build of the combination lock example
-C10LP_REGIONS=4,8,9,14 C10LP_STRICTPLACE=1 make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1
+make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1
 openFPGALoader -c usb-blaster out/ypnr_lock.rbf      # load to SRAM (never to flash)
 ```
 
 A strict build ends with `STRICT: certified by construction` (or the hops it couldn't certify), then the decode of
-the file (`decode: ... 0 ambiguous`) and `decompile: EQUIVALENT`. The bitstream is `out/ypnr_<TOP>.rbf`.
+the file and `decompile: EQUIVALENT`. The bitstream is `out/ypnr_<TOP>.rbf`.
 
 ## Using the toolchain
 
@@ -81,22 +70,20 @@ multiply).
 **Building.**
 
 ```bash
-# strict (certified by construction), in the measured area with the connectivity-aware placer
-C10LP_REGIONS=4,8,9,14 C10LP_STRICTPLACE=1 make design V=my.v TOP=mymodule STRICT=1 NOCHECK=1
+# strict (certified by construction), goal D
+C10LP_GOALD=1 make design V=my.v TOP=mymodule STRICT=1 NOCHECK=1
 # standard (graded verdict, no Quartus)
 make design V=my.v TOP=mymodule NOCHECK=1
 # with the Quartus cross-check and safety gate (needs Quartus): the last line says whether the file is safe to load
-make design V=my.v TOP=mymodule
+C10LP_GOALD=1 make design V=my.v TOP=mymodule STRICT=1
 ```
 
-- `C10LP_REGIONS=x0,y0,x1,y1` is the box nextpnr places in; `4,8,9,14` is the area whose switches have been measured.
-- `C10LP_STRICTPLACE=1` assigns logic so that every connection has a measured path before nextpnr routes it.
-- `C10LP_NO_ENA=1` builds clock enables as logic (each register's LUT feeds back its output) instead of the LAB's
-  shared enable line, which is reachable from the pins in few LABs. The flow proves that netlist equivalent to the
-  normal synthesis first. The validation tool (`mapping/strictval.py`) retries with it automatically when a design
-  with an enable doesn't certify; for your own design, rerun with it set.
-- If a design isn't certified in the area, try again without `C10LP_STRICTPLACE` in another box
-  (`mapping/regionscore.py` ranks boxes by how many of their connections are certifiable).
+- `C10LP_REGIONS=x0,y0,x1,y1` restricts placement to a box.
+- `C10LP_NO_ENA=1` builds clock enables as logic instead of the LAB's shared enable line; the flow proves that netlist
+  equivalent first. The validation tool (`mapping/strictval.py`) retries with it automatically.
+- Switch groups added to goal D's strict mode are on by default and can be turned off one by one for comparison
+  (`C10LP_GOALD_LONG=0`, `C10LP_ENTRY71=0`); each is recorded with its evidence in
+  [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 **Checking.** `python3 flow/certify.py --strict TOP` lists the evidence behind every hop; `make regress` runs the
 board-tested examples against Quartus (needs Quartus); `flow/clonetest.sh` repeats the fresh-clone test.
@@ -105,13 +92,12 @@ board-tested examples against Quartus (needs Quartus); `flow/clonetest.sh` repea
 
 - **Board and pins.** Only the Vidor's 10CL016, and only header pins D1..D5 and the 48 MHz clock: every MKR header pin
   is shared with the SAMD21, and other FPGA pins (HDMI, SDRAM, flash, NINA) aren't supported (see "Hazards").
-- **Strict mode** covers logic, registers, clock and I/O. Block memory, multipliers and carry chains aren't measured
-  yet: designs that use them are refused (arithmetic is built from LUT logic instead). Designs are placed in the
-  measured area of 42 LABs (about 590 LEs); larger designs need more measured area.
+- **Strict mode** covers logic, registers, clock and I/O; block memory, multipliers and carry chains are refused
+  (arithmetic is built from LUT logic instead). Larger designs certify less often, since they need more of the
+  switches not yet certified.
 - **One clock domain**, no PLL in the flow (the PLL is mapped, not yet used).
-- **No timing analysis without Quartus.** The chip database's delays are nominal; the test designs run far below
-  the 48 MHz clock's limits, but a fast design should be checked with Quartus (`flow/ycheck.py --timing`).
-- **Build time:** about 2 minutes for a strict design, most of it the connectivity-aware placer (Python).
+- **No timing analysis without Quartus.** The chip database's delays are nominal; a fast design should be checked
+  with Quartus (`flow/ycheck.py --timing`).
 - **Standard mode** is graded, not certified: its routing evidence is statistical (good, but not a proof).
 
 ## Hardware
@@ -179,13 +165,14 @@ blocks (LABs), long wires, pins, clocks, block memory and multipliers.
 **The open flow.** Yosys synthesises the design. nextpnr places and routes it on a chip database generated from our
 tables. Our assembler (`flow/asm.py`) writes the bitstream from the same tables onto a generated empty design.
 
-**Certification.** In strict mode nextpnr only gets switches whose codes are proven or measured, and `flow/certify.py
---strict` checks every hop of the result against those measurements. A switch code counts only when measured
-identically at its own position twice, or for its position class at three positions. Two checks follow every
-strict build, and a failure refuses the file: the strict decoder (`flow/sdecode.py`) must explain every set bit, and
-the netlist decompiled from it (`flow/snetlist.py`) must be proven equivalent to Yosys's with Yosys's own equivalence
-checker. Both use the same switch codes as the assembler, so they catch assembly errors, not a wrong code; the codes
-themselves are tested by the Quartus comparisons and on the board.
+**Certification.** In strict mode nextpnr only gets certified switches, and `flow/certify.py --strict` checks every
+hop of the result. A switch code counts when it is measured at its own position, follows from a proven rule, or is
+solved for its position class from the corpus of Quartus builds and passes a held-out test; codes are only used where
+Quartus is seen to use the switch at that position, and any code contradicted by a measurement or by Quartus is held.
+Two checks follow every strict build, and a failure refuses the file: the strict decoder (`flow/sdecode.py`) must
+explain every set bit, and the netlist decompiled from it (`flow/snetlist.py`) must be proven equivalent to Yosys's
+with Yosys's own equivalence checker. Both use the same switch codes as the assembler, so they catch assembly errors,
+not a wrong code; the codes themselves are tested by the Quartus comparisons and on the board.
 Each kind of evidence and every trade-off is
 recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md), with how the established open toolchains (Project X-Ray,
 Prjtrellis, IceStorm) handle the same question.
@@ -198,9 +185,11 @@ uses its method: compile small designs with Quartus Prime Lite, compare the bits
 since grown into a separate toolchain for the Vidor's 10CL016; the upstream's EP4CE6 mapping remains the reference
 for the smaller die.
 
-**Goals so far:** (A) a Quartus-free blinky, reached 2026-11-25; (B) Verilog to a working bitstream without Quartus,
+**Goals:** (A) a Quartus-free blinky, reached 2026-11-25; (B) Verilog to a working bitstream without Quartus,
 reached 2026-12-01; (C) full reliability without Quartus (certified by construction, validated against Quartus and on
-the board, reproducible), reached and released as tag `goal-c` on 2026-12-11.
+the board, reproducible) inside one measured area, released as tag `goal-c` on 2026-12-11; (D) the same over the
+whole chip, the current goal; (E) one mode, with no strict / standard switch. The criteria and where each stands are
+on [#48](https://github.com/kalj/c10lp/issues/48).
 
 **Clean-room:** only Quartus's outputs from our own designs are used (bitstreams, timing reports, routing
 back-annotation, error messages). Quartus's binaries and device databases are never read. See "Legal notes".
