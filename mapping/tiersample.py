@@ -25,6 +25,7 @@ The error rate's 95% upper bound (Clopper-Pearson) over the measured keys is pri
   (--farspan N --hops FILE: #60's far-end measurement: every routing-zone cell of the LABs along each switch's long
    wire, up to N LABs either way, read in every build and control, minus what the build's own routes explain)
   (--at FILE: a JSON list of switches "u->v": each key measured at that switch's position, one per key; #52)
+  (--from-partial FILE: the verdicts from a stopped run's FILE (its --out + ".partial"), with the run's own arguments)
 Builds go to C10LP_FUZZ (default out/tiersample_builds/): bitstreams, never pushed.
 """
 from __future__ import annotations
@@ -309,6 +310,12 @@ def main() -> int:
         e["honoured"] += 1
         e["observations"].append(sorted(on))
 
+    if "--from-partial" in a:
+        # r3-264 (2026-12-23): verdicts from a stopped run's saved observations (DST.partial), no builds; the same
+        # arguments as the run (planning is repeated only to rebuild its bookkeeping); keys without builds read as
+        # "not measured"
+        res = json.load(open(a[a.index("--from-partial") + 1]))
+        jobs = []
     with ThreadPoolExecutor(workers) as ex:
         # the raw observations are saved as they come (DST.partial, every 25 builds), so a stopped run keeps them
         # (2026-12-19); the verdicts below are computed at the end
