@@ -10,3 +10,9 @@ Error: Quartus Prime Convert_programming_file was unsuccessful. 1 error, 0 warni
     Error: Processing ended: Wed Dec 23 10:12:46 2026
     Error: Elapsed time: 00:00:00
     Error: Total CPU time (on all processors): 00:00:00
+== rerun at 1266af6 (attempt 1 at 79e526c: rc=1 after 5089 s, quartus_cpf 'fuzz.sof is corrupted' aborted the run)
+== tp71_far2 (--farspan 4 --keys 301 --builds 6 --seed 71701): rc=0, 3334 s (first build after 481 s), 2276 builds, peak RSS 3339288 kB (python main), MemAvailable lowest 37 GB 
+287 sampled of 287 one-machine keys: {'confirmed': 285, 'code cell not set': 2}
+far cells (#60): {'far cells not with the hop (refuted)': 282, 'far cell set in every honoured build, in no control: the code lacks it': 2, "far cell set with the hop and in a control (u's, not the hop's)": 3}
+measured 287: wrong or doubtful 2 -> error rate 0.70%, 95% upper bound 2.49% (counting every 'possible extra cell' as an error until followed up)
+builds attempted 2284, bitstreams written 2276: failed builds (any error, incl. a failed quartus_cpf) = attempted - written
