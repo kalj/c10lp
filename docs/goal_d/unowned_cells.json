@@ -18,6 +18,33 @@
    "seen with": "R4_X28_Y14_N0_I28 -> LOCAL_INTERCONNECT_X31_Y14_N0_I35",
    "evidence": "corpus: set in 10 / 10 builds with the hop; aimed builds (tiersample69): in 0 of 6 honoured builds and not in the control",
    "owner": "unknown: as above (same row 962, 70 frames apart)"
+  },
+  {
+   "cell": [
+    277,
+    503
+   ],
+   "seen with": "R4_X7_Y7_N0_I16 -> C4_X7_Y8_N0_I2",
+   "evidence": "corpus: set with the hop in nearly every build (owntie --strict); aimed builds (tp77_ties, 2026-12-23, seed 77001): in 0 of 8 builds routing the hop, not in the 2 controls",
+   "owner": "unknown: context of corpus designs, not the hop (hold released)"
+  },
+  {
+   "cell": [
+    1872,
+    1892
+   ],
+   "seen with": "R4_X36_Y27_N0_I6 -> LOCAL_INTERCONNECT_X38_Y27_N0_I6",
+   "evidence": "corpus: set with the hop in nearly every build (owntie --strict); aimed builds (tp77_ties, 2026-12-23, seed 77001): in 0 of 8 builds routing the hop, not in the 2 controls",
+   "owner": "unknown: context of corpus designs, not the hop (hold released)"
+  },
+  {
+   "cell": [
+    1636,
+    1792
+   ],
+   "seen with": "R4_X29_Y26_N0_I11 -> LOCAL_INTERCONNECT_X31_Y26_N0_I11",
+   "evidence": "corpus: set with the hop in nearly every build (owntie --strict); aimed builds (tp77_ties, 2026-12-23, seed 77001): in 0 of 8 builds routing the hop, not in the 2 controls",
+   "owner": "unknown: context of corpus designs, not the hop (hold released)"
   }
  ]
 }
