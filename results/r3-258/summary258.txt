@@ -1,0 +1,11 @@
+537782 strict switches (537265 LAB pips, 517 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-258/out/strict_switches_goald.json
+  + 314281 observed hops with a solved code (/home/kalle/claude-c10lp-workdir/c10lp-r3-226/out/classsolve_accepted_sib.json)
+937094 strict switches (621747 LAB pips, 315347 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-258/out/own_switches_goald.json
+== owntie --builds 10 --strict (first chunk): rc=0, 571 s, peak RSS 14799196 kB, MemAvailable lowest 34 GB
+10 builds decoded; 3775 distinct unknown cells next to coded hops only
+{'partly with a coded hop': 561, 'not tied to a coded hop': 2743, 'tied, hop not certified': 323, 'too few builds': 143, 'tied, hop certified': 5}
+  certified: R4_X0_Y8_N0_I119->LOCAL_INTERCONNECT_X1_Y8_N0_I26 [67, 531] [1607, 1697, 1607]
+  certified: R4_X0_Y10_N0_I84->LOCAL_INTERCONNECT_X1_Y10_N0_I18 [68, 710] [2948, 3038, 2948]
+  certified: R4_X0_Y13_N0_I72->LOCAL_INTERCONNECT_X1_Y13_N0_I0 [101, 934] [4807, 4913, 4807]
+  certified: C4_X30_Y0_N0_I26->LOCAL_INTERCONNECT_X30_Y2_N0_I0 [1628, 165] [1488, 1580, 1488]
+  certified: R4_X0_Y8_N0_I91->LOCAL_INTERCONNECT_X2_Y8_N0_I5 [136, 564] [3481, 3637, 3481]
