@@ -7,3 +7,6 @@ measured 377: wrong or doubtful 2 -> error rate 0.53%, 95% upper bound 1.90% (co
 758 sampled of 758 one-machine keys: {'confirmed': 643, 'not measured': 56, 'too few honoured builds': 56, 'possible extra cell': 3}
 measured 646: wrong or doubtful 3 -> error rate 0.46%, 95% upper bound 1.35% (counting every 'possible extra cell' as an error until followed up)
 01:49:48 start next (989 keys, timeout 30210s)
+07:26:03 end next: rc=0 elapsed=20175s peak_rss=10.5GB
+989 sampled of 989 one-machine keys: {'not measured': 117, 'confirmed': 792, 'too few honoured builds': 78, 'possible extra cell': 2}
+measured 794: wrong or doubtful 2 -> error rate 0.25%, 95% upper bound 0.91% (counting every 'possible extra cell' as an error until followed up)
