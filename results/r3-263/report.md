@@ -14,3 +14,4 @@ Group 1's timeout 60 min, the other two 2x group 1's time (at least 20 min). --j
 
 | time | group | designs done | summary |
 |---|---|---|---|
+| 12-23 17:17 | edge | 100 / 100 | `100 fresh designs: 96 certified (96%, C2); decompiled and proven equivalent 96/96 (C5); Quartus cross-check bit-identical 96/96; false certificates 0 (C4)` |
