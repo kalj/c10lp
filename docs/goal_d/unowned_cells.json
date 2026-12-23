@@ -45,6 +45,96 @@
    "seen with": "R4_X29_Y26_N0_I11 -> LOCAL_INTERCONNECT_X31_Y26_N0_I11",
    "evidence": "corpus: set with the hop in nearly every build (owntie --strict); aimed builds (tp77_ties, 2026-12-23, seed 77001): in 0 of 8 builds routing the hop, not in the 2 controls",
    "owner": "unknown: context of corpus designs, not the hop (hold released)"
+  },
+  {
+   "cell": [
+    1832,
+    572
+   ],
+   "seen with": "R4_X37_Y8_N0_I5 -> C4_X38_Y4_N0_I16",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop in 8 / 16 cell-builds; claimed by the upstream driver LE_BUFFER_X36_Y8_I6 -> R4_X37_Y8_I5 (certified)",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1833,
+    573
+   ],
+   "seen with": "R4_X37_Y8_N0_I5 -> C4_X38_Y4_N0_I16",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop in 8 / 16 cell-builds; claimed by the upstream driver LE_BUFFER_X36_Y8_I6 -> R4_X37_Y8_I5 (certified)",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1597,
+    101
+   ],
+   "seen with": "R4_X30_Y2_N0_I14 -> C4_X30_Y3_N0_I10",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop in 7 / 14; claimed by the upstream hop R4_X27_Y2_I15 -> R4_X30_Y2_I14",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1598,
+    100
+   ],
+   "seen with": "R4_X30_Y2_N0_I14 -> C4_X30_Y3_N0_I10",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop in 7 / 14; claimed by the upstream hop R4_X27_Y2_I15 -> R4_X30_Y2_I14",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    479,
+    1143
+   ],
+   "seen with": "R4_X13_Y16_N0_I2 -> C4_X14_Y17_N0_I2",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop 8 / 8, without 2 / 80; in LAB X12_Y16's LE configuration band (+8, -1): the driving LE's setup, upstream",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1693,
+    785
+   ],
+   "seen with": "R4_X33_Y11_N0_I4 -> C4_X33_Y12_N0_I3",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop in 6 / 8 builds only (a lacking code cell would be set in every one)",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1081,
+    1689
+   ],
+   "seen with": "R4_X22_Y24_N0_I16 -> C4_X22_Y25_N0_I2",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop in 3 / 8 builds only",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1597,
+    1269
+   ],
+   "seen with": "R4_X30_Y18_N0_I7 -> C4_X31_Y19_N0_I5",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set in 0 / 8 builds with the hop",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1558,
+    590
+   ],
+   "seen with": "R4_X29_Y9_N0_I15 -> C4_X31_Y5_N0_I23",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set in 0 / 9 builds with the hop",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1597,
+    655
+   ],
+   "seen with": "R4_X30_Y9_N0_I1 -> C4_X30_Y5_N0_I13",
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set in 0 / 9 builds with the hop",
+   "owner": "not the hop: hold released"
   }
  ]
 }
