@@ -28,6 +28,13 @@ Not every design certifies: strict mode uses only the switches certified so far,
 others is refused (the share that certifies, by design size, is on [#48](https://github.com/kalj/c10lp/issues/48)). Goal C's strict mode (certified inside one
 measured area) is frozen at tag `goal-c`; its record is [`docs/GOAL_C.md`](docs/GOAL_C.md).
 
+**A snapshot (as of 2026-12-23; the latest figures are on [#48](https://github.com/kalj/c10lp/issues/48)):** strict mode
+covers 48.6% of the LAB routing switches Quartus is seen to use (goal D's criterion D1 asks for 99%); about three in
+four small random designs placed anywhere on the die certify, fewer of the larger ones; since the #60 fixes
+(2026-12-17) more than 4,000 certified designs have been compared with Quartus, every one
+bit-identical, with no false certificate; seven strict-certified designs from all four quadrants of the die passed on
+the board (2026-12-18).
+
 **How reliable is it?** Fresh random designs are built in strict mode and every certified file is compared bit for bit
 with Quartus's build of the same placement and routing; every false certificate ever found is listed in
 [`docs/VALIDATION.md`](docs/VALIDATION.md) with its cause and fix, and the current totals are on [#48](https://github.com/kalj/c10lp/issues/48). Every certified
