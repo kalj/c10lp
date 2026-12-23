@@ -7,7 +7,7 @@ option for these boxes (SV_REGIONS only takes boxes from out/regionscore_goald.j
 SV_GRID_X filters columns only).
 
   cd <c10lp checkout>; C10LP_GOALD=1 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/<res>.json \\
-      python3 sv263.py GROUP N SEED0 [--jobs J] [--regions K]        (GROUP: edge | hole | m9k)
+      python3 sv263.py GROUP N SEED0 [--jobs J] [--regions K]        (GROUP: edge | hole | m9k | edge1b)
   python3 sv263.py --boxes OUT.json                                   (write the three box lists)
 
 Boxes: every box of 3x2 / 2x3 LABs (small, <= 6 LABs, as pick() calls them) and 4x3 / 3x4 (big) whose cells are all
@@ -16,6 +16,12 @@ LABs (basegen.labs(): no M9K / multiplier column, not the hole at X1-9 / Y15-19)
   hole: inside X1-10 / Y13-21 (the hole's surroundings) with no hole cell
   m9k:  touching an M9K / multiplier column (X13, X25 M9K; X18, X34 multipliers: the columns basegen has no LABs in,
         named in mapping/muxanalyse.py): x1 = c - 1 or x0 = c + 1, rows 2..24 (rows 1 and 25+ are pclass "edge")
+  edge1b (added 2026-12-23 ~17:25 at the coordinator's request, after group 1's entered switches all targeted pclass
+        "interior"): boxes lying entirely inside mapping/indegree.pclass's edge band, every cell with x <= 1 or x >= 38
+        or y <= 1 or y >= 25.  Besides the four sizes above, 1-wide / 1-high boxes (1x3..1x6 at X1, 3x1..6x1 along Y1:
+        small, <= 6 LABs; only in column X1 / row Y1) since a 2-wide box at X1 or a 2-high one at Y1 would
+        leave the band; elsewhere the band is 3-4 wide and takes the usual sizes.
+The edge / hole / m9k lists are unchanged by the edge1b addition (same sizes, same shuffle).
 Each list is shuffled with random.Random(263) (bands / sides mixed), {"box": "x0,y0,x1,y1", "pins": "ABCD"} as SV_GRID
 makes them (logic in the box, output LE anywhere with C10LP_OUT_REGION=1,1,40,28, as in r3-262).  Per design the list
 is rotated as SV_SPREAD=1 does (start at (seed * 7) mod len), then run_design's pick() takes the first K small boxes
@@ -34,11 +40,14 @@ SIZES = [(3, 2), (2, 3), (4, 3), (3, 4)]
 SPECIAL_COLS = (13, 18, 25, 34)          # M9K X13 / X25, multipliers X18 / X34 (no LABs there)
 
 
-def all_boxes() -> list:
+THIN = [(1, 3), (1, 4), (1, 5), (1, 6), (3, 1), (4, 1), (5, 1), (6, 1)]
+
+
+def all_boxes(sizes=None) -> list:
     import basegen as B
     labs = {(x, y) for (x, y), _f, _l in B.labs()}
     out = []
-    for w, h in SIZES:
+    for w, h in (sizes or SIZES):
         for y0 in range(1, 29 - h + 1):
             for x0 in range(1, 41 - w + 1):
                 x1, y1 = x0 + w - 1, y0 + h - 1
@@ -57,6 +66,10 @@ def groups() -> dict:
                  and not any((x, y) in hole for x in range(b[0], b[2] + 1) for y in range(b[1], b[3] + 1))],
         "m9k": [b for b in bx if any(b[2] == c - 1 or b[0] == c + 1 for c in SPECIAL_COLS) and b[1] >= 2 and b[3] <= 24],
     }
+    band = lambda x, y: x <= 1 or x >= 38 or y <= 1 or y >= 25           # indegree.pclass "edge"
+    thin = [b for b in all_boxes(THIN) if b[2] == 1 or b[3] == 1]       # only in the 1-wide parts of the band
+    g["edge1b"] = [b for b in all_boxes(SIZES) + thin
+                   if all(band(x, y) for x in range(b[0], b[2] + 1) for y in range(b[1], b[3] + 1))]
     res = {}
     for k, v in g.items():
         v = sorted(v)
