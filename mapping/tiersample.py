@@ -325,10 +325,47 @@ def main() -> int:
             for x in e.get("far set (builds)", []):
                 cnt_.update(map(tuple, x)); nb_ += 1
         bgfar = {c for c, k in cnt_.items() if k >= 0.5 * max(nb_, 1)} if nb_ >= 8 else set()
+    # probe-template background, per cell (Kepler on #71, 2026-12-23): a cell set in >= 95% of the run's builds that
+    # READ it (honoured and controls, every switch whose window holds it; >= 8 such builds) is the template's, not a
+    # switch's: e.g. the whole frame +10 column next to a LAB, and frames 487 / 1592 / 1593 in the far reading.  Each
+    # switch reads its own window, so the run-wide count above (>= 50% of all builds) misses them.
+    R_ = CS.ROW
+    rdn, stn = collections.Counter(), collections.Counter()
+    for e in res.values():
+        if not e.get("position") or not e.get("code"):
+            continue
+        a0_ = CS.vanchor(e["position"][2], e["position"][3], anc)
+        if not a0_:
+            continue
+        sets_ = e["observations"] + e["controls"]
+        if not sets_:
+            continue
+        cf = [c[0] for c in e["code"]]
+        cr = [c[1] for c in e["code"]]
+        for df in range(min(cf) - 3, max(cf) + 4):
+            for dr in range(min(cr) - 8, max(cr) + 9):
+                rdn[(a0_[0] + df) * R_ + a0_[1] + dr] += len(sets_)
+        for o in sets_:
+            stn.update((a0_[0] + c[0]) * R_ + a0_[1] + c[1] for c in o)
+    bgnear = {c for c, k in stn.items() if rdn[c] >= 8 and k >= 0.95 * rdn[c]}
+    if farspan:
+        rdf, stf = collections.Counter(), collections.Counter()
+        for e in res.values():
+            sets_ = e.get("far set (builds)", []) + e.get("far set (controls)", [])
+            if not sets_ or not isinstance(e.get("far cells"), list):
+                continue
+            rdf.update({fc[0] * R_ + fc[1]: len(sets_) for fc in e["far cells"]})
+            for x in sets_:
+                stf.update(c[0] * R_ + c[1] for c in x)
+        bgfar |= {divmod(c, R_) for c, k in stf.items() if rdf[c] >= 8 and k >= 0.95 * rdf[c]}
     verdicts = {}
     for ks, e in res.items():
         obs = [set(map(tuple, o)) for o in e["observations"]]
         code = {tuple(c) for c in e["code"]}
+        a0_ = CS.vanchor(e["position"][2], e["position"][3], anc) if e.get("position") else None
+        if a0_ and obs:                                  # the template background out of the near window
+            bgrel = {(c // R_ - a0_[0], c % R_ - a0_[1]) for c in bgnear}
+            obs = [o - (bgrel - code) for o in obs]
         if not obs:
             v_ = "not measured"
         elif any(not code <= o for o in obs):
