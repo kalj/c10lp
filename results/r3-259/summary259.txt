@@ -3,3 +3,7 @@
 20 sampled of 215 one-machine keys: {'confirmed': 20}
 far cells (#60): {'far cells not with the hop (refuted)': 13, "far cell set with the hop and in a control (u's, not the hop's)": 7}
 measured 20: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 16.84% (counting every 'possible extra cell' as an error until followed up)
+== tp71_far1 (--farspan 4 --keys 226 --builds 6 --seed 71401): rc=0, 4940 s (first build after 331 s), 1702 builds, peak RSS 3079088 kB (python main), MemAvailable lowest 38 GB 
+215 sampled of 215 one-machine keys: {'confirmed': 212, 'code cell not set': 2, 'too few honoured builds': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 123, "far cell set with the hop and in a control (u's, not the hop's)": 89, 'far cell set in every honoured build, in no control: the code lacks it': 2}
+measured 214: wrong or doubtful 2 -> error rate 0.93%, 95% upper bound 3.34% (counting every 'possible extra cell' as an error until followed up)
