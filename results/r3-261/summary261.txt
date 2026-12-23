@@ -1,0 +1,5 @@
+561696 strict switches (561180 LAB pips, 516 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-261/out/strict_switches_goald.json
+== tp71_far2_20 (--farspan 4 --keys 20 --builds 6 --seed 71700): rc=0, 631 s (first build after 225 s), 159 builds, peak RSS 2818472 kB (python main), MemAvailable lowest 45 GB 
+20 sampled of 287 one-machine keys: {'confirmed': 20}
+far cells (#60): {'far cells not with the hop (refuted)': 19, "far cell set with the hop and in a control (u's, not the hop's)": 1}
+measured 20: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 16.84% (counting every 'possible extra cell' as an error until followed up)
