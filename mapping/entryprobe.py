@@ -8,6 +8,7 @@ wire set differs, so a key is not probed in the interior only when it has positi
   entryprobe.py [KEYS.json]   (default out/entry71_keys.json: {"keys": {key: {"die_positions_routed": [[x, y], ...]}}}
                                and out/entry71_codes.json for the switches)
       -> out/entry71_probes.json: a list of switches "u->v" for tiersample.py --at, and a summary by class
+  entryprobe.py KEYS.json --avoid FILE   (re-probe: another position for each listed switch, out/entry71_reprobe2_<class>.json)
 """
 from __future__ import annotations
 
@@ -42,6 +43,26 @@ def main() -> int:
             continue
         m = N.search(v + "_")
         by_key[ks][pclass(int(m[1]), int(m[2]))].append(h)
+    if "--avoid" in sys.argv:
+        # #71 re-probe: switches where a probe found no path ("not measured"): for each, the next position of the same
+        # key in the same class instead (None where the class has no other position); written per class to
+        # out/entry71_reprobe2_<class>.json
+        avoid = set(json.load(open(sys.argv[sys.argv.index("--avoid") + 1])))
+        alt, none_ = collections.defaultdict(list), collections.Counter()
+        for ks, cls in sorted(by_key.items()):
+            for cl, hs in sorted(cls.items()):
+                hs = sorted(hs)
+                if hs[len(hs) // 2] not in avoid:
+                    continue
+                rest = [h for h in hs if h not in avoid]
+                if rest:
+                    alt[cl.split()[0]].append(rest[len(rest) // 2])
+                else:
+                    none_[cl.split()[0]] += 1
+        for cl, hs in alt.items():
+            json.dump(sorted(hs), open(os.path.join(OUT, f"entry71_reprobe2_{cl}.json"), "w"), indent=0)
+        print(f"other positions: { {c: len(h) for c, h in alt.items()} }; no other position in the class: {dict(none_)}")
+        return 0
     probes, per = [], collections.Counter()
     for ks, cls in sorted(by_key.items()):
         for cl, hs in sorted(cls.items()):
