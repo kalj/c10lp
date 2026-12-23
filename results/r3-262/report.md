@@ -11,3 +11,5 @@ Next to the filler (4 strictval streams at nice 19 on the shared flag-off build)
 
 | time | batch | designs done | summary |
 |---|---|---|---|
+| 12-23 12:08 | wd262 | 300 / 300 | `300 fresh designs: 226 certified (75%, C2); decompiled and proven equivalent 226/226 (C5); Quartus cross-check bit-identical 226/226; false certificates 0 (C4)` |
+| 12-23 12:24 | big262 | 25 / 60 | `25 fresh designs: 6 certified (24%, C2); decompiled and proven equivalent 6/6 (C5); Quartus cross-check bit-identical 6/6; false certificates 0 (C4)` |
