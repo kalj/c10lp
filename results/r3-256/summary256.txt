@@ -1,3 +1,6 @@
 == tp71_interior24 (--keys 24 --seed 71200): rc=0, 570 s, peak RSS 1343468 kB (python main), MemAvailable lowest 44 GB 
 24 sampled of 2170 one-machine keys: {'confirmed': 21, 'too few honoured builds': 3}
 measured 21: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 16.11% (counting every 'possible extra cell' as an error until followed up)
+== tp71_interior (--keys 2170 --seed 71201): rc=0, 33553 s, peak RSS 1757832 kB (python main), MemAvailable lowest 42 GB 
+2170 sampled of 2170 one-machine keys: {'confirmed': 1893, 'not measured': 130, 'too few honoured builds': 144, 'possible extra cell': 3}
+measured 1896: wrong or doubtful 3 -> error rate 0.16%, 95% upper bound 0.46% (counting every 'possible extra cell' as an error until followed up)
