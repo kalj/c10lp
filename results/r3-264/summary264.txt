@@ -1,1 +1,5 @@
 560158 strict switches (559642 LAB pips, 516 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-264/out/strict_switches_goald.json
+== tp78_lonely (--farspan 4 --keys 727 --builds 6 --seed 78401): rc=0, 11211 s (first build after 826 s), 4953 builds, peak RSS 5951504 kB (python main), MemAvailable lowest 40 GB 
+727 sampled of 727 one-machine keys: {'confirmed': 629, 'not measured': 96, 'too few honoured builds': 1, 'code cell not set': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 626, "far cell set with the hop and in a control (u's, not the hop's)": 3, 'far cell set in every honoured build, in no control: the code lacks it': 1}
+measured 630: wrong or doubtful 1 -> error rate 0.16%, 95% upper bound 0.88% (counting every 'possible extra cell' as an error until followed up)
