@@ -1,0 +1,24 @@
+07:27:48 start reprobe_next1 (79 keys, timeout 5280s)
+08:23:14 end reprobe_next1: rc=0 elapsed=3326s peak_rss=10.5GB
+79 sampled of 79 one-machine keys: {'confirmed': 76, 'too few honoured builds': 3}
+measured 76: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 4.74% (counting every 'possible extra cell' as an error until followed up)
+08:23:14 start reprobe1b (22 keys, timeout 1860s)
+08:39:04 end reprobe1b: rc=0 elapsed=950s peak_rss=10.7GB
+22 sampled of 22 one-machine keys: {'confirmed': 22}
+measured 22: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 15.44% (counting every 'possible extra cell' as an error until followed up)
+08:39:04 start reprobe1c (1 keys, timeout 600s)
+08:41:53 end reprobe1c: rc=0 elapsed=169s peak_rss=10.7GB
+1 sampled of 1 one-machine keys: {'confirmed': 1}
+measured 1: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 97.50% (counting every 'possible extra cell' as an error until followed up)
+08:41:53 start reprobe2_hole (2 keys, timeout 660s)
+08:43:55 end reprobe2_hole: rc=0 elapsed=122s peak_rss=10.7GB
+2 sampled of 2 one-machine keys: {'not measured': 2}
+measured 0: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 100.00% (counting every 'possible extra cell' as an error until followed up)
+08:43:55 start reprobe2_edge (22 keys, timeout 1860s)
+08:57:44 end reprobe2_edge: rc=0 elapsed=829s peak_rss=10.7GB
+22 sampled of 22 one-machine keys: {'confirmed': 19, 'not measured': 3}
+measured 19: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 17.65% (counting every 'possible extra cell' as an error until followed up)
+08:57:44 start reprobe2_next (115 keys, timeout 7440s)
+09:01:45 end reprobe2_next: rc=0 elapsed=241s peak_rss=10.7GB
+115 sampled of 115 one-machine keys: {'not measured': 113, 'confirmed': 2}
+measured 2: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 84.19% (counting every 'possible extra cell' as an error until followed up)
