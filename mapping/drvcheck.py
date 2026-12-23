@@ -14,7 +14,7 @@ Calibration on the certified driver muxes (strict table, targets R4 / C4 with >=
       far        move one cell by 2-6 frames or 2-4 rows;
       swap       exchange two inputs' codes (statically undetectable by construction: a known blind spot).
 
-  drvcheck.py [--mini N] [--faults N] [--seed S]   -> out/drvcheck.json and a summary
+  drvcheck.py [--mini N] [--faults N] [--seed S] [--refined]   -> out/drvcheck.json and a summary
 """
 from __future__ import annotations
 
@@ -29,8 +29,10 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
 
 
-def flags(code: dict) -> set:
-    """muxcheck.py's rule on one mux {input: set of (frame, row)} -> the flagged inputs."""
+def flags(code: dict, v: str = "", refined: bool = False) -> set:
+    """muxcheck.py's rule on one mux {input: set of (frame, row)} -> the flagged inputs.  refined (#78): C4 targets'
+    blocks reach 3 frames beyond the shared core (their member cells sit at +2 / +3 frames), and a 1-cell code inside a
+    sibling's code is the group-only make-up (as for line muxes), not short."""
     code = {u: c for u, c in code.items() if c}
     if len(code) < 3:
         return set()
@@ -41,12 +43,14 @@ def flags(code: dict) -> set:
         return set()
     f0, f1 = min(c[0] for c in core), max(c[0] for c in core)
     r0, r1 = min(c[1] for c in core), max(c[1] for c in core)
+    fhi = 3 if (refined and v.startswith("C4_")) else 1
     out = set()
     for u, cs in code.items():
-        outside = [c for c in cs if not (f0 - 1 <= c[0] <= f1 + 1 and r0 - 1 <= c[1] <= r1 + 1)]
+        outside = [c for c in cs if not (f0 - 1 <= c[0] <= f1 + fhi and r0 - 1 <= c[1] <= r1 + 1)]
         others = set().union(*[c for w, c in code.items() if w != u])
         lonely = size >= 2 and not (cs & others)
-        if len(cs) < size or outside or lonely:
+        short = len(cs) < size and not (refined and any(cs < c for w, c in code.items() if w != u))
+        if short or outside or lonely:
             out.add(u)
     return out
 
@@ -67,7 +71,8 @@ def main() -> int:
                 by[v][u] = {(f, i + LP.PLANE_START[p]) for f, i, p in b}
     muxes = {v: c for v, c in by.items() if len(c) >= mini}
     # false flags on the unmodified muxes
-    ff = {v: flags(c) for v, c in muxes.items()}
+    refined = "--refined" in a
+    ff = {v: flags(c, v, refined) for v, c in muxes.items()}
     nin = sum(len(c) for c in muxes.values())
     nff = sum(len(x) for x in ff.values())
     clean = [v for v, x in ff.items() if not x]          # faults are seeded only into muxes the rule passes as they are
@@ -109,7 +114,7 @@ def main() -> int:
                     continue
                 code[u], code[w] = code[w], code[u]
             done += 1
-            res[(kind, "caught" if u in flags(code) else "missed")] += 1
+            res[(kind, "caught" if u in flags(code, v, refined) else "missed")] += 1
     rate = {k: f"{res[(k, 'caught')]} / {res[(k, 'caught')] + res[(k, 'missed')]}" for k in ("drop", "neighbour", "far", "swap")}
     out = {"muxes": len(muxes), "inputs": nin, "false flags": nff, "muxes with a false flag": len(muxes) - len(clean),
            "seeded faults caught": rate, "false-flag examples": {v: sorted(x) for v, x in list(ff.items()) if x}}
