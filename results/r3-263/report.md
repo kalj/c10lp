@@ -16,3 +16,38 @@ Group 1's timeout 60 min, the other two 2x group 1's time (at least 20 min). --j
 |---|---|---|---|
 | 12-23 17:17 | edge | 100 / 100 | `100 fresh designs: 96 certified (96%, C2); decompiled and proven equivalent 96/96 (C5); Quartus cross-check bit-identical 96/96; false certificates 0 (C4)` |
 | 12-23 17:48 | hole | 99 / 100 | `99 fresh designs: 98 certified (98%, C2); decompiled and proven equivalent 98/98 (C5); Quartus cross-check bit-identical 98/98; false certificates 0 (C4)` |
+| 12-23 17:49 | hole | 100 / 100 | `100 fresh designs: 99 certified (99%, C2); decompiled and proven equivalent 99/99 (C5); Quartus cross-check bit-identical 99/99; false certificates 0 (C4)` |
+| 12-23 18:17 | m9k | 100 / 100 | `100 fresh designs: 100 certified (100%, C2); decompiled and proven equivalent 100/100 (C5); Quartus cross-check bit-identical 100/100; false certificates 0 (C4)` |
+
+| group | rc | time | final --jobs |
+|---|---|---|---|
+| edge (183000) | 0 | 29 min | 10 |
+| hole (183100) | 0 | 32 min | 10 |
+| m9k (183200) | 0 | 27 min | 10 |
+
+Lowest MemAvailable 41 GB. False certificates: none. Shared chipdb sha256 prefix at the end: ac8afd0484db4bb8 (start ac8afd0484db4bb8).
+
+Per group (certified designs; entered switches = keys of out/entry71_codes.json in the design's recorded switches; target pclass = mapping/indegree.pclass of the switch's target node):
+
+| group | designs | certified | identical | false | designs using >= 1 entered switch | distinct entered switches | by target pclass (distinct) | uses by target pclass |
+|---|---|---|---|---|---|---|---|---|
+| edge | 100 | 96 (96%) | 96 | 0 | 8 | 6 | interior 6 | interior 9 |
+| hole | 100 | 99 (99%) | 99 | 0 | 33 | 27 | hole 23, interior 4 | hole 45, interior 5 |
+| m9k | 100 | 100 (100%) | 100 | 0 | 55 | 77 | interior 53, next to M9K / mult 24 | interior 66, next to M9K / mult 25 |
+
+All groups: 105 distinct entered switches used (of 21601). The 21601 entered switches (out/entry71_codes.json) by target pclass: edge 1,102, hole 499, interior 16,056, next to M9K / mult 3,944.
+
+`val263.txt`:
+```
+560158 strict switches (559642 LAB pips, 516 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-263/out/strict_switches_goald.json
+rd183089: not certified (7 regions, budget), 1200 s
+100 fresh designs: 96 certified (96%, C2); decompiled and proven equivalent 96/96 (C5); Quartus cross-check bit-identical 96/96; false certificates 0 (C4)
+rd183170: certified in 6,13,8,14, equivalent True, cross-check IDENTICAL, 947 s
+100 fresh designs: 99 certified (99%, C2); decompiled and proven equivalent 99/99 (C5); Quartus cross-check bit-identical 99/99; false certificates 0 (C4)
+rd183283: certified in 14,8,16,11, equivalent True, cross-check IDENTICAL, 1077 s
+100 fresh designs: 100 certified (100%, C2); decompiled and proven equivalent 100/100 (C5); Quartus cross-check bit-identical 100/100; false certificates 0 (C4)
+```
+
+Pushed: val263.txt strictval_goald_benny_r263_edge.json strictval_goald_benny_r263_hole.json strictval_goald_benny_r263_m9k.json, sv263.py, cov263.py, boxes263.json, run.sh, setup.sh. Bitstreams and per-design files stay in ../c10lp-r3-263/out/sv on benny. Tracked changes left in the worktree: 
+
+Done 2026-12-23 18:17.

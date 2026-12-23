@@ -1,0 +1,7 @@
+560158 strict switches (559642 LAB pips, 516 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-263/out/strict_switches_goald.json
+rd183089: not certified (7 regions, budget), 1200 s
+100 fresh designs: 96 certified (96%, C2); decompiled and proven equivalent 96/96 (C5); Quartus cross-check bit-identical 96/96; false certificates 0 (C4)
+rd183170: certified in 6,13,8,14, equivalent True, cross-check IDENTICAL, 947 s
+100 fresh designs: 99 certified (99%, C2); decompiled and proven equivalent 99/99 (C5); Quartus cross-check bit-identical 99/99; false certificates 0 (C4)
+rd183283: certified in 14,8,16,11, equivalent True, cross-check IDENTICAL, 1077 s
+100 fresh designs: 100 certified (100%, C2); decompiled and proven equivalent 100/100 (C5); Quartus cross-check bit-identical 100/100; false certificates 0 (C4)
