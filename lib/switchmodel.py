@@ -332,7 +332,7 @@ class Model:
         self._fix = None                                 # cross-check corrections (hopfix.json)
         self._oc = None                                  # #52 over-claim corrections (overclaim_fix.json, goal D)
         self._lc = None                                  # #59 long-wire codes (longcodes_goald.json, C10LP_GOALD_LONG)
-        self._e71 = None                                 # #71 entry codes (entry71_codes.json, C10LP_ENTRY71, off by default)
+        self._e71 = None                                 # #71 entry codes (entry71_codes.json, C10LP_ENTRY71: on by default in goal D since 2026-12-23, =0 turns it off)
         self._e71_from = None                            # the same, indexed by source wire (fanout)
         self._iop = None                                 # long-wire hops by correlation (measured_iopath.json)
         self._corner = None                              # R4 <-> C4 turns (corner.json)
@@ -491,7 +491,7 @@ class Model:
                 if f"{u}->{v}" in self._lc:
                     b = list(self._lc[f"{u}->{v}"])
                     self._w = "longsolve"
-            if b is None and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "0") == "1":
+            if b is None and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "1") == "1":
                 # #71 entry (Kepler's conditions, Karl's option B, 2026-12-21): line-mux inputs the model lacks, whose
                 # mux passed the entry checks (static + corpus), at the position's code; behind a flag, OFF by default
                 if self._e71 is None:
@@ -804,7 +804,7 @@ class Model:
                     b = self.bits(u, v, min_inst)
                     if b:
                         res.append((v, b))
-        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "0") == "1":
+        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "1") == "1":
             # #71 entry: the entered switches out of u too (the chip database finds R4 taps through fanout(); without
             # this 4,571 certified entered R4 -> line switches never reached it, 2026-12-22)
             if self._e71_from is None:

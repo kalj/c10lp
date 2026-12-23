@@ -20,7 +20,7 @@ READERS = ("flow/certify.py", "flow/sdecode.py", "flow/asm.py", "flow/router.py"
 COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_pooled.json", "measured_goald_direct.json",
            "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json", "superseded_goald.json",
            "longcodes_goald.json", "longcodes_goald_keys.json",   # in the fingerprint when C10LP_GOALD=1 (these two: and C10LP_GOALD_LONG=1)
-           "entry71_codes.json", "entry71_keys.json",             # #71: in the fingerprint when C10LP_ENTRY71=1 (off by default)
+           "entry71_codes.json", "entry71_keys.json",             # #71: in the fingerprint when C10LP_ENTRY71=1 (default in goal D since 2026-12-23)
            "entry71_candidates.json"}   # #69 Part B: read only by sdecode's ownership mode (C10LP_OWN=1), a cache never used for strict
 
 

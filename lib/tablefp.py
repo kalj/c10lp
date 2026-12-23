@@ -38,13 +38,16 @@ TABLES = (
 # the settings that shape a chip database or decoder cache, with their defaults (issue #17): part of the fingerprint
 DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10LP_NO_C4R4": "0", "C10LP_M9K": "1",
                "C10LP_M9K_GENERAL": "1", "C10LP_DSP": "1", "C10LP_TIMING": "1", "C10LP_FULL_HOPSOLVE": "0",
-               "C10LP_PREFER": "", "C10LP_GOALD_LONG": "1", "C10LP_ENTRY71": "0"}   # (#59: on by default in goal D since 2026-12-18, Karl)
+               "C10LP_PREFER": "", "C10LP_GOALD_LONG": "1", "C10LP_ENTRY71": "1"}   # (#59: on by default in goal D since 2026-12-18, Karl; #71 entry since 2026-12-23, Karl)
 
 
 def settings(env=None) -> dict:
     """The effective values of the database-shaping settings in env (default: the environment)."""
     env = os.environ if env is None else env
-    return {k: env.get(k, d) or d for k, d in DB_SETTINGS.items()}
+    s = {k: env.get(k, d) or d for k, d in DB_SETTINGS.items()}
+    if s["C10LP_GOALD"] != "1":
+        s["C10LP_ENTRY71"] = "0"                                 # #71's entry acts in goal D only: goal C's fingerprint stays
+    return s
 
 
 def run_settings(env=None) -> dict:
@@ -66,7 +69,7 @@ def fingerprint(env=None) -> str:
                   "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json", "superseded_goald.json"]  # (#60, #52: goal D only)
         if settings(env)["C10LP_GOALD_LONG"] == "1":                # #59: default on (Karl, 2026-12-18); =0 turns it off
             names += ["longcodes_goald.json", "longcodes_goald_keys.json"]
-        if settings(env)["C10LP_ENTRY71"] == "1":                  # #71 entry: off by default (Kepler's condition 3)
+        if settings(env)["C10LP_ENTRY71"] == "1":                  # #71 entry: on by default in goal D since 2026-12-23 (Karl); =0 turns it off
             names += ["entry71_codes.json", "entry71_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")

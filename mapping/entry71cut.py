@@ -36,7 +36,8 @@ def main() -> int:
     cls_of = lambda x, y: pclass(x, y).split()[0]
     codes = json.load(open(os.path.join(OUT, "entry71_codes.json")))
     keys = json.load(open(os.path.join(OUT, "entry71_keys.json")))
-    best, farbad = {}, set()
+    best, farbad, contra = {}, set(), set()
+    pend, conf_sw = collections.defaultdict(set), collections.defaultdict(set)
     for f in files:
         for k, e in json.load(open(f)).items():
             if not isinstance(e, dict) or not e.get("position"):
@@ -45,12 +46,21 @@ def main() -> int:
             m = N.search(v + "_")
             kc = ("|".join(map(str, CS.key_of(u, v, anc, MA))), cls_of(int(m[1]), int(m[2])))
             if "far cells" in e:                         # a far-span run: only its flags count (its sample is the near-confirmed)
-                if e["verdict"] in ("code lacks a far cell", "code cell not set") and f"{u}->{v}" in codes:
+                if e["verdict"] in ("code lacks a far cell", "code cell not set"):   # (any switch: fail-closed, also on a rerun)
                     farbad.add((kc, f"{u}->{v}"))
                 continue
             if best.get(kc) != "confirmed":
                 best[kc] = e["verdict"]
-    ok = {kc for kc, v in best.items() if v == "confirmed"} - {kc for kc, _h in farbad}
+            # fail-closed (Kepler's condition (a), 2026-12-23): a contradicting verdict in any run removes the pair; a
+            # "possible extra cell" counts as one unless the same switch was confirmed in a later run (with controls)
+            if e["verdict"] in ("code cell not set", "code lacks a far cell"):
+                contra.add(kc)
+            elif e["verdict"] == "possible extra cell":
+                pend[kc].add(f"{u}->{v}")
+            elif e["verdict"] == "confirmed":
+                conf_sw[kc].add(f"{u}->{v}")
+    contra |= {kc for kc, sw in pend.items() if not sw <= conf_sw[kc]}
+    ok = {kc for kc, v in best.items() if v == "confirmed"} - {kc for kc, _h in farbad} - contra
     newc, n = {k: v for k, v in codes.items() if k.startswith("_")}, collections.Counter()
     for h, c in codes.items():
         if h.startswith("_"):
@@ -66,7 +76,8 @@ def main() -> int:
         pos = [p for p in e.get("die_positions_routed", []) if (k, cls_of(*p)) in ok]
         if pos:
             newk["keys"][k] = dict(e, die_positions_routed=pos)
-    print(f"(key, class) measured {len(best)}, confirmed {len(ok)} (far-span flags on entered switches: {len(farbad)}); "
+    print(f"(key, class) measured {len(best)}, confirmed {len(ok)} (far-span flags on entered switches: {len(farbad)}; "
+          f"contradicted in some run: {len(contra)}); "
           f"{dict(n)}; keys {len(keys['keys'])} -> {len(newk['keys'])}")
     if "--write" in a:
         newc["_about"] = (codes.get("_about", "") + " | cut 2026-12-23 to the (key, class) pairs an aimed probe confirmed "

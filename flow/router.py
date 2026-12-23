@@ -39,7 +39,7 @@ PAIRS = os.path.join(OUT, "neighbour_pairs.json")
 def _entry71_pairs() -> set:
     """#71 entry (#75), with C10LP_ENTRY71=1 in goal D only: the entered neighbour links (LE_BUFFER -> LAB line, one
     column apart, same row) were seen used by Quartus too (existence data); certify still decides each switch."""
-    if os.environ.get("C10LP_GOALD") != "1" or os.environ.get("C10LP_ENTRY71", "0") != "1":
+    if os.environ.get("C10LP_GOALD") != "1" or os.environ.get("C10LP_ENTRY71", "1") != "1":
         return set()
     p = os.path.join(OUT, "entry71_codes.json")
     out = set()
