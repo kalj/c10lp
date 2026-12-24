@@ -1,0 +1,4 @@
+R4_swap (C10LP_CC_SEED=swap --target R4 --muxes 500 --seed 78501): rc=0 1411s max RSS 14763352 kB 
+500 certified line muxes sampled; 161911 builds in the local index
+certified codes: {'ok': 1996, '(also: unowned cells seen next to the hop)': 1070, 'not checkable: fewer than 4 builds with the hop': 53, 'missing': 6, 'not checkable: fewer than 2 other inputs with known codes routed': 4}
+seeded drops: {('swap', 'caught'): 1743}
