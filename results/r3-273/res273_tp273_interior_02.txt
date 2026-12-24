@@ -1,0 +1,5 @@
+== tp273_interior_02 (full; slot b; --keys 446 --seed 78902): rc=0, 11534 s, 3562 builds, peak RSS 6078324 kB (main), MemAvailable lowest 23 GB 
+446 sampled of 446 one-machine keys: {'confirmed': 445, 'code cell not set': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 443, 'far cell set in every honoured build, in no control: the code lacks it': 1, "far cell set with the hop and in a control (u's, not the hop's)": 2}
+measured 446: wrong or doubtful 1 -> error rate 0.22%, 95% upper bound 1.24% (counting every 'possible extra cell' as an error until followed up)
+control R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20: verdict 'code cell not set', far verdict 'far cell set in every honoured build, in no control: the code lacks it', builds 8, honoured 6 -> CAUGHT
