@@ -142,8 +142,8 @@
     497
    ],
    "seen with": "R4_X28_Y7_N0_I9 -> R4_X31_Y7_N0_I6",
-   "evidence": "corpus check (r3-265 run 4): always set with the hop, unexplained; aimed builds (tp78_miss6, seed 78701, far span 10): set 10 / 10 with the hop, 2 / 30 without; in LAB X27_Y7's LE configuration band (+8, -17): the driving LE's setup, upstream",
-   "owner": "not the hop: hold released"
+   "evidence": "corpus check (r3-265 run 4): always set with the hop, unexplained; aimed builds (tp78_miss6, seed 78701, far span 10): set 10 / 10 with the hop, 2 / 30 without; in LAB X27_Y7's LE configuration band (+8, -17): the driving LE's setup, upstream; Kepler's control test (2026-12-24): both control builds (the same wire R4_X28_Y7_I9, driven by LE_BUFFER_X27_Y7_I10 as in all 12, routed to R4_X32_Y7_I10 / LOCAL_X29_Y7_I9 instead) also set it (2 / 2): it goes with driving the wire",
+   "owner": "LE N10 of LAB X27_Y7: its second-path output select (frame +8, data/le_output_select.json), written by the assembler when that LE drives the wire: hold released"
   },
   {
    "cell": [
