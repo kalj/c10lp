@@ -224,6 +224,30 @@ back-annotation, error messages). Quartus's binaries and device databases are ne
 | Clocks, PLL, multipliers | global clock selects, PLL counters, multiplier mode bits |
 | Silicon validation | about 30 board tests, each gate-checked |
 
+## Glossary
+
+Terms follow Project X-Ray and nextpnr where an equivalent exists, and Quartus's own names for the routing resources.
+Older code, file names and issues use some earlier terms; they are listed in the last column.
+
+| Term | Meaning | Earlier term in code / issues |
+|---|---|---|
+| **bit** | one configuration bit of the bitstream, addressed here by frame, row and plane (CRAM bit) | cell |
+| **PIP** | programmable interconnect point: one connection a routing multiplexer can make, from a source wire to a target wire | switch, hop |
+| **mux** | a routing multiplexer: all the PIPs into one target wire, selected by shared bits (a group bit plus a member bit) | |
+| **feature** | a named configurable item (a PIP, a LUT setting); its **feature bits** are the bits that turn it on (X-Ray's segbits entries; the unit of FASM, #73) | switch code, code |
+| **unknown bits** | set bits that no feature explains | unowned / unexplained cells |
+| **R4, C4, R24, C16** | row / column routing wires spanning 4 or 24 / 16 LABs (Quartus's names, kept to match its route listings) | |
+| **LOCAL_INTERCONNECT, LE_BUFFER** | a LAB's local lines, and an LE output driving routing (Quartus's names) | line |
+| **LAB, LE** | logic array block, logic element (Intel's names; X-Ray: CLB, slice) | |
+| **class key** | a kind of PIP: source and target wire type and index, their offset, and the position class. PIPs with one key share their feature bits relative to the LAB, so one solved key covers every position of its class (close to X-Ray's per-tile-type solving, but split further by position) | key |
+| **position class** | where a LAB sits: interior, die edge, next to the grid's hole, next to a memory / multiplier column; the same tile type can need different bits in different classes | |
+| **corpus** | the set of Quartus builds (and their routes) the features are solved from | |
+| **probe** | a small set of designs that force a net through one PIP at a chosen position, plus control builds, compared bit by bit with Quartus (each design is what X-Ray calls a specimen) | aimed build |
+| **far span** | a probe's reading of bits along the whole wire, not only near the mux, to catch a feature bit that lies far away | |
+| **certified** | a PIP strict mode may use: its feature bits are measured or solved, and no record contradicts them | |
+| **held** | a certified PIP or class key withdrawn until a measurement decides (`out/assoc_hold.json`) | |
+| **D1** | goal D's coverage: certified PIPs among those Quartus is seen to use | |
+
 ## Repository layout
 
 | Directory | Contents |
