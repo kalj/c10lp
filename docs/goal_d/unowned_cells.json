@@ -88,8 +88,8 @@
     1143
    ],
    "seen with": "R4_X13_Y16_N0_I2 -> C4_X14_Y17_N0_I2",
-   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop 8 / 8, without 2 / 80; in LAB X12_Y16's LE configuration band (+8, -1): the driving LE's setup, upstream",
-   "owner": "not the hop: hold released"
+   "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set with the hop 8 / 8, without 2 / 80; in LAB X12_Y16's LE configuration band (+8, -1): the driving LE's setup, upstream; Kepler's test (2026-12-24): both control builds (the same wire R4_X13_Y16_I2 driven by LE_BUFFER_X12_Y16_I2, turning onto C4_X15_Y17_I2 instead) also set it (2 / 2): it goes with driving the wire, not with the turn",
+   "owner": "LE N2 of LAB X12_Y16: its second-path output select (frame +8, data/le_output_select.json; 1 = combinational), written by the assembler from the netlist when that LE drives the wire: hold released"
   },
   {
    "cell": [
