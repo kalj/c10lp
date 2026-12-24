@@ -1,0 +1,9 @@
+100 misses; explaining hops by (kind, source, certified): {('index', 'switch model', 'not certified'): 18}
+  R4_X25_Y26_N0_I3->C4_X25_Y27_N0_I3 [279, -83] []
+  R4_X24_Y26_N0_I3->C4_X25_Y27_N0_I3 [279, -84] []
+  R4_X23_Y26_N0_I3->C4_X25_Y27_N0_I3 [278, -83] []
+  R4_X25_Y26_N0_I4->C4_X25_Y27_N0_I3 [280, -83] []
+  R4_X23_Y26_N0_I4->C4_X25_Y27_N0_I3 [278, -83] []
+  C4_X25_Y23_N0_I8->C4_X25_Y26_N0_I8 [277, -117] []
+  C4_X25_Y22_N0_I8->C4_X25_Y26_N0_I8 [277, -117] []
+  R4_X24_Y25_N0_I11->C4_X25_Y26_N0_I8 [279, -117] []
