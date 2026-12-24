@@ -229,6 +229,19 @@ class Strict:
 
     _OBSERVED = None
 
+    @staticmethod
+    def observed() -> set:
+        """The hops Quartus is seen to use (every committed existence file), loaded once."""
+        if Strict._OBSERVED is None:
+            import glob
+            import gzip
+            import json
+            obs = set()
+            for f in glob.glob(os.path.join(HERE, "docs", "goal_d", "existence*.json*")):
+                obs |= set(json.load(gzip.open(f) if f.endswith(".gz") else open(f)).get("exists", []))
+            Strict._OBSERVED = obs
+        return Strict._OBSERVED
+
     def _irregular(self, status: str, u: str, v: str) -> str:
         """#72 (Karl, 2026-12-20: P1): goal C's rule tier and the class-measurement tier carry codes measured elsewhere; at
         the hole's surroundings (X1-X10 Y13-Y21) and the bottom row they certified 73 switches Quartus refuses.  Goal D
@@ -243,15 +256,7 @@ class Strict:
         if os.environ.get("C10LP_GUARD_ALL", "1") != "1" and \
                 not any((1 <= x <= 10 and 13 <= y <= 21) or y == 0 for x, y in xy):
             return status
-        if Strict._OBSERVED is None:
-            import glob
-            import gzip
-            import json
-            obs = set()
-            for f in glob.glob(os.path.join(HERE, "docs", "goal_d", "existence*.json*")):
-                obs |= set(json.load(gzip.open(f) if f.endswith(".gz") else open(f)).get("exists", []))
-            Strict._OBSERVED = obs
-        if f"{u}->{v}" in Strict._OBSERVED:
+        if f"{u}->{v}" in Strict.observed():
             return status
         return "not: interior code at an irregular position, never seen used there (#72)"
 
@@ -429,8 +434,11 @@ class Strict:
             # I17-I33 and Quartus refused one, rd81076; the same for r4r4 rules and C4 class codes at the edges,
             # issue #40), so neither a rule nor a class / solved code applies there
             mw = re.match(r"(R4|C4)_X(\d+)_Y(\d+)_N0_I(\d+)$", v)
+            # (Kepler on #78, 2026-12-24: a 'never' entry is lifted only together with existence evidence at that
+            # position: a hop Quartus is seen to use here passes, in goal D; the table alone never loosens the guard)
             if mw and (int(mw[4]) not in self.lewire.get("col", {}).get(f"{sk}|{mw[1]}|{int(mw[2])}", ())
-                       or int(mw[4]) not in self.lewire.get("row", {}).get(f"{sk}|{mw[1]}|{int(mw[3])}", ())):
+                       or int(mw[4]) not in self.lewire.get("row", {}).get(f"{sk}|{mw[1]}|{int(mw[3])}", ())) \
+                    and not (os.environ.get("C10LP_GOALD") == "1" and f"{u}->{v}" in Strict.observed()):
                 return "not: this source kind never drives this wire index here in the corpus (edge numbering)"
         guarded = False                                  # an r4r4 hop the rule doesn't cover: no class code either
         sp_col = False                                   # ... at the spine columns: only a solved code of its own class
