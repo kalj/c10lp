@@ -157,7 +157,8 @@ def explained(b, skip, f0, l0):
     code moved from its own target's anchor to this one (tiersample's far-span reading subtracts the same).  Set by
     main(): _EXPL["ix"], ["acc"], ["anc"], ["CS"], ["MA"]."""
     E = _EXPL
-    key = (b, f0, l0)
+    blk = _FR.get("blk")
+    key = (b, f0, l0, blk)
     if key in E.setdefault("memo", {}):
         return E["memo"][key]
     CS, out = E["CS"], set()
@@ -210,7 +211,11 @@ def explained(b, skip, f0, l0):
     # Kepler on #71 (2026-12-22): a long hop may explain a cell only outside the select area of the mux under test
     # (frames -19..-13 / +12..+15, rows -66..+3 from its anchor): unnarrowed, long hops' model cells explained away
     # dropped cells of the tested code (r3-250: 60 of 12,461 seeded drops missed; r3-245, without them, 0 of 28,792)
-    out |= {c for c in lcells if not ((-19 <= c[0] <= -13 or 12 <= c[0] <= 15) and -66 <= c[1] <= 3)}
+    # #78 (r3-266 / r3-267): the select area is the line mux's for lines; for other targets (driver muxes) the tested
+    # code's own block (+-3 frames, +-1 row): there, uncertified model cells explained away 18 of 3,750 C4 seeded drops
+    inside = lambda c: (((-19 <= c[0] <= -13 or 12 <= c[0] <= 15) and -66 <= c[1] <= 3)
+                        or (blk is not None and blk[0] <= c[0] <= blk[1] and blk[2] <= c[1] <= blk[3]))
+    out |= {c for c in lcells if not inside(c)}
     E["memo"][key] = frozenset(out)
     return E["memo"][key]
 
@@ -252,6 +257,8 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     _FR["cur"] = (min(WF[0], au[0] - f0 + WF[0]), max(WF[1], au[0] - f0 + WF[1])) if au else WF
     # ... and the code's own cells (r3-266: 7,499 C4 inputs, e.g. into C4_X13_Y2_I1 next to the M9K column, have their
     # whole code at frames +277..+284 from the target's anchor; a drop there was invisible: 82 of 100 missed drops)
+    _FR["blk"] = ((min(c[0] for c in code) - 3, max(c[0] for c in code) + 3, min(c[1] for c in code) - 1,
+                   max(c[1] for c in code) + 1) if code and not v.startswith("LOCAL_INTERCONNECT") else None)
     if code:
         cf = [c[0] for c in code]
         _FR["cur"] = (min(_FR["cur"][0], min(cf) - 3), max(_FR["cur"][1], max(cf) + 3))
