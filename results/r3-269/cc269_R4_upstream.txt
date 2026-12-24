@@ -1,0 +1,4 @@
+R4_upstream (C10LP_CC_SEED=upstream --target R4 --muxes 500 --seed 78501): rc=0 1500s max RSS 14780240 kB 
+500 certified line muxes sampled; 161911 builds in the local index
+certified codes: {'ok': 1996, '(also: unowned cells seen next to the hop)': 1070, 'not checkable: fewer than 4 builds with the hop': 53, 'missing': 6, 'not checkable: fewer than 2 other inputs with known codes routed': 4}
+seeded drops: {("driver's own check gave", 'not checkable: fewer than 2 other inputs with known codes routed'): 124, ('upstream', 'not checkable (too few builds with that driver)'): 17, ('upstream', 'caught as unowned'): 144, ('upstream', 'missed'): 107, ('upstream', 'caught'): 84}

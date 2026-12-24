@@ -1,0 +1,7 @@
+6 'missing' findings (certified codes the check says lack a cell):
+{"hop": "R4_X19_Y23_N0_I6->R4_X23_Y23_N0_I5", "code": [[-19, -24], [-17, -23]], "always set, not explained": [[-157, -40]]}
+{"hop": "R4_X28_Y7_N0_I9->R4_X31_Y7_N0_I6", "code": [[-18, -39], [-17, -40]], "always set, not explained": [[-136, -17]]}
+{"hop": "R4_X1_Y10_N0_I9->R4_X5_Y10_N0_I10", "code": [[-19, -39], [-17, -40]], "always set, not explained": [[-158, -19]]}
+{"hop": "R4_X34_Y11_N0_I14->R4_X37_Y11_N0_I11", "code": [[-18, -59]], "always set, not explained": [[-113, -40]]}
+{"hop": "R4_X1_Y12_N0_I0->R4_X5_Y12_N0_I1", "code": [[-19, 1], [-17, 0]], "always set, not explained": [[-158, -7]]}
+{"hop": "R4_X13_Y19_N0_I14->R4_X16_Y19_N0_I15", "code": [[-18, -59]], "always set, not explained": [[-381, -63], [-380, -63]]}
