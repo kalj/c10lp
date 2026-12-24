@@ -250,6 +250,11 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     pu = E_["CS"].parse(u) if E_.get("CS") else None
     au = (E_["CS"].vanchor(pu[1], pu[2], E_["anc"]) or E_["CS"].vanchor(pu[1], max(pu[2], 1), E_["anc"])) if pu else None
     _FR["cur"] = (min(WF[0], au[0] - f0 + WF[0]), max(WF[1], au[0] - f0 + WF[1])) if au else WF
+    # ... and the code's own cells (r3-266: 7,499 C4 inputs, e.g. into C4_X13_Y2_I1 next to the M9K column, have their
+    # whole code at frames +277..+284 from the target's anchor; a drop there was invisible: 82 of 100 missed drops)
+    if code:
+        cf = [c[0] for c in code]
+        _FR["cur"] = (min(_FR["cur"][0], min(cf) - 3), max(_FR["cur"][1], max(cf) + 3))
     with_ = uses.get((u, v), [])
     # builds where u is pin-sourced (no hop into u: the route reader drops the I/O block's hop) carry the I/O switch's
     # own cells, which no code here can explain (r3-243: C4_X28_Y25_I19's far cell, set in all 6 pin-sourced builds
