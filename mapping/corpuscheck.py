@@ -531,7 +531,15 @@ def main() -> int:
                     # when dh is checked as a member there (same builds, its code without the cell, anchored at u)?
                     dcode = frozenset(tuple(x) for x in saved["code"] if tuple(x) != dc)
                     acc[k] = dict(saved, code=[list(x) for x in dcode]); _EXPL["memo"] = {}   # the fault in place
-                    st3, info3 = check_one(dh[0], dh[1], dcode, uses, ix, da[0], da[1])
+                    # u's own mux: the other inputs into u with known codes (accepted keys), as check_one's siblings
+                    # (r3-269: without them every driver check was 'not checkable', 124 / 124)
+                    sib3 = {}
+                    for (a3, b3) in uses:
+                        if b3 == dh[1] and a3 != dh[0]:
+                            k3 = _EXPL["kof"].get((a3, b3)) or "|".join(map(str, CS.key_of(a3, b3, anc, MA) or ()))
+                            if acc.get(k3):
+                                sib3[a3] = frozenset(map(tuple, acc[k3]["code"]))
+                    st3, info3 = check_one(dh[0], dh[1], dcode, uses, ix, da[0], da[1], sib3)
                     acc[k] = saved; _EXPL["memo"] = {}
                     seeded[("driver's own check gave", (st3 + ": " + str(info3)[:60]) if st3 == "not checkable" else
                             st3 if st3 != "missing" else ("missing, with the dropped cell" if dc in info3 else "missing, other cells"))] += 1
