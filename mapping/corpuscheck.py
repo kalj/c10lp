@@ -533,8 +533,8 @@ def main() -> int:
                     acc[k] = dict(saved, code=[list(x) for x in dcode]); _EXPL["memo"] = {}   # the fault in place
                     st3, info3 = check_one(dh[0], dh[1], dcode, uses, ix, da[0], da[1])
                     acc[k] = saved; _EXPL["memo"] = {}
-                    seeded[("driver's own check gave", st3 if st3 != "missing" else ("missing, with the dropped cell" if dc in info3 else "missing, other cells"),
-                            str(info3)[:60] if st3 == "not checkable" else "")] += 1
+                    seeded[("driver's own check gave", (st3 + ": " + str(info3)[:60]) if st3 == "not checkable" else
+                            st3 if st3 != "missing" else ("missing, with the dropped cell" if dc in info3 else "missing, other cells"))] += 1
                     if os.environ.get("C10LP_CC_DBG"):
                         print("DBG", dh, dc, st3, sorted(info3)[:4] if isinstance(info3, (set, frozenset, list)) else info3, len(uses.get(dh, [])), flush=True)
                     if st3 == "missing" and dc in info3:
