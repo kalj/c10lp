@@ -3,3 +3,4 @@ chunk02: rc=0 1740s; certified codes: {'ok': 6737, '(also: unowned cells seen ne
 chunk03: rc=0 1410s; certified codes: {'ok': 5488, '(also: unowned cells seen next to the hop)': 1630, 'missing': 32, 'not checkable: fewer than 4 builds with the hop': 679} seeded drops: {('in block', 'caught'): 3845} 
 chunk04: rc=0 1365s; certified codes: {'ok': 4569, '(also: unowned cells seen next to the hop)': 1252, 'not checkable: fewer than 4 builds with the hop': 101, 'missing': 5} seeded drops: {('in block', 'caught'): 3058} 
 chunk05: rc=0 1350s; certified codes: {'ok': 4542, '(also: unowned cells seen next to the hop)': 1225, 'missing': 8, 'not checkable: fewer than 4 builds with the hop': 183} seeded drops: {('in block', 'caught'): 3089} 
+chunk06: rc=0 1305s; certified codes: {'ok': 4575, '(also: unowned cells seen next to the hop)': 1152, 'not checkable: fewer than 4 builds with the hop': 321, 'missing': 13} seeded drops: {('in block', 'caught'): 3102} 
