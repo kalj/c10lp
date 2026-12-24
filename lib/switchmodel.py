@@ -491,15 +491,18 @@ class Model:
                 if f"{u}->{v}" in self._lc:
                     b = list(self._lc[f"{u}->{v}"])
                     self._w = "longsolve"
-            if b is None and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "1") == "1":
-                # #71 entry (Kepler's conditions, Karl's option B, 2026-12-21): line-mux inputs the model lacks, whose
-                # mux passed the entry checks (static + corpus), at the position's code; behind a flag, OFF by default
+            if b is None and entries():
+                # #71 / #78 entries (Kepler's conditions): mux inputs the model lacks, whose mux passed the entry checks
+                # (static + corpus + aimed probes), at the position's code; each behind its own flag (entries())
                 if self._e71 is None:
-                    self._e71 = {k: [tuple(c) for c in e] for k, e in _opt(os.path.join(OUT, "entry71_codes.json"), {}).items()
-                                 if not k.startswith("_")}
+                    self._e71 = {}
+                    for nm in entries():
+                        for k, e in _opt(os.path.join(OUT, f"{nm}_codes.json"), {}).items():
+                            if not k.startswith("_"):
+                                self._e71.setdefault(k, [tuple(c) for c in e])
                 if f"{u}->{v}" in self._e71:
                     b = list(self._e71[f"{u}->{v}"])
-                    self._w = "entry71"
+                    self._w = "entry"
             if b and os.environ.get("C10LP_GOALD") == "1":
                 # #52 over-claims (goal D only; mapping/overclaimfix.py): where the switch model claims the accepted
                 # class code's cells plus more, and direct measurement (r3-161 and its local part) showed the extra
@@ -804,15 +807,16 @@ class Model:
                     b = self.bits(u, v, min_inst)
                     if b:
                         res.append((v, b))
-        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY71", "1") == "1":
-            # #71 entry: the entered switches out of u too (the chip database finds R4 taps through fanout(); without
-            # this 4,571 certified entered R4 -> line switches never reached it, 2026-12-22)
+        if entries():
+            # #71 / #78 entries: the entered switches out of u too (the chip database finds R4 taps through fanout();
+            # without this 4,571 certified entered R4 -> line switches never reached it, 2026-12-22)
             if self._e71_from is None:
                 self._e71_from = collections.defaultdict(list)
-                for k in _opt(os.path.join(OUT, "entry71_codes.json"), {}):
-                    if not k.startswith("_"):
-                        a, b_ = k.split("->")
-                        self._e71_from[a].append(b_)
+                for nm in entries():
+                    for k in _opt(os.path.join(OUT, f"{nm}_codes.json"), {}):
+                        if not k.startswith("_"):
+                            a, b_ = k.split("->")
+                            self._e71_from[a].append(b_)
             have = {v for v, _b in res}
             for v in self._e71_from.get(u, ()):
                 if v not in have:
@@ -820,6 +824,15 @@ class Model:
                     if b:
                         res.append((v, b))
         return res
+
+
+def entries() -> list:
+    """The model entries in force (goal D only): #71's line-mux inputs (C10LP_ENTRY71, on by default since 2026-12-23)
+    and #78's driver-mux inputs (C10LP_ENTRY78, off by default); each is out/<name>_codes.json + _keys.json."""
+    if os.environ.get("C10LP_GOALD") != "1":
+        return []
+    return [nm for nm, env, d in (("entry71", "C10LP_ENTRY71", "1"), ("entry78", "C10LP_ENTRY78", "0"))
+            if os.environ.get(env, d) == "1"]
 
 
 def check(jobs_file: str):

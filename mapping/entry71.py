@@ -8,7 +8,7 @@ line muxes) to the files behind the C10LP_ENTRY71 flag (off by default).
     aren't pin-sourced, and >= 2 sibling inputs with known codes routed into the target (corpuscheck's rules);
   - only switches the strict table doesn't hold already (the others are certified as they are), and never a held one.
 
-  entry71.py CANDIDATES.json RESULTS_DIR[:DIR...]   (corpuscheck*_chunk*.json.gz of each run; a flag in any run counts)
+  entry71.py CANDIDATES.json RESULTS_DIR[:DIR...] [--name NAME]   (corpuscheck*_chunk*.json.gz of each run; a flag in any run counts)
       -> out/entry71_codes.json ({u->v: absolute cells}, switchmodel's form) and out/entry71_keys.json
          ({"keys": {class key: {code, die_positions_routed}}}, certify's form) and a summary
 """
@@ -24,6 +24,8 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
 OUT = os.path.join(HERE, "out")
+# --name NAME (#78): write out/NAME_codes.json / NAME_keys.json (default entry71)
+NAME = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else "entry71"
 
 
 def main() -> int:
@@ -124,9 +126,9 @@ def main() -> int:
                 continue
             n["inputs out: a cell with no valid byte"] += 1
     json.dump(dict(codes, _about="#71 entry (C10LP_ENTRY71, off by default): mapping/entry71.py"),
-              open(os.path.join(OUT, "entry71_codes.json"), "w"), indent=0, sort_keys=True)
+              open(os.path.join(OUT, f"{NAME}_codes.json"), "w"), indent=0, sort_keys=True)
     json.dump({"_about": "#71 entry keys (C10LP_ENTRY71): mapping/entry71.py", "keys": keys},
-              open(os.path.join(OUT, "entry71_keys.json"), "w"), indent=0, sort_keys=True)
+              open(os.path.join(OUT, f"{NAME}_keys.json"), "w"), indent=0, sort_keys=True)
     print(dict(n), "| keys:", len(keys))
     return 0
 

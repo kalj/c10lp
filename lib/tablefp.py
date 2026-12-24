@@ -47,6 +47,9 @@ def settings(env=None) -> dict:
     s = {k: env.get(k, d) or d for k, d in DB_SETTINGS.items()}
     if s["C10LP_GOALD"] != "1":
         s["C10LP_ENTRY71"] = "0"                                 # #71's entry acts in goal D only: goal C's fingerprint stays
+    elif env.get("C10LP_ENTRY78", "0") == "1":
+        s["C10LP_ENTRY78"] = "1"                                 # #78 (off by default): listed only when on, so no existing
+                                                                 # fingerprint changes
     return s
 
 
@@ -71,6 +74,8 @@ def fingerprint(env=None) -> str:
             names += ["longcodes_goald.json", "longcodes_goald_keys.json"]
         if settings(env)["C10LP_ENTRY71"] == "1":                  # #71 entry: on by default in goal D since 2026-12-23 (Karl); =0 turns it off
             names += ["entry71_codes.json", "entry71_keys.json"]
+        if settings(env).get("C10LP_ENTRY78") == "1":              # #78 entry: off by default
+            names += ["entry78_codes.json", "entry78_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
     for f in names:
