@@ -435,8 +435,8 @@ def main() -> int:
     uses = collections.defaultdict(list)
     for b, hs in enumerate(ix["hops"]):
         for h in hs:
-            if h[1] in want or h[0] in ins:
-                uses[h].append(b)
+            if h[1] in want or h[0] in ins or (SEEDKIND == "upstream" and h[1] in ins):
+                uses[h].append(b)                    # (upstream seeding: also the hops into each input, #78)
     print(f"{len(sample)} certified line muxes sampled; {len(ix['hops'])} builds in the local index", flush=True)
     by_v, by_u = collections.defaultdict(list), collections.defaultdict(list)
     for k in uses:
@@ -517,8 +517,20 @@ def main() -> int:
                     seeded[("upstream", "caught as unowned")] += 1
                     acc[k] = saved; _EXPL["memo"] = {}
                     continue
-                seeded[("upstream", "caught" if st2 == "missing" and cell in info2 else
-                        "not checkable (too few builds with that driver)" if st2 == "not checkable" else "missed")] += 1
+                v2 = ("caught" if st2 == "missing" and cell in info2 else
+                      "not checkable (too few builds with that driver)" if st2 == "not checkable" else "missed")
+                if v2 != "caught":
+                    # Kepler (#78): the driver hop dh -> u is itself an input of u's own mux; is the dropped cell caught
+                    # when dh is checked as a member there (same builds, its code without the cell, anchored at u)?
+                    dcode = frozenset(tuple(x) for x in saved["code"] if tuple(x) != dc)
+                    acc[k] = dict(saved, code=[list(x) for x in dcode]); _EXPL["memo"] = {}   # the fault in place
+                    st3, info3 = check_one(dh[0], dh[1], dcode, uses, ix, da[0], da[1])
+                    acc[k] = saved; _EXPL["memo"] = {}
+                    if os.environ.get("C10LP_CC_DBG"):
+                        print("DBG", dh, dc, st3, sorted(info3)[:4] if isinstance(info3, (set, frozenset, list)) else info3, len(uses.get(dh, [])), flush=True)
+                    if st3 == "missing" and dc in info3:
+                        v2 = "caught by the driver's own mux check" if v2 == "missed" else v2 + " (but caught by the driver's own mux check)"
+                seeded[("upstream", v2)] += 1
                 if TRACE and st2 != "not checkable" and not (st2 == "missing" and cell in info2):
                     acc[k] = dict(saved, code=[x for x in saved["code"] if tuple(x) != dc]); _EXPL["memo"] = {}
                     seeded[("upstream missed because", why_gone(cell, u, v, sub2, ix, f0, l0, sib))] += 1
