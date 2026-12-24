@@ -135,6 +135,33 @@
    "seen with": "R4_X30_Y9_N0_I1 -> C4_X30_Y5_N0_I13",
    "evidence": "corpus check (r3-265 run 1): always set with the hop, unexplained; aimed builds (tp78_miss11, seed 78601, far span 10): set in 0 / 9 builds with the hop",
    "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1514,
+    497
+   ],
+   "seen with": "R4_X28_Y7_N0_I9 -> R4_X31_Y7_N0_I6",
+   "evidence": "corpus check (r3-265 run 4): always set with the hop, unexplained; aimed builds (tp78_miss6, seed 78701, far span 10): set 10 / 10 with the hop, 2 / 30 without; in LAB X27_Y7's LE configuration band (+8, -17): the driving LE's setup, upstream",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    1737,
+    754
+   ],
+   "seen with": "R4_X34_Y11_N0_I14 -> R4_X37_Y11_N0_I11",
+   "evidence": "corpus check (r3-265 run 4): always set with the hop, unexplained; aimed builds (tp78_miss6, seed 78701, far span 10): set in 0 / 8 builds with the hop",
+   "owner": "not the hop: hold released"
+  },
+  {
+   "cell": [
+    951,
+    1594
+   ],
+   "seen with": "R4_X19_Y23_N0_I6 -> R4_X23_Y23_N0_I5",
+   "evidence": "corpus check (r3-265 run 4): always set with the hop, unexplained; aimed builds (tp78_miss6, seed 78701, far span 10): set in 0 / 8 builds with the hop",
+   "owner": "not the hop: hold released"
   }
  ]
 }
