@@ -1,0 +1,4 @@
+chunk08 (--entry out/entry78/chunk08.json --target R4, 23cfd04): rc=0 795s max RSS 14851444 kB timeout 3720 
+502 certified line muxes sampled; 161911 builds in the local index
+certified codes: {'ok': 2756, '(also: unowned cells seen next to the hop)': 987, 'not checkable: fewer than 4 builds with the hop': 652, 'missing': 96, 'not checkable: fewer than 2 other inputs with known codes routed': 2}
+seeded drops: {('in block', 'caught'): 2123}
