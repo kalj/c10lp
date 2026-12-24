@@ -1,0 +1,4 @@
+C4_drop (C10LP_CC_SEED=drop --target C4 --muxes 500 --seed 78501): rc=0 2131s max RSS 14967716 kB 
+500 certified line muxes sampled; 161911 builds in the local index
+certified codes: {'ok': 3749, '(also: unowned cells seen next to the hop)': 1465, 'not checkable: fewer than 4 builds with the hop': 196, 'missing': 11, 'not checkable: fewer than 2 other inputs with known codes routed': 2}
+seeded drops: {('in block', 'caught'): 3732, ('in block', 'missed'): 18}
