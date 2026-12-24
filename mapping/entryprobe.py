@@ -29,8 +29,9 @@ def main() -> int:
     import muxanalyse as MA
     from indegree import pclass
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
-    codes = json.load(open(os.path.join(OUT, "entry71_codes.json")))
-    keys = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(OUT, "entry71_keys.json")))["keys"]
+    nm = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else "entry71"     # #78: --name entry78
+    codes = json.load(open(os.path.join(OUT, f"{nm}_codes.json")))
+    keys = json.load(open(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else os.path.join(OUT, f"{nm}_keys.json")))["keys"]
     by_key = collections.defaultdict(lambda: collections.defaultdict(list))
     N = re.compile(r"_X(\d+)_Y(\d+)_")
     for h in codes:
@@ -60,7 +61,7 @@ def main() -> int:
                 else:
                     none_[cl.split()[0]] += 1
         for cl, hs in alt.items():
-            json.dump(sorted(hs), open(os.path.join(OUT, f"entry71_reprobe2_{cl}.json"), "w"), indent=0)
+            json.dump(sorted(hs), open(os.path.join(OUT, f"{nm}_reprobe2_{cl}.json"), "w"), indent=0)
         print(f"other positions: { {c: len(h) for c, h in alt.items()} }; no other position in the class: {dict(none_)}")
         return 0
     probes, per = [], collections.Counter()
@@ -74,8 +75,8 @@ def main() -> int:
         for cl, hs in sorted(cls.items()):
             files[cl.split()[0]].append(sorted(hs)[len(hs) // 2])
     for cl, hs in files.items():
-        json.dump(sorted(hs), open(os.path.join(OUT, f"entry71_probes_{cl}.json"), "w"), indent=0)
-    print(f"{len(by_key)} keys, {len(probes)} probe positions: {dict(per)} -> out/entry71_probes_<class>.json "
+        json.dump(sorted(hs), open(os.path.join(OUT, f"{nm}_probes_{cl}.json"), "w"), indent=0)
+    print(f"{len(by_key)} keys, {len(probes)} probe positions: {dict(per)} -> out/{nm}_probes_<class>.json "
           f"({', '.join(sorted(files))}): one tiersample --at run per file, C10LP_ENTRY71=1")
     return 0
 
