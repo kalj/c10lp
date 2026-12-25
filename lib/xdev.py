@@ -40,6 +40,11 @@ from dataclasses import dataclass
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), d) for d in ("lib", "flow", "mapping", "hwtests")]
 import rbfgeom  # noqa: E402
 
+# quartus_map starts Quartus's IP catalog scanner (sopc_builder/bin/ip-catalog, Java) on every compile; our designs use
+# no IP, and with the JVM's defaults it spread over every core: 29.4 s CPU of a 36 s build (2026-12-25 profile, one fuzz
+# build: map 29.4 s, fit 4.8, asm 1.6).  One processor, the client JIT and the serial GC: map 7.7 s, and the .rbf
+# byte-identical (two runs each way).  A default only: an _JAVA_OPTIONS already set is kept.
+os.environ.setdefault("_JAVA_OPTIONS", "-XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -XX:+UseSerialGC")
 QUARTUS_BIN = os.environ.get("QUARTUS_BIN",
                              os.path.expanduser("~/intelFPGA_lite/21.1/quartus/bin"))
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
