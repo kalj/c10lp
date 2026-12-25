@@ -103,8 +103,11 @@ class Asm:
         self.second_path = []                      # (table cell, other candidate) of each second-path select
         self.ctl = self.ffc = None                 # control mux codes (ctlmux.json), LAB-wide control cells
         self.unknown = collections.Counter()
+        self.features, self.recording = [], True  # #73: the feature list (flow/fasm.py), recorded as the bits are applied
 
     def lut(self, x, y, n, mask, perm):
+        if self.recording:
+            self.features.append(("LUT", x, y, n, mask) + tuple(perm))
         cells = lutpos.predict(x, y, n, perm)
         for i, c in enumerate(cells):
             (self.set if mask >> i & 1 else self.clear).add(c)
@@ -113,6 +116,8 @@ class Asm:
         """The LUT input mux bits for `src` (a LOCAL_LINE or LOCAL_INTERCONNECT node) on .rcf physical port `port`.
         A position-specific code measured from other builds at this LE (posmux.py) takes precedence."""
         if self.dw is not None:
+            if self.recording:
+                self.features.append(("LUTIN", src, x, y, n, port))
             # die-wide codes (limux_dw.py): (source kind and index, physical input, LE parity)
             kind = "LI" if src.startswith("LOCAL_INTERCONNECT") else "LL"
             e = self.dw.get(f"{kind}|{int(src.rsplit('_I', 1)[1])}|{PHYS[port]}|{(n // 2) % 2}")
@@ -217,6 +222,8 @@ class Asm:
 
     def control_port(self, x, y, n, port):
         """Register (x, y, slot n)'s control port `port` is driven through the LAB control mux."""
+        if self.recording:
+            self.features.append(("CTRL", x, y, n, port))
         lab, own = self.CONTROL[port]
         c0 = lutpos._predict_phys(x, y, 0)
         f0, lo, bit = lutpos.le_base(c0)
@@ -229,6 +236,8 @@ class Asm:
             self.set.add((f0 + self.ffc[own[0]], lo + self.ffc[own[1]][n // 2], bit))
 
     def hop(self, u: str, v: str):
+        if self.recording:
+            self.features.append(("PIP", u, v))
         if self.clock_hop(u, v):
             return
         b = self.m.bits(u, v)
@@ -241,6 +250,8 @@ class Asm:
         """Set the combinational select of LE output `which` ('direct_line' = local line, 'second_path')."""
         c = lutpos._predict_phys(x, y, n)
         f0, lo, bit = lutpos.le_base(c)
+        if self.recording and not isinstance(which, tuple):
+            self.features.append(("OSEL", x, y, n, which))
         if isinstance(which, tuple):
             # second path: the +8 select is at byte (LE parity) XOR (buffer parity) of the LE's low byte (sp probes:
             # 16/16 slots of X14Y10; it explains why buffer parity alone looked random)
@@ -417,9 +428,18 @@ def finish(a, name: str, les: dict, outpath_cells: set, placement: dict, sp_meas
     pl_clr = {c for c, v in placement.items() if not v and c not in decided}
     print(f"  bundle: {len(pl_set)} cells set, {len(pl_clr)} cleared (where no model decides)")
     setb |= pl_set
-    data, _ = reroute.flip(zero, ((zown | a.clear | pl_clr) - setb), setb)
+    final_clear = (zown | a.clear | pl_clr) - setb
+    data, _ = reroute.flip(zero, final_clear, setb)
     import periph
-    return periph.apply(data, [tuple(c) for c in json.load(open(os.path.join(HERE, "data", "io_tile.json")))["clock_input_E2"]["changes"]])
+    direct = periph.apply(data, [tuple(c) for c in json.load(open(os.path.join(HERE, "data", "io_tile.json")))["clock_input_E2"]["changes"]])
+    # #73, Kepler's condition 1 (one path): the bitstream is written through the feature list; the direct result is
+    # kept only as a check that the two agree byte for byte
+    import fasm
+    a.fasm_text = fasm.write(a, set(setb), set(final_clear))
+    via = fasm.fasm2bits(a.fasm_text)
+    if via != direct:
+        raise SystemExit("assembler: the FASM path differs from the direct assembly (#73); refusing to write")
+    return via
 
 
 def main() -> int:

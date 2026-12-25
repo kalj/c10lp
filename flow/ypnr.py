@@ -333,9 +333,12 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     for c, v_ in (cells_v or {}).items():              # M8: the M9K's cells (npnr2asm.py), decided like routes
         (a.set if v_ else a.clear).add(c)
     data = asm.finish(a, top, les, cells, glob_, {}, True)
+    fasm_text = a.fasm_text
     if post:
         data = post(data)
+        fasm_text += "# NOTE: a post-assembly patch was applied to the .rbf; it is not part of this list (#73)\n"
     open(os.path.join(OUT, f"ypnr_{top}.rbf"), "wb").write(data)
+    open(os.path.join(OUT, f"ypnr_{top}.fasm"), "w").write(fasm_text)            # #73: the design's feature list
     write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"), rom, mul)
     if rom:
         import xdev
