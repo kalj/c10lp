@@ -19,3 +19,8 @@ far cells (#60): {'far cells not with the hop (refuted)': 433, "far cell set wit
 far cells (#60): {'far cells not with the hop (refuted)': 481, "far cell set with the hop and in a control (u's, not the hop's)": 9, 'far cell set in every honoured build, in no control: the code lacks it': 1}
   control: ('code cell not set', 'far cell set in every honoured build, in')
 17:14:31 start p78b_interior_06 (171 probes, packed, timeout 3096s)
+17:41:15 end p78b_interior_06: rc=0 elapsed=1604s peak_rss=22.8GB
+171 sampled of 171 one-machine keys: {'confirmed': 168, 'possible extra cell': 2, 'code cell not set': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 170, 'far cell set in every honoured build, in no control: the code lacks it': 1}
+  control: ('code cell not set', 'far cell set in every honoured build, in')
+17:41:15 start p78b_next_01 (501 probes, packed, timeout 8376s)
