@@ -1,1 +1,6 @@
 13:19:32 start p78b_interior_02 (501 probes, packed, timeout 8376s)
+14:14:53 end p78b_interior_02: rc=0 elapsed=3321s peak_rss=29.9GB
+501 sampled of 501 one-machine keys: {'confirmed': 471, 'not measured': 25, 'too few honoured builds': 2, 'possible extra cell': 2, 'code cell not set': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 473, 'far cell set in every honoured build, in no control: the code lacks it': 1}
+  control: ('code cell not set', 'far cell set in every honoured build, in')
+14:14:54 start p78b_interior_03 (501 probes, packed, timeout 8376s)
