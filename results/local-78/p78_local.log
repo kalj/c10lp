@@ -1,0 +1,26 @@
+08:25:41 start p78_edge_01 (501 probes, timeout 22404s)
+12:47:49 end p78_edge_01: rc=0 elapsed=15728s peak_rss=34.4GB
+501 sampled of 501 one-machine keys: {'confirmed': 499, 'not measured': 1, 'code cell not set': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 498, 'far cell set in every honoured build, in no control: the code lacks it': 1, "far cell set with the hop and in a control (u's, not the hop's)": 1}
+  control: ('code cell not set', 'far cell set in every honoured build, in')
+12:47:49 start p78_edge_02 (501 probes, timeout 22404s)
+17:18:02 end p78_edge_02: rc=0 elapsed=16213s peak_rss=34.2GB
+501 sampled of 501 one-machine keys: {'confirmed': 487, 'not measured': 11, 'too few honoured builds': 2, 'code cell not set': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 485, "far cell set with the hop and in a control (u's, not the hop's)": 2, 'far cell set in every honoured build, in no control: the code lacks it': 1}
+  control: ('code cell not set', 'far cell set in every honoured build, in')
+17:18:02 start p78_edge_03 (501 probes, timeout 22404s)
+21:40:40 end p78_edge_03: rc=0 elapsed=15758s peak_rss=32.7GB
+501 sampled of 501 one-machine keys: {'confirmed': 486, 'not measured': 11, 'code cell not set': 2, 'possible extra cell': 2}
+far cells (#60): {'far cells not with the hop (refuted)': 487, 'far cell set in every honoured build, in no control: the code lacks it': 2, "far cell set with the hop and in a control (u's, not the hop's)": 1}
+  control: ('code cell not set', 'far cell set in every honoured build, in')
+21:40:40 start p78_edge_04 (501 probes, timeout 22404s)
+01:37:40 end p78_edge_04: rc=0 elapsed=14220s peak_rss=29.0GB
+501 sampled of 501 one-machine keys: {'confirmed': 437, 'not measured': 60, 'code cell not set': 3, 'code lacks a far cell': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 437, 'far cell set in every honoured build, in no control: the code lacks it': 3, "far cell set with the hop and in a control (u's, not the hop's)": 1}
+  control: ('code cell not set', 'far cell set in every honoured build, in')
+01:37:40 start p78_edge_05 (431 probes, timeout 19324s)
+05:09:00 end p78_edge_05: rc=0 elapsed=12680s peak_rss=30.2GB
+431 sampled of 431 one-machine keys: {'confirmed': 405, 'possible extra cell': 4, 'not measured': 18, 'code cell not set': 3, 'too few honoured builds': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 408, "far cell set with the hop and in a control (u's, not the hop's)": 3, 'far cell set in every honoured build, in no control: the code lacks it': 1}
+  control: ('code cell not set', 'far cell set in every honoured build, in')
+05:09:00 start p78_hole_01 (433 probes, timeout 19412s)
