@@ -11,6 +11,8 @@ One line per feature, named by Quartus's own wire names (so the existence data a
   OSEL2 <x> <y> <n> <buffer parity>    an LE's second-path output select
   CLKDIRECT <x> <y>                    a register clocked straight from its LAB's clock buffer
   FFPAIR / LEUSED / LEFEEDBACK <x> <y> <n>   a register's pair select; a placed LE's 'used' and own-feedback bits
+  CLKSPINE <x> <y> / CLKROW <x> <y>   decoder spellings of a clock spine segment / row-clock select (the bits do not
+                                       carry the clock index; replayed through the same clock_hop code)
   BASELINE_OWN                         the all-zero design's own D5-driver bits, cleared (out/zero_own_bits.json)
   SET <frame> <byte> <plane>           a bit set that no feature above names (yet): the residual, kept exact
   CLEAR <frame> <byte> <plane>         a bit cleared against the baseline that no feature names
@@ -112,6 +114,10 @@ def replay(features: list, dw: bool = False) -> tuple[set, set]:
             a.le_used(int(args[0]), int(args[1]), int(args[2]))
         elif k == "LEFEEDBACK":
             a.le_feedback(int(args[0]), int(args[1]), int(args[2]))
+        elif k == "CLKSPINE":
+            a.clock_hop("GLOBAL_CLK_H_X0_Y14_N0_I0", f"GLOBAL_CLK_V_X{args[0]}_Y{args[1]}_N0_I0")
+        elif k == "CLKROW":
+            a.clock_hop("SCLK_TO_ROWCLK_BUF_X0_Y0_N0_I0", f"LAB_CLK_X{args[0]}_Y{args[1]}_N0_I0")
         elif k == "BASELINE_OWN":
             extra_clear |= _zown()
         else:
@@ -200,6 +206,47 @@ def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
             top = [c for c in cs if not any(c[1] < d[1] for d in cs)]
             if len({c[1] for c in top}) == 1:
                 feats.append(top[0][0])
+    # control mux PIPs (out/ctlmux.json: LAB line -> control slot) and control ports, where the set bits are set and the
+    # cleared bits clear in the file; clock tree: the bits identify the spine segment and the row-clock select, not the
+    # clock index, so they are named CLKSPINE / CLKROW (decoder spellings, replayed through the same clock_hop code)
+    ctl = json.load(open(os.path.join(OUT, "ctlmux.json")))
+
+    def holds(f):
+        fs, fc = replay([f])
+        return bool(fs | fc) and fs <= s and all(not bit(rbf, c) for c in fc)
+
+    def bit(buf, c):
+        return buf[32 + c[0] * 255 + c[1]] >> c[2] & 1
+    for (x, y), _f0, _l0 in B.labs():
+        byslot = collections.defaultdict(list)
+        for k in ctl:
+            if k.startswith("_"):
+                continue
+            line, slot = k.split("|")
+            f = ("PIP", f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{line}", f"LAB_CONTROL_MUX_X{x}_Y{y}_N0_I{slot}")
+            if holds(f):
+                byslot[slot].append((f, frozenset(replay([f])[0])))
+        # a code inside another's (any slot) is that one's part: LI I7 -> slot 3 (one bit) inside I32 -> slot 2 (cnt_en)
+        allc = [c for cs in byslot.values() for c in cs]
+        for cs in byslot.values():
+            top = [c for c in cs if not any(c[1] < d[1] for d in allc)]
+            if len({c[1] for c in top}) == 1:
+                feats.append(top[0][0])
+        if holds(("CTRL", x, y, 0, "ENA")):
+            feats.append(("CTRL", x, y, 0, "ENA"))       # LAB-wide only: no per-register bit
+        for port in ("SCLR", "CLRN"):
+            for n in range(0, 32, 2):
+                if holds(("CTRL", x, y, n, port)):
+                    feats.append(("CTRL", x, y, n, port))
+    import lutpos as _lp
+    for xv in (12, 29):
+        for yv in (0, 15):
+            if holds(("CLKSPINE", xv, yv)):
+                feats.append(("CLKSPINE", xv, yv))
+    for xr in (0, 13, 21, 30):
+        for yv in sorted(_lp.ROW):
+            if holds(("CLKROW", xr, yv)):
+                feats.append(("CLKROW", xr, yv))
     dw = any(f[0] == "LUTIN" for f in feats)
     if _zown() <= cl:
         feats.append(("BASELINE_OWN",))
@@ -208,8 +255,6 @@ def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
     # residual against the file's own bits: replay gives v0 (set after clear, as fasm2bits applies them); a SET line
     # where the file has 1 and v0 0, UNSET where a replayed set is 0 in the file (+ CLEAR if the baseline has it), CLEAR
     # where the file has 0 and the baseline 1 that no replayed clear covers
-    def bit(buf, c):
-        return buf[32 + c[0] * 255 + c[1]] >> c[2] & 1
     unset = {c for c in rs if not bit(rbf, c)}
     setl = {c for c in s if c not in rs} | {c for c in rc - rs if bit(rbf, c)}
     clr = {c for c in cl if c not in rc} | {c for c in unset if bit(zero, c)}
