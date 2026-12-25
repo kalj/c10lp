@@ -69,6 +69,9 @@ def main() -> int:
     opt = lambda k, d: int(a[a.index(k) + 1]) if k in a else d
     nkeys, nb, nets, seed, workers = opt("--keys", 300), opt("--builds", 4), opt("--nets", 20), opt("--seed", 5150), opt("--workers", 8)
     pack, tasks = opt("--pack", 1), []
+    # --controls N (default 2): control builds per probe; Kepler on #78 (2026-12-25): a far verdict needs >= 2 usable
+    # controls, and a cell refutes only if in every one, so a retry asks for more (at most 4: seed offsets 5..8)
+    nctl = min(opt("--controls", 2), 4)
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
     import switchmodel as S_e
     for nm_ in S_e.entries():
@@ -224,7 +227,7 @@ def main() -> int:
         # of u, not to the hop u -> v; the smoke test kept 5 such cells across 4 builds)
         alts = [m for m, _c in P.g.get(u, ()) if m != v]
         rnd.shuffle(alts)
-        for ci, v2 in enumerate(alts[:2]):
+        for ci, v2 in enumerate(alts[:nctl]):
             s = seed * 10000 + ki * 10 + 5 + ci
             if pack > 1:
                 tasks.append((ks, u, v2, v2))
