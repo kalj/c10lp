@@ -19,10 +19,13 @@ Kepler's conditions (#73): (1) one path: flow/asm.py's finish() writes every bit
 round trip is tested against our builds now and against Quartus's builds (decoder side) next; (3) a FASM file is a list
 of claims: it carries no certificate, and the board gate still needs certify and the Quartus cross-check.
 
-  fasm.py RBF_FASM [--rbf OUT.rbf]     replay a .fasm file to a bitstream
+  fasm.py FASM [--rbf OUT.rbf]         replay a .fasm file to a bitstream
+  fasm.py decode RBF [-o OUT.fasm]     a bitstream to a feature list (bits2fasm)
+  fasm.py roundtrip GLOB...            bits2fasm then fasm2bits, byte for byte
 """
 from __future__ import annotations
 
+import collections
 import json
 import os
 import sys
@@ -47,9 +50,14 @@ def write(a, final_set: set, final_clear: set) -> str:
     lines += [f"CLEAR {f} {b} {p}" for f, b, p in sorted(final_clear - rc)]
     lines += [f"UNSET {f} {b} {p}" for f, b, p in sorted(rs - final_set)]
     lines += [f"UNCLEAR {f} {b} {p}" for f, b, p in sorted(rc - final_clear)]
+    lines += [f"PERIPH {k} {p} {b} {v}" for k, p, b, v in _e2()]
     if a.dw is not None:
         lines.insert(1, "CFG dw")
     return "\n".join(lines) + "\n"
+
+
+def _e2() -> list:
+    return [tuple(c) for c in json.load(open(os.path.join(HERE, "data", "io_tile.json")))["clock_input_E2"]["changes"]]
 
 
 def _zown() -> set:
@@ -111,20 +119,22 @@ def replay(features: list, dw: bool = False) -> tuple[set, set]:
     return _norm(a.set), _norm(a.clear) | extra_clear
 
 
-def parse(text: str) -> tuple[list, set, set, set, set, bool]:
-    feats, s, c, us, uc, dw = [], set(), set(), set(), set(), False
+def parse(text: str) -> tuple[list, set, set, set, set, bool, list]:
+    feats, s, c, us, uc, dw, per = [], set(), set(), set(), set(), False, []
     for ln in text.splitlines():
         ln = ln.strip()
         if not ln or ln.startswith("#"):
             continue
         t = ln.split()
-        if t[0] == "CFG":
+        if t[0] == "PERIPH":
+            per.append(tuple(int(x) for x in t[1:5]))
+        elif t[0] == "CFG":
             dw = dw or t[1] == "dw"
         elif t[0] in ("SET", "CLEAR", "UNSET", "UNCLEAR"):
             {"SET": s, "CLEAR": c, "UNSET": us, "UNCLEAR": uc}[t[0]].add((int(t[1]), int(t[2]), int(t[3])))
         else:
             feats.append(tuple(t))
-    return feats, s, c, us, uc, dw
+    return feats, s, c, us, uc, dw, per
 
 
 def fasm2bits(text: str) -> bytes:
@@ -132,17 +142,92 @@ def fasm2bits(text: str) -> bytes:
     entry, as asm.finish() writes it."""
     import periph
     import reroute
-    feats, s, c, us, uc, dw = parse(text)
+    feats, s, c, us, uc, dw, per = parse(text)
     rs, rc = replay(feats, dw)
     final_set = (rs - us) | s
     final_clear = (rc - uc) | c
     zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
     data, _ = reroute.flip(zero, final_clear, final_set)
-    return periph.apply(data, [tuple(x) for x in json.load(open(os.path.join(HERE, "data", "io_tile.json")))["clock_input_E2"]["changes"]])
+    return periph.apply(data, per)
+
+
+def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
+    """The decoder side: a bitstream (ours or Quartus's) to a feature list.  PIPs are the strict decode (sdecode: the
+    switches certify accepts in this mode), LUTs every LE whose 16 mask bits are not all clear (identity permutation:
+    the physical mask); every other difference from the baseline is carried exactly as SET / CLEAR / PERIPH lines (the
+    unknown bits).  Returns (text, counts)."""
+    import lutpos
+    import periph
+    import sdecode
+    import basegen as B
+    dec = dec or sdecode.Decoder()
+    zero = dec.zero
+    s = {c for c in dec.cells(rbf) if c[0] >= 37}
+    cl = dec.cleared(rbf)
+    d = dec.decode(rbf)
+    feats = [("PIP", u, v) for (u, v) in sorted(d["switches"], key=str) if isinstance(v, str)]
+    for (x, y), _f0, _l0 in B.labs():
+        for n in range(0, 32, 2):
+            cells = lutpos.predict(x, y, n, (0, 1, 2, 3))
+            on = [c for c in _norm(set(cells)) if c in s]
+            if on:
+                mask = sum(1 << i for i, c in enumerate(cells) if _norm({c}) <= s)
+                feats.append(("LUT", x, y, n, mask, 0, 1, 2, 3))
+    # LE-level features: claimed where every bit the feature writes is set in the file
+    for (x, y), _f0, _l0 in B.labs():
+        lab = [("CLKDIRECT", x, y)] + [(k, x, y, n) for n in range(0, 32, 2) for k in ("LEUSED", "LEFEEDBACK", "FFPAIR")]
+        for f in lab:
+            fs, _fc = replay([f])
+            if fs and fs <= s:
+                feats.append(f)
+    if _zown() <= cl:
+        feats.append(("BASELINE_OWN",))
+    rs, rc = replay(feats)
+    lines = [HEADER, "# decoded (bits2fasm)"] + [" ".join(map(str, f)) for f in feats]
+    # residual against the file's own bits: replay gives v0 (set after clear, as fasm2bits applies them); a SET line
+    # where the file has 1 and v0 0, UNSET where a replayed set is 0 in the file (+ CLEAR if the baseline has it), CLEAR
+    # where the file has 0 and the baseline 1 that no replayed clear covers
+    def bit(buf, c):
+        return buf[32 + c[0] * 255 + c[1]] >> c[2] & 1
+    unset = {c for c in rs if not bit(rbf, c)}
+    setl = {c for c in s if c not in rs} | {c for c in rc - rs if bit(rbf, c)}
+    clr = {c for c in cl if c not in rc} | {c for c in unset if bit(zero, c)}
+    res = {"SET": sorted(setl), "CLEAR": sorted(clr), "UNSET": sorted(unset), "UNCLEAR": []}
+    for k, v in res.items():
+        lines += [f"{k} {f} {b} {p}" for f, b, p in v]
+    per = [t for t in periph.diff(zero, rbf)]
+    lines += [f"PERIPH {k} {p} {b} {v}" for k, p, b, v in per]
+    counts = {**collections.Counter(f[0] for f in feats),
+              **{k: len(v) for k, v in res.items()}, "PERIPH": len(per)}
+    return "\n".join(lines) + "\n", counts
+
+
+def roundtrip(rbf: bytes, dec=None) -> tuple[bool, dict, list]:
+    """bits2fasm then fasm2bits: byte-exact?  Returns (equal, counts, differing byte offsets (first 20))."""
+    text, counts = bits2fasm(rbf, dec)
+    back = fasm2bits(text)
+    diff = [o for o in range(min(len(rbf), len(back))) if rbf[o] != back[o]]
+    return back == rbf, counts, diff[:20] + ([("len", len(rbf), len(back))] if len(rbf) != len(back) else [])
 
 
 def main() -> int:
     a = sys.argv[1:]
+    if a and a[0] == "roundtrip":
+        import glob
+        files = [f for g in a[1:] for f in sorted(glob.glob(g))]
+        ok = 0
+        for f in files:
+            eq, counts, diff = roundtrip(open(f, "rb").read())
+            ok += eq
+            print(f"{'OK  ' if eq else 'DIFF'} {os.path.basename(f)[:60]}  {counts}" + ("" if eq else f"  bytes {diff}"))
+        print(f"round trip: {ok}/{len(files)} byte-exact")
+        return 0 if ok == len(files) else 1
+    if a and a[0] == "decode":
+        text, counts = bits2fasm(open(a[1], "rb").read())
+        dst = a[a.index("-o") + 1] if "-o" in a else a[1].rsplit(".", 1)[0] + ".fasm"
+        open(dst, "w").write(text)
+        print(f"{a[1]} -> {dst}  {counts}")
+        return 0
     data = fasm2bits(open(a[0]).read())
     dst = a[a.index("--rbf") + 1] if "--rbf" in a else a[0].rsplit(".", 1)[0] + ".fasm.rbf"
     open(dst, "wb").write(data)
