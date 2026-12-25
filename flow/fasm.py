@@ -180,10 +180,31 @@ def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
             fs, _fc = replay([f])
             if fs and fs <= s:
                 feats.append(f)
+    # LUT input selects (die-wide codes, out/limux_dw.json) of each LE in use: per physical input the candidates whose
+    # bits are all set; the one with the most bits wins (sdecode's rule), two incomparable ones are left undecoded
+    dwt = json.load(open(os.path.join(OUT, "limux_dw.json")))
+    inv = {0: "DATAC", 1: "DATAD", 2: "DATAB", 3: "DATAA"}
+    for f in [f for f in feats if f[0] == "LEUSED"]:
+        x, y, n = f[1:]
+        byport = collections.defaultdict(list)
+        for k in dwt:
+            kind, idx, ph, par = k.split("|")
+            if int(par) != (n // 2) % 2:
+                continue
+            src = f"{'LOCAL_INTERCONNECT' if kind == 'LI' else 'LOCAL_LINE'}_X{x}_Y{y}_N0_I{idx}"
+            cand = ("LUTIN", src, x, y, n, inv[int(ph)])
+            fs, _fc = replay([cand], dw=True)
+            if fs and fs <= s:
+                byport[ph].append((cand, frozenset(fs)))
+        for cs in byport.values():
+            top = [c for c in cs if not any(c[1] < d[1] for d in cs)]
+            if len({c[1] for c in top}) == 1:
+                feats.append(top[0][0])
+    dw = any(f[0] == "LUTIN" for f in feats)
     if _zown() <= cl:
         feats.append(("BASELINE_OWN",))
-    rs, rc = replay(feats)
-    lines = [HEADER, "# decoded (bits2fasm)"] + [" ".join(map(str, f)) for f in feats]
+    rs, rc = replay(feats, dw=dw)
+    lines = [HEADER, "# decoded (bits2fasm)"] + (["CFG dw"] if dw else []) + [" ".join(map(str, f)) for f in feats]
     # residual against the file's own bits: replay gives v0 (set after clear, as fasm2bits applies them); a SET line
     # where the file has 1 and v0 0, UNSET where a replayed set is 0 in the file (+ CLEAR if the baseline has it), CLEAR
     # where the file has 0 and the baseline 1 that no replayed clear covers
