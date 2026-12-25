@@ -8,6 +8,9 @@ One line per feature, named by Quartus's own wire names (so the existence data a
   LUTIN <src> <x> <y> <n> <port>       a LUT input select from the die-wide table (out/limux_dw.json)
   CTRL <x> <y> <n> <port>              a register control port (ENA / SCLR / CLRN) through the LAB control mux
   OSEL <x> <y> <n> <which>             an LE output select (direct_line; second-path selects are resolved bits)
+  OSEL2 <x> <y> <n> <buffer parity>    an LE's second-path output select
+  CLKDIRECT <x> <y>                    a register clocked straight from its LAB's clock buffer
+  FFPAIR / LEUSED / LEFEEDBACK <x> <y> <n>   a register's pair select; a placed LE's 'used' and own-feedback bits
   BASELINE_OWN                         the all-zero design's own D5-driver bits, cleared (out/zero_own_bits.json)
   SET <frame> <byte> <plane>           a bit set that no feature above names (yet): the residual, kept exact
   CLEAR <frame> <byte> <plane>         a bit cleared against the baseline that no feature names
@@ -91,6 +94,16 @@ def replay(features: list, dw: bool = False) -> tuple[set, set]:
             a.control_port(int(args[0]), int(args[1]), int(args[2]), args[3])
         elif k == "OSEL":
             a.output_select(int(args[0]), int(args[1]), int(args[2]), args[3])
+        elif k == "OSEL2":
+            a.output_select(int(args[0]), int(args[1]), int(args[2]), ("second_path", int(args[3])))
+        elif k == "CLKDIRECT":
+            a.clk_direct(int(args[0]), int(args[1]))
+        elif k == "FFPAIR":
+            a.ff_pair(int(args[0]), int(args[1]), int(args[2]))
+        elif k == "LEUSED":
+            a.le_used(int(args[0]), int(args[1]), int(args[2]))
+        elif k == "LEFEEDBACK":
+            a.le_feedback(int(args[0]), int(args[1]), int(args[2]))
         elif k == "BASELINE_OWN":
             extra_clear |= _zown()
         else:

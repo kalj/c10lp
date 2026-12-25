@@ -246,12 +246,42 @@ class Asm:
             return
         self.set |= set(b)
 
+    # #73: the LE / register bits the assembler used to set inline, as features
+    def clk_direct(self, bx, by):
+        """A register clocked straight from BLK_CLK_BUF: one cell relative to the LAB."""
+        if self.recording:
+            self.features.append(("CLKDIRECT", bx, by))
+        self.set.add(G.cell_of(R._col_frame(bx) + self.CLK_DIRECT[0], R._row_index(by) + self.CLK_DIRECT[1]))
+
+    def ff_pair(self, x, y, n):
+        """A register in use: its pair select (ff_control.json, frame +11, per slot relative to LE N0)."""
+        if self.recording:
+            self.features.append(("FFPAIR", x, y, n))
+        if self.ffc is None:
+            self.ffc = json.load(open(os.path.join(HERE, "data", "ff_control.json")))
+        f00, lo0, bit0 = lutpos.le_base(lutpos._predict_phys(x, y, 0))
+        self.set.add((f00 + self.ffc["frame_offset"], lo0 + self.ffc["pair_select_predicted"][n // 2], bit0))
+
+    def le_used(self, x, y, n):
+        """A placed LE: its frame -1 'used' cell (low byte +0 even LEs, +1 odd)."""
+        if self.recording:
+            self.features.append(("LEUSED", x, y, n))
+        f0, lo, bit = lutpos.le_base(lutpos._predict_phys(x, y, n))
+        self.set.add((f0 - 1, lo + (1 if (n // 2) % 2 else 0), bit))
+
+    def le_feedback(self, x, y, n):
+        """An LE whose register feeds its own LUT over the hard-wired input 0: its frame -1 'feedback' cell."""
+        if self.recording:
+            self.features.append(("LEFEEDBACK", x, y, n))
+        f0, lo, bit = lutpos.le_base(lutpos._predict_phys(x, y, n))
+        self.set.add((f0 - 1, lo + (0 if (n // 2) % 2 else 1), bit))
+
     def output_select(self, x, y, n, which):
         """Set the combinational select of LE output `which` ('direct_line' = local line, 'second_path')."""
         c = lutpos._predict_phys(x, y, n)
         f0, lo, bit = lutpos.le_base(c)
-        if self.recording and not isinstance(which, tuple):
-            self.features.append(("OSEL", x, y, n, which))
+        if self.recording:
+            self.features.append(("OSEL", x, y, n, which) if not isinstance(which, tuple) else ("OSEL2", x, y, n, which[1]))
         if isinstance(which, tuple):
             # second path: the +8 select is at byte (LE parity) XOR (buffer parity) of the LE's low byte (sp probes:
             # 16/16 slots of X14Y10; it explains why buffer parity alone looked random)
@@ -336,7 +366,7 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
             if path and path[-1].startswith("BLK_CLK_BUF") and lport == "CLK":
                 mb = re.match(r"BLK_CLK_BUF_X(\d+)_Y(\d+)_", path[-1])
                 bx, by = int(mb.group(1)), int(mb.group(2))
-                a.set.add(G.cell_of(R._col_frame(bx) + a.CLK_DIRECT[0], R._row_index(by) + a.CLK_DIRECT[1]))
+                a.clk_direct(bx, by)
             inst = dinst if dinst in insts else by_net.get(dinst) or by_src.get(dinst)
             if lport in Asm.CONTROL and path and path[-1].startswith("LAB_CONTROL_MUX"):
                 ri = next((i for i, d in insts.items() if d.get("src_reg") == dinst), None)
@@ -359,10 +389,7 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
     ff = json.load(open(os.path.join(HERE, "data", "ff_control.json")))
     for inst, d in insts.items():
         if inst in loc_of and d.get("registered"):
-            x, y, n = loc_of[inst]
-            c0 = lutpos._predict_phys(x, y, 0)
-            f00, lo0, bit0 = lutpos.le_base(c0)
-            a.set.add((f00 + ff["frame_offset"], lo0 + ff["pair_select_predicted"][n // 2], bit0))
+            a.ff_pair(*loc_of[inst])
     # Frame -1 occupancy cells: every placed LE sets a "used" cell, and an LE whose register feeds its own LUT over the
     # hard-wired path (physical input 0) a "feedback" cell, at the LE's low byte +0 / +1 (even LEs) or +1 / +0 (odd).
     # fm1map.py: the second cell follows own feedback, not "registered" (a register without feedback leaves it clear);
@@ -379,15 +406,12 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
             continue
         x, y, n = loc_of[inst]
         per_lab[(x, y)] += 1
-        c = lutpos._predict_phys(x, y, n)
-        f0, lo, bit = lutpos.le_base(c)
-        odd = (n // 2) % 2
-        a.set.add((f0 - 1, lo + (1 if odd else 0), bit))
+        a.le_used(x, y, n)
         own = d.get("registered") and d["q"] in d["inputs"].values()
         # the LUT is named by its output net in the .rcf; a register's routed signal name is its q net or its name
         rnames = {d["q"], d.get("src_reg", ""), f"r_{inst}"}
         if own and not any((r, d["net"]) in routed_in for r in rnames):
-            a.set.add((f0 - 1, lo + (0 if odd else 1), bit))
+            a.le_feedback(x, y, n)
     return a
 
 
