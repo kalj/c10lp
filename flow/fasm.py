@@ -13,6 +13,8 @@ One line per feature, named by Quartus's own wire names (so the existence data a
   FFPAIR / LEUSED / LEFEEDBACK <x> <y> <n>   a register's pair select; a placed LE's 'used' and own-feedback bits
   CLKSPINE <x> <y> / CLKROW <x> <y>   decoder spellings of a clock spine segment / row-clock select (the bits do not
                                        carry the clock index; replayed through the same clock_hop code)
+  OUTPATH OUT_LE | OUTPATH D5 <line>   the output path bundle to D5 (ypnr / outpath.py; d5mux.json)
+  CLOCKTREE_E2                         the global E2 clock-tree bundle, where no other feature decides (as asm.finish)
   BASELINE_OWN                         the all-zero design's own D5-driver bits, cleared (out/zero_own_bits.json)
   SET <frame> <byte> <plane>           a bit set that no feature above names (yet): the residual, kept exact
   CLEAR <frame> <byte> <plane>         a bit cleared against the baseline that no feature names
@@ -23,6 +25,7 @@ of claims: it carries no certificate, and the board gate still needs certify and
 
   fasm.py FASM [--rbf OUT.rbf]         replay a .fasm file to a bitstream
   fasm.py decode RBF [-o OUT.fasm]     a bitstream to a feature list (bits2fasm)
+  fasm.py certify FASM                 every feature through certify (Kepler's condition 3); raw bit lines refuse
   fasm.py roundtrip GLOB...            bits2fasm then fasm2bits, byte for byte
 """
 from __future__ import annotations
@@ -62,6 +65,29 @@ def _e2() -> list:
     return [tuple(c) for c in json.load(open(os.path.join(HERE, "data", "io_tile.json")))["clock_input_E2"]["changes"]]
 
 
+CLOCKTREE = "clockmodel_blink24p_from_blink24q_global.json"
+
+
+def _clocktree() -> dict:
+    return {(f, p, b): v for f, p, b, v in json.load(open(os.path.join(OUT, CLOCKTREE)))}
+
+
+def is_clocktree(placement: dict) -> bool:
+    return bool(placement) and placement == _clocktree()
+
+
+def _outpath(args) -> tuple[set, set]:
+    """OUTPATH OUT_LE: the measured OUT_LE path's cells (outpath_X_Y_N.json, as ypnr); OUTPATH D5 <line>: D5's block-input
+    mux select of that line set, the mux's other cells cleared (out/d5mux.json)."""
+    if args[0] == "OUT_LE":
+        import ypnr
+        op = json.load(open(os.path.join(OUT, "outpath_%d_%d_%d.json" % ypnr.OUT_LE)))
+        return {tuple(c) for c in op["cells"]}, set()
+    mux = json.load(open(os.path.join(OUT, "d5mux.json")))
+    sel = {tuple(c) for c in mux["select"][args[1]]}
+    return sel, {tuple(c) for c in mux["cells"]} - sel
+
+
 def _zown() -> set:
     """out/zero_own_bits.json: the all-zero design's own D5-driver bits (asm.finish clears them in every design)."""
     return {tuple(c) for c in json.load(open(os.path.join(OUT, "zero_own_bits.json")))}
@@ -91,7 +117,7 @@ def replay(features: list, dw: bool = False) -> tuple[set, set]:
     if dw:
         a.dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
     a.recording = False
-    extra_clear = set()
+    extra_clear, bundle, clocktree = set(), set(), False
     for f in features:
         k, args = f[0], list(f[1:])
         if k == "PIP":
@@ -120,9 +146,33 @@ def replay(features: list, dw: bool = False) -> tuple[set, set]:
             a.clock_hop("SCLK_TO_ROWCLK_BUF_X0_Y0_N0_I0", f"LAB_CLK_X{args[0]}_Y{args[1]}_N0_I0")
         elif k == "BASELINE_OWN":
             extra_clear |= _zown()
+        elif k == "OUTPATH":
+            bs, bc = _outpath(args)
+            bundle |= bs
+            a.clear |= bc
+        elif k == "CLOCKTREE_E2":
+            clocktree = True
         else:
             raise SystemExit(f"fasm: unknown feature {k}")
-    return _norm(a.set), _norm(a.clear) | extra_clear
+    rs, rc = _norm(a.set), _norm(a.clear)
+    if not bundle and not clocktree:
+        return rs, rc | extra_clear
+    # as asm.finish: the output path is a bundle the feature clears override; the clock tree applies only where nothing
+    # else decides (nor the LUT-input mux region of the placed LEs, die-wide mode)
+    setb = (rs | bundle) - rc
+    if clocktree:
+        decided = rs | rc | bundle | extra_clear
+        if dw:
+            import lutpos
+            for f in features:
+                if f[0] == "LEUSED":
+                    c = lutpos._predict_phys(int(f[1]), int(f[2]), int(f[3]))
+                    f0, lo, bit = lutpos.le_base(c)
+                    decided |= {(f0 + df, lo + k, bit) for df in range(-12, -1) for k in range(-2, 4)}
+        for c, v in _clocktree().items():
+            if c not in decided:
+                (setb if v else extra_clear).add(c)
+    return setb, (rc | extra_clear) - setb
 
 
 def parse(text: str) -> tuple[list, set, set, set, set, bool, list]:
@@ -179,12 +229,16 @@ def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
             if on:
                 mask = sum(1 << i for i, c in enumerate(cells) if _norm({c}) <= s)
                 feats.append(("LUT", x, y, n, mask, 0, 1, 2, 3))
-    # LE-level features: claimed where every bit the feature writes is set in the file
+    def bit(buf, c):
+        return buf[32 + c[0] * 255 + c[1]] >> c[2] & 1
+
+    # LE-level features: claimed where every bit the feature writes is set in the file (the file's bits, not the diff:
+    # the baseline's own output LE at X10 Y10 N0 has its used bit set already)
     for (x, y), _f0, _l0 in B.labs():
         lab = [("CLKDIRECT", x, y)] + [(k, x, y, n) for n in range(0, 32, 2) for k in ("LEUSED", "LEFEEDBACK", "FFPAIR")]
         for f in lab:
             fs, _fc = replay([f])
-            if fs and fs <= s:
+            if fs and all(bit(rbf, c) for c in fs):
                 feats.append(f)
     # LUT input selects (die-wide codes, out/limux_dw.json) of each LE in use: per physical input the candidates whose
     # bits are all set; the one with the most bits wins (sdecode's rule), two incomparable ones are left undecoded
@@ -214,9 +268,6 @@ def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
     def holds(f):
         fs, fc = replay([f])
         return bool(fs | fc) and fs <= s and all(not bit(rbf, c) for c in fc)
-
-    def bit(buf, c):
-        return buf[32 + c[0] * 255 + c[1]] >> c[2] & 1
     for (x, y), _f0, _l0 in B.labs():
         byslot = collections.defaultdict(list)
         for k in ctl:
@@ -248,7 +299,21 @@ def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
             if holds(("CLKROW", xr, yv)):
                 feats.append(("CLKROW", xr, yv))
     dw = any(f[0] == "LUTIN" for f in feats)
-    if _zown() <= cl:
+    # the bundles: the output path (OUT_LE's, or a D5 block-input line: its select set, the mux's other cells clear) and the
+    # clock tree (its set cells set and cleared cells clear where no decoded feature decides them)
+    outs = [("OUTPATH", "OUT_LE")] + [("OUTPATH", "D5", ln) for ln in json.load(open(os.path.join(OUT, "d5mux.json")))["select"]]
+    for f in outs:
+        bs, bc = _outpath(f[1:])
+        if bs and all(bit(rbf, c) for c in bs) and all(not bit(rbf, c) for c in bc):
+            feats.append(f)
+            break
+    fs0, fc0 = replay(feats, dw=any(f[0] == "LUTIN" for f in feats))
+    ct = {c: v for c, v in _clocktree().items() if c not in fs0 | fc0}
+    if ct and any(ct.values()) and all(bit(rbf, c) == v for c, v in ct.items()):
+        feats.append(("CLOCKTREE_E2",))
+    # the baseline's own D5 driver bits cleared (all but those another decoded feature sets: its own LE reused)
+    zneed = _zown() - replay(feats, dw=dw)[0]
+    if zneed and zneed <= cl:
         feats.append(("BASELINE_OWN",))
     rs, rc = replay(feats, dw=dw)
     lines = [HEADER, "# decoded (bits2fasm)"] + (["CFG dw"] if dw else []) + [" ".join(map(str, f)) for f in feats]
@@ -276,6 +341,53 @@ def roundtrip(rbf: bytes, dec=None) -> tuple[bool, dict, list]:
     return back == rbf, counts, diff[:20] + ([("len", len(rbf), len(back))] if len(rbf) != len(back) else [])
 
 
+def certify_fasm(text: str) -> dict:
+    """#73, Kepler's condition 3: a FASM file is a list of claims; before the board every feature must pass certify.
+    PIPs: certify.Strict.status with the same exemptions certify.strict() makes for a routed design (the clock tree, LAB
+    control and output-pin block inputs are "rule"; pin path library PIPs checked at their bits); LE / register features:
+    the assembler's measured LE model ("model"); the decoder's clock spellings: "rule"; the output-path and clock-tree
+    bundles: "bundle" (as certify.strict, which does not grade them).  Refused: any raw bit line (SET /
+    CLEAR / UNSET: bits no feature explains), a periphery that is not exactly the assembler's E2 entry, an unknown
+    feature.  This does not replace the design-level checks (certify.strict's constant-input rule, the Quartus
+    cross-check, the gate): it is the per-feature half.  Returns {"certified", "counts", "refused": [(line, reason)]}."""
+    import re as _re
+    import certify as C
+    import switchmodel as S
+    feats, s_, c_, us, _uc, _dw, per = parse(text)
+    m = S.Model()
+    st = C.Strict(m)
+    lib = json.load(open(os.path.join(OUT, "iopaths.json")))
+    libhops = {(a, b) for k in ("input", "output") for p in lib[k].values() for a, b in zip(p, p[1:])}
+    counts, refused = collections.Counter(), []
+    for f in feats:
+        k = f[0]
+        if k == "PIP":
+            u, v = f[1], f[2]
+            io = _re.search(r"_X(\d+)_Y(\d+)_", v)
+            if (C.kind(u), C.kind(v)) in C.OTHER or (C.kind(v) == "BLOCK_INPUT_MUX" and io and
+                                                     (int(io[2]) in (0, 29) or int(io[1]) in (0, 41))):
+                counts["rule"] += 1
+                continue
+            r = st.status(u, v)
+            counts["unmeasured" if r == "not measured" else r] += 1
+            if r.startswith("not"):
+                refused.append((" ".join(f), r if (u, v) not in libhops else f"{r} (pin path library)"))
+        elif k in ("LUT", "LUTIN", "CTRL", "OSEL", "OSEL2", "CLKDIRECT", "FFPAIR", "LEUSED", "LEFEEDBACK", "BASELINE_OWN"):
+            counts["model"] += 1
+        elif k in ("CLKSPINE", "CLKROW"):
+            counts["rule"] += 1
+        elif k in ("OUTPATH", "CLOCKTREE_E2"):
+            counts["bundle"] += 1                        # the fixed bundles asm.finish writes (certify.strict: not graded)
+        else:
+            refused.append((" ".join(f), "not: unknown feature"))
+    for name, cells in (("SET", s_), ("CLEAR", c_), ("UNSET", us)):
+        for c in sorted(cells):
+            refused.append((f"{name} {c[0]} {c[1]} {c[2]}", "not: a bit no feature explains"))
+    if sorted(per) != sorted(_e2()):
+        refused.append(("PERIPH", "not: the periphery is not the assembler's E2 entry"))
+    return {"certified": not refused, "counts": dict(counts), "refused": refused}
+
+
 def main() -> int:
     a = sys.argv[1:]
     if a and a[0] == "roundtrip":
@@ -288,6 +400,12 @@ def main() -> int:
             print(f"{'OK  ' if eq else 'DIFF'} {os.path.basename(f)[:60]}  {counts}" + ("" if eq else f"  bytes {diff}"))
         print(f"round trip: {ok}/{len(files)} byte-exact")
         return 0 if ok == len(files) else 1
+    if a and a[0] == "certify":
+        r = certify_fasm(open(a[1]).read())
+        print(f"{a[1]}: {'CERTIFIED' if r['certified'] else 'REFUSED'}  {r['counts']}  refused {len(r['refused'])}")
+        for ln, why in r["refused"][:20]:
+            print(f"  {ln}: {why}")
+        return 0 if r["certified"] else 1
     if a and a[0] == "decode":
         text, counts = bits2fasm(open(a[1], "rb").read())
         dst = a[a.index("-o") + 1] if "-o" in a else a[1].rsplit(".", 1)[0] + ".fasm"

@@ -327,6 +327,9 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
         # the ROM's data nets go by Quartus's names in the .rcf (npnr2asm.py); the LUT inputs match by signal
         aliases.update({f"altsyncram:u|altsyncram_lqt:auto_generated|q_a[{k}]": q for k, q in enumerate(rom["data"]) if q})
     a = asm.assemble(top, rcf, les, None, None, dw, insts=design, aliases=aliases)
+    # #73: the output path as a feature (OUT_LE's measured path, or a pin-library path's D5 block-input line)
+    a.outpath_feature = (("OUTPATH", "OUT_LE") if not outpath else
+                         ("OUTPATH", "D5", outpath[-2].rsplit("_I", 1)[1]) if not extra else None)
     cells = {tuple(c) for c in op["cells"]}
     a.clear |= mux_clear
     glob_ = {(f, p, b): v for f, p, b, v in json.load(open(os.path.join(OUT, "clockmodel_blink24p_from_blink24q_global.json")))}

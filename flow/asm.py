@@ -459,6 +459,10 @@ def finish(a, name: str, les: dict, outpath_cells: set, placement: dict, sp_meas
     # #73, Kepler's condition 1 (one path): the bitstream is written through the feature list; the direct result is
     # kept only as a check that the two agree byte for byte
     import fasm
+    if getattr(a, "outpath_feature", None):
+        a.features.append(a.outpath_feature)
+    if fasm.is_clocktree(placement):
+        a.features.append(("CLOCKTREE_E2",))
     a.fasm_text = fasm.write(a, set(setb), set(final_clear))
     via = fasm.fasm2bits(a.fasm_text)
     if via != direct:
