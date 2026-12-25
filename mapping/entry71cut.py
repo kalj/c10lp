@@ -9,7 +9,11 @@ Reads every probe result (tiersample --at / --farspan JSON files), takes per (ke
   - in out/entry71_keys.json: each key's routed positions in its confirmed classes (keys left with none are dropped).
 A far-span flag ("code lacks a far cell" / "code cell not set") on an entered switch removes its (key, class).
 
-  entry71cut.py RESULT.json [...] [--write]   (dry run without --write: counts only)
+  entry71cut.py RESULT.json [...] [--name entry78] [--write]   (dry run without --write: counts only)
+
+#78 (--name entry78, Kepler on #78): the edge-near columns X4-5 / X36-38 are a class of their own (a key is in there only
+if confirmed there, #74); a probe counts only if it tested the entry's own code (where the base model prices the PIP the
+probe tests the base code: such pairs are counted as "lost to base-code probes", Kepler's point 4, not confirmed).
 """
 from __future__ import annotations
 
@@ -33,10 +37,29 @@ def main() -> int:
     a = sys.argv[1:]
     files = [f for f in a if not f.startswith("--")]
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
-    cls_of = lambda x, y: pclass(x, y).split()[0]
-    codes = json.load(open(os.path.join(OUT, "entry71_codes.json")))
-    keys = json.load(open(os.path.join(OUT, "entry71_keys.json")))
+    import lutpos
+    name = a[a.index("--name") + 1] if "--name" in a else "entry71"
+    files = [f for f in files if f != name]
+    e78 = name != "entry71"
+    if e78:
+        cls_of = lambda x, y: "edgecol" if x in (4, 5, 36, 37, 38) else pclass(x, y).split()[0]
+    else:
+        cls_of = lambda x, y: pclass(x, y).split()[0]
+    codes = json.load(open(os.path.join(OUT, f"{name}_codes.json")))
+    keys = json.load(open(os.path.join(OUT, f"{name}_keys.json")))
     best, farbad, contra = {}, set(), set()
+    basecode = collections.defaultdict(set)              # (key, class) -> PIPs probed with the base model's code
+
+    def own_code(h, e):
+        """Did the probe test the entry's own code (relative to the probed position's LAB anchor)?"""
+        if h not in codes or not e.get("code"):
+            return True                                  # not an entered PIP (a control, a sibling): as before
+        a0 = CS.vanchor(e["position"][2], e["position"][3], anc)
+        if a0 is None:
+            return True
+        f0, l0 = a0
+        rel = sorted((f - f0, b + lutpos.PLANE_START[p] - l0) for f, b, p in codes[h])
+        return rel == sorted(map(tuple, e["code"]))
     pend, conf_sw = collections.defaultdict(set), collections.defaultdict(set)
     for f in files:
         for k, e in json.load(open(f)).items():
@@ -48,6 +71,10 @@ def main() -> int:
             if "far cells" in e:                         # a far-span run: only its flags count (its sample is the near-confirmed)
                 if e["verdict"] in ("code lacks a far cell", "code cell not set"):   # (any switch: fail-closed, also on a rerun)
                     farbad.add((kc, f"{u}->{v}"))
+                if not e78:
+                    continue                             # #78: the far-span probe is the aimed probe (its verdict counts)
+            if e78 and not own_code(f"{u}->{v}", e):
+                basecode[kc].add(f"{u}->{v}")
                 continue
             if best.get(kc) != "confirmed":
                 best[kc] = e["verdict"]
@@ -79,12 +106,17 @@ def main() -> int:
     print(f"(key, class) measured {len(best)}, confirmed {len(ok)} (far-span flags on entered switches: {len(farbad)}; "
           f"contradicted in some run: {len(contra)}); "
           f"{dict(n)}; keys {len(keys['keys'])} -> {len(newk['keys'])}")
+    if e78:
+        only = {kc for kc in basecode if kc not in best}
+        print(f"(key, class) probed only with the base model's code (lost to base-code probes, Kepler's point 4): "
+              f"{len(only)}; by class {dict(collections.Counter(c for _k, c in only))}")
+        print(f"confirmed by class: {dict(collections.Counter(c for _k, c in ok))}")
     if "--write" in a:
-        newc["_about"] = (codes.get("_about", "") + " | cut 2026-12-23 to the (key, class) pairs an aimed probe confirmed "
+        newc["_about"] = (codes.get("_about", "") + " | cut to the (key, class) pairs an aimed probe confirmed "
                           "(mapping/entry71cut.py)")
-        json.dump(newc, open(os.path.join(OUT, "entry71_codes.json"), "w"))
-        json.dump(newk, open(os.path.join(OUT, "entry71_keys.json"), "w"))
-        print("written: out/entry71_codes.json, out/entry71_keys.json")
+        json.dump(newc, open(os.path.join(OUT, f"{name}_codes.json"), "w"))
+        json.dump(newk, open(os.path.join(OUT, f"{name}_keys.json"), "w"))
+        print(f"written: out/{name}_codes.json, out/{name}_keys.json")
     return 0
 
 
