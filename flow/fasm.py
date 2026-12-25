@@ -24,7 +24,8 @@ round trip is tested against our builds now and against Quartus's builds (decode
 of claims: it carries no certificate, and the board gate still needs certify and the Quartus cross-check.
 
   fasm.py FASM [--rbf OUT.rbf]         replay a .fasm file to a bitstream
-  fasm.py decode RBF [-o OUT.fasm]     a bitstream to a feature list (bits2fasm)
+  fasm.py decode RBF [-o OUT.fasm] [--model]   a bitstream to a feature list (bits2fasm; --model: also PIPs outside
+                                       the strict table, from every PIP the model prices: less precise, see bits2fasm)
   fasm.py certify FASM                 every feature through certify (Kepler's condition 3); raw bit lines refuse
   fasm.py roundtrip GLOB...            bits2fasm then fasm2bits, byte for byte
 """
@@ -207,7 +208,26 @@ def fasm2bits(text: str) -> bytes:
     return periph.apply(data, per)
 
 
-def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
+_OWN = None
+
+
+def _own() -> dict:
+    global _OWN
+    if _OWN is None:
+        import lutpos
+        import routegraph as G
+        sw = {}
+        for k, v in json.load(open(os.path.join(OUT, "own_switches_goald.json"))).items():
+            sw[tuple(k.split("->"))] = frozenset(G.cell_of(f, b + lutpos.PLANE_START[p]) or (f, b, p) for f, b, p in v)
+        by = collections.defaultdict(list)
+        for k, c in sw.items():
+            for cell in c:
+                by[cell].append(k)
+        _OWN = {"sw": sw, "by": by}
+    return _OWN
+
+
+def bits2fasm(rbf: bytes, dec=None, model_pass: bool = False) -> tuple[str, dict]:
     """The decoder side: a bitstream (ours or Quartus's) to a feature list.  PIPs are the strict decode (sdecode: the
     switches certify accepts in this mode), LUTs every LE whose 16 mask bits are not all clear (identity permutation:
     the physical mask); every other difference from the baseline is carried exactly as SET / CLEAR / PERIPH lines (the
@@ -232,6 +252,26 @@ def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
     def bit(buf, c):
         return buf[32 + c[0] * 255 + c[1]] >> c[2] & 1
 
+    # second pass (opt-in, --model; names only, certify judges them): PIPs outside the strict table, from every PIP the model prices
+    # (out/own_switches_goald.json, sdecode C10LP_OWN=1), over the set bits the strict PIPs leave unexplained; the same
+    # rule per destination (the most bits wins, incomparable ones left).  Against Quartus's reported routes (6 fuzz
+    # builds, 2026-12-25): 1,535 of 1,933 in the route (79%; the strict pass 5,322 of 5,602, 95%): not the default
+    if model_pass:
+        own = _own()
+        strict_v = {f[2] for f in feats}
+        expl = replay(feats)[0]
+        rest = s - expl
+        cand = collections.defaultdict(list)
+        for c in rest:
+            for k in own["by"].get(c, ()):
+                code = own["sw"][k]
+                if code <= s and k[1] not in strict_v:
+                    cand[k[1]].append((k, code))
+        for v, cs in cand.items():
+            cs = list(dict.fromkeys(cs))
+            top = [c for c in cs if not any(c[1] < d[1] for d in cs)]
+            if len({c[1] for c in top}) == 1:
+                feats.append(("PIP",) + top[0][0])
     # LE-level features: claimed where every bit the feature writes is set in the file (the file's bits, not the diff:
     # the baseline's own output LE at X10 Y10 N0 has its used bit set already)
     for (x, y), _f0, _l0 in B.labs():
@@ -415,7 +455,7 @@ def main() -> int:
             print(f"  {ln}: {why}")
         return 0 if r["certified"] else 1
     if a and a[0] == "decode":
-        text, counts = bits2fasm(open(a[1], "rb").read())
+        text, counts = bits2fasm(open(a[1], "rb").read(), model_pass="--model" in a)
         dst = a[a.index("-o") + 1] if "-o" in a else a[1].rsplit(".", 1)[0] + ".fasm"
         open(dst, "w").write(text)
         print(f"{a[1]} -> {dst}  {counts}")
