@@ -48,15 +48,22 @@ def main() -> int:
     codes = json.load(open(os.path.join(OUT, f"{name}_codes.json")))
     keys = json.load(open(os.path.join(OUT, f"{name}_keys.json")))
     best, farbad, contra = {}, set(), set()
+    unknown_code = set()                                 # entered PIPs probed with a code that can't be identified
     basecode = collections.defaultdict(set)              # (key, class) -> PIPs probed with the base model's code
 
     def own_code(h, e):
         """Did the probe test the entry's own code (relative to the probed position's LAB anchor)?"""
-        if h not in codes or not e.get("code"):
+        if h not in codes:
             return True                                  # not an entered PIP (a control, a sibling): as before
+        # an entered PIP whose tested code can't be told (no code field, no anchor) does not confirm (Kepler on #78,
+        # 2026-12-25, item 1: was fail-open)
+        if not e.get("code"):
+            unknown_code.add(h)
+            return False
         a0 = CS.vanchor(e["position"][2], e["position"][3], anc)
         if a0 is None:
-            return True
+            unknown_code.add(h)
+            return False
         f0, l0 = a0
         rel = sorted((f - f0, b + lutpos.PLANE_START[p] - l0) for f, b, p in codes[h])
         return rel == sorted(map(tuple, e["code"]))
@@ -111,6 +118,7 @@ def main() -> int:
         print(f"(key, class) probed only with the base model's code (lost to base-code probes, Kepler's point 4): "
               f"{len(only)}; by class {dict(collections.Counter(c for _k, c in only))}")
         print(f"confirmed by class: {dict(collections.Counter(c for _k, c in ok))}")
+        print(f"entered PIPs whose tested code can't be identified (no code / no anchor; not counted): {len(unknown_code)}")
     if "--write" in a:
         newc["_about"] = (codes.get("_about", "") + " | cut to the (key, class) pairs an aimed probe confirmed "
                           "(mapping/entry71cut.py)")
