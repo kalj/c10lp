@@ -26,8 +26,9 @@ z = sorted(fasm._zown())[0]
 r3 = fasm.certify_fasm(text + f"UNCLEAR {z[0]} {z[1]} {z[2]}\n")             # Kepler #73 item 1
 r4 = fasm.certify_fasm(text + "LUT 10 10 0 1 0 1 2 3\n")                      # two LUT lines for one LE
 r5 = fasm.certify_fasm(text + "LEUSED 3 15 0\n")                              # an LE in the hole
-neg = {"raw bit": r1, "changed periphery": r2, "UNCLEAR": r3, "two LUTs on one LE": r4, "LE in the hole": r5}
-ok = ok and r0["certified"] and not any(r["certified"] for r in neg.values())
+r6 = fasm.certify_fasm(text.replace(fasm.HEADER, fasm.HEADER + "\nCFG fast"))  # an unknown configuration
+neg = {"raw bit": r1, "changed periphery": r2, "UNCLEAR": r3, "two LUTs on one LE": r4, "LE in the hole": r5, "unknown CFG": r6}
+ok = ok and r0["certified"] and r0["config"] == "default" and not any(r["certified"] for r in neg.values())
 print(f"certify: clean {r0['certified']}; refused: " + ", ".join(f"{k} {not r['certified']}" for k, r in neg.items()))
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

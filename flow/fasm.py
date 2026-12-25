@@ -45,6 +45,7 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextp
 OUT = os.path.join(HERE, "out")
 HEADER = "# c10lp fasm v1 (#73)"
 _ASM = None
+CFG_KNOWN = {"dw"}                                       # CFG lines: dw = LUT input selects from the die-wide table
 
 
 def write(a, final_set: set, final_clear: set) -> str:
@@ -187,6 +188,8 @@ def parse(text: str) -> tuple[list, set, set, set, set, bool, list]:
         if not ln or ln.startswith("#"):
             continue
         t = ln.split()
+        if t[0] == "CFG" and (len(t) != 2 or t[1] not in CFG_KNOWN):
+            raise ValueError(f"fasm: unknown configuration line {ln!r} (known: {', '.join(sorted(CFG_KNOWN))})")
         if t[0] == "PERIPH":
             per.append(tuple(int(x) for x in t[1:5]))
         elif t[0] == "CFG":
@@ -429,7 +432,10 @@ def certify_fasm(text: str) -> dict:
     import re as _re
     import certify as C
     import switchmodel as S
-    feats, s_, c_, us, uc, dw, per = parse(text)
+    try:
+        feats, s_, c_, us, uc, dw, per = parse(text)
+    except ValueError as ex:                             # Kepler on #73 (2026-12-25): an unknown CFG value is refused
+        return {"certified": False, "counts": {}, "refused": [("CFG", f"not: {ex}")], "config": None}
     m = S.Model()
     st = C.Strict(m)
     lib = json.load(open(os.path.join(OUT, "iopaths.json")))
@@ -495,7 +501,8 @@ def certify_fasm(text: str) -> dict:
             refused.append((f"{name} {c[0]} {c[1]} {c[2]}", "not: a bit no feature explains"))
     if sorted(per) != sorted(_e2()):
         refused.append(("PERIPH", "not: the periphery is not the assembler's E2 entry"))
-    return {"certified": not refused, "counts": dict(counts), "refused": refused}
+    return {"certified": not refused, "counts": dict(counts), "refused": refused,
+            "config": "dw" if dw else "default"}         # the configuration the features were certified under
 
 
 def main() -> int:
@@ -512,7 +519,8 @@ def main() -> int:
         return 0 if ok == len(files) else 1
     if a and a[0] == "certify":
         r = certify_fasm(open(a[1]).read())
-        print(f"{a[1]}: {'CERTIFIED' if r['certified'] else 'REFUSED'}  {r['counts']}  refused {len(r['refused'])}")
+        print(f"{a[1]}: {'CERTIFIED' if r['certified'] else 'REFUSED'} (config: {r['config']})  {r['counts']}  "
+              f"refused {len(r['refused'])}")
         for ln, why in r["refused"][:20]:
             print(f"  {ln}: {why}")
         return 0 if r["certified"] else 1
