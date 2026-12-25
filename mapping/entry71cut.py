@@ -48,6 +48,7 @@ def main() -> int:
     codes = json.load(open(os.path.join(OUT, f"{name}_codes.json")))
     keys = json.load(open(os.path.join(OUT, f"{name}_keys.json")))
     best, farbad, contra = {}, set(), set()
+    rejudged, rejudged_cls = collections.Counter(), collections.Counter()   # confirmations the far rule blocks
     unknown_code = set()                                 # entered PIPs probed with a code that can't be identified
     basecode = collections.defaultdict(set)              # (key, class) -> PIPs probed with the base model's code
 
@@ -75,6 +76,17 @@ def main() -> int:
             u, v = e["position"][0], e["position"][1]
             m = N.search(v + "_")
             kc = ("|".join(map(str, CS.key_of(u, v, anc, MA))), cls_of(int(m[1]), int(m[2])))
+            if e78 and "far cells" in e and e.get("verdict") == "confirmed":
+                # Kepler on #78 (2026-12-25): the stored far sets re-judged under lib/farrule.py (the background is
+                # already out of them); a confirmation the rule blocks does not count, a "lacks" is a far flag
+                import farrule
+                fv = farrule.verdict([set(map(tuple, x)) for x in e.get("far set (builds)", [])],
+                                     [set(map(tuple, x)) for x in e.get("far set (controls)", [])], set())
+                nb = farrule.blocks_confirmation(fv)
+                if nb:
+                    rejudged[nb] += 1
+                    rejudged_cls[(nb, kc[1])] += 1
+                    e = dict(e, verdict=nb, **{"far verdict": fv})
             if "far cells" in e:                         # a far-span run: only its flags count (its sample is the near-confirmed)
                 if e["verdict"] in ("code lacks a far cell", "code cell not set"):   # (any switch: fail-closed, also on a rerun)
                     farbad.add((kc, f"{u}->{v}"))
@@ -118,6 +130,8 @@ def main() -> int:
         print(f"(key, class) probed only with the base model's code (lost to base-code probes, Kepler's point 4): "
               f"{len(only)}; by class {dict(collections.Counter(c for _k, c in only))}")
         print(f"confirmed by class: {dict(collections.Counter(c for _k, c in ok))}")
+        print(f"confirmations blocked by the far rule (lib/farrule.py): {dict(rejudged)}; by class "
+              f"{dict(sorted(rejudged_cls.items()))}")
         print(f"entered PIPs whose tested code can't be identified (no code / no anchor; not counted): {len(unknown_code)}")
     if "--write" in a:
         newc["_about"] = (codes.get("_about", "") + " | cut to the (key, class) pairs an aimed probe confirmed "

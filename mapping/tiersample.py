@@ -450,18 +450,18 @@ def main() -> int:
             v_ = "confirmed"
         if "far cells" in e and len(obs) >= MIN_HONOURED:
             fb = [set(map(tuple, x)) for x in e["far set (builds)"]]
-            ctlc = set().union(*[set(map(tuple, x)) for x in e["far set (controls)"]]) if e["far set (controls)"] else set()
-            fcs = ctlc | bgfar
             # background cells (set in most builds, with the hop or without) are removed first, as they are from the stored
             # sets below (Kepler on #69, 2026-12-22: with them in, cells common to every build were only background, and
             # the verdict read "u's, not the hop's" where the stored data shows no common far cell at all)
             always = (set.intersection(*fb) if fb else set()) - bgfar
-            e["far verdict"] = ("far cell set in every honoured build, in no control: the code lacks it" if always - ctlc
-                                else "far cells not with the hop (refuted)" if not always
-                                else "far cell set with the hop and in a control (u's, not the hop's)")
+            # Kepler on #78 (2026-12-25): refuted only if in every control (>= 2), "some controls" is undecided, fewer than
+            # two controls is not measured (lib/farrule.py; before: refuted if in any control)
+            import farrule
+            fcl = [set(map(tuple, x)) for x in e["far set (controls)"]]
+            e["far verdict"] = farrule.verdict(fb, fcl, bgfar)
             # (Kepler on #60: "confirmed" must mean complete, not only "the code's own cells are set")
-            if always - fcs and v_ == "confirmed":
-                v_ = "code lacks a far cell"
+            if v_ == "confirmed" and farrule.blocks_confirmation(e["far verdict"]):
+                v_ = farrule.blocks_confirmation(e["far verdict"])
         e["verdict"] = v_
         verdicts[v_] = verdicts.get(v_, 0) + 1
     n = (verdicts.get("confirmed", 0) + verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
