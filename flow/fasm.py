@@ -8,6 +8,7 @@ One line per feature, named by Quartus's own wire names (so the existence data a
   LUTIN <src> <x> <y> <n> <port>       a LUT input select from the die-wide table (out/limux_dw.json)
   CTRL <x> <y> <n> <port>              a register control port (ENA / SCLR / CLRN) through the LAB control mux
   OSEL <x> <y> <n> <which>             an LE output select (direct_line; second-path selects are resolved bits)
+  BASELINE_OWN                         the all-zero design's own D5-driver bits, cleared (out/zero_own_bits.json)
   SET <frame> <byte> <plane>           a bit set that no feature above names (yet): the residual, kept exact
   CLEAR <frame> <byte> <plane>         a bit cleared against the baseline that no feature names
   UNSET / UNCLEAR <frame> <byte> <plane>   a bit a replayed feature sets / clears that the final file doesn't
@@ -32,9 +33,13 @@ _ASM = None
 
 def write(a, final_set: set, final_clear: set) -> str:
     """The feature list of an assembly `a` (asm.Asm with .features) whose final bits are (final_set, final_clear)."""
-    rs, rc = replay(a.features, dw=a.dw is not None)
+    feats = list(a.features)
+    zown = _zown()
+    if zown <= final_clear:
+        feats.append(("BASELINE_OWN",))                  # the all-zero design's own D5-driver bits, cleared in every design
+    rs, rc = replay(feats, dw=a.dw is not None)
     lines = [HEADER]
-    lines += [" ".join(map(str, f)) for f in a.features]
+    lines += [" ".join(map(str, f)) for f in feats]
     lines += [f"SET {f} {b} {p}" for f, b, p in sorted(final_set - rs)]
     lines += [f"CLEAR {f} {b} {p}" for f, b, p in sorted(final_clear - rc)]
     lines += [f"UNSET {f} {b} {p}" for f, b, p in sorted(rs - final_set)]
@@ -42,6 +47,11 @@ def write(a, final_set: set, final_clear: set) -> str:
     if a.dw is not None:
         lines.insert(1, "CFG dw")
     return "\n".join(lines) + "\n"
+
+
+def _zown() -> set:
+    """out/zero_own_bits.json: the all-zero design's own D5-driver bits (asm.finish clears them in every design)."""
+    return {tuple(c) for c in json.load(open(os.path.join(OUT, "zero_own_bits.json")))}
 
 
 def _norm(cells: set) -> set:
@@ -68,6 +78,7 @@ def replay(features: list, dw: bool = False) -> tuple[set, set]:
     if dw:
         a.dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
     a.recording = False
+    extra_clear = set()
     for f in features:
         k, args = f[0], list(f[1:])
         if k == "PIP":
@@ -80,9 +91,11 @@ def replay(features: list, dw: bool = False) -> tuple[set, set]:
             a.control_port(int(args[0]), int(args[1]), int(args[2]), args[3])
         elif k == "OSEL":
             a.output_select(int(args[0]), int(args[1]), int(args[2]), args[3])
+        elif k == "BASELINE_OWN":
+            extra_clear |= _zown()
         else:
             raise SystemExit(f"fasm: unknown feature {k}")
-    return _norm(a.set), _norm(a.clear)
+    return _norm(a.set), _norm(a.clear) | extra_clear
 
 
 def parse(text: str) -> tuple[list, set, set, set, set, bool]:
