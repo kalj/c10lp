@@ -24,3 +24,7 @@ far cells (#60): {'far cells not with the hop (refuted)': 437, 'far cell set in 
 far cells (#60): {'far cells not with the hop (refuted)': 408, "far cell set with the hop and in a control (u's, not the hop's)": 3, 'far cell set in every honoured build, in no control: the code lacks it': 1}
   control: ('code cell not set', 'far cell set in every honoured build, in')
 05:09:00 start p78_hole_01 (433 probes, timeout 19412s)
+08:30:27 end p78_hole_01: rc=0 elapsed=12087s peak_rss=29.0GB
+433 sampled of 433 one-machine keys: {'confirmed': 375, 'not measured': 55, 'too few honoured builds': 1, 'code cell not set': 2}
+far cells (#60): {'far cells not with the hop (refuted)': 374, "far cell set with the hop and in a control (u's, not the hop's)": 2, 'far cell set in every honoured build, in no control: the code lacks it': 1}
+  control: ('code cell not set', 'far cell set in every honoured build, in')
