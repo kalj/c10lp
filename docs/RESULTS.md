@@ -401,3 +401,23 @@ python3 flow/v2bit.py write edited.v mydesign -o x.rbf          # no Quartus, if
 python3 flow/v2bit.py board edited.v mydesign x.rbf             # load to SRAM and check against a simulation
 ```
 
+
+## Routing multiplexers: layout facts (goal D, 2026-12-20 to 12-25)
+
+As of 2026-12-25; the evidence is in RESEARCH_LOG and the issues named. Terms as in the README's glossary.
+
+- **Multiplexer sizes.** Every R4 wire shows at most 12 distinct sources and every C4 wire at most 18, everywhere on
+  the die (#71): real 12- and 18-input multiplexers. Local lines show up to 18.
+- **Feature bits.** In a line multiplexer and in an R4 / C4 driver multiplexer, a PIP's feature bits are mostly two:
+  a group bit shared with sibling inputs and a member bit, inside a block of about 4 frames x 2 rows (#71, #78). A
+  one-bit code inside a sibling's two-bit code is the normal group-only selection, not a missing bit.
+- **C4 driver multiplexers away from their anchor.** For 7,499 C4 inputs (for example into `C4_X13_Y2_I1`, next to an
+  M9K column) the whole code sits about 277-284 frames from the target LAB's anchor: the multiplexer lies in the column
+  beyond (#78, r3-266). Checks anchored at the target must widen their window to the code's own bits.
+- **Bits along the wire.** #60's first false certificate had a missing bit 231 rows along the C4 wire from its anchor
+  (frames as usual). Together with the previous point: a driver multiplexer's bits need not sit next to the anchor,
+  across a column or along the wire, so a far-span reading is part of any check of a new feature (#78).
+- **Edge-near columns.** Line and driver multiplexers targeting X4-5 and X36-38 are flagged by the corpus check more
+  often than anywhere else (#74); the cause is open.
+- **Merged base-model codes.** 729 PIPs of the base switch model have codes made of two separated bit groups (two
+  placements merged), clustering at X mod 8 in {5, 6}; none is certified (#74).

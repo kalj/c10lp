@@ -25,6 +25,7 @@ The error rate's 95% upper bound (Clopper-Pearson) over the measured keys is pri
   (--farspan N --hops FILE: #60's far-end measurement: every routing-zone cell of the LABs along each switch's long
    wire, up to N LABs either way, read in every build and control, minus what the build's own routes explain)
   (--at FILE: a JSON list of switches "u->v": each key measured at that switch's position, one per key; #52)
+  (--pack K: up to K probes / controls share one build in place of random context nets; shuffled partners)
   (--from-partial FILE: the verdicts from a stopped run's FILE (its --out + ".partial"), with the run's own arguments)
 Builds go to C10LP_FUZZ (default out/tiersample_builds/): bitstreams, never pushed.
 """
@@ -67,6 +68,7 @@ def main() -> int:
     a = sys.argv[1:]
     opt = lambda k, d: int(a[a.index(k) + 1]) if k in a else d
     nkeys, nb, nets, seed, workers = opt("--keys", 300), opt("--builds", 4), opt("--nets", 20), opt("--seed", 5150), opt("--workers", 8)
+    pack, tasks = opt("--pack", 1), []
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
     import switchmodel as S_e
     for nm_ in S_e.entries():
@@ -209,6 +211,9 @@ def main() -> int:
         u, v, x, y = pos
         for b in range(nb):
             s = seed * 10000 + ki * 10 + b
+            if pack > 1:
+                tasks.append((ks, u, v, None))
+                continue
             r2 = random.Random(s)
             ctx = P.plan(nets, r2)
             used = {n for _u, _v, p, _s, _d, _q in ctx for n in p}
@@ -221,6 +226,9 @@ def main() -> int:
         rnd.shuffle(alts)
         for ci, v2 in enumerate(alts[:2]):
             s = seed * 10000 + ki * 10 + 5 + ci
+            if pack > 1:
+                tasks.append((ks, u, v2, v2))
+                continue
             r2 = random.Random(s)
             ctx = P.plan(nets, r2)
             used = {n for _u, _v, p, _s, _d, _q in ctx for n in p}
@@ -228,6 +236,35 @@ def main() -> int:
             r = P.net(u, v2, used, used_le, r2)
             if r:
                 jobs.append((ks, [(u, v2) + tuple(r)] + ctx, s, v2))
+    if pack > 1:
+        # --pack K (2026-12-25, benny offline): up to K probe / control tasks share one build, each from another key and
+        # source wire, in place of K of the random context nets; partners are shuffled so no two keys always share
+        # builds (a cell of one would otherwise look like the other's)
+        rnd.shuffle(tasks)
+        pending, bi = tasks, 0
+        while pending:
+            group, rest, kin, srcs = [], [], set(), set()
+            for t in pending:
+                if len(group) < pack and t[0] not in kin and t[1] not in srcs:
+                    group.append(t); kin.add(t[0]); srcs.add(t[1])
+                else:
+                    rest.append(t)
+            s = seed * 10000 + 9000000 + bi
+            r2 = random.Random(s)
+            ctx = P.plan(max(0, nets - len(group)), r2)
+            used = {n for _u, _v, p, _s, _d, _q in ctx for n in p}
+            used_le = {z for _u, _v, _p, sl, dl, _q in ctx for z in (sl, dl)}
+            nets_, entries = [], []
+            for ks_, u_, vv, v2_ in group:
+                r = P.net(u_, vv, used, used_le, r2)
+                if r:
+                    nets_.append((u_, vv) + tuple(r)); entries.append((ks_, v2_))
+                    used |= set(r[0]); used_le |= {r[1], r[2]}
+                else:
+                    jobs.append((ks_, None, s, v2_))
+            if entries:
+                jobs.append((entries, nets_ + ctx, s, None))
+            pending, bi = rest, bi + 1
     res = {ks: {"position": keyinfo[ks]["position"], "code": mcode[ks] if ks in mcode else acc[ks]["code"], "builds": 0,
                 "honoured": 0, "no path": 0, "observations": [], "controls": [],
                 **({"far cells": far[ks], "far set (builds)": [], "far set (controls)": []} if ks in far else {})}
@@ -236,13 +273,16 @@ def main() -> int:
     _FARIX = {}                                          # per switch: far cells' (list, byte offsets, bits)
 
     def one(job):
+        # a job serves one entry (ks, v2), or with --pack several (a list of (ks, v2)): one build, read per entry
         ks, plan, s, v2 = job
-        e = res[ks]
+        entries = ks if isinstance(ks, list) else [(ks, v2)]
         if plan is None:
-            e["no path"] += 1
+            for k_, _v in entries:
+                res[k_]["no path"] += 1
             return
         r = rcffuzz.build(plan, s)
-        e["builds"] += 1
+        for k_, _v in entries:
+            res[k_]["builds"] += 1
         if "error" in r:
             return
         spec = "-".join(f"{p_[3][0]}_{p_[3][1]}_{p_[3][2]}_{p_[4][0]}_{p_[4][1]}_{p_[4][2]}" for p_ in plan)
@@ -250,8 +290,13 @@ def main() -> int:
         rp = os.path.join(os.environ["C10LP_FUZZ"], nm + ".route.json")
         if not os.path.exists(rp):
             return
-        u, v, x, y = e["position"]
         rj = json.load(open(rp))
+        for k_, v_ in entries:
+            take(k_, v_, rj, rp, plan)
+
+    def take(ks, v2, rj, rp, plan):
+        e = res[ks]
+        u, v, x, y = e["position"]
         if not rj.get("forced", {}).get(f"{u}->{v2 or v}"):
             return
         if v2 and any(isinstance(n_, list) and n_ and n_[0] == v for pth in rj.get("paths", {}).values() for n_ in pth):

@@ -3355,5 +3355,59 @@
 ]
 ],
 "evidence": "issue #45 (2026-12-14): r3-119, mapping/outforce.py: 6 fresh builds with the output forced along the library path, all honoured; the model's cell [822, 1049] (frame, row) set in none, the others in all"
+},
+"LE_BUFFER_X6_Y3_N0_I30->C4_X5_Y0_N0_I46": {
+"added": [
+[
+246,
+169,
+7
+]
+],
+"cells": [
+[
+242,
+26,
+7
+],
+[
+245,
+169,
+7
+],
+[
+246,
+169,
+7
+]
+],
+"evidence": "#58 (from #45, mapping/outattr.py, 2026-12-16): cell set in 375 / 375 Quartus corpus uses, 6 / 6 forced builds (r3-122), clear in ~280 without; 0 / 2,366 with the next hop C4_X5_Y0_I46 -> LOCAL_X6_Y0 alone; not LE configuration"
+},
+"LE_BUFFER_X7_Y2_N0_I30->C4_X6_Y0_N0_I40": {
+"added": [
+[
+281,
+103,
+7
+]
+],
+"cells": [
+[
+275,
+11,
+7
+],
+[
+280,
+102,
+7
+],
+[
+281,
+103,
+7
+]
+],
+"evidence": "#58 (from #45, mapping/outattr.py, 2026-12-16): cell set in 329 / 329 uses, 6 / 6 forced builds, 0 / 1,678 with the next hop alone; not LE configuration"
 }
 }
