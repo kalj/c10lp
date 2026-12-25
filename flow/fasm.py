@@ -19,6 +19,10 @@ One line per feature, named by Quartus's own wire names (so the existence data a
   SET <frame> <byte> <plane>           a bit set that no feature above names (yet): the residual, kept exact
   CLEAR <frame> <byte> <plane>         a bit cleared against the baseline that no feature names
   UNSET / UNCLEAR <frame> <byte> <plane>   a bit a replayed feature sets / clears that the final file doesn't
+What the one-path check shows (Kepler on #73, 2026-12-25, item 3): write() puts every bit no feature gives into the
+residual lines and fasm2bits() adds them back, so "byte-identical through the FASM path" holds by construction for a
+deterministic parse and replay: it guards against a broken writer or replay.  That the features explain the bitstream is
+shown by the residual count (raw lines) and by `certify` refusing every raw line, not by the byte identity.
 Kepler's conditions (#73): (1) one path: flow/asm.py's finish() writes every bitstream through fasm2bits(); (2) the
 round trip is tested against our builds now and against Quartus's builds (decoder side) next; (3) a FASM file is a list
 of claims: it carries no certificate, and the board gate still needs certify and the Quartus cross-check.
@@ -425,14 +429,47 @@ def certify_fasm(text: str) -> dict:
     import re as _re
     import certify as C
     import switchmodel as S
-    feats, s_, c_, us, _uc, _dw, per = parse(text)
+    feats, s_, c_, us, uc, dw, per = parse(text)
     m = S.Model()
     st = C.Strict(m)
     lib = json.load(open(os.path.join(OUT, "iopaths.json")))
     libhops = {(a, b) for k in ("input", "output") for p in lib[k].values() for a, b in zip(p, p[1:])}
     counts, refused = collections.Counter(), []
+    # Kepler on #73 (2026-12-25, item 2): conflicts between features are refused.  At most one PIP per target wire (two
+    # codes OR-ed into one mux are a selection no certificate describes), at most one of each LE feature per LE: keyed
+    # by (kind, x, y, n), plus the port for LUTIN / CTRL and the buffer parity for OSEL2 (an LE may drive both second-path
+    # buffers: cnt_en X5 Y11 N28); identical lines are one feature
+    feats = list(dict.fromkeys(feats))
+    slot, seen = {}, collections.defaultdict(list)
     for f in feats:
         k = f[0]
+        if k == "PIP":
+            seen[("PIP", f[2])].append(f)
+        elif k in ("LUT", "OSEL", "FFPAIR", "LEUSED", "LEFEEDBACK"):
+            seen[(k,) + f[1:4]].append(f)
+        elif k == "LUTIN":
+            seen[(k,) + f[2:6]].append(f)
+        elif k in ("CTRL", "OSEL2"):
+            seen[(k,) + f[1:5]].append(f)
+        elif k in ("CLKDIRECT", "CLKSPINE", "CLKROW", "OUTPATH", "CLOCKTREE_E2", "BASELINE_OWN"):
+            seen[(k,) + (f[1:3] if k != "OUTPATH" else ())].append(f)
+    for key, fs in seen.items():
+        if len(fs) > 1:
+            for f in fs:
+                refused.append((" ".join(f), f"not: conflicts with {len(fs) - 1} other feature(s) on {' '.join(key)}"))
+    for f in feats:
+        k = f[0]
+        if k != "PIP" and k not in ("CLKSPINE", "CLKROW"):
+            # an LE / register feature must be at a position the model covers: replay raises outside it (no such LE or
+            # LAB, the hole) and writes no bits where a table has no entry (Kepler item 2, second part)
+            try:
+                b_s, b_c = replay([f], dw=dw)
+            except (ValueError, KeyError, IndexError, TypeError, SystemExit) as ex:
+                refused.append((" ".join(f), f"not: outside the model ({type(ex).__name__}: {str(ex)[:60]})"))
+                continue
+            if not (b_s or b_c):
+                refused.append((" ".join(f), "not: the model writes no bits for it here"))
+                continue
         if k == "PIP":
             u, v = f[1], f[2]
             io = _re.search(r"_X(\d+)_Y(\d+)_", v)
@@ -452,7 +489,8 @@ def certify_fasm(text: str) -> dict:
             counts["bundle"] += 1                        # the fixed bundles asm.finish writes (certify.strict: not graded)
         else:
             refused.append((" ".join(f), "not: unknown feature"))
-    for name, cells in (("SET", s_), ("CLEAR", c_), ("UNSET", us)):
+    # every raw bit line refuses, UNCLEAR too (Kepler on #73, 2026-12-25, item 1: it was parsed and applied, not checked)
+    for name, cells in (("SET", s_), ("CLEAR", c_), ("UNSET", us), ("UNCLEAR", uc)):
         for c in sorted(cells):
             refused.append((f"{name} {c[0]} {c[1]} {c[2]}", "not: a bit no feature explains"))
     if sorted(per) != sorted(_e2()):
