@@ -242,6 +242,30 @@ def bits2fasm(rbf: bytes, dec=None, model_pass: bool = False) -> tuple[str, dict
     cl = dec.cleared(rbf)
     d = dec.decode(rbf)
     feats = [("PIP", u, v) for (u, v) in sorted(d["switches"], key=str) if isinstance(v, str)]
+    # the most-bits rule over every code we know, not only the certified ones: a decoded PIP whose code lies inside a
+    # larger fully-set code for the same destination is that one (Quartus's routes, 6 fuzz builds: 206 of the 280
+    # decoded PIPs not in the route were such; 2026-12-25)
+    own = _own()
+    byv = collections.defaultdict(list)
+    for f in feats:
+        byv[f[2]].append(f)
+    swapped = []
+    for i, f in enumerate(feats):
+        u, v = f[1], f[2]
+        dc = dec.sw.get((u, v))
+        if not dc:
+            continue
+        sup = [(k, c) for c_ in dc for k in own["by"].get(c_, ()) if k[1] == v and k != (u, v)
+               for c in [own["sw"][k]] if dc < c and c <= s]
+        if sup:
+            best = [kc for kc in sup if not any(kc[1] < o[1] for o in sup)]
+            # named only if the current model writes exactly that code (the cache is every PIP priced on 12-22; some
+            # are no longer priced); otherwise the smaller claim is dropped and its bits stay raw
+            nf = ("PIP",) + best[0][0]
+            ok = len({kc[1] for kc in best}) == 1 and replay([nf])[0] == best[0][1]
+            feats[i] = nf if ok else None
+            swapped.append(f)
+    feats = [f for f in feats if f is not None]
     for (x, y), _f0, _l0 in B.labs():
         for n in range(0, 32, 2):
             cells = lutpos.predict(x, y, n, (0, 1, 2, 3))
