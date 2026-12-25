@@ -299,6 +299,14 @@ def bits2fasm(rbf: bytes, dec=None) -> tuple[str, dict]:
             if holds(("CLKROW", xr, yv)):
                 feats.append(("CLKROW", xr, yv))
     dw = any(f[0] == "LUTIN" for f in feats)
+    # LE output selects: the second path (+8, byte = LE parity XOR buffer parity: one feature per set byte) and the
+    # direct line (+9 at byte LE parity), for LEs in use
+    for f in [f for f in feats if f[0] == "LEUSED"]:
+        x, y, n = f[1:]
+        for cand in [("OSEL2", x, y, n, 0), ("OSEL2", x, y, n, 1), ("OSEL", x, y, n, "direct_line")]:
+            fs, _fc = replay([cand])
+            if fs and fs <= s:
+                feats.append(cand)
     # the bundles: the output path (OUT_LE's, or a D5 block-input line: its select set, the mux's other cells clear) and the
     # clock tree (its set cells set and cleared cells clear where no decoded feature decides them)
     outs = [("OUTPATH", "OUT_LE")] + [("OUTPATH", "D5", ln) for ln in json.load(open(os.path.join(OUT, "d5mux.json")))["select"]]
