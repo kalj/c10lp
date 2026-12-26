@@ -7,7 +7,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
-import fasm  # noqa: E402
+import c10lp_fasm as fasm  # noqa: E402
 
 feats = ["LUT 10 10 0 34952 0 1 2 3", "LEUSED 10 10 0", "LUT 12 6 4 61166 0 1 2 3", "LEUSED 12 6 4", "BASELINE_OWN"]
 per = [f"PERIPH {k} {p} {b} {v}" for k, p, b, v in fasm._e2()]

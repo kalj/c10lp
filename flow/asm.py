@@ -458,12 +458,14 @@ def finish(a, name: str, les: dict, outpath_cells: set, placement: dict, sp_meas
     direct = periph.apply(data, [tuple(c) for c in json.load(open(os.path.join(HERE, "data", "io_tile.json")))["clock_input_E2"]["changes"]])
     # #73, Kepler's condition 1 (one path): the bitstream is written through the feature list; the direct result is
     # kept only as a check that the two agree byte for byte
-    import fasm
+    import c10lp_fasm as fasm
     if getattr(a, "outpath_feature", None):
         a.features.append(a.outpath_feature)
     if fasm.is_clocktree(placement):
         a.features.append(("CLOCKTREE_E2",))
-    a.fasm_text = fasm.write(a, set(setb), set(final_clear))
+    # v2, real FASM syntax, is the written format since 2026-12-26 (Karl); the bits still go through fasm2bits (one path)
+    import fasmv2
+    a.fasm_text = fasmv2.to_v2(fasm.write(a, set(setb), set(final_clear)))
     via = fasm.fasm2bits(a.fasm_text)
     if via != direct:
         raise SystemExit("assembler: the FASM path differs from the direct assembly (#73); refusing to write")

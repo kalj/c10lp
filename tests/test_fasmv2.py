@@ -9,7 +9,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
-import fasm  # noqa: E402
+import c10lp_fasm as fasm  # noqa: E402
 import fasmv2  # noqa: E402
 
 ok = True

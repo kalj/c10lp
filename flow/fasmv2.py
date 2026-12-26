@@ -71,7 +71,7 @@ def feature_lines(f: tuple) -> list[str]:
 
 
 def to_v2(v1: str) -> str:
-    import fasm
+    import c10lp_fasm as fasm
     feats, s, c, us, uc, dw, per = fasm.parse(v1)
     out = [HEADER] + (["CFG.DW"] if dw else [])
     for f in feats:
@@ -92,7 +92,7 @@ def _value(v: str) -> int:
 def to_v1(v2: str) -> str:
     """A v2 text -> the equivalent v1 text (so fasm2bits / certify_fasm apply unchanged: one path).  Raises on any
     feature it can't name back (an unknown prefix, a malformed name)."""
-    import fasm
+    import c10lp_fasm as fasm
     out, luts = [fasm.HEADER], {}
     for ln in v2.splitlines():
         ln = re.sub(r"\{.*\}", "", ln.split("#", 1)[0]).strip()      # annotations / comments: never bits

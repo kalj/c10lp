@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#73: a FASM-style feature list between the assembler's decisions and the bitstream (Project X-Ray / Trellis style).
+"""#73 (renamed from flow/fasm.py on 2026-12-26: that name is the standard fasm library's): a FASM-style feature list between the assembler's decisions and the bitstream (Project X-Ray / Trellis style).
 
 One line per feature, named by Quartus's own wire names (so the existence data and the validation records join on them):
   PIP <u> <v>                          a routing PIP: its feature bits from the switch model (switchmodel / hopfix)
@@ -27,11 +27,11 @@ Kepler's conditions (#73): (1) one path: flow/asm.py's finish() writes every bit
 round trip is tested against our builds now and against Quartus's builds (decoder side) next; (3) a FASM file is a list
 of claims: it carries no certificate, and the board gate still needs certify and the Quartus cross-check.
 
-  fasm.py FASM [--rbf OUT.rbf]         replay a .fasm file to a bitstream
-  fasm.py decode RBF [-o OUT.fasm] [--model]   a bitstream to a feature list (bits2fasm; --model: also PIPs outside
+  c10lp_fasm.py FASM [--rbf OUT.rbf]       (v1 or v2)         replay a .fasm file to a bitstream
+  c10lp_fasm.py decode RBF [-o OUT.fasm] [--model] [--v1]   a bitstream to a feature list (bits2fasm; --model: also PIPs outside
                                        the strict table, from every PIP the model prices: less precise, see bits2fasm)
-  fasm.py certify FASM                 every feature through certify (Kepler's condition 3); raw bit lines refuse
-  fasm.py roundtrip GLOB...            bits2fasm then fasm2bits, byte for byte
+  c10lp_fasm.py certify FASM                 every feature through certify (Kepler's condition 3); raw bit lines refuse
+  c10lp_fasm.py roundtrip GLOB...            bits2fasm then fasm2bits, byte for byte
 """
 from __future__ import annotations
 
@@ -201,12 +201,21 @@ def parse(text: str) -> tuple[list, set, set, set, set, bool, list]:
     return feats, s, c, us, uc, dw, per
 
 
+def as_v1(text: str) -> str:
+    """A feature list in either format as v1 (v2, real FASM syntax, is the default written format since 2026-12-26:
+    flow/fasmv2.py); a v2 text that can't be read raises ValueError."""
+    if text.lstrip().startswith("# c10lp fasm v2"):
+        import fasmv2
+        return fasmv2.to_v1(text)
+    return text
+
+
 def fasm2bits(text: str) -> bytes:
     """A .fasm text to the bitstream: the replayed features plus the residual, onto the baseline, then the periphery
     entry, as asm.finish() writes it."""
     import periph
     import reroute
-    feats, s, c, us, uc, dw, per = parse(text)
+    feats, s, c, us, uc, dw, per = parse(as_v1(text))
     rs, rc = replay(feats, dw)
     final_set = (rs - us) | s
     final_clear = (rc - uc) | c
@@ -433,7 +442,7 @@ def certify_fasm(text: str) -> dict:
     import certify as C
     import switchmodel as S
     try:
-        feats, s_, c_, us, uc, dw, per = parse(text)
+        feats, s_, c_, us, uc, dw, per = parse(as_v1(text))
     except ValueError as ex:                             # Kepler on #73 (2026-12-25): an unknown CFG value is refused
         return {"certified": False, "counts": {}, "refused": [("CFG", f"not: {ex}")], "config": None}
     m = S.Model()
@@ -526,6 +535,9 @@ def main() -> int:
         return 0 if r["certified"] else 1
     if a and a[0] == "decode":
         text, counts = bits2fasm(open(a[1], "rb").read(), model_pass="--model" in a)
+        if "--v1" not in a:                              # v2 (real FASM syntax) is the default written format
+            import fasmv2
+            text = fasmv2.to_v2(text)
         dst = a[a.index("-o") + 1] if "-o" in a else a[1].rsplit(".", 1)[0] + ".fasm"
         open(dst, "w").write(text)
         print(f"{a[1]} -> {dst}  {counts}")
