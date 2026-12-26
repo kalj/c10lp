@@ -1,0 +1,4 @@
+held-out builds 123; solved keys 898, tested on held-out builds 698 (1900 uses); failing keys 0 {}; known errors {'not covered: key not solved': 70, 'not covered: switch kind outside the solver': 1, 'not covered: no LAB at the target (the hole, an edge)': 10, "solver reproduces Quartus's correction": 3, "blind: reproduces Quartus's correction": 3}; accepted 238 -> out/classsolve_accepted_s56.json
+per use (evaluation half): 0 failing of 813 uses of accepted keys (0.000%); chance a design with N solved hops has one: N=10: 0.0%, N=50: 0.0%, N=200: 0.0%
+contradicted keys (another routed input left exactly their code): 2; inconclusive 'missing' uses next to an R24 / C16 hop: 0 (0 keys)
+residual (evaluation half): 0 of 200 accepted keys met there failed (0.00%) {}; by uses there {('1', False): 52, ('2', False): 42, ('3-5', False): 67, ('6+', False): 39}
