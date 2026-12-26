@@ -830,11 +830,11 @@ class Model:
 
 def entries() -> list:
     """The model entries in force (goal D only): #71's line-mux inputs (C10LP_ENTRY71, on by default since 2026-12-23)
-    and #78's driver-mux inputs (C10LP_ENTRY78, off by default); each is out/<name>_codes.json + _keys.json."""
+    and #78's driver-mux inputs (C10LP_ENTRY78, on by default since 2026-12-26); each is out/<name>_codes.json + _keys.json."""
     if os.environ.get("C10LP_GOALD") != "1":
         return []
-    return [nm for nm, env, d in (("entry71", "C10LP_ENTRY71", "1"), ("entry78", "C10LP_ENTRY78", "0"))
-            if os.environ.get(env, d) == "1"]
+    return [nm for nm, env, d in (("entry71", "C10LP_ENTRY71", "1"), ("entry78", "C10LP_ENTRY78", "1"))
+            if (os.environ.get(env) or d) == "1"]           # (empty = the default, as tablefp.settings reads it)
 
 
 def check(jobs_file: str):

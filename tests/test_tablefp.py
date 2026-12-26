@@ -21,6 +21,7 @@ COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_po
            "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json", "superseded_goald.json",
            "longcodes_goald.json", "longcodes_goald_keys.json",   # in the fingerprint when C10LP_GOALD=1 (these two: and C10LP_GOALD_LONG=1)
            "entry71_codes.json", "entry71_keys.json",             # #71: in the fingerprint when C10LP_ENTRY71=1 (default in goal D since 2026-12-23)
+           "entry78_codes.json", "entry78_keys.json",             # #78: likewise (C10LP_ENTRY78, default in goal D since 2026-12-26)
            "entry71_candidates.json"}   # #69 Part B: read only by sdecode's ownership mode (C10LP_OWN=1), a cache never used for strict
 
 
