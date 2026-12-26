@@ -43,11 +43,16 @@ def main() -> int:
                     "certified": c.returncode == 0, "tables": tb[1] if tb else None, "seconds": round(time.time() - t0)}
         print(f"{top:10s} {'PASS' if r.returncode == 0 else 'FAIL'}  cells off {res[top]['differing']}  "
               f"{'certified' if c.returncode == 0 else 'not certified'}", flush=True)
-    for top in record:
-        subprocess.run([sys.executable, "flow/certify.py", "--record", top], cwd=HERE, capture_output=True)
+    bad = [t for t, e in res.items() if not e["pass"]]
+    # Kepler on #74 (2026-12-26): the ledger (verified_hops.json, design_keys.json) is written only when every design
+    # passed, so a failed run can't leave a half-updated ledger behind
+    if bad:
+        print(f"ledger not written: {len(bad)} design(s) failed ({', '.join(bad)})")
+    else:
+        for top in record:
+            subprocess.run([sys.executable, "flow/certify.py", "--record", top], cwd=HERE, capture_output=True)
     p = os.path.join(HERE, "out", "regress.json")
     json.dump(res, open(p, "w"), indent=1)
-    bad = [t for t, e in res.items() if not e["pass"]]
     print(f"{len(res) - len(bad)}/{len(res)} pass" + (f"; FAILED: {bad}" if bad else ""))
     return 1 if bad else 0
 
