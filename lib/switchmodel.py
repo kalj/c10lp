@@ -830,11 +830,18 @@ class Model:
 
 def entries() -> list:
     """The model entries in force (goal D only): #71's line-mux inputs (C10LP_ENTRY71, on by default since 2026-12-23)
-    and #78's driver-mux inputs (C10LP_ENTRY78, on by default since 2026-12-26); each is out/<name>_codes.json + _keys.json."""
+    #78's driver-mux inputs (C10LP_ENTRY78, on by default since 2026-12-26) and #56's (C10LP_ENTRY56, off by default);
+    each is out/<name>_codes.json + _keys.json."""
     if os.environ.get("C10LP_GOALD") != "1":
         return []
-    return [nm for nm, env, d in (("entry71", "C10LP_ENTRY71", "1"), ("entry78", "C10LP_ENTRY78", "1"))
-            if (os.environ.get(env) or d) == "1"]           # (empty = the default, as tablefp.settings reads it)
+    on = [nm for nm, env, d in (("entry71", "C10LP_ENTRY71", "1"), ("entry78", "C10LP_ENTRY78", "1"),
+                                ("entry56", "C10LP_ENTRY56", "0"))
+          if (os.environ.get(env) or d) == "1"]             # (empty = the default, as tablefp.settings reads it)
+    # an entry switched on must have its files (2026-12-27): read as empty, a flag-on run silently tested nothing
+    missing = [f"out/{nm}_{w}.json" for nm in on for w in ("codes", "keys") if not os.path.exists(os.path.join(OUT, f"{nm}_{w}.json"))]
+    if missing:
+        raise SystemExit(f"entry switched on but its files are missing: {', '.join(missing)}")
+    return on
 
 
 def check(jobs_file: str):

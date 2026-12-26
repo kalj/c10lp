@@ -51,6 +51,9 @@ def settings(env=None) -> dict:
         # #78 (goal D only): on by default since 2026-12-26 (Karl), =0 turns it off; listed in goal D only, so goal C's
         # settings (and fingerprint) are unchanged
         s["C10LP_ENTRY78"] = env.get("C10LP_ENTRY78", "1") or "1"
+        # #56 entry (goal D only): off by default; listed only when on, so no existing fingerprint changes (as #78 was)
+        if env.get("C10LP_ENTRY56") == "1":
+            s["C10LP_ENTRY56"] = "1"
     return s
 
 
@@ -77,6 +80,8 @@ def fingerprint(env=None) -> str:
             names += ["entry71_codes.json", "entry71_keys.json"]
         if settings(env).get("C10LP_ENTRY78") == "1":              # #78 entry: on by default in goal D since 2026-12-26 (Karl); =0 turns it off
             names += ["entry78_codes.json", "entry78_keys.json"]
+        if settings(env).get("C10LP_ENTRY56") == "1":              # #56 entry: off by default (needs Karl's OK to change)
+            names += ["entry56_codes.json", "entry56_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
     for f in names:
