@@ -28,12 +28,16 @@ import rbfgeom  # noqa: E402
 SIZE = 510_856
 
 
-def xcheck_ref(ours: bytes) -> bytes:
+def xcheck_ref(ours: bytes, top: str | None = None) -> bytes:
     """#70: the header reference for a file of the flow's own: Quartus's build of the same placement and routing, saved
     by flow/ycheck.py (out/quartus_yblink_forced.rbf, the last cross-check run).  It must be byte-identical to the file
     to load (ycheck.whole_file), which also proves it is this file's cross-check; else SystemExit (don't load)."""
     import ycheck
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "out", "quartus_yblink_forced.rbf")
+    # top: this design's own copy (flow/ycheck.py writes both; parallel builds overwrote the shared one, 2026-12-26);
+    # the identity check below is the same either way
+    if top and os.path.exists(os.path.join(os.path.dirname(p), f"quartus_{top}_forced.rbf")):
+        p = os.path.join(os.path.dirname(p), f"quartus_{top}_forced.rbf")
     if not os.path.exists(p):
         raise SystemExit("STOP: no cross-check build (out/quartus_yblink_forced.rbf): run the design's cross-check first (#70)")
     q = open(p, "rb").read()

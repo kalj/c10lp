@@ -259,7 +259,7 @@ def main() -> int:
     ours = open(rbf, "rb").read()
     # #70: the header sum is validated against this design's own cross-check build (step 4 above, same run)
     try:
-        href = gate.xcheck_ref(ours)
+        href = gate.xcheck_ref(ours, top)
         errs = gate.check(ref, ours, [], extra_cells=sorted(E.core_diff(ref, ours)), header_ref=href)
     except SystemExit as e_:
         errs = [str(e_)]

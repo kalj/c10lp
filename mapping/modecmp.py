@@ -54,7 +54,11 @@ def build(top: str, v: str, strict: bool) -> dict:
     if not ok:
         why = next((ln for ln in reversed(txt.splitlines())
                     if ln.startswith(("FAILED", "STRICT: REFUSED", "STRICT:", "->", "gate:"))), txt.strip()[-200:])
-    return {"ok": ok, "seconds": round(time.time() - t0), "why": (why or "")[:300]}
+    # the step lines, so a failure says which check failed (the verdict line alone doesn't)
+    steps = [ln[:200] for ln in txt.splitlines() if ln.startswith((
+        "FAILED", "STRICT:", "decode:", "decompile:", "timing:", "core bits differing", "branches honoured", "gate:",
+        "WARNING:", "Quartus", "ycheck"))]
+    return {"ok": ok, "seconds": round(time.time() - t0), "why": (why or "")[:300], "steps": steps[-12:]}
 
 
 def one(seed: int) -> tuple:

@@ -232,6 +232,9 @@ def main() -> int:
         alt = [h for h in have if h[0] == w[0] and h[2] == w[2]]
         print(f"  not honoured: {w[0]} -> {w[2]}: ours {' '.join(w[1])}; Quartus {' '.join(alt[0][1]) if alt else '(none)'}")
     open(os.path.join(OUT, "quartus_yblink_forced.rbf"), "wb").write(q)
+    # per design too (2026-12-26, #85's baseline): parallel builds overwrote the shared file between one design's
+    # cross-check and its gate, a false STOP; design.py's gate reads this one (lib/gate.py xcheck_ref(top=...))
+    open(os.path.join(OUT, f"quartus_{top}_forced.rbf"), "wb").write(q)
     mine = open(os.path.join(OUT, f"ypnr_{top}.rbf"), "rb").read()
     d = sorted(E.core_diff(mine, q))
     on = lambda b, c: b[32 + c[0] * 255 + c[1]] >> c[2] & 1  # noqa: E731
