@@ -1,3 +1,16 @@
+# D5 (goal-D fresh-clone test), 2026-12-26 20:26, commit f763f57 (rerun at the closing state, Kepler on #80): GOALD=1 flow/clonetest.sh
+work directory: /home/kalle/.claude/jobs/0dca02a8/tmp/d5clone
+nextpnr built: e250d0d4f8239d44
+strict chip database: 555577afc4a4c3ab
+decoder cache: 581297 strict switches (580793 LAB pips, 504 more from pin p
+pins: certified, byte-identical
+lock: certified, byte-identical
+cnt_en: certified, byte-identical
+cnt_clr: certified, byte-identical
+cnt_sclr: certified, byte-identical
+clone test: 5 / 5 certified and byte-identical (goal D, D5)
+
+# earlier run at 3ac75a5:
 # D5 (goal-D fresh-clone test), 2026-12-26 18:26, commit 3ac75a5: GOALD=1 flow/clonetest.sh
 work directory: /home/kalle/.claude/jobs/0dca02a8/tmp/d5clone
 nextpnr built: e250d0d4f8239d44
