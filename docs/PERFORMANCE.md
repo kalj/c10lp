@@ -18,3 +18,18 @@ change takes longer than the warm figures below.
 
 **Rules of thumb:** at most one analysis above 5 GB at a time on the coordinator; `sdecode build` with JOBS=4 is as
 fast as with 8 on a warm cache and uses 40% less memory.
+
+## Run log (one line per long run)
+
+A standing record, reviewed in each retro ("tools and workflow: anything slow or wasteful this period?"; refinement 2026-12-26). One line per run longer than ~15 minutes or above ~5 GB: what, size, time, peak memory. Anything that keeps coming up becomes a targeted issue (#61's closing comment).
+
+| date | run | size | time | peak memory | notes |
+|---|---|---|---|---|---|
+| 2026-12-25 | `tiersample --pack 5` (probe chunk) | 501 probes | 55 min (was ~4.5 h unpacked) | | packing: ~5x fewer builds |
+| 2026-12-25 | probe builds after the JVM limit (`_JAVA_OPTIONS`) | 2 runners x 8 workers | 28 builds/min (was 12) | | quartus_map CPU 29.4 -> 7.7 s |
+| 2026-12-26 | `rcffuzz run` aimed builds (#56) | 2 x 650 builds | ~50 min | ~8 GB | 98% of forced nets honoured |
+| 2026-12-26 | `classsolve index` (#56, aimed builds only) | 2,695 builds | ~2 min | | |
+| 2026-12-26 | `classsolve solve --keys` + `holdout.py` (#56) | 1,000 keys | ~10 min | | |
+| 2026-12-26 | `tiersample` unpacked, no-path retry | 419 probes | ~1 h planning, single core | 3.5 GB | candidate for a targeted issue if it recurs |
+| 2026-12-26 | `tiersample --pack 4 --workers 2` (A/B test) | 8 probes | ~6 min | 12 processes, ~14.6 GB | process count above --workers: candidate |
+| 2026-12-26 | `strictval.py` whole die, `--jobs 6` | 300 designs | 29 min | | |
