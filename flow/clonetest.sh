@@ -41,6 +41,10 @@ make baseline > "$W/baseline.log" 2>&1
 C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py ../nextpnr out/chipdb-strict.bba > "$W/archgen.log" 2>&1
 "$W/nextpnr/build/bba/bbasm" --l out/chipdb-strict.bba "$W/nextpnr/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin"
 echo "strict chip database: $(sha256sum "$W/nextpnr/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin" | cut -c1-16)"
+# the decoder's strict-switch cache (derived, untracked): the independent decode needs it (2026-12-26: a goal-D clone
+# test failed on every example at "decode" because nothing had built it)
+JOBS=$J python3 flow/sdecode.py build > "$W/sdecode.log" 2>&1
+echo "decoder cache: $(tail -1 "$W/sdecode.log" | cut -c1-60)"
 ok=0
 while read -r t h; do
     [ "$t" = "#" ] && continue
