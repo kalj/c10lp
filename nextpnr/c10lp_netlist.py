@@ -376,6 +376,16 @@ def main() -> int:
                         st = {l for l in box if base is None or l in base}
                         if st:
                             regions[i] = [list(l) for l in sorted(st)]
+        # #87 (Kepler on #80): C10LP_PIN_LE=x,y,N (Quartus's N) pins one LE of the design to that LE (a plane-boundary LE, so its
+        # cells are compared with Quartus there): the first cell without a constraint of its own (not the output LE,
+        # not pin-fed); region_row.py reads an [x, y, n] entry as that one LE
+        if os.environ.get("C10LP_PIN_LE"):
+            px_, py_, pn_ = map(int, os.environ["C10LP_PIN_LE"].split(","))
+            free = [i for i in sorted(design) if i not in regions and i not in pinned]
+            if not free:
+                raise SystemExit("C10LP_PIN_LE: no LE without a constraint of its own")
+            regions[free[0]] = [[px_, py_, pn_ // 2]]      # N is Quartus's (0, 2, .. 30); region_row's LE index is N / 2
+            print(f"pinned {free[0]} to LE X{px_}Y{py_} N{pn_} (C10LP_PIN_LE)", flush=True)
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},

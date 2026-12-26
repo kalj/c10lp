@@ -142,6 +142,15 @@ def run_design(top: str, src: str, regions: list) -> dict:
     # batches tried 2 boxes per design (2026-12-26); there, up to K boxes
     regions = pick(regions, used_pins(src), K, big=K if os.environ.get("SV_GRID") else 2,
                    nreg=len(re.findall(r"always @", src)))
+    # #87 (Kepler on #80): SV_PIN_LES=FILE (a JSON list of [x, y, N]): design rd<s> pins one LE to entry s % len
+    # (C10LP_PIN_LE, c10lp_netlist.py) and is tried only in the 8 x 6 box around it, so a plane-boundary LE's cells are
+    # compared with Quartus there; the record says which LE and whether the build used it
+    pin_le = None
+    if os.environ.get("SV_PIN_LES"):
+        les_ = json.load(open(os.environ["SV_PIN_LES"]))
+        pin_le = les_[int(re.sub(r"\D", "", top)) % len(les_)]
+        bx0 = min(max(1, pin_le[0] - 3), 33); by0 = min(max(1, pin_le[1] - 2), 23)
+        regions = [f"{bx0},{by0},{bx0 + 7},{by0 + 5}"]
     import time as _time
     t_start = _time.time()
     rec = {"tried": []}
@@ -160,6 +169,8 @@ def run_design(top: str, src: str, regions: list) -> dict:
             rec["certified"] = False                     # cross-check: there is no certified file; the break skipped
             return rec                                   # the loop's else and crashed the result loop, 2026-12-07)
         env = dict(os.environ, C10LP_REGIONS=r, NPNR_PAR=os.environ.get("NPNR_PAR", "2"))
+        if pin_le:
+            env["C10LP_PIN_LE"] = ",".join(map(str, pin_le))
         if ne:
             env["C10LP_NO_ENA"] = "1"
         if os.environ.get("SV_AREA") == r and os.environ.get("SV_BIG_SEEDS"):
@@ -224,6 +235,12 @@ def run_design(top: str, src: str, regions: list) -> dict:
     import ycheck as _Y
     identical = (m and m[1] == m[2]) and d and _Y.only_rcf_bit(t) and (per and int(per[1]) == 0)
     rec["identical"] = bool(identical)
+    if pin_le:
+        rec["pin_le"] = pin_le
+        fa = os.path.join(batch_dir(), f"ypnr_{top}.fasm")
+        fa = fa if os.path.exists(fa) else os.path.join(OUT, f"ypnr_{top}.fasm")
+        rec["pin_le_used"] = os.path.exists(fa) and any(
+            l.startswith(f"LAB_X{pin_le[0]}_Y{pin_le[1]}.LE{pin_le[2]}.LUT.INIT") for l in open(fa))
     if not (m and d and per):
         # the cross-check didn't run (Quartus rejected its input: rd45093, an invalid net name): unverified, not false
         rec["unverified"] = True
