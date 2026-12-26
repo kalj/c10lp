@@ -136,6 +136,20 @@ class Planner:
                         n_ += 1
             self.g = dict(g5)
             print(f"pin sources: {len(self.pin_of_io)} I/O blocks, {n_} edges into the fabric", flush=True)
+        # C10LP_FUZZ_TARGET_EDGES=1 (#56, 2026-12-26): the C10LP_FUZZ_TARGETS switches themselves become edges (cost 1),
+        # so a target the model doesn't price (the D1 tail's blocking keys: no code yet) can be planned; every target is a
+        # switch Quartus is seen to use, and a forced build honours it or refuses it, as with any other probe
+        if os.environ.get("C10LP_FUZZ_TARGET_EDGES") == "1" and os.environ.get("C10LP_FUZZ_TARGETS"):
+            g5 = collections.defaultdict(list, {u: list(vs) for u, vs in self.g.items()})
+            have5 = {(u, v) for u, vs in g5.items() for v, _c in vs}
+            n5 = 0
+            for h in json.load(open(os.environ["C10LP_FUZZ_TARGETS"])):
+                u, v = h.split("->")
+                if (u, v) not in have5:
+                    g5[u].append((v, 1))
+                    n5 += 1
+            self.g = dict(g5)
+            print(f"target edges: {n5} target switches added to the graph", flush=True)
         self.rg = collections.defaultdict(list)
         for u, vs in self.g.items():
             for v, c in vs:
