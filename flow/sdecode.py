@@ -231,6 +231,7 @@ class Decoder:
         """Rule bundles and LUT cells for these LABs only (all 963 at once took several GB per process: three
         parallel decodes ran the machine out of memory, 2026-12-04)."""
         import lutpos
+        import routegraph as G
         for k, c in rule_bundles(labs).items():          # rule bundles: their own "destination" each, except a LUT
             dst = ("rule",) + (k[:5] if k[0] == "lutin" else          # input (one source per input), a control
                                k[:3] + (k[3].split("|")[1],) if k[0] == "ctlmux" else k)   # slot (one line)
@@ -241,7 +242,10 @@ class Decoder:
         for (x, y) in labs:                              # every LUT's 16 cells (the mask: data, not configuration)
             for n in range(0, 32, 2):
                 try:
-                    self.lutcells |= {tuple(c) for c in lutpos._predict_phys(x, y, n)}
+                    # normalised as asm.finish writes them (a LUT cell at byte 253 of a plane is byte 1 of the plane
+                    # above: LE X19 Y22 N24's mask read as 6 unknown cells, 2026-12-26)
+                    self.lutcells |= {G.cell_of(f, b + lutpos.PLANE_START[p_]) or (f, b, p_)
+                                      for f, b, p_ in lutpos._predict_phys(x, y, n)}
                 except (ValueError, KeyError):
                     pass
 
