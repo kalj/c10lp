@@ -33,3 +33,4 @@ A standing record, reviewed in each retro ("tools and workflow: anything slow or
 | 2026-12-26 | `tiersample` unpacked, no-path retry | 419 probes | ~1 h planning, single core | 3.5 GB | candidate for a targeted issue if it recurs |
 | 2026-12-26 | `tiersample --pack 4 --workers 2` (A/B test) | 8 probes | ~6 min | 12 processes, ~14.6 GB | process count above --workers: candidate |
 | 2026-12-26 | `strictval.py` whole die, `--jobs 6` | 300 designs | 29 min | | |
+| 2026-12-27 | #88 | sdecode start-up: normalised strict table cached (content-hash key) | decode 4.3 -> 2.6 s per strict build | |

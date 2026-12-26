@@ -214,6 +214,37 @@ if os.environ.get("C10LP_GOALD") == "1":
     SOURCES = SOURCES + ("measured_classsolve_accepted.json",)
 
 
+
+def _normalised():
+    """The strict table's codes normalised (_cell) and indexed by cell, from CACHE. #88: normalising all ~580,000 codes
+    took ~4 s on every decode; kept in CACHE + ".norm.pkl", keyed by the content hash of CACHE and of the code that
+    normalises (routegraph, lutpos, this file), so a stale copy is never used (file times aren't trusted, issue #15).
+    Written atomically (parallel builds)."""
+    import hashlib
+    import pickle
+    h = hashlib.sha256()
+    for f in (CACHE, os.path.join(HERE, "lib", "routegraph.py"), os.path.join(HERE, "lib", "lutpos.py"),
+              os.path.abspath(__file__)):
+        h.update(open(f, "rb").read())
+    key = h.hexdigest()
+    pk = CACHE + ".norm.pkl"
+    try:
+        d = pickle.load(open(pk, "rb"))
+        if d.get("key") == key:
+            return d["sw"], collections.defaultdict(list, d["byfirst"])
+    except (OSError, EOFError, pickle.UnpicklingError, KeyError, AttributeError):
+        pass
+    sw = {tuple(k.split("->")): frozenset(_cell(f, b, p) for f, b, p in v) for k, v in json.load(open(CACHE)).items()}
+    byfirst = collections.defaultdict(list)              # a cell -> the switches whose code contains it
+    for k, c in sw.items():
+        for cell in c:
+            byfirst[cell].append(k)
+    byfirst = dict(byfirst)
+    tmp = f"{pk}.{os.getpid()}"
+    pickle.dump({"key": key, "sw": sw, "byfirst": byfirst}, open(tmp, "wb"), protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(tmp, pk)
+    return sw, collections.defaultdict(list, byfirst)
+
 class Decoder:
     def __init__(self):
         import basegen as B
@@ -229,14 +260,9 @@ class Decoder:
         # one plane up: (173, 1, 4) is written as (173, 252, 5); un-normalised, such switches never matched)
         import lutpos
         import routegraph as G
-        norm = lambda cells: frozenset(_cell(f, b, p) for f, b, p in cells)
-        self.sw = {tuple(k.split("->")): norm(v) for k, v in json.load(open(CACHE)).items()}
+        self.sw, self.byfirst = _normalised()
         self.zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
-        self.byfirst = collections.defaultdict(list)     # a cell -> the switches whose code contains it
-        for k, c in self.sw.items():
-            for cell in c:
-                self.byfirst[cell].append(k)
         self.lutcells = set()
 
     def add_labs(self, labs) -> None:
