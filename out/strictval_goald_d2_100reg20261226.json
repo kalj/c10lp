@@ -4729,7 +4729,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 160
+"seconds": 160,
+"registers_source": 119,
+"registers_built": 111
 },
 "rd188013": {
 "tried": [
@@ -4737,7 +4739,9 @@
 "33,1,40,6"
 ],
 "certified": false,
-"seconds": 59
+"seconds": 59,
+"registers_source": 117,
+"registers_built": null
 },
 "rd188023": {
 "tried": [
@@ -8852,7 +8856,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 169
+"seconds": 169,
+"registers_source": 108,
+"registers_built": 101
 },
 "rd188024": {
 "tried": [
@@ -12853,7 +12859,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 127
+"seconds": 127,
+"registers_source": 119,
+"registers_built": 114
 },
 "rd188025": {
 "tried": [
@@ -17474,7 +17482,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 194
+"seconds": 194,
+"registers_source": 115,
+"registers_built": 107
 },
 "rd188028": {
 "tried": [
@@ -20575,7 +20585,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 112
+"seconds": 112,
+"registers_source": 118,
+"registers_built": 105
 },
 "rd188038": {
 "tried": [
@@ -24039,7 +24051,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 149
+"seconds": 149,
+"registers_source": 110,
+"registers_built": 99
 },
 "rd188039": {
 "tried": [
@@ -27008,7 +27022,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 109
+"seconds": 109,
+"registers_source": 110,
+"registers_built": 105
 },
 "rd188045": {
 "tried": [
@@ -29756,7 +29772,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 97
+"seconds": 97,
+"registers_source": 107,
+"registers_built": 104
 },
 "rd188046": {
 "tried": [
@@ -33834,7 +33852,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 108
+"seconds": 108,
+"registers_source": 114,
+"registers_built": 105
 },
 "rd188049": {
 "tried": [
@@ -33849,7 +33869,9 @@
 }
 ],
 "certified": false,
-"seconds": 103
+"seconds": 103,
+"registers_source": 117,
+"registers_built": 106
 },
 "rd188059": {
 "tried": [
@@ -36810,7 +36832,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 97
+"seconds": 97,
+"registers_source": 104,
+"registers_built": 95
 },
 "rd188064": {
 "tried": [
@@ -36818,7 +36842,9 @@
 "9,1,16,6"
 ],
 "certified": false,
-"seconds": 910
+"seconds": 910,
+"registers_source": 117,
+"registers_built": null
 },
 "rd188068": {
 "tried": [
@@ -39798,7 +39824,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 1007
+"seconds": 1007,
+"registers_source": 101,
+"registers_built": 94
 },
 "rd188072": {
 "tried": [
@@ -43088,7 +43116,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 113
+"seconds": 113,
+"registers_source": 113,
+"registers_built": 106
 },
 "rd188082": {
 "tried": [
@@ -45582,7 +45612,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 88
+"seconds": 88,
+"registers_source": 109,
+"registers_built": 101
 },
 "rd188083": {
 "tried": [
@@ -49123,7 +49155,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 102
+"seconds": 102,
+"registers_source": 107,
+"registers_built": 103
 },
 "rd188084": {
 "tried": [
@@ -53522,7 +53556,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 137
+"seconds": 137,
+"registers_source": 108,
+"registers_built": 97
 },
 "rd188086": {
 "tried": [
@@ -57366,7 +57402,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 169
+"seconds": 169,
+"registers_source": 119,
+"registers_built": 105
 },
 "rd188089": {
 "tried": [
@@ -60330,7 +60368,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 102
+"seconds": 102,
+"registers_source": 112,
+"registers_built": 107
 },
 "rd188106": {
 "tried": [
@@ -60338,7 +60378,9 @@
 "17,7,24,12"
 ],
 "certified": false,
-"seconds": 52
+"seconds": 52,
+"registers_source": 102,
+"registers_built": null
 },
 "rd188109": {
 "tried": [
@@ -65641,7 +65683,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 172
+"seconds": 172,
+"registers_source": 110,
+"registers_built": 106
 },
 "rd188112": {
 "tried": [
@@ -65649,7 +65693,9 @@
 "9,1,16,6"
 ],
 "certified": false,
-"seconds": 38
+"seconds": 38,
+"registers_source": 116,
+"registers_built": null
 },
 "rd188113": {
 "tried": [
@@ -68233,7 +68279,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 90
+"seconds": 90,
+"registers_source": 109,
+"registers_built": 100
 },
 "rd188119": {
 "tried": [
@@ -68241,7 +68289,9 @@
 "17,1,24,6"
 ],
 "certified": false,
-"seconds": 51
+"seconds": 51,
+"registers_source": 100,
+"registers_built": null
 },
 "rd188124": {
 "tried": [
@@ -71662,7 +71712,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 132
+"seconds": 132,
+"registers_source": 107,
+"registers_built": 104
 },
 "rd188147": {
 "tried": [
@@ -71670,7 +71722,9 @@
 "9,7,16,12"
 ],
 "certified": false,
-"seconds": 52
+"seconds": 52,
+"registers_source": 106,
+"registers_built": null
 },
 "rd188148": {
 "tried": [
@@ -75024,7 +75078,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 106
+"seconds": 106,
+"registers_source": 112,
+"registers_built": 99
 },
 "rd188151": {
 "tried": [
@@ -78819,7 +78875,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 115
+"seconds": 115,
+"registers_source": 115,
+"registers_built": 109
 },
 "rd188158": {
 "tried": [
@@ -82203,7 +82261,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 123
+"seconds": 123,
+"registers_source": 104,
+"registers_built": 98
 },
 "rd188161": {
 "tried": [
@@ -85202,7 +85262,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 113
+"seconds": 113,
+"registers_source": 117,
+"registers_built": 110
 },
 "rd188166": {
 "tried": [
@@ -88376,7 +88438,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 100
+"seconds": 100,
+"registers_source": 119,
+"registers_built": 107
 },
 "rd188169": {
 "tried": [
@@ -88391,7 +88455,9 @@
 }
 ],
 "certified": false,
-"seconds": 102
+"seconds": 102,
+"registers_source": 108,
+"registers_built": 100
 },
 "rd188180": {
 "tried": [
@@ -91925,7 +91991,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 110
+"seconds": 110,
+"registers_source": 113,
+"registers_built": 101
 },
 "rd188191": {
 "tried": [
@@ -96037,7 +96105,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 166
+"seconds": 166,
+"registers_source": 101,
+"registers_built": 92
 },
 "rd188193": {
 "tried": [
@@ -100390,7 +100460,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 155
+"seconds": 155,
+"registers_source": 114,
+"registers_built": 106
 },
 "rd188200": {
 "tried": [
@@ -103423,7 +103495,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 178
+"seconds": 178,
+"registers_source": 103,
+"registers_built": 97
 },
 "rd188203": {
 "tried": [
@@ -106867,7 +106941,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 95
+"seconds": 95,
+"registers_source": 115,
+"registers_built": 104
 },
 "rd188207": {
 "tried": [
@@ -110391,7 +110467,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 126
+"seconds": 126,
+"registers_source": 119,
+"registers_built": 107
 },
 "rd188208": {
 "tried": [
@@ -110399,7 +110477,9 @@
 "9,1,16,6"
 ],
 "certified": false,
-"seconds": 26
+"seconds": 26,
+"registers_source": 104,
+"registers_built": null
 },
 "rd188212": {
 "tried": [
@@ -115320,7 +115400,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 135
+"seconds": 135,
+"registers_source": 106,
+"registers_built": 101
 },
 "rd188213": {
 "tried": [
@@ -117746,7 +117828,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 92
+"seconds": 92,
+"registers_source": 102,
+"registers_built": 95
 },
 "rd188215": {
 "tried": [
@@ -121686,7 +121770,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 820
+"seconds": 820,
+"registers_source": 105,
+"registers_built": 98
 },
 "rd188244": {
 "tried": [
@@ -125129,7 +125215,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 126
+"seconds": 126,
+"registers_source": 120,
+"registers_built": 112
 },
 "rd188250": {
 "tried": [
@@ -125137,7 +125225,9 @@
 "17,7,24,12"
 ],
 "certified": false,
-"seconds": 52
+"seconds": 52,
+"registers_source": 120,
+"registers_built": null
 },
 "rd188258": {
 "tried": [
@@ -125145,7 +125235,9 @@
 "9,19,16,24"
 ],
 "certified": false,
-"seconds": 53
+"seconds": 53,
+"registers_source": 118,
+"registers_built": null
 },
 "rd188268": {
 "tried": [
@@ -127939,7 +128031,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 114
+"seconds": 114,
+"registers_source": 117,
+"registers_built": 108
 },
 "rd188284": {
 "tried": [
@@ -133537,7 +133631,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 167
+"seconds": 167,
+"registers_source": 114,
+"registers_built": 109
 },
 "rd188287": {
 "tried": [
@@ -136873,7 +136969,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 126
+"seconds": 126,
+"registers_source": 100,
+"registers_built": 98
 },
 "rd188291": {
 "tried": [
@@ -139810,7 +139908,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 110
+"seconds": 110,
+"registers_source": 114,
+"registers_built": 105
 },
 "rd188295": {
 "tried": [
@@ -143542,7 +143642,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 119
+"seconds": 119,
+"registers_source": 104,
+"registers_built": 100
 },
 "rd188316": {
 "tried": [
@@ -145991,7 +146093,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 87
+"seconds": 87,
+"registers_source": 104,
+"registers_built": 99
 },
 "rd188319": {
 "tried": [
@@ -150260,7 +150364,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 153
+"seconds": 153,
+"registers_source": 119,
+"registers_built": 117
 },
 "rd188327": {
 "tried": [
@@ -153594,7 +153700,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 129
+"seconds": 129,
+"registers_source": 120,
+"registers_built": 116
 },
 "rd188329": {
 "tried": [
@@ -156473,7 +156581,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 94
+"seconds": 94,
+"registers_source": 120,
+"registers_built": 107
 },
 "rd188338": {
 "tried": [
@@ -160986,7 +161096,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 133
+"seconds": 133,
+"registers_source": 113,
+"registers_built": 110
 },
 "rd188342": {
 "tried": [
@@ -165020,7 +165132,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 127
+"seconds": 127,
+"registers_source": 100,
+"registers_built": 90
 },
 "rd188343": {
 "tried": [
@@ -168459,7 +168573,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 212
+"seconds": 212,
+"registers_source": 105,
+"registers_built": 99
 },
 "rd188344": {
 "tried": [
@@ -171326,7 +171442,9 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 178
+"seconds": 178,
+"registers_source": 114,
+"registers_built": 109
 },
 "rd188352": {
 "tried": [
@@ -176154,6 +176272,8 @@
 },
 "identical": true,
 "false_certificate": false,
-"seconds": 159
+"seconds": 159,
+"registers_source": 107,
+"registers_built": 102
 }
 }

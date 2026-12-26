@@ -248,6 +248,18 @@ class Strict:
             Strict._OBSERVED = obs
         return Strict._OBSERVED
 
+    _VALIDATED = None
+
+    @staticmethod
+    def validated() -> set:
+        """The hops used in Quartus-identical certified designs (docs/goal_d/existence_validation.json.gz), loaded once."""
+        if Strict._VALIDATED is None:
+            import gzip
+            import json
+            p = os.path.join(HERE, "docs", "goal_d", "existence_validation.json.gz")
+            Strict._VALIDATED = set(json.load(gzip.open(p)).get("exists", [])) if os.path.exists(p) else set()
+        return Strict._VALIDATED
+
     def _irregular(self, status: str, u: str, v: str) -> str:
         """#72 (Karl, 2026-12-20: P1): goal C's rule tier and the class-measurement tier carry codes measured elsewhere; at
         the hole's surroundings (X1-X10 Y13-Y21) and the bottom row they certified 73 switches Quartus refuses.  Goal D
@@ -417,6 +429,12 @@ class Strict:
             cells = self.m.bits(u, v)
             tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
+        if (os.environ.get("C10LP_GOALD") == "1" and u.startswith(("R24_", "C16_")) and v.startswith(("R24_", "C16_"))
+                and f"{u}->{v}" not in Strict.validated()):
+            # #80 (Kepler, 2026-12-26): some long-fed R24s set an extra cell (frame +3) by a rule not yet known, and 16
+            # model codes lack it; a long-wire -> R24 / C16 hop is certified only where a Quartus-identical certified
+            # design used it (170 of 280 on 2026-12-26), until the rule is known
+            return "not: long wire -> R24 / C16, not yet validated (#80: the extra R24 cell's rule is unknown)"
         if f"{u}->{v}" in self.assoc_held:
             # a hold with a written reason says so (#74's next-to-block hold is not #60's association check)
             why_ = self.assoc_reason.get(f"{u}->{v}")
