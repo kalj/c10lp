@@ -240,8 +240,15 @@ def main() -> int:
             # strict builds: only starts whose whole library path is certified in the active mode (the decoder's cache,
             # out/strict_switches.json, built for goal C or goal D): with a large region the placer otherwise picked an
             # uncertified start (X6Y6 N30, #53, 2026-12-16) and the output net couldn't be routed in the strict database
-            ssp = os.path.join(HERE, "out", "strict_switches.json")
-            if os.environ.get("C10LP_STRICT") == "1" and os.path.exists(ssp):
+            # the active mode's cache, named as flow/sdecode.py names it; a strict build without it stops (2026-12-26, D5:
+            # the filter was skipped when the file was missing, so a fresh clone placed differently, and goal D read
+            # goal C's cache)
+            ssp = os.path.join(HERE, "out", "strict_switches_goald.json" if os.environ.get("C10LP_GOALD") == "1"
+                               else "strict_switches.json")
+            if os.environ.get("C10LP_STRICT") == "1" and not os.path.exists(ssp):
+                raise SystemExit(f"{os.path.relpath(ssp, HERE)} is missing: run python3 flow/sdecode.py build first "
+                                 "(strict builds filter the output pin's paths with it)")
+            if os.environ.get("C10LP_STRICT") == "1":
                 ok_ = set(json.load(open(ssp)))
                 good = set()
                 for b_, path_ in lib_out.items():

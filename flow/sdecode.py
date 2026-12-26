@@ -388,7 +388,8 @@ class Decoder:
                 _o, x, y, n, bpar = k
                 c = lutpos._predict_phys(x, y, n)
                 g0, glo, gbit = lutpos.le_base(c)
-                out.add((g0 + 8, glo + (((n // 2) % 2) ^ (1 - bpar)), gbit))
+                raw = (g0 + 8, glo + (((n // 2) % 2) ^ (1 - bpar)), gbit)      # normalised as asm.finish writes it
+                out.add(G.cell_of(raw[0], raw[1] + lutpos.PLANE_START[raw[2]]) or raw)
         if clock:                                        # the spine segment's cell (asm.clock_hop), both halves
             out |= {(487, 54, 5), (1592, 54, 5), (487, 27, 1), (1592, 27, 1)}
         return {c for c in out if c}
@@ -441,7 +442,10 @@ class Decoder:
                 # the other alternative must be clear unless it is decoded too (an LE driving both its buffers)
                 _o, x, y, n, bpar = k
                 g0, glo, gbit = lutpos.le_base(lutpos._predict_phys(x, y, n))
-                want[(g0 + 8, glo + (((n // 2) % 2) ^ (1 - bpar)), gbit)] = 0
+                # normalised as asm.finish writes it (a plane-boundary LE's select at raw byte 253 is byte 2 of the
+                # plane below: an LE in goal-D cnt_en read as "required cell not as written", 2026-12-26)
+                raw = (g0 + 8, glo + (((n // 2) % 2) ^ (1 - bpar)), gbit)
+                want[G.cell_of(raw[0], raw[1] + lutpos.PLANE_START[raw[2]]) or raw] = 0
         return sorted((("required", c, v) for c, v in want.items() if bit(c) != v), key=str)
 
     def periphery_diff(self, rbf: bytes) -> list:
