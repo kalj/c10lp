@@ -1,0 +1,1618 @@
+{
+ "mc893001": {
+  "registers": 11,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893001.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 17 | ours 1: [(47, 197, 4), (243, 153, 5), (245, 196, 6), (245, 236, 7), (246, 236, 7), (247, 196, 6), (274, 100, 7), (275, 101, 7), (280, 127, 6), (280, 147, 5), (281, 127, 6), (2",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 44 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 36,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 97 switches decoded, 0 ambiguous destinations; cells: {'routing': 148, 'lut mask': 54, 'other': 16, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893002": {
+  "registers": 10,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893002.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 27 | ours 1: [(47, 197, 4), (277, 40, 6), (278, 36, 6), (280, 227, 7), (280, 233, 7), (281, 227, 7), (281, 232, 7), (291, 51, 6), (292, 49, 6), (292, 56, 6), (293, 51, 6), (297, 52",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 69 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002C frame 0 byte 12, 0x0002D frame 0 byte 13, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 36,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 123 switches decoded, 0 ambiguous destinations; cells: {'routing': 193, 'lut mask': 67, 'other': 16, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893003": {
+  "registers": 16,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893003.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 683 bytes differ beyond the RCF-mode bit, e.g. 0x0002C frame 0 byte 12, 0x00032 frame 0 byte 18, 0x00035 frame 0 byte 21, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 36,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 169 switches decoded, 0 ambiguous destinations; cells: {'routing': 257, 'lut mask': 116, 'other': 17, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893004": {
+  "registers": 20,
+  "standard": {
+   "ok": true,
+   "seconds": 29,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 38,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 257 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 165, 'routing': 380, 'other': 21, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893005": {
+  "registers": 43,
+  "standard": {
+   "ok": false,
+   "seconds": 33,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893005.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 10 | ours 1: [(47, 197, 4), (179, 232, 7), (205, 175, 7), (245, 164, 7), (245, 229, 7), (248, 165, 7), (248, 228, 7)] | Quartus 1: [(177, 191, 7), (247, 6, 5), (247, 194, 6)]  ((47",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 27 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002B frame 0 byte 11, 0x0002E frame 0 byte 14, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 48,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 507 switches decoded, 0 ambiguous destinations; cells: {'routing': 815, 'lut mask': 329, 'other': 18, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893007": {
+  "registers": 14,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 35,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 151 switches decoded, 0 ambiguous destinations; cells: {'routing': 233, 'lut mask': 82, 'other': 14, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893009": {
+  "registers": 10,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893009.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 4 | ours 1: [(47, 197, 4), (245, 229, 7), (248, 228, 7)] | Quartus 1: [(247, 6, 5)]  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 13 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002E frame 0 byte 14, 0x00049 frame 0 byte 41, 0x0004"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 112 switches decoded, 0 ambiguous destinations; cells: {'routing': 163, 'lut mask': 68, 'other': 21, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893006": {
+  "registers": 23,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893006.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 4 | ours 1: [(47, 197, 4), (179, 232, 7), (205, 175, 7)] | Quartus 1: [(177, 191, 7)]  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 15 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 39,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 268 switches decoded, 0 ambiguous destinations; cells: {'routing': 417, 'lut mask': 170, 'other': 19, 'cleared (explained)': 60}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893008": {
+  "registers": 33,
+  "standard": {
+   "ok": true,
+   "seconds": 29,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 42,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 362 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 225, 'routing': 576, 'other': 17, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893010": {
+  "registers": 17,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893010.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 28 | ours 1: [(47, 197, 4), (179, 232, 7), (205, 175, 7), (208, 140, 5), (209, 140, 5), (210, 109, 6), (212, 109, 6), (217, 240, 7), (226, 241, 7), (229, 241, 7), (231, 241, 7), (2",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 80 bytes differ beyond the RCF-mode bit, e.g. 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x0002D frame 0 byte 13, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 36,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 201 switches decoded, 0 ambiguous destinations; cells: {'routing': 311, 'lut mask': 138, 'other': 18, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893013": {
+  "registers": 53,
+  "standard": {
+   "ok": false,
+   "seconds": 32,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893013.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 92 | ours 1: [(47, 197, 4), (102, 182, 6), (104, 181, 6), (105, 122, 6), (107, 121, 6), (137, 31, 6), (152, 35, 6), (169, 110, 6), (170, 109, 6), (173, 143, 5), (174, 143, 5), (175",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 216 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002B frame 0 byte 11, 0x0002E frame 0 byte 14, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 59,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 613 switches decoded, 0 ambiguous destinations; cells: {'routing': 958, 'lut mask': 446, 'other': 16, 'cleared (explained)': 64}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893012": {
+  "registers": 47,
+  "standard": {
+   "ok": false,
+   "seconds": 36,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893012.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 59 | ours 1: [(47, 197, 4), (173, 84, 6), (173, 168, 7), (174, 84, 6), (174, 168, 7), (175, 55, 6), (175, 103, 5), (175, 197, 6), (176, 55, 6), (176, 102, 5), (176, 198, 6), (179, ",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 133 bytes differ beyond the RCF-mode bit, e.g. 0x0002D frame 0 byte 13, 0x0002F frame 0 byte 15, 0x00030 frame 0 byte 16, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 61,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 550 switches decoded, 0 ambiguous destinations; cells: {'routing': 889, 'lut mask': 402, 'other': 21, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893011": {
+  "registers": 45,
+  "standard": {
+   "ok": false,
+   "seconds": 34,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893011.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 21 | ours 1: [(47, 197, 4), (102, 181, 6), (104, 181, 6), (105, 30, 6), (107, 29, 6), (137, 147, 7), (139, 147, 7), (140, 178, 6), (143, 177, 6), (152, 118, 7), (152, 136, 7), (169",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 56 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002E frame 0 byte 14, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 71,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 572 switches decoded, 0 ambiguous destinations; cells: {'routing': 938, 'lut mask': 351, 'other': 21, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893015": {
+  "registers": 55,
+  "standard": {
+   "ok": false,
+   "seconds": 37,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893015.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 29 | ours 1: [(47, 197, 4), (210, 141, 5), (210, 206, 7), (210, 237, 6), (211, 238, 6), (212, 140, 5), (212, 206, 7), (222, 194, 7), (223, 194, 7), (227, 195, 7), (239, 155, 5), (2",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 63 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002D frame 0 byte 13, 0x0002E frame 0 byte 14, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 58,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 587 switches decoded, 0 ambiguous destinations; cells: {'routing': 946, 'lut mask': 391, 'other': 16, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893014": {
+  "registers": 59,
+  "standard": {
+   "ok": false,
+   "seconds": 40,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893014.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 95 | ours 1: [(47, 197, 4), (173, 168, 7), (174, 168, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (179, 232, 7), (185, 223, 7), (189, 223, 7), (193, 224, 7), (1",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 211 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002D frame 0 byte 13, 0x0002E frame 0 byte 14, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 65,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 690 switches decoded, 0 ambiguous destinations; cells: {'routing': 1110, 'lut mask': 388, 'other': 17, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893016": {
+  "registers": 33,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893016.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 32 | ours 1: [(47, 197, 4), (173, 238, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (179, 232, 7), (185, 54, 6), (189, 54, 6), (205, 175, 7), (243, 54, 6), (244,",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 85 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002C frame 0 byte 12, 0x0002E frame 0 byte 14, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 45,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 402 switches decoded, 0 ambiguous destinations; cells: {'routing': 632, 'lut mask': 269, 'other': 17, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893019": {
+  "registers": 15,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893019.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 43 | ours 1: [(47, 197, 4), (102, 181, 6), (104, 181, 6), (105, 30, 6), (107, 29, 6), (169, 36, 6), (170, 36, 6), (242, 177, 6), (243, 31, 5), (244, 178, 6), (245, 209, 6), (246, 2",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 101 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002C frame 0 byte 12, 0x00049 frame 0 byte 41, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 35,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 157 switches decoded, 0 ambiguous destinations; cells: {'routing': 242, 'lut mask': 100, 'other': 17, 'cleared (explained)': 60}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893020": {
+  "registers": 26,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893020.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 6 | ours 1: [(47, 197, 4), (133, 52, 7), (136, 65, 7), (179, 232, 7), (205, 175, 7)] | Quartus 1: [(177, 191, 7)]  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 21 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002D frame 0 byte 13, 0x0002E frame 0 byte 14, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 40,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 329 switches decoded, 0 ambiguous destinations; cells: {'routing': 519, 'lut mask': 230, 'other': 16, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893017": {
+  "registers": 55,
+  "standard": {
+   "ok": false,
+   "seconds": 32,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893017.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 40 | ours 1: [(47, 197, 4), (173, 168, 7), (173, 238, 7), (174, 168, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (185, 181, 7), (185, 251, 7), (205, 175, 7), (2",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 90 bytes differ beyond the RCF-mode bit, e.g. 0x0002D frame 0 byte 13, 0x0002E frame 0 byte 14, 0x0002F frame 0 byte 15, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 58,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 550 switches decoded, 0 ambiguous destinations; cells: {'routing': 873, 'lut mask': 429, 'other': 18, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893021": {
+  "registers": 38,
+  "standard": {
+   "ok": false,
+   "seconds": 32,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893021.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 23 | ours 1: [(47, 197, 4), (137, 180, 6), (140, 122, 6), (140, 177, 6), (142, 122, 6), (151, 190, 6), (169, 109, 6), (171, 110, 6), (179, 232, 7), (205, 175, 7), (207, 30, 6), (20",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 70 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002C frame 0 byte 12, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 42,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 410 switches decoded, 0 ambiguous destinations; cells: {'routing': 641, 'lut mask': 260, 'other': 21, 'cleared (explained)': 64}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893023": {
+  "registers": 25,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893023.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 4 | ours 1: [(47, 197, 4), (245, 229, 7), (248, 228, 7)] | Quartus 1: [(247, 6, 5)]  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 16 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002E frame 0 byte 14, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 39,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 291 switches decoded, 0 ambiguous destinations; cells: {'routing': 449, 'lut mask': 162, 'other': 19, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893022": {
+  "registers": 47,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893022.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 78 | ours 1: [(47, 197, 4), (102, 210, 5), (105, 35, 5), (105, 76, 6), (106, 34, 5), (107, 76, 6), (133, 52, 7), (136, 65, 7), (137, 31, 6), (138, 7, 6), (139, 7, 6), (140, 37, 6),",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 190 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002C frame 0 byte 12, 0x0002F frame 0 byte 15, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 47,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 492 switches decoded, 0 ambiguous destinations; cells: {'routing': 767, 'lut mask': 309, 'other': 16, 'cleared (explained)': 64}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893024": {
+  "registers": 31,
+  "standard": {
+   "ok": false,
+   "seconds": 31,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893024.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 42 | ours 1: [(47, 197, 4), (243, 31, 5), (244, 30, 5), (245, 229, 7), (245, 250, 7), (246, 251, 7), (248, 228, 7), (273, 187, 7), (278, 36, 6), (278, 168, 7), (280, 21, 5), (280, ",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 94 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002F frame 0 byte 15, 0x00030 frame 0 byte 16, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 46,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 383 switches decoded, 0 ambiguous destinations; cells: {'routing': 600, 'lut mask': 228, 'other': 21, 'cleared (explained)': 63}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893025": {
+  "registers": 54,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893025.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 20 | ours 1: [(47, 197, 4), (140, 119, 6), (141, 120, 6), (146, 124, 6), (169, 117, 6), (171, 118, 6), (205, 175, 7), (208, 143, 5), (209, 143, 5), (210, 116, 6), (213, 116, 6), (3",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 55 bytes differ beyond the RCF-mode bit, e.g. 0x0002D frame 0 byte 13, 0x00030 frame 0 byte 16, 0x00032 frame 0 byte 18, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 53,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 564 switches decoded, 0 ambiguous destinations; cells: {'routing': 879, 'lut mask': 385, 'other': 16, 'cleared (explained)': 66}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893028": {
+  "registers": 28,
+  "standard": {
+   "ok": false,
+   "seconds": 31,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893028.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 28 | ours 1: [(47, 197, 4), (173, 238, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (185, 39, 6), (205, 175, 7), (243, 54, 6), (244, 53, 6), (245, 164, 7), (245,",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 76 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002C frame 0 byte 12, 0x0002D frame 0 byte 13, 0x0003"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 39,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 302 switches decoded, 0 ambiguous destinations; cells: {'routing': 482, 'lut mask': 225, 'other': 17, 'cleared (explained)': 60}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893027": {
+  "registers": 49,
+  "standard": {
+   "ok": false,
+   "seconds": 33,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893027.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 26 | ours 1: [(47, 197, 4), (210, 141, 5), (210, 237, 6), (211, 238, 6), (212, 25, 6), (212, 140, 5), (222, 27, 6), (223, 27, 6), (227, 28, 6), (229, 28, 6), (240, 155, 5), (245, 1",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 66 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002D frame 0 byte 13, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 56,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 557 switches decoded, 0 ambiguous destinations; cells: {'routing': 889, 'lut mask': 334, 'other': 15, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893026": {
+  "registers": 55,
+  "standard": {
+   "ok": false,
+   "seconds": 35,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893026.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 86 | ours 1: [(47, 197, 4), (173, 172, 4), (173, 238, 7), (174, 172, 4), (175, 102, 5), (175, 144, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (178, 144, 5), (179, 232, 7), (1",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 190 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 59,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 608 switches decoded, 0 ambiguous destinations; cells: {'routing': 981, 'lut mask': 357, 'other': 17, 'cleared (explained)': 63}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893029": {
+  "registers": 30,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893029.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 22 | ours 1: [(47, 197, 4), (173, 143, 5), (174, 143, 5), (210, 140, 5), (210, 237, 6), (211, 238, 6), (212, 25, 6), (212, 140, 5), (222, 54, 6), (224, 54, 6), (226, 53, 6), (227, ",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 63 bytes differ beyond the RCF-mode bit, e.g. 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x0002D frame 0 byte 13, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 41,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 333 switches decoded, 0 ambiguous destinations; cells: {'routing': 520, 'lut mask': 228, 'other': 18, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893031": {
+  "registers": 37,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893031.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 44 | ours 1: [(47, 197, 4), (179, 232, 7), (205, 175, 7), (242, 235, 7), (243, 153, 5), (244, 235, 7), (245, 196, 6), (245, 229, 7), (245, 236, 7), (246, 236, 7), (247, 196, 6), (2",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 100 bytes differ beyond the RCF-mode bit, e.g. 0x0002B frame 0 byte 11, 0x0002D frame 0 byte 13, 0x00031 frame 0 byte 17, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 43,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 378 switches decoded, 0 ambiguous destinations; cells: {'routing': 594, 'lut mask': 293, 'other': 21, 'cleared (explained)': 60}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893032": {
+  "registers": 41,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893032.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 46 | ours 1: [(47, 197, 4), (137, 31, 6), (152, 16, 6), (179, 232, 7), (182, 235, 7), (204, 27, 6), (204, 207, 7), (205, 28, 6), (205, 175, 7), (205, 206, 7), (210, 141, 5), (210, ",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 117 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002E frame 0 byte 14, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 43,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 414 switches decoded, 0 ambiguous destinations; cells: {'routing': 641, 'lut mask': 284, 'other': 20, 'cleared (explained)': 64}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893030": {
+  "registers": 51,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893030.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 43 | ours 1: [(47, 197, 4), (140, 37, 6), (141, 38, 6), (173, 168, 7), (173, 238, 7), (174, 168, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (185, 16, 6), (185,",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 115 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002C frame 0 byte 12, 0x0002D frame 0 byte 13, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 53,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 537 switches decoded, 0 ambiguous destinations; cells: {'routing': 861, 'lut mask': 371, 'other': 22, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893033": {
+  "registers": 23,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893033.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 24 | ours 1: [(47, 197, 4), (173, 238, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (179, 232, 7), (185, 50, 6), (205, 175, 7), (207, 124, 6), (209, 124, 6), (24",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 71 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002D frame 0 byte 13, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 40,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 315 switches decoded, 0 ambiguous destinations; cells: {'routing': 477, 'lut mask': 227, 'other': 19, 'cleared (explained)': 64}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893034": {
+  "registers": 32,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893034.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 26 | ours 1: [(47, 197, 4), (173, 238, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (185, 54, 6), (189, 54, 6), (243, 54, 6), (244, 53, 6), (245, 164, 7), (248, ",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 75 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002C frame 0 byte 12, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 43,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 369 switches decoded, 0 ambiguous destinations; cells: {'routing': 585, 'lut mask': 268, 'other': 19, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893036": {
+  "registers": 40,
+  "standard": {
+   "ok": false,
+   "seconds": 32,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893036.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 7 | ours 1: [(47, 197, 4), (245, 164, 7), (245, 229, 7), (248, 165, 7), (248, 228, 7)] | Quartus 1: [(247, 6, 5), (247, 194, 6)]  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 17 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002B frame 0 byte 11, 0x0002E frame 0 byte 14, 0x0004"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 44,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 361 switches decoded, 0 ambiguous destinations; cells: {'routing': 575, 'lut mask': 253, 'other': 19, 'cleared (explained)': 57}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893035": {
+  "registers": 38,
+  "standard": {
+   "ok": false,
+   "seconds": 32,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893035.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 26 | ours 1: [(47, 197, 4), (102, 182, 6), (104, 181, 6), (105, 122, 6), (107, 121, 6), (140, 37, 6), (141, 38, 6), (169, 110, 6), (170, 109, 6), (183, 46, 6), (204, 6, 6), (205, 5",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 71 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002D frame 0 byte 13, 0x0002E frame 0 byte 14, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 52,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 405 switches decoded, 0 ambiguous destinations; cells: {'routing': 634, 'lut mask': 298, 'other': 19, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893037": {
+  "registers": 54,
+  "standard": {
+   "ok": false,
+   "seconds": 32,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893037.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 107 | ours 1: [(47, 197, 4), (103, 101, 5), (103, 213, 5), (104, 100, 5), (104, 212, 5), (105, 59, 6), (105, 69, 6), (105, 89, 5), (107, 60, 6), (107, 69, 6), (108, 88, 5), (140, 1",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 223 bytes differ beyond the RCF-mode bit, e.g. 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x0002D frame 0 byte 13, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 61,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 723 switches decoded, 0 ambiguous destinations; cells: {'routing': 1148, 'lut mask': 407, 'other': 20, 'cleared (explained)': 64}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893038": {
+  "registers": 35,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893038.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 23 | ours 1: [(47, 197, 4), (103, 213, 5), (104, 212, 5), (105, 59, 6), (105, 89, 5), (107, 60, 6), (108, 88, 5), (140, 211, 5), (140, 252, 6), (141, 251, 6), (142, 44, 6), (142, 8",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 59 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 44,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 419 switches decoded, 0 ambiguous destinations; cells: {'routing': 668, 'lut mask': 240, 'other': 16, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893039": {
+  "registers": 40,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893039.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 25 | ours 1: [(47, 197, 4), (208, 116, 6), (209, 116, 6), (243, 55, 6), (244, 56, 6), (245, 154, 6), (245, 164, 7), (245, 229, 7), (246, 153, 6), (246, 154, 6), (248, 165, 7), (248",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 65 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 49,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 462 switches decoded, 0 ambiguous destinations; cells: {'routing': 736, 'lut mask': 316, 'other': 15, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893040": {
+  "registers": 37,
+  "standard": {
+   "ok": false,
+   "seconds": 34,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893040.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 106 | ours 1: [(47, 197, 4), (172, 126, 4), (173, 238, 7), (174, 126, 4), (175, 46, 6), (175, 74, 5), (175, 102, 5), (175, 103, 4), (175, 197, 6), (176, 102, 5), (176, 198, 6), (17",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 225 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002D frame 0 byte 13, 0x0002E frame 0 byte 14, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 45,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 383 switches decoded, 0 ambiguous destinations; cells: {'routing': 607, 'lut mask': 257, 'other': 18, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893041": {
+  "registers": 11,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893041.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 18 | ours 1: [(47, 197, 4), (243, 168, 7), (244, 168, 7), (245, 102, 5), (245, 197, 6), (246, 198, 6), (247, 103, 5), (255, 231, 7), (309, 98, 5), (311, 98, 5), (315, 46, 6), (315,",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 48 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 103 switches decoded, 0 ambiguous destinations; cells: {'routing': 152, 'lut mask': 72, 'other': 18, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893044": {
+  "registers": 17,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 34,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893044.rbf: checks FAILED: do not load",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 156 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 108, 'routing': 236, 'other': 17, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 967 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x00030 frame 0 byte 16, 0x000"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893043": {
+  "registers": 23,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893043.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 17 | ours 1: [(47, 197, 4), (243, 55, 6), (244, 56, 6), (245, 154, 6), (246, 153, 6), (246, 154, 6), (249, 54, 6), (277, 124, 6), (279, 124, 6), (344, 155, 6), (346, 155, 6), (350,",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 53 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002B frame 0 byte 11, 0x0002D frame 0 byte 13, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 39,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 258 switches decoded, 0 ambiguous destinations; cells: {'routing': 397, 'lut mask': 154, 'other': 16, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893045": {
+  "registers": 14,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 38,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 58 switches decoded, 0 ambiguous destinations; cells: {'routing': 90, 'lut mask': 42, 'other': 18, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893047": {
+  "registers": 30,
+  "standard": {
+   "ok": false,
+   "seconds": 36,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893047.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 24 | ours 1: [(47, 197, 4), (242, 235, 7), (244, 235, 7), (277, 40, 6), (278, 36, 6), (280, 227, 7), (280, 232, 7), (280, 233, 7), (281, 227, 7), (281, 232, 7), (282, 233, 7), (291",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 69 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002D frame 0 byte 13, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 42,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 337 switches decoded, 0 ambiguous destinations; cells: {'routing': 527, 'lut mask': 160, 'other': 18, 'cleared (explained)': 60}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893046": {
+  "registers": 53,
+  "standard": {
+   "ok": false,
+   "seconds": 37,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893046.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 76 | ours 1: [(47, 197, 4), (173, 238, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (185, 46, 6), (185, 55, 6), (189, 46, 6), (189, 55, 6), (193, 53, 6), (193, 5",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 1767 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 51,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 526 switches decoded, 0 ambiguous destinations; cells: {'routing': 847, 'lut mask': 319, 'other': 18, 'cleared (explained)': 63}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893048": {
+  "registers": 54,
+  "standard": {
+   "ok": false,
+   "seconds": 37,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893048.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 74 | ours 1: [(47, 197, 4), (173, 238, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (179, 232, 7), (185, 8, 6), (189, 8, 6), (194, 8, 6), (205, 175, 7), (207, 14",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 175 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002C frame 0 byte 12, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 65,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 652 switches decoded, 0 ambiguous destinations; cells: {'routing': 1050, 'lut mask': 413, 'other': 22, 'cleared (explained)': 63}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893042": {
+  "registers": 60,
+  "standard": {
+   "ok": false,
+   "seconds": 75,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893042.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 153 | ours 1: [(47, 197, 4), (102, 71, 5), (102, 99, 4), (102, 210, 5), (103, 51, 6), (104, 51, 6), (104, 70, 5), (104, 210, 5), (105, 30, 6), (105, 58, 5), (105, 146, 6), (105, 16",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 295 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 154,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 892 switches decoded, 0 ambiguous destinations; cells: {'routing': 1462, 'lut mask': 437, 'other': 20, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893050": {
+  "registers": 27,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893050.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 17 | ours 1: [(47, 197, 4), (173, 238, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (185, 30, 6), (207, 43, 5), (209, 43, 5), (210, 195, 6), (211, 195, 6), (310,",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 51 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 37,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 281 switches decoded, 0 ambiguous destinations; cells: {'routing': 432, 'lut mask': 217, 'other': 16, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893049": {
+  "registers": 49,
+  "standard": {
+   "ok": false,
+   "seconds": 33,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893049.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 61 | ours 1: [(47, 197, 4), (129, 18, 7), (133, 86, 7), (135, 60, 7), (138, 211, 4), (140, 119, 6), (141, 120, 6), (144, 72, 6), (146, 116, 6), (169, 59, 6), (169, 117, 6), (170, 6",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 150 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 52,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 543 switches decoded, 0 ambiguous destinations; cells: {'routing': 842, 'lut mask': 329, 'other': 18, 'cleared (explained)': 63}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893000": {
+  "registers": 39,
+  "standard": {
+   "ok": false,
+   "seconds": 901,
+   "why": "FAILED: nextpnr place / route, assemble",
+   "steps": [
+    "FAILED: nextpnr place / route, assemble"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 42,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 347 switches decoded, 0 ambiguous destinations; cells: {'routing': 546, 'lut mask': 249, 'other': 19, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893051": {
+  "registers": 27,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893051.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 37 | ours 1: [(47, 197, 4), (140, 119, 6), (141, 120, 6), (146, 116, 6), (169, 117, 6), (171, 118, 6), (173, 168, 7), (174, 168, 7), (175, 102, 5), (175, 197, 6), (176, 102, 5), (1",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 92 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002E frame 0 byte 14, 0x00032 frame 0 byte 18, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 39,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 254 switches decoded, 0 ambiguous destinations; cells: {'routing': 392, 'lut mask': 202, 'other': 19, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893052": {
+  "registers": 34,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893052.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 4 | ours 1: [(47, 197, 4), (245, 164, 7), (248, 165, 7)] | Quartus 1: [(247, 194, 6)]  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 11 bytes differ beyond the RCF-mode bit, e.g. 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x00049 frame 0 byte 41, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 41,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 270 switches decoded, 0 ambiguous destinations; cells: {'routing': 423, 'lut mask': 225, 'other': 19, 'cleared (explained)': 57}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893055": {
+  "registers": 20,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893055.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 4 | ours 1: [(47, 197, 4), (245, 229, 7), (248, 228, 7)] | Quartus 1: [(247, 6, 5)]  ((47,197,4) is the RCF-mode bit)",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 15 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002E frame 0 byte 14, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 35,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 146 switches decoded, 0 ambiguous destinations; cells: {'routing': 228, 'lut mask': 128, 'other': 17, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893054": {
+  "registers": 47,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893054.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 121 | ours 1: [(47, 197, 4), (102, 181, 6), (102, 210, 5), (103, 101, 5), (103, 213, 5), (104, 100, 5), (104, 181, 6), (104, 212, 5), (105, 30, 6), (105, 35, 5), (105, 59, 6), (105",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 219 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002D frame 0 byte 13, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 47,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 481 switches decoded, 0 ambiguous destinations; cells: {'routing': 748, 'lut mask': 340, 'other': 16, 'cleared (explained)': 65}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893053": {
+  "registers": 52,
+  "standard": {
+   "ok": false,
+   "seconds": 39,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893053.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 42 | ours 1: [(47, 197, 4), (138, 250, 7), (140, 226, 7), (142, 226, 7), (150, 53, 6), (171, 236, 7), (173, 238, 7), (175, 103, 5), (175, 197, 6), (176, 102, 5), (176, 198, 6), (18",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 115 bytes differ beyond the RCF-mode bit, e.g. 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x0002D frame 0 byte 13, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 63,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 660 switches decoded, 0 ambiguous destinations; cells: {'routing': 1064, 'lut mask': 371, 'other': 19, 'cleared (explained)': 63}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893057": {
+  "registers": 26,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893057.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 11 | ours 1: [(47, 197, 4), (137, 106, 6), (152, 126, 6), (169, 113, 6), (170, 113, 6), (205, 175, 7)] | Quartus 1: [(138, 109, 6), (139, 110, 6), (151, 125, 6), (153, 125, 6), (17",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 35 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002C frame 0 byte 12, 0x0002E frame 0 byte 14, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 38,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 255 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 205, 'routing': 386, 'other': 18, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893056": {
+  "registers": 52,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893056.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 27 | ours 1: [(47, 197, 4), (137, 106, 6), (140, 37, 6), (141, 38, 6), (142, 80, 6), (152, 111, 6), (169, 114, 6), (170, 113, 6), (179, 232, 7), (205, 175, 7), (243, 11, 6), (246, ",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 74 bytes differ beyond the RCF-mode bit, e.g. 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002C frame 0 byte 12, 0x000"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 53,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 578 switches decoded, 0 ambiguous destinations; cells: {'routing': 914, 'lut mask': 453, 'other': 16, 'cleared (explained)': 65}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893058": {
+  "registers": 51,
+  "standard": {
+   "ok": false,
+   "seconds": 30,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893058.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 68 | ours 1: [(47, 197, 4), (102, 210, 5), (105, 35, 5), (105, 76, 6), (106, 34, 5), (107, 76, 6), (140, 119, 6), (141, 120, 6), (141, 178, 6), (146, 62, 6), (146, 70, 6), (146, 96",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 154 bytes differ beyond the RCF-mode bit, e.g. 0x0002B frame 0 byte 11, 0x0002D frame 0 byte 13, 0x00033 frame 0 byte 19, 0x00"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 49,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 628 switches decoded, 0 ambiguous destinations; cells: {'routing': 975, 'lut mask': 374, 'other': 18, 'cleared (explained)': 64}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893059": {
+  "registers": 45,
+  "standard": {
+   "ok": false,
+   "seconds": 35,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc893059.rbf: checks FAILED: do not load",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 37 | ours 1: [(47, 197, 4), (173, 143, 5), (174, 143, 5), (175, 115, 6), (176, 116, 6), (179, 232, 7), (205, 175, 7), (210, 237, 6), (211, 238, 6), (212, 25, 6), (222, 12, 6), (222",
+    "gate: [\"STOP: the last cross-check build is not this file's (or differs): 95 bytes differ beyond the RCF-mode bit, e.g. 0x00029 frame 0 byte 9, 0x0002A frame 0 byte 10, 0x0002B frame 0 byte 11, 0x0002"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 52,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 544 switches decoded, 0 ambiguous destinations; cells: {'routing': 866, 'lut mask': 340, 'other': 20, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ },
+ "mc893018": {
+  "registers": 45,
+  "standard": {
+   "ok": false,
+   "seconds": 901,
+   "why": "FAILED: nextpnr place / route, assemble",
+   "steps": [
+    "FAILED: nextpnr place / route, assemble"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 45,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 485 switches decoded, 0 ambiguous destinations; cells: {'routing': 791, 'lut mask': 374, 'other': 17, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "9fce17e"
+ }
+}

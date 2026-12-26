@@ -1,0 +1,1402 @@
+{
+ "mc891004": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 22,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891003": {
+  "registers": 4,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891003.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 23,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891005": {
+  "registers": 5,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891005.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 36,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891005.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891000": {
+  "registers": 6,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891000.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 36,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891000.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891001": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 29,
+   "why": ""
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 36,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891001.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891002": {
+  "registers": 7,
+  "standard": {
+   "ok": false,
+   "seconds": 29,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891002.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 37,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891007": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891010": {
+  "registers": 4,
+  "standard": {
+   "ok": false,
+   "seconds": 27,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891010.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 19,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891010.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891006": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891011": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891009": {
+  "registers": 3,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891009.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891008": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891012": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891014": {
+  "registers": 4,
+  "standard": {
+   "ok": false,
+   "seconds": 27,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891014.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891013": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891015": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891017": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891016": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891018": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891019": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891020": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891021": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891023": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891022": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891025": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891024": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 32,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891027": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 21,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891029": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891026": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 35,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891028": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891032": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891030": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891031": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891035": {
+  "registers": 4,
+  "standard": {
+   "ok": false,
+   "seconds": 26,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891035.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891033": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891034": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891036": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891038": {
+  "registers": 3,
+  "standard": {
+   "ok": false,
+   "seconds": 27,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891038.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 20,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891038.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891041": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891039": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891037": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891040": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891043": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891044": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891042": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891045": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891046": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891047": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891048": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891049": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891050": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891052": {
+  "registers": 3,
+  "standard": {
+   "ok": false,
+   "seconds": 26,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891052.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 19,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891052.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891051": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891053": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891055": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891054": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891056": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891057": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891059": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891058": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891061": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 21,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891060": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891062": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 22,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891063": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891064": {
+  "registers": 3,
+  "standard": {
+   "ok": false,
+   "seconds": 27,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891064.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 19,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891064.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891065": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891068": {
+  "registers": 3,
+  "standard": {
+   "ok": false,
+   "seconds": 26,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891068.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 19,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891068.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891066": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891067": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891069": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891070": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891071": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891073": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891072": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891076": {
+  "registers": 5,
+  "standard": {
+   "ok": false,
+   "seconds": 27,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891076.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": false,
+   "seconds": 19,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891076.rbf: checks FAILED: do not load"
+  },
+  "commit": "5b67386"
+ },
+ "mc891074": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891075": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 35,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891077": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891079": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 32,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891078": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891080": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891081": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891082": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 32,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891084": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891083": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891085": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891088": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 28,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 21,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891086": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891087": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 32,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891089": {
+  "registers": 7,
+  "standard": {
+   "ok": false,
+   "seconds": 28,
+   "why": "-> /home/kalle/dev/fpga/vidor4000/c10lp/out/ypnr_mc891089.rbf: checks FAILED: do not load"
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891093": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891090": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891094": {
+  "registers": 6,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891091": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 35,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891092": {
+  "registers": 4,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891096": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891098": {
+  "registers": 3,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 19,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891095": {
+  "registers": 8,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 32,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891097": {
+  "registers": 5,
+  "standard": {
+   "ok": true,
+   "seconds": 27,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 31,
+   "why": ""
+  },
+  "commit": "5b67386"
+ },
+ "mc891099": {
+  "registers": 7,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": ""
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 30,
+   "why": ""
+  },
+  "commit": "5b67386"
+ }
+}
