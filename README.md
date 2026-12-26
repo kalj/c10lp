@@ -299,6 +299,10 @@ python3 hwtests/blindtest.py board                                   # rewires, 
   (2026-11-22 .. 2026-12-01) with the cross-die results, the LUT and routing models, the open flow and the goals; the
   texts as posted are in `docs/UPSTREAM_*.md`.
 
+## Community
+
+Questions, results and cross-die comparisons for the Cyclone III / IV E / 10 LP family: the Matrix room [#cyclone-fpga:matrix.org](https://matrix.to/#/#cyclone-fpga:matrix.org) for chat, and [Discussions](https://github.com/kalj/c10lp/discussions) for notes that should last.
+
 ## Legal notes (not legal advice)
 
 What this project does and does not do, and why. Licence text quoted from the Quartus Prime Lite 21.1 licence
