@@ -242,6 +242,7 @@ Composition set (C3, `out/c3set_r73.json`): 19 / 19 certified, 19 bit-identical.
 | `strictval_goald_today_wd20261226` | 2026-12-26 14:36 | 300 | 300 | 300 | 0 | 0 | 0 | 13 on a dirty tree |
 | `strictval_goald_today_big20261226` | 2026-12-26 15:08 | 60 | 57 | 57 | 0 | 0 | 0 | 1 on a dirty tree |
 | `strictval_goald_ctl20261226` | 2026-12-26 15:26 | 16 | 16 | 16 | 0 | 0 | 0 | clean |
+| `strictval_goald_d2_100reg20261226` | 2026-12-26 16:10 | 60 | 49 | 49 | 0 | 0 | 0 | 2 on a dirty tree |
 
 ## Every false certificate, with its cause and fix
 
