@@ -156,7 +156,10 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
             problems.append(f"LAB X{x}Y{y} has a register but no row clock select for its region (X{region}, Y{y})")
     regs = []
     for x, y, n in used:
-        cells = lutpos._predict_phys(x, y, n)
+        # normalised as asm.finish writes them (a plane-boundary LE's mask bits at raw byte 253 are in the next plane:
+        # rd188169's two N24 LEs at Y22 read as other functions, "not proven equivalent", 2026-12-26)
+        import routegraph as G
+        cells = [G.cell_of(f, b + lutpos.PLANE_START[p]) or (f, b, p) for f, b, p in lutpos._predict_phys(x, y, n)]
         mask = sum(1 << i for i, (f, b, p) in enumerate(cells) if rbf[32 + f * 255 + b] >> p & 1)
         ins = [inputs.get((x, y, n, j), "1'b1") for j in range(4)]
         lines.append(f"  wire f_{x}_{y}_{n}; wire [15:0] m_{x}_{y}_{n} = 16'h{mask:04x};")
