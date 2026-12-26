@@ -610,6 +610,20 @@ def main() -> int:
         print("STRICT: certified by construction" if r["certified"] else
               f"STRICT: refused, {len(r['missing'])} hops neither rule nor measured here")
         return 0 if r["certified"] else 1
+    if len(sys.argv) == 3 and sys.argv[1] == "--conflicts":
+        # Kepler on #74 (2026-12-26): in the standard flow, a routed PIP whose model code a stored measurement
+        # contradicts is written anyway; say so (lock's one-cell failure, the neighbour key 24|-1|12, read as nothing)
+        m = S.Model()
+        st, g = Strict(m), grade(sys.argv[2], m)
+        n = 0
+        for (u, v), tag in g["hops"].items():
+            if tag in ("other", "iolib"):
+                continue
+            r = st.status(u, v, g["cells"].get((u, v)), tag)
+            if r.startswith("not: cells differ from"):
+                n += 1
+                print(f"WARNING: {u} -> {v}: written with a code certify refuses ({r[5:]}); the bitstream may be wrong here")
+        return 0
     if len(sys.argv) == 3 and sys.argv[1] == "--record":
         print(f"{record(sys.argv[2])} hops recorded as verified by {sys.argv[2]}")
         record_keys(sys.argv[2])

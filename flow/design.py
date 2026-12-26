@@ -154,6 +154,12 @@ def main() -> int:
             "db fingerprint": tablefp.fingerprint(used), "tables": tables_fp}
     json.dump(rec_, open(os.path.join(OUT, f"ypnr_{top}.settings.json"), "w"), indent=1, sort_keys=True)
     print("settings: " + json.dumps(rec_["settings"], sort_keys=True))
+    if not strict:
+        # Kepler on #74 (2026-12-26): codes a stored measurement contradicts, written in the standard flow
+        r = subprocess.run([sys.executable, "flow/certify.py", "--conflicts", top], cwd=HERE, capture_output=True, text=True)
+        for ln in r.stdout.splitlines():
+            if ln.startswith("WARNING:"):
+                print(ln)
     if strict:
         r = subprocess.run([sys.executable, "flow/certify.py", "--strict", top], cwd=HERE, capture_output=True, text=True)
         print("\n".join(r.stdout.strip().splitlines()[:1] + r.stdout.strip().splitlines()[-1:]
