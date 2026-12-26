@@ -108,6 +108,7 @@ def main() -> int:
     contra |= {kc for kc, sw in pend.items() if not sw <= conf_sw[kc]}
     ok = {kc for kc, v in best.items() if v == "confirmed"} - {kc for kc, _h in farbad} - contra
     newc, n = {k: v for k, v in codes.items() if k.startswith("_")}, collections.Counter()
+    why_out = collections.Counter()
     for h, c in codes.items():
         if h.startswith("_"):
             continue
@@ -115,6 +116,12 @@ def main() -> int:
         m = N.search(v + "_")
         kc = ("|".join(map(str, CS.key_of(u, v, anc, MA))), cls_of(int(m[1]), int(m[2])))
         n["switches in" if kc in ok else "switches out"] += 1
+        if kc not in ok:
+            # why it is out (Kepler on #78, 2026-12-26: the gap between entered and kept fully accounted for)
+            why_out[("contradicted" if kc in contra else "far flag" if kc in {k for k, _h in farbad}
+                      else "far side blocked (not measured / undecided)" if best.get(kc) in ("far side not measured", "far side undecided")
+                      else "measured, not confirmed (" + str(best.get(kc)) + ")" if kc in best
+                      else "base-code probes only" if kc in basecode else "not probed / not probeable", kc[1])] += 1
         if kc in ok:
             newc[h] = c
     newk = {"_about": keys.get("_about", ""), "keys": {}}
@@ -132,6 +139,11 @@ def main() -> int:
         print(f"confirmed by class: {dict(collections.Counter(c for _k, c in ok))}")
         print(f"confirmations blocked by the far rule (lib/farrule.py): {dict(rejudged)}; by class "
               f"{dict(sorted(rejudged_cls.items()))}")
+        tot = collections.Counter()
+        for (w, c), k in why_out.items():
+            tot[w] += k
+        print("entered PIPs out, by reason:", dict(tot.most_common()))
+        print("  by reason and class:", dict(sorted(why_out.items())))
         print(f"entered PIPs whose tested code can't be identified (no code / no anchor; not counted): {len(unknown_code)}")
     if "--write" in a:
         newc["_about"] = (codes.get("_about", "") + " | cut to the (key, class) pairs an aimed probe confirmed "
