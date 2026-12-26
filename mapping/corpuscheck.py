@@ -16,11 +16,12 @@ Calibration (Kepler, 2026-12-21): (1) on certified line muxes with their real co
 what it flags is listed as findings); (2) class-level seeding: a cell dropped from the code at every position must be
 flagged, rate stated inside and outside the block.
 
-  corpuscheck.py [--muxes N] [--seed S]   -> out/corpuscheck.json and a summary (local corpus index)
+  corpuscheck.py [--muxes N] [--seed S] [--out FILE[.gz]]   -> out/corpuscheck.json (or FILE) and a summary (local corpus index)
 """
 from __future__ import annotations
 
 import collections
+import gzip
 import json
 import os
 import random
@@ -566,7 +567,8 @@ def main() -> int:
     print("seeded drops:", dict(seeded))
     json.dump({"certified": dict(res), "seeded": {f"{a}|{b}": n for (a, b), n in seeded.items()}, "findings": finds,
                "seeded misses": misses},
-              open(os.path.join(OUT, "corpuscheck.json"), "w"), indent=0)
+              gzip.open(a[a.index("--out") + 1], "wt") if "--out" in a and a[a.index("--out") + 1].endswith(".gz")
+              else open(a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "corpuscheck.json"), "w"), indent=0)
     return 0
 
 
