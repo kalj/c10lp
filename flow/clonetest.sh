@@ -29,6 +29,9 @@ echo "nextpnr built: $(sha256sum "$W/nextpnr/build/nextpnr-himbaechel" | cut -c1
 
 # Quartus unreachable from here on
 export QUARTUS_BIN=/nonexistent/quartus/bin C10LP_CORPUS=/nonexistent/corpus
+# GOALD=1 (goal D's D5, 2026-12-26): goal D settings, compared with data/examples_sha256_goald.txt
+EXP=data/examples_sha256.txt
+if [ "${GOALD:-0}" = 1 ]; then export C10LP_GOALD=1; EXP=data/examples_sha256_goald.txt; fi
 PATH=$(echo "$PATH" | tr ':' '\n' | grep -vi quartus | paste -sd:)
 export PATH
 cd "$W/c10lp"
@@ -49,6 +52,7 @@ while read -r t h; do
     got=$( [ -f out/ypnr_$t.rbf ] && sha256sum out/ypnr_$t.rbf | cut -d' ' -f1 || echo none)
     if [ "$cert" -ge 1 ] && [ "$got" = "$h" ]; then echo "$t: certified, byte-identical"; ok=$((ok + 1))
     else echo "$t: FAILED (certified: $cert, sha256 ${got:0:16} vs ${h:0:16})"; fi
-done < data/examples_sha256.txt
-echo "clone test: $ok / 5 certified and byte-identical (C7)"
+done < "$EXP"
+LBL=C7; [ "${C10LP_GOALD:-0}" = 1 ] && LBL="goal D, D5"
+echo "clone test: $ok / 5 certified and byte-identical ($LBL)"
 [ "$ok" -eq 5 ]

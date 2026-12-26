@@ -1,0 +1,6 @@
+# expected strict builds of the examples at this commit (flow/clonetest.sh; regenerate with flow/examples_sha.sh after a table change)
+pins 94a64b0cfc22c3c7331bb7af9dd026b94a3f8772a9c6e3e27ce3d0a00483aa9a
+lock 7d278571538d01dfd5504e463cee528533e4a8f7fb53cc905f8cfd64904fb14e
+cnt_en 6ef59cb668c6aee057172566ce9813a58887b6d28e1241075c45e63ca5bafe15
+cnt_clr 5fd8e062f3378076b7f1909b8381019eb2456f3d6de45b5b667bf5aa31815699
+cnt_sclr 80ebadad5b8f648d55b4c903827d9d4366883a131ae59efab36b9d7e62120e36
