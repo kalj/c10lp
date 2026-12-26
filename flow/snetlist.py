@@ -245,7 +245,12 @@ def main() -> int:
             f"read_verilog {path}; rename decoded gate; proc; opt_clean; ")
     # 1) registers paired by name, the pairing proven (induction depth 10: depth 2 left true points unproven, rd9645; depth 5 in a 25-LE design, rd39251);
     # 2) else a miter of the outputs, SAT with temporal induction from all-zero registers (both power up 0)
-    tries = [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
+    # #88: depth 2 first, depth 10 only if something is left unproven: a point proven at any depth is proven (the depth
+    # bounds completeness, not soundness), and depth 10 took ~4.8 s where depth 2 proved the same design in ~0.2 s
+    tries = [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2",
+              "equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 2; equiv_induct -seq 2; "
+              "equiv_status -assert"),
+             ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
               "equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 10; equiv_induct -seq 10; "
               "equiv_status -assert"),
              ("miter of the outputs, SAT with temporal induction from all-zero registers",
