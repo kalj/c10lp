@@ -220,6 +220,12 @@ def grade(top: str, m: S.Model | None = None) -> dict:
     return {"certified": not weak, "weak": weak, "tags": tags, "hops": hops, "cells": cells, "keys": keys}
 
 
+# Kepler on #80 (2026-12-26): C10LP_FUZZ_TARGET_EDGES adds seen-used, unpriced PIPs to the fuzz planner's graph; it is
+# for aimed fuzz builds only and must never be set where a bitstream is certified or validated
+if os.environ.get("C10LP_FUZZ_TARGET_EDGES") == "1":
+    raise SystemExit("certify: C10LP_FUZZ_TARGET_EDGES=1 is set (fuzz planning only); unset it before certifying")
+
+
 class Strict:
     """Goal C (criterion C1), per hop: a proven rule (r4r4, r4drv, lfb: die-wide, 0 contradictions; the clock tree,
     LAB control and the pin path library are graded by the caller) or a switch measured at this very position
