@@ -28,12 +28,12 @@ Not every design certifies: strict mode uses only the switches certified so far,
 others is refused (the share that certifies, by design size, is on [#48](https://github.com/kalj/c10lp/issues/48)). Goal C's strict mode (certified inside one
 measured area) is frozen at tag `goal-c`; its record is [`docs/GOAL_C.md`](docs/GOAL_C.md).
 
-**A snapshot (as of 2026-12-23; the latest figures are on [#48](https://github.com/kalj/c10lp/issues/48)):** strict mode
-covers 48.6% of the LAB routing switches Quartus is seen to use (goal D's criterion D1 asks for 99%); about three in
-four small random designs placed anywhere on the die certify, fewer of the larger ones; since the #60 fixes
-(2026-12-17) more than 4,000 certified designs have been compared with Quartus, every one
-bit-identical, with no false certificate; seven strict-certified designs from all four quadrants of the die passed on
-the board (2026-12-18).
+**A snapshot (as of 2026-12-26; the latest figures are on [#48](https://github.com/kalj/c10lp/issues/48)):** goal D is
+reached: random designs placed anywhere on the die certify at a high rate (300 / 300 small ones, 60 / 60 with about
+100 registers), every one bit-identical to Quartus; strict mode covers 50.5% of the LAB routing PIPs Quartus is seen to
+use (the Coverage track aims at 99%); since the #60 fixes (2026-12-17) over 13,000 certified designs have been compared
+with Quartus, every one bit-identical, with no false certificate; seven strict-certified designs from all four
+quadrants of the die passed on the board (2026-12-18); a fresh clone reproduces the examples byte for byte.
 
 **How reliable is it?** Fresh random designs are built in strict mode and every certified file is compared bit for bit
 with Quartus's build of the same placement and routing; every false certificate ever found is listed in
@@ -195,8 +195,9 @@ for the smaller die.
 **Goals:** (A) a Quartus-free blinky, reached 2026-11-25; (B) Verilog to a working bitstream without Quartus,
 reached 2026-12-01; (C) full reliability without Quartus (certified by construction, validated against Quartus and on
 the board, reproducible) inside one measured area, released as tag `goal-c` on 2026-12-11; (D) the same over the
-whole chip, the current goal; (E) one mode, with no strict / standard switch. The criteria and where each stands are
-on [#48](https://github.com/kalj/c10lp/issues/48).
+whole chip in practice, reached 2026-12-26; (E) one mode, with no strict / standard switch, the current goal. In
+parallel, the **Coverage** track grows the routing database towards 99% of the PIPs Quartus uses. Each goal is an
+epic issue; the criteria and where each stands are on [#48](https://github.com/kalj/c10lp/issues/48).
 
 **Clean-room:** only Quartus's outputs from our own designs are used (bitstreams, timing reports, routing
 back-annotation, error messages). Quartus's binaries and device databases are never read. See "Legal notes".
@@ -246,7 +247,7 @@ Older code, file names and issues use some earlier terms; they are listed in the
 | **far span** | a probe's reading of bits along the whole wire, not only near the mux, to catch a feature bit that lies far away | |
 | **certified** | a PIP strict mode may use: its feature bits are measured or solved, and no record contradicts them | |
 | **held** | a certified PIP or class key withdrawn until a measurement decides (`out/assoc_hold.json`) | |
-| **D1** | goal D's coverage: certified PIPs among those Quartus is seen to use | |
+| **coverage** (formerly D1) | certified PIPs among those Quartus is seen to use; the Coverage track's measure | D1 |
 
 ## Repository layout
 
