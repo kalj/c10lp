@@ -7,7 +7,7 @@ per target wire v (R4 / C4), with the inputs Quartus is seen to use (existence d
   - the static check (drvcheck.flags, refined rule) flags no input.
 Candidates are the muxes passing all three; their new switches are the inputs not in today's strict table.
 
-  drvcand.py ACCEPTED.json[.gz]   -> out/entry78_candidates.json ({v: {u: code}}) and a summary
+  drvcand.py ACCEPTED.json[.gz] [--out NAME]   -> out/NAME_candidates.json ({v: {u: code}}; NAME default entry78) and a summary
 """
 from __future__ import annotations
 
@@ -68,11 +68,12 @@ def main() -> int:
             why["candidate"] += 1
             continue
         why["an input not accepted (or held / contradicted)"] += 1
-    json.dump(cand, open(os.path.join(OUT, "entry78_candidates.json"), "w"))
+    name = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "entry78"   # #56: its own file
+    json.dump(cand, open(os.path.join(OUT, f"{name}_candidates.json"), "w"))
     kinds = collections.Counter(f"{u.split('_X')[0]}->{v.split('_X')[0]}" for v, cs in cand.items() for u in cs
                                 if f"{u}->{v}" not in strict)
     print(f"{len(ins)} R4 / C4 target wires with observed inputs: {dict(why)}; {len(cand)} candidate muxes, {new} new switches "
-          f"{dict(kinds.most_common(8))} -> out/entry78_candidates.json")
+          f"{dict(kinds.most_common(8))} -> out/{name}_candidates.json")
     return 0
 
 
