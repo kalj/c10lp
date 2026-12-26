@@ -37,6 +37,18 @@ if OWN:
     CACHE = os.path.join(OUT, "own_switches_goald.json")
 
 
+
+def _cell(f: int, b: int, p: int) -> tuple:
+    """A cell normalised as asm.finish writes it (routegraph.cell_of). A checker refuses an address it can't normalise
+    instead of falling back to the raw one (Kepler on #80, 2026-12-26; 0 such cells in the rule bundles and the strict
+    table when added)."""
+    import lutpos
+    import routegraph as G
+    c = G.cell_of(f, b + lutpos.PLANE_START[p])
+    if c is None:
+        raise SystemExit(f"cell ({f}, {b}, {p}) can't be normalised: refusing")
+    return c
+
 def _tile(xy):
     import strictgap as SG
     out = []
@@ -189,7 +201,7 @@ def rule_bundles(labs) -> dict:
         out[("clk_line", x, y)] = {G.cell_of(cf + f, rl + l) for f, l in asm.Asm.CLK_VIA_LINE}
         out[("clk_direct", x, y)] = {G.cell_of(cf + asm.Asm.CLK_DIRECT[0], rl + asm.Asm.CLK_DIRECT[1])}
     # normalised as asm.finish does (an LE-relative byte offset can cross a plane boundary)
-    norm = lambda cells: {G.cell_of(f, b + lutpos.PLANE_START[p]) or (f, b, p) for f, b, p in cells}
+    norm = lambda cells: {_cell(f, b, p) for f, b, p in cells}
     return {k: frozenset(norm(v)) for k, v in out.items() if v and None not in v}
 
 
@@ -217,7 +229,7 @@ class Decoder:
         # one plane up: (173, 1, 4) is written as (173, 252, 5); un-normalised, such switches never matched)
         import lutpos
         import routegraph as G
-        norm = lambda cells: frozenset(G.cell_of(f, b + lutpos.PLANE_START[p]) or (f, b, p) for f, b, p in cells)
+        norm = lambda cells: frozenset(_cell(f, b, p) for f, b, p in cells)
         self.sw = {tuple(k.split("->")): norm(v) for k, v in json.load(open(CACHE)).items()}
         self.zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
@@ -244,7 +256,7 @@ class Decoder:
                 try:
                     # normalised as asm.finish writes them (a LUT cell at byte 253 of a plane is byte 1 of the plane
                     # above: LE X19 Y22 N24's mask read as 6 unknown cells, 2026-12-26)
-                    self.lutcells |= {G.cell_of(f, b + lutpos.PLANE_START[p_]) or (f, b, p_)
+                    self.lutcells |= {_cell(f, b, p_)
                                       for f, b, p_ in lutpos._predict_phys(x, y, n)}
                 except (ValueError, KeyError):
                     pass
@@ -389,7 +401,7 @@ class Decoder:
                 c = lutpos._predict_phys(x, y, n)
                 g0, glo, gbit = lutpos.le_base(c)
                 raw = (g0 + 8, glo + (((n // 2) % 2) ^ (1 - bpar)), gbit)      # normalised as asm.finish writes it
-                out.add(G.cell_of(raw[0], raw[1] + lutpos.PLANE_START[raw[2]]) or raw)
+                out.add(_cell(*raw))
         if clock:                                        # the spine segment's cell (asm.clock_hop), both halves
             out |= {(487, 54, 5), (1592, 54, 5), (487, 27, 1), (1592, 27, 1)}
         return {c for c in out if c}
@@ -445,7 +457,7 @@ class Decoder:
                 # normalised as asm.finish writes it (a plane-boundary LE's select at raw byte 253 is byte 2 of the
                 # plane below: an LE in goal-D cnt_en read as "required cell not as written", 2026-12-26)
                 raw = (g0 + 8, glo + (((n // 2) % 2) ^ (1 - bpar)), gbit)
-                want[G.cell_of(raw[0], raw[1] + lutpos.PLANE_START[raw[2]]) or raw] = 0
+                want[_cell(*raw)] = 0
         return sorted((("required", c, v) for c, v in want.items() if bit(c) != v), key=str)
 
     def periphery_diff(self, rbf: bytes) -> list:

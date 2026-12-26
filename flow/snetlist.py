@@ -26,6 +26,18 @@ NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
 PINS = {"PIN_N3": "A", "PIN_P3": "B", "PIN_R3": "C", "PIN_T3": "D"}
 
 
+
+def _cell(f: int, b: int, p: int) -> tuple:
+    """A cell normalised as asm.finish writes it (routegraph.cell_of). A checker refuses an address it can't normalise
+    instead of falling back to the raw one (Kepler on #80, 2026-12-26; 0 such cells in the rule bundles and the strict
+    table when added)."""
+    import lutpos
+    import routegraph as G
+    c = G.cell_of(f, b + lutpos.PLANE_START[p])
+    if c is None:
+        raise SystemExit(f"cell ({f}, {b}, {p}) can't be normalised: refusing")
+    return c
+
 def reg_names_yosys(top: str) -> dict:
     """(x, y, slot n) -> the register's net in Yosys's synthesized netlist (out/TOP.json), as name[index]: nextpnr's
     net nB is Yosys's bit B (c10lp_netlist.py), and the DFF at a bel drives its Q net."""
@@ -159,7 +171,7 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         # normalised as asm.finish writes them (a plane-boundary LE's mask bits at raw byte 253 are in the next plane:
         # rd188169's two N24 LEs at Y22 read as other functions, "not proven equivalent", 2026-12-26)
         import routegraph as G
-        cells = [G.cell_of(f, b + lutpos.PLANE_START[p]) or (f, b, p) for f, b, p in lutpos._predict_phys(x, y, n)]
+        cells = [_cell(f, b, p) for f, b, p in lutpos._predict_phys(x, y, n)]
         mask = sum(1 << i for i, (f, b, p) in enumerate(cells) if rbf[32 + f * 255 + b] >> p & 1)
         ins = [inputs.get((x, y, n, j), "1'b1") for j in range(4)]
         lines.append(f"  wire f_{x}_{y}_{n}; wire [15:0] m_{x}_{y}_{n} = 16'h{mask:04x};")
