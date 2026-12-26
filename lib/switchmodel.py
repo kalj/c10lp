@@ -424,8 +424,10 @@ class Model:
         # dx -1: the table lists only the frame -22 cell; the driver is a pair with frame -20 on the same byte
         # (nb4 probes at slots 0, 2, 18, 30 from X15Y10: 4/4; without it the Yosys blinky's X9 N18 -> X8 link is
         # open on the board, D5 at 45.8 Hz instead of 2.861)
-        if dx < 0:
-            drv = list(drv) + [[-20, db] for df, db in drv if df == -22 and [-20, db] not in drv]
+        if dx < 0 and not any(df == -20 for df, _db in drv):
+            # (a measured code with its own frame -20 cell keeps it: buffer 24 -> line 12, dx -1 has it one byte lower,
+            # 29 / 29 measured instances, #74 2026-12-26; the same-byte pair would add a third, wrong cell)
+            drv = list(drv) + [[-20, db] for df, db in drv if df == -22]
         return [(f0 + df, lo + db, bit) for df, db in drv]
 
     def _r4_driver(self, b: int, w: int, ax: int, ay: int):

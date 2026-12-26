@@ -13,7 +13,10 @@ import fasm  # noqa: E402
 import fasmv2  # noqa: E402
 
 ok = True
-sw = json.load(open(os.path.join(HERE, "out", "strict_switches.json")))
+# the largest strict table present (Kepler on #73: goal D's names matter most; measured 2026-12-26 on all three: goal C
+# 196,462, goal D 560,944, goal D with #71 and #78 on 580,794, each one to one)
+_t = [os.path.join(HERE, "out", f) for f in ("strict_switches_goald.json", "strict_switches.json")]
+sw = json.load(open(next(f for f in _t if os.path.exists(f))))
 names = {}
 for h in sw:
     u, v = h.split("->")

@@ -324,6 +324,7 @@ class Strict:
         # goal D only (Karl, 2026-12-16: goal C is done and stays as released; a confirmed finding that touches it gets
         # its own issue)
         self.assoc_held = set((load("assoc_hold.json") or {}).get("held", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
+        self.assoc_reason = (load("assoc_hold.json") or {}).get("held", {}) if os.environ.get("C10LP_GOALD") == "1" else {}
         # and whole class keys (a class measured at some rows and applied at others lacked a cell 278 rows away:
         # rd99532, 2026-12-16)
         self.class_held = set((load("assoc_hold.json") or {}).get("held_class_keys", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
@@ -411,7 +412,10 @@ class Strict:
             tag = self.m.why.get((u, v))
         t0 = str(tag).split(":")[-1].replace("+shift", "")
         if f"{u}->{v}" in self.assoc_held:
-            return "not: held by the chip-wide association check (assoc_hold.json, #60)"
+            # a hold with a written reason says so (#74's next-to-block hold is not #60's association check)
+            why_ = self.assoc_reason.get(f"{u}->{v}")
+            return (f"not: held ({why_[:60]}...)" if isinstance(why_, str) and why_.startswith("#74")
+                    else "not: held by the chip-wide association check (assoc_hold.json, #60)")
         if self.class_held:
             # a held class key (goal-D format: classsolve's key_of) stops every tier, not only the solved codes: the
             # class-measurement tier compared its own goal-C key and still certified R4_X15_Y10_I33 -> C4_X14_Y6_I20
