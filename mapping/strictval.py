@@ -138,7 +138,10 @@ def run_design(top: str, src: str, regions: list) -> dict:
     a certified file (also used by mapping/c3set.py, the C3 composition test set)."""
     v = os.path.join(OUT, f"{top}.v")
     open(v, "w").write(src)
-    regions = pick(regions, used_pins(src), K, nreg=len(re.findall(r"always @", src)))
+    # SV_GRID: every box is "big" (8 x 6 = 48 LABs), so pick's cap of 2 big boxes made --regions K a no-op: the D2
+    # batches tried 2 boxes per design (2026-12-26); there, up to K boxes
+    regions = pick(regions, used_pins(src), K, big=K if os.environ.get("SV_GRID") else 2,
+                   nreg=len(re.findall(r"always @", src)))
     import time as _time
     t_start = _time.time()
     rec = {"tried": []}
