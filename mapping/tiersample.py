@@ -121,6 +121,7 @@ def main() -> int:
             mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
         prov = sorted(at)
     farspan = int(a[a.index("--farspan") + 1]) if "--farspan" in a else 0
+    far_na = {}                                           # --hops switches the far-span measurement can't take
     if farspan:
         # #60: the far-end measurement: for each switch "u->v" of --hops FILE on a long wire, the cells to read are every
         # routing-zone cell of the LABs along that wire (up to --farspan LABs either way), not a flagged list; in each
@@ -184,6 +185,10 @@ def main() -> int:
                 k_ = CS.key_of(u_, v_, anc, MA_)
                 ccode = (tab_.get("|".join(map(str, k_))) or {}).get("code") if k_ else None
             if not (cells_ and a0 and (mc or ccode)):
+                # Kepler on #74 (2026-12-26): said, not silently dropped: no long wire to read along (a neighbour link,
+                # an LE -> line hop), no anchor, or no code to test
+                far_na[h] = ("no long wire (C4 / C16 / R4 / R24) to read along" if not cells_ else
+                             "no anchor" if not a0 else "no code to test")
                 continue
             at[h] = (u_, v_, ax_, ay_)
             far[h] = sorted(c for c in cells_ - lutset if _zone_r(*c) == "routing")
@@ -480,6 +485,10 @@ def main() -> int:
                 if k_ in e:
                     e[k_] = [[c for c in x if tuple(c) not in bgfar] for x in e[k_]]
             e["far background cells"] = len(bgfar)
+    if far_na:
+        res["_far_side_not_applicable"] = far_na
+        print(f"far side not applicable (not measured): {len(far_na)} of the --hops switches, e.g. "
+              f"{next(iter(far_na.items()))}")
     json.dump(res, open(dst, "w"), indent=1, default=list)
     print(f"{len(sample)} sampled of {len(prov)} {"keys from " + a[a.index("--from") + 1] if "--from" in a else "one-machine keys"}: {verdicts}")
     fv = collections.Counter(e.get("far verdict") for e in res.values() if e.get("far verdict"))
