@@ -345,9 +345,8 @@ def main() -> int:
     # (C10LP_DB_JOBS, default 6; ~2-3 GB each): the database build was one thread for ~12 minutes
     fix0 = json.load(open(os.path.join(OUT, "hopfix.json"))) if os.path.exists(os.path.join(OUT, "hopfix.json")) else {}
     near0 = set()
-    for k, e in fix0.items():
-        if k.startswith("_") or not isinstance(e, dict) or not e.get("refused"):
-            continue
+    import refused as _refused                           # #94: every recorded refusal, from one list
+    for k in sorted(_refused.pips()):
         for nd in k.split("->"):
             pn = S.parse(nd)
             if pn:

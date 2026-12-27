@@ -27,6 +27,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "hwtests")]
+import refused as _refused  # noqa: E402 (#94: the PIPs Quartus is recorded refusing)
 import lutpos  # noqa: E402
 import routegraph as G  # noqa: E402
 import routemap as R  # noqa: E402
@@ -447,9 +448,25 @@ class Model:
         self.why.clear()
         self.whykey.clear()
 
+    def _refusal_exempt(self, u: str, v: str) -> bool:
+        """The pin path library's exemption (allow_rcf_refused: its corpus routes prove their hops legal): a refusal
+        from an RCF error, or a never-routed one, doesn't apply there (as in _bits)."""
+        if not self.allow_rcf_refused:
+            return False
+        if self._fix is None:                            # as _bits loads it (not loaded yet on a fresh model)
+            self._fix = {k: v_ for k, v_ in _opt(os.path.join(OUT, "hopfix.json"), {}).items() if not k.startswith("_")}
+        h = f"{u}->{v}"
+        e = self._fix.get(h) or {}
+        return h in _refused.excluded() or (e.get("refused") and e.get("evidence", "").startswith("RCF error"))
+
     def bits(self, u: str, v: str, min_inst: int = 2):
         """Absolute (frame, byte, plane) bits of hop u -> v, or None if the model has no such switch type."""
         k = (u, v, min_inst)
+        if k not in self._memo and f"{u}->{v}" in _refused.pips() and not self._refusal_exempt(u, v):
+            # #94: a PIP Quartus is recorded refusing gets no code from any path (correlation codes, entries and the
+            # long-wire solve priced 16 cross-check refusals before the check in _bits); certify refuses them anyway
+            self._w = self._wk = None
+            self._memo[k] = None
         if k not in self._memo:
             self._w = self._wk = None
             b = self._bits(u, v, min_inst)
@@ -608,6 +625,11 @@ class Model:
                 return [tuple(c) for c in e["cells"]]
             if not (self.allow_rcf_refused and e.get("evidence", "").startswith("RCF error")):
                 return None
+        # #94: refused in forced routes and never routed (lib/refused.py, d1_excluded.json): no code, so neither the
+        # model database nor a planner offers it (certify refuses it already); the pin path library's corpus routes
+        # (allow_rcf_refused) are exempt, as above
+        if not self.allow_rcf_refused and f"{u}->{v}" in _refused.excluded():
+            return None
         t = typ(u, v)
         if not t:
             return None

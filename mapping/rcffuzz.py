@@ -49,6 +49,13 @@ class Planner:
         # C10LP_FUZZ_AVOID=FILE (mapping/existence.py's output, run without --only): hops Quartus refused in a forced
         # path and never routed are left out of the graph, so routes to edge targets don't fail on the way (r3-136:
         # 786,241 refusals, none at a target, only 3,205 of 13,436 targets reached)
+        # #94: the PIPs Quartus is recorded refusing (lib/refused.py) are never planned (C10LP_FUZZ_REFUSED=1 keeps them,
+        # for a deliberate re-test)
+        if os.environ.get("C10LP_FUZZ_REFUSED") != "1":
+            import refused as _refused
+            rp = {tuple(h.split("->")) for h in _refused.pips()}
+            self.g = {u: [(v, c) for v, c in vs if (u, v) not in rp] for u, vs in self.g.items()}
+            print(f"planner: {len(rp)} PIPs Quartus is recorded refusing left out (#94)", flush=True)
         if os.environ.get("C10LP_FUZZ_AVOID"):
             bad = {tuple(h.split("->")) for h in json.load(open(os.environ["C10LP_FUZZ_AVOID"])).get("refused", {})}
             self.g = {u: [(v, c) for v, c in vs if (u, v) not in bad] for u, vs in self.g.items()}
