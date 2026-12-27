@@ -23,8 +23,12 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 
 
 def _load(name: str):
+    # missing, the list would be quietly empty and the planners would offer every refused PIP again (Kepler on #93,
+    # 2026-12-27: the "tested nothing" failure): stop instead
     p = os.path.join(OUT, name)
-    return json.load(open(p)) if os.path.exists(p) else {}
+    if not os.path.exists(p):
+        raise SystemExit(f"lib/refused.py: out/{name} is missing (the shared refusal list needs it)")
+    return json.load(open(p))
 
 
 @functools.lru_cache(maxsize=1)

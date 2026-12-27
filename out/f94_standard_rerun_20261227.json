@@ -1,0 +1,611 @@
+{
+"mc893000": {
+"passed": false,
+"core_bits_differing": null,
+"branches_honoured": null,
+"unhonoured": []
+},
+"mc893001": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+34,
+34
+],
+"unhonoured": []
+},
+"mc893002": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+36,
+36
+],
+"unhonoured": []
+},
+"mc893003": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+62,
+62
+],
+"unhonoured": []
+},
+"mc893004": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+90,
+90
+],
+"unhonoured": []
+},
+"mc893005": {
+"passed": false,
+"core_bits_differing": 10,
+"branches_honoured": [
+168,
+168
+],
+"unhonoured": []
+},
+"mc893006": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+104,
+104
+],
+"unhonoured": []
+},
+"mc893007": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+55,
+55
+],
+"unhonoured": []
+},
+"mc893008": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+133,
+133
+],
+"unhonoured": []
+},
+"mc893009": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+46,
+46
+],
+"unhonoured": []
+},
+"mc893010": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+81,
+81
+],
+"unhonoured": []
+},
+"mc893011": {
+"passed": false,
+"core_bits_differing": 3,
+"branches_honoured": [
+182,
+182
+],
+"unhonoured": []
+},
+"mc893012": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+180,
+180
+],
+"unhonoured": []
+},
+"mc893013": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+232,
+232
+],
+"unhonoured": []
+},
+"mc893014": {
+"passed": false,
+"core_bits_differing": 25,
+"branches_honoured": [
+245,
+246
+],
+"unhonoured": [
+[
+"r_le34",
+[
+"LE_BUFFER_X4_Y5_N0_I3",
+"C4_X3_Y6_N0_I2",
+"C4_X3_Y10_N0_I2",
+"R4_X4_Y13_N0_I3",
+"C4_X4_Y9_N0_I14",
+"C4_X4_Y6_N0_I14",
+"C4_X4_Y4_N0_I17",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I7"
+],
+"n33"
+]
+]
+},
+"mc893015": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+200,
+200
+],
+"unhonoured": []
+},
+"mc893016": {
+"passed": false,
+"core_bits_differing": 11,
+"branches_honoured": [
+131,
+131
+],
+"unhonoured": []
+},
+"mc893017": {
+"passed": false,
+"core_bits_differing": 9,
+"branches_honoured": [
+206,
+206
+],
+"unhonoured": []
+},
+"mc893018": {
+"passed": false,
+"core_bits_differing": null,
+"branches_honoured": null,
+"unhonoured": []
+},
+"mc893019": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+55,
+55
+],
+"unhonoured": []
+},
+"mc893020": {
+"passed": false,
+"core_bits_differing": 6,
+"branches_honoured": [
+118,
+118
+],
+"unhonoured": []
+},
+"mc893021": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+145,
+145
+],
+"unhonoured": []
+},
+"mc893022": {
+"passed": false,
+"core_bits_differing": 12,
+"branches_honoured": [
+168,
+168
+],
+"unhonoured": []
+},
+"mc893023": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+102,
+102
+],
+"unhonoured": []
+},
+"mc893024": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+141,
+141
+],
+"unhonoured": []
+},
+"mc893025": {
+"passed": false,
+"core_bits_differing": 3,
+"branches_honoured": [
+231,
+231
+],
+"unhonoured": []
+},
+"mc893026": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+226,
+226
+],
+"unhonoured": []
+},
+"mc893027": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+213,
+213
+],
+"unhonoured": []
+},
+"mc893028": {
+"passed": false,
+"core_bits_differing": 9,
+"branches_honoured": [
+121,
+121
+],
+"unhonoured": []
+},
+"mc893029": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+133,
+133
+],
+"unhonoured": []
+},
+"mc893030": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+180,
+180
+],
+"unhonoured": []
+},
+"mc893031": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+143,
+143
+],
+"unhonoured": []
+},
+"mc893032": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+154,
+154
+],
+"unhonoured": []
+},
+"mc893033": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+110,
+110
+],
+"unhonoured": []
+},
+"mc893034": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+145,
+145
+],
+"unhonoured": []
+},
+"mc893035": {
+"passed": false,
+"core_bits_differing": 8,
+"branches_honoured": [
+154,
+154
+],
+"unhonoured": []
+},
+"mc893036": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+146,
+146
+],
+"unhonoured": []
+},
+"mc893037": {
+"passed": false,
+"core_bits_differing": 11,
+"branches_honoured": [
+252,
+252
+],
+"unhonoured": []
+},
+"mc893038": {
+"passed": false,
+"core_bits_differing": 23,
+"branches_honoured": [
+142,
+143
+],
+"unhonoured": [
+[
+"r_le14",
+[
+"LE_BUFFER_X3_Y5_N0_I27",
+"R4_X0_Y5_N0_I32",
+"C4_X1_Y6_N0_I11",
+"C4_X1_Y10_N0_I11",
+"R4_X2_Y10_N0_I16",
+"C4_X2_Y6_N0_I14",
+"C4_X2_Y3_N0_I14",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I31"
+],
+"n24"
+]
+]
+},
+"mc893039": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+174,
+174
+],
+"unhonoured": []
+},
+"mc893040": {
+"passed": false,
+"core_bits_differing": 13,
+"branches_honoured": [
+144,
+144
+],
+"unhonoured": []
+},
+"mc893041": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+41,
+41
+],
+"unhonoured": []
+},
+"mc893042": {
+"passed": false,
+"core_bits_differing": 15,
+"branches_honoured": [
+248,
+248
+],
+"unhonoured": []
+},
+"mc893043": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+103,
+103
+],
+"unhonoured": []
+},
+"mc893044": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+63,
+63
+],
+"unhonoured": []
+},
+"mc893045": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+18,
+18
+],
+"unhonoured": []
+},
+"mc893046": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+194,
+194
+],
+"unhonoured": []
+},
+"mc893047": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+122,
+122
+],
+"unhonoured": []
+},
+"mc893048": {
+"passed": false,
+"core_bits_differing": 10,
+"branches_honoured": [
+246,
+246
+],
+"unhonoured": []
+},
+"mc893049": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+202,
+202
+],
+"unhonoured": []
+},
+"mc893050": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+98,
+98
+],
+"unhonoured": []
+},
+"mc893051": {
+"passed": false,
+"core_bits_differing": 3,
+"branches_honoured": [
+91,
+91
+],
+"unhonoured": []
+},
+"mc893052": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+109,
+109
+],
+"unhonoured": []
+},
+"mc893053": {
+"passed": true,
+"core_bits_differing": 1,
+"branches_honoured": [
+229,
+229
+],
+"unhonoured": []
+},
+"mc893054": {
+"passed": false,
+"core_bits_differing": 29,
+"branches_honoured": [
+186,
+188
+],
+"unhonoured": [
+[
+"r_le19",
+[
+"LE_BUFFER_X3_Y5_N0_I27",
+"R4_X0_Y5_N0_I32",
+"C4_X1_Y6_N0_I11",
+"C4_X1_Y10_N0_I11",
+"R4_X2_Y10_N0_I16",
+"C4_X2_Y6_N0_I14",
+"C4_X2_Y3_N0_I14",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I31"
+],
+"n36"
+],
+[
+"r_le19",
+[
+"LE_BUFFER_X3_Y5_N0_I27",
+"R4_X0_Y5_N0_I32",
+"C4_X1_Y6_N0_I11",
+"C4_X1_Y10_N0_I11",
+"R4_X2_Y10_N0_I16",
+"C4_X2_Y6_N0_I14",
+"C4_X2_Y3_N0_I14",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I31"
+],
+"n52"
+]
+]
+},
+"mc893055": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+52,
+52
+],
+"unhonoured": []
+},
+"mc893056": {
+"passed": false,
+"core_bits_differing": 7,
+"branches_honoured": [
+230,
+230
+],
+"unhonoured": []
+},
+"mc893057": {
+"passed": false,
+"core_bits_differing": 4,
+"branches_honoured": [
+104,
+104
+],
+"unhonoured": []
+},
+"mc893058": {
+"passed": false,
+"core_bits_differing": 26,
+"branches_honoured": [
+217,
+218
+],
+"unhonoured": [
+[
+"r_le5",
+[
+"LE_BUFFER_X3_Y6_N0_I0",
+"R4_X4_Y6_N0_I2",
+"C4_X6_Y7_N0_I2",
+"R4_X7_Y10_N0_I3",
+"C4_X7_Y6_N0_I14",
+"C4_X7_Y4_N0_I17",
+"R4_X4_Y5_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y5_N0_I32"
+],
+"n82"
+]
+]
+},
+"mc893059": {
+"passed": false,
+"core_bits_differing": 10,
+"branches_honoured": [
+172,
+172
+],
+"unhonoured": []
+},
+"_about": "#94's effect (2026-12-27, 901d39b): the E2 large class's 60 designs rebuilt in standard mode (now the developer flow) after the refused PIPs were filtered; per design: cross-check result, differing core bits (the RCF-mode bit counts as 1), honoured branches, and every unhonoured branch [signal, our path, sink] (ycheck)"
+}

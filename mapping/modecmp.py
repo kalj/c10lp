@@ -40,7 +40,8 @@ def source(seed: int) -> str:
 def build(top: str, v: str, strict: bool) -> dict:
     import signal
     t0 = time.time()
-    p = subprocess.Popen(["make", "design", f"V={v}", f"TOP={top}"] + (["STRICT=1"] if strict else []), cwd=HERE,
+    # (#93: plain `make design` is the strict flow now; the old standard mode is the developer flow, DEV_UNCERTIFIED=1)
+    p = subprocess.Popen(["make", "design", f"V={v}", f"TOP={top}"] + ([] if strict else ["DEV_UNCERTIFIED=1"]), cwd=HERE,
                          env=dict(os.environ, C10LP_GOALD="1"), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          text=True, start_new_session=True)
     try:

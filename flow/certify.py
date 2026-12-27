@@ -630,23 +630,43 @@ def clear_warnings(top: str, path: str | None = None) -> list:
             for b_, n in sorted(fan.items(), key=lambda t: -t[1]) if n >= CLEAR_FANOUT_WARN]
 
 
+_H_NOCODE = "no measured or solved code yet; Coverage (#84)"
+_H_REFUSED = "Quartus refuses this PIP here: no certified route can use it"
+_H_LONG = "long wire into R24 / C16: waits for #80's validation"
+_H_EXIST = "not seen used by Quartus at this position: a probe showing it exists"
+_H_HOLE = "next to the LAB grid's hole: a measurement at this position"
+_H_HELD = "held: a measurement disagrees or is pending (see the reason's issue)"
+# #93 (Kepler): the hint for each reason certify gives, by its exact text (the f-string reasons by their fixed prefix);
+# tests/test_unblock_hint.py fails on a reason in this file with no entry, so a new reason can't land on a wrong hint
+UNBLOCK = {
+    "not measured": _H_NOCODE,
+    "not priced": _H_NOCODE,
+    "not: Quartus refuses it in forced routes and never routes it (d1_excluded.json, #54)": _H_REFUSED,
+    "not: refused by Quartus in a cross-check (hopfix.json)": _H_REFUSED,
+    "not: long wire -> R24 / C16, not yet validated (#80: the extra R24 cell's rule is unknown)": _H_LONG,
+    "not: not shown to exist at this position (existence gate)": _H_EXIST,
+    "not: interior code at an irregular position, never seen used there (#72)": _H_EXIST,
+    "not: this source kind never drives this wire index here in the corpus (edge numbering)": _H_EXIST,
+    "not: next to the LAB grid's hole (class codes don't apply)": _H_HOLE,
+    "not: class key held by the chip-wide association check (assoc_hold.json, #60)": _H_HELD,
+    "not: held by the chip-wide association check (assoc_hold.json, #60)": _H_HELD,
+    "not: code outside its mux block (mux_outliers.json, #60)": _H_HELD,
+    "not: the class solution differs from these cells": _H_HELD,
+    "not: the direct measurement differs from the model's cells": _H_HELD,
+}
+UNBLOCK_PREFIX = (("not: cells differ from", _H_HELD), ("not: held (", _H_HELD))
+
+
 def unblock_hint(reason: str) -> str:
-    """#93: what would make a missing hop certifiable, from certify's own reason (tests/test_unblock_hint.py checks every
-    reason certify can give maps to a hint, so the message can't drift from the reason)."""
+    """#93: what would make a missing hop certifiable, from certify's own reason (UNBLOCK, by exact text)."""
     if not reason.startswith("not"):
         return f"no measured or solved code yet (the model's source: {reason}); Coverage (#84)"
-    if "refuse" in reason:
-        return "Quartus refuses this PIP here: no certified route can use it"
-    if "#80" in reason:
-        return "long wire into R24 / C16: waits for #80's validation"
-    if "existence" in reason or "never drives" in reason or "never seen used" in reason:
-        return "not seen used by Quartus at this position: a probe showing it exists"
-    if "hole" in reason:
-        return "next to the LAB grid's hole: a measurement at this position"
-    if "held" in reason or "mux block" in reason or "differ" in reason:
-        return "held: a measurement disagrees or is pending (see the reason's issue)"
-    return "no measured or solved code yet; Coverage (#84)"
-
+    if reason in UNBLOCK:
+        return UNBLOCK[reason]
+    for pre, h in UNBLOCK_PREFIX:
+        if reason.startswith(pre):
+            return h
+    return f"(no hint for this reason yet: {reason})"
 
 def main() -> int:
     if len(sys.argv) == 3 and sys.argv[1] == "--strict":
