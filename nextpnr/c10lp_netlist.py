@@ -33,6 +33,33 @@ PAD = {"N3": (1, 0), "P3": (3, 0), "R3": (3, 0), "T3": (3, 0)}   # their pad til
 RADIUS = 6                                                # LABs (Manhattan) around the output LE for pin-fed LUTs
 
 
+
+def _certified_out_starts(ssp: str, lib_out: dict) -> set:
+    """The output-path starts (x, y, LE/2) whose whole pin path is certified (every hop in ssp, the active mode's
+    decoder cache). #88: loading the 41 MB table cost ~0.8 s per strict build; the answer is cached next to it, keyed by
+    the content hash of the table and of the pin path library, written atomically."""
+    import hashlib
+    import re
+    h = hashlib.sha256(open(ssp, "rb").read())
+    h.update(json.dumps(lib_out, sort_keys=True).encode())
+    key, cp = h.hexdigest(), ssp + ".outstarts.json"
+    try:
+        d = json.load(open(cp))
+        if d.get("key") == key:
+            return {tuple(t) for t in d["good"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    ok_ = set(json.load(open(ssp)))
+    good = set()
+    for b_, path_ in lib_out.items():
+        m_ = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)$", b_)
+        if m_ and all(f"{a_}->{c_}" in ok_ for a_, c_ in zip(path_, path_[1:])):
+            good.add((int(m_[1]), int(m_[2]), int(m_[3]) // 2))
+    tmp = f"{cp}.{os.getpid()}"
+    json.dump({"key": key, "good": sorted(good)}, open(tmp, "w"))
+    os.replace(tmp, cp)
+    return good
+
 def main() -> int:
     args = sys.argv[1:]
     io = "--io" in args
@@ -249,12 +276,7 @@ def main() -> int:
                 raise SystemExit(f"{os.path.relpath(ssp, HERE)} is missing: run python3 flow/sdecode.py build first "
                                  "(strict builds filter the output pin's paths with it)")
             if os.environ.get("C10LP_STRICT") == "1":
-                ok_ = set(json.load(open(ssp)))
-                good = set()
-                for b_, path_ in lib_out.items():
-                    m_ = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)$", b_)
-                    if m_ and all(f"{a_}->{c_}" in ok_ for a_, c_ in zip(path_, path_[1:])):
-                        good.add((int(m_[1]), int(m_[2]), int(m_[3]) // 2))
+                good = _certified_out_starts(ssp, lib_out)
                 cand = sorted(set(cand) & good) or cand
             oi_ = next(i for i, d in design.items() if d["net"] == out_net or (d["registered"] and d["q"] == out_net))
             regions[oi_] = [list(c) for c in cand]

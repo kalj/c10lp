@@ -36,3 +36,4 @@ A standing record, reviewed in each retro ("tools and workflow: anything slow or
 | 2026-12-26 | `modecmp.py` E2 baseline (#85), `--jobs 6` | 260 designs x 2 modes | ~1 h | | strict median +6..+14 s per design -> #88 |
 | 2026-12-27 | `sdecode.py` one strict decode (#88: normalised table cached) | 1 design | 4.3 -> 2.6 s | 48 MB cache file | cold 5.5 s once per table change |
 | 2026-12-27 | `snetlist.py` proof, staged by depth (#88) | 145 designs | 4.8 -> ~0.2 s (143 at depth 2) | | 2 fall through to depth 10 |
+| 2026-12-27 | `c10lp_netlist.py` certified output starts cached (#88) | 1 design | netlist step 0.9 -> 0.1 s | | strict build without Quartus 8.9 -> 8.0 s |
