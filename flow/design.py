@@ -183,7 +183,9 @@ def main() -> int:
                 print(ln)
     if strict:
         # #88: the independent decode reads only the bitstream, so its first attempt runs alongside certify (~2 s of wall
-        # time); it is used only if certify certifies, exactly as before, and discarded otherwise
+        # time); it is used only if certify certifies, exactly as before, and discarded otherwise. A decode that fails or
+        # is incomplete still stops the build as before: its result (c) is checked on the same path below (the stale-cache
+        # retry, then "decode incomplete" refuses), only after certify's verdict (Kepler on #88)
         dec_ = os.path.join(OUT, f"decoded_{top}.pkl")       # the decode, reused by snetlist.py (issue #23)
         if os.path.exists(dec_):
             os.remove(dec_)

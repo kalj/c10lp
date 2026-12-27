@@ -252,18 +252,22 @@ def _normalised():
     return sw, collections.defaultdict(list, byfirst)
 
 
+# every file rule_bundles reads, tables and code (tests/test_rule_bundles_cache.py fails if it opens one not listed here)
+_RB_INPUTS = (os.path.join(OUT, "ctlmux.json"), os.path.join(HERE, "data", "le_output_select.json"),
+              os.path.join(OUT, "limux_dw.json"), os.path.join(HERE, "data", "ff_control.json"),
+              os.path.abspath(__file__), os.path.join(HERE, "flow", "asm.py"), os.path.join(HERE, "lib", "lutpos.py"),
+              os.path.join(HERE, "lib", "routegraph.py"), os.path.join(HERE, "lib", "routemap.py"))
+
+
 def _rule_bundles_cached(labs) -> dict:
     """rule_bundles(labs), cached per LAB (#88: ~1.4 s per decode, the same every run). rule_bundles is separable by LAB
-    (the merge of per-LAB results equals one call over the same LABs; checked on random LAB sets), so each LAB's result
-    is kept in out/rule_bundles_cache/<key>/, keyed by the content hash of every input it reads, tables and code;
-    written atomically."""
+    (tests/test_rule_bundles_cache.py: the cached result equals a fresh call), so each LAB's result is kept in
+    out/rule_bundles_cache/<key>/, keyed by the content hash of every input in _RB_INPUTS; each pickle carries its
+    payload's hash, so a damaged one is rebuilt (Kepler on #88: the decoder must not fail silently); written atomically."""
     import hashlib
     import pickle
     h = hashlib.sha256()
-    for f in (os.path.join(OUT, "ctlmux.json"), os.path.join(HERE, "data", "le_output_select.json"),
-              os.path.join(OUT, "limux_dw.json"), os.path.join(HERE, "data", "ff_control.json"),
-              os.path.abspath(__file__), os.path.join(HERE, "flow", "asm.py"), os.path.join(HERE, "lib", "lutpos.py"),
-              os.path.join(HERE, "lib", "routegraph.py"), os.path.join(HERE, "lib", "routemap.py")):
+    for f in _RB_INPUTS:
         h.update(open(f, "rb").read())
     d = os.path.join(OUT, "rule_bundles_cache", h.hexdigest()[:24])
     os.makedirs(d, exist_ok=True)
@@ -271,16 +275,20 @@ def _rule_bundles_cached(labs) -> dict:
     for x, y in sorted(set(labs)):
         p = os.path.join(d, f"X{x}_Y{y}.pkl")
         try:
-            out.update(pickle.load(open(p, "rb")))
-            continue
-        except (OSError, EOFError, pickle.UnpicklingError):
+            e = pickle.load(open(p, "rb"))
+            if hashlib.sha256(e["data"]).hexdigest() == e["sha"]:
+                out.update(pickle.loads(e["data"]))
+                continue
+        except (OSError, EOFError, pickle.UnpicklingError, KeyError, TypeError):
             pass
         rb = rule_bundles([(x, y)])
+        data = pickle.dumps(rb, protocol=pickle.HIGHEST_PROTOCOL)
         tmp = f"{p}.{os.getpid()}"
-        pickle.dump(rb, open(tmp, "wb"), protocol=pickle.HIGHEST_PROTOCOL)
+        pickle.dump({"sha": hashlib.sha256(data).hexdigest(), "data": data}, open(tmp, "wb"), protocol=pickle.HIGHEST_PROTOCOL)
         os.replace(tmp, p)
         out.update(rb)
     return out
+
 
 class Decoder:
     def __init__(self):
