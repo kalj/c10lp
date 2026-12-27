@@ -226,6 +226,9 @@ def main() -> int:
                 break
             j -= 1
     json.dump(ref, open(os.path.join(OUT, f"ycheck_{top}_refused.json"), "w"))
+    # every branch Quartus didn't follow, in full (#89, Kepler: a branch of certified PIPs only would be a false-certificate
+    # risk; the printout below shows six): [signal, our path, sink]
+    json.dump([[w[0], list(w[1]), w[2]] for w in sorted(want - have)], open(os.path.join(OUT, f"ycheck_{top}_unhonoured.json"), "w"))
     if ref:
         print("  refused hops:", ref)
     for w in sorted(want - have)[:6]:

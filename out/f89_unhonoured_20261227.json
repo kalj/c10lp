@@ -1,0 +1,2085 @@
+[
+{
+"design": "mc893001",
+"signal": "r_le1",
+"sink": "n19",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X6_Y9_N0_I1",
+"C4_X6_Y5_N0_I13",
+"C4_X6_Y4_N0_I23",
+"C4_X6_Y2_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y2_N0_I14"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"C4_X6_Y4_N0_I23->C4_X6_Y2_N0_I23"
+]
+},
+{
+"design": "mc893001",
+"signal": "r_le1",
+"sink": "n21",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X6_Y9_N0_I1",
+"C4_X6_Y5_N0_I13",
+"C4_X6_Y4_N0_I23",
+"C4_X6_Y2_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y2_N0_I14"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"C4_X6_Y4_N0_I23->C4_X6_Y2_N0_I23"
+]
+},
+{
+"design": "mc893002",
+"signal": "r_le3",
+"sink": "n23",
+"path": [
+"LE_BUFFER_X7_Y3_N0_I1",
+"C4_X6_Y4_N0_I1",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I18"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I1->LOCAL_INTERCONNECT_X7_Y4_N0_I18"
+]
+},
+{
+"design": "mc893002",
+"signal": "r_le6",
+"sink": "n23",
+"path": [
+"LE_BUFFER_X7_Y3_N0_I5",
+"C4_X6_Y4_N0_I2",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I2->LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+]
+},
+{
+"design": "mc893002",
+"signal": "r_le6",
+"sink": "n24",
+"path": [
+"LE_BUFFER_X7_Y3_N0_I5",
+"C4_X6_Y4_N0_I2",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I2->LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+]
+},
+{
+"design": "mc893010",
+"signal": "r_le10",
+"sink": "n24",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I8",
+"C4_X4_Y6_N0_I3",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I7"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893011",
+"signal": "r_le28",
+"sink": "n49",
+"path": [
+"LE_BUFFER_X3_Y4_N0_I10",
+"R4_X0_Y4_N0_I23",
+"C4_X1_Y5_N0_I5",
+"R4_X2_Y6_N0_I4",
+"C4_X2_Y2_N0_I15",
+"LOCAL_INTERCONNECT_X3_Y2_N0_I19"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y4_N0_I10->R4_X0_Y4_N0_I23",
+"R4_X0_Y4_N0_I23->C4_X1_Y5_N0_I5",
+"R4_X2_Y6_N0_I4->C4_X2_Y2_N0_I15"
+]
+},
+{
+"design": "mc893011",
+"signal": "r_le28",
+"sink": "n75",
+"path": [
+"LE_BUFFER_X3_Y4_N0_I10",
+"R4_X0_Y4_N0_I23",
+"C4_X1_Y5_N0_I5",
+"R4_X2_Y6_N0_I4",
+"C4_X2_Y2_N0_I15",
+"LOCAL_INTERCONNECT_X3_Y2_N0_I19"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y4_N0_I10->R4_X0_Y4_N0_I23",
+"R4_X0_Y4_N0_I23->C4_X1_Y5_N0_I5",
+"R4_X2_Y6_N0_I4->C4_X2_Y2_N0_I15"
+]
+},
+{
+"design": "mc893012",
+"signal": "r_le0",
+"sink": "n72",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I2",
+"R4_X5_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X5_Y5_N0_I20",
+"C4_X5_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I20->C4_X5_Y3_N0_I23"
+]
+},
+{
+"design": "mc893012",
+"signal": "r_le1",
+"sink": "n85",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I1",
+"C4_X3_Y5_N0_I0",
+"R4_X4_Y5_N0_I14",
+"C4_X4_Y6_N0_I10",
+"R4_X5_Y8_N0_I13",
+"C4_X7_Y9_N0_I10",
+"R4_X4_Y9_N0_I28",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893012",
+"signal": "r_le20",
+"sink": "n93",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I20",
+"C4_X5_Y5_N0_I7",
+"C4_X5_Y7_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I7"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893013",
+"signal": "r_le10",
+"sink": "n26",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I8",
+"R4_X0_Y5_N0_I18",
+"C4_X1_Y6_N0_I1",
+"R4_X2_Y6_N0_I4",
+"C4_X4_Y2_N0_I15",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I4"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I8->R4_X0_Y5_N0_I18",
+"R4_X0_Y5_N0_I18->C4_X1_Y6_N0_I1"
+]
+},
+{
+"design": "mc893013",
+"signal": "r_le12",
+"sink": "n81",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I6",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X6_Y5_N0_I14",
+"C4_X6_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I7"
+],
+"uncertified": [
+"C4_X6_Y5_N0_I14->C4_X6_Y3_N0_I17"
+]
+},
+{
+"design": "mc893013",
+"signal": "r_le17",
+"sink": "n90",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"R4_X1_Y4_N0_I23",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I20"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893013",
+"signal": "r_le35",
+"sink": "n60",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I8",
+"C4_X4_Y6_N0_I3",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893013",
+"signal": "r_le35",
+"sink": "n89",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I8",
+"C4_X4_Y6_N0_I3",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893013",
+"signal": "r_le41",
+"sink": "n24",
+"path": [
+"LE_BUFFER_X5_Y6_N0_I12",
+"C4_X5_Y2_N0_I16",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I28"
+],
+"uncertified": [
+"C4_X5_Y2_N0_I16->LOCAL_INTERCONNECT_X6_Y4_N0_I28"
+]
+},
+{
+"design": "mc893014",
+"signal": "r_le15",
+"sink": "n99",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I9",
+"C4_X4_Y6_N0_I3",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I7"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893014",
+"signal": "r_le3",
+"sink": "n84",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I0",
+"C4_X5_Y6_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893014",
+"signal": "r_le39",
+"sink": "n100",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I6",
+"C4_X6_Y4_N0_I2",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I2->LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+]
+},
+{
+"design": "mc893014",
+"signal": "r_le39",
+"sink": "n96",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I6",
+"C4_X6_Y4_N0_I2",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I2->LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+]
+},
+{
+"design": "mc893014",
+"signal": "r_le7",
+"sink": "n98",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I2",
+"R4_X5_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893014",
+"signal": "r_le8",
+"sink": "n48",
+"path": [
+"LE_BUFFER_X5_Y4_N0_I0",
+"R4_X6_Y4_N0_I2",
+"C4_X8_Y5_N0_I2",
+"C4_X8_Y9_N0_I2",
+"R4_X5_Y9_N0_I27",
+"C4_X5_Y5_N0_I19",
+"C4_X5_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I19->C4_X5_Y3_N0_I23"
+]
+},
+{
+"design": "mc893015",
+"signal": "r_le26",
+"sink": "n75",
+"path": [
+"LE_BUFFER_X5_Y4_N0_I17",
+"C4_X5_Y5_N0_I7",
+"C4_X5_Y7_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y3_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893016",
+"signal": "r_le4",
+"sink": "n10",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893017",
+"signal": "r_le51",
+"sink": "n43",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893017",
+"signal": "r_le51",
+"sink": "n49",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893019",
+"signal": "r_le1",
+"sink": "n27",
+"path": [
+"LE_BUFFER_X7_Y4_N0_I31",
+"R4_X8_Y4_N0_I14",
+"C4_X8_Y5_N0_I10",
+"R4_X5_Y7_N0_I29",
+"C4_X5_Y8_N0_I9",
+"R4_X6_Y8_N0_I14",
+"C4_X6_Y4_N0_I22",
+"C4_X6_Y2_N0_I23",
+"LOCAL_INTERCONNECT_X7_Y3_N0_I29"
+],
+"uncertified": [
+"LE_BUFFER_X7_Y4_N0_I31->R4_X8_Y4_N0_I14",
+"C4_X6_Y4_N0_I22->C4_X6_Y2_N0_I23"
+]
+},
+{
+"design": "mc893019",
+"signal": "r_le11",
+"sink": "n12",
+"path": [
+"LE_BUFFER_X7_Y4_N0_I4",
+"R4_X4_Y4_N0_I22",
+"R4_X0_Y4_N0_I23",
+"C4_X1_Y5_N0_I5",
+"R4_X2_Y6_N0_I4",
+"R4_X6_Y6_N0_I7",
+"C4_X6_Y2_N0_I17",
+"LOCAL_INTERCONNECT_X7_Y3_N0_I33"
+],
+"uncertified": [
+"R4_X4_Y4_N0_I22->R4_X0_Y4_N0_I23",
+"R4_X0_Y4_N0_I23->C4_X1_Y5_N0_I5"
+]
+},
+{
+"design": "mc893019",
+"signal": "r_le4",
+"sink": "n15",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I6",
+"C4_X6_Y4_N0_I2",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I2->LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+]
+},
+{
+"design": "mc893021",
+"signal": "r_le16",
+"sink": "n8",
+"path": [
+"LE_BUFFER_X3_Y4_N0_I19",
+"R4_X0_Y4_N0_I25",
+"C4_X2_Y5_N0_I6",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I21"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y4_N0_I19->R4_X0_Y4_N0_I25",
+"R4_X0_Y4_N0_I25->C4_X2_Y5_N0_I6"
+]
+},
+{
+"design": "mc893021",
+"signal": "r_le16",
+"sink": "n40",
+"path": [
+"LE_BUFFER_X3_Y4_N0_I19",
+"R4_X0_Y4_N0_I25",
+"C4_X2_Y5_N0_I6",
+"LOCAL_INTERCONNECT_X3_Y6_N0_I33"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y4_N0_I19->R4_X0_Y4_N0_I25",
+"R4_X0_Y4_N0_I25->C4_X2_Y5_N0_I6"
+]
+},
+{
+"design": "mc893021",
+"signal": "r_le21",
+"sink": "n26",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I12",
+"R4_X5_Y4_N0_I4",
+"C4_X7_Y5_N0_I3",
+"R4_X4_Y5_N0_I21",
+"R4_X0_Y5_N0_I18",
+"C4_X2_Y6_N0_I1",
+"LOCAL_INTERCONNECT_X3_Y6_N0_I18"
+],
+"uncertified": [
+"R4_X4_Y5_N0_I21->R4_X0_Y5_N0_I18",
+"R4_X0_Y5_N0_I18->C4_X2_Y6_N0_I1"
+]
+},
+{
+"design": "mc893022",
+"signal": "r_le13",
+"sink": "n73",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I19",
+"R4_X0_Y5_N0_I27",
+"C4_X1_Y6_N0_I8",
+"C4_X1_Y9_N0_I8",
+"R4_X2_Y10_N0_I4",
+"C4_X2_Y6_N0_I15",
+"C4_X2_Y2_N0_I15",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I24"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I19->R4_X0_Y5_N0_I27",
+"R4_X0_Y5_N0_I27->C4_X1_Y6_N0_I8",
+"R4_X2_Y10_N0_I4->C4_X2_Y6_N0_I15",
+"C4_X2_Y6_N0_I15->C4_X2_Y2_N0_I15"
+]
+},
+{
+"design": "mc893022",
+"signal": "r_le13",
+"sink": "n49",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I19",
+"R4_X0_Y5_N0_I27",
+"C4_X1_Y6_N0_I8",
+"C4_X1_Y9_N0_I8",
+"R4_X2_Y10_N0_I4",
+"C4_X3_Y6_N0_I15",
+"C4_X3_Y3_N0_I15",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I4"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I19->R4_X0_Y5_N0_I27",
+"R4_X0_Y5_N0_I27->C4_X1_Y6_N0_I8"
+]
+},
+{
+"design": "mc893022",
+"signal": "r_le27",
+"sink": "n68",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I8",
+"C4_X4_Y6_N0_I3",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893022",
+"signal": "r_le32",
+"sink": "n70",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I5",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"R4_X1_Y4_N0_I23",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I20"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893024",
+"signal": "r_le10",
+"sink": "n57",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I24",
+"C4_X5_Y5_N0_I9",
+"R4_X6_Y8_N0_I14",
+"C4_X6_Y4_N0_I22",
+"C4_X6_Y2_N0_I23",
+"LOCAL_INTERCONNECT_X7_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I22->C4_X6_Y2_N0_I23"
+]
+},
+{
+"design": "mc893024",
+"signal": "r_le19",
+"sink": "n53",
+"path": [
+"LE_BUFFER_X7_Y3_N0_I7",
+"C4_X6_Y4_N0_I2",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I2->LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+]
+},
+{
+"design": "mc893025",
+"signal": "r_le6",
+"sink": "n40",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I3",
+"C4_X4_Y6_N0_I2",
+"R4_X5_Y9_N0_I1",
+"C4_X7_Y5_N0_I13",
+"R4_X4_Y5_N0_I19",
+"R4_X0_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+],
+"uncertified": [
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I19",
+"R4_X0_Y5_N0_I19->LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+]
+},
+{
+"design": "mc893026",
+"signal": "r_le22",
+"sink": "n83",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893026",
+"signal": "r_le38",
+"sink": "n37",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I3",
+"C4_X3_Y6_N0_I2",
+"C4_X3_Y10_N0_I2",
+"R4_X4_Y13_N0_I3",
+"C4_X4_Y9_N0_I14",
+"C4_X4_Y7_N0_I17",
+"C4_X4_Y4_N0_I17",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I7"
+],
+"uncertified": [
+"C4_X4_Y9_N0_I14->C4_X4_Y7_N0_I17"
+]
+},
+{
+"design": "mc893026",
+"signal": "r_le38",
+"sink": "n58",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I3",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y3_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893026",
+"signal": "r_le38",
+"sink": "n104",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I3",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X6_Y5_N0_I14",
+"C4_X6_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I7"
+],
+"uncertified": [
+"C4_X6_Y5_N0_I14->C4_X6_Y3_N0_I17"
+]
+},
+{
+"design": "mc893026",
+"signal": "r_le38",
+"sink": "n99",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I3",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X6_Y5_N0_I14",
+"C4_X6_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I7"
+],
+"uncertified": [
+"C4_X6_Y5_N0_I14->C4_X6_Y3_N0_I17"
+]
+},
+{
+"design": "mc893027",
+"signal": "r_le28",
+"sink": "n86",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I2",
+"C4_X5_Y6_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893028",
+"signal": "r_le0",
+"sink": "n55",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893029",
+"signal": "r_le20",
+"sink": "n61",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I3",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893030",
+"signal": "r_le41",
+"sink": "n81",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893030",
+"signal": "r_le41",
+"sink": "n75",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893031",
+"signal": "r_le1",
+"sink": "n34",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X6_Y9_N0_I1",
+"C4_X6_Y5_N0_I13",
+"C4_X6_Y4_N0_I23",
+"C4_X6_Y2_N0_I23",
+"LOCAL_INTERCONNECT_X7_Y2_N0_I29"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"C4_X6_Y4_N0_I23->C4_X6_Y2_N0_I23"
+]
+},
+{
+"design": "mc893031",
+"signal": "r_le9",
+"sink": "n70",
+"path": [
+"LE_BUFFER_X5_Y3_N0_I0",
+"R4_X6_Y3_N0_I1",
+"C4_X6_Y4_N0_I1",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I18"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I1->LOCAL_INTERCONNECT_X7_Y4_N0_I18"
+]
+},
+{
+"design": "mc893032",
+"signal": "r_le0",
+"sink": "n21",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I7"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893032",
+"signal": "r_le0",
+"sink": "n27",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"R4_X1_Y4_N0_I23",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I20"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893032",
+"signal": "r_le25",
+"sink": "n62",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I2",
+"R4_X5_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X5_Y5_N0_I20",
+"C4_X5_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I20->C4_X5_Y3_N0_I23"
+]
+},
+{
+"design": "mc893033",
+"signal": "r_le8",
+"sink": "n51",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I0",
+"R4_X5_Y5_N0_I2",
+"C4_X7_Y6_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893034",
+"signal": "r_le4",
+"sink": "n31",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893035",
+"signal": "r_le17",
+"sink": "n8",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I8",
+"R4_X0_Y5_N0_I18",
+"C4_X1_Y6_N0_I1",
+"R4_X2_Y6_N0_I4",
+"C4_X4_Y2_N0_I15",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I11"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I8->R4_X0_Y5_N0_I18",
+"R4_X0_Y5_N0_I18->C4_X1_Y6_N0_I1"
+]
+},
+{
+"design": "mc893037",
+"signal": "r_le17",
+"sink": "n101",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I29",
+"R4_X0_Y5_N0_I29",
+"C4_X1_Y6_N0_I9",
+"R4_X2_Y9_N0_I11",
+"C4_X4_Y5_N0_I19",
+"C4_X4_Y2_N0_I19",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I30"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I29->R4_X0_Y5_N0_I29",
+"R4_X0_Y5_N0_I29->C4_X1_Y6_N0_I9"
+]
+},
+{
+"design": "mc893037",
+"signal": "r_le17",
+"sink": "n69",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I29",
+"R4_X0_Y5_N0_I29",
+"C4_X1_Y6_N0_I9",
+"R4_X2_Y9_N0_I11",
+"C4_X4_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X5_Y5_N0_I35"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I29->R4_X0_Y5_N0_I29",
+"R4_X0_Y5_N0_I29->C4_X1_Y6_N0_I9"
+]
+},
+{
+"design": "mc893037",
+"signal": "r_le17",
+"sink": "n107",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I29",
+"R4_X0_Y5_N0_I32",
+"C4_X1_Y6_N0_I11",
+"C4_X1_Y10_N0_I11",
+"R4_X2_Y10_N0_I16",
+"C4_X2_Y6_N0_I14",
+"C4_X2_Y3_N0_I14",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I31"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I29->R4_X0_Y5_N0_I32",
+"R4_X0_Y5_N0_I32->C4_X1_Y6_N0_I11",
+"R4_X2_Y10_N0_I16->C4_X2_Y6_N0_I14",
+"C4_X2_Y6_N0_I14->C4_X2_Y3_N0_I14"
+]
+},
+{
+"design": "mc893037",
+"signal": "r_le24",
+"sink": "n113",
+"path": [
+"LE_BUFFER_X4_Y6_N0_I0",
+"R4_X5_Y6_N0_I1",
+"C4_X5_Y7_N0_I1",
+"R4_X6_Y9_N0_I2",
+"C4_X7_Y5_N0_I13",
+"R4_X4_Y5_N0_I19",
+"R4_X0_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+],
+"uncertified": [
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I19",
+"R4_X0_Y5_N0_I19->LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+]
+},
+{
+"design": "mc893037",
+"signal": "r_le24",
+"sink": "n63",
+"path": [
+"LE_BUFFER_X4_Y6_N0_I0",
+"R4_X5_Y6_N0_I1",
+"C4_X5_Y7_N0_I1",
+"R4_X6_Y9_N0_I2",
+"C4_X7_Y5_N0_I13",
+"R4_X4_Y5_N0_I19",
+"R4_X0_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+],
+"uncertified": [
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I19",
+"R4_X0_Y5_N0_I19->LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+]
+},
+{
+"design": "mc893037",
+"signal": "r_le35",
+"sink": "n38",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I9",
+"C4_X4_Y6_N0_I3",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893038",
+"signal": "r_le11",
+"sink": "n24",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I29",
+"R4_X0_Y5_N0_I32",
+"C4_X1_Y6_N0_I11",
+"C4_X1_Y10_N0_I11",
+"R4_X2_Y10_N0_I16",
+"C4_X2_Y6_N0_I14",
+"C4_X2_Y3_N0_I14",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I31"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I29->R4_X0_Y5_N0_I32",
+"R4_X0_Y5_N0_I32->C4_X1_Y6_N0_I11",
+"R4_X2_Y10_N0_I16->C4_X2_Y6_N0_I14",
+"C4_X2_Y6_N0_I14->C4_X2_Y3_N0_I14"
+]
+},
+{
+"design": "mc893039",
+"signal": "r_le16",
+"sink": "n72",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I5",
+"R4_X5_Y5_N0_I4",
+"R4_X8_Y5_N0_I16",
+"C4_X8_Y6_N0_I2",
+"R4_X5_Y6_N0_I25",
+"C4_X5_Y2_N0_I18",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I15"
+],
+"uncertified": [
+"C4_X5_Y2_N0_I18->LOCAL_INTERCONNECT_X6_Y4_N0_I15"
+]
+},
+{
+"design": "mc893040",
+"signal": "r_le0",
+"sink": "n63",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I3",
+"C4_X3_Y5_N0_I2",
+"C4_X3_Y9_N0_I2",
+"C4_X3_Y13_N0_I2",
+"R4_X4_Y13_N0_I13",
+"R4_X8_Y13_N0_I13",
+"C4_X8_Y9_N0_I21",
+"R4_X5_Y9_N0_I32",
+"C4_X4_Y5_N0_I23",
+"C4_X4_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X5_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I23->C4_X4_Y3_N0_I23"
+]
+},
+{
+"design": "mc893040",
+"signal": "r_le22",
+"sink": "n73",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I21",
+"R4_X5_Y4_N0_I10",
+"C4_X5_Y5_N0_I7",
+"C4_X5_Y7_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y3_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893040",
+"signal": "r_le28",
+"sink": "n73",
+"path": [
+"LE_BUFFER_X5_Y4_N0_I9",
+"C4_X4_Y5_N0_I4",
+"C4_X4_Y8_N0_I4",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y3_N0_I7"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893040",
+"signal": "r_le6",
+"sink": "n64",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893040",
+"signal": "r_le6",
+"sink": "n74",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893041",
+"signal": "r_le0",
+"sink": "n17",
+"path": [
+"LE_BUFFER_X8_Y4_N0_I3",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X5_Y5_N0_I20",
+"C4_X5_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I20->C4_X5_Y3_N0_I23"
+]
+},
+{
+"design": "mc893042",
+"signal": "r_le15",
+"sink": "n77",
+"path": [
+"LE_BUFFER_X3_Y4_N0_I12",
+"R4_X0_Y4_N0_I23",
+"C4_X1_Y5_N0_I5",
+"C4_X1_Y9_N0_I5",
+"R4_X2_Y10_N0_I4",
+"C4_X4_Y6_N0_I15",
+"R4_X1_Y8_N0_I24",
+"C4_X3_Y4_N0_I17",
+"C4_X3_Y2_N0_I23",
+"LOCAL_INTERCONNECT_X3_Y2_N0_I14"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y4_N0_I12->R4_X0_Y4_N0_I23",
+"R4_X0_Y4_N0_I23->C4_X1_Y5_N0_I5"
+]
+},
+{
+"design": "mc893042",
+"signal": "r_le17",
+"sink": "n81",
+"path": [
+"LE_BUFFER_X4_Y3_N0_I14",
+"R4_X1_Y3_N0_I24",
+"C4_X1_Y4_N0_I5",
+"C4_X1_Y8_N0_I5",
+"R4_X2_Y8_N0_I16",
+"C4_X2_Y4_N0_I14",
+"C4_X2_Y2_N0_I17",
+"LOCAL_INTERCONNECT_X3_Y2_N0_I33"
+],
+"uncertified": [
+"C4_X1_Y4_N0_I5->C4_X1_Y8_N0_I5",
+"C4_X2_Y4_N0_I14->C4_X2_Y2_N0_I17"
+]
+},
+{
+"design": "mc893042",
+"signal": "r_le21",
+"sink": "n114",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I10",
+"C4_X4_Y5_N0_I4",
+"C4_X4_Y8_N0_I4",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y3_N0_I7"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893042",
+"signal": "r_le23",
+"sink": "n115",
+"path": [
+"LE_BUFFER_X3_Y2_N0_I8",
+"R4_X0_Y2_N0_I18",
+"C4_X1_Y3_N0_I1",
+"LOCAL_INTERCONNECT_X2_Y4_N0_I16"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y2_N0_I8->R4_X0_Y2_N0_I18",
+"R4_X0_Y2_N0_I18->C4_X1_Y3_N0_I1"
+]
+},
+{
+"design": "mc893042",
+"signal": "r_le30",
+"sink": "n34",
+"path": [
+"LE_BUFFER_X3_Y3_N0_I10",
+"R4_X0_Y3_N0_I27",
+"C4_X1_Y4_N0_I8",
+"C4_X1_Y7_N0_I8",
+"C4_X1_Y11_N0_I8",
+"R4_X2_Y12_N0_I16",
+"C4_X2_Y8_N0_I14",
+"C4_X2_Y5_N0_I14",
+"C4_X2_Y2_N0_I14",
+"LOCAL_INTERCONNECT_X3_Y2_N0_I18"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y3_N0_I10->R4_X0_Y3_N0_I27",
+"R4_X0_Y3_N0_I27->C4_X1_Y4_N0_I8",
+"C4_X1_Y4_N0_I8->C4_X1_Y7_N0_I8",
+"C4_X1_Y7_N0_I8->C4_X1_Y11_N0_I8",
+"C4_X2_Y5_N0_I14->C4_X2_Y2_N0_I14"
+]
+},
+{
+"design": "mc893042",
+"signal": "r_le51",
+"sink": "n49",
+"path": [
+"LE_BUFFER_X3_Y3_N0_I2",
+"R4_X4_Y3_N0_I2",
+"C4_X5_Y4_N0_I2",
+"C4_X5_Y8_N0_I2",
+"C4_X5_Y12_N0_I2",
+"R4_X6_Y13_N0_I10",
+"R4_X9_Y13_N0_I12",
+"C4_X10_Y9_N0_I20",
+"R4_X7_Y9_N0_I26",
+"R4_X3_Y9_N0_I33",
+"C4_X2_Y5_N0_I20",
+"C4_X2_Y2_N0_I20",
+"LOCAL_INTERCONNECT_X3_Y2_N0_I25"
+],
+"uncertified": [
+"C4_X10_Y9_N0_I20->R4_X7_Y9_N0_I26",
+"C4_X2_Y5_N0_I20->C4_X2_Y2_N0_I20"
+]
+},
+{
+"design": "mc893042",
+"signal": "r_le6",
+"sink": "n111",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I7"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893043",
+"signal": "r_le4",
+"sink": "n15",
+"path": [
+"LE_BUFFER_X6_Y5_N0_I0",
+"R4_X7_Y5_N0_I2",
+"C4_X8_Y6_N0_I2",
+"R4_X5_Y6_N0_I25",
+"C4_X5_Y2_N0_I18",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I15"
+],
+"uncertified": [
+"C4_X5_Y2_N0_I18->LOCAL_INTERCONNECT_X6_Y4_N0_I15"
+]
+},
+{
+"design": "mc893046",
+"signal": "r_le18",
+"sink": "n89",
+"path": [
+"LE_BUFFER_X5_Y3_N0_I11",
+"C4_X4_Y4_N0_I4",
+"C4_X4_Y8_N0_I4",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I33"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893046",
+"signal": "r_le7",
+"sink": "n86",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I2",
+"R4_X7_Y4_N0_I2",
+"C4_X8_Y5_N0_I2",
+"C4_X8_Y9_N0_I2",
+"R4_X5_Y9_N0_I27",
+"C4_X5_Y5_N0_I19",
+"C4_X5_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I19->C4_X5_Y3_N0_I23"
+]
+},
+{
+"design": "mc893046",
+"signal": "r_le7",
+"sink": "n21",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893046",
+"signal": "r_le7",
+"sink": "n37",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893047",
+"signal": "r_le10",
+"sink": "n13",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I6",
+"C4_X6_Y4_N0_I2",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I2->LOCAL_INTERCONNECT_X7_Y4_N0_I19"
+]
+},
+{
+"design": "mc893047",
+"signal": "r_le9",
+"sink": "n13",
+"path": [
+"LE_BUFFER_X5_Y3_N0_I0",
+"R4_X6_Y3_N0_I1",
+"C4_X6_Y4_N0_I1",
+"LOCAL_INTERCONNECT_X7_Y4_N0_I18"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I1->LOCAL_INTERCONNECT_X7_Y4_N0_I18"
+]
+},
+{
+"design": "mc893048",
+"signal": "r_le27",
+"sink": "n112",
+"path": [
+"LE_BUFFER_X5_Y4_N0_I11",
+"C4_X4_Y5_N0_I4",
+"C4_X4_Y8_N0_I4",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y3_N0_I7"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893048",
+"signal": "r_le27",
+"sink": "n90",
+"path": [
+"LE_BUFFER_X5_Y4_N0_I11",
+"C4_X4_Y5_N0_I4",
+"C4_X4_Y8_N0_I4",
+"R4_X5_Y9_N0_I16",
+"C4_X5_Y5_N0_I14",
+"C4_X5_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I33"
+],
+"uncertified": [
+"C4_X5_Y5_N0_I14->C4_X5_Y3_N0_I17"
+]
+},
+{
+"design": "mc893048",
+"signal": "r_le45",
+"sink": "n85",
+"path": [
+"LE_BUFFER_X6_Y4_N0_I3",
+"R4_X6_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893048",
+"signal": "r_le6",
+"sink": "n15",
+"path": [
+"LE_BUFFER_X5_Y2_N0_I2",
+"C4_X5_Y3_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X6_Y9_N0_I1",
+"C4_X6_Y5_N0_I13",
+"C4_X6_Y4_N0_I23",
+"C4_X6_Y2_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I14"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I23->C4_X6_Y2_N0_I23"
+]
+},
+{
+"design": "mc893049",
+"signal": "A~input",
+"sink": "n13",
+"path": [
+"C16_X2_Y1_N0_I2",
+"C16_X2_Y2_N0_I0",
+"R4_X3_Y14_N0_I14",
+"C4_X3_Y10_N0_I22",
+"C4_X3_Y8_N0_I23",
+"C4_X3_Y5_N0_I23",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I14"
+],
+"uncertified": [
+"C16_X2_Y2_N0_I0->R4_X3_Y14_N0_I14",
+"R4_X3_Y14_N0_I14->C4_X3_Y10_N0_I22",
+"C4_X3_Y10_N0_I22->C4_X3_Y8_N0_I23"
+]
+},
+{
+"design": "mc893049",
+"signal": "r_le25",
+"sink": "n29",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I5",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893049",
+"signal": "r_le5",
+"sink": "n40",
+"path": [
+"LE_BUFFER_X5_Y4_N0_I30",
+"R4_X5_Y4_N0_I12",
+"C4_X5_Y5_N0_I9",
+"R4_X6_Y8_N0_I14",
+"C4_X6_Y4_N0_I22",
+"C4_X6_Y2_N0_I23",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I14"
+],
+"uncertified": [
+"C4_X6_Y4_N0_I22->C4_X6_Y2_N0_I23"
+]
+},
+{
+"design": "mc893049",
+"signal": "r_le9",
+"sink": "n77",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X6_Y9_N0_I1",
+"C4_X7_Y5_N0_I13",
+"R4_X4_Y5_N0_I19",
+"R4_X0_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I19",
+"R4_X0_Y5_N0_I19->LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+]
+},
+{
+"design": "mc893050",
+"signal": "r_le3",
+"sink": "n47",
+"path": [
+"LE_BUFFER_X5_Y6_N0_I1",
+"C4_X4_Y7_N0_I0",
+"R4_X5_Y8_N0_I14",
+"C4_X7_Y9_N0_I10",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893051",
+"signal": "r_le0",
+"sink": "n28",
+"path": [
+"LE_BUFFER_X4_Y4_N0_I2",
+"R4_X5_Y4_N0_I2",
+"C4_X7_Y5_N0_I2",
+"C4_X7_Y9_N0_I2",
+"R4_X4_Y9_N0_I33",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893051",
+"signal": "r_le22",
+"sink": "n18",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I3",
+"C4_X4_Y6_N0_I2",
+"R4_X5_Y9_N0_I1",
+"C4_X7_Y5_N0_I13",
+"R4_X4_Y5_N0_I19",
+"R4_X0_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+],
+"uncertified": [
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I19",
+"R4_X0_Y5_N0_I19->LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+]
+},
+{
+"design": "mc893053",
+"signal": "r_le33",
+"sink": "n97",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I2",
+"R4_X3_Y3_N0_I17",
+"R4_X0_Y3_N0_I20",
+"C4_X2_Y4_N0_I2",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I26"
+],
+"uncertified": [
+"R4_X3_Y3_N0_I17->R4_X0_Y3_N0_I20",
+"R4_X0_Y3_N0_I20->C4_X2_Y4_N0_I2"
+]
+},
+{
+"design": "mc893053",
+"signal": "r_le42",
+"sink": "n25",
+"path": [
+"LE_BUFFER_X6_Y3_N0_I1",
+"C4_X5_Y4_N0_I0",
+"C4_X5_Y7_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I7"
+],
+"uncertified": [
+"LE_BUFFER_X6_Y3_N0_I1->C4_X5_Y4_N0_I0",
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893053",
+"signal": "r_le8",
+"sink": "n47",
+"path": [
+"LE_BUFFER_X5_Y6_N0_I1",
+"C4_X4_Y7_N0_I0",
+"R4_X5_Y8_N0_I14",
+"C4_X7_Y9_N0_I10",
+"R4_X4_Y9_N0_I28",
+"C4_X3_Y5_N0_I20",
+"C4_X3_Y3_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y4_N0_I29"
+],
+"uncertified": [
+"C4_X3_Y5_N0_I20->C4_X3_Y3_N0_I23"
+]
+},
+{
+"design": "mc893054",
+"signal": "r_le12",
+"sink": "n62",
+"path": [
+"LE_BUFFER_X3_Y4_N0_I19",
+"R4_X0_Y4_N0_I25",
+"C4_X2_Y5_N0_I6",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I21"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y4_N0_I19->R4_X0_Y4_N0_I25",
+"R4_X0_Y4_N0_I25->C4_X2_Y5_N0_I6"
+]
+},
+{
+"design": "mc893054",
+"signal": "r_le17",
+"sink": "n36",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I29",
+"R4_X0_Y5_N0_I29",
+"C4_X1_Y6_N0_I9",
+"R4_X2_Y9_N0_I11",
+"C4_X4_Y5_N0_I19",
+"R4_X1_Y6_N0_I33",
+"C4_X2_Y2_N0_I20",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I28"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I29->R4_X0_Y5_N0_I29",
+"R4_X0_Y5_N0_I29->C4_X1_Y6_N0_I9",
+"R4_X1_Y6_N0_I33->C4_X2_Y2_N0_I20"
+]
+},
+{
+"design": "mc893054",
+"signal": "r_le19",
+"sink": "n36",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I27",
+"R4_X0_Y5_N0_I32",
+"C4_X1_Y6_N0_I11",
+"C4_X1_Y10_N0_I11",
+"R4_X2_Y10_N0_I16",
+"C4_X2_Y6_N0_I14",
+"C4_X2_Y3_N0_I14",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I31"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I27->R4_X0_Y5_N0_I32",
+"R4_X0_Y5_N0_I32->C4_X1_Y6_N0_I11",
+"R4_X2_Y10_N0_I16->C4_X2_Y6_N0_I14",
+"C4_X2_Y6_N0_I14->C4_X2_Y3_N0_I14"
+]
+},
+{
+"design": "mc893054",
+"signal": "r_le19",
+"sink": "n52",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I27",
+"R4_X0_Y5_N0_I32",
+"C4_X1_Y6_N0_I11",
+"C4_X1_Y10_N0_I11",
+"R4_X2_Y10_N0_I16",
+"C4_X2_Y6_N0_I14",
+"C4_X2_Y3_N0_I14",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I31"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I27->R4_X0_Y5_N0_I32",
+"R4_X0_Y5_N0_I32->C4_X1_Y6_N0_I11",
+"R4_X2_Y10_N0_I16->C4_X2_Y6_N0_I14",
+"C4_X2_Y6_N0_I14->C4_X2_Y3_N0_I14"
+]
+},
+{
+"design": "mc893054",
+"signal": "r_le27",
+"sink": "n19",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I17",
+"R4_X0_Y5_N0_I27",
+"C4_X1_Y6_N0_I8",
+"C4_X1_Y9_N0_I8",
+"R4_X2_Y10_N0_I4",
+"C4_X2_Y6_N0_I15",
+"C4_X2_Y3_N0_I15",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I32"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I17->R4_X0_Y5_N0_I27",
+"R4_X0_Y5_N0_I27->C4_X1_Y6_N0_I8",
+"R4_X2_Y10_N0_I4->C4_X2_Y6_N0_I15",
+"C4_X2_Y6_N0_I15->C4_X2_Y3_N0_I15"
+]
+},
+{
+"design": "mc893054",
+"signal": "r_le27",
+"sink": "n80",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I17",
+"R4_X0_Y5_N0_I27",
+"C4_X1_Y6_N0_I8",
+"C4_X1_Y9_N0_I8",
+"R4_X2_Y10_N0_I4",
+"C4_X2_Y6_N0_I15",
+"C4_X2_Y3_N0_I15",
+"LOCAL_INTERCONNECT_X3_Y4_N0_I32"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I17->R4_X0_Y5_N0_I27",
+"R4_X0_Y5_N0_I27->C4_X1_Y6_N0_I8",
+"R4_X2_Y10_N0_I4->C4_X2_Y6_N0_I15",
+"C4_X2_Y6_N0_I15->C4_X2_Y3_N0_I15"
+]
+},
+{
+"design": "mc893054",
+"signal": "r_le30",
+"sink": "n71",
+"path": [
+"LE_BUFFER_X3_Y4_N0_I10",
+"R4_X0_Y4_N0_I23",
+"C4_X1_Y5_N0_I5",
+"R4_X2_Y6_N0_I4",
+"C4_X3_Y2_N0_I15",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I11"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y4_N0_I10->R4_X0_Y4_N0_I23",
+"R4_X0_Y4_N0_I23->C4_X1_Y5_N0_I5"
+]
+},
+{
+"design": "mc893054",
+"signal": "r_le41",
+"sink": "n13",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I5",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I7"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893056",
+"signal": "r_le17",
+"sink": "n68",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I6",
+"R4_X0_Y5_N0_I22",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I19"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I6->R4_X0_Y5_N0_I22",
+"R4_X0_Y5_N0_I22->LOCAL_INTERCONNECT_X3_Y5_N0_I19"
+]
+},
+{
+"design": "mc893056",
+"signal": "r_le35",
+"sink": "n69",
+"path": [
+"LE_BUFFER_X5_Y6_N0_I19",
+"C4_X5_Y2_N0_I19",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I23"
+],
+"uncertified": [
+"C4_X5_Y2_N0_I19->LOCAL_INTERCONNECT_X6_Y4_N0_I23"
+]
+},
+{
+"design": "mc893057",
+"signal": "r_le16",
+"sink": "n22",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I8",
+"R4_X0_Y5_N0_I22",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I19"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I8->R4_X0_Y5_N0_I22",
+"R4_X0_Y5_N0_I22->LOCAL_INTERCONNECT_X3_Y5_N0_I19"
+]
+},
+{
+"design": "mc893058",
+"signal": "r_le24",
+"sink": "n69",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I22",
+"C4_X2_Y6_N0_I8",
+"C4_X2_Y9_N0_I8",
+"R4_X3_Y10_N0_I5",
+"C4_X5_Y6_N0_I16",
+"C4_X5_Y2_N0_I16",
+"LOCAL_INTERCONNECT_X6_Y4_N0_I28"
+],
+"uncertified": [
+"C4_X5_Y2_N0_I16->LOCAL_INTERCONNECT_X6_Y4_N0_I28"
+]
+},
+{
+"design": "mc893058",
+"signal": "r_le31",
+"sink": "n20",
+"path": [
+"LE_BUFFER_X3_Y5_N0_I19",
+"R4_X0_Y5_N0_I27",
+"C4_X1_Y6_N0_I8",
+"C4_X1_Y9_N0_I8",
+"R4_X2_Y10_N0_I4",
+"C4_X4_Y6_N0_I15",
+"C4_X4_Y3_N0_I15",
+"LOCAL_INTERCONNECT_X4_Y3_N0_I4"
+],
+"uncertified": [
+"LE_BUFFER_X3_Y5_N0_I19->R4_X0_Y5_N0_I27",
+"R4_X0_Y5_N0_I27->C4_X1_Y6_N0_I8"
+]
+},
+{
+"design": "mc893058",
+"signal": "r_le39",
+"sink": "n41",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I3",
+"C4_X4_Y6_N0_I2",
+"R4_X5_Y9_N0_I1",
+"C4_X7_Y5_N0_I13",
+"R4_X4_Y5_N0_I19",
+"R4_X0_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+],
+"uncertified": [
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I19",
+"R4_X0_Y5_N0_I19->LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+]
+},
+{
+"design": "mc893058",
+"signal": "r_le39",
+"sink": "n71",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I3",
+"C4_X4_Y6_N0_I2",
+"R4_X5_Y9_N0_I1",
+"C4_X7_Y5_N0_I13",
+"R4_X4_Y5_N0_I19",
+"R4_X0_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+],
+"uncertified": [
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I19",
+"R4_X0_Y5_N0_I19->LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+]
+},
+{
+"design": "mc893058",
+"signal": "r_le39",
+"sink": "n90",
+"path": [
+"LE_BUFFER_X5_Y5_N0_I3",
+"C4_X4_Y6_N0_I2",
+"R4_X5_Y9_N0_I1",
+"C4_X7_Y5_N0_I13",
+"R4_X4_Y5_N0_I19",
+"R4_X0_Y5_N0_I19",
+"LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+],
+"uncertified": [
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I19",
+"R4_X0_Y5_N0_I19->LOCAL_INTERCONNECT_X3_Y5_N0_I30"
+]
+},
+{
+"design": "mc893058",
+"signal": "r_le5",
+"sink": "n82",
+"path": [
+"LE_BUFFER_X3_Y6_N0_I0",
+"R4_X4_Y6_N0_I2",
+"C4_X6_Y7_N0_I2",
+"R4_X7_Y10_N0_I3",
+"C4_X7_Y6_N0_I14",
+"C4_X7_Y4_N0_I17",
+"R4_X4_Y5_N0_I23",
+"LOCAL_INTERCONNECT_X4_Y5_N0_I32"
+],
+"uncertified": [
+"C4_X7_Y6_N0_I14->C4_X7_Y4_N0_I17"
+]
+},
+{
+"design": "mc893059",
+"signal": "r_le31",
+"sink": "n20",
+"path": [
+"LE_BUFFER_X4_Y5_N0_I7",
+"C4_X3_Y6_N0_I2",
+"R4_X4_Y9_N0_I3",
+"C4_X6_Y5_N0_I14",
+"C4_X6_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X6_Y3_N0_I7"
+],
+"uncertified": [
+"C4_X6_Y5_N0_I14->C4_X6_Y3_N0_I17"
+]
+},
+{
+"design": "mc893059",
+"signal": "r_le9",
+"sink": "n50",
+"path": [
+"LE_BUFFER_X6_Y5_N0_I1",
+"C4_X5_Y6_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+},
+{
+"design": "mc893059",
+"signal": "r_le9",
+"sink": "n81",
+"path": [
+"LE_BUFFER_X6_Y5_N0_I1",
+"C4_X5_Y6_N0_I0",
+"R4_X2_Y9_N0_I20",
+"C4_X4_Y5_N0_I14",
+"C4_X4_Y3_N0_I17",
+"LOCAL_INTERCONNECT_X5_Y4_N0_I33"
+],
+"uncertified": [
+"C4_X4_Y5_N0_I14->C4_X4_Y3_N0_I17"
+]
+}
+]
