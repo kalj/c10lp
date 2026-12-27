@@ -176,6 +176,11 @@ class Job:
         if self.design.startswith("ffe:"):
             _, kind, k = self.design.split(":")
             return f"{self.dev}__ffe-{kind}-{k}_X{self.loc[0]}Y{self.loc[1]}__{self.pins}"
+        if self.design.startswith("chainy:"):
+            _, dy, brk, spec = self.design.split(":")
+            import hashlib
+            hs = hashlib.sha1(spec.encode()).hexdigest()[:10]
+            return f"{self.dev}__chainy-dy{dy}-brk{brk}-{len(spec.split('-'))}-{hs}_X{self.loc[0]}Y{self.loc[1]}N{self.loc[2]}__{self.pins}"
         if self.design.startswith("chainx:"):
             _, mode, dy, spec = self.design.split(":")
             import hashlib
@@ -640,6 +645,23 @@ endmodule
                 body = f"r[{i}] <= d[{i}];"
             L.append(f"  always @(posedge B) {body}")
         L.append("  assign Q = ^r;")
+        L.append("endmodule")
+        return "\n".join(L) + "\n"
+    if job.design.startswith("chainy:"):
+        # #98: chainy:DY:BRK:M0-M1-...: an arithmetic chain, every LE pinned as chainx (consecutive, next LAB at y + DY),
+        # the output from the last LE only (so the routing is the same whether or not the chain is cut); BRK >= 0 cuts the
+        # link into LE BRK (it starts a new chain: no cin). Whole vs cut differ only in that link and LE BRK's carry-in.
+        _, _dy, brk, spec = job.design.split(":")
+        brk = int(brk)
+        ms = [int(v, 16) for v in spec.split("-")]
+        p = PRIM[fam]
+        L = ["module fuzz_top(input wire A, B, C, D, output wire Q);", f"  wire [{len(ms) - 1}:0] y; wire [{len(ms)}:0] c;"]
+        for i, m in enumerate(ms):
+            cin = f", .cin(c[{i}])" if i and i != brk else ""
+            cout = f", .cout(c[{i + 1}])" if i + 1 < len(ms) and i + 1 != brk else ""
+            L.append(f"  {p}_lcell_comb #(.lut_mask(16'h{m:04X}), .sum_lutc_input(\"cin\"), .dont_touch(\"on\"))\n"
+                     f"    e{i} (.dataa(A), .datab(B), .datad(D){cin}{cout}, .combout(y[{i}]));")
+        L.append(f"  assign Q = y[{len(ms) - 1}];")
         L.append("endmodule")
         return "\n".join(L) + "\n"
     if job.design.startswith("chainx:"):
@@ -1220,6 +1242,11 @@ def qsf(job: Job) -> str:
             L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * i} -to "l{i}"')
             L.append(f'set_location_assignment FF_X{x}_Y{y}_N{2 * i + 1} -to "r[{i}]"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
+    elif job.design.startswith("chainy:"):
+        x, y, n0 = job.loc
+        _, dy, _brk, spec = job.design.split(":")
+        for i, (cx, cy, cn) in enumerate(chainx_slots(x, y, n0, int(dy), len(spec.split("-")))):
+            L.append(f'set_location_assignment LCCOMB_X{cx}_Y{cy}_N{cn} -to "e{i}"')
     elif job.design.startswith("chainx:"):
         x, y, n0 = job.loc
         _, _mode, dy, spec = job.design.split(":")
