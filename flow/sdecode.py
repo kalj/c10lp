@@ -228,11 +228,15 @@ def _normalised():
         h.update(open(f, "rb").read())
     key = h.hexdigest()
     pk = CACHE + ".norm.pkl"
+    # (Kepler on #88: the key's code files are all _cell depends on: cell_of and PLANE_START are constants in
+    # routegraph.py / lutpos.py, which read no data for them; routegraph's table, routemap_clean.json, feeds its graph
+    # class, not cell_of. The payload carries its own hash, so a damaged copy that still unpickles is rebuilt.)
     try:
         d = pickle.load(open(pk, "rb"))
-        if d.get("key") == key:
-            return d["sw"], collections.defaultdict(list, d["byfirst"])
-    except (OSError, EOFError, pickle.UnpicklingError, KeyError, AttributeError):
+        if d.get("key") == key and hashlib.sha256(d["data"]).hexdigest() == d.get("sha"):
+            p_ = pickle.loads(d["data"])
+            return p_["sw"], collections.defaultdict(list, p_["byfirst"])
+    except (OSError, EOFError, pickle.UnpicklingError, KeyError, AttributeError, TypeError):
         pass
     sw = {tuple(k.split("->")): frozenset(_cell(f, b, p) for f, b, p in v) for k, v in json.load(open(CACHE)).items()}
     byfirst = collections.defaultdict(list)              # a cell -> the switches whose code contains it
@@ -241,7 +245,9 @@ def _normalised():
             byfirst[cell].append(k)
     byfirst = dict(byfirst)
     tmp = f"{pk}.{os.getpid()}"
-    pickle.dump({"key": key, "sw": sw, "byfirst": byfirst}, open(tmp, "wb"), protocol=pickle.HIGHEST_PROTOCOL)
+    data = pickle.dumps({"sw": sw, "byfirst": byfirst}, protocol=pickle.HIGHEST_PROTOCOL)
+    pickle.dump({"key": key, "sha": hashlib.sha256(data).hexdigest(), "data": data}, open(tmp, "wb"),
+                protocol=pickle.HIGHEST_PROTOCOL)
     os.replace(tmp, pk)
     return sw, collections.defaultdict(list, byfirst)
 

@@ -222,22 +222,13 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
     return src, problems, len(used)
 
 
-def main() -> int:
-    a = sys.argv[1:]
-    if len(a) < 2:
-        raise SystemExit(__doc__)
-    v, top = a[0], a[1]
-    os.chdir(HERE)
-    rbf = open(a[2] if len(a) > 2 and not a[2].startswith("--") else os.path.join(OUT, f"ypnr_{top}.rbf"), "rb").read()
-    hdr = re.search(r"module\s+" + re.escape(top) + r"\s*\((.*?)\);", open(v).read(), re.S)
-    ports = tuple(re.findall(r"\b([A-Z])\b(?=\s*[,)]|\s*$)", hdr.group(1) + ")")) if hdr else ("K", "A", "B", "C", "D", "Q")
-    src, problems, n = decompile(rbf, ports, reg_names_yosys(top) if "--no-hints" not in a else None,
-                                 a[a.index("--decoded") + 1] if "--decoded" in a else None)
-    path = os.path.join(OUT, f"decoded_{top}.v")
-    open(path, "w").write(src)
-    print(f"{top}: {n} LEs decompiled -> {path}" + (f"; {len(problems)} problems" if problems else ""))
-    for p in problems[:8]:
-        print("  ", p)
+
+def prove(top: str, path: str):
+    """Is the decompiled netlist at `path` (module `decoded`) equivalent to Yosys's synthesized netlist out/TOP.json?
+    (ok, how, the last Yosys run).  The standing assumption of every stage: both sides power up with all registers 0
+    (the base case of the induction; the device clears every register at configuration), so states unreachable from
+    all-zero are not compared.  tests/test_proof_controls.py: a mutated LUT mask and a mutated register enable must
+    stay unproven at every stage (Kepler on #88)."""
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
     load = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; hierarchy -top {top}; proc; "
@@ -261,6 +252,25 @@ def main() -> int:
         ok = p.returncode == 0
         if ok:
             break
+    return ok, how, p
+
+def main() -> int:
+    a = sys.argv[1:]
+    if len(a) < 2:
+        raise SystemExit(__doc__)
+    v, top = a[0], a[1]
+    os.chdir(HERE)
+    rbf = open(a[2] if len(a) > 2 and not a[2].startswith("--") else os.path.join(OUT, f"ypnr_{top}.rbf"), "rb").read()
+    hdr = re.search(r"module\s+" + re.escape(top) + r"\s*\((.*?)\);", open(v).read(), re.S)
+    ports = tuple(re.findall(r"\b([A-Z])\b(?=\s*[,)]|\s*$)", hdr.group(1) + ")")) if hdr else ("K", "A", "B", "C", "D", "Q")
+    src, problems, n = decompile(rbf, ports, reg_names_yosys(top) if "--no-hints" not in a else None,
+                                 a[a.index("--decoded") + 1] if "--decoded" in a else None)
+    path = os.path.join(OUT, f"decoded_{top}.v")
+    open(path, "w").write(src)
+    print(f"{top}: {n} LEs decompiled -> {path}" + (f"; {len(problems)} problems" if problems else ""))
+    for p in problems[:8]:
+        print("  ", p)
+    ok, how, p = prove(top, path)
     print(f"EQUIVALENT (Yosys: {how})" if ok else "NOT PROVEN EQUIVALENT")
     if not ok:
         print("\n".join((p.stdout + p.stderr).strip().splitlines()[-8:]))
