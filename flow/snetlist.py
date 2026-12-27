@@ -226,8 +226,9 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
 def prove(top: str, path: str):
     """Is the decompiled netlist at `path` (module `decoded`) equivalent to Yosys's synthesized netlist out/TOP.json?
     (ok, how, the last Yosys run).  The standing assumption of every stage: both sides power up with all registers 0
-    (the base case of the induction; the device clears every register at configuration), so states unreachable from
-    all-zero are not compared.  tests/test_proof_controls.py: a mutated LUT mask and a mutated register enable must
+    (the base case of the induction; the device clears every register at configuration: on silicon, hwtests/regtest.py
+    checks D5 = 0 right after loading, 12 / 12, and hwtests/fsmtest.py starts from state 0, 6 / 6; docs/RESULTS.md),
+    so states unreachable from all-zero are not compared.  tests/test_proof_controls.py: a mutated LUT mask and a mutated register enable must
     stay unproven at every stage (Kepler on #88)."""
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
