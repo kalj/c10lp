@@ -176,6 +176,11 @@ class Job:
         if self.design.startswith("ffe:"):
             _, kind, k = self.design.split(":")
             return f"{self.dev}__ffe-{kind}-{k}_X{self.loc[0]}Y{self.loc[1]}__{self.pins}"
+        if self.design.startswith("chainx:"):
+            _, mode, dy, spec = self.design.split(":")
+            import hashlib
+            hs = hashlib.sha1(spec.encode()).hexdigest()[:10]
+            return f"{self.dev}__chainx-{mode}-dy{dy}-{len(spec.split('-'))}-{hs}_X{self.loc[0]}Y{self.loc[1]}N{self.loc[2]}__{self.pins}"
         if self.design.startswith("chain:"):
             _, mode, spec = self.design.split(":")
             return f"{self.dev}__chain-{mode}-{spec}_X{self.loc[0]}Y{self.loc[1]}N{self.loc[2]}__{self.pins}"
@@ -635,6 +640,22 @@ endmodule
                 body = f"r[{i}] <= d[{i}];"
             L.append(f"  always @(posedge B) {body}")
         L.append("  assign Q = ^r;")
+        L.append("endmodule")
+        return "\n".join(L) + "\n"
+    if job.design.startswith("chainx:"):
+        # #98 (F1): chainx:MODE:DY:M0-M1-...: any number of LEs, every one pinned (qsf below): consecutive slots from
+        # job.loc, continuing at N0 of the LAB at y + DY when a LAB is full. MODE "arith" links cout -> cin; "plain" leaves
+        # cin unused (the same placement, for the difference). Inputs as chain: (dataa = A, datab = B, datad = D).
+        _, mode, _dy, spec = job.design.split(":")
+        ms = [int(v, 16) for v in spec.split("-")]
+        p = PRIM[fam]
+        L = ["module fuzz_top(input wire A, B, C, D, output wire Q);", f"  wire [{len(ms) - 1}:0] y; wire [{len(ms)}:0] c;"]
+        for i, m in enumerate(ms):
+            cin = ((f", .cin(c[{i}])" if i else "") + f", .cout(c[{i + 1}])") if mode == "arith" else ""
+            sumc = '"cin"' if mode == "arith" else '"datac"'
+            L.append(f"  {p}_lcell_comb #(.lut_mask(16'h{m:04X}), .sum_lutc_input({sumc}), .dont_touch(\"on\"))\n"
+                     f"    e{i} (.dataa(A), .datab(B), .datad(D){cin}, .combout(y[{i}]));")
+        L.append("  assign Q = ^y;")
         L.append("endmodule")
         return "\n".join(L) + "\n"
     if job.design.startswith("chain:"):
@@ -1199,6 +1220,11 @@ def qsf(job: Job) -> str:
             L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * i} -to "l{i}"')
             L.append(f'set_location_assignment FF_X{x}_Y{y}_N{2 * i + 1} -to "r[{i}]"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
+    elif job.design.startswith("chainx:"):
+        x, y, n0 = job.loc
+        _, _mode, dy, spec = job.design.split(":")
+        for i, (cx, cy, cn) in enumerate(chainx_slots(x, y, n0, int(dy), len(spec.split("-")))):
+            L.append(f'set_location_assignment LCCOMB_X{cx}_Y{cy}_N{cn} -to "e{i}"')
     elif job.design.startswith("chain:"):
         x, y, n0 = job.loc
         for i in range(4):
@@ -1450,6 +1476,18 @@ def build_one(job: Job, out: str, keep: bool) -> dict:
         if not keep:
             shutil.rmtree(work, ignore_errors=True)
     return meta
+
+
+def chainx_slots(x: int, y: int, n0: int, dy: int, n: int) -> list:
+    """#98: the slots of a chainx: design: consecutive LCCOMB slots (N0, N2, ... N30) from (x, y, n0), continuing at N0
+    of the LAB at y + dy when a LAB is full."""
+    out, cx, cy, cn = [], x, y, n0
+    for _ in range(n):
+        out.append((cx, cy, cn))
+        cn += 2
+        if cn > 30:
+            cy, cn = cy + dy, 0
+    return out
 
 
 def parse_loc(s: str) -> tuple[int, int, int]:
