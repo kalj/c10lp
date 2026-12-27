@@ -251,6 +251,37 @@ def _normalised():
     os.replace(tmp, pk)
     return sw, collections.defaultdict(list, byfirst)
 
+
+def _rule_bundles_cached(labs) -> dict:
+    """rule_bundles(labs), cached per LAB (#88: ~1.4 s per decode, the same every run). rule_bundles is separable by LAB
+    (the merge of per-LAB results equals one call over the same LABs; checked on random LAB sets), so each LAB's result
+    is kept in out/rule_bundles_cache/<key>/, keyed by the content hash of every input it reads, tables and code;
+    written atomically."""
+    import hashlib
+    import pickle
+    h = hashlib.sha256()
+    for f in (os.path.join(OUT, "ctlmux.json"), os.path.join(HERE, "data", "le_output_select.json"),
+              os.path.join(OUT, "limux_dw.json"), os.path.join(HERE, "data", "ff_control.json"),
+              os.path.abspath(__file__), os.path.join(HERE, "flow", "asm.py"), os.path.join(HERE, "lib", "lutpos.py"),
+              os.path.join(HERE, "lib", "routegraph.py"), os.path.join(HERE, "lib", "routemap.py")):
+        h.update(open(f, "rb").read())
+    d = os.path.join(OUT, "rule_bundles_cache", h.hexdigest()[:24])
+    os.makedirs(d, exist_ok=True)
+    out = {}
+    for x, y in sorted(set(labs)):
+        p = os.path.join(d, f"X{x}_Y{y}.pkl")
+        try:
+            out.update(pickle.load(open(p, "rb")))
+            continue
+        except (OSError, EOFError, pickle.UnpicklingError):
+            pass
+        rb = rule_bundles([(x, y)])
+        tmp = f"{p}.{os.getpid()}"
+        pickle.dump(rb, open(tmp, "wb"), protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, p)
+        out.update(rb)
+    return out
+
 class Decoder:
     def __init__(self):
         import basegen as B
@@ -276,7 +307,7 @@ class Decoder:
         parallel decodes ran the machine out of memory, 2026-12-04)."""
         import lutpos
         import routegraph as G
-        for k, c in rule_bundles(labs).items():          # rule bundles: their own "destination" each, except a LUT
+        for k, c in _rule_bundles_cached(labs).items():          # rule bundles: their own "destination" each, except a LUT
             dst = ("rule",) + (k[:5] if k[0] == "lutin" else          # input (one source per input), a control
                                k[:3] + (k[3].split("|")[1],) if k[0] == "ctlmux" else k)   # slot (one line)
             if (k, dst) not in self.sw:
