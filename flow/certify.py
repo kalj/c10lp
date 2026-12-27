@@ -224,6 +224,10 @@ def grade(top: str, m: S.Model | None = None) -> dict:
 # for aimed fuzz builds only and must never be set where a bitstream is certified or validated
 if os.environ.get("C10LP_FUZZ_TARGET_EDGES") == "1":
     raise SystemExit("certify: C10LP_FUZZ_TARGET_EDGES=1 is set (fuzz planning only); unset it before certifying")
+# #93 (Karl, 2026-12-27, option (a); Kepler's condition): the developer flow (make design DEV_UNCERTIFIED=1: the
+# uncertified model, hard blocks for goal F) never yields a certificate, even by accident
+if os.environ.get("C10LP_DEV_UNCERTIFIED") == "1":
+    raise SystemExit("certify: C10LP_DEV_UNCERTIFIED=1 is set (the developer flow); its files are never certified")
 
 
 class Strict:
@@ -626,12 +630,32 @@ def clear_warnings(top: str, path: str | None = None) -> list:
             for b_, n in sorted(fan.items(), key=lambda t: -t[1]) if n >= CLEAR_FANOUT_WARN]
 
 
+def unblock_hint(reason: str) -> str:
+    """#93: what would make a missing hop certifiable, from certify's own reason (tests/test_unblock_hint.py checks every
+    reason certify can give maps to a hint, so the message can't drift from the reason)."""
+    if not reason.startswith("not"):
+        return f"no measured or solved code yet (the model's source: {reason}); Coverage (#84)"
+    if "refuse" in reason:
+        return "Quartus refuses this PIP here: no certified route can use it"
+    if "#80" in reason:
+        return "long wire into R24 / C16: waits for #80's validation"
+    if "existence" in reason or "never drives" in reason or "never seen used" in reason:
+        return "not seen used by Quartus at this position: a probe showing it exists"
+    if "hole" in reason:
+        return "next to the LAB grid's hole: a measurement at this position"
+    if "held" in reason or "mux block" in reason or "differ" in reason:
+        return "held: a measurement disagrees or is pending (see the reason's issue)"
+    return "no measured or solved code yet; Coverage (#84)"
+
+
 def main() -> int:
     if len(sys.argv) == 3 and sys.argv[1] == "--strict":
         r = strict(sys.argv[2])
         print(f"hops: {dict(r['counts'])}")
-        for u, v, t in r["missing"][:10]:
-            print(f"  not measured: {u} -> {v} ({t})")
+        for u, v, t in r["missing"][:20]:
+            print(f"  not measured: {u} -> {v} ({t}); unblock: {unblock_hint(t)}")
+        if len(r["missing"]) > 20:
+            print(f"  ... and {len(r['missing']) - 20} more")
         if r["certified"]:
             for w in clear_warnings(sys.argv[2]):
                 print(w)                                 # (a NOTE when the netlist is missing; design.py shows both)

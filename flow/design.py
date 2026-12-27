@@ -55,11 +55,18 @@ def main() -> int:
         if os.path.exists(os.path.join(OUT, f"ypnr_{top}.rbf{ext}")):
             os.remove(os.path.join(OUT, f"ypnr_{top}.rbf{ext}"))
     # a ROM ($readmemh) goes to one M9K (yosys/c10lp_m9k.txt, M8); other designs synthesise as before
-    is_rom = "$readmem" in open(src).read()
+    # #93 (Karl, 2026-12-27, option (a)): the M9K and the embedded multiplier aren't certified (goal F), so a strict
+    # build doesn't use them: a ROM and a multiply synthesise into LUT logic (synth_intel -nodsp -nobram), which strict
+    # mode certifies like any logic; the hard-block mapping stays in the developer flow (DEV_UNCERTIFIED=1)
+    hard = "--strict" not in sys.argv
+    is_rom = "$readmem" in open(src).read() and hard
+    if not hard and ("$readmem" in open(src).read() or re.search(r"[A-Za-z0-9_\])]\s*\*\s*[A-Za-z0-9_(]", open(src).read())):
+        print("NOTE: a ROM / multiply is synthesised into logic (the M9K and the embedded multiplier aren't certified "
+              "yet: goal F)")
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
     # a multiply ("*") goes to an embedded multiplier (yosys/c10lp_mul_map.v, M10)
-    if re.search(r"[A-Za-z0-9_\])]\s*\*\s*[A-Za-z0-9_(]", open(src).read()):
+    if hard and re.search(r"[A-Za-z0-9_\])]\s*\*\s*[A-Za-z0-9_(]", open(src).read()):
         rom = (rom or "") + "read_verilog -lib yosys/c10lp_mul_bb.v; "
         mem = (mem or f"hierarchy -top {top}; proc; ") + ("opt -nodffe -nosdff; wreduce; techmap -map +/mul2dsp.v "
                "-map yosys/c10lp_mul_map.v -D DSP_A_MAXWIDTH=18 -D DSP_B_MAXWIDTH=18 -D DSP_A_MINWIDTH=2 "
@@ -164,6 +171,9 @@ def main() -> int:
         r = subprocess.run([sys.executable, "flow/certify.py", "--strict", top], cwd=HERE, capture_output=True, text=True)
         print("\n".join(r.stdout.strip().splitlines()[:1] + r.stdout.strip().splitlines()[-1:]
                         + [ln for ln in r.stdout.splitlines() if ln.startswith(("WARNING:", "NOTE:"))]))   # issue #38
+        if "certified by construction" not in r.stdout:
+            # #93: a refusal names what's missing, with what would unblock each hop (certify.unblock_hint)
+            print("\n".join(ln for ln in r.stdout.splitlines() if ln.startswith(("  not measured:", "  ..."))))
         if "certified by construction" in r.stdout:
             # the independent check (C5): decode the file from its bits alone, decompile it and prove the netlist
             # equivalent to Yosys's (flow/snetlist.py); the decoder's switch cache is rebuilt first if a table changed
@@ -232,6 +242,12 @@ def main() -> int:
                 os.replace(rbf, rbf + ".refused")
             print(f"STRICT: REFUSED ({'; '.join(why)}); the file is {rbf}.refused, not to be loaded")
             return 1
+    if "--no-check" in sys.argv and strict:
+        # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
+        # validation, not what makes it safe
+        print(f"-> {rbf}: certified by construction and independently checked (decode, proof); not cross-checked "
+              f"with Quartus (validation only)")
+        return 0
     if "--no-check" in sys.argv:
         # no Quartus: certify.py grades every routing hop by its evidence (in testing: no wrong file certified so
         # far, but a statistical grade, not a proof)

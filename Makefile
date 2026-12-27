@@ -104,20 +104,27 @@ npnr-lock: out/lock.json out/lo_quartus_0000.rbf
 	python3 nextpnr/c10lp_netlist.py out/lock.json lock out/npnr_lock.json --io --out-le auto
 	python3 nextpnr/npnr_io.py out/npnr_lock.json out/npnr_lock_side.json lock --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
+# goal E (#93): one mode. `make design` is the strict flow on goal D's tables: a certified file, or a refusal that
+# says why. GOALD=0 selects goal C's frozen setup (tag goal-c); C10LP_GOALD in the environment wins over GOALD.
+GOALD ?= 1
+GD = C10LP_GOALD=$${C10LP_GOALD:-$(GOALD)}
+
 # your own design: make design V=path/to/file.v TOP=module  (ports K, A..D, Q; see flow/design.py)
-#   NOCHECK=1: no Quartus at all, but the file is then untested (the cross-check and gate need Quartus)
+#   NOCHECK=1: no Quartus cross-check (a certified file needs none; the cross-check is validation)
+#   DEV_UNCERTIFIED=1: developers only (fuzzing, probes, goal F's hard blocks): the uncertified model flow; certify
+#   refuses under it, so its file never carries a certificate (STRICT=1 is accepted and changes nothing)
 design: out/lo_quartus_0000.rbf
-	python3 flow/design.py $(V) $(TOP) $(if $(NOCHECK),--no-check) $(if $(STRICT),--strict)
+	$(GD) $(if $(DEV_UNCERTIFIED),C10LP_DEV_UNCERTIFIED=1) python3 flow/design.py $(V) $(TOP) $(if $(NOCHECK),--no-check) $(if $(DEV_UNCERTIFIED),,--strict)
 
 # the chip databases from the committed tables (no Quartus): the normal one for nextpnr's build directory, the strict
 # one (measured and proven switches only) next to a copy of nextpnr in build-strict, as flow/clonetest.sh does
 chipdb: out/lo_quartus_0000.rbf
-	nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
+	$(GD) nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 
 strict-db: out/lo_quartus_0000.rbf
 	mkdir -p $(NEXTPNR_DIR)/build-strict/share/himbaechel/c10lp
 	cp $(NEXTPNR_DIR)/build/nextpnr-himbaechel $(NEXTPNR_DIR)/build-strict/
-	C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py $(NEXTPNR_DIR) out/chipdb-strict.bba
+	$(GD) C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py $(NEXTPNR_DIR) out/chipdb-strict.bba
 	$(NEXTPNR_DIR)/build/bba/bbasm --l out/chipdb-strict.bba $(NEXTPNR_DIR)/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin
 	@sha256sum $(NEXTPNR_DIR)/build-strict/share/himbaechel/c10lp/chipdb-10CL016.bin | cut -c1-16
 
