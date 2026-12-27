@@ -60,9 +60,6 @@ def main() -> int:
     # mode certifies like any logic; the hard-block mapping stays in the developer flow (DEV_UNCERTIFIED=1)
     hard = "--strict" not in sys.argv
     is_rom = "$readmem" in open(src).read() and hard
-    if not hard and ("$readmem" in open(src).read() or re.search(r"[A-Za-z0-9_\])]\s*\*\s*[A-Za-z0-9_(]", open(src).read())):
-        print("NOTE: a ROM / multiply is synthesised into logic (the M9K and the embedded multiplier aren't certified "
-              "yet: goal F)")
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
     # a multiply ("*") goes to an embedded multiplier (yosys/c10lp_mul_map.v, M10)
@@ -79,6 +76,23 @@ def main() -> int:
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
         syn = f"{syn} -run :map_ffs; dffunmap -ce-only; {syn} -run map_ffs:"
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; write_json out/{top}.json"], "Yosys")
+    if not hard:
+        # #93 (Kepler): what a memory / multiply costs as logic, from the netlist (a quick pre-pass, ~0.02 s; catches
+        # inferred memories a look at the source would miss): sizes, and the LEs the synthesised design uses
+        pre = os.path.join(OUT, f"{top}_pre.json")
+        subprocess.run(["yosys", "-q", "-p", f"read_verilog {src}; hierarchy -top {top}; proc; opt -nodffe -nosdff; "
+                        f"memory -nomap; wreduce; write_json {pre}"], capture_output=True)
+        if os.path.exists(pre):
+            bits = lambda v: int(v, 2) if isinstance(v, str) else int(v)
+            cells = json.load(open(pre))["modules"][top]["cells"].values()
+            mems = [f"{bits(c['parameters']['SIZE'])} x {bits(c['parameters']['WIDTH'])}" for c in cells if c["type"].startswith("$mem")]
+            muls = [f"{bits(c['parameters']['A_WIDTH'])} x {bits(c['parameters']['B_WIDTH'])}" for c in cells if c["type"] == "$mul"]
+            if mems or muls:
+                les = sum(1 for c in json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
+                          if c["type"] == "cyclone10lp_lcell_comb")
+                what = "; ".join([f"memory {m}" for m in mems] + [f"multiply {m}" for m in muls])
+                print(f"NOTE: built as logic: {what} (the M9K and the embedded multiplier aren't certified yet: goal F); "
+                      f"the synthesised design has {les} LUTs")
     if os.environ.get("C10LP_NO_ENA") == "1":
         # the netlist with enables as logic, proven equivalent to the normal synthesis (registers paired by the
         # source's names only: names Yosys made up differ between the two runs and would pair the wrong registers);
