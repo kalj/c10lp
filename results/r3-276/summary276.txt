@@ -4,3 +4,7 @@
 certified codes: {'ok': 6118, '(also: unowned cells seen next to the hop)': 1824, 'not checkable: fewer than 4 builds with the hop': 1258}
 seeded drops: {('in block', 'missed'): 2823, ('in block', 'caught'): 1402}
   450 / 472 muxes, 1279 s
+## chunk01: rc=0, 29 min
+certified codes: {'ok': 6600, '(also: unowned cells seen next to the hop)': 1755, 'not checkable: fewer than 4 builds with the hop': 843}
+seeded drops: {('in block', 'caught'): 1188, ('in block', 'missed'): 3221}
+  450 / 472 muxes, 1456 s
