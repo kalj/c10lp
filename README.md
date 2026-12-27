@@ -15,18 +15,24 @@ isn't needed to build or to trust a design. In **strict mode** a bitstream is *c
 it sets comes from a switch measured on this chip or a proven rule, the file is decoded and proven equivalent to your
 design, and anything that can't be certified is refused rather than guessed.
 
-## Modes
+## One mode
 
-| | Strict mode, goal D (`C10LP_GOALD=1`, current) | Standard mode |
-|---|---|---|
-| **Result** | "certified by construction", or a refusal naming the uncertified hops; a full decode and an equivalence proof | a graded verdict (the evidence behind every routing hop), optionally cross-checked against Quartus |
-| **Placement** | anywhere on the die | anywhere on the die |
-| **Logic, I/O** | LUT logic, registers on the 48 MHz clock (enable, asynchronous and synchronous clear); inputs D1..D4, output D5 | the same, plus one ROM and an 8 x 8 multiply |
-| **Not yet** | block memory, multipliers, carry chains (refused) | |
+Since goal E (2026-12-27, [#93](https://github.com/kalj/c10lp/issues/93)) `make design` has one mode: the file is
+**certified by construction**, decoded independently and proven equivalent to your design, or the build is refused
+with the PIPs it lacks and what would unblock each. No Quartus is needed to build or to trust it; the Quartus
+cross-check is optional validation.
 
-Not every design certifies: strict mode uses only the switches certified so far, so a design whose routing needs
-others is refused (the share that certifies, by design size, is on [#48](https://github.com/kalj/c10lp/issues/48)). Goal C's strict mode (certified inside one
-measured area) is frozen at tag `goal-c`; its record is [`docs/GOAL_C.md`](docs/GOAL_C.md).
+| | |
+|---|---|
+| **Placement** | anywhere on the die |
+| **Logic, I/O** | LUT logic, registers on the 48 MHz clock (enable, asynchronous and synchronous clear); inputs D1..D4, output D5; a ROM or a multiply is built as logic |
+| **Not yet** | block memory and the embedded multipliers as hard blocks, carry chains (goal F) |
+
+Not every design certifies: only the PIPs certified so far are used, so a design whose routing needs others is
+refused (the share that certifies, by design size, is on [#48](https://github.com/kalj/c10lp/issues/48)). The old
+uncertified flow remains for developers (`DEV_UNCERTIFIED=1`; its files are never certified). Goal C's setup
+(certified inside one measured area) is frozen at tag `goal-c` (`GOALD=0`); its record is
+[`docs/GOAL_C.md`](docs/GOAL_C.md).
 
 **A snapshot (as of 2026-12-26; the latest figures are on [#48](https://github.com/kalj/c10lp/issues/48)):** goal D is
 reached: random designs placed anywhere on the die certify at a high rate (300 / 300 small ones, 60 / 60 with about
@@ -50,17 +56,16 @@ designs you need the board with the test-bench sketch (see "Hardware").
 ```bash
 git clone https://github.com/kalj/c10lp && cd c10lp
 # nextpnr: see nextpnr/README.md (pinned commit + nextpnr/route-caps.patch, built in ../nextpnr/build)
-export C10LP_GOALD=1   # strict mode, goal D
 make baseline          # the empty design the assembler starts from (generated from our models, no Quartus)
 make chipdb            # nextpnr's chip database from our tables
-make strict-db         # the strict database: certified switches only
+make strict-db         # the certified database: certified PIPs only
 
-# a strict, certified build of the combination lock example
-make design V=examples/lock.v TOP=lock STRICT=1 NOCHECK=1
+# a certified build of the combination lock example (no Quartus)
+make design V=examples/lock.v TOP=lock NOCHECK=1
 openFPGALoader -c usb-blaster out/ypnr_lock.rbf      # load to SRAM (never to flash)
 ```
 
-A strict build ends with `STRICT: certified by construction` (or the hops it couldn't certify), then the decode of
+A build ends with `STRICT: certified by construction` (or a refusal listing the missing PIPs), then the decode of
 the file and `decompile: EQUIVALENT`. The bitstream is `out/ypnr_<TOP>.rbf`.
 
 ## Using the toolchain
@@ -77,18 +82,16 @@ multiply).
 **Building.**
 
 ```bash
-# strict (certified by construction), goal D
-C10LP_GOALD=1 make design V=my.v TOP=mymodule STRICT=1 NOCHECK=1
-# standard (graded verdict, no Quartus)
+# certified by construction (no Quartus)
 make design V=my.v TOP=mymodule NOCHECK=1
-# with the Quartus cross-check and safety gate (needs Quartus): the last line says whether the file is safe to load
-C10LP_GOALD=1 make design V=my.v TOP=mymodule STRICT=1
+# also cross-checked against Quartus's build of the same routing (validation; needs Quartus)
+make design V=my.v TOP=mymodule
 ```
 
 - `C10LP_REGIONS=x0,y0,x1,y1` restricts placement to a box.
 - `C10LP_NO_ENA=1` builds clock enables as logic instead of the LAB's shared enable line; the flow proves that netlist
   equivalent first. The validation tool (`mapping/strictval.py`) retries with it automatically.
-- Switch groups added to goal D's strict mode are on by default and can be turned off one by one for comparison
+- Switch groups added to the certified database are on by default and can be turned off one by one for comparison
   (`C10LP_GOALD_LONG=0`, `C10LP_ENTRY71=0`); each is recorded with its evidence in
   [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
@@ -105,7 +108,9 @@ board-tested examples against Quartus (needs Quartus); `flow/clonetest.sh` repea
 - **One clock domain**, no PLL in the flow (the PLL is mapped, not yet used).
 - **No timing analysis without Quartus.** The chip database's delays are nominal; a fast design should be checked
   with Quartus (`flow/ycheck.py --timing`).
-- **Standard mode** is graded, not certified: its routing evidence is statistical (good, but not a proof).
+- **The developer flow** (`DEV_UNCERTIFIED=1`, the former standard mode) is not certified: across the whole die
+  it wrote wrong bits in most large designs in the E2 comparison, caught only by Quartus. Don't load its files
+  without the Quartus cross-check.
 
 ## Hardware
 
