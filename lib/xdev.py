@@ -176,11 +176,11 @@ class Job:
         if self.design.startswith("ffe:"):
             _, kind, k = self.design.split(":")
             return f"{self.dev}__ffe-{kind}-{k}_X{self.loc[0]}Y{self.loc[1]}__{self.pins}"
-        if self.design.startswith("chainy:"):
-            _, dy, brk, spec = self.design.split(":")
+        if self.design.startswith(("chainy:", "chainz:")):
+            kind_, dy, brk, spec = self.design.split(":")
             import hashlib
             hs = hashlib.sha1(spec.encode()).hexdigest()[:10]
-            return f"{self.dev}__chainy-dy{dy}-brk{brk}-{len(spec.split('-'))}-{hs}_X{self.loc[0]}Y{self.loc[1]}N{self.loc[2]}__{self.pins}"
+            return f"{self.dev}__{kind_}-dy{dy}-brk{brk}-{len(spec.split('-'))}-{hs}_X{self.loc[0]}Y{self.loc[1]}N{self.loc[2]}__{self.pins}"
         if self.design.startswith("chainx:"):
             _, mode, dy, spec = self.design.split(":")
             import hashlib
@@ -647,7 +647,7 @@ endmodule
         L.append("  assign Q = ^r;")
         L.append("endmodule")
         return "\n".join(L) + "\n"
-    if job.design.startswith("chainy:"):
+    if job.design.startswith(("chainy:", "chainz:")):
         # #98: chainy:DY:BRK:M0-M1-...: an arithmetic chain, every LE pinned as chainx (consecutive, next LAB at y + DY),
         # the output from the last LE only (so the routing is the same whether or not the chain is cut); BRK >= 0 cuts the
         # link into LE BRK (it starts a new chain: no cin). Whole vs cut differ only in that link and LE BRK's carry-in.
@@ -661,7 +661,11 @@ endmodule
             cout = f", .cout(c[{i + 1}])" if i + 1 < len(ms) and i + 1 != brk else ""
             L.append(f"  {p}_lcell_comb #(.lut_mask(16'h{m:04X}), .sum_lutc_input(\"cin\"), .dont_touch(\"on\"))\n"
                      f"    e{i} (.dataa(A), .datab(B), .datad(D){cin}{cout}, .combout(y[{i}]));")
-        L.append(f"  assign Q = y[{len(ms) - 1}];")
+        # chainz: both segment ends observed (Q = y[BRK - 1] ^ y[last]) in the whole and the cut variant alike
+        # (chainz with BRK = -k < -1: the whole chain, observing y[k - 1] too, the routing of the cut-at-k variant)
+        obs = brk if brk > 0 else (-brk if job.design.startswith("chainz:") and brk < -1 else 0)
+        L.append(f"  assign Q = y[{len(ms) - 1}] ^ y[{obs - 1}];" if job.design.startswith("chainz:") and obs
+                 else f"  assign Q = y[{len(ms) - 1}];")
         L.append("endmodule")
         return "\n".join(L) + "\n"
     if job.design.startswith("chainx:"):
@@ -1242,7 +1246,7 @@ def qsf(job: Job) -> str:
             L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * i} -to "l{i}"')
             L.append(f'set_location_assignment FF_X{x}_Y{y}_N{2 * i + 1} -to "r[{i}]"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
-    elif job.design.startswith("chainy:"):
+    elif job.design.startswith(("chainy:", "chainz:")):
         x, y, n0 = job.loc
         _, dy, _brk, spec = job.design.split(":")
         for i, (cx, cy, cn) in enumerate(chainx_slots(x, y, n0, int(dy), len(spec.split("-")))):
