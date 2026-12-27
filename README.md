@@ -200,7 +200,7 @@ for the smaller die.
 **Goals:** (A) a Quartus-free blinky, reached 2026-11-25; (B) Verilog to a working bitstream without Quartus,
 reached 2026-12-01; (C) full reliability without Quartus (certified by construction, validated against Quartus and on
 the board, reproducible) inside one measured area, released as tag `goal-c` on 2026-12-11; (D) the same over the
-whole chip in practice, reached 2026-12-26; (E) one mode, with no strict / standard switch, the current goal. In
+whole chip in practice, reached 2026-12-26; (E) one mode, with no strict / standard switch, reached 2026-12-27. In
 parallel, the **Coverage** track grows the routing database towards 99% of the PIPs Quartus uses. Each goal is an
 epic issue; the criteria and where each stands are on [#48](https://github.com/kalj/c10lp/issues/48).
 
