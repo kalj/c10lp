@@ -1,0 +1,1082 @@
+{
+ "mc895003": {
+  "registers": 16,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 57 switches decoded, 0 ambiguous destinations; cells: {'routing': 82, 'lut mask': 44, 'other': 17, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895002": {
+  "registers": 22,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 196 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 176, 'routing': 300, 'other': 19, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895005": {
+  "registers": 20,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 190 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 156, 'routing': 271, 'other': 18, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895000": {
+  "registers": 36,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 301 switches decoded, 0 ambiguous destinations; cells: {'routing': 450, 'lut mask': 237, 'other': 17, 'cleared (explained)': 63}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895001": {
+  "registers": 31,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 266 switches decoded, 0 ambiguous destinations; cells: {'routing': 399, 'lut mask': 246, 'other': 15, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895004": {
+  "registers": 33,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 309 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 248, 'routing': 481, 'other': 18, 'cleared (explained)': 57}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895006": {
+  "registers": 35,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 326 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 266, 'routing': 503, 'other': 21, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895008": {
+  "registers": 15,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 135 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 130, 'routing': 201, 'other': 20, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895010": {
+  "registers": 34,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 252 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 231, 'routing': 380, 'other': 18, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895011": {
+  "registers": 32,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 231 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 200, 'routing': 356, 'other': 20, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895009": {
+  "registers": 30,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 35,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 289 switches decoded, 0 ambiguous destinations; cells: {'routing': 447, 'lut mask': 228, 'other': 18, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895007": {
+  "registers": 33,
+  "standard": {
+   "ok": true,
+   "seconds": 26,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 35,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 315 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 263, 'routing': 481, 'other': 16, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895013": {
+  "registers": 16,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 157 switches decoded, 0 ambiguous destinations; cells: {'routing': 227, 'lut mask': 115, 'other': 16, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895012": {
+  "registers": 35,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 297 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 220, 'routing': 456, 'other': 18, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895015": {
+  "registers": 27,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 197 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 204, 'routing': 299, 'other': 20, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895016": {
+  "registers": 13,
+  "standard": {
+   "ok": true,
+   "seconds": 24,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 140 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 96, 'routing': 210, 'other': 17, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895014": {
+  "registers": 32,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 284 switches decoded, 0 ambiguous destinations; cells: {'routing': 428, 'lut mask': 249, 'other': 18, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895017": {
+  "registers": 37,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 349 switches decoded, 0 ambiguous destinations; cells: {'routing': 529, 'lut mask': 302, 'other': 18, 'cleared (explained)': 60}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895019": {
+  "registers": 11,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 20,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 123 switches decoded, 0 ambiguous destinations; cells: {'routing': 184, 'lut mask': 63, 'other': 20, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895018": {
+  "registers": 34,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 253 switches decoded, 0 ambiguous destinations; cells: {'routing': 386, 'lut mask': 213, 'other': 16, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895020": {
+  "registers": 11,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 120 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 63, 'routing': 178, 'other': 21, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895023": {
+  "registers": 16,
+  "standard": {
+   "ok": true,
+   "seconds": 24,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 146 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 104, 'routing': 220, 'other': 18, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895022": {
+  "registers": 12,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 142 switches decoded, 0 ambiguous destinations; cells: {'routing': 205, 'lut mask': 80, 'other': 15, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895021": {
+  "registers": 30,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 248 switches decoded, 0 ambiguous destinations; cells: {'routing': 370, 'lut mask': 228, 'other': 16, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895024": {
+  "registers": 28,
+  "standard": {
+   "ok": true,
+   "seconds": 24,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 32,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 272 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 222, 'routing': 408, 'other': 18, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895025": {
+  "registers": 36,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 299 switches decoded, 0 ambiguous destinations; cells: {'routing': 462, 'lut mask': 225, 'other': 16, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895027": {
+  "registers": 13,
+  "standard": {
+   "ok": true,
+   "seconds": 24,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 92 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 75, 'routing': 132, 'other': 18, 'cleared (explained)': 57}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895026": {
+  "registers": 20,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 172 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 131, 'routing': 260, 'other': 15, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895028": {
+  "registers": 22,
+  "standard": {
+   "ok": true,
+   "seconds": 24,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 165 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 125, 'routing': 241, 'other': 20, 'cleared (explained)': 59}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895029": {
+  "registers": 25,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 252 switches decoded, 0 ambiguous destinations; cells: {'routing': 379, 'lut mask': 193, 'other': 19, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895030": {
+  "registers": 31,
+  "standard": {
+   "ok": true,
+   "seconds": 24,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 32,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 262 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 246, 'routing': 393, 'other': 19, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895035": {
+  "registers": 14,
+  "standard": {
+   "ok": true,
+   "seconds": 24,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 32,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 40 switches decoded, 0 ambiguous destinations; cells: {'routing': 60, 'other': 15, 'lut mask': 14, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895031": {
+  "registers": 27,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 252 switches decoded, 0 ambiguous destinations; cells: {'routing': 377, 'lut mask': 174, 'other': 18, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895032": {
+  "registers": 24,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 33,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 229 switches decoded, 0 ambiguous destinations; cells: {'routing': 346, 'lut mask': 170, 'other': 20, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895034": {
+  "registers": 27,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 246 switches decoded, 0 ambiguous destinations; cells: {'routing': 364, 'lut mask': 158, 'other': 18, 'cleared (explained)': 62}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895033": {
+  "registers": 31,
+  "standard": {
+   "ok": true,
+   "seconds": 25,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 34,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 266 switches decoded, 0 ambiguous destinations; cells: {'routing': 411, 'lut mask': 213, 'other': 19, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895036": {
+  "registers": 27,
+  "standard": {
+   "ok": true,
+   "seconds": 24,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 30,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 323 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 202, 'routing': 492, 'other': 18, 'cleared (explained)': 64}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895037": {
+  "registers": 33,
+  "standard": {
+   "ok": true,
+   "seconds": 23,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 30,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 214 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 212, 'routing': 325, 'other': 17, 'cleared (explained)': 58}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895038": {
+  "registers": 18,
+  "standard": {
+   "ok": true,
+   "seconds": 23,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 30,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 200 switches decoded, 0 ambiguous destinations; cells: {'routing': 294, 'lut mask': 111, 'other': 15, 'cleared (explained)': 63}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ },
+ "mc895039": {
+  "registers": 32,
+  "standard": {
+   "ok": true,
+   "seconds": 23,
+   "why": "",
+   "steps": [
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "strict": {
+   "ok": true,
+   "seconds": 30,
+   "why": "",
+   "steps": [
+    "STRICT: certified by construction",
+    "decode: 262 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 212, 'routing': 409, 'other': 18, 'cleared (explained)': 61}",
+    "decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+    "timing: PASS",
+    "core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)",
+    "gate: PASS; periphery bytes differing from the board-tested files: 0"
+   ]
+  },
+  "commit": "b46f041"
+ }
+}
