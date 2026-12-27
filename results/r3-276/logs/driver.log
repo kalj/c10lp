@@ -3,3 +3,9 @@
 2026-12-27 23:55:04 perf 400 start, MemAvailable 59 GB
 2026-12-28 00:21:37 perf 400 rc=0 wall 26:32.83 peakRSS 12 GB
 2026-12-28 00:21:37 perf finished
+2026-12-28 00:21:56 driver finished
+2026-12-28 00:22:10 relaunch after fix (set -u + empty PID table ended the first launch at 00:21:56; its 'Done' push 58bf7b5 held only the perf numbers)
+2026-12-28 00:22:10 chunk01 start pid/PGID 609287, MemAvailable 50 GB
+2026-12-28 00:24:10 chunk02 start pid/PGID 650794, MemAvailable 41 GB
+2026-12-28 00:26:10 chunk03 start pid/PGID 686067, MemAvailable 29 GB
+2026-12-28 00:49:40 chunk02 rc=0 25 min
