@@ -37,3 +37,4 @@ A standing record, reviewed in each retro ("tools and workflow: anything slow or
 | 2026-12-27 | `sdecode.py` one strict decode (#88: normalised table cached) | 1 design | 4.3 -> 2.6 s | 48 MB cache file | cold 5.5 s once per table change |
 | 2026-12-27 | `snetlist.py` proof, staged by depth (#88) | 145 designs | 4.8 -> ~0.2 s (143 at depth 2) | | 2 fall through to depth 10 |
 | 2026-12-27 | `c10lp_netlist.py` certified output starts cached (#88) | 1 design | netlist step 0.9 -> 0.1 s | | strict build without Quartus 8.9 -> 8.0 s |
+| 2026-12-27 | decode alongside certify; rule bundles cached per LAB (#88) | 1 design | certified build without Quartus 8.0 -> 5.7 s | | developer flow 2.7 s |

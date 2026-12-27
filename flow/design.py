@@ -182,7 +182,16 @@ def main() -> int:
             if ln.startswith("WARNING:"):
                 print(ln)
     if strict:
+        # #88: the independent decode reads only the bitstream, so its first attempt runs alongside certify (~2 s of wall
+        # time); it is used only if certify certifies, exactly as before, and discarded otherwise
+        dec_ = os.path.join(OUT, f"decoded_{top}.pkl")       # the decode, reused by snetlist.py (issue #23)
+        if os.path.exists(dec_):
+            os.remove(dec_)
+        dec_p = subprocess.Popen([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf", "--save", dec_], cwd=HERE,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         r = subprocess.run([sys.executable, "flow/certify.py", "--strict", top], cwd=HERE, capture_output=True, text=True)
+        d_out, d_err = dec_p.communicate()
+        c = subprocess.CompletedProcess(dec_p.args, dec_p.returncode, d_out, d_err)
         print("\n".join(r.stdout.strip().splitlines()[:1] + r.stdout.strip().splitlines()[-1:]
                         + [ln for ln in r.stdout.splitlines() if ln.startswith(("WARNING:", "NOTE:"))]))   # issue #38
         if "certified by construction" not in r.stdout:
@@ -191,11 +200,6 @@ def main() -> int:
         if "certified by construction" in r.stdout:
             # the independent check (C5): decode the file from its bits alone, decompile it and prove the netlist
             # equivalent to Yosys's (flow/snetlist.py); the decoder's switch cache is rebuilt first if a table changed
-            dec_ = os.path.join(OUT, f"decoded_{top}.pkl")     # the decode, reused by snetlist.py (issue #23)
-            if os.path.exists(dec_):
-                os.remove(dec_)
-            c = subprocess.run([sys.executable, "flow/sdecode.py", f"out/ypnr_{top}.rbf", "--save", dec_], cwd=HERE, capture_output=True,
-                               text=True)
             if "older than" in c.stdout + c.stderr:
                 # one rebuild at a time (several parallel strict builds each started an 8-process rebuild and ran the
                 # machine out of memory, 2026-12-04): a lock, and 4 processes
