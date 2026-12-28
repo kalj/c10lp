@@ -334,10 +334,20 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     # hop, removed by the sibling step (so not this hop's), and explained by no code in the sibling builds either.  An
     # upstream hop's missing cell shows up here (r3-248: 369 of 456 missed upstream drops were removed by siblings)
     _LAST["unowned"] = {c_ for c_, ok_ in seen_oth.items() if not ok_ and c_ not in always}
-    for b in ctl:
-        always = always - window(ix["cells"][b], f0, l0, b)
-        if not always - code:
-            break
+    if os.environ.get("C10LP_CC_CTL") == "all":
+        # experiment (#95 / r3-276, 2026-12-28): remove only the cells set in EVERY control build (u's own entry cells,
+        # set whenever u feeds another LAB). The union (below) removes any cell set in any of up to CAP controls, so it
+        # weakens with corpus density: seeded drops caught 85% on a 2,695-build slice, 24% on the full index
+        inter = None
+        for b in ctl:
+            wc = window(ix["cells"][b], f0, l0, b)
+            inter = wc if inter is None else inter & wc
+        always = always - (inter or set())
+    else:
+        for b in ctl:
+            always = always - window(ix["cells"][b], f0, l0, b)
+            if not always - code:
+                break
     miss = always - code
     if miss and u.startswith("LE_BUFFER") and os.environ.get("C10LP_CC_NOLEBAND") != "1":
         # the source LE's own configuration (switchmodel.LE_BAND, frames -12..+9 of the LE, its rows): output selects
