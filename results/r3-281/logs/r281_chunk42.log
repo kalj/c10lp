@@ -1,0 +1,23 @@
+478 certified line muxes sampled; 161911 builds in the local index
+  0 / 478 muxes, 0 s
+  25 / 478 muxes, 26 s
+  50 / 478 muxes, 38 s
+  75 / 478 muxes, 46 s
+  100 / 478 muxes, 57 s
+  125 / 478 muxes, 61 s
+  150 / 478 muxes, 71 s
+  175 / 478 muxes, 83 s
+  200 / 478 muxes, 97 s
+  225 / 478 muxes, 115 s
+  250 / 478 muxes, 120 s
+  275 / 478 muxes, 134 s
+  300 / 478 muxes, 139 s
+  325 / 478 muxes, 156 s
+  350 / 478 muxes, 168 s
+  375 / 478 muxes, 181 s
+  400 / 478 muxes, 193 s
+  425 / 478 muxes, 208 s
+  450 / 478 muxes, 221 s
+  475 / 478 muxes, 234 s
+certified codes: {'not checkable: fewer than 2 other inputs with known codes routed': 431, 'ok': 767, '(also: unowned cells seen next to the hop)': 301, 'not checkable: fewer than 4 builds with the hop': 167, 'undecided': 7}
+seeded drops: {('in block', 'caught'): 628, ('missed because', 'other-LAB control: control into R4 dx -4 dy 0'): 45, ('missed because', 'other-LAB control: control into C4 dx -4 dy 1'): 2, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -2 dy 0'): 17, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -4 dy 0'): 1, ('missed because', 'other-LAB control: control into C4 dx 3 dy -4'): 17, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 3 dy 1'): 4, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -1 dy 0'): 19, ('missed because', 'other'): 4, ('missed because', 'other-LAB control: control into C4 dx -1 dy -4'): 12, ('missed because', 'other-LAB control: control into C4 dx 3 dy 1'): 17, ('missed because', 'other-LAB control: control into C4 dx -1 dy -3'): 2, ('missed because', 'other-LAB control: control into C4 dx -1 dy 1'): 9, ('missed because', 'other-LAB control: control into C4 dx -2 dy 1'): 1, ('missed because', 'other-LAB control: control into C4 dx -3 dy 1'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -1 dy 1'): 4, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 3 dy -2'): 2, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 3 dy -1'): 4, ('missed because', 'other-LAB control: control into C4 dx 3 dy -5'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 1 dy 0'): 3, ('missed because', 'other-LAB control: control into C4 dx -1 dy -6'): 1, ('missed because', 'other-LAB control: control into R4 dx 0 dy 1'): 1, ('missed because', 'other-LAB control: control into C4 dx -1 dy -5'): 3, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 3 dy 3'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 3 dy 2'): 1, ('missed because', 'other-LAB control: control into C4 dx 3 dy -6'): 2, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 3 dy 0'): 8, ('missed because', 'other-LAB control: control into C4 dx -1 dy 4'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 0 dy 1'): 3, ('missed because', 'other-LAB control: control into R4 dx -4 dy 1'): 2, ('missed because', 'other-LAB control: control into R4 dx 0 dy -1'): 1, ('missed because', 'other-LAB control: control into C4 dx -2 dy -4'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -1 dy -1'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 0 dy 2'): 2, ('missed because', 'other-LAB control: control into C4 dx -3 dy -4'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 0 dy -2'): 2, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -3 dy 0'): 2, ('missed because', 'other-LAB control: control into R4 dx -1 dy 0'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 0 dy -1'): 2, ('missed because', 'other-LAB control: control into R4 dx -6 dy 0'): 1, ('missed because', 'other-LAB control: control into C4 dx -5 dy -4'): 1, ('missed because', 'other-LAB control: control into C4 dx -4 dy -4'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -1 dy 2'): 1}
