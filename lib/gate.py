@@ -17,6 +17,7 @@ and must not be loaded.
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 
@@ -47,7 +48,44 @@ def xcheck_ref(ours: bytes, top: str | None = None) -> bytes:
     return q
 
 
-def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=(), header_ref: bytes | None = None) -> list[str]:
+LAST_HEADER_NOTE = ""                                   # how the last check validated the header sum (#101)
+
+
+def _periph_exercised() -> set:
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "out", "hsum_periphery_exercised.json")
+    if not os.path.exists(p):
+        raise SystemExit(f"{p} is missing: the header-sum check of a certified file needs it (#101)")
+    return {tuple(b) for b in json.load(open(p))["bits"]}
+
+
+def header_by_formula(cand: bytes, g: rbfgeom.Geometry) -> list[str]:
+    """#101 (Kepler's conditions): a certified file's header sum checked from its own bits: the stored sum must equal
+    the formula's (lib/hsum.py), and every periphery bit it sets must be one whose weight a Quartus build validated (out/
+    hsum_periphery_exercised.json; the periphery weights are a fit). Core weights are a closed form: positions no
+    Quartus build set are extrapolated, which LAST_HEADER_NOTE states."""
+    global LAST_HEADER_NOTE
+    import hsum
+    import periph
+    errs = hsum.check(cand, g)
+    ex = _periph_exercised()
+    s = periph._stream_offset(g)
+    bad = []
+    for k in range(periph.NFRAMES * 255 // (periph.REP * periph.LOGICAL)):
+        for p_ in range(periph.LOGICAL - 2):
+            x = cand[s + periph.REP * (k * periph.LOGICAL + p_)]
+            for b in range(8):
+                if x >> b & 1 and (k, p_, b) not in ex:
+                    bad.append((k, p_, b))
+    if bad:
+        errs.append(f"{len(bad)} periphery bit(s) whose header weight no Quartus build has validated, e.g. {bad[:3]} "
+                    "(the periphery weights are a fit: needs a Quartus build behind it, #101)")
+    LAST_HEADER_NOTE = ("header sum: computed from the file's bits (certified file); periphery weights validated for every "
+                        "bit it sets; core weights by the closed form" if not errs else "")
+    return errs
+
+
+def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=(), header_ref: bytes | None = None,
+          certified: bool = False) -> list[str]:
     """Problems found; empty means safe to load.  extra_cells: (frame, byte, bit) cells that may also
     differ (the select bits of an approved single-input rewire, rewire.py); empty by default.
     periph_bits: logical periphery bits (k, byte, bit) that may differ (periph.py); empty by default."""
@@ -124,6 +162,11 @@ def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=(), hea
         if lutpatch.header_sum(cand) != want:
             errs.append(f"header sum 0x{lutpatch.header_sum(cand):08X} is not the reference build's adjusted for the RCF-mode "
                         f"bit (0x{want:08X}) (#70)")
+    elif certified:
+        # #101: no reference build, but the file is certified (and independently decoded / proven by the caller): the
+        # sum from its own bits stands in (Kepler: computed sum AND (certified OR reference agrees)); a developer-flow
+        # file never gets here (certified=False) and keeps needing a reference build
+        errs += header_by_formula(cand, g)
     elif changed or lutpatch.header_sum(cand) != lutpatch.header_sum(template):
         errs.append("header sum can't be validated without a reference build (header_ref) whose header must match (#70)")
     hc = rbfgeom.crc16(cand[33:lutpatch.HDR_CRC], 0xFFFF).to_bytes(2, "little")
