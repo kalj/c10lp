@@ -350,6 +350,9 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     elif not ctl:
         return "not checkable", "no control (u routed elsewhere)"
     always = None
+    # C10LP_CC_UPSTREAM (an experiment, NOT for use; Kepler on #95): subtracting the cells of the hop driving u let a
+    # seeded drop through on benny's full index (a dropped code cell that is also a certified driver-into-u cell), even
+    # with the certified-drivers-only guard, and removed no false flag; the three-way rule needs no such subtraction
     up = os.environ.get("C10LP_CC_UPSTREAM") == "1"
     for b in with_:
         w = window(ix["cells"][b], f0, l0, b) - explained(b, (u, v), f0, l0)
@@ -376,7 +379,10 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     # hop, removed by the sibling step (so not this hop's), and explained by no code in the sibling builds either.  An
     # upstream hop's missing cell shows up here (r3-248: 369 of 456 missed upstream drops were removed by siblings)
     _LAST["unowned"] = {c_ for c_, ok_ in seen_oth.items() if not ok_ and c_ not in always}
-    if os.environ.get("C10LP_CC_CTL") == "three":
+    if os.environ.get("C10LP_CC_CTL", "three") == "three":
+        # THE DEFAULT since 2026-12-28 (C10LP_CC_CTL=union / all select the older rules, for comparison).  Method control
+        # (benny r3-276 mid D, full index, chunk02): seeded drops 4,316 / 4,316 not passed, 1,534 of them flagged (their
+        # cell in no control), 2,782 undecided (= exactly the union rule's misses); 0 flags on correct codes.
         # Kepler on #95 (2026-12-28), as lib/farrule.py: a cell set with the hop and in EVERY control is u's (removed); in
         # NO control it counts against the code (a flag); in SOME controls it is undecided: neither removed (the union's
         # error) nor a flag (the intersection's), and the code goes to a probe
@@ -401,7 +407,7 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
             always = always - window(ix["cells"][b], f0, l0, b)
             if not always - code:
                 break
-    if os.environ.get("C10LP_CC_CTL") != "three":
+    if os.environ.get("C10LP_CC_CTL", "three") != "three":
         miss = always - code
         _LAST["undecided"] = set()
     if miss and u.startswith("LE_BUFFER") and os.environ.get("C10LP_CC_NOLEBAND") != "1":

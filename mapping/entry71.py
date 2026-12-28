@@ -28,6 +28,20 @@ OUT = os.path.join(HERE, "out")
 NAME = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else "entry71"
 
 
+def flagged_inputs(dirs: str) -> tuple[set, int]:
+    """The inputs kept out of an entry: every hop flagged ('findings') or undecided ('undecided', the three-way control
+    rule's 'set in some controls', Kepler on #95: not passed until a probe decides) in ANY corpus check run of the
+    ':'-separated result directories (Karl / Kepler, 2026-12-22: r3-250's check was weaker than r3-245's, so the union
+    of their flags is the conservative set).  -> (hops, number of result files)."""
+    out, n = set(), 0
+    for d in dirs.split(":"):
+        for f in glob.glob(os.path.join(d, "corpuscheck*_chunk*.json.gz")):
+            n += 1
+            r = json.load(gzip.open(f))
+            out |= {x["hop"] for x in r["findings"]} | {x["hop"] for x in r.get("undecided", [])}
+    return out, n
+
+
 def main() -> int:
     import basegen as B
     import classsolve as CS
@@ -36,15 +50,8 @@ def main() -> int:
     import muxanalyse as MA
     import routegraph as G
     cand = json.load(open(sys.argv[1]))
-    flagged, nfiles = set(), 0
-    # RESULTS_DIR may be several, ':'-separated: a mux flagged in ANY of the runs stays out (Karl / Kepler, 2026-12-22:
-    # r3-250's check was weaker than r3-245's, so the union of their flags is the conservative set)
-    for d in sys.argv[2].split(":"):
-        for f in glob.glob(os.path.join(d, "corpuscheck*_chunk*.json.gz")):
-            nfiles += 1
-            for x in json.load(gzip.open(f))["findings"]:
-                flagged.add(x["hop"])
-    print(f"{nfiles} result files, {len(flagged)} flagged inputs (union)", flush=True)
+    flagged, nfiles = flagged_inputs(sys.argv[2])
+    print(f"{nfiles} result files, {len(flagged)} flagged or undecided inputs (union)", flush=True)
     anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
     strict = set(json.load(open(os.path.join(OUT, "strict_switches_goald.json"))))
     held = set(json.load(open(os.path.join(OUT, "assoc_hold.json"))).get("held", {}))
