@@ -123,10 +123,32 @@ def index(jobs: int):
           f"{sum(len(c) for c in cells)} set cells) -> {INDEX}")
 
 
+MM_KEYS = ("cells", "hops", "intos")                   # per-build arrays of a format-2 index
+
+
+def load_raw(path: str) -> dict:
+    """A format-2 index as stored: a pickle, or (#103) a memory-mapped directory written by mapping/mmindex.py, whose
+    per-build arrays are read-only views into one file per key, so every process on the machine shares one copy of the
+    data (the page cache) instead of holding its own (~9.9 GB per process on benny's full index)."""
+    if os.path.isdir(path):
+        import json
+        meta = json.load(open(os.path.join(path, "meta.json")))
+        ix = {"fmt": meta["fmt"], "nodes": json.load(open(os.path.join(path, "nodes.json"))),
+              "names": json.load(open(os.path.join(path, "names.json")))}
+        for k in MM_KEYS:
+            a = np.load(os.path.join(path, f"{k}.npy"), mmap_mode="r")
+            o = np.load(os.path.join(path, f"{k}_off.npy"))
+            ix[k] = [a[o[b]:o[b + 1]] for b in range(len(o) - 1)]
+        if any(len(ix[k]) != len(ix["names"]) for k in MM_KEYS):
+            raise SystemExit(f"{path}: per-build lists of different lengths (damaged index directory)")
+        return ix
+    return pickle.load(open(path, "rb"))
+
+
 def load_index(path: str = None) -> dict:
     """The corpus index in its old shape: ix["hops"][b] a list of (u, v) node-name tuples, ix["intos"][b] a list of
     names; one object per distinct name and per distinct hop. Reads format 2 (#50) and the old format."""
-    ix = pickle.load(open(path or INDEX, "rb"))
+    ix = load_raw(path or INDEX)
     if ix.get("fmt") == 2:
         nodes = ix.pop("nodes")
         ht = {}
