@@ -1,0 +1,5 @@
+loaded fmt=2 builds=161911 keys=['cells', 'fmt', 'hops', 'intos', 'names', 'nodes'] in 5s
+chunk02 hops: 7376 (u,v) pairs, 0 with a node never in the index (0 builds)
+builds per hop: min 0, median 40.0, max 9586; <4 builds: 1039; 0 builds: 385
+p10/p25/p75/p90: [2, 10, 133, 344]
+slice written: 2695 builds, keys ['cells', 'fmt', 'hops', 'intos', 'names', 'nodes']

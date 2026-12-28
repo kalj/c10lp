@@ -1,0 +1,4 @@
+20 certified line muxes sampled; 2695 builds in the local index
+  0 / 20 muxes, 0 s
+certified codes: {'not checkable: fewer than 4 builds with the hop': 214, 'ok': 81, '(also: unowned cells seen next to the hop)': 22}
+seeded drops: {('in block', 'caught'): 51, ('in block', 'missed'): 9, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 0 dy 7'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 4 dy 4'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 1 dy 3'): 1, ('missed because', 'other-LAB control: control into C4 dx 0 dy 5'): 2, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 0 dy 4'): 2, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 1 dy 4'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 1 dy -2'): 1}
