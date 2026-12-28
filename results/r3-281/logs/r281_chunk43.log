@@ -1,0 +1,23 @@
+478 certified line muxes sampled; 161911 builds in the local index
+  0 / 478 muxes, 0 s
+  25 / 478 muxes, 31 s
+  50 / 478 muxes, 42 s
+  75 / 478 muxes, 61 s
+  100 / 478 muxes, 71 s
+  125 / 478 muxes, 90 s
+  150 / 478 muxes, 104 s
+  175 / 478 muxes, 117 s
+  200 / 478 muxes, 136 s
+  225 / 478 muxes, 152 s
+  250 / 478 muxes, 164 s
+  275 / 478 muxes, 182 s
+  300 / 478 muxes, 190 s
+  325 / 478 muxes, 208 s
+  350 / 478 muxes, 214 s
+  375 / 478 muxes, 230 s
+  400 / 478 muxes, 237 s
+  425 / 478 muxes, 251 s
+  450 / 478 muxes, 257 s
+  475 / 478 muxes, 266 s
+certified codes: {'not checkable: fewer than 2 other inputs with known codes routed': 321, 'not checkable: fewer than 4 builds with the hop': 188, 'ok': 890, '(also: unowned cells seen next to the hop)': 383, 'undecided': 12, 'missing': 1}
+seeded drops: {('in block', 'caught'): 768, ('missed because', 'other-LAB control: control into C4 dx -2 dy -4'): 1, ('missed because', 'other-LAB control: control into R4 dx -4 dy 0'): 64, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -3 dy 0'): 16, ('missed because', 'other-LAB control: control into C4 dx -1 dy -4'): 17, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -1 dy 0'): 32, ('missed because', 'other'): 5, ('missed because', 'other-LAB control: control into C4 dx -1 dy 1'): 12, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -2 dy 0'): 8, ('missed because', 'other-LAB control: control into C4 dx -3 dy -4'): 5, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 0 dy 1'): 6, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -1 dy 1'): 3, ('missed because', 'other-LAB control: control into C4 dx -1 dy -7'): 1, ('missed because', 'other-LAB control: control into C4 dx -2 dy 1'): 2, ('missed because', 'other-LAB control: control into C4 dx -4 dy 1'): 2, ('missed because', 'other-LAB control: control into C4 dx -1 dy -6'): 2, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 0 dy -1'): 3, ('missed because', 'other-LAB control: control into R4 dx -4 dy 1'): 4, ('missed because', 'other-LAB control: control into C4 dx -1 dy -2'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx 1 dy 0'): 3, ('missed because', 'other-LAB control: control into C4 dx -3 dy -3'): 1, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -1 dy 2'): 3, ('missed because', 'other-LAB control: control into C4 dx -3 dy 1'): 2, ('missed because', 'other-LAB control: control into C4 dx -1 dy -5'): 1, ('missed because', 'other-LAB control: control into C4 dx -4 dy -4'): 2, ('missed because', 'other-LAB control: control into C4 dx -1 dy 2'): 1, ('missed because', 'other-LAB control: control into C4 dx -5 dy -4'): 2, ('missed because', 'other-LAB control: control into LOCAL_INTERCONNECT dx -1 dy -1'): 1}
