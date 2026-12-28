@@ -1,0 +1,21 @@
+# r3-282: #56 entry files from r3-280 (results/r3-280/cc280_chunk01-12.json.gz, copied as corpuscheck_r3280_chunkNN.json.gz) on benny's full index (10190758451 bytes, 161,911 builds), master 4b9b3b7
+# strict_switches_goald 581242 switches, sha256 c48e7ac7f9fe31da (expected 581242 / c48e7ac7f9fe31da; strict chipdb at 0449813 = 266bbf9d64d555f1, r3-281's check)
+# input sha256: entry56_candidates.json 3df5c4ed5f836911
+#   corpuscheck_r3280_chunk01.json.gz 8800777b77b06cd2
+#   corpuscheck_r3280_chunk02.json.gz 3630a9e551090ab9
+#   corpuscheck_r3280_chunk03.json.gz 0197d7d5f2497978
+#   corpuscheck_r3280_chunk04.json.gz 06ab2fd85746a251
+#   corpuscheck_r3280_chunk05.json.gz ffc92e8c7ff3fded
+#   corpuscheck_r3280_chunk06.json.gz 3d124558cb7ea71e
+#   corpuscheck_r3280_chunk07.json.gz 02095abf51a7c9ce
+#   corpuscheck_r3280_chunk08.json.gz d435b18c427eb548
+#   corpuscheck_r3280_chunk09.json.gz 933d6077854c0ff7
+#   corpuscheck_r3280_chunk10.json.gz c8f3488ffd74c785
+#   corpuscheck_r3280_chunk11.json.gz 4a6b7c6341a0ae2b
+#   corpuscheck_r3280_chunk12.json.gz 10c1768a8ebe3a04
+## entry71 rc=0, 2 min, peak RSS 14644420 kB
+12 result files, 736 flagged or undecided inputs (union)
+{'muxes in': 4979, 'inputs already certified': 37172, 'inputs entered (new switches)': 14006, 'inputs out: not checkable': 8851, 'muxes out: an input flagged by the corpus check': 679, 'inputs out: held': 25} | keys: 3570
+## outputs
+#   out/entry56_codes.json sha256 2bfa640bfc4a4b19
+#   out/entry56_keys.json sha256 297eb598ed351cb5
