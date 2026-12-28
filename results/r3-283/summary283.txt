@@ -1,0 +1,14 @@
+r3-283 summary (worker, benny, 2026-12-28): tiersample at d859980, default goal D table 576,826 switches (sha256 ffe26a6b40be323a), local strict chipdb 1648fd2bea1c0dea
+input results/r3-283/ph_benny_all.json: 2,398 switches in 5 chunks (481/481/481/480/480) + the #60 control in each; --farspan 4 --keys N --builds 6 --workers 8 --pack 5, seeds 103001-103005
+all 5 chunks rc=0 full output (34-36 min each; 703/672/727/698/687 builds)
+switches (control excluded): 2173 {'confirmed': 1942, 'far side not measured': 172, 'too few honoured builds': 29, 'far side undecided': 2, 'not measured': 25, 'possible extra cell': 2, 'code lacks a far cell': 1}
+far cells: {'far cells not with the hop (refuted)': 1941, 'far side not measured (fewer than 2 controls)': 174, None: 54, 'far cell in every honoured build and in some, not all, controls: undecided': 2, "far cell set with the hop and in every control (u's, not the hop's)": 1, 'far cell set in every honoured build, in no control: the code lacks it': 1}
+far side not applicable (no long wire / no anchor / no code): 225, listed per chunk under _far_side_not_applicable; 2,173 + 225 = 2,398
+control per chunk: [('chunk01', 'code cell not set'), ('chunk02', 'code cell not set'), ('chunk03', 'code cell not set'), ('chunk04', 'code cell not set'), ('chunk05', 'code cell not set')]
+wrong or doubtful (control excluded): [('chunk01', 'R4_X27_Y5_N0_I31->LOCAL_INTERCONNECT_X30_Y5_N0_I28', 'possible extra cell'), ('chunk04', 'R4_X19_Y19_N0_I6->LOCAL_INTERCONNECT_X19_Y19_N0_I6', 'possible extra cell')]
+per-chunk logs: measured 1950, wrong or doubtful 8 incl. 5 controls -> 3 of 1945 without the control
+wrong or doubtful, control excluded: 3 of 1,945 measured (0.15%):
+  R4_X27_Y5_N0_I31->LOCAL_INTERCONNECT_X30_Y5_N0_I28 possible extra cell (chunk01)
+  R4_X19_Y19_N0_I6->LOCAL_INTERCONNECT_X19_Y19_N0_I6 possible extra cell (chunk04)
+  LE_BUFFER_X6_Y1_N0_I16->R4_X6_Y1_N0_I10 code lacks a far cell: far cell set in every honoured build (4 of 8), in no control (chunk05)
+the #60 control R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20 read 'code cell not set' in all 5 chunks
