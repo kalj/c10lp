@@ -138,7 +138,8 @@ struct C10lpImpl : HimbaechelAPI
     }
 
     // F1 (#98): in an arithmetic LE (a LUT4 cell with CIN or COUT) the LUT's c position (physical input 0) is the
-    // carry-in, so its logical pins (a, b) take any other physical input; and only an arithmetic LE may take its own
+    // carry-in and DATAD (input 1) is d, unconnected so it reads 1 (the sum half): Quartus moved every a / b we put on
+    // DATAD to DATAA / DATAB and kept every one on DATAA / DATAB (cnt12c, 8/8 and 4/4), so a / b take inputs 2 / 3; and only an arithmetic LE may take its own
     // local line (its register into a / b, as Quartus routes counters; the carry chipdb adds LL<n> -> LE<n>_IN<i>,
     // i > 0). Before routing, block for every LE: arithmetic -> IN0 -> L<j>; otherwise its own LL<n> -> IN<i>.
     pool<PipId> blocked;
@@ -159,7 +160,8 @@ struct C10lpImpl : HimbaechelAPI
                     continue;
                 for (PipId p : ctx->getPipsUphill(w)) {
                     std::string src = ctx->getWireName(ctx->getPipSrcWire(p))[1].str(ctx);
-                    if (arith && src.size() >= 4 && src.compare(src.size() - 4, 4, "_IN0") == 0) {
+                    if (arith && src.size() >= 4 && (src.compare(src.size() - 4, 4, "_IN0") == 0 ||
+                                                     src.compare(src.size() - 4, 4, "_IN1") == 0)) {
                         blocked.insert(p);
                         n_ar++;
                     }

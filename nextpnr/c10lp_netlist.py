@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
@@ -79,6 +80,12 @@ def main() -> int:
     if carry:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
     design, clocks = ynet.pack(luts, regs, carry=carry)
+    chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
+    if carry:
+        by_src = {d["src"]: i for i, d in design.items()}
+        for ch in ynet.chains(luts, regs, ports)[0]:
+            for k, nm_ in enumerate(ch):
+                chain_pos[by_src[nm_]] = (by_src[ch[0]], k)
     out_net = ports[[p for p, d in dirs.items() if d == "output"][0]][0]
     if len(clocks) > 1:
         # one global clock is all the flow supports: refuse rather than put every register on one of them (issue #14)
@@ -117,6 +124,15 @@ def main() -> int:
             px, py, pn = pin_nets.get(d["net"]) or pin_nets[d["q"]]
             attrs["BEL"] = f"X{px}Y{py}/LE{pn // 2}_LUT"
             pinned.add(inst)
+        if "BEL" in attrs and chain_pos.get(inst):
+            # F1 (#98): a pinned LE inside a carry chain: nextpnr places a chain as one cluster from its start, so the
+            # start is pinned instead, k LEs lower in the same LAB (and this cell left to the cluster)
+            root, k = chain_pos[inst]
+            mb = re.match(r"X(\d+)Y(\d+)/LE(\d+)_LUT$", attrs["BEL"])
+            if int(mb.group(3)) < k:
+                raise SystemExit(f"{inst}: pinned to LE{mb.group(3)}, but it is LE {k} of its carry chain")
+            root_bel[root] = f"X{mb.group(1)}Y{mb.group(2)}/LE{int(mb.group(3)) - k}_LUT"
+            del attrs["BEL"]
         cells[inst] = dict(type="LUT4", parameters={"INIT": format(d["mask"], "016b")}, attributes=attrs,
                            port_directions={**{k: "input" for k in conn if k not in ("F", "COUT")}, "F": "output",
                                             **({"COUT": "output"} if "COUT" in conn else {})},
@@ -135,6 +151,16 @@ def main() -> int:
             cells[f"r_{inst}"] = dict(type="DFF", parameters={}, attributes=fattrs,
                                       port_directions={**{k: "input" for k in conn_r if k != "Q"}, "Q": "output"},
                                       connections=conn_r)
+    # F1: a chain with a pinned member: every member (and its register) pinned at its LE, k LEs above the start (a
+    # pinned cluster root's children aren't placed by nextpnr, as for the LUT-register pairs above)
+    for inst, (root, k) in chain_pos.items():
+        if root in root_bel:
+            mb = re.match(r"X(\d+)Y(\d+)/LE(\d+)_LUT$", root_bel[root])
+            bel = f"X{mb.group(1)}Y{mb.group(2)}/LE{int(mb.group(3)) + k}_LUT"
+            cells[inst]["attributes"]["BEL"] = bel
+            pinned.add(inst)
+            if f"r_{inst}" in cells:
+                cells[f"r_{inst}"]["attributes"]["BEL"] = bel.replace("_LUT", "_FF")
     # M8: M9K ROMs (yosys/c10lp_m9k.txt): a M9K_ROM cell; its contents go to the assembler through the side file.
     # Data bits 0..3 only (M4K_BUFFER 0..3, the routes the corpus has)
     roms = ynet.roms(path, top)
@@ -204,7 +230,6 @@ def main() -> int:
     if io:
         # a LUT fed by input pins can only sit where the pin path library reaches from all of them: those LABs within
         # RADIUS of the output LE (nextpnr/region_row.py's C10LP_CELL_REGIONS; nextpnr chooses among them)
-        import re
         lib = json.load(open(os.path.join(HERE, "out", "iopaths.json")))["input"]
         ctl = json.load(open(os.path.join(HERE, "out", "ctlmux.json")))
         ctl_lines = {s_: {int(k.split("|")[0]) for k, v in ctl.items() if not k.startswith("_") and k.endswith(f"|{s_}")
