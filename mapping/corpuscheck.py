@@ -102,6 +102,8 @@ def window(cells: np.ndarray, f0: int, l0: int, b: int = None, fr=None) -> froze
 
 _LONG = {}                                               # build -> its R24 / C16 hops (from the route records)
 _PATHS = None
+_LONG_MISS = set()                                       # builds with no long-hop record (no index entry, no route file):
+                                                         # their R24 / C16 cells would go unsubtracted, so the check stops
 
 
 def long_hops(b: int) -> tuple:
@@ -122,6 +124,7 @@ def long_hops(b: int) -> tuple:
         nm = _EXPL["ix"]["names"][b]
         arr = _LONG["_index"]["hops"].get(nm if nm.endswith(".route.json") else nm + ".route.json")
         if arr is None:
+            _LONG_MISS.add(b)
             return ()
         nodes = _LONG["_index"]["nodes"]
         return tuple((nodes[i], nodes[j]) for i, j in arr.tolist())
@@ -133,6 +136,8 @@ def long_hops(b: int) -> tuple:
     name = _EXPL["ix"]["names"][b]
     out = []
     p = _PATHS.get(name if name.endswith(".route.json") else name + ".route.json")
+    if not p:
+        _LONG_MISS.add(b)
     if p:
         try:
             for path in json.load(open(p)).get("paths", {}).values():
@@ -140,7 +145,7 @@ def long_hops(b: int) -> tuple:
                 out += [(sys.intern(a_), sys.intern(b_)) for a_, b_ in zip(ns, ns[1:])
                         if a_.startswith(("R24", "C16")) or b_.startswith(("R24", "C16"))]
         except (OSError, ValueError):
-            pass
+            _LONG_MISS.add(b)
     res = tuple(out)
     if len(_LONG) >= 50_000:                             # (r3-250 chunk01: MemoryError at 20 GB with 400,000 kept)
         idx = _LONG.get("_index")
@@ -565,6 +570,13 @@ def main() -> int:
                 seeded[("missed because", why_gone(c, u, v, sub, ix, f0, l0, sib))] += 1
     print("certified codes:", dict(res))
     print("seeded drops:", dict(seeded))
+    if _LONG_MISS:
+        # r3-276: a worktree without fuzz_corpus / long_hops_index.pkl read its fuzz builds as having no long-wire hops,
+        # silently (and caught 33% of seeded drops instead of ~90%, suspected cause); fail closed unless explicitly allowed
+        print(f"STOP: {len(_LONG_MISS)} builds had no long-hop record (no long_hops_index.pkl entry and no route file "
+              f"under the corpus / C10LP_FUZZ); their R24 / C16 cells were not subtracted", flush=True)
+        if os.environ.get("C10LP_CC_ALLOW_NOLONG") != "1":
+            return 3
     json.dump({"certified": dict(res), "seeded": {f"{a}|{b}": n for (a, b), n in seeded.items()}, "findings": finds,
                "seeded misses": misses},
               gzip.open(a[a.index("--out") + 1], "wt") if "--out" in a and a[a.index("--out") + 1].endswith(".gz")
