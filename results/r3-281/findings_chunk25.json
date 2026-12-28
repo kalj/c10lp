@@ -1,0 +1,222 @@
+{
+ "findings": [],
+ "undecided": [
+  {
+   "hop": "R4_X37_Y18_N0_I25->LOCAL_INTERCONNECT_X39_Y18_N0_I22",
+   "code": [
+    [
+     -19,
+     -38
+    ]
+   ],
+   "set in some controls": [
+    [
+     34,
+     -38
+    ]
+   ],
+   "builds with the hop": 23,
+   "builds with the hop, u routed (not pin-sourced)": 23,
+   "with-hop builds used": 23,
+   "control builds available": 489,
+   "control builds used": 300,
+   "distinct control builds": 416
+  },
+  {
+   "hop": "R4_X36_Y18_N0_I8->LOCAL_INTERCONNECT_X39_Y18_N0_I22",
+   "code": [
+    [
+     -19,
+     -38
+    ],
+    [
+     -17,
+     -37
+    ]
+   ],
+   "set in some controls": [
+    [
+     -132,
+     -37
+    ]
+   ],
+   "builds with the hop": 41,
+   "builds with the hop, u routed (not pin-sourced)": 41,
+   "with-hop builds used": 40,
+   "control builds available": 136,
+   "control builds used": 136,
+   "distinct control builds": 125
+  },
+  {
+   "hop": "R4_X36_Y19_N0_I13->LOCAL_INTERCONNECT_X39_Y19_N0_I12",
+   "code": [
+    [
+     14,
+     -56
+    ]
+   ],
+   "set in some controls": [
+    [
+     -123,
+     -64
+    ]
+   ],
+   "builds with the hop": 7,
+   "builds with the hop, u routed (not pin-sourced)": 7,
+   "with-hop builds used": 7,
+   "control builds available": 82,
+   "control builds used": 82,
+   "distinct control builds": 61
+  },
+  {
+   "hop": "R4_X36_Y19_N0_I7->LOCAL_INTERCONNECT_X39_Y19_N0_I21",
+   "code": [
+    [
+     -19,
+     -25
+    ],
+    [
+     -17,
+     -26
+    ]
+   ],
+   "set in some controls": [
+    [
+     -132,
+     -37
+    ]
+   ],
+   "builds with the hop": 27,
+   "builds with the hop, u routed (not pin-sourced)": 27,
+   "with-hop builds used": 27,
+   "control builds available": 121,
+   "control builds used": 121,
+   "distinct control builds": 104
+  },
+  {
+   "hop": "R4_X37_Y20_N0_I9->LOCAL_INTERCONNECT_X39_Y20_N0_I34",
+   "code": [
+    [
+     -16,
+     -36
+    ],
+    [
+     -15,
+     -35
+    ]
+   ],
+   "set in some controls": [
+    [
+     -97,
+     -37
+    ]
+   ],
+   "builds with the hop": 35,
+   "builds with the hop, u routed (not pin-sourced)": 35,
+   "with-hop builds used": 35,
+   "control builds available": 172,
+   "control builds used": 172,
+   "distinct control builds": 148
+  },
+  {
+   "hop": "R4_X35_Y21_N0_I10->LOCAL_INTERCONNECT_X39_Y21_N0_I24",
+   "code": [
+    [
+     -19,
+     -45
+    ]
+   ],
+   "set in some controls": [
+    [
+     -158,
+     -35
+    ]
+   ],
+   "builds with the hop": 16,
+   "builds with the hop, u routed (not pin-sourced)": 16,
+   "with-hop builds used": 16,
+   "control builds available": 10,
+   "control builds used": 10,
+   "distinct control builds": 9
+  },
+  {
+   "hop": "R4_X36_Y22_N0_I8->LOCAL_INTERCONNECT_X39_Y22_N0_I22",
+   "code": [
+    [
+     -19,
+     -38
+    ],
+    [
+     -17,
+     -37
+    ]
+   ],
+   "set in some controls": [
+    [
+     -132,
+     -37
+    ]
+   ],
+   "builds with the hop": 34,
+   "builds with the hop, u routed (not pin-sourced)": 34,
+   "with-hop builds used": 34,
+   "control builds available": 144,
+   "control builds used": 144,
+   "distinct control builds": 122
+  },
+  {
+   "hop": "R4_X37_Y23_N0_I9->LOCAL_INTERCONNECT_X39_Y23_N0_I34",
+   "code": [
+    [
+     -16,
+     -36
+    ],
+    [
+     -15,
+     -35
+    ]
+   ],
+   "set in some controls": [
+    [
+     -97,
+     -45
+    ]
+   ],
+   "builds with the hop": 37,
+   "builds with the hop, u routed (not pin-sourced)": 37,
+   "with-hop builds used": 37,
+   "control builds available": 164,
+   "control builds used": 164,
+   "distinct control builds": 150
+  },
+  {
+   "hop": "C4_X38_Y22_N0_I4->LOCAL_INTERCONNECT_X39_Y24_N0_I32",
+   "code": [
+    [
+     -16,
+     -20
+    ],
+    [
+     -15,
+     -19
+    ]
+   ],
+   "set in some controls": [
+    [
+     -36,
+     -227
+    ],
+    [
+     -27,
+     -227
+    ]
+   ],
+   "builds with the hop": 32,
+   "builds with the hop, u routed (not pin-sourced)": 32,
+   "with-hop builds used": 32,
+   "control builds available": 232,
+   "control builds used": 232,
+   "distinct control builds": 228
+  }
+ ]
+}
