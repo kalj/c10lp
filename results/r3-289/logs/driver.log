@@ -1,0 +1,6 @@
+2026-12-28 22:11:50 worktree at 8f045ce, 5056 inputs; sdecode (default): 578952 strict switches (578448 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c1; sha256 b05d6da6a7c24072
+2026-12-28 22:11:50 waiting for r3-288's last chunk start
+2026-12-28 22:51:01 chunk01 start pid/PGID 3155163, stop 7976s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-289-run/chunks/chunk01.json --keys 476 --builds 6 --workers 8 --pack 5 --seed 106001 --out out/r3289_chunk01.json, MemAvailable 32 GB, running 4
+2026-12-28 22:55:49 worker: worktree moved 8f045ce -> 89447c7 (coordinator: tiersample race fix); chunk01 started before at 8f045ce, every later chunk runs the fixed tiersample (other changes are C10LP_CARRY-gated)
+2026-12-28 23:25:46 chunk02 start pid/PGID 2977005, stop 7976s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-289-run/chunks/chunk02.json --keys 476 --builds 6 --workers 8 --pack 5 --seed 106002 --out out/r3289_chunk02.json, MemAvailable 31 GB, running 4
+2026-12-28 23:27:06 chunk01 rc=0 full 36 min, 755 builds
