@@ -1,0 +1,43 @@
+planner: 8080 PIPs Quartus is recorded refusing left out (#94)
+Traceback (most recent call last):
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-288/mapping/tiersample.py", line 503, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-288/mapping/tiersample.py", line 394, in main
+    json.dump(res, open((a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        + ".partial", "w"), default=list)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/usr/lib/python3.13/json/encoder.py", line 433, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 356, in _iterencode_dict
+    for key, value in items:
+                      ^^^^^
+RuntimeError: dictionary changed size during iteration
+planner: 8080 PIPs Quartus is recorded refusing left out (#94)
+Traceback (most recent call last):
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-288/mapping/tiersample.py", line 503, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-288/mapping/tiersample.py", line 387, in main
+    res = json.load(open(a[a.index("--from-partial") + 1]))
+  File "/usr/lib/python3.13/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 107705680 (char 107705679)
