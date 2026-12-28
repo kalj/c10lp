@@ -20,3 +20,7 @@
 2026-12-28 06:38:17 chunk02 rc=0 11 min
 2026-12-28 06:42:59 chunk04 start (C10LP_CC_CTL=three) pid/PGID 958204, MemAvailable 45 GB
 2026-12-28 06:45:29 chunk03 rc=0 9 min
+2026-12-28 06:49:50 run3.sh stopped by the worker while idle (nothing running; chunk04 output done, not yet pushed): run4.sh schedules faster (Karl: use the idle cores)
+2026-12-28 06:49:52 strict_switches_goald: 581289 switches, sha256 10947fe9a8b0fca5; tablefp c4d9a437a85ae186; long_hops_index ae2143e5a410e50a
+2026-12-28 06:49:52 strict chipdb (local build) 1e6d88bfe1022d47
+2026-12-28 06:49:52 chunk04 rc=0 0 min
