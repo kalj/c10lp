@@ -1,0 +1,9 @@
+2026-12-28 20:01:40 worktree 0449813 + 3 files from 6eee5a7, 5056 inputs; sdecode + longindex
+2026-12-28 20:04:01 sdecode rc=0: 581242 strict switches (580738 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c10lp-workdi
+2026-12-28 20:06:47 longindex rc=0
+2026-12-28 20:06:49 tables: strict 581242 (c48e7ac7f9fe31da), tablefp 22cc85a1861a267f, long_hops ae2143e5a410e50a; expected 581242 / c48e7ac7f9fe31da / 22cc85a1861a267f / ae2143e5a410e50a
+2026-12-28 20:06:52 eager (LAZY=0) start PGID 2308893 python pid 2308896
+2026-12-28 20:22:20 eager rc=0 931 s; last smaps: Pss:=14.12 Pss_Anon:=7.28 Pss_File:=6.84 ; Pss_Anon peak 7457 MB;  Elapsed (wall clock) time (h:mm:ss or m:ss): 15:25.86; Maximum resident set size (kbytes): 14825528;
+2026-12-28 20:22:23 lazy (LAZY=1) start PGID 2370971 python pid 2370974
+2026-12-28 20:44:41 lazy rc=0 1341 s; last smaps: Pss:=12.56 Pss_Anon:=4.22 Pss_File:=8.34 ; Pss_Anon peak 4321 MB;  Elapsed (wall clock) time (h:mm:ss or m:ss): 22:15.02; Maximum resident set size (kbytes): 13183116;
+2026-12-28 20:44:41 driver finished
