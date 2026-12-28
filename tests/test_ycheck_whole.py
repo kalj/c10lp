@@ -37,7 +37,7 @@ def main() -> int:
     # #70 (Kepler): a wrong header sum with a recomputed header CRC must be caught (it was forgiven before)
     for v in (0xFFF1FB36, 0, 0x12345678):
         t = bytearray(ours)
-        lutpatch.set_header_sum(t, v)
+        lutpatch.set_header_sum(t, v, cross_check=False)
         cases.append((f"header sum 0x{v:08X} (CRC recomputed)", bytes(t), False))
     ok = True
     for name, data, want in cases:

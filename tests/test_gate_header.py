@@ -43,7 +43,7 @@ def main() -> int:
              if off not in crc and zb[off] != mb[off] for bit in range(8) if (zb[off] ^ mb[off]) >> bit & 1]
     ok1 = not any("header" in e for e in gate.check(zb, mb, [], extra_cells=cells, header_ref=mb))
     bad = bytearray(mb)
-    L.set_header_sum(bad, L.header_sum(mb) ^ 1)          # one header-sum bit flipped, CRC recomputed
+    L.set_header_sum(bad, L.header_sum(mb) ^ 1, cross_check=False)        # one header-sum bit flipped, CRC recomputed
     ok2 = any("header sum" in e for e in gate.check(zb, bytes(bad), [], extra_cells=cells, header_ref=mb))
     ok3 = any("header sum" in e for e in gate.check(zb, mb, [], extra_cells=cells))
     # 4. a real (our file, its cross-check build) pair: the cross-check lacks our RCF-mode bit, whose weight the gate must
@@ -56,7 +56,7 @@ def main() -> int:
         if not ycheck.whole_file(ours, q):              # only if q is this file's cross-check (same run)
             ok4 = not any("header" in e for e in gate.check(q, ours, [], extra_cells=[c for c in cells_of(q, ours)], header_ref=q))
             wrong = bytearray(ours)
-            L.set_header_sum(wrong, (L.header_sum(ours) + 1) % (1 << 32))
+            L.set_header_sum(wrong, (L.header_sum(ours) + 1) % (1 << 32), cross_check=False)
             ok4 &= any("header sum" in e for e in gate.check(q, bytes(wrong), [], extra_cells=cells_of(q, ours), header_ref=q))
     ok = ok1 and ok2 and ok3 and ok4
     print(f"{os.path.basename(pair[1])[:40]} vs its mask-0000 template: real header accepted with the reference {ok1}; "

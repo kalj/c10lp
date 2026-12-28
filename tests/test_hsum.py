@@ -40,7 +40,7 @@ b = bytearray(open(files[0], "rb").read())
 g = rbfgeom.infer(b)
 c1 = bytearray(b); c1[g.preamble + 500 * g.frame + 100] ^= 0x10        # a core bit
 c2 = bytearray(b); periph.set_bit(c2, g, 2, 77, 3, 1 - (b[periph._stream_offset(g) + periph.REP * (2 * periph.LOGICAL + 77)] >> 3 & 1))
-c3 = bytearray(b); lutpatch.set_header_sum(c3, (lutpatch.header_sum(b) + 1) % (1 << 32))
+c3 = bytearray(b); lutpatch.set_header_sum(c3, (lutpatch.header_sum(b) + 1) % (1 << 32), cross_check=False)
 for name, c in (("core bit", c1), ("periphery bit", c2), ("stored sum", c3)):
     if not hsum.check(c):
         print("FAIL: control not caught:", name); ok = False

@@ -62,7 +62,16 @@ def header_sum(buf: bytes) -> int:
     return sum((buf[HDR_SUM + i] & 1) << i for i in range(32))
 
 
-def set_header_sum(buf: bytearray, v: int) -> None:
+def set_header_sum(buf: bytearray, v: int, cross_check: bool = True) -> None:
+    """Write the header sum v (the assembler's own route: a delta from its base file) and the header CRC.  Kepler on
+    #101: the sum the file's bits imply (lib/hsum.py) is a second route, and the two must agree, so the build stops on
+    an assembler error (cross_check=False only for tests that write a wrong sum on purpose)."""
+    if cross_check:
+        import hsum
+        want = hsum.computed(buf)
+        if v % (1 << 32) != want:
+            raise SystemExit(f"header sum: the assembler's 0x{v % (1 << 32):08X} is not what the file's bits imply "
+                             f"(0x{want:08X}) (#101)")
     for i in range(32):
         buf[HDR_SUM + i] = (buf[HDR_SUM + i] & 0xFE) | (v >> i & 1)
     buf[HDR_CRC:HDR_CRC + 2] = rbfgeom.crc16(bytes(buf[33:HDR_CRC]), 0xFFFF).to_bytes(2, "little")
