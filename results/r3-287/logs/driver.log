@@ -5,3 +5,6 @@
 2026-12-28 20:26:16 sdecode: 588515 strict switches (588011 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-287/out/strict_switches_goald.json
 2026-12-28 20:26:16 small start pid/PGID 2372312: SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_e56_wd_benny20261228.json 600 970000 --jobs 12 --regions 12
 2026-12-28 20:55:16 small rc=0 29 min MemAvailable min 39 GB
+2026-12-28 20:55:19 pushed: r3-287: small batch (600) done
+2026-12-28 20:55:19 big start pid/PGID 3003364: SV_MAXREG=120 SV_DESIGN_BUDGET=3600 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_e56_big_benny20261228.json 120 971000 --jobs 12 --regions 12
+2026-12-28 21:15:59 big rc=0 20 min MemAvailable min 48 GB
