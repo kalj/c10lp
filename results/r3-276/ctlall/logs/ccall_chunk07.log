@@ -17,3 +17,6 @@
   375 / 472 muxes, 994 s
   400 / 472 muxes, 1060 s
   425 / 472 muxes, 1121 s
+  450 / 472 muxes, 1202 s
+certified codes: {'ok': 4321, '(also: unowned cells seen next to the hop)': 1146, 'not checkable: fewer than 4 builds with the hop': 212, 'missing': 10}
+seeded drops: {('in block', 'caught'): 2884}
