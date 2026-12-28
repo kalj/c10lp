@@ -62,5 +62,16 @@ try:
     ynet.chains(bad, r, p); print("FAIL: a broken chain was accepted"); ok = False
 except SystemExit:
     pass
+# 4. the carry-chain examples (F1): acc12 one 12-LE chain (fits one LAB), acc24 one 24-LE chain (crosses LABs)
+for top, want in (("acc12", [12]), ("acc24", [24])):
+    out = os.path.join(tmp, top + ".json")
+    sy = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
+    subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_alu_bb.v; read_verilog examples/{top}.v; "
+                    f"{sy} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; {sy} -run map_ffram:; "
+                    f"write_json {out}"], cwd=HERE, check=True, capture_output=True)
+    le, re_, po, _d = ynet.read(out, top)
+    got = [len(c) for c in ynet.chains(le, re_, po)[0]]
+    if got != want:
+        print(f"FAIL: {top} gave chains {got}, expected {want}"); ok = False
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
