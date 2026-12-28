@@ -145,3 +145,12 @@
 2026-12-28 15:01:43 r281_chunk21 rc=0 16 min
 2026-12-28 15:03:44 pushed: r3-281: chunk21 rc=0
 2026-12-28 15:08:44 r281_chunk22 rc=0 15 min
+2026-12-28 15:10:26 pushed: r3-281: chunk22 rc=0
+2026-12-28 15:11:11 run2.sh (pid 1820861) stopped by the worker after chunk22's push; chunk23-51 go to run3.sh on the memory-mapped index
+2026-12-28 15:11:11 run3.sh (mmindex): 29 r3-281 jobs (r281_chunk23..r281_chunk51), cap 6
+2026-12-28 15:11:11 r281_chunk23 start pid/PGID 1841178, MemAvailable 60 GB, heavy 1
+2026-12-28 15:14:11 r281_chunk24 start pid/PGID 1841903, MemAvailable 53 GB, heavy 2
+2026-12-28 15:17:11 r281_chunk25 start pid/PGID 1842752, MemAvailable 45 GB, heavy 3
+2026-12-28 15:20:11 r281_chunk26 start pid/PGID 1843616, MemAvailable 38 GB, heavy 4
+2026-12-28 15:23:12 r281_chunk27 start pid/PGID 1844373, MemAvailable 31 GB, heavy 5
+2026-12-28 15:25:32 r281_chunk23 rc=0 14 min
