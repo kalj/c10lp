@@ -1,0 +1,224 @@
+[
+ {
+  "hop": "C4_X17_Y22_N0_I3->R4_X14_Y22_N0_I23",
+  "code": [
+   [
+    118,
+    -18
+   ],
+   [
+    120,
+    -17
+   ]
+  ],
+  "always set, not explained": [
+   [
+    127,
+    -83
+   ]
+  ],
+  "builds with the hop": 7,
+  "builds with the hop, u routed (not pin-sourced)": 7,
+  "with-hop builds used": 7,
+  "control builds available": 630,
+  "control builds used": 300,
+  "distinct control builds": 625
+ },
+ {
+  "hop": "C4_X14_Y22_N0_I6->R4_X15_Y22_N0_I11",
+  "code": [
+   [
+    -18,
+    -51
+   ]
+  ],
+  "always set, not explained": [
+   [
+    -27,
+    -107
+   ]
+  ],
+  "builds with the hop": 4,
+  "builds with the hop, u routed (not pin-sourced)": 4,
+  "with-hop builds used": 4,
+  "control builds available": 792,
+  "control builds used": 300,
+  "distinct control builds": 787
+ },
+ {
+  "hop": "LE_BUFFER_X15_Y25_N0_I1->R4_X15_Y26_N0_I12",
+  "code": [
+   [
+    -17,
+    -64
+   ]
+  ],
+  "always set, not explained": [
+   [
+    -18,
+    -63
+   ]
+  ],
+  "builds with the hop": 5,
+  "builds with the hop, u routed (not pin-sourced)": 5,
+  "with-hop builds used": 5,
+  "control builds available": 659,
+  "control builds used": 300,
+  "distinct control builds": 659
+ },
+ {
+  "hop": "R4_X13_Y17_N0_I3->R4_X16_Y17_N0_I5",
+  "code": [
+   [
+    -18,
+    -11
+   ]
+  ],
+  "always set, not explained": [
+   [
+    -394,
+    -17
+   ]
+  ],
+  "builds with the hop": 9,
+  "builds with the hop, u routed (not pin-sourced)": 9,
+  "with-hop builds used": 9,
+  "control builds available": 302,
+  "control builds used": 300,
+  "distinct control builds": 293
+ },
+ {
+  "hop": "R4_X13_Y4_N0_I7->R4_X16_Y4_N0_I8",
+  "code": [
+   [
+    -19,
+    -28
+   ]
+  ],
+  "always set, not explained": [
+   [
+    -381,
+    -43
+   ]
+  ],
+  "builds with the hop": 5,
+  "builds with the hop, u routed (not pin-sourced)": 5,
+  "with-hop builds used": 5,
+  "control builds available": 325,
+  "control builds used": 300,
+  "distinct control builds": 325
+ },
+ {
+  "hop": "R4_X13_Y26_N0_I16->R4_X17_Y26_N0_I4",
+  "code": [
+   [
+    -19,
+    -10
+   ],
+   [
+    -17,
+    -10
+   ]
+  ],
+  "always set, not explained": [
+   [
+    -417,
+    -11
+   ]
+  ],
+  "builds with the hop": 786,
+  "builds with the hop, u routed (not pin-sourced)": 786,
+  "with-hop builds used": 40,
+  "control builds available": 285,
+  "control builds used": 285,
+  "distinct control builds": 284
+ },
+ {
+  "hop": "R4_X13_Y4_N0_I12->R4_X17_Y4_N0_I11",
+  "code": [
+   [
+    -19,
+    -52
+   ],
+   [
+    -17,
+    -52
+   ]
+  ],
+  "always set, not explained": [
+   [
+    -415,
+    -63
+   ]
+  ],
+  "builds with the hop": 150,
+  "builds with the hop, u routed (not pin-sourced)": 150,
+  "with-hop builds used": 40,
+  "control builds available": 174,
+  "control builds used": 174,
+  "distinct control builds": 174
+ },
+ {
+  "hop": "R4_X15_Y8_N0_I13->R4_X18_Y8_N0_I11",
+  "code": [
+   [
+    -18,
+    -55
+   ]
+  ],
+  "always set, not explained": [
+   [
+    -122,
+    -64
+   ]
+  ],
+  "builds with the hop": 50,
+  "builds with the hop, u routed (not pin-sourced)": 50,
+  "with-hop builds used": 40,
+  "control builds available": 805,
+  "control builds used": 300,
+  "distinct control builds": 798
+ },
+ {
+  "hop": "R4_X22_Y18_N0_I9->R4_X19_Y18_N0_I27",
+  "code": [
+   [
+    119,
+    -41
+   ]
+  ],
+  "always set, not explained": [
+   [
+    87,
+    -48
+   ]
+  ],
+  "builds with the hop": 24,
+  "builds with the hop, u routed (not pin-sourced)": 24,
+  "with-hop builds used": 24,
+  "control builds available": 2101,
+  "control builds used": 300,
+  "distinct control builds": 1661
+ },
+ {
+  "hop": "C4_X18_Y24_N0_I11->R4_X19_Y25_N0_I16",
+  "code": [
+   [
+    -19,
+    -10
+   ]
+  ],
+  "always set, not explained": [
+   [
+    -15,
+    -203
+   ]
+  ],
+  "builds with the hop": 7,
+  "builds with the hop, u routed (not pin-sourced)": 7,
+  "with-hop builds used": 7,
+  "control builds available": 496,
+  "control builds used": 300,
+  "distinct control builds": 441
+ }
+]
