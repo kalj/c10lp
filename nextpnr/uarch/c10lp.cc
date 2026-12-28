@@ -137,6 +137,51 @@ struct C10lpImpl : HimbaechelAPI
         return !(en && sclr);
     }
 
+    // F1 (#98): in an arithmetic LE (a LUT4 cell with CIN or COUT) the LUT's c position (physical input 0) is the
+    // carry-in, so its logical pins (a, b) take any other physical input; and only an arithmetic LE may take its own
+    // local line (its register into a / b, as Quartus routes counters; the carry chipdb adds LL<n> -> LE<n>_IN<i>,
+    // i > 0). Before routing, block for every LE: arithmetic -> IN0 -> L<j>; otherwise its own LL<n> -> IN<i>.
+    pool<PipId> blocked;
+    void preRoute() override
+    {
+        blocked.clear();
+        int n_ar = 0, n_pl = 0;
+        for (auto bel : ctx->getBels()) {
+            if (ctx->getBelType(bel) != id_LUT4)
+                continue;
+            CellInfo *ci = ctx->getBoundBelCell(bel);
+            bool arith = ci && (ci->ports.count(id_CIN) || ci->ports.count(id_COUT));
+            std::string le = ctx->getBelName(bel)[1].str(ctx);        // "LE<n>_LUT"
+            std::string own = "LL" + le.substr(2, le.size() - 6);
+            for (int j = 0; j < 4; j++) {
+                WireId w = ctx->getBelPinWire(bel, ctx->id(stringf("I[%d]", j)));
+                if (w == WireId())
+                    continue;
+                for (PipId p : ctx->getPipsUphill(w)) {
+                    std::string src = ctx->getWireName(ctx->getPipSrcWire(p))[1].str(ctx);
+                    if (arith && src.size() >= 4 && src.compare(src.size() - 4, 4, "_IN0") == 0) {
+                        blocked.insert(p);
+                        n_ar++;
+                    }
+                }
+            }
+            if (arith)
+                continue;
+            for (int i = 1; i < 4; i++) {
+                WireId w = ctx->getWireByName(IdStringList::concat(ctx->getBelName(bel)[0],
+                                                                   ctx->id(le.substr(0, le.size() - 4) + stringf("_IN%d", i))));
+                if (w == WireId())
+                    continue;
+                for (PipId p : ctx->getPipsUphill(w))
+                    if (ctx->getWireName(ctx->getPipSrcWire(p))[1].str(ctx) == own) {
+                        blocked.insert(p);
+                        n_pl++;
+                    }
+            }
+        }
+        log_info("Carry: %d carry-position pips blocked in arithmetic LEs, %d own-line pips in plain LEs.\n", n_ar, n_pl);
+    }
+    bool checkPipAvail(PipId pip) const override { return !blocked.count(pip); }
     IdString getBelBucketForCellType(IdString cell_type) const override { return cell_type; }
     bool isValidBelForCellType(IdString cell_type, BelId bel) const override
     {

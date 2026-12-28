@@ -161,6 +161,10 @@ def tile_pips(m, dw, seen_nb, x, y, st=None):
             # not an LE's own local line into its own LUT: its register's feedback has the hard-wired input 0 (the
             # assembler assumes that path), and its LUT output fed back would be a combinational loop
             pips += [(f"LL{k}", f"LE{n}_IN{i}") for k in range(N_LE) if f"LL|{k}|{i}|{par}" in dw and k != n]
+            # F1 (#98): an arithmetic LE's register feeding its own a / b, as Quartus routes counters (its own local
+            # line into DATAA / DATAB / DATAD; input 0 is the carry). The uarch allows these only for arithmetic LEs.
+            if CARRY and i and f"LL|{n}|{i}|{par}" in dw:
+                pips.append((f"LL{n}", f"LE{n}_IN{i}"))
     # local feedback and neighbour links onto this LAB's lines
     for b in range(N_BUF):
         for k in range(N_LINE):
