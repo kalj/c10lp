@@ -85,7 +85,7 @@ def main() -> int:
         by_src = {d["src"]: i for i, d in design.items()}
         for ch in ynet.chains(luts, regs, ports)[0]:
             for k, nm_ in enumerate(ch):
-                chain_pos[by_src[nm_]] = (by_src[ch[0]], k)
+                chain_pos[by_src[nm_]] = (by_src[ch[0]], k, len(ch))
     out_net = ports[[p for p, d in dirs.items() if d == "output"][0]][0]
     if len(clocks) > 1:
         # one global clock is all the flow supports: refuse rather than put every register on one of them (issue #14)
@@ -127,11 +127,18 @@ def main() -> int:
         if "BEL" in attrs and chain_pos.get(inst):
             # F1 (#98): a pinned LE inside a carry chain: nextpnr places a chain as one cluster from its start, so the
             # start is pinned instead, k LEs lower in the same LAB (and this cell left to the cluster)
-            root, k = chain_pos[inst]
+            root, k, ln = chain_pos[inst]
             mb = re.match(r"X(\d+)Y(\d+)/LE(\d+)_LUT$", attrs["BEL"])
-            if int(mb.group(3)) < k:
-                raise SystemExit(f"{inst}: pinned to LE{mb.group(3)}, but it is LE {k} of its carry chain")
-            root_bel[root] = f"X{mb.group(1)}Y{mb.group(2)}/LE{int(mb.group(3)) - k}_LUT"
+            bx, by_, bi = int(mb.group(1)), int(mb.group(2)), int(mb.group(3))
+            if ln > 16:
+                # a chain longer than a LAB starts at LE0 and continues one LAB down per 16 LEs (the uarch's rule)
+                if bi != k % 16:
+                    raise SystemExit(f"{inst}: pinned to LE{bi}, but as LE {k} of a {ln}-LE chain it sits at LE{k % 16}")
+                root_bel[root] = f"X{bx}Y{by_ + k // 16}/LE0_LUT"
+            elif bi < k:
+                raise SystemExit(f"{inst}: pinned to LE{bi}, but it is LE {k} of its carry chain")
+            else:
+                root_bel[root] = f"X{bx}Y{by_}/LE{bi - k}_LUT"
             del attrs["BEL"]
         cells[inst] = dict(type="LUT4", parameters={"INIT": format(d["mask"], "016b")}, attributes=attrs,
                            port_directions={**{k: "input" for k in conn if k not in ("F", "COUT")}, "F": "output",
@@ -153,10 +160,11 @@ def main() -> int:
                                       connections=conn_r)
     # F1: a chain with a pinned member: every member (and its register) pinned at its LE, k LEs above the start (a
     # pinned cluster root's children aren't placed by nextpnr, as for the LUT-register pairs above)
-    for inst, (root, k) in chain_pos.items():
+    for inst, (root, k, ln) in chain_pos.items():
         if root in root_bel:
             mb = re.match(r"X(\d+)Y(\d+)/LE(\d+)_LUT$", root_bel[root])
-            bel = f"X{mb.group(1)}Y{mb.group(2)}/LE{int(mb.group(3)) + k}_LUT"
+            rx, ry, ri = int(mb.group(1)), int(mb.group(2)), int(mb.group(3))
+            bel = (f"X{rx}Y{ry - k // 16}/LE{k % 16}_LUT" if ln > 16 else f"X{rx}Y{ry}/LE{ri + k}_LUT")
             cells[inst]["attributes"]["BEL"] = bel
             pinned.add(inst)
             if f"r_{inst}" in cells:

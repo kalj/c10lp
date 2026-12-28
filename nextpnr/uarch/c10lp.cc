@@ -59,15 +59,30 @@ struct C10lpImpl : HimbaechelAPI
                 continue;
             if (!ci->getPort(id_COUT))
                 continue; // an arithmetic LE without a carry-out to follow: not a chain of two or more
+            // the chain's length first: one longer than a LAB starts at LE0 and continues at LE0 of the LAB below
+            // (LE15 -> LE0, dy = -1), so its members get absolute slots, k LEs on: LE k % 16, k / 16 LABs down
+            int len = 0;
+            for (CellInfo *c = ci; c; len++) {
+                NetInfo *co = c->getPort(id_COUT);
+                CellInfo *nx = nullptr;
+                if (co)
+                    for (auto &u : co->users)
+                        if (u.cell->type == id_LUT4 && u.port == id_CIN)
+                            nx = u.cell;
+                c = nx;
+            }
+            bool wrap = len > 16;
             ci->cluster = ci->name;
-            ci->constr_abs_z = false;
+            ci->constr_abs_z = wrap;
+            ci->constr_z = 0;
             CellInfo *cur = ci;
             for (int k = 0;; k++) {
                 if (k > 0) {
                     cur->cluster = ci->name;
-                    cur->constr_x = cur->constr_y = 0;
-                    cur->constr_z = 2 * k;
-                    cur->constr_abs_z = false;
+                    cur->constr_x = 0;
+                    cur->constr_y = wrap ? -(k / 16) : 0;
+                    cur->constr_z = wrap ? 2 * (k % 16) : 2 * k;
+                    cur->constr_abs_z = wrap;
                     ci->constr_children.push_back(cur);
                 }
                 NetInfo *f = cur->getPort(id_F);
@@ -75,9 +90,10 @@ struct C10lpImpl : HimbaechelAPI
                     CellInfo *ff = (*f->users.begin()).cell;
                     if (ff->type == id_DFF && (*f->users.begin()).port == id_D && ff->cluster == ClusterId()) {
                         ff->cluster = ci->name;
-                        ff->constr_x = ff->constr_y = 0;
-                        ff->constr_z = 2 * k + 1;
-                        ff->constr_abs_z = false;
+                        ff->constr_x = 0;
+                        ff->constr_y = wrap ? -(k / 16) : 0;
+                        ff->constr_z = wrap ? 2 * (k % 16) + 1 : 2 * k + 1;
+                        ff->constr_abs_z = wrap;
                         ci->constr_children.push_back(ff);
                     }
                 }

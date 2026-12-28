@@ -98,6 +98,11 @@ STRICT = os.environ.get("C10LP_STRICT") == "1"
 CARRY = os.environ.get("C10LP_CARRY") == "1"
 
 
+def cross_lab_link() -> bool:
+    """F1: the chain continues from LE15 of a LAB into LE0 of the LAB below, if builds show it (carry_links.json)."""
+    return bool(json.load(open(os.path.join(OUT, "carry_links.json")))["links"].get("N30->N0|LAB dy=-1"))
+
+
 def carry_links() -> list:
     """(from LE, to LE) inside a LAB, from the evidence list: an LE pair is a link only if builds show it."""
     ev = json.load(open(os.path.join(OUT, "carry_links.json")))["links"]
@@ -148,6 +153,9 @@ def tile_pips(m, dw, seen_nb, x, y, st=None):
         pips += [(f"LE{n}_F", f"LE{n}_D"), (f"LE{n}_Q", f"LE{n}_IN0")]
     if CARRY:
         pips += [(f"LE{a}_COUT", f"LE{b}_CIN") for a, b in carry_links()]
+        # the chain into this LAB from the one above (N30 -> N0, dy = -1: out/carry_links.json), over CARRY_DN
+        if cross_lab_link():
+            pips.append(("CARRY_DN", "LE0_CIN"))
     for n in range(N_LE):
         # LUT permutation: any physical input can carry any logical LUT input (the assembler permutes the mask)
         pips += [(f"LE{n}_IN{i}", f"LE{n}_L{j}") for i in range(4) for j in range(4)]
@@ -347,6 +355,8 @@ def main() -> int:
             for a in C16_A:
                 for r in C16_R:
                     tt.create_wire(f"C16_{w}_{a}_{r}", "C16")
+        if CARRY:
+            tt.create_wire("CARRY_DN", "CARRY_IN")          # F1: from LE15's carry-out of the LAB above
         tt.create_wire("GCLK", "GCLK")
         tt.create_wire("CLK", "LAB_CLK")
         tt.create_wire("ENA", "LAB_ENA")
@@ -726,6 +736,11 @@ def main() -> int:
     for nd, members in pw_extra.items():               # pin-path wires the database has no node for
         if len(members) > 1:
             ch.add_node(members)
+    if CARRY and cross_lab_link():
+        # F1: LE15's carry-out joined to CARRY_DN of the LAB below, wherever that is a LAB tile
+        for x, y in sorted(labs):
+            if (x, y - 1) in labs:
+                ch.add_node([NodeWire(x, y, "LE15_COUT"), NodeWire(x, y - 1, "CARRY_DN")])
     ch.add_node([NodeWire(0, 0, "GCLK")] + [NodeWire(x, y, "GCLK") for x, y in sorted(labs)]
                 + [NodeWire(x, y, "GCLK") for (x, y), nm in sorted(tnames.items()) if nm.startswith("M9K_")])
     # nominal timing (one speed grade) so nextpnr's timing-driven placement runs; real numbers can come from
