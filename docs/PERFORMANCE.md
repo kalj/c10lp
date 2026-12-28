@@ -1,7 +1,7 @@
 # Tool time and memory (#61)
 
 Measured on the coordinator (16 threads, 31 GB) with goal-D settings (`C10LP_GOALD=1`). Memory is the peak total RSS
-of the whole process tree (workers included), sampled every 0.5 s. Several tools share the whole-die tile walk cache
+of the whole process tree (workers included), sampled every 0.5 s. **Caveat (2026-12-28, #103):** summed RSS counts shared pages (libraries) once per process, so for runs with many Quartus processes it overstates several times (a probe chunk: 31.3 GB summed RSS, at most 11.7 GB used machine-wide); figures from then on are summed PSS. Several tools share the whole-die tile walk cache
 (`lib/stwalk.py`); a warm cache makes them several times faster than a cold one, so a cold first run after a table
 change takes longer than the warm figures below.
 
@@ -38,3 +38,5 @@ A standing record, reviewed in each retro ("tools and workflow: anything slow or
 | 2026-12-27 | `snetlist.py` proof, staged by depth (#88) | 145 designs | 4.8 -> ~0.2 s (143 at depth 2) | | 2 fall through to depth 10 |
 | 2026-12-27 | `c10lp_netlist.py` certified output starts cached (#88) | 1 design | netlist step 0.9 -> 0.1 s | | strict build without Quartus 8.9 -> 8.0 s |
 | 2026-12-27 | decode alongside certify; rule bundles cached per LAB (#88) | 1 design | certified build without Quartus 8.0 -> 5.7 s | | developer flow 2.7 s |
+| 2026-12-28 | `tiersample --farspan 4 --pack 5 --workers 8` (#56 probe chunk, flag-on) | 459 probes | 44-45 min | main process <= 5.1 GB; machine <= 11.7 GB used (PSS-correct sampling) | the earlier 32 GB was summed RSS; not memory-bound (#103) |
+| 2026-12-28 | corpus check (benny, r3-276 / 278 / 280 / 281) | ~470 muxes per chunk | 25-35 min per chunk | ~14.5 GB per process (the whole index) | 3 in parallel = 3 of 32 threads: memory-bound (#103) |
