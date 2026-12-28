@@ -1,0 +1,17 @@
+2026-12-28 05:46:18 sdecode build start, MemAvailable 45 GB
+2026-12-28 05:49:59 sdecode rc=0
+2026-12-28 05:50:01 strict_switches_goald: 581289 switches, sha256 10947fe9a8b0fca5; tablefp c4d9a437a85ae186; long_hops_index ae2143e5a410e50a
+2026-12-28 05:50:01 STOP: strict table is not 581,289 / 1e6d88bfe1022d47
+2026-12-28 05:50:01 driver finished
+2026-12-28 05:51:35 strict_switches_goald: 581289 switches, sha256 10947fe9a8b0fca5; tablefp c4d9a437a85ae186; long_hops_index ae2143e5a410e50a
+2026-12-28 05:51:35 strict chipdb (local build) 1e6d88bfe1022d47
+2026-12-28 05:53:05 mid_D start (C10LP_CC_CTL=three) pid/PGID 946834, MemAvailable 45 GB
+2026-12-28 05:57:05 mid_E start (C10LP_CC_CTL=three C10LP_CC_UPSTREAM=1) pid/PGID 947624, MemAvailable 30 GB
+2026-12-28 06:03:05 chunk01 start (C10LP_CC_CTL=three C10LP_CC_UPSTREAM=1) pid/PGID 949115, MemAvailable 30 GB
+2026-12-28 06:13:19 run2.sh + chunk01 (with UPSTREAM) stopped by the worker: coordinator 06:12 drops UPSTREAM from r3-278 (CTL=three TRACE=1 only); D/E keep running; run3.sh adopts them
+2026-12-28 06:13:20 strict_switches_goald: 581289 switches, sha256 10947fe9a8b0fca5; tablefp c4d9a437a85ae186; long_hops_index ae2143e5a410e50a
+2026-12-28 06:13:20 strict chipdb (local build) 1e6d88bfe1022d47
+2026-12-28 06:15:20 chunk01 start (C10LP_CC_CTL=three) pid/PGID 951757, MemAvailable 30 GB
+2026-12-28 06:26:50 chunk02 start (C10LP_CC_CTL=three) pid/PGID 954336, MemAvailable 30 GB
+2026-12-28 06:27:20 mid_D rc=0 14 min
+2026-12-28 06:29:20 chunk01 rc=0 14 min
