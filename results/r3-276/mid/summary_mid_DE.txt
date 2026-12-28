@@ -1,0 +1,4 @@
+  File "/home/kalle/claude-c10lp-workdir/r3-278-run/summary.py", line 18
+    print('# r3-278: corpus check of the #71 + #78 entered switches (42,421 on 11,420 targets) at 63b3b2b (strict 581,289; a07d0df's 5 further holds (581,284) don't change the entry inputs: coordinator 06:12), CTL=three TRACE=1 (no UPSTREAM: coordinator 06:12), full index')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
