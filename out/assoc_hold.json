@@ -4120,6 +4120,48 @@
     1893,
     1161
    ]
+  ],
+  "R4_X13_Y26_N0_I16->R4_X17_Y26_N0_I4": [
+   [
+    491,
+    1833
+   ]
+  ],
+  "R4_X13_Y4_N0_I12->R4_X17_Y4_N0_I11": [
+   [
+    493,
+    241
+   ]
+  ],
+  "R4_X2_Y3_N0_I12->C4_X4_Y4_N0_I9": [
+   [
+    103,
+    171
+   ],
+   [
+    104,
+    170
+   ]
+  ],
+  "R4_X33_Y11_N0_I3->R4_X36_Y11_N0_I16": [
+   [
+    1701,
+    787
+   ],
+   [
+    1703,
+    786
+   ]
+  ],
+  "R4_X34_Y22_N0_I14->R4_X37_Y22_N0_I15": [
+   [
+    1737,
+    1501
+   ],
+   [
+    1738,
+    1501
+   ]
   ]
  },
  "held_class_keys": {
@@ -4144,6 +4186,11 @@
   "R4_X1_Y9_N0_I11->C4_X3_Y5_N0_I19": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
   "R4_X34_Y8_N0_I11->C4_X36_Y4_N0_I19": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
   "R4_X34_Y8_N0_I15->C4_X36_Y4_N0_I23": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
-  "R4_X39_Y17_N0_I15->C4_X40_Y13_N0_I23": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95)."
+  "R4_X39_Y17_N0_I15->C4_X40_Y13_N0_I23": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X13_Y26_N0_I16->R4_X17_Y26_N0_I4": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X13_Y4_N0_I12->R4_X17_Y4_N0_I11": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X2_Y3_N0_I12->C4_X4_Y4_N0_I9": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X33_Y11_N0_I3->R4_X36_Y11_N0_I16": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X34_Y22_N0_I14->R4_X37_Y22_N0_I15": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95)."
  }
 }
