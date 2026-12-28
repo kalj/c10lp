@@ -1,0 +1,55 @@
+{
+ "findings": [],
+ "undecided": [
+  {
+   "hop": "LE_BUFFER_X4_Y3_N0_I23->R4_X1_Y3_N0_I32",
+   "code": [
+    [
+     118,
+     -52
+    ],
+    [
+     119,
+     -52
+    ]
+   ],
+   "set in some controls": [
+    [
+     106,
+     -48
+    ]
+   ],
+   "builds with the hop": 11,
+   "builds with the hop, u routed (not pin-sourced)": 11,
+   "with-hop builds used": 11,
+   "control builds available": 521,
+   "control builds used": 300,
+   "distinct control builds": 521
+  },
+  {
+   "hop": "LE_BUFFER_X4_Y3_N0_I17->R4_X1_Y3_N0_I33",
+   "code": [
+    [
+     118,
+     -41
+    ],
+    [
+     119,
+     -41
+    ]
+   ],
+   "set in some controls": [
+    [
+     102,
+     -37
+    ]
+   ],
+   "builds with the hop": 6,
+   "builds with the hop, u routed (not pin-sourced)": 6,
+   "with-hop builds used": 6,
+   "control builds available": 547,
+   "control builds used": 300,
+   "distinct control builds": 547
+  }
+ ]
+}
