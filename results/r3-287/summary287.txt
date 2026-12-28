@@ -9,3 +9,9 @@ rd971018: certified in 9,19,16,24, equivalent True, cross-check IDENTICAL, 812 s
 rd971091: certified in 17,25,24,30, equivalent True, cross-check IDENTICAL, 603 s
 rd971097: certified in 17,19,24,24, equivalent True, cross-check IDENTICAL, 914 s
 120 fresh designs: 120 certified (100%, C2); decompiled and proven equivalent 120/120 (C5); Quartus cross-check bit-identical 120/120; false certificates 0 (C4)
+## entry56 use (r3-287-run/e56use.py: switches in the flag-on table not in the default one, from each design's 'switches' record)
+tables: flag-on 588515, default 578952, entry56-only 9563 (default-only 0)
+out/strictval_goald_e56_wd_benny20261228.json: 600 designs, 600 certified, 373 use >= 1 entry56 switch (860 uses, 302 distinct switches)
+  identical among them: 373  false certificates among them: 0
+out/strictval_goald_e56_big_benny20261228.json: 120 designs, 120 certified, 118 use >= 1 entry56 switch (1584 uses, 1083 distinct switches)
+  identical among them: 118  false certificates among them: 0

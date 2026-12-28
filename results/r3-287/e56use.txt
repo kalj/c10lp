@@ -1,0 +1,5 @@
+tables: flag-on 588515, default 578952, entry56-only 9563 (default-only 0)
+out/strictval_goald_e56_wd_benny20261228.json: 600 designs, 600 certified, 373 use >= 1 entry56 switch (860 uses, 302 distinct switches)
+  identical among them: 373  false certificates among them: 0
+out/strictval_goald_e56_big_benny20261228.json: 120 designs, 120 certified, 118 use >= 1 entry56 switch (1584 uses, 1083 distinct switches)
+  identical among them: 118  false certificates among them: 0
