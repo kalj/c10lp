@@ -42,3 +42,7 @@ seeded drops: {('in block', 'caught'): 2992}
 certified codes: {'ok': 3746, '(also: unowned cells seen next to the hop)': 1079, 'not checkable: fewer than 4 builds with the hop': 485, 'missing': 39}
 seeded drops: {('in block', 'caught'): 2618}
   450 / 472 muxes, 1007 s
+## chunk11: rc=0, 15 min, findings 97
+certified codes: {'ok': 2613, '(also: unowned cells seen next to the hop)': 942, 'not checkable: fewer than 4 builds with the hop': 727, 'missing': 97, 'not checkable: no control (u routed elsewhere)': 1, 'not checkable: fewer than 2 other inputs with known codes routed': 2}
+seeded drops: {('in block', 'caught'): 2000}
+  450 / 472 muxes, 679 s
