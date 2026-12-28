@@ -132,7 +132,11 @@ def main() -> int:
         if strict:
             # goal C: nextpnr with the strict database (measured / proven-rule switches only), built by
             # C10LP_STRICT=1 nextpnr/c10lp_arch_gen.py into ../nextpnr/build-strict
-            env.update(C10LP_STRICT="1", NEXTPNR_BIN=os.path.join(HERE, "..", "nextpnr", "build-strict", "nextpnr-himbaechel"))
+            env.update(C10LP_STRICT="1", NEXTPNR_BIN=os.path.join(os.environ.get("NEXTPNR_DIR") or os.path.join(HERE, "..", "nextpnr"),
+                                                               "build-strict", "nextpnr-himbaechel"))
+            # (NEXTPNR_DIR as the Makefile's: a worktree with other tables, e.g. an entry switched on, builds and uses its
+            # own build-strict; with the shared one a flag-on strict-db replaced the default database under every
+            # checkout on the machine, 2026-12-28)
         print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
                    "--out-le", "auto"] + (["--out-region", os.environ.get("C10LP_OUT_REGION", REGIONS.split(";")[0])]
                                     if "C10LP_REGIONS" in os.environ or "C10LP_OUT_REGION" in os.environ else [])
