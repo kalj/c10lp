@@ -1,0 +1,26 @@
+{
+ "findings": [],
+ "undecided": [
+  {
+   "hop": "R4_X1_Y12_N0_I6->LOCAL_INTERCONNECT_X2_Y12_N0_I6",
+   "code": [
+    [
+     14,
+     -23
+    ]
+   ],
+   "set in some controls": [
+    [
+     -52,
+     -27
+    ]
+   ],
+   "builds with the hop": 10,
+   "builds with the hop, u routed (not pin-sourced)": 10,
+   "with-hop builds used": 10,
+   "control builds available": 94,
+   "control builds used": 94,
+   "distinct control builds": 91
+  }
+ ]
+}
