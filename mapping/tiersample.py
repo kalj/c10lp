@@ -34,6 +34,7 @@ from __future__ import annotations
 MIN_HONOURED = 4                                       # see "too few honoured builds" above
 import collections
 import json
+import threading
 import os
 import random
 import sys
@@ -280,17 +281,24 @@ def main() -> int:
 
     _FARIX = {}                                          # per switch: far cells' (list, byte offsets, bits)
 
+    # every read and write of res (and the _BITS cache) by the worker threads, and the partial dump, hold this lock:
+    # the dump iterated res while workers added to it (r3-288 chunk06, 2026-12-28: "dictionary changed size during
+    # iteration", a torn .partial). The builds themselves run outside it.
+    res_lock = threading.Lock()
+
     def one(job):
         # a job serves one entry (ks, v2), or with --pack several (a list of (ks, v2)): one build, read per entry
         ks, plan, s, v2 = job
         entries = ks if isinstance(ks, list) else [(ks, v2)]
         if plan is None:
-            for k_, _v in entries:
-                res[k_]["no path"] += 1
+            with res_lock:
+                for k_, _v in entries:
+                    res[k_]["no path"] += 1
             return
         r = rcffuzz.build(plan, s)
-        for k_, _v in entries:
-            res[k_]["builds"] += 1
+        with res_lock:
+            for k_, _v in entries:
+                res[k_]["builds"] += 1
         if "error" in r:
             return
         spec = "-".join(f"{p_[3][0]}_{p_[3][1]}_{p_[3][2]}_{p_[4][0]}_{p_[4][1]}_{p_[4][2]}" for p_ in plan)
@@ -299,8 +307,9 @@ def main() -> int:
         if not os.path.exists(rp):
             return
         rj = json.load(open(rp))
-        for k_, v_ in entries:
-            take(k_, v_, rj, rp, plan)
+        with res_lock:
+            for k_, v_ in entries:
+                take(k_, v_, rj, rp, plan)
 
     def take(ks, v2, rj, rp, plan):
         e = res[ks]
@@ -391,8 +400,10 @@ def main() -> int:
         # (2026-12-19); the verdicts below are computed at the end
         for n_, _ in enumerate(ex.map(one, [j for j in jobs]), 1):
             if n_ % 25 == 0:
-                json.dump(res, open((a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json"))
-                                    + ".partial", "w"), default=list)
+                pp = (a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json")) + ".partial"
+                with res_lock:                           # whole or not at all: written aside, then renamed
+                    json.dump(res, open(pp + ".tmp", "w"), default=list)
+                os.replace(pp + ".tmp", pp)
     # far-span background (#60): cells set in at least half of all honoured builds of the run, across switches, are the
     # fuzz designs' own (set whatever is routed); a switch without control builds would otherwise keep them all
     bgfar = set()
