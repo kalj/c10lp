@@ -1,0 +1,23 @@
+	Command being timed: "python3 -u mapping/tiersample.py --cells /home/kalle/claude-c10lp-workdir/c10lp-results/results/r3-285/cells582.json --keys 582 --builds 6 --pack 5 --workers 8 --seed 9406 --out out/r3285_probe.json"
+	User time (seconds): 15277.59
+	System time (seconds): 3050.18
+	Percent of CPU this job got: 746%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 40:56.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1392860
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 10748
+	Minor (reclaiming a frame) page faults: 534083767
+	Voluntary context switches: 60916979
+	Involuntary context switches: 50745302
+	Swaps: 0
+	File system inputs: 1009288
+	File system outputs: 24891008
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

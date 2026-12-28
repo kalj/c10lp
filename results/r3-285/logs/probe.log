@@ -1,0 +1,4 @@
+planner: 8080 PIPs Quartus is recorded refusing left out (#94)
+582 sampled of 582 one-machine keys: {'confirmed': 352, 'not measured': 196, 'far side not measured': 29, 'too few honoured builds': 3, 'far side undecided': 2}
+far cells (#60): {'far cells not with the hop (refuted)': 252, 'far side not measured (fewer than 2 controls)': 29, "far cell set with the hop and in every control (u's, not the hop's)": 100, 'far cell in every honoured build and in some, not all, controls: undecided': 2}
+measured 352: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 1.04% (counting every 'possible extra cell' as an error until followed up)
