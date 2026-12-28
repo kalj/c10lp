@@ -1,0 +1,11 @@
+2026-12-28 02:12:20 waiting for a free slot (rerun finished, or MemAvailable >= 30 GB with < 2 corpuscheck)
+2026-12-28 02:12:20 chunk02 ctlall start, MemAvailable 30 GB
+2026-12-28 02:12:42 stopped by the worker: started too early (slot check matched no processes); 3 x 15 GB too close to the rerun's 12 GB guard; relaunch after the rerun
+2026-12-28 02:12:55 waiting for a free slot (rerun finished, or MemAvailable >= 30 GB with < 2 corpuscheck)
+2026-12-28 02:12:55 chunk02 ctlall start, MemAvailable 30 GB
+2026-12-28 02:13:11 second early start stopped (old 'driver finished' line from 00:21 in the rerun log); now waits on run3.sh pid 822133
+2026-12-28 02:13:11 waiting for the rerun driver (run3.sh pid 822133) to exit
+2026-12-28 02:13:51 single-chunk ctlall waiter stopped (superseded: all 12 chunks with CTL=all)
+2026-12-28 02:22:53 chunk01 start pid/PGID 857850, MemAvailable 59 GB
+2026-12-28 02:24:53 chunk02 start pid/PGID 858286, MemAvailable 45 GB
+2026-12-28 02:55:23 chunk02 rc=0 30 min

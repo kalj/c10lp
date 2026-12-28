@@ -1,0 +1,23 @@
+	Command being timed: "timeout 1800 python3 -u mapping/corpuscheck.py --entry out/entry56_trace20.json --target R4 --out ../r3-276ctl-run/trace20_ctlall.json.gz"
+	User time (seconds): 241.70
+	System time (seconds): 9.81
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:10.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15148396
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4026127
+	Voluntary context switches: 6502
+	Involuntary context switches: 795
+	Swaps: 0
+	File system inputs: 3758824
+	File system outputs: 1136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
