@@ -530,7 +530,7 @@ def main() -> int:
     for k in uses:
         by_v[k[1]].append(k)
         by_u[k[0]].append(k)
-    res = collections.Counter(); seeded = collections.Counter(); finds = []; misses = []; undec = []
+    res = collections.Counter(); seeded = collections.Counter(); finds = []; misses = []; undec = []; verd = {}
     import time
     t0 = time.time()
     for i_, v in enumerate(sample):
@@ -557,6 +557,7 @@ def main() -> int:
             sib = {w: c for w, c in M[v].items() if w != u}
             st, info = check_one(u, v, code, sub, ix, f0, l0, sib)
             res[st if st != "not checkable" else f"not checkable: {info}"] += 1
+            verd[f"{u}->{v}"] = st if st != "not checkable" else f"not checkable: {info}"     # --verdicts (Kepler on #102)
             if st != "not checkable" and _LAST.get("unowned"):
                 res["(also: unowned cells seen next to the hop)"] += 1
             if st == "missing":
@@ -656,6 +657,10 @@ def main() -> int:
               f"under the corpus / C10LP_FUZZ); their R24 / C16 cells were not subtracted", flush=True)
         if os.environ.get("C10LP_CC_ALLOW_NOLONG") != "1":
             return 3
+    if "--verdicts" in a:
+        # per checked hop its verdict (ok / missing / undecided / not checkable: reason), so a later step can split what
+        # the check did not judge by its other evidence (Kepler on #102: the 6,114 not checkable of r3-278)
+        json.dump(verd, gzip.open(a[a.index("--verdicts") + 1], "wt"))
     json.dump({"certified": dict(res), "seeded": {f"{a}|{b}": n for (a, b), n in seeded.items()}, "findings": finds,
                "undecided": undec, "seeded misses": misses},
               gzip.open(a[a.index("--out") + 1], "wt") if "--out" in a and a[a.index("--out") + 1].endswith(".gz")
