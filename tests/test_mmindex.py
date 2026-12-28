@@ -3,7 +3,7 @@
 """#103: the memory-mapped corpus index (mapping/mmindex.py, read by classsolve.load_raw) is equivalent to the pickle.
   1. a synthetic format-2 index round-trips: every per-build array equal, names / nodes equal, arrays read-only;
   2. on a local format-2 index (C10LP_TEST_INDEX, if given): corpuscheck on 40 of #56's candidate muxes gives identical
-     outputs and per-hop verdicts from the pickle and from the directory;
+     outputs and per-hop verdicts from the pickle, the directory, and the directory with C10LP_INDEX_LAZY=1;
   3. controls: a damaged directory (an offsets file of the wrong length) stops, and a changed cell is seen."""
 import gzip
 import json
@@ -68,8 +68,13 @@ if idx and os.path.exists(idx) and os.path.exists(cand):
                             os.path.join(tmp, f"{tag}.v.json.gz")], cwd=HERE, env=env, capture_output=True, text=True,
                            check=True)
             return json.load(gzip.open(os.path.join(tmp, f"{tag}.json.gz"))), json.load(gzip.open(os.path.join(tmp, f"{tag}.v.json.gz")))
-        if run(idx, "pkl") != run(dm, "mm"):
+        r_pkl = run(idx, "pkl")
+        if r_pkl != run(dm, "mm"):
             print("FAIL: corpuscheck differs between the pickle and the memory-mapped index"); ok = False
+        os.environ["C10LP_INDEX_LAZY"] = "1"                 # #103: the lazy per-build view, same results
+        if r_pkl != run(dm, "mmlazy"):
+            print("FAIL: corpuscheck with the lazy index view differs"); ok = False
+        del os.environ["C10LP_INDEX_LAZY"]
         n = len(big["names"])
 print(f"round trip + controls{f'; corpuscheck on {n} builds' if n else ' (no local format-2 index given)'}:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

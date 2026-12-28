@@ -438,7 +438,7 @@ def fixed_members(path, anc, acc, CS, MA, L) -> int:
     import certify
     st_ = certify.Strict(m_)
     hops = json.load(open(path))
-    ix = CS.load_index()
+    ix = CS.load_index(lazy=os.environ.get("C10LP_INDEX_LAZY") == "1")   # #103: opt-in until measured on the full index
     _EXPL.update(ix=ix, acc=acc, anc=anc, CS=CS, MA=MA, kof={}, memo={})
     want = {h.split("->")[1] for h in hops}
     srcs = {h.split("->")[0] for h in hops}
@@ -516,7 +516,7 @@ def main() -> int:
                   and (not far or any(u.startswith(("R24", "C16")) for u in c)))
     sample = rnd.sample(pool, min(nmux, len(pool))) if "--entry" not in a else pool
     want = set(sample)
-    ix = CS.load_index()
+    ix = CS.load_index(lazy=os.environ.get("C10LP_INDEX_LAZY") == "1")   # #103: opt-in until measured on the full index
     _EXPL.update(ix=ix, acc=acc, anc=anc, CS=CS, MA=MA, kof={})
     # uses: (u, v) -> builds, for the sampled targets and for every hop out of their inputs (the controls)
     ins = {u for v in sample for u in M[v]}

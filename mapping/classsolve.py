@@ -145,10 +145,53 @@ def load_raw(path: str) -> dict:
     return pickle.load(open(path, "rb"))
 
 
-def load_index(path: str = None) -> dict:
+class _LazyBuilds:
+    """#103: a format-2 index's per-build arrays seen as the old per-build lists, built on access from the (possibly
+    memory-mapped, shared) arrays instead of all at load: ix["hops"][b] -> [(u, v), ...] with one tuple object per
+    distinct hop, ix["intos"][b] -> [name, ...].  Values and order are those of the eager form; the last CACHE builds
+    are kept.  Iteration yields every build's list without keeping it."""
+    CACHE = 20000
+
+    def __init__(self, arrays, nodes, pairs: bool):
+        self.a, self.nodes, self.pairs, self.ht, self.cache = arrays, nodes, pairs, {}, {}
+
+    def __len__(self):
+        return len(self.a)
+
+    def _make(self, a):
+        nodes = self.nodes
+        if not self.pairs:
+            return [nodes[i] for i in a.tolist()]
+        ht = self.ht
+        ks = ((a[:, 0].astype(np.int64) << 32) | a[:, 1]).tolist() if len(a) else []
+        return [ht.get(k) or ht.setdefault(k, (nodes[k >> 32], nodes[k & 0xFFFFFFFF])) for k in ks]
+
+    def __getitem__(self, b):
+        if isinstance(b, slice):
+            return [self[i] for i in range(*b.indices(len(self)))]
+        r = self.cache.get(b)
+        if r is None:
+            if len(self.cache) >= self.CACHE:
+                self.cache.clear()
+            r = self.cache[b] = self._make(self.a[b])
+        return r
+
+    def __iter__(self):
+        for a in self.a:
+            yield self._make(a)
+
+
+def load_index(path: str = None, lazy: bool = False) -> dict:
     """The corpus index in its old shape: ix["hops"][b] a list of (u, v) node-name tuples, ix["intos"][b] a list of
-    names; one object per distinct name and per distinct hop. Reads format 2 (#50) and the old format."""
+    names; one object per distinct name and per distinct hop. Reads format 2 (#50) and the old format.
+    lazy=True (#103, format 2 only): the same lists, built per build on access (_LazyBuilds), so a process holds only
+    the arrays (shared when memory-mapped) instead of ~200 million list entries."""
     ix = load_raw(path or INDEX)
+    if ix.get("fmt") == 2 and lazy:
+        nodes = ix.pop("nodes")
+        ix["hops"] = _LazyBuilds(ix["hops"], nodes, True)
+        ix["intos"] = _LazyBuilds(ix["intos"], nodes, False)
+        return ix
     if ix.get("fmt") == 2:
         nodes = ix.pop("nodes")
         ht = {}
