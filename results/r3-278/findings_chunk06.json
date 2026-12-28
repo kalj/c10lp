@@ -1,0 +1,97 @@
+{
+ "findings": [],
+ "undecided": [
+  {
+   "hop": "R4_X13_Y18_N0_I22->LOCAL_INTERCONNECT_X16_Y18_N0_I32",
+   "code": [
+    [
+     -16,
+     -19
+    ],
+    [
+     -15,
+     -20
+    ]
+   ],
+   "set in some controls": [
+    [
+     15,
+     -21
+    ]
+   ],
+   "builds with the hop": 49,
+   "builds with the hop, u routed (not pin-sourced)": 49,
+   "with-hop builds used": 40,
+   "control builds available": 1328,
+   "control builds used": 300,
+   "distinct control builds": 1058
+  },
+  {
+   "hop": "LE_BUFFER_X17_Y5_N0_I16->LOCAL_INTERCONNECT_X16_Y5_N0_I8",
+   "code": [
+    [
+     13,
+     -36
+    ],
+    [
+     15,
+     -36
+    ]
+   ],
+   "set in some controls": [
+    [
+     42,
+     -37
+    ]
+   ],
+   "builds with the hop": 40,
+   "builds with the hop, u routed (not pin-sourced)": 40,
+   "with-hop builds used": 40,
+   "control builds available": 1011,
+   "control builds used": 300,
+   "distinct control builds": 1011
+  },
+  {
+   "hop": "R4_X16_Y9_N0_I7->LOCAL_INTERCONNECT_X16_Y9_N0_I33",
+   "code": [
+    [
+     -15,
+     -27
+    ]
+   ],
+   "set in some controls": [
+    [
+     -19,
+     -43
+    ]
+   ],
+   "builds with the hop": 122,
+   "builds with the hop, u routed (not pin-sourced)": 122,
+   "with-hop builds used": 40,
+   "control builds available": 1611,
+   "control builds used": 300,
+   "distinct control builds": 1544
+  },
+  {
+   "hop": "R4_X16_Y9_N0_I4->LOCAL_INTERCONNECT_X16_Y9_N0_I4",
+   "code": [
+    [
+     15,
+     -15
+    ]
+   ],
+   "set in some controls": [
+    [
+     -18,
+     -23
+    ]
+   ],
+   "builds with the hop": 86,
+   "builds with the hop, u routed (not pin-sourced)": 86,
+   "with-hop builds used": 40,
+   "control builds available": 2923,
+   "control builds used": 300,
+   "distinct control builds": 2258
+  }
+ ]
+}
