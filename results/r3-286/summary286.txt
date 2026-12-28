@@ -1,0 +1,6 @@
+# r3-286 at cd56705: strict-db tables fb1f2877236b506c, chipdb a56303368ea5f74e; sdecode: 578952 strict switches (578448 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-286/out/strict_switches_goald.json
+## small: rc=0, 31 min, --jobs 12, MemAvailable min 37 GB
+rd950599: certified in 9,1,16,6, equivalent True, cross-check IDENTICAL, 15 s
+rd950365: certified in 9,25,16,30, equivalent True, cross-check IDENTICAL, 914 s
+rd950533: certified in 9,25,16,30, equivalent True, cross-check IDENTICAL, 913 s
+600 fresh designs: 600 certified (100%, C2); decompiled and proven equivalent 600/600 (C5); Quartus cross-check bit-identical 600/600; false certificates 0 (C4)

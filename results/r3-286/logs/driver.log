@@ -1,0 +1,5 @@
+2026-12-28 19:19:41 worktree at cd56705, 5056 inputs copied; strict-db
+2026-12-28 19:22:34 strict-db done: chipdb a56303368ea5f74e, tables fb1f2877236b506c, .fp fb1f2877236b506c
+2026-12-28 19:22:41 sdecode: 578952 strict switches (578448 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-286/out/strict_switches_goald.json
+2026-12-28 19:22:41 small start pid/PGID 1537138: SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_wd_benny20261228b.json 600 950000 --jobs 12 --regions 12
+2026-12-28 19:53:42 small rc=0 31 min MemAvailable min 37 GB
