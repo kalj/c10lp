@@ -1,0 +1,9 @@
+2026-12-28 04:05:28 waiting for runall2.sh (pid 865973) to exit
+2026-12-28 05:05:31 waiter run.sh stopped (Karl 05:04: use idle cores); run2.sh starts variants as a 3rd process
+2026-12-28 05:09:32 A start (C10LP_CC_UPSTREAM=1) pid/PGID 914919, MemAvailable 46 GB
+2026-12-28 05:13:32 B start (C10LP_CC_MINFLAG=10) pid/PGID 916017, MemAvailable 31 GB
+2026-12-28 05:26:02 C start (C10LP_CC_UPSTREAM=1 C10LP_CC_MINFLAG=10) pid/PGID 939554, MemAvailable 17 GB
+2026-12-28 05:44:47 A rc=0
+2026-12-28 05:45:21 B rc=0
+2026-12-28 05:59:32 C rc=0
+2026-12-28 06:01:25 fdetail rc=0
