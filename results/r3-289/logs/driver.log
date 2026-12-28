@@ -26,3 +26,6 @@
 2026-12-29 00:48:09 chunk09 rc=0 full 14 min, 258 builds
 2026-12-29 00:48:11 pushed: r3-289: chunk09 rc=0 (full, 14 min, 258 builds)
 2026-12-29 00:49:31 chunk07 rc=0 full 38 min, 721 builds
+2026-12-29 00:49:34 pushed: r3-289: chunk07 rc=0 (full, 38 min, 721 builds)
+2026-12-29 00:49:54 chunk11 start pid/PGID 2589185, stop 7960s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-289-run/chunks/chunk11.json --keys 475 --builds 6 --workers 8 --pack 5 --seed 106011 --out out/r3289_chunk11.json, MemAvailable 39 GB, running 3
+2026-12-29 00:50:34 chunk05 rc=0 full 43 min, 752 builds
