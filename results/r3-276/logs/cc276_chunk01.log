@@ -1,22 +1,19 @@
 472 certified line muxes sampled; 161911 builds in the local index
   0 / 472 muxes, 0 s
-  25 / 472 muxes, 108 s
-  50 / 472 muxes, 220 s
-  75 / 472 muxes, 295 s
-  100 / 472 muxes, 376 s
-  125 / 472 muxes, 468 s
-  150 / 472 muxes, 551 s
-  175 / 472 muxes, 635 s
-  200 / 472 muxes, 731 s
-  225 / 472 muxes, 819 s
-  250 / 472 muxes, 897 s
-  275 / 472 muxes, 957 s
-  300 / 472 muxes, 1021 s
-  325 / 472 muxes, 1092 s
-  350 / 472 muxes, 1169 s
-  375 / 472 muxes, 1249 s
-  400 / 472 muxes, 1336 s
-  425 / 472 muxes, 1398 s
-  450 / 472 muxes, 1456 s
-certified codes: {'ok': 6600, '(also: unowned cells seen next to the hop)': 1755, 'not checkable: fewer than 4 builds with the hop': 843}
-seeded drops: {('in block', 'caught'): 1188, ('in block', 'missed'): 3221}
+Traceback (most recent call last):
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-275cc/mapping/corpuscheck.py", line 576, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-275cc/mapping/corpuscheck.py", line 565, in main
+    seeded[("missed because", why_gone(c, u, v, sub, ix, f0, l0, sib))] += 1
+                              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-275cc/mapping/corpuscheck.py", line 236, in why_gone
+    if any(x not in wb and c in window(ix["cells"][x], f0, l0, x) for x in bs[:CAP]):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-275cc/mapping/corpuscheck.py", line 236, in <genexpr>
+    if any(x not in wb and c in window(ix["cells"][x], f0, l0, x) for x in bs[:CAP]):
+                                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kalle/claude-c10lp-workdir/c10lp-r3-275cc/mapping/corpuscheck.py", line 97, in window
+    out = frozenset(zip((f[sel] - f0).tolist(), (r[sel] - l0).tolist())) - _WIN.get(("lut", f0, l0), frozenset())
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+MemoryError

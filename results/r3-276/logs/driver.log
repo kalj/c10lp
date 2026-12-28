@@ -11,3 +11,8 @@
 2026-12-28 00:49:40 chunk02 rc=0 25 min
 2026-12-28 00:49:42 chunk04 start pid/PGID 815727, MemAvailable 29 GB
 2026-12-28 00:51:42 chunk01 rc=0 29 min
+2026-12-28 00:51:44 chunk05 start pid/PGID 817088, MemAvailable 32 GB
+2026-12-28 00:52:35 driver stopped by the worker (coordinator: hold unstarted chunks until the low seeded-drop catch rate is explained); running chunk03/04/05 continue in their own groups
+2026-12-28 01:08:14 chunk01 start pid/PGID 820962, MemAvailable 57 GB
+2026-12-28 01:10:14 chunk02 start pid/PGID 821370, MemAvailable 42 GB
+2026-12-28 01:12:14 chunk01 rc=1 4 min

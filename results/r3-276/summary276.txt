@@ -1,10 +1,7 @@
 # r3-276: #56 entry step 2, corpus check of the 5,658 candidate driver muxes on benny's full index (10190758451 bytes, 161,911 builds), master 01cf47d; entry56_candidates.json sha256 3df5c4ed5f836911
+## setup (rerun v2): tables fp 6cf9ac855117afc4, strict_switches_goald db02100757a9f60c, long_hops_index 5c31a85a9882dd3b, C10LP_CC_TRACE=1, C10LP_FUZZ set. The first run (chunks 01-05, stale switch cache, no long-hop records) was discarded; its catch rate was the same (other-LAB control masking, see trace20).
 ## perf: 100 rc=0 wall 6:19.65 peakRSS 12 GB; 400 rc=0 wall 26:32.83 peakRSS 12 GB
-## chunk02: rc=0, 25 min
-certified codes: {'ok': 6118, '(also: unowned cells seen next to the hop)': 1824, 'not checkable: fewer than 4 builds with the hop': 1258}
-seeded drops: {('in block', 'missed'): 2823, ('in block', 'caught'): 1402}
-  450 / 472 muxes, 1279 s
-## chunk01: rc=0, 29 min
-certified codes: {'ok': 6600, '(also: unowned cells seen next to the hop)': 1755, 'not checkable: fewer than 4 builds with the hop': 843}
-seeded drops: {('in block', 'caught'): 1188, ('in block', 'missed'): 3221}
-  450 / 472 muxes, 1456 s
+## chunk01: rc=1, 4 min
+    out = frozenset(zip((f[sel] - f0).tolist(), (r[sel] - l0).tolist())) - _WIN.get(("lut", f0, l0), frozenset())
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+MemoryError
