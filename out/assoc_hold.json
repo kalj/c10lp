@@ -4162,6 +4162,492 @@
     1738,
     1501
    ]
+  ],
+  "LE_BUFFER_X8_Y5_N0_I18->R4_X4_Y5_N0_I27": [
+   [
+    169,
+    328
+   ],
+   [
+    170,
+    328
+   ]
+  ],
+  "C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16": [
+   [
+    1869,
+    1121
+   ],
+   [
+    1872,
+    1120
+   ]
+  ],
+  "LE_BUFFER_X15_Y26_N0_I15->R4_X15_Y26_N0_I6": [
+   [
+    836,
+    1817
+   ],
+   [
+    842,
+    1818
+   ],
+   [
+    842,
+    1819
+   ],
+   [
+    843,
+    1818
+   ],
+   [
+    843,
+    1819
+   ],
+   [
+    844,
+    1818
+   ],
+   [
+    844,
+    1819
+   ],
+   [
+    845,
+    1818
+   ],
+   [
+    845,
+    1819
+   ]
+  ],
+  "LE_BUFFER_X16_Y4_N0_I15->R4_X16_Y4_N0_I5": [
+   [
+    879,
+    278
+   ],
+   [
+    879,
+    279
+   ],
+   [
+    880,
+    278
+   ],
+   [
+    880,
+    279
+   ]
+  ],
+  "LE_BUFFER_X16_Y5_N0_I7->R4_X16_Y5_N0_I3": [
+   [
+    877,
+    364
+   ],
+   [
+    877,
+    365
+   ],
+   [
+    878,
+    364
+   ],
+   [
+    878,
+    365
+   ],
+   [
+    879,
+    364
+   ],
+   [
+    879,
+    365
+   ],
+   [
+    880,
+    364
+   ],
+   [
+    880,
+    365
+   ]
+  ],
+  "LE_BUFFER_X17_Y5_N0_I16->LOCAL_INTERCONNECT_X16_Y5_N0_I8": [
+   [
+    915,
+    337
+   ]
+  ],
+  "LE_BUFFER_X19_Y25_N0_I11->R4_X19_Y25_N0_I1": [
+   [
+    974,
+    1757
+   ],
+   [
+    975,
+    1757
+   ]
+  ],
+  "LE_BUFFER_X22_Y5_N0_I9->R4_X22_Y5_N0_I3": [
+   [
+    1080,
+    359
+   ]
+  ],
+  "LE_BUFFER_X24_Y4_N0_I15->R4_X24_Y4_N0_I5": [
+   [
+    1149,
+    278
+   ],
+   [
+    1149,
+    279
+   ],
+   [
+    1150,
+    278
+   ],
+   [
+    1150,
+    279
+   ]
+  ],
+  "LE_BUFFER_X24_Y5_N0_I28->R4_X20_Y5_N0_I32": [
+   [
+    1143,
+    312
+   ],
+   [
+    1144,
+    312
+   ],
+   [
+    1145,
+    313
+   ],
+   [
+    1146,
+    313
+   ],
+   [
+    1147,
+    313
+   ],
+   [
+    1148,
+    313
+   ],
+   [
+    1149,
+    312
+   ],
+   [
+    1150,
+    312
+   ]
+  ],
+  "LE_BUFFER_X28_Y17_N0_I11->R4_X24_Y17_N0_I25": [
+   [
+    1547,
+    1197
+   ]
+  ],
+  "LE_BUFFER_X29_Y22_N0_I20->R4_X25_Y22_N0_I33": [
+   [
+    1582,
+    1518
+   ]
+  ],
+  "LE_BUFFER_X32_Y7_N0_I20->R4_X28_Y7_N0_I33": [
+   [
+    1692,
+    468
+   ]
+  ],
+  "LE_BUFFER_X38_Y22_N0_I3->R4_X38_Y22_N0_I0": [
+   [
+    1883,
+    1562
+   ]
+  ],
+  "LE_BUFFER_X40_Y21_N0_I11->R4_X36_Y21_N0_I25": [
+   [
+    1962,
+    1476
+   ]
+  ],
+  "LE_BUFFER_X40_Y5_N0_I24->R4_X36_Y5_N0_I33": [
+   [
+    1962,
+    321
+   ]
+  ],
+  "LE_BUFFER_X4_Y26_N0_I22->R4_X4_Y26_N0_I9": [
+   [
+    198,
+    1796
+   ]
+  ],
+  "LE_BUFFER_X4_Y5_N0_I7->R4_X4_Y5_N0_I3": [
+   [
+    197,
+    364
+   ],
+   [
+    197,
+    365
+   ],
+   [
+    198,
+    364
+   ],
+   [
+    198,
+    365
+   ]
+  ],
+  "LE_BUFFER_X4_Y6_N0_I22->R4_X4_Y6_N0_I9": [
+   [
+    197,
+    396
+   ],
+   [
+    198,
+    397
+   ]
+  ],
+  "LE_BUFFER_X4_Y6_N0_I24->R4_X4_Y6_N0_I14": [
+   [
+    197,
+    390
+   ],
+   [
+    197,
+    391
+   ]
+  ],
+  "LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11": [
+   [
+    230,
+    676
+   ],
+   [
+    230,
+    677
+   ],
+   [
+    231,
+    676
+   ],
+   [
+    231,
+    677
+   ],
+   [
+    232,
+    676
+   ],
+   [
+    232,
+    677
+   ],
+   [
+    233,
+    676
+   ],
+   [
+    233,
+    677
+   ]
+  ],
+  "LE_BUFFER_X5_Y4_N0_I11->R4_X5_Y4_N0_I8": [
+   [
+    232,
+    286
+   ],
+   [
+    233,
+    286
+   ]
+  ],
+  "LE_BUFFER_X6_Y25_N0_I5->R4_X6_Y25_N0_I2": [
+   [
+    267,
+    1766
+   ],
+   [
+    268,
+    1767
+   ]
+  ],
+  "LE_BUFFER_X8_Y13_N0_I9->R4_X8_Y13_N0_I5": [
+   [
+    338,
+    919
+   ]
+  ],
+  "LE_BUFFER_X9_Y25_N0_I15->R4_X9_Y25_N0_I5": [
+   [
+    373,
+    1748
+   ]
+  ],
+  "R4_X13_Y18_N0_I22->LOCAL_INTERCONNECT_X16_Y18_N0_I32": [
+   [
+    888,
+    1263
+   ]
+  ],
+  "R4_X13_Y19_N0_I8->C4_X14_Y20_N0_I6": [
+   [
+    479,
+    1329
+   ]
+  ],
+  "R4_X1_Y9_N0_I8->C4_X3_Y10_N0_I6": [
+   [
+    68,
+    618
+   ],
+   [
+    85,
+    616
+   ],
+   [
+    93,
+    617
+   ],
+   [
+    94,
+    616
+   ]
+  ],
+  "R4_X27_Y20_N0_I33->LOCAL_INTERCONNECT_X30_Y20_N0_I36": [
+   [
+    1630,
+    1378
+   ]
+  ],
+  "R4_X30_Y7_N0_I9->C4_X31_Y8_N0_I7": [
+   [
+    1598,
+    479
+   ]
+  ],
+  "R4_X31_Y21_N0_I10->C4_X30_Y17_N0_I19": [
+   [
+    1633,
+    1459
+   ]
+  ],
+  "R4_X33_Y14_N0_I31->LOCAL_INTERCONNECT_X36_Y14_N0_I28": [
+   [
+    1830,
+    946
+   ]
+  ],
+  "R4_X3_Y12_N0_I13->LOCAL_INTERCONNECT_X5_Y12_N0_I37": [
+   [
+    139,
+    801
+   ]
+  ],
+  "R4_X1_Y8_N0_I3->R4_X4_Y8_N0_I4": [
+   [
+    69,
+    575
+   ]
+  ],
+  "R4_X1_Y24_N0_I7->R4_X5_Y24_N0_I6": [
+   [
+    68,
+    1660
+   ]
+  ],
+  "R4_X1_Y26_N0_I16->R4_X5_Y26_N0_I4": [
+   [
+    68,
+    1833
+   ]
+  ],
+  "R4_X1_Y8_N0_I3->R4_X5_Y8_N0_I5": [
+   [
+    69,
+    575
+   ]
+  ],
+  "C4_X21_Y17_N0_I5->R4_X22_Y17_N0_I16": [
+   [
+    1057,
+    1121
+   ]
+  ],
+  "C4_X5_Y5_N0_I5->R4_X6_Y5_N0_I16": [
+   [
+    245,
+    281
+   ]
+  ],
+  "C4_X5_Y9_N0_I5->R4_X6_Y9_N0_I16": [
+   [
+    245,
+    561
+   ]
+  ],
+  "LE_BUFFER_X21_Y18_N0_I22->LOCAL_INTERCONNECT_X20_Y18_N0_I11": [
+   [
+    1043,
+    1237
+   ]
+  ],
+  "LE_BUFFER_X21_Y6_N0_I22->LOCAL_INTERCONNECT_X20_Y6_N0_I11": [
+   [
+    1043,
+    397
+   ]
+  ],
+  "LE_BUFFER_X29_Y10_N0_I22->LOCAL_INTERCONNECT_X28_Y10_N0_I11": [
+   [
+    1581,
+    677
+   ]
+  ],
+  "LE_BUFFER_X29_Y14_N0_I22->LOCAL_INTERCONNECT_X28_Y14_N0_I11": [
+   [
+    1581,
+    957
+   ]
+  ],
+  "LE_BUFFER_X29_Y18_N0_I22->LOCAL_INTERCONNECT_X28_Y18_N0_I11": [
+   [
+    1581,
+    1237
+   ]
+  ],
+  "LE_BUFFER_X29_Y22_N0_I22->LOCAL_INTERCONNECT_X28_Y22_N0_I11": [
+   [
+    1581,
+    1517
+   ]
+  ],
+  "LE_BUFFER_X29_Y6_N0_I22->LOCAL_INTERCONNECT_X28_Y6_N0_I11": [
+   [
+    1581,
+    397
+   ]
+  ],
+  "LE_BUFFER_X37_Y10_N0_I22->LOCAL_INTERCONNECT_X36_Y10_N0_I11": [
+   [
+    1855,
+    677
+   ]
+  ],
+  "LE_BUFFER_X37_Y6_N0_I22->LOCAL_INTERCONNECT_X36_Y6_N0_I11": [
+   [
+    1855,
+    397
+   ]
   ]
  },
  "held_class_keys": {
@@ -4191,6 +4677,55 @@
   "R4_X13_Y4_N0_I12->R4_X17_Y4_N0_I11": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
   "R4_X2_Y3_N0_I12->C4_X4_Y4_N0_I9": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
   "R4_X33_Y11_N0_I3->R4_X36_Y11_N0_I16": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
-  "R4_X34_Y22_N0_I14->R4_X37_Y22_N0_I15": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95)."
+  "R4_X34_Y22_N0_I14->R4_X37_Y22_N0_I15": "#95 / r3-276 chunks 06-11 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all; certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "LE_BUFFER_X8_Y5_N0_I18->R4_X4_Y5_N0_I27": "#95 / r3-278 (2026-12-28): an entered switch (#71 / #78) flagged by the three-way corpus check (cells always set with the hop, in no control; 17 builds, 242 controls); not validated. Release on an identical probe.",
+  "C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"code lacks a far cell\", \"far verdict\": \"far cell set in every honoured build, in no control: the code lacks it\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X15_Y26_N0_I15->R4_X15_Y26_N0_I6": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side undecided\", \"far verdict\": \"far cell in every honoured build and in some, not all, controls: undecided\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X16_Y4_N0_I15->R4_X16_Y4_N0_I5": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 6, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X16_Y5_N0_I7->R4_X16_Y5_N0_I3": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side undecided\", \"far verdict\": \"far cell in every honoured build and in some, not all, controls: undecided\", \"builds\": 8, \"honoured\": 5}). Release on an identical probe.",
+  "LE_BUFFER_X17_Y5_N0_I16->LOCAL_INTERCONNECT_X16_Y5_N0_I8": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X19_Y25_N0_I11->R4_X19_Y25_N0_I1": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X22_Y5_N0_I9->R4_X22_Y5_N0_I3": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X24_Y4_N0_I15->R4_X24_Y4_N0_I5": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 6, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X24_Y5_N0_I28->R4_X20_Y5_N0_I32": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X28_Y17_N0_I11->R4_X24_Y17_N0_I25": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X29_Y22_N0_I20->R4_X25_Y22_N0_I33": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X32_Y7_N0_I20->R4_X28_Y7_N0_I33": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X38_Y22_N0_I3->R4_X38_Y22_N0_I0": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"too few honoured builds\", \"far verdict\": null, \"builds\": 8, \"honoured\": 3}). Release on an identical probe.",
+  "LE_BUFFER_X40_Y21_N0_I11->R4_X36_Y21_N0_I25": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"possible extra cell\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X40_Y5_N0_I24->R4_X36_Y5_N0_I33": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X4_Y26_N0_I22->R4_X4_Y26_N0_I9": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X4_Y5_N0_I7->R4_X4_Y5_N0_I3": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side undecided\", \"far verdict\": \"far cell in every honoured build and in some, not all, controls: undecided\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X4_Y6_N0_I22->R4_X4_Y6_N0_I9": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X4_Y6_N0_I24->R4_X4_Y6_N0_I14": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 4}). Release on an identical probe.",
+  "LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"code lacks a far cell\", \"far verdict\": \"far cell set in every honoured build, in no control: the code lacks it\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X5_Y4_N0_I11->R4_X5_Y4_N0_I8": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X6_Y25_N0_I5->R4_X6_Y25_N0_I2": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X8_Y13_N0_I9->R4_X8_Y13_N0_I5": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 6}). Release on an identical probe.",
+  "LE_BUFFER_X9_Y25_N0_I15->R4_X9_Y25_N0_I5": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 7, \"honoured\": 5}). Release on an identical probe.",
+  "R4_X13_Y18_N0_I22->LOCAL_INTERCONNECT_X16_Y18_N0_I32": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 5}). Release on an identical probe.",
+  "R4_X13_Y19_N0_I8->C4_X14_Y20_N0_I6": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "R4_X1_Y9_N0_I8->C4_X3_Y10_N0_I6": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"not measured\", \"far verdict\": null, \"builds\": 0, \"honoured\": 0}). Release on an identical probe.",
+  "R4_X27_Y20_N0_I33->LOCAL_INTERCONNECT_X30_Y20_N0_I36": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 5}). Release on an identical probe.",
+  "R4_X30_Y7_N0_I9->C4_X31_Y8_N0_I7": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "R4_X31_Y21_N0_I10->C4_X30_Y17_N0_I19": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "R4_X33_Y14_N0_I31->LOCAL_INTERCONNECT_X36_Y14_N0_I28": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"far side not measured\", \"far verdict\": \"far side not measured (fewer than 2 controls)\", \"builds\": 8, \"honoured\": 6}). Release on an identical probe.",
+  "R4_X3_Y12_N0_I13->LOCAL_INTERCONNECT_X5_Y12_N0_I37": "#95 / r3-279 (2026-12-28): an entered switch (#71 / #78) left undecided by the three-way corpus check (r3-278), not validated; the Quartus probe did not clear it ({\"verdict\": \"not measured\", \"far verdict\": null, \"builds\": 0, \"honoured\": 0}). Release on an identical probe.",
+  "R4_X1_Y8_N0_I3->R4_X4_Y8_N0_I4": "#95 / r3-276 chunk 12 (2026-12-28): flagged by the corpus check (CTL=all); certified (rule tier), not validated; the Quartus probe found no path (west edge). Release on an identical probe.",
+  "R4_X1_Y24_N0_I7->R4_X5_Y24_N0_I6": "#95 / r3-276 chunk 12 (2026-12-28): flagged by the corpus check (CTL=all); certified (rule tier), not validated; the Quartus probe found no path (west edge). Release on an identical probe.",
+  "R4_X1_Y26_N0_I16->R4_X5_Y26_N0_I4": "#95 / r3-276 chunk 12 (2026-12-28): flagged by the corpus check (CTL=all); certified (rule tier), not validated; the Quartus probe found no path (west edge). Release on an identical probe.",
+  "R4_X1_Y8_N0_I3->R4_X5_Y8_N0_I5": "#95 / r3-276 chunk 12 (2026-12-28): flagged by the corpus check (CTL=all); certified (rule tier), not validated; the Quartus probe found no path (west edge). Release on an identical probe.",
+  "C4_X21_Y17_N0_I5->R4_X22_Y17_N0_I16": "#95 / r3-279 (2026-12-28): unvalidated class sibling of C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "C4_X5_Y5_N0_I5->R4_X6_Y5_N0_I16": "#95 / r3-279 (2026-12-28): unvalidated class sibling of C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "C4_X5_Y9_N0_I5->R4_X6_Y9_N0_I16": "#95 / r3-279 (2026-12-28): unvalidated class sibling of C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X21_Y18_N0_I22->LOCAL_INTERCONNECT_X20_Y18_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X21_Y6_N0_I22->LOCAL_INTERCONNECT_X20_Y6_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X29_Y10_N0_I22->LOCAL_INTERCONNECT_X28_Y10_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X29_Y14_N0_I22->LOCAL_INTERCONNECT_X28_Y14_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X29_Y18_N0_I22->LOCAL_INTERCONNECT_X28_Y18_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X29_Y22_N0_I22->LOCAL_INTERCONNECT_X28_Y22_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X29_Y6_N0_I22->LOCAL_INTERCONNECT_X28_Y6_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X37_Y10_N0_I22->LOCAL_INTERCONNECT_X36_Y10_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe.",
+  "LE_BUFFER_X37_Y6_N0_I22->LOCAL_INTERCONNECT_X36_Y6_N0_I11": "#95 / r3-279 (2026-12-28): unvalidated class sibling of LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11, whose code lacks a far cell (probe: set in all 6 honoured builds, in no control); the cell at this position. Validated siblings at X21 don't need it (identical designs, no other switch writes it). Release on an identical probe."
  }
 }
