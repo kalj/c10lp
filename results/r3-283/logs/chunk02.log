@@ -1,0 +1,5 @@
+planner: 8080 PIPs Quartus is recorded refusing left out (#94)
+far side not applicable (not measured): 61 of the --hops switches, e.g. ('LE_BUFFER_X28_Y24_N0_I24->LOCAL_INTERCONNECT_X27_Y24_N0_I12', 'no long wire (C4 / C16 / R4 / R24) to read along')
+420 sampled of 420 one-machine keys: {'confirmed': 378, 'far side not measured': 31, 'not measured': 4, 'too few honoured builds': 6, 'code cell not set': 1}
+far cells (#60): {'far cells not with the hop (refuted)': 378, 'far side not measured (fewer than 2 controls)': 32}
+measured 379: wrong or doubtful 1 -> error rate 0.26%, 95% upper bound 1.46% (counting every 'possible extra cell' as an error until followed up)
