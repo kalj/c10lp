@@ -9,7 +9,8 @@ Reads every probe result (tiersample --at / --farspan JSON files), takes per (ke
   - in out/entry71_keys.json: each key's routed positions in its confirmed classes (keys left with none are dropped).
 A far-span flag ("code lacks a far cell" / "code cell not set") on an entered switch removes its (key, class).
 
-  entry71cut.py RESULT.json [...] [--name entry78] [--write]   (dry run without --write: counts only)
+  entry71cut.py RESULT.json [...] [--name entry78] [--from DIR] [--key-wide] [--write]   (dry run without --write)
+  (--from DIR: the entry files before any cut; --key-wide: a key failing in one class is out in all)
 
 #78 (--name entry78, Kepler on #78): the edge-near columns X4-5 / X36-38 are a class of their own (a key is in there only
 if confirmed there, #74); a probe counts only if it tested the entry's own code (where the base model prices the PIP the
@@ -45,8 +46,11 @@ def main() -> int:
         cls_of = lambda x, y: "edgecol" if x in (4, 5, 36, 37, 38) else pclass(x, y).split()[0]
     else:
         cls_of = lambda x, y: pclass(x, y).split()[0]
-    codes = json.load(open(os.path.join(OUT, f"{name}_codes.json")))
-    keys = json.load(open(os.path.join(OUT, f"{name}_keys.json")))
+    # --from DIR: the entry's files before any cut (a re-cut with more probes starts from the whole entry again)
+    src = a[a.index("--from") + 1] if "--from" in a else OUT
+    files = [f for f in files if f != src]
+    codes = json.load(open(os.path.join(src, f"{name}_codes.json")))
+    keys = json.load(open(os.path.join(src, f"{name}_keys.json")))
     best, farbad, contra = {}, set(), set()
     rejudged, rejudged_cls = collections.Counter(), collections.Counter()   # confirmations the far rule blocks
     unknown_code = set()                                 # entered PIPs probed with a code that can't be identified
@@ -107,6 +111,14 @@ def main() -> int:
                 conf_sw[kc].add(f"{u}->{v}")
     contra |= {kc for kc, sw in pend.items() if not sw <= conf_sw[kc]}
     ok = {kc for kc, v in best.items() if v == "confirmed"} - {kc for kc, _h in farbad} - contra
+    if "--key-wide" in a:
+        # #56 re-cut (2026-12-29): a key contradicted or far-flagged in any class is out in every class (r3-284 /
+        # r3-288: the same code failed at positions in several classes)
+        badk = {k for k, _c in contra} | {k for (k, _c), _h in farbad}
+        dropped = {kc for kc in ok if kc[0] in badk}
+        print(f"--key-wide: {len(badk)} failing keys remove {len(dropped)} more confirmed (key, class) pairs")
+        contra |= dropped
+        ok -= dropped
     newc, n = {k: v for k, v in codes.items() if k.startswith("_")}, collections.Counter()
     why_out = collections.Counter()
     for h, c in codes.items():
