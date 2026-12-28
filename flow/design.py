@@ -69,6 +69,11 @@ def main() -> int:
                "-map yosys/c10lp_mul_map.v -D DSP_A_MAXWIDTH=18 -D DSP_B_MAXWIDTH=18 -D DSP_A_MINWIDTH=2 "
                "-D DSP_B_MINWIDTH=2 -D DSP_NAME=\\$__MUL18X18 t:\\$mul; ")
     syn = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
+    if os.environ.get("C10LP_CARRY") == "1":
+        # F1 (#98), in development: adders / counters / comparisons onto carry chains (yosys/c10lp_alu_map.v, proven by
+        # tests/test_alu_map.py); the later stages refuse carry cells until they support them (ynet.pack)
+        rom = (rom or "") + "read_verilog -lib yosys/c10lp_alu_bb.v; "
+        syn = f"{syn} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; {syn} -run map_ffram:"
     if os.environ.get("C10LP_NO_ENA") == "1":
         # clock enables as logic (goal C, C2): each enabled register becomes a plain register whose LUT feeds back
         # its own output (dffunmap -ce-only before the register mapping), instead of the LAB-wide ENA line.  A pin

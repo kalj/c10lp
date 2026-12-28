@@ -58,6 +58,25 @@ def read(path: str, top: str):
             for ctl, idle in (("ena", "1'b1"), ("clrn", "1'b1"), ("sclr", "1'b0")):   # enable, async / sync clear
                 if conn.get(ctl, idle) != idle:
                     regs[name][ctl] = conn[ctl]
+        elif c["type"] == "C10LP_ALU":
+            # F1 (#98): one LE in arithmetic mode (yosys/c10lp_alu_sim.v): sum = M[8 + a + 2b + 4cin], carry-out =
+            # M[a + 2b + 4cin]; a constant A / B is folded into the mask (both halves alike), CI is the chain's
+            # dedicated carry (absent at a chain start), CO the dedicated carry-out
+            mask = c["parameters"]["MASK"]
+            mask = int(mask, 2) if set(mask) <= {"0", "1"} else int(mask, 16)
+            ins = {}
+            for k, port in ((0, "A"), (1, "B")):
+                v = conn.get(port, "1'b0")
+                if v in ("1'b0", "1'b1"):
+                    val = v == "1'b1"
+                    mask = sum((mask >> ((i & ~(1 << k)) | (val << k)) & 1) << i for i in range(16))
+                else:
+                    ins["DATA" + "AB"[k]] = v
+            start = str(c["parameters"].get("CHAIN_START", "0")).strip("'") in ("1", "00000000000000000000000000000001")
+            ci = conn.get("CI")
+            luts[name] = dict(mask=mask, inputs=ins, out=conn["S"],
+                              arith=dict(cin=None if start or ci in (None, "1'b0", "1'b1") else ci,
+                                         cout=conn.get("CO"), start=start))
         elif c["type"] == "C10LP_M9K_ROM":
             continue                                       # M8: an M9K ROM (yosys/c10lp_m9k.txt), read by roms()
         elif c["type"] == "C10LP_MUL18":
@@ -65,6 +84,39 @@ def read(path: str, top: str):
         else:
             raise SystemExit(f"cell type {c['type']} not supported yet")
     return luts, regs, ports, dirs
+
+
+def chains(luts: dict, regs: dict, ports: dict) -> tuple[list, set]:
+    """F1 (#98): the carry chains of a netlist read by read(): each chain as its arithmetic LEs in order (start first),
+    and the carry-out nets read by anything other than the next LE's dedicated carry-in (those need the carry brought
+    out through an extra LE in hardware).  Stops on a malformed chain (a carry-in driven by no carry-out, a branch)."""
+    ar = {n: L for n, L in luts.items() if L.get("arith")}
+    by_cout = {L["arith"]["cout"]: n for n, L in ar.items() if L["arith"]["cout"]}
+    nxt = {}
+    for n, L in ar.items():
+        ci = L["arith"]["cin"]
+        if ci is None:
+            continue
+        if ci not in by_cout:
+            raise SystemExit(f"{n}: carry-in {ci} is driven by no carry-out (a chain must be fed from the chain)")
+        prev = by_cout[ci]
+        if prev in nxt:
+            raise SystemExit(f"{prev}: carry-out feeds two carry-ins ({nxt[prev]}, {n}): a branching chain")
+        nxt[prev] = n
+    out, seen = [], set()
+    for n, L in sorted(ar.items()):
+        if L["arith"]["cin"] is None:
+            ch = [n]
+            while ch[-1] in nxt:
+                ch.append(nxt[ch[-1]])
+            out.append(ch); seen |= set(ch)
+    if seen != set(ar):
+        raise SystemExit(f"carry chain without a start: {sorted(set(ar) - seen)[:3]}")
+    read_by = {v for L in luts.values() for v in L["inputs"].values()} | {r["d"] for r in regs.values()} \
+        | {v for r in regs.values() for k, v in r.items() if k in ("ena", "clrn", "sclr")} \
+        | {b for bits in ports.values() for b in bits}
+    used = {c for c in by_cout if c in read_by}
+    return out, used
 
 
 def roms(path: str, top: str) -> dict:
@@ -84,7 +136,14 @@ def roms(path: str, top: str) -> dict:
     return out
 
 
-def pack(luts: dict, regs: dict):
+def pack(luts: dict, regs: dict, carry: bool = False):
+    # F1 (#98): arithmetic LEs (carry chains) only where the caller supports them; elsewhere stop, so a chain is never
+    # built as plain LUTs (its carry-in would be lost)
+    if not carry:
+        ar = [n for n, L in luts.items() if L.get("arith")]
+        if ar:
+            raise SystemExit(f"{len(ar)} carry-chain LE(s) (e.g. {ar[0]}): carry chains aren't supported by this stage yet "
+                             "(#98); build without C10LP_CARRY")
     loads = collections.Counter()
     for l in luts.values():
         for v in l["inputs"].values():
