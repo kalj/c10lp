@@ -678,13 +678,17 @@ endmodule
         L = ["module fuzz_top(input wire A, B, C, D, output wire Q);", f"  wire [{len(ms) - 1}:0] y; wire [{len(ms)}:0] c;"]
         # MODE "arithc<K>" (#98, condition 4): as arith, but LE K's LUT c input is datac (sum_lutc_input), its carry
         # still linked: with a c-free mask the function is the same, so the difference isolates that choice
-        ck = int(mode[6:]) if mode.startswith("arithc") else -1
+        # MODE "arithcd<K>" (#98, condition 4b): as arithc<K>, but LE K's datac is connected to input C (its mask may then
+        # depend on c): against "arith" with the same masks, c = C instead of the carry-in
+        cd = mode.startswith("arithcd")
+        ck = int(mode[7:] if cd else mode[6:]) if mode.startswith("arithc") else -1
         for i, m in enumerate(ms):
             arith = mode == "arith" or ck >= 0
             cin = ((f", .cin(c[{i}])" if i else "") + f", .cout(c[{i + 1}])") if arith else ""
             sumc = '"cin"' if arith and i != ck else '"datac"'
+            dc = ", .datac(C)" if cd and i == ck else ""
             L.append(f"  {p}_lcell_comb #(.lut_mask(16'h{m:04X}), .sum_lutc_input({sumc}), .dont_touch(\"on\"))\n"
-                     f"    e{i} (.dataa(A), .datab(B), .datad(D){cin}, .combout(y[{i}]));")
+                     f"    e{i} (.dataa(A), .datab(B){dc}, .datad(D){cin}, .combout(y[{i}]));")
         L.append("  assign Q = ^y;")
         L.append("endmodule")
         return "\n".join(L) + "\n"
