@@ -1,3 +1,9 @@
 2026-12-28 09:11:21 worktree at ba7e71c Hold 49 entered / flagged switches after r3-278 / r3-279; re-record four rerouted examples
 2026-12-28 09:13:19 sdecode rc=0 581242 strict switches (580738 LAB pips, 504 more from pin p
 2026-12-28 09:13:50 strict_switches_goald 581242 switches, sha256 c48e7ac7f9fe31da; tablefp 22cc85a1861a267f; strict chipdb (local) 266bbf9d64d555f1; long_hops_index ae2143e5a410e50a; entry56 3df5c4ed5f836911
+2026-12-28 09:13:51 pushed: r3-280: started at ba7e71c (strict 581242, chipdb 266bbf9d64d555f1)
+2026-12-28 09:13:51 12 chunks: chunk01 chunk02 chunk03 chunk04 chunk05 chunk06 chunk07 chunk08 chunk09 chunk10 chunk11 chunk12
+2026-12-28 09:13:51 chunk01 start pid/PGID 1707865, MemAvailable 57 GB
+2026-12-28 09:14:52 chunk02 start pid/PGID 1708118, MemAvailable 46 GB
+2026-12-28 09:15:52 chunk03 start pid/PGID 1708453, MemAvailable 33 GB
+2026-12-28 09:49:33 chunk02 rc=0 34 min
