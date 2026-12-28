@@ -11,3 +11,9 @@
 2026-12-28 02:55:23 chunk02 rc=0 30 min
 2026-12-28 02:55:25 chunk03 start pid/PGID 864591, MemAvailable 45 GB
 2026-12-28 02:57:25 chunk01 rc=3 34 min
+2026-12-28 02:57:27 chunk04 start pid/PGID 865097, MemAvailable 45 GB
+2026-12-28 03:00:24 stopped by the worker: chunk01 rc=3 was a false long-hop STOP (13 builds with no long hops are absent from long_hops_index.pkl by design); chunk03/04 (5 min in) stopped; restarting with a supplemented index (runall2.sh)
+2026-12-28 03:00:49 chunk01 start pid/PGID 866000, MemAvailable 59 GB
+2026-12-28 03:01:11 findings_chunk02 pushed
+2026-12-28 03:02:49 chunk03 start pid/PGID 866568, MemAvailable 45 GB
+2026-12-28 03:34:19 chunk01 rc=0 33 min

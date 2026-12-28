@@ -1,11 +1,12 @@
 # r3-276: #56 entry step 2, corpus check of the 5,658 candidate driver muxes on benny's full index (10190758451 bytes, 161,911 builds), master 9b95c51; entry56_candidates.json sha256 
-## setup (rerun v2): tables fp 6cf9ac855117afc4, strict_switches_goald db02100757a9f60c, long_hops_index 5c31a85a9882dd3b, C10LP_CC_TRACE=1, C10LP_FUZZ set. The first run (chunks 01-05, stale switch cache, no long-hop records) was discarded; its catch rate was the same (other-LAB control masking, see trace20).
+## setup (rerun v2): tables fp 6cf9ac855117afc4, strict_switches_goald db02100757a9f60c, long_hops_index 9610f27f43d1935a, C10LP_CC_TRACE=1, C10LP_FUZZ set. The first run (chunks 01-05, stale switch cache, no long-hop records) was discarded; its catch rate was the same (other-LAB control masking, see trace20).
 ## C10LP_CC_CTL=all (remove only cells set in EVERY control build), master 9b95c51; the union-mode chunks in results/r3-276/ are the comparison
+## runall2 (03:01): long_hops_index.pkl supplemented with empty entries for the 13 corpus builds that have no R24/C16 hops (longindex.py skips them, corpuscheck 9b95c51 counted them as missing records: chunk01 rc=3 STOP); orig 5c31a85a9882dd3b, now 9610f27f43d1935a. chunk02 ran before the fix and touched none of the 13.
 ## chunk02: rc=0, 30 min, findings 36
 certified codes: {'ok': 6301, '(also: unowned cells seen next to the hop)': 1825, 'not checkable: fewer than 4 builds with the hop': 1039, 'missing': 36}
 seeded drops: {('in block', 'caught'): 4316}
   450 / 472 muxes, 1620 s
-## chunk01: rc=3, 34 min, findings 
+## chunk01: rc=0, 33 min, findings 25
 certified codes: {'ok': 6731, '(also: unowned cells seen next to the hop)': 1740, 'not checkable: fewer than 4 builds with the hop': 687, 'missing': 25}
 seeded drops: {('in block', 'caught'): 4462}
-STOP: 1 builds had no long-hop record (no long_hops_index.pkl entry and no route file under the corpus / C10LP_FUZZ); their R24 / C16 cells were not subtracted
+  450 / 472 muxes, 1816 s
