@@ -35,6 +35,34 @@ RES = os.environ.get("SV_RES", os.path.join(OUT, "strictval.json"))
 
 
 
+def refusal_cause(txt: str, top: str) -> str:
+    """Why one region's attempt didn't certify (Kepler's nit on #95, 2026-12-28: recountable from the record, not from
+    router logs): the flow's output plus nextpnr's own log for the design, classified by the tools' own messages."""
+    log = txt
+    lp = os.path.join(OUT, f"npnr_{top}.log")
+    if os.path.exists(lp):
+        try:
+            log += "\n" + open(lp, errors="replace").read()
+        except OSError:
+            pass
+    if "certified by construction" in txt and "STRICT: REFUSED" not in txt:
+        return "certified"
+    if "STRICT: REFUSED" in txt:
+        return "refused by the independent check"
+    if "FAILED: timeout" in txt:
+        return "timeout"
+    if "Unable to find legal placement" in log:
+        return "placement"
+    if "gave up after" in log:
+        return "routing: congestion"
+    if "Failed to find a route for arc" in log:
+        return "routing: no path"
+    if "Routing design failed" in log:
+        return "routing: other"
+    m = re.search(r"^(?:ERROR|STOP|FAILED)[: ].*$", log, re.M)
+    return "other: " + (m[0][:120] if m else "no error line")
+
+
 def used_switches(top: str) -> dict | None:
     """The switches the certified file uses, from its decode (out/decoded_TOP.pkl, flow/design.py), each with what
     certified it (certify.Strict.status) and its goal-C class key or goal-D solved key where it has one (issue #5: which
@@ -186,6 +214,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
             p.communicate()
             txt = "FAILED: timeout"
         rec["tried"].append(r + (" noena" if ne else ""))
+        rec.setdefault("causes", []).append(refusal_cause(txt, top))
         if "certified by construction" in txt and "STRICT: REFUSED" in txt:
             # certified, then refused by the flow's own independent check (decode / decompile / proof): no file was
             # produced, so not a certified design (2026-12-13, rd84073: two cells not as written, not equivalent)
