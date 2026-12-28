@@ -105,3 +105,5 @@
 2026-12-28 13:42:13 pushed: r3-281: chunk08 rc=0
 2026-12-28 13:42:13 r281_chunk09 rc=0 19 min
 2026-12-28 13:43:44 driver bash 1748085 stopped by the worker (coordinator 13:4x: switch to sub-indexes, #103); chunk10 and chunk09's fdetail left running, pushed by hand
+2026-12-28 13:44:37 pushed: r3-281: chunk09 rc=0
+2026-12-28 13:45:06 r281_chunk10 rc=0 14 min (driver stopped; fdetail + push by the worker)
