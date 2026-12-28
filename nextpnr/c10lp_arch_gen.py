@@ -92,6 +92,23 @@ def lab_at(x: int, y: int) -> bool:
 
 
 STRICT = os.environ.get("C10LP_STRICT") == "1"
+# F1 (#98), in development: carry chains (C10LP_CARRY=1): per LE a carry-in / carry-out on its LUT4 bel, and the
+# dedicated links between LEs observed in Quartus-accepted pinned chain builds (out/carry_links.json, the evidence
+# list); inside a LAB only for now (strict mode's chains stay within LE0-LE12)
+CARRY = os.environ.get("C10LP_CARRY") == "1"
+
+
+def carry_links() -> list:
+    """(from LE, to LE) inside a LAB, from the evidence list: an LE pair is a link only if builds show it."""
+    ev = json.load(open(os.path.join(OUT, "carry_links.json")))["links"]
+    out = []
+    for k, builds in ev.items():
+        pair, kind = k.split("|")
+        if kind != "in LAB" or not builds:
+            continue
+        a, b = (int(x[1:]) // 2 for x in pair.split("->"))
+        out.append((a, b))
+    return sorted(out)
 # C10LP_PREFER=FILE (a JSON list of "u->v"): validation databases price these switches at a quarter (issue #5)
 PREFER = set(json.load(open(os.environ["C10LP_PREFER"]))) if os.environ.get("C10LP_PREFER") else set()          # goal C: only proven-rule or measured routing pips
 
@@ -129,6 +146,9 @@ def tile_pips(m, dw, seen_nb, x, y, st=None):
     # LE-internal: LUT -> register, LUT / register -> buffers and local line, own register feedback on input 0
     for n in range(N_LE):
         pips += [(f"LE{n}_F", f"LE{n}_D"), (f"LE{n}_Q", f"LE{n}_IN0")]
+    if CARRY:
+        pips += [(f"LE{a}_COUT", f"LE{b}_CIN") for a, b in carry_links()]
+    for n in range(N_LE):
         # LUT permutation: any physical input can carry any logical LUT input (the assembler permutes the mask)
         pips += [(f"LE{n}_IN{i}", f"LE{n}_L{j}") for i in range(4) for j in range(4)]
         for o in ("F", "Q"):
@@ -303,7 +323,7 @@ def main() -> int:
             for i in range(4):
                 tt.create_wire(f"LE{n}_IN{i}", "LUT_INPUT")
                 tt.create_wire(f"LE{n}_L{i}", "LUT_PIN")
-            for o, t in (("F", "LUT_OUT"), ("Q", "FF_OUT"), ("D", "FF_DATA")):
+            for o, t in (("F", "LUT_OUT"), ("Q", "FF_OUT"), ("D", "FF_DATA")) + ((("CIN", "CARRY_IN"), ("COUT", "CARRY_OUT")) if CARRY else ()):
                 tt.create_wire(f"LE{n}_{o}", t)
             tt.create_wire(f"LL{n}", "LOCAL_LINE")
         for b in range(N_BUF):
@@ -333,6 +353,9 @@ def main() -> int:
             for i in range(4):
                 tt.add_bel_pin(lut, f"I[{i}]", f"LE{n}_L{i}", PinType.INPUT)
             tt.add_bel_pin(lut, "F", f"LE{n}_F", PinType.OUTPUT)
+            if CARRY:
+                tt.add_bel_pin(lut, "CIN", f"LE{n}_CIN", PinType.INPUT)
+                tt.add_bel_pin(lut, "COUT", f"LE{n}_COUT", PinType.OUTPUT)
             ff = tt.create_bel(f"LE{n}_FF", "DFF", z=2 * n + 1)
             tt.add_bel_pin(ff, "D", f"LE{n}_D", PinType.INPUT)
             tt.add_bel_pin(ff, "CLK", "CLK", PinType.INPUT)

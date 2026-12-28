@@ -54,6 +54,8 @@ def settings(env=None) -> dict:
         # #56 entry (goal D only): off by default; listed only when on, so no existing fingerprint changes (as #78 was)
         if env.get("C10LP_ENTRY56") == "1":
             s["C10LP_ENTRY56"] = "1"
+    if env.get("C10LP_CARRY") == "1":
+        s["C10LP_CARRY"] = "1"                                   # F1 (#98): listed only when on (default fingerprints unchanged)
     return s
 
 
@@ -84,6 +86,8 @@ def fingerprint(env=None) -> str:
             names += ["entry56_codes.json", "entry56_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
+    if settings(env).get("C10LP_CARRY") == "1":
+        names.append("carry_links.json")                         # F1 (#98): the carry links' evidence list
     missing = [f for f in names if not os.path.exists(os.path.join(OUT, f))]
     if missing and os.environ.get("C10LP_ALLOW_MISSING_TABLES") != "1":
         # Kepler on #95 (2026-12-28): benny lacked three tables and the fingerprint hashed them as '-', silently, so a
