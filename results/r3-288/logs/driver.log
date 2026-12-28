@@ -5,3 +5,6 @@
 2026-12-28 21:27:32 chunk03 start pid/PGID 3199562, stop 12312s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk03.json --keys 498 --builds 10 --workers 8 --pack 5 --seed 105003 --out out/r3288_chunk03.json, MemAvailable 47 GB
 2026-12-28 21:29:32 chunk04 start pid/PGID 3289037, stop 12312s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk04.json --keys 498 --builds 10 --workers 8 --pack 5 --seed 105004 --out out/r3288_chunk04.json, MemAvailable 34 GB
 2026-12-28 22:21:33 chunk01 rc=0 full 58 min, 1184 builds
+2026-12-28 22:21:37 pushed: r3-288: chunk01 rc=0 (full, 58 min, 1184 builds)
+2026-12-28 22:21:37 chunk05 start pid/PGID 903476, stop 12288s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk05.json --keys 497 --builds 10 --workers 8 --pack 5 --seed 105005 --out out/r3288_chunk05.json, MemAvailable 31 GB
+2026-12-28 22:24:37 chunk02 rc=0 full 59 min, 1177 builds
