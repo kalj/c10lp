@@ -75,7 +75,10 @@ def main() -> int:
     path, top, out = [a for i, a in enumerate(args) if not a.startswith("--")
                       and (i == 0 or args[i - 1] not in ("--out-le", "--out-region", "--pin-region"))][:3]
     luts, regs, ports, dirs = ynet.read(path, top)
-    design, clocks = ynet.pack(luts, regs)
+    carry = os.environ.get("C10LP_CARRY") == "1"
+    if carry:
+        ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
+    design, clocks = ynet.pack(luts, regs, carry=carry)
     out_net = ports[[p for p, d in dirs.items() if d == "output"][0]][0]
     if len(clocks) > 1:
         # one global clock is all the flow supports: refuse rather than put every register on one of them (issue #14)
@@ -98,6 +101,14 @@ def main() -> int:
         for p, i in assign.items():
             conn[f"I[{i}]"] = [bit(d["inputs"][p])]
         conn["F"] = [bit(d["net"])]
+        ar = d.get("arith")
+        if ar:
+            # F1 (#98): the dedicated carry: CIN from the previous LE's COUT (none at a chain start), COUT to the next;
+            # the uarch keeps a chain together in consecutive LEs of one LAB (c10lp.cc)
+            if ar["cin"]:
+                conn["CIN"] = [bit(ar["cin"])]
+            if ar["cout"]:
+                conn["COUT"] = [bit(ar["cout"])]
         attrs = {}
         if (not io or out_le) and (d["net"] == out_net or (d["registered"] and d["q"] == out_net)):
             attrs["BEL"] = f"X{out_x}Y{out_y}/LE{out_n // 2}_LUT"
@@ -107,7 +118,8 @@ def main() -> int:
             attrs["BEL"] = f"X{px}Y{py}/LE{pn // 2}_LUT"
             pinned.add(inst)
         cells[inst] = dict(type="LUT4", parameters={"INIT": format(d["mask"], "016b")}, attributes=attrs,
-                           port_directions={**{k: "input" for k in conn if k != "F"}, "F": "output"},
+                           port_directions={**{k: "input" for k in conn if k not in ("F", "COUT")}, "F": "output",
+                                            **({"COUT": "output"} if "COUT" in conn else {})},
                            connections=conn)
         phys_of[inst] = assign
         if d["registered"]:

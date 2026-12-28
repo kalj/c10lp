@@ -48,6 +48,55 @@ struct C10lpImpl : HimbaechelAPI
     {
         // The clock comes from a GCLK_DRV cell; I/O cells (c10lp_netlist.py --io) are pinned to their pads.  A
         // register's D is its own LUT's output (the only D path).
+        // F1 (#98): a carry chain (LUT4 cells linked COUT -> CIN, a start without CIN) is one cluster, rooted at its
+        // start: the k-th LUT at z + 2k of the same LAB, each LUT's register (its F's only user, on D) at z + 2k + 1.
+        // Built before the LUT-register pairs, which skip cells already in a cluster. A chain that doesn't fit the
+        // allowed LEs of one LAB (strict mode leaves LE13 / LE15 out) finds no placement: the design is refused.
+        int chains = 0;
+        for (auto &cell : ctx->cells) {
+            CellInfo *ci = cell.second.get();
+            if (ci->type != id_LUT4 || !ci->ports.count(id_COUT) || ci->getPort(id_CIN))
+                continue;
+            if (!ci->getPort(id_COUT))
+                continue; // an arithmetic LE without a carry-out to follow: not a chain of two or more
+            ci->cluster = ci->name;
+            ci->constr_abs_z = false;
+            CellInfo *cur = ci;
+            for (int k = 0;; k++) {
+                if (k > 0) {
+                    cur->cluster = ci->name;
+                    cur->constr_x = cur->constr_y = 0;
+                    cur->constr_z = 2 * k;
+                    cur->constr_abs_z = false;
+                    ci->constr_children.push_back(cur);
+                }
+                NetInfo *f = cur->getPort(id_F);
+                if (f && f->users.entries() == 1) {
+                    CellInfo *ff = (*f->users.begin()).cell;
+                    if (ff->type == id_DFF && (*f->users.begin()).port == id_D && ff->cluster == ClusterId()) {
+                        ff->cluster = ci->name;
+                        ff->constr_x = ff->constr_y = 0;
+                        ff->constr_z = 2 * k + 1;
+                        ff->constr_abs_z = false;
+                        ci->constr_children.push_back(ff);
+                    }
+                }
+                NetInfo *co = cur->getPort(id_COUT);
+                CellInfo *nx = nullptr;
+                if (co)
+                    for (auto &u : co->users)
+                        if (u.cell->type == id_LUT4 && u.port == id_CIN)
+                            nx = u.cell;
+                if (!nx)
+                    break;
+                if (nx->cluster != ClusterId())
+                    log_error("carry chain: %s is in two chains\n", nx->name.c_str(ctx));
+                cur = nx;
+            }
+            chains++;
+        }
+        if (chains)
+            log_info("Constrained %d carry chains.\n", chains);
         int lutffs = h.constrain_cell_pairs(pool<CellTypePort>{{id_LUT4, id_F}}, pool<CellTypePort>{{id_DFF, id_D}}, 1);
         log_info("Constrained %d LUT-register pairs.\n", lutffs);
     }

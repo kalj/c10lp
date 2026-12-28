@@ -157,6 +157,8 @@ def pack(luts: dict, regs: dict, carry: bool = False):
         reg = next((rn for rn, r in regs.items() if r["d"] == l["out"] and loads[l["out"]] == 1), None)
         design[inst] = dict(mask=l["mask"], inputs=dict(l["inputs"]), net=l["out"], registered=reg is not None,
                             q=regs[reg]["q"] if reg else None, src=name)
+        if l.get("arith"):                                # F1: the LE's carry-in / carry-out nets (chains())
+            design[inst]["arith"] = dict(l["arith"])
         for ctl in ("ena", "clrn", "sclr"):               # LAB_CONTROL_MUX slot 2 / 0 / 2 (ctlmux.json)
             if reg and ctl in regs[reg]:
                 design[inst][ctl] = regs[reg][ctl]
