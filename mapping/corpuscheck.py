@@ -119,12 +119,19 @@ def long_hops(b: int) -> tuple:
         import pickle
         pi = os.path.join(OUT, "long_hops_index.pkl")
         d = pickle.load(open(pi, "rb")) if os.path.exists(pi) else None
-        _LONG["_index"] = d if d and d.get("fmt") == 2 else None     # v2: keyed by route-file basename, int32 node ids
+        if d and d.get("fmt") != 3:
+            # fmt 2 left out records without long hops, so 'absent' was ambiguous (r3-276 ctlall chunk01: one such build
+            # stopped the check); fmt 3 lists every indexed record
+            raise SystemExit(f"{pi}: format {d.get('fmt')}, rebuild it with mapping/longindex.py (format 3)")
+        if d:
+            d["_names"] = set(d["names"])
+        _LONG["_index"] = d                                  # v3: keyed by route-file basename, int32 node ids
     if _LONG["_index"] is not None:
         nm = _EXPL["ix"]["names"][b]
         arr = _LONG["_index"]["hops"].get(nm if nm.endswith(".route.json") else nm + ".route.json")
         if arr is None:
-            _LONG_MISS.add(b)
+            if (nm if nm.endswith(".route.json") else nm + ".route.json") not in _LONG["_index"]["_names"]:
+                _LONG_MISS.add(b)                        # not indexed (or unreadable): unknown, not 'none'
             return ()
         nodes = _LONG["_index"]["nodes"]
         return tuple((nodes[i], nodes[j]) for i, j in arr.tolist())

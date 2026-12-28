@@ -35,7 +35,7 @@ def _one(path: str):
             out += [(a, b) for a, b in zip(ns, ns[1:]) if a.startswith(("R24", "C16")) or b.startswith(("R24", "C16"))]
         return os.path.basename(path), out
     except (OSError, ValueError):
-        return os.path.basename(path), []
+        return os.path.basename(path), None             # unreadable: recorded as such, not as 'no long hops' (fmt 3)
 
 
 def main() -> int:
@@ -46,6 +46,8 @@ def main() -> int:
     dirs += [d for d in os.environ.get("C10LP_FUZZ_EXTRA", "").split(":") if d]
     files = sorted(os.path.join(d, f) for d in dirs if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".route.json"))
     nid, nodes, hops, n = {}, [], {}, 0
+    names, bad = [], []                                  # fmt 3: every indexed record (with or without long hops), and
+                                                         # the unreadable ones: corpuscheck tells 'none' from 'not indexed'
 
     def node_id(name: str) -> int:
         i = nid.get(name)
@@ -55,6 +57,10 @@ def main() -> int:
         return i
     with ProcessPoolExecutor(jobs) as ex:
         for name, hs in ex.map(_one, files, chunksize=64):
+            if hs is None:
+                bad.append(name)
+                continue
+            names.append(name)
             if not hs:
                 continue
             arr = np.empty((len(hs), 2), dtype=np.int32)
@@ -63,8 +69,10 @@ def main() -> int:
                 arr[i, 1] = node_id(v)
             hops[name] = arr
             n += len(hs)
-    pickle.dump({"fmt": 2, "nodes": nodes, "hops": hops}, open(DST, "wb"), protocol=pickle.HIGHEST_PROTOCOL)
-    print(f"{len(files)} route records, {len(hops)} with long hops ({n} hops, {len(nodes)} distinct nodes) -> {DST}")
+    pickle.dump({"fmt": 3, "nodes": nodes, "hops": hops, "names": names, "unreadable": bad}, open(DST, "wb"),
+                protocol=pickle.HIGHEST_PROTOCOL)
+    print(f"{len(files)} route records, {len(hops)} with long hops ({n} hops, {len(nodes)} distinct nodes), "
+          f"{len(bad)} unreadable -> {DST}")
     return 0
 
 
