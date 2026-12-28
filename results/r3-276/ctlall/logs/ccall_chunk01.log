@@ -18,3 +18,6 @@
   400 / 472 muxes, 1643 s
   425 / 472 muxes, 1733 s
   450 / 472 muxes, 1818 s
+certified codes: {'ok': 6731, '(also: unowned cells seen next to the hop)': 1740, 'not checkable: fewer than 4 builds with the hop': 687, 'missing': 25}
+seeded drops: {('in block', 'caught'): 4462}
+STOP: 1 builds had no long-hop record (no long_hops_index.pkl entry and no route file under the corpus / C10LP_FUZZ); their R24 / C16 cells were not subtracted
