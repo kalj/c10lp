@@ -16,3 +16,8 @@
 2026-12-28 01:08:14 chunk01 start pid/PGID 820962, MemAvailable 57 GB
 2026-12-28 01:10:14 chunk02 start pid/PGID 821370, MemAvailable 42 GB
 2026-12-28 01:12:14 chunk01 rc=1 4 min
+2026-12-28 01:12:16 chunk03 start pid/PGID 821958, MemAvailable 42 GB
+2026-12-28 01:12:29 v2 stopped by the worker: chunk01 MemoryError under ulimit -v 20 GB (trace mode + long-hops index need more); chunk02/03 stopped
+2026-12-28 01:12:42 chunk01 start pid/PGID 822159, MemAvailable 57 GB
+2026-12-28 01:14:42 chunk02 start pid/PGID 822557, MemAvailable 42 GB
+2026-12-28 01:46:12 chunk02 rc=0 31 min
