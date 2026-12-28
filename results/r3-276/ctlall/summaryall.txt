@@ -30,3 +30,7 @@ seeded drops: {('in block', 'caught'): 3581}
 certified codes: {'ok': 4321, '(also: unowned cells seen next to the hop)': 1146, 'not checkable: fewer than 4 builds with the hop': 212, 'missing': 10}
 seeded drops: {('in block', 'caught'): 2884}
   450 / 472 muxes, 1202 s
+## chunk08: rc=0, 20 min, findings 12
+certified codes: {'ok': 3966, '(also: unowned cells seen next to the hop)': 1044, 'not checkable: fewer than 4 builds with the hop': 595, 'missing': 12}
+seeded drops: {('in block', 'caught'): 2643}
+  450 / 472 muxes, 1068 s
