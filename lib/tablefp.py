@@ -84,6 +84,12 @@ def fingerprint(env=None) -> str:
             names += ["entry56_codes.json", "entry56_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
+    missing = [f for f in names if not os.path.exists(os.path.join(OUT, f))]
+    if missing and os.environ.get("C10LP_ALLOW_MISSING_TABLES") != "1":
+        # Kepler on #95 (2026-12-28): benny lacked three tables and the fingerprint hashed them as '-', silently, so a
+        # batch's record named other tables than zen's at the same commit; fail closed
+        raise SystemExit(f"STOP: tables missing from out/: {', '.join(missing)} (restore them; "
+                         f"C10LP_ALLOW_MISSING_TABLES=1 to fingerprint without them)")
     for f in names:
         p = os.path.join(OUT, f)
         h.update(f.encode() + (open(p, "rb").read() if os.path.exists(p) else b"-"))
