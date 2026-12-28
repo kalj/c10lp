@@ -18,3 +18,5 @@
 2026-12-28 22:46:15 pushed: r3-288: chunk04 rc=0 (full, 76 min, 1183 builds)
 2026-12-28 22:46:19 chunk06r start pid/PGID 2926090 (rerun of chunk06), stop 12288s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk06.json --keys 497 --builds 10 --workers 8 --pack 5 --seed 105006 --out out/r3288_chunk06.json
 2026-12-28 22:50:55 chunk03 rc=0 full 83 min, 1120 builds
+2026-12-28 22:50:57 pushed: r3-288: chunk03 rc=0 (full, 83 min, 1120 builds)
+2026-12-28 23:25:38 chunk05 rc=0 full 64 min, 1187 builds

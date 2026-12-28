@@ -1,0 +1,4 @@
+planner: 8080 PIPs Quartus is recorded refusing left out (#94)
+497 sampled of 497 one-machine keys: {'not measured': 147, 'code cell not set': 10, 'far side not measured': 45, 'confirmed': 295}
+far cells (#60): {'far cells not with the hop (refuted)': 304, 'far side not measured (fewer than 2 controls)': 46}
+measured 305: wrong or doubtful 10 -> error rate 3.28%, 95% upper bound 5.95% (counting every 'possible extra cell' as an error until followed up)
