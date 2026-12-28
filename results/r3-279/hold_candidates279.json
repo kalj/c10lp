@@ -1,0 +1,194 @@
+{
+ "C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16": {
+  "verdict": "code lacks a far cell",
+  "far verdict": "far cell set in every honoured build, in no control: the code lacks it",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X15_Y26_N0_I15->R4_X15_Y26_N0_I6": {
+  "verdict": "far side undecided",
+  "far verdict": "far cell in every honoured build and in some, not all, controls: undecided",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X16_Y4_N0_I15->R4_X16_Y4_N0_I5": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 6,
+  "honoured": 6
+ },
+ "LE_BUFFER_X16_Y5_N0_I7->R4_X16_Y5_N0_I3": {
+  "verdict": "far side undecided",
+  "far verdict": "far cell in every honoured build and in some, not all, controls: undecided",
+  "builds": 8,
+  "honoured": 5
+ },
+ "LE_BUFFER_X17_Y5_N0_I16->LOCAL_INTERCONNECT_X16_Y5_N0_I8": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 6
+ },
+ "LE_BUFFER_X19_Y25_N0_I11->R4_X19_Y25_N0_I1": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X22_Y5_N0_I9->R4_X22_Y5_N0_I3": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 6
+ },
+ "LE_BUFFER_X24_Y4_N0_I15->R4_X24_Y4_N0_I5": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 6,
+  "honoured": 6
+ },
+ "LE_BUFFER_X24_Y5_N0_I28->R4_X20_Y5_N0_I32": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 6
+ },
+ "LE_BUFFER_X28_Y17_N0_I11->R4_X24_Y17_N0_I25": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X29_Y22_N0_I20->R4_X25_Y22_N0_I33": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X32_Y7_N0_I20->R4_X28_Y7_N0_I33": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X38_Y22_N0_I3->R4_X38_Y22_N0_I0": {
+  "verdict": "too few honoured builds",
+  "far verdict": null,
+  "builds": 8,
+  "honoured": 3
+ },
+ "LE_BUFFER_X40_Y21_N0_I11->R4_X36_Y21_N0_I25": {
+  "verdict": "possible extra cell",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X40_Y5_N0_I24->R4_X36_Y5_N0_I33": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 6
+ },
+ "LE_BUFFER_X4_Y26_N0_I22->R4_X4_Y26_N0_I9": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 6
+ },
+ "LE_BUFFER_X4_Y5_N0_I7->R4_X4_Y5_N0_I3": {
+  "verdict": "far side undecided",
+  "far verdict": "far cell in every honoured build and in some, not all, controls: undecided",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X4_Y6_N0_I22->R4_X4_Y6_N0_I9": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X4_Y6_N0_I24->R4_X4_Y6_N0_I14": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 4
+ },
+ "LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11": {
+  "verdict": "code lacks a far cell",
+  "far verdict": "far cell set in every honoured build, in no control: the code lacks it",
+  "builds": 8,
+  "honoured": 6
+ },
+ "LE_BUFFER_X5_Y4_N0_I11->R4_X5_Y4_N0_I8": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 6
+ },
+ "LE_BUFFER_X6_Y25_N0_I5->R4_X6_Y25_N0_I2": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 6
+ },
+ "LE_BUFFER_X8_Y13_N0_I9->R4_X8_Y13_N0_I5": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 6
+ },
+ "LE_BUFFER_X9_Y25_N0_I15->R4_X9_Y25_N0_I5": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 7,
+  "honoured": 5
+ },
+ "R4_X13_Y18_N0_I22->LOCAL_INTERCONNECT_X16_Y18_N0_I32": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 5
+ },
+ "R4_X13_Y19_N0_I8->C4_X14_Y20_N0_I6": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "R4_X1_Y9_N0_I8->C4_X3_Y10_N0_I6": {
+  "verdict": "not measured",
+  "far verdict": null,
+  "builds": 0,
+  "honoured": 0
+ },
+ "R4_X27_Y20_N0_I33->LOCAL_INTERCONNECT_X30_Y20_N0_I36": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 5
+ },
+ "R4_X30_Y7_N0_I9->C4_X31_Y8_N0_I7": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "R4_X31_Y21_N0_I10->C4_X30_Y17_N0_I19": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "R4_X33_Y14_N0_I31->LOCAL_INTERCONNECT_X36_Y14_N0_I28": {
+  "verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "builds": 8,
+  "honoured": 6
+ },
+ "R4_X3_Y12_N0_I13->LOCAL_INTERCONNECT_X5_Y12_N0_I37": {
+  "verdict": "not measured",
+  "far verdict": null,
+  "builds": 0,
+  "honoured": 0
+ }
+}
