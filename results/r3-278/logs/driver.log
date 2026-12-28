@@ -24,3 +24,9 @@
 2026-12-28 06:49:52 strict_switches_goald: 581289 switches, sha256 10947fe9a8b0fca5; tablefp c4d9a437a85ae186; long_hops_index ae2143e5a410e50a
 2026-12-28 06:49:52 strict chipdb (local build) 1e6d88bfe1022d47
 2026-12-28 06:49:52 chunk04 rc=0 0 min
+2026-12-28 06:51:16 run4: 20 chunks to run: chunk05 chunk06 chunk07 chunk08 chunk09 chunk10 chunk11 chunk12 chunk13 chunk14 chunk15 chunk16 chunk17 chunk18 chunk19 chunk20 chunk21 chunk22 chunk23 chunk24
+2026-12-28 06:51:16 chunk05 start (C10LP_CC_CTL=three) pid/PGID 960301, MemAvailable 60 GB
+2026-12-28 06:52:16 chunk06 start (C10LP_CC_CTL=three) pid/PGID 960553, MemAvailable 48 GB
+2026-12-28 06:53:16 chunk07 start (C10LP_CC_CTL=three) pid/PGID 960806, MemAvailable 35 GB
+2026-12-28 06:58:37 chunk08 start (C10LP_CC_CTL=three) pid/PGID 962018, MemAvailable 24 GB
+2026-12-28 06:58:57 chunk05 rc=0 7 min
