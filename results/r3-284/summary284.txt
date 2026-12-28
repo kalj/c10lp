@@ -1,0 +1,41 @@
+r3-284 summary (worker, benny, 2026-12-28): tiersample at d859980 with C10LP_ENTRY56=1
+table: strict_switches_goald.json built with C10LP_GOALD=1 C10LP_ENTRY56=1: 589,540 switches (sha256 fd03115c070cabb3); default goal D at the same commit is 576,826 (+12,714)
+entry56 inputs: out/entry56_codes.json / _keys.json gunzipped from results/r3-282 (sha256 2bfa640bfc4a4b19 / 297eb598ed351cb5)
+input results/r3-284/p56_interior_all.json: 2,620 switches in 6 chunks (437-438) + the #60 control in each; --farspan 4 --keys N --builds 6 --workers 8 --pack 5, seeds 104001-104006
+all 6 chunks rc=0 full output (35-36 min each)
+switches (control excluded): 2615 sampled + 5 far side not applicable = 2620
+verdicts: {'confirmed': 2164, 'far side not measured': 226, 'not measured': 203, 'code cell not set': 10, 'possible extra cell': 6, 'far side undecided': 2, 'code lacks a far cell': 2, 'too few honoured builds': 2}
+far cells: {'far cells not with the hop (refuted)': 2173, 'far side not measured (fewer than 2 controls)': 231, None: 205, 'far cell in every honoured build and in some, not all, controls: undecided': 2, 'far cell set in every honoured build, in no control: the code lacks it': 2, "far cell set with the hop and in every control (u's, not the hop's)": 2}
+control per chunk: [('chunk01', 'code cell not set'), ('chunk02', 'code cell not set'), ('chunk03', 'code cell not set'), ('chunk04', 'code cell not set'), ('chunk05', 'code cell not set'), ('chunk06', 'code cell not set')]
+wrong or doubtful, control excluded: 18 of 2182 measured (0.82%) (per-chunk logs incl. control: 24 of 2188)
+  chunk02 C4_X3_Y9_N0_I5->R4_X4_Y12_N0_I5: code cell not set, code [[-18, -55], [-18, -24], [-17, -56], [-17, -24]], honoured 6
+  chunk03 LE_BUFFER_X32_Y6_N0_I22->R4_X28_Y6_N0_I33: possible extra cell, code [[122, -49], [124, -49]], honoured 6
+  chunk03 LE_BUFFER_X32_Y21_N0_I20->R4_X28_Y21_N0_I31: possible extra cell, code [[122, -45], [124, -45]], honoured 6
+  chunk03 R4_X15_Y7_N0_I6->C4_X16_Y3_N0_I16: code cell not set, code [[19, 265], [22, 258]], honoured 5
+  chunk04 R4_X24_Y16_N0_I0->C4_X23_Y17_N0_I0: possible extra cell, code [[20, -68]], honoured 6
+  chunk04 R4_X21_Y28_N0_I25->C4_X23_Y24_N0_I18: possible extra cell, code [[21, 241]], honoured 6
+  chunk04 R4_X21_Y17_N0_I33->C4_X23_Y18_N0_I9: code cell not set, code [[21, -123], [22, -93]], honoured 5
+  chunk04 R4_X1_Y9_N0_I33->C4_X3_Y10_N0_I9: code cell not set, code [[21, -123], [22, -93]], honoured 6
+  chunk05 R4_X2_Y8_N0_I0->C4_X4_Y9_N0_I0: code lacks a far cell, code [[19, -68], [21, -67]], honoured 6
+  chunk05 R4_X26_Y8_N0_I33->C4_X28_Y9_N0_I9: code cell not set, code [[21, -123], [22, -93]], honoured 6
+  chunk05 R4_X24_Y23_N0_I12->C4_X23_Y24_N0_I9: code lacks a far cell, code [[22, -123]], honoured 5
+  chunk05 R4_X27_Y23_N0_I6->C4_X28_Y19_N0_I16: code cell not set, code [[19, 265], [22, 258]], honoured 5
+  chunk06 R4_X7_Y13_N0_I5->C4_X6_Y9_N0_I16: possible extra cell, code [[19, 259], [20, 259]], honoured 5
+  chunk06 R4_X30_Y8_N0_I6->C4_X31_Y4_N0_I16: code cell not set, code [[19, 265], [22, 258]], honoured 6
+  chunk06 R4_X36_Y14_N0_I6->C4_X37_Y10_N0_I16: code cell not set, code [[19, 265], [22, 258]], honoured 6
+  chunk06 R4_X40_Y21_N0_I6->R4_X37_Y21_N0_I22: possible extra cell, code [[118, -25], [120, -25]], honoured 6
+  chunk06 R4_X32_Y7_N0_I0->C4_X32_Y3_N0_I12: code cell not set, code [[22, 231], [22, 280]], honoured 6
+  chunk06 R4_X35_Y23_N0_I33->C4_X37_Y24_N0_I9: code cell not set, code [[21, -123], [22, -93]], honoured 6
+grouped by code (codes relative to v's anchor):
+  [[19, 265], [22, 258]]: 4: R4_X15_Y7_N0_I6->C4_X16_Y3_N0_I16, R4_X27_Y23_N0_I6->C4_X28_Y19_N0_I16, R4_X30_Y8_N0_I6->C4_X31_Y4_N0_I16, R4_X36_Y14_N0_I6->C4_X37_Y10_N0_I16
+  [[21, -123], [22, -93]]: 4: R4_X21_Y17_N0_I33->C4_X23_Y18_N0_I9, R4_X1_Y9_N0_I33->C4_X3_Y10_N0_I9, R4_X26_Y8_N0_I33->C4_X28_Y9_N0_I9, R4_X35_Y23_N0_I33->C4_X37_Y24_N0_I9
+  [[-18, -55], [-18, -24], [-17, -56], [-17, -24]]: 1: C4_X3_Y9_N0_I5->R4_X4_Y12_N0_I5
+  [[122, -49], [124, -49]]: 1: LE_BUFFER_X32_Y6_N0_I22->R4_X28_Y6_N0_I33
+  [[122, -45], [124, -45]]: 1: LE_BUFFER_X32_Y21_N0_I20->R4_X28_Y21_N0_I31
+  [[20, -68]]: 1: R4_X24_Y16_N0_I0->C4_X23_Y17_N0_I0
+  [[21, 241]]: 1: R4_X21_Y28_N0_I25->C4_X23_Y24_N0_I18
+  [[19, -68], [21, -67]]: 1: R4_X2_Y8_N0_I0->C4_X4_Y9_N0_I0
+  [[22, -123]]: 1: R4_X24_Y23_N0_I12->C4_X23_Y24_N0_I9
+  [[19, 259], [20, 259]]: 1: R4_X7_Y13_N0_I5->C4_X6_Y9_N0_I16
+  [[118, -25], [120, -25]]: 1: R4_X40_Y21_N0_I6->R4_X37_Y21_N0_I22
+  [[22, 231], [22, 280]]: 1: R4_X32_Y7_N0_I0->C4_X32_Y3_N0_I12
