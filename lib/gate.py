@@ -162,8 +162,11 @@ def check(template: bytes, cand: bytes, les, extra_cells=(), periph_bits=(), hea
         if lutpatch.header_sum(cand) != want:
             errs.append(f"header sum 0x{lutpatch.header_sum(cand):08X} is not the reference build's adjusted for the RCF-mode "
                         f"bit (0x{want:08X}) (#70)")
+        import hsum
+        errs += hsum.check(cand, g)                  # Kepler's nit on #101: the formula in this branch too (costs nothing)
     elif certified:
-        # #101: no reference build, but the file is certified (and independently decoded / proven by the caller): the
+        # #101: no reference build, but the file is certified (and independently decoded / proven by the caller; Kepler:
+        # a caller must derive `certified` in-process from certify's and the decoder's result, never from a flag): the
         # sum from its own bits stands in (Kepler: computed sum AND (certified OR reference agrees)); a developer-flow
         # file never gets here (certified=False) and keeps needing a reference build
         errs += header_by_formula(cand, g)
