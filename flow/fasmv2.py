@@ -11,6 +11,7 @@ Naming (Kepler on #73, 2026-12-26; the naming scheme is Karl's and Tycho's choic
   OSEL x y n direct_line      -> LAB_X<x>_Y<y>.LE<n>.OSEL.DIRECT_LINE
   OSEL2 x y n p               -> LAB_X<x>_Y<y>.LE<n>.OSEL.SECOND_PATH<p>
   FFPAIR / LEUSED / LEFEEDBACK x y n -> LAB_X<x>_Y<y>.LE<n>.FFPAIR / .USED / .FEEDBACK
+  CARRYIN x y n -> LAB_X<x>_Y<y>.LE<n>.CIN.CHAIN (F1, #98)
   CLKDIRECT x y               -> LAB_X<x>_Y<y>.CLKDIRECT
   CLKSPINE x y / CLKROW x y   -> CLOCK.SPINE_X<x>_Y<y> / CLOCK.ROW_X<x>_Y<y>
   CLOCKTREE_E2                -> CLOCK.TREE_E2
@@ -55,6 +56,8 @@ def feature_lines(f: tuple) -> list[str]:
         return [f"{lab()}.LE{a[2]}.OSEL.{a[3].upper()}"]
     if k == "OSEL2":
         return [f"{lab()}.LE{a[2]}.OSEL.SECOND_PATH{a[3]}"]
+    if k == "CARRYIN":                               # F1 (#98): names from the EP4CE22 proposal (#86)
+        return [f"{lab()}.LE{a[2]}.CIN.CHAIN"]
     if k in ("FFPAIR", "LEUSED", "LEFEEDBACK"):
         return [f"{lab()}.LE{a[2]}.{ {'FFPAIR': 'FFPAIR', 'LEUSED': 'USED', 'LEFEEDBACK': 'FEEDBACK'}[k] }"]
     if k == "CLKDIRECT":
@@ -152,6 +155,8 @@ def to_v1(v2: str) -> str:
                 out.append(f"OSEL {x} {y} {n} direct_line")
             elif f.startswith("OSEL.SECOND_PATH"):
                 out.append(f"OSEL2 {x} {y} {n} {f[len('OSEL.SECOND_PATH'):]}")
+            elif f == "CIN.CHAIN":
+                out.append(f"CARRYIN {x} {y} {n}")
             elif f in ("FFPAIR", "USED", "FEEDBACK"):
                 out.append(f"{ {'FFPAIR': 'FFPAIR', 'USED': 'LEUSED', 'FEEDBACK': 'LEFEEDBACK'}[f] } {x} {y} {n}")
             elif f.split(".", 1)[0] in PORTS and "." in f:

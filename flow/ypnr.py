@@ -209,7 +209,17 @@ def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str,
     clk = next(iter(clocks))
     for i, d in sorted(design.items()):
         conns = ", ".join(f".{p.lower()}({v(x)})" for p, x in sorted(d["inputs"].items()))
-        L.append(f"  cyclone10lp_lcell_comb #(.lut_mask(16'h{d['mask']:04X}), .sum_lutc_input(\"datac\"), .dont_touch(\"on\"))"
+        ar = d.get("arith")
+        if ar:
+            # F1 (#98): an arithmetic LE, as Quartus's own counters (templates/cnt4c): the sum's c from the carry-in,
+            # the chain's carry nets on cin / cout (datad unconnected: the sum is the mask's upper half)
+            # datad tied to 1 here: Quartus refuses a mask that depends on an unconnected input (error 14038), and its
+            # own counters tie it so; in our bitstream d is left unconnected, which reads 1
+            cc = (["\.datad(1'b1)"[1:]] if "DATAD" not in d["inputs"] else []) \
+                + ([f".cin({v(ar['cin'])})"] if ar.get("cin") else []) + ([f".cout({v(ar['cout'])})"] if ar.get("cout") else [])
+            conns = ", ".join(([conns] if conns else []) + cc)
+        sumc = "cin" if ar else "datac"
+        L.append(f"  cyclone10lp_lcell_comb #(.lut_mask(16'h{d['mask']:04X}), .sum_lutc_input(\"{sumc}\"), .dont_touch(\"on\"))"
                  f" {i} ({conns + ', ' if conns else ''}.combout({v(d['net'])}));")
         if d["registered"]:
             L.append(f"  dffeas {d['src_reg']} (.d({v(d['net'])}), .clk({v(clk)}), .q({v(d['q'])}), .ena({v(d.get('ena', "1'b1"))}), .clrn({v(d.get('clrn', "1'b1"))}),"

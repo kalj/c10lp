@@ -319,21 +319,51 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
                 continue
             phys[(inst, sig)] = PHYS.get(pport)
     # LUT cells
+    cin_read = {d["arith"]["cin"] for d in insts.values() if d.get("arith") and d["arith"].get("cin")}
     for inst, d in insts.items():
         if inst not in loc_of:
             continue
         x, y, n = loc_of[inst]
         check_lut_inputs(inst, d)
         perm = [None] * 4
+        ar = d.get("arith")
+        if ar:
+            # F1 (#98): an arithmetic LE stores its mask with the carry-in in the c position, physical input 0
+            # (docs/RESULTS.md "Arithmetic mode"); a / b come routed (its own register too, over its own local line),
+            # d is left unconnected and reads 1, so the sum is the upper half
+            perm[2] = 0
         for k, lp in enumerate(PORTS):
             sig = d["inputs"].get(lp)
+            if ar and k == 2:
+                if sig is not None:
+                    raise SystemExit(f"{inst}: an arithmetic LE with a c input ({sig})")
+                continue
             if sig is not None and phys.get((inst, sig)) is not None:
                 perm[k] = phys[(inst, sig)]
-            elif d.get("registered") and sig == d["q"]:
+                if ar and perm[k] == 0:
+                    raise SystemExit(f"{inst}: arithmetic LE input {lp} routed to physical input 0 (the carry)")
+            elif d.get("registered") and sig == d["q"] and not ar:
                 perm[k] = 0                        # the LE's own register output: hard-wired feedback to input 0
+            elif ar and sig is not None and not sig.startswith("1'b"):
+                raise SystemExit(f"{inst}: arithmetic LE input {lp} ({sig}) has no routed physical input")
         free = [p for p in range(4) if p not in perm]
+        if ar and perm[3] is None:
+            # F1: d (unconnected, reads 1) takes the lowest free physical input before an unconnected a / b, as Quartus
+            # places them (cnt12c: 12/12 LEs; with the other order the function is the same but the cells differ)
+            perm[3] = free.pop(0)
         perm = tuple(p if p is not None else free.pop(0) for p in perm)
-        a.lut(x, y, n, d["mask"], perm)
+        mask = d["mask"]
+        if ar:
+            # F1 (#98): the carry alternates polarity along a LAB's LEs (fitted on Quartus's cnt12c build, 12/12 LEs):
+            # an odd LE (N2, N6, ...) drives its carry-out inverted, so its carry half (d = 0) is stored inverted when
+            # a next LE reads it; an even LE reads the inverted carry, so its mask is stored with c inverted (a chain
+            # start's mask doesn't depend on c)
+            le = n // 2
+            if le % 2 and ar.get("cout") in cin_read:
+                mask ^= 0x00FF
+            elif not le % 2 and ar.get("cin"):
+                mask = sum((mask >> (i ^ 4) & 1) << i for i in range(16))
+        a.lut(x, y, n, mask, perm)
     # routing and LUT input muxes
     src_slot = {}
     for inst, d in insts.items():
@@ -406,6 +436,14 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
             continue
         x, y, n = loc_of[inst]
         per_lab[(x, y)] += 1
+        ar = d.get("arith")
+        if ar and ar.get("cin"):
+            # F1 (#98): the sum's c-input select (these two frame -1 cells, RESULTS.md): carry-in only when both are
+            # 0, so an LE that takes the carry sets neither (23/23 Quartus arithmetic LEs); a chain start keeps them
+            # (9/9: c reads datac, and its mask doesn't depend on c)
+            if a.recording:
+                a.features.append(("CARRYIN", x, y, n))
+            continue
         a.le_used(x, y, n)
         own = d.get("registered") and d["q"] in d["inputs"].values()
         # the LUT is named by its output net in the .rcf; a register's routed signal name is its q net or its name

@@ -11,6 +11,8 @@ One line per feature, named by Quartus's own wire names (so the existence data a
   OSEL2 <x> <y> <n> <buffer parity>    an LE's second-path output select
   CLKDIRECT <x> <y>                    a register clocked straight from its LAB's clock buffer
   FFPAIR / LEUSED / LEFEEDBACK <x> <y> <n>   a register's pair select; a placed LE's 'used' and own-feedback bits
+  CARRYIN <x> <y> <n>                  F1 (#98): an LE taking the carry (no bits: both select cells stay clear;
+                                       not certified yet: the check refuses it as an unknown feature)
   CLKSPINE <x> <y> / CLKROW <x> <y>   decoder spellings of a clock spine segment / row-clock select (the bits do not
                                        carry the clock index; replayed through the same clock_hop code)
   OUTPATH OUT_LE | OUTPATH D5 <line>   the output path bundle to D5 (ypnr / outpath.py; d5mux.json)
@@ -146,6 +148,8 @@ def replay(features: list, dw: bool = False) -> tuple[set, set]:
             a.le_used(int(args[0]), int(args[1]), int(args[2]))
         elif k == "LEFEEDBACK":
             a.le_feedback(int(args[0]), int(args[1]), int(args[2]))
+        elif k == "CARRYIN":
+            pass        # F1 (#98): an LE taking the carry: its c-input select (the 'used' / 'feedback' cells) left clear
         elif k == "CLKSPINE":
             a.clock_hop("GLOBAL_CLK_H_X0_Y14_N0_I0", f"GLOBAL_CLK_V_X{args[0]}_Y{args[1]}_N0_I0")
         elif k == "CLKROW":
@@ -460,7 +464,7 @@ def certify_fasm(text: str) -> dict:
         k = f[0]
         if k == "PIP":
             seen[("PIP", f[2])].append(f)
-        elif k in ("LUT", "OSEL", "FFPAIR", "LEUSED", "LEFEEDBACK"):
+        elif k in ("LUT", "OSEL", "FFPAIR", "LEUSED", "LEFEEDBACK", "CARRYIN"):
             seen[(k,) + f[1:4]].append(f)
         elif k == "LUTIN":
             seen[(k,) + f[2:6]].append(f)
