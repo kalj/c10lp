@@ -141,3 +141,5 @@
 2026-12-28 14:53:16 r281_chunk22 start pid/PGID 1836644, MemAvailable 31 GB
 2026-12-28 14:57:10 run2.pause touched by the worker (coordinator: switch to the memory-mapped index, #103)
 2026-12-28 14:57:56 r281_chunk20 rc=0 17 min
+2026-12-28 15:00:03 pushed: r3-281: chunk20 rc=0
+2026-12-28 15:01:43 r281_chunk21 rc=0 16 min
