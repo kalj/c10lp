@@ -260,6 +260,29 @@ def why_gone(c, u, v, uses, ix, f0, l0, sib):
     return "other"
 
 
+_UPM = {}
+
+
+def _upstream_cells(b, u, f0, l0) -> set:
+    """The switch model's cells, relative to (f0, l0), of every hop into u in build b (corpus index and long hops)."""
+    import lutpos
+    if "m" not in _UPM:
+        import switchmodel as S_
+        _UPM["m"] = S_.Model()
+    out = set()
+    for h in list(_EXPL["ix"]["hops"][b]) + list(long_hops(b)):
+        if h[1] != u:
+            continue
+        k = (h[0], h[1])
+        if k not in _UPM:
+            try:
+                _UPM[k] = [(f, i + lutpos.PLANE_START[p]) for f, i, p in (_UPM["m"].bits(h[0], h[1]) or [])]
+            except Exception:                            # a hop the model can't place: nothing subtracted (stricter)
+                _UPM[k] = []
+        out |= {(f - f0, r - l0) for f, r in _UPM[k]}
+    return out
+
+
 def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     """-> ("not checkable", reason) or ("ok", set()) or ("missing", cells)."""
     # the window covers the source's position too (fixed member LE_BUFFER_X30_Y11_I1 -> R4_X26_Y11_I20, #60: its
@@ -284,6 +307,10 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
                  or any(h[1] == u for h in long_hops(b))]
     if len(with_) < MINWITH:
         return "not checkable", "fewer than 4 builds with the hop"
+    mf = int(os.environ.get("C10LP_CC_MINFLAG", "0") or 0)
+    if mf and len(with_) < mf:
+        # experiment (#95, 2026-12-28): the intersection's false flags sat at 4-6 builds with the hop (chunk median 40)
+        return "not checkable", f"fewer than {mf} builds with the hop (C10LP_CC_MINFLAG)"
     # at most WCAP builds with the hop, random: each costs a walk over all of its hops in explained(); a common hop has
     # hundreds on the full index (r3-238 restart: chunk 1 past 28 min). 40 is plenty for an 'always set' intersection
     if len(with_) > WCAP:
@@ -321,8 +348,14 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     elif not ctl:
         return "not checkable", "no control (u routed elsewhere)"
     always = None
+    up = os.environ.get("C10LP_CC_UPSTREAM") == "1"
     for b in with_:
         w = window(ix["cells"][b], f0, l0, b) - explained(b, (u, v), f0, l0)
+        if up:
+            # experiment (#95): the model's cells of the hop driving u in this build (u's own mux), certified or not:
+            # with few builds all using one driver into u, its cells looked always set with the hop (7 of 14 validated
+            # false flags under the intersection)
+            w = w - _upstream_cells(b, u, f0, l0)
         always = w if always is None else always & w
     # a cell set in a build routing another input w counts against it only where w's own code doesn't explain it: a group
     # cell shared with w is set whenever w is used, and dropping it from u's code must still be seen (v1 subtracted every
