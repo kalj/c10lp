@@ -44954,6 +44954,26 @@
     399,
     1556
    ]
+  ],
+  "LE_BUFFER_X2_Y23_N0_I12->LOCAL_INTERCONNECT_X2_Y23_N0_I5": [
+   [
+    119,
+    1630
+   ],
+   [
+    119,
+    1634
+   ],
+   [
+    130,
+    1634
+   ]
+  ],
+  "LE_BUFFER_X2_Y25_N0_I24->LOCAL_INTERCONNECT_X2_Y25_N0_I36": [
+   [
+    130,
+    1774
+   ]
   ]
  },
  "held_class_keys": {
@@ -49829,6 +49849,8 @@
   "C4_X5_Y25_N0_I7->R4_X6_Y25_N0_I15": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
   "LE_BUFFER_X6_Y2_N0_I28->R4_X6_Y2_N0_I14": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
   "LE_BUFFER_X1_Y25_N0_I8->LOCAL_INTERCONNECT_X1_Y25_N0_I3": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (a cell always set with the hop, in no control); certified by the rule tier, not validated at this position. Release on a clean probe.",
-  "LE_BUFFER_X10_Y22_N0_I19->LOCAL_INTERCONNECT_X10_Y22_N0_I10": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (a cell always set with the hop, in no control); certified by the rule tier, not validated at this position. Release on a clean probe."
+  "LE_BUFFER_X10_Y22_N0_I19->LOCAL_INTERCONNECT_X10_Y22_N0_I10": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (a cell always set with the hop, in no control); certified by the rule tier, not validated at this position. Release on a clean probe.",
+  "LE_BUFFER_X2_Y23_N0_I12->LOCAL_INTERCONNECT_X2_Y23_N0_I5": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (rule), not validated at this position. Release on a clean probe.",
+  "LE_BUFFER_X2_Y25_N0_I24->LOCAL_INTERCONNECT_X2_Y25_N0_I36": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (rule), not validated at this position. Release on a clean probe."
  }
 }
