@@ -1,0 +1,91 @@
+r3-288: far-span probes of the pre-cut entry56 table (C10LP_GOALD=1 C10LP_ENTRY56=1, 591,666 switches), worktree 13de7c9,
+tiersample --farspan 4 --builds 10 --workers 8 --pack 5, seeds 105001-105007; chunk06 crashed (tiersample partial-dump race,
+fixed in 89447c7) and was rerun as chunk06r with the same seed. Per chunk:
+  chunk01: confirmed 438, far side not measured 39, not measured 14, code cell not set 4
+  chunk02: confirmed 323, not measured 111, far side not measured 53, code cell not set 7, possible extra cell 1, too few honoured builds 1
+  chunk03: not measured 281, confirmed 178, far side not measured 31, code cell not set 6
+  chunk04: confirmed 259, not measured 195, far side not measured 27, code cell not set 16
+  chunk05: confirmed 295, not measured 147, far side not measured 45, code cell not set 10
+  chunk06: not measured 264, confirmed 193, far side not measured 35, code cell not set 5
+  chunk07: confirmed 354, far side not measured 92, not measured 24, code cell not set 22, possible extra cell 4
+total: confirmed 2040, not measured 1036, far side not measured 322, code cell not set 70, possible extra cell 5, too few honoured builds 1
+measured (confirmed + wrong/doubtful, without the 7 controls): 2108; wrong or doubtful 68 (3.23%)
+wrong or doubtful by code (controls left out):
+   26  code cell not set      [[19, 265], [22, 258]]
+         R4_X14_Y8_N0_I6->C4_X15_Y4_N0_I16
+         R4_X15_Y11_N0_I6->C4_X16_Y7_N0_I16
+         R4_X19_Y15_N0_I6->C4_X20_Y11_N0_I16
+         R4_X19_Y19_N0_I6->C4_X20_Y15_N0_I16
+         R4_X19_Y23_N0_I6->C4_X20_Y19_N0_I16
+         R4_X19_Y7_N0_I6->C4_X20_Y3_N0_I16
+         R4_X20_Y10_N0_I6->C4_X21_Y6_N0_I16
+         R4_X20_Y14_N0_I6->C4_X21_Y10_N0_I16
+         R4_X20_Y18_N0_I6->C4_X21_Y14_N0_I16
+         R4_X20_Y22_N0_I6->C4_X21_Y18_N0_I16
+         R4_X22_Y8_N0_I6->C4_X23_Y4_N0_I16
+         R4_X27_Y11_N0_I6->C4_X28_Y7_N0_I16
+         R4_X27_Y15_N0_I6->C4_X28_Y11_N0_I16
+         R4_X27_Y19_N0_I6->C4_X28_Y15_N0_I16
+         R4_X27_Y7_N0_I6->C4_X28_Y3_N0_I16
+         R4_X31_Y15_N0_I6->C4_X32_Y11_N0_I16
+         R4_X35_Y11_N0_I6->C4_X36_Y7_N0_I16
+         R4_X35_Y15_N0_I6->C4_X36_Y11_N0_I16
+         R4_X35_Y19_N0_I6->C4_X36_Y15_N0_I16
+         R4_X36_Y18_N0_I6->C4_X37_Y14_N0_I16
+         R4_X36_Y22_N0_I6->C4_X37_Y18_N0_I16
+         R4_X36_Y26_N0_I6->C4_X37_Y22_N0_I16
+         R4_X3_Y11_N0_I6->C4_X4_Y7_N0_I16
+         R4_X3_Y7_N0_I6->C4_X4_Y3_N0_I16
+         R4_X4_Y10_N0_I6->C4_X5_Y6_N0_I16
+         R4_X6_Y8_N0_I6->C4_X7_Y4_N0_I16
+   23  code cell not set      [[21, -123], [22, -93]]
+         R4_X13_Y21_N0_I33->C4_X15_Y22_N0_I9
+         R4_X13_Y25_N0_I33->C4_X15_Y26_N0_I9
+         R4_X13_Y9_N0_I33->C4_X15_Y10_N0_I9
+         R4_X18_Y12_N0_I33->C4_X20_Y13_N0_I9
+         R4_X18_Y24_N0_I33->C4_X20_Y25_N0_I9
+         R4_X18_Y4_N0_I33->C4_X20_Y5_N0_I9
+         R4_X19_Y23_N0_I33->C4_X21_Y24_N0_I9
+         R4_X1_Y5_N0_I33->C4_X3_Y6_N0_I9
+         R4_X26_Y16_N0_I33->C4_X28_Y17_N0_I9
+         R4_X26_Y20_N0_I33->C4_X28_Y21_N0_I9
+         R4_X26_Y24_N0_I33->C4_X28_Y25_N0_I9
+         R4_X26_Y4_N0_I33->C4_X28_Y5_N0_I9
+         R4_X2_Y8_N0_I33->C4_X4_Y9_N0_I9
+         R4_X34_Y16_N0_I33->C4_X36_Y17_N0_I9
+         R4_X34_Y20_N0_I33->C4_X36_Y21_N0_I9
+         R4_X34_Y24_N0_I33->C4_X36_Y25_N0_I9
+         R4_X34_Y4_N0_I33->C4_X36_Y5_N0_I9
+         R4_X34_Y8_N0_I33->C4_X36_Y9_N0_I9
+         R4_X3_Y11_N0_I33->C4_X5_Y12_N0_I9
+         R4_X5_Y25_N0_I33->C4_X7_Y26_N0_I9
+         R4_X5_Y5_N0_I33->C4_X7_Y6_N0_I9
+         R4_X5_Y9_N0_I33->C4_X7_Y10_N0_I9
+         R4_X9_Y9_N0_I33->C4_X11_Y10_N0_I9
+    5  code cell not set      [[22, 231], [22, 280]]
+         R4_X16_Y11_N0_I0->C4_X16_Y7_N0_I12
+         R4_X16_Y7_N0_I0->C4_X16_Y3_N0_I12
+         R4_X32_Y11_N0_I0->C4_X32_Y7_N0_I12
+         R4_X8_Y11_N0_I0->C4_X8_Y7_N0_I12
+         R4_X8_Y7_N0_I0->C4_X8_Y3_N0_I12
+    4  code cell not set      [[-18, -55], [-18, -24], [-17, -56], [-17, -24]]
+         C4_X11_Y13_N0_I5->R4_X12_Y16_N0_I5
+         C4_X11_Y21_N0_I5->R4_X12_Y24_N0_I5
+         C4_X11_Y9_N0_I5->R4_X12_Y12_N0_I5
+         C4_X3_Y21_N0_I5->R4_X4_Y24_N0_I5
+    3  code cell not set      [[122, -53], [124, -53]]
+         LE_BUFFER_X30_Y10_N0_I24->R4_X26_Y10_N0_I28
+         LE_BUFFER_X30_Y14_N0_I24->R4_X26_Y14_N0_I28
+         LE_BUFFER_X30_Y22_N0_I24->R4_X26_Y22_N0_I28
+    3  possible extra cell    [[20, 274]]
+         R4_X40_Y12_N0_I2->C4_X39_Y8_N0_I13
+         R4_X40_Y28_N0_I2->C4_X39_Y24_N0_I13
+         R4_X40_Y8_N0_I2->C4_X39_Y4_N0_I13
+    1  possible extra cell    [[118, -17], [120, -18]]
+         C4_X39_Y0_N0_I12->R4_X36_Y1_N0_I25
+    1  code cell not set      [[122, -41], [124, -41]]
+         LE_BUFFER_X30_Y11_N0_I18->R4_X26_Y11_N0_I27
+    1  code cell not set      [[19, 268], [22, 268]]
+         C4_X40_Y13_N0_I14->C4_X40_Y9_N0_I14
+    1  possible extra cell    [[21, 241]]
+         R4_X34_Y28_N0_I25->C4_X36_Y24_N0_I18

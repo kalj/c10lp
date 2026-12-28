@@ -1,0 +1,30 @@
+2026-12-28 21:21:09 worktree 13de7c9, 5056 inputs; pre-cut entry56 codes 2bfa640bfc4a4b19, keys 297eb598ed351cb5; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-288 (417M)
+2026-12-28 21:23:31 sdecode (ENTRY56=1, pre-cut): 591666 strict switches (591162 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c1; sha256 edcc7272f2881906
+2026-12-28 21:23:31 chunk01 start pid/PGID 3198503, stop 12312s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk01.json --keys 498 --builds 10 --workers 8 --pack 5 --seed 105001 --out out/r3288_chunk01.json, MemAvailable 59 GB
+2026-12-28 21:25:31 chunk02 start pid/PGID 3198963, stop 12312s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk02.json --keys 498 --builds 10 --workers 8 --pack 5 --seed 105002 --out out/r3288_chunk02.json, MemAvailable 50 GB
+2026-12-28 21:27:32 chunk03 start pid/PGID 3199562, stop 12312s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk03.json --keys 498 --builds 10 --workers 8 --pack 5 --seed 105003 --out out/r3288_chunk03.json, MemAvailable 47 GB
+2026-12-28 21:29:32 chunk04 start pid/PGID 3289037, stop 12312s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk04.json --keys 498 --builds 10 --workers 8 --pack 5 --seed 105004 --out out/r3288_chunk04.json, MemAvailable 34 GB
+2026-12-28 22:21:33 chunk01 rc=0 full 58 min, 1184 builds
+2026-12-28 22:21:37 pushed: r3-288: chunk01 rc=0 (full, 58 min, 1184 builds)
+2026-12-28 22:21:37 chunk05 start pid/PGID 903476, stop 12288s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk05.json --keys 497 --builds 10 --workers 8 --pack 5 --seed 105005 --out out/r3288_chunk05.json, MemAvailable 31 GB
+2026-12-28 22:24:37 chunk02 rc=0 full 59 min, 1177 builds
+2026-12-28 22:24:39 pushed: r3-288: chunk02 rc=0 (full, 59 min, 1177 builds)
+2026-12-28 22:24:39 chunk06 start pid/PGID 1240557, stop 12288s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk06.json --keys 497 --builds 10 --workers 8 --pack 5 --seed 105006 --out out/r3288_chunk06.json, MemAvailable 28 GB
+2026-12-28 22:45:51 chunk06 from-partial rc=1
+2026-12-28 22:45:51 chunk06 rc=1 partial 16 min, 344 builds
+2026-12-28 22:45:53 pushed: r3-288: chunk06 rc=1 (partial, 16 min, 344 builds)
+2026-12-28 22:45:53 chunk07 start pid/PGID 2898873, stop 12288s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk07.json --keys 497 --builds 10 --workers 8 --pack 5 --seed 105007 --out out/r3288_chunk07.json, MemAvailable 41 GB
+2026-12-28 22:46:13 chunk04 rc=0 full 76 min, 1183 builds
+2026-12-28 22:46:15 pushed: r3-288: chunk04 rc=0 (full, 76 min, 1183 builds)
+2026-12-28 22:46:19 chunk06r start pid/PGID 2926090 (rerun of chunk06), stop 12288s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-288-run/chunks/chunk06.json --keys 497 --builds 10 --workers 8 --pack 5 --seed 105006 --out out/r3288_chunk06.json
+2026-12-28 22:50:55 chunk03 rc=0 full 83 min, 1120 builds
+2026-12-28 22:50:57 pushed: r3-288: chunk03 rc=0 (full, 83 min, 1120 builds)
+2026-12-28 23:25:38 chunk05 rc=0 full 64 min, 1187 builds
+2026-12-28 23:25:42 pushed: r3-288: chunk05 rc=0 (full, 64 min, 1187 builds)
+2026-12-28 23:36:22 chunk07 rc=0 full 50 min, 1181 builds
+2026-12-28 23:36:24 pushed: r3-288: chunk07 rc=0 (full, 50 min, 1181 builds)
+2026-12-28 23:36:44 all jobs done
+2026-12-28 23:36:44 driver finished
+2026-12-29 00:07:56 chunk06r rc=0 full 81 min, 1146 builds
+2026-12-29 00:07:59 pushed: r3-288: chunk06 rerun rc=0
+2026-12-29 00:07:59 chunk06r finished
