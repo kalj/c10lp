@@ -1,3 +1,83 @@
 2026-12-28 11:18:14 r3-280 driver finished; starting
 2026-12-28 11:20:12 sdecode rc=0 581242 strict switches (580738 LAB pips, 504 more from pin p
 2026-12-28 11:20:46 strict_switches_goald 581242 switches, sha256 c48e7ac7f9fe31da; tablefp 22cc85a1861a267f; strict chipdb (local) 266bbf9d64d555f1; long_hops_index ae2143e5a410e50a
+2026-12-28 11:20:48 pushed: r3-281 + r3-278v: started at 0449813 (strict 581242, chipdb 266bbf9d64d555f1)
+2026-12-28 11:20:48 75 jobs: 24 r3-278v + 51 r3-281
+2026-12-28 11:20:48 v278_chunk01 start pid/PGID 1768373, MemAvailable 53 GB
+2026-12-28 11:21:48 v278_chunk02 start pid/PGID 1768625, MemAvailable 42 GB
+2026-12-28 11:22:48 v278_chunk03 start pid/PGID 1769068, MemAvailable 26 GB
+2026-12-28 11:30:28 v278_chunk02 rc=0 8 min
+2026-12-28 11:30:31 pushed: r3-278v: chunk02 verdicts rc=0
+2026-12-28 11:30:31 v278_chunk01 rc=0 9 min
+2026-12-28 11:30:33 pushed: r3-278v: chunk01 verdicts rc=0
+2026-12-28 11:30:33 v278_chunk04 start pid/PGID 1771179, MemAvailable 45 GB
+2026-12-28 11:31:33 v278_chunk03 rc=0 8 min
+2026-12-28 11:31:35 pushed: r3-278v: chunk03 verdicts rc=0
+2026-12-28 11:31:35 v278_chunk05 start pid/PGID 1771602, MemAvailable 49 GB
+2026-12-28 11:32:35 v278_chunk06 start pid/PGID 1771839, MemAvailable 35 GB
+2026-12-28 11:37:35 v278_chunk04 rc=0 7 min
+2026-12-28 11:37:37 pushed: r3-278v: chunk04 verdicts rc=0
+2026-12-28 11:37:37 v278_chunk07 start pid/PGID 1773055, MemAvailable 31 GB
+2026-12-28 11:39:17 v278_chunk05 rc=0 7 min
+2026-12-28 11:39:19 pushed: r3-278v: chunk05 verdicts rc=0
+2026-12-28 11:39:19 v278_chunk08 start pid/PGID 1773486, MemAvailable 34 GB
+2026-12-28 11:39:59 v278_chunk06 rc=0 7 min
+2026-12-28 11:40:01 pushed: r3-278v: chunk06 verdicts rc=0
+2026-12-28 11:40:21 v278_chunk09 start pid/PGID 1773804, MemAvailable 35 GB
+2026-12-28 11:46:42 v278_chunk08 rc=0 7 min
+2026-12-28 11:46:43 pushed: r3-278v: chunk08 verdicts rc=0
+2026-12-28 11:46:43 v278_chunk10 start pid/PGID 1775388, MemAvailable 31 GB
+2026-12-28 11:47:03 v278_chunk07 rc=0 9 min
+2026-12-28 11:47:05 pushed: r3-278v: chunk07 verdicts rc=0
+2026-12-28 11:47:25 v278_chunk09 rc=0 7 min
+2026-12-28 11:47:27 pushed: r3-278v: chunk09 verdicts rc=0
+2026-12-28 11:47:47 v278_chunk11 start pid/PGID 1775766, MemAvailable 49 GB
+2026-12-28 11:48:47 v278_chunk12 start pid/PGID 1776006, MemAvailable 35 GB
+2026-12-28 11:54:28 v278_chunk10 rc=0 7 min
+2026-12-28 11:54:30 pushed: r3-278v: chunk10 verdicts rc=0
+2026-12-28 11:54:30 v278_chunk13 start pid/PGID 1777320, MemAvailable 31 GB
+2026-12-28 11:55:30 v278_chunk11 rc=0 7 min
+2026-12-28 11:55:32 pushed: r3-278v: chunk11 verdicts rc=0
+2026-12-28 11:55:32 v278_chunk14 start pid/PGID 1777752, MemAvailable 35 GB
+2026-12-28 11:57:12 v278_chunk12 rc=0 8 min
+2026-12-28 11:57:14 pushed: r3-278v: chunk12 verdicts rc=0
+2026-12-28 11:57:14 v278_chunk15 start pid/PGID 1778195, MemAvailable 35 GB
+2026-12-28 12:00:54 v278_chunk13 rc=0 6 min
+2026-12-28 12:00:57 pushed: r3-278v: chunk13 verdicts rc=0
+2026-12-28 12:00:57 v278_chunk16 start pid/PGID 1779132, MemAvailable 31 GB
+2026-12-28 12:01:57 v278_chunk17 start pid/PGID 1779365, MemAvailable 30 GB
+2026-12-28 12:02:17 v278_chunk14 rc=0 6 min
+2026-12-28 12:02:18 pushed: r3-278v: chunk14 verdicts rc=0
+2026-12-28 12:03:39 v278_chunk15 rc=0 6 min
+2026-12-28 12:03:41 pushed: r3-278v: chunk15 verdicts rc=0
+2026-12-28 12:03:41 v278_chunk18 start pid/PGID 1779858, MemAvailable 35 GB
+2026-12-28 12:07:01 v278_chunk16 rc=0 6 min
+2026-12-28 12:07:03 pushed: r3-278v: chunk16 verdicts rc=0
+2026-12-28 12:07:03 v278_chunk19 start pid/PGID 1780743, MemAvailable 31 GB
+2026-12-28 12:08:03 v278_chunk17 rc=0 6 min
+2026-12-28 12:08:06 pushed: r3-278v: chunk17 verdicts rc=0
+2026-12-28 12:08:06 v278_chunk20 start pid/PGID 1781045, MemAvailable 35 GB
+2026-12-28 12:10:06 v278_chunk18 rc=0 6 min
+2026-12-28 12:10:08 pushed: r3-278v: chunk18 verdicts rc=0
+2026-12-28 12:10:08 v278_chunk21 start pid/PGID 1781658, MemAvailable 32 GB
+2026-12-28 12:23:49 v278_chunk20 rc=0 15 min
+2026-12-28 12:23:51 pushed: r3-278v: chunk20 verdicts rc=0
+2026-12-28 12:23:51 v278_chunk22 start pid/PGID 1784800, MemAvailable 30 GB
+2026-12-28 12:25:11 v278_chunk21 rc=0 15 min
+2026-12-28 12:25:13 pushed: r3-278v: chunk21 verdicts rc=0
+2026-12-28 12:25:13 v278_chunk23 start pid/PGID 1785172, MemAvailable 34 GB
+2026-12-28 12:25:33 v278_chunk19 rc=0 18 min
+2026-12-28 12:25:34 pushed: r3-278v: chunk19 verdicts rc=0
+2026-12-28 12:26:14 v278_chunk24 start pid/PGID 1785485, MemAvailable 34 GB
+2026-12-28 12:34:15 v278_chunk23 rc=0 9 min
+2026-12-28 12:34:17 pushed: r3-278v: chunk23 verdicts rc=0
+2026-12-28 12:34:17 r281_chunk01 start pid/PGID 1787381, MemAvailable 31 GB
+2026-12-28 12:37:37 v278_chunk22 rc=0 13 min
+2026-12-28 12:37:39 pushed: r3-278v: chunk22 verdicts rc=0
+2026-12-28 12:37:39 r281_chunk02 start pid/PGID 1788271, MemAvailable 31 GB
+2026-12-28 12:39:59 v278_chunk24 rc=0 13 min
+2026-12-28 12:40:01 pushed: r3-278v: chunk24 verdicts rc=0
+2026-12-28 12:40:03 pushed: r3-278v: Done (24 verdicts files)
+2026-12-28 12:40:03 r3-278v done
+2026-12-28 12:40:03 r281_chunk03 start pid/PGID 1788953, MemAvailable 31 GB
+2026-12-28 12:46:43 r281_chunk01 rc=0 12 min
