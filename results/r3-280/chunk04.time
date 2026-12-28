@@ -1,0 +1,23 @@
+	Command being timed: "timeout 4800 python3 -u mapping/corpuscheck.py --entry out/entry56_chunks/chunk04.json --target R4 --out /home/kalle/claude-c10lp-workdir/r3-280-run/cc280_chunk04.json.gz"
+	User time (seconds): 2009.22
+	System time (seconds): 10.11
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 33:37.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15604668
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4102817
+	Voluntary context switches: 155
+	Involuntary context switches: 2290
+	Swaps: 0
+	File system inputs: 2424
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
