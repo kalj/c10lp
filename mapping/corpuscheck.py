@@ -270,9 +270,11 @@ def _upstream_cells(b, u, f0, l0) -> set:
         import switchmodel as S_
         _UPM["m"] = S_.Model()
     out = set()
+    if "strict" not in _UPM:
+        _UPM["strict"] = set(json.load(open(os.path.join(OUT, "strict_switches_goald.json"))))
     for h in list(_EXPL["ix"]["hops"][b]) + list(long_hops(b)):
-        if h[1] != u:
-            continue
+        if h[1] != u or f"{h[0]}->{h[1]}" not in _UPM["strict"]:
+            continue                                     # Kepler's guard: only a certified driver explains cells
         k = (h[0], h[1])
         if k not in _UPM:
             try:
@@ -374,7 +376,18 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
     # hop, removed by the sibling step (so not this hop's), and explained by no code in the sibling builds either.  An
     # upstream hop's missing cell shows up here (r3-248: 369 of 456 missed upstream drops were removed by siblings)
     _LAST["unowned"] = {c_ for c_, ok_ in seen_oth.items() if not ok_ and c_ not in always}
-    if os.environ.get("C10LP_CC_CTL") == "all":
+    if os.environ.get("C10LP_CC_CTL") == "three":
+        # Kepler on #95 (2026-12-28), as lib/farrule.py: a cell set with the hop and in EVERY control is u's (removed); in
+        # NO control it counts against the code (a flag); in SOME controls it is undecided: neither removed (the union's
+        # error) nor a flag (the intersection's), and the code goes to a probe
+        sets = [window(ix["cells"][b], f0, l0, b) for b in ctl]
+        cand = always - code
+        inall = {c for c in cand if all(c in w for w in sets)} if sets else set()
+        some = {c for c in cand - inall if any(c in w for w in sets)}
+        always = always - inall
+        _LAST["undecided"] = some
+        miss = always - code - some
+    elif os.environ.get("C10LP_CC_CTL") == "all":
         # experiment (#95 / r3-276, 2026-12-28): remove only the cells set in EVERY control build (u's own entry cells,
         # set whenever u feeds another LAB). The union (below) removes any cell set in any of up to CAP controls, so it
         # weakens with corpus density: seeded drops caught 85% on a 2,695-build slice, 24% on the full index
@@ -388,7 +401,9 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
             always = always - window(ix["cells"][b], f0, l0, b)
             if not always - code:
                 break
-    miss = always - code
+    if os.environ.get("C10LP_CC_CTL") != "three":
+        miss = always - code
+        _LAST["undecided"] = set()
     if miss and u.startswith("LE_BUFFER") and os.environ.get("C10LP_CC_NOLEBAND") != "1":
         # the source LE's own configuration (switchmodel.LE_BAND, frames -12..+9 of the LE, its rows): output selects
         # are written with the LE, not by the hop's code. r3-241: 16 of 17 flags were exactly that (eastward links: the
@@ -400,7 +415,11 @@ def check_one(u, v, code, uses, ix, f0, l0, sib=None):
         fb, lo, pl = lutpos.le_base(lutpos._predict_phys(x_, y_, i_ - i_ % 2))
         rb = lo + lutpos.PLANE_START[pl]
         miss = {c for c in miss if not (fb - 12 <= c[0] + f0 <= fb + 9 and rb - 2 <= c[1] + l0 <= rb + 3)}
-    return ("missing", miss) if miss else ("ok", set())
+    if miss:
+        return "missing", miss
+    if _LAST.get("undecided"):
+        return "undecided", set(_LAST["undecided"])     # three-way: neither ok nor a flag; probe it
+    return "ok", set()
 
 
 def fixed_members(path, anc, acc, CS, MA, L) -> int:
@@ -505,7 +524,7 @@ def main() -> int:
     for k in uses:
         by_v[k[1]].append(k)
         by_u[k[0]].append(k)
-    res = collections.Counter(); seeded = collections.Counter(); finds = []; misses = []
+    res = collections.Counter(); seeded = collections.Counter(); finds = []; misses = []; undec = []
     import time
     t0 = time.time()
     for i_, v in enumerate(sample):
@@ -536,6 +555,8 @@ def main() -> int:
                 res["(also: unowned cells seen next to the hop)"] += 1
             if st == "missing":
                 finds.append({"hop": f"{u}->{v}", "code": sorted(code), "always set, not explained": sorted(info)})
+            elif st == "undecided":
+                undec.append({"hop": f"{u}->{v}", "code": sorted(code), "set in some controls": sorted(info)})
             if st == "not checkable" or len(code) < 2:
                 continue
             if far and not u.startswith(("R24", "C16")):
@@ -612,7 +633,9 @@ def main() -> int:
             st2, info2 = check_one(u, v, code - {c}, sub, ix, f0, l0, sib)
             rest = [x for x in code if x != c]
             inb = all(abs(c[1] - y[1]) <= 1 and abs(c[0] - y[0]) <= 3 for y in rest)
-            seeded[("in block" if inb else "outside", "caught" if st2 == "missing" and c in info2 else "missed")] += 1
+            # (three-way: an undecided drop isn't passed, Kepler on #95)
+            seeded[("in block" if inb else "outside", "caught" if st2 in ("missing", "undecided") and c in info2
+                    else "missed")] += 1
             if not (st2 == "missing" and c in info2):
                 # every missed seeded drop by name (r3-250 chunk01 had one and no record of which: 2026-12-22)
                 misses.append({"hop": f"{u}->{v}", "code": sorted(code), "dropped": list(c), "verdict": st2})
@@ -628,7 +651,7 @@ def main() -> int:
         if os.environ.get("C10LP_CC_ALLOW_NOLONG") != "1":
             return 3
     json.dump({"certified": dict(res), "seeded": {f"{a}|{b}": n for (a, b), n in seeded.items()}, "findings": finds,
-               "seeded misses": misses},
+               "undecided": undec, "seeded misses": misses},
               gzip.open(a[a.index("--out") + 1], "wt") if "--out" in a and a[a.index("--out") + 1].endswith(".gz")
               else open(a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "corpuscheck.json"), "w"), indent=0)
     return 0

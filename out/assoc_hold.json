@@ -4072,6 +4072,54 @@
     493,
     1291
    ]
+  ],
+  "R4_X19_Y16_N0_I12->C4_X20_Y12_N0_I20": [
+   [
+    949,
+    1089
+   ]
+  ],
+  "R4_X19_Y18_N0_I4->C4_X21_Y19_N0_I4": [
+   [
+    951,
+    1261
+   ]
+  ],
+  "R4_X1_Y11_N0_I12->C4_X3_Y12_N0_I9": [
+   [
+    68,
+    750
+   ]
+  ],
+  "R4_X1_Y13_N0_I1->C4_X3_Y9_N0_I13": [
+   [
+    69,
+    925
+   ]
+  ],
+  "R4_X1_Y9_N0_I11->C4_X3_Y5_N0_I19": [
+   [
+    68,
+    598
+   ]
+  ],
+  "R4_X34_Y8_N0_I11->C4_X36_Y4_N0_I19": [
+   [
+    1736,
+    529
+   ]
+  ],
+  "R4_X34_Y8_N0_I15->C4_X36_Y4_N0_I23": [
+   [
+    1737,
+    520
+   ]
+  ],
+  "R4_X39_Y17_N0_I15->C4_X40_Y13_N0_I23": [
+   [
+    1893,
+    1161
+   ]
   ]
  },
  "held_class_keys": {
@@ -4087,5 +4135,15 @@
   "LE_BUFFER|9|0|0|R4|16|X14Y28": "#63 (Kepler, 2026-12-19): far cells set in every honoured build and in no control (r3-199 4 builds, r3-203 8 builds) at LE_BUFFER_X14_Y28_I9 -> R4_X14_Y28_I16; 24 cells in frames 488-489, 12 rows apart",
   "R4|33|1|4|C4|20|X14y2": "#69 Part B (Kepler, blocking, 2026-12-22): a cell no code owns comes with R4_X15_Y26_N0_I33->C4_X14_Y22_N0_I20 (set in every build with the hop, in none where the wire feeds another target): the class code lacks it at every position",
   "C4|26|0|-2|LOCAL_INTERCONNECT|0|x6Y2": "#77: owntie --strict tie of C4_X22_Y0_N0_I26->LOCAL_INTERCONNECT_X22_Y2_N0_I0 to an unexplained cell (2026-12-22); key held until an aimed build decides (Kepler on #71)"
+ },
+ "_held_r3276": {
+  "R4_X19_Y16_N0_I12->C4_X20_Y12_N0_I20": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X19_Y18_N0_I4->C4_X21_Y19_N0_I4": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X1_Y11_N0_I12->C4_X3_Y12_N0_I9": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X1_Y13_N0_I1->C4_X3_Y9_N0_I13": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X1_Y9_N0_I11->C4_X3_Y5_N0_I19": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X34_Y8_N0_I11->C4_X36_Y4_N0_I19": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X34_Y8_N0_I15->C4_X36_Y4_N0_I23": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95).",
+  "R4_X39_Y17_N0_I15->C4_X40_Y13_N0_I23": "#95 / r3-276 (2026-12-28): flagged by the corpus check with C10LP_CC_CTL=all (cells always set with the hop, in no control); certified, not validated; the Quartus probe (tiersample --cells) did not measure the far cells. Release on an identical probe (Kepler on #95)."
  }
 }
