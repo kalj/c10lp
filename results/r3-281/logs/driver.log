@@ -107,3 +107,9 @@
 2026-12-28 13:43:44 driver bash 1748085 stopped by the worker (coordinator 13:4x: switch to sub-indexes, #103); chunk10 and chunk09's fdetail left running, pushed by hand
 2026-12-28 13:44:37 pushed: r3-281: chunk09 rc=0
 2026-12-28 13:45:06 r281_chunk10 rc=0 14 min (driver stopped; fdetail + push by the worker)
+2026-12-28 13:46:40 pushed: r3-281: chunk10 rc=0
+2026-12-28 13:47:47 run2.sh: 41 r3-281 jobs (r281_chunk11..r281_chunk51), old way
+2026-12-28 13:47:47 r281_chunk11 start pid/PGID 1820876, MemAvailable 40 GB
+2026-12-28 13:48:47 r281_chunk12 start pid/PGID 1821249, MemAvailable 38 GB
+2026-12-28 13:59:28 r281_chunk13 start pid/PGID 1823653, MemAvailable 31 GB
+2026-12-28 14:06:08 r281_chunk11 rc=0 18 min
