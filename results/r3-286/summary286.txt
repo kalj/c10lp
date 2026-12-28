@@ -4,3 +4,8 @@ rd950599: certified in 9,1,16,6, equivalent True, cross-check IDENTICAL, 15 s
 rd950365: certified in 9,25,16,30, equivalent True, cross-check IDENTICAL, 914 s
 rd950533: certified in 9,25,16,30, equivalent True, cross-check IDENTICAL, 913 s
 600 fresh designs: 600 certified (100%, C2); decompiled and proven equivalent 600/600 (C5); Quartus cross-check bit-identical 600/600; false certificates 0 (C4)
+## big: rc=0, 25 min, --jobs 8, MemAvailable min 40 GB
+rd951110: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 305 s
+rd951081: certified in 17,19,24,24, equivalent True, cross-check IDENTICAL, 916 s
+rd951109: certified in 9,25,16,30, equivalent True, cross-check IDENTICAL, 645 s
+120 fresh designs: 120 certified (100%, C2); decompiled and proven equivalent 120/120 (C5); Quartus cross-check bit-identical 120/120; false certificates 0 (C4)
