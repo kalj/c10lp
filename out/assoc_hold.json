@@ -41816,6 +41816,34 @@
     130,
     1774
    ]
+  ],
+  "LE_BUFFER_X3_Y24_N0_I4->LOCAL_INTERCONNECT_X3_Y24_N0_I1": [
+   [
+    165,
+    1704
+   ]
+  ],
+  "LE_BUFFER_X3_Y25_N0_I24->LOCAL_INTERCONNECT_X3_Y25_N0_I36": [
+   [
+    150,
+    1777
+   ],
+   [
+    165,
+    1774
+   ]
+  ],
+  "C4_X4_Y11_N0_I21->R4_X1_Y12_N0_I33": [
+   [
+    172,
+    813
+   ]
+  ],
+  "LE_BUFFER_X8_Y13_N0_I22->LOCAL_INTERCONNECT_X8_Y13_N0_I25": [
+   [
+    339,
+    871
+   ]
   ]
  },
  "held_class_keys": {
@@ -46306,7 +46334,11 @@
   "LE_BUFFER_X1_Y25_N0_I8->LOCAL_INTERCONNECT_X1_Y25_N0_I3": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (a cell always set with the hop, in no control); certified by the rule tier, not validated at this position. Release on a clean probe.",
   "LE_BUFFER_X10_Y22_N0_I19->LOCAL_INTERCONNECT_X10_Y22_N0_I10": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (a cell always set with the hop, in no control); certified by the rule tier, not validated at this position. Release on a clean probe.",
   "LE_BUFFER_X2_Y23_N0_I12->LOCAL_INTERCONNECT_X2_Y23_N0_I5": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (rule), not validated at this position. Release on a clean probe.",
-  "LE_BUFFER_X2_Y25_N0_I24->LOCAL_INTERCONNECT_X2_Y25_N0_I36": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (rule), not validated at this position. Release on a clean probe."
+  "LE_BUFFER_X2_Y25_N0_I24->LOCAL_INTERCONNECT_X2_Y25_N0_I36": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (rule), not validated at this position. Release on a clean probe.",
+  "LE_BUFFER_X3_Y24_N0_I4->LOCAL_INTERCONNECT_X3_Y24_N0_I1": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (rule), not validated at this position. Release on a clean probe.",
+  "LE_BUFFER_X3_Y25_N0_I24->LOCAL_INTERCONNECT_X3_Y25_N0_I36": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (rule), not validated at this position. Release on a clean probe.",
+  "C4_X4_Y11_N0_I21->R4_X1_Y12_N0_I33": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (measured for its class), not validated at this position. Release on a clean probe.",
+  "LE_BUFFER_X8_Y13_N0_I22->LOCAL_INTERCONNECT_X8_Y13_N0_I25": "#102 / r3-281 (2026-12-28): the edge / hole re-check flagged it (cells always set with the hop, in no control); certified (rule), not validated at this position. Release on a clean probe."
  },
  "_released_r3276": {
   "R4_X29_Y5_N0_I19->LOCAL_INTERCONNECT_X31_Y5_N0_I2": "#102: clean far-span probe at its own position (ph_local_01, 2026-12-28)",
