@@ -13,3 +13,6 @@
 2026-12-28 17:56:09 pushed: r3-285: probe rc=0 (full, 41 min, 928 builds)
 2026-12-28 17:56:09 r3-284:chunk01 start pid/PGID 1981869, stop 7368s, C10LP_ENTRY56=1 --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-284-run/chunks/chunk01.json --keys 438 --builds 6 --workers 8 --pack 5 --seed 104001 --out out/r3284_chunk01.json, MemAvailable 28 GB
 2026-12-28 17:57:49 r3-283:chunk03 rc=0 full 36 min, 727 builds
+2026-12-28 17:57:52 pushed: r3-283: chunk03 rc=0 (full, 36 min, 727 builds)
+2026-12-28 17:58:12 r3-284:chunk02 start pid/PGID 2104924, stop 7368s, C10LP_ENTRY56=1 --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-284-run/chunks/chunk02.json --keys 438 --builds 6 --workers 8 --pack 5 --seed 104002 --out out/r3284_chunk02.json, MemAvailable 35 GB
+2026-12-28 18:26:13 r3-283:chunk04 rc=0 full 34 min, 698 builds
