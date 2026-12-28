@@ -23,3 +23,5 @@
 2026-12-28 01:46:12 chunk02 rc=0 31 min
 2026-12-28 01:46:15 chunk03 start pid/PGID 829126, MemAvailable 44 GB
 2026-12-28 01:48:15 chunk01 rc=0 35 min
+2026-12-28 01:48:17 chunk04 start pid/PGID 829619, MemAvailable 45 GB
+2026-12-28 02:13:51 union driver run3.sh stopped by the worker (coordinator: switch r3-276 to C10LP_CC_CTL=all; running union chunk03/04 finish as baseline)
