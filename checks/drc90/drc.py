@@ -6,6 +6,9 @@ feature-bit table: it reads only WHAT is switched on (FASM v2 lines), never whic
 
   drc.py FILE.fasm [...]        exit 0: no error findings; 1: findings; 2: unreadable input
   drc.py --json FILE.fasm       findings as JSON
+  drc.py --raw-apart FILE.fasm  RAW.* lines are counted apart (not E8), so a file from the standard / developer
+                                flow still gets the other rules' verdict (#89); such a file is never "clean":
+                                exit 1 if it has any RAW line
 
 Rules (SPEC.md has the reasoning; E = error, W = warning):
   E1 two-drivers      a wire, LE input port or control-mux output with two different sources switched on
@@ -105,11 +108,14 @@ def le_of(wire: str):
     return (int(m[1]), int(m[2]), int(m[3]) & ~1)                 # LE_BUFFER I = n or n + 1 belongs to LE n (A1)
 
 
-def check(text: str) -> list[dict]:
+def check(text: str, raw_apart: bool = False) -> list[dict]:
     pips, les, labs, unknown = parse(text)
     out = []
     add = lambda rule, sev, where, why: out.append({"rule": rule, "severity": sev, "where": where, "why": why})
     for ln in unknown:
+        if raw_apart and ln.split("#")[0].strip().startswith("RAW."):
+            add("R0 raw-bit", "R", ln.strip(), "a bit no feature names (counted apart: --raw-apart)")
+            continue
         add("E8 unknown-feature", "E", ln.strip(), "not interpretable: refused")
     readers = collections.defaultdict(list)                       # wire -> who reads it
     for d, ss in pips.items():
@@ -215,20 +221,23 @@ def check(text: str) -> list[dict]:
 
 
 def main() -> int:
-    a = [x for x in sys.argv[1:] if x != "--json"]
+    ra = "--raw-apart" in sys.argv
+    a = [x for x in sys.argv[1:] if x not in ("--json", "--raw-apart")]
     if not a:
         print(__doc__)
         return 2
     bad = 0
     res = {}
     for p in a:
-        f = check(open(p).read())
+        f = check(open(p).read(), ra)
         res[p] = f
         e = [x for x in f if x["severity"] == "E"]
-        bad += bool(e)
+        raw = [x for x in f if x["severity"] == "R"]
+        bad += bool(e) or bool(raw)
         if "--json" not in sys.argv:
             c = collections.Counter(x["rule"] for x in f)
-            print(f"{p}: {len(e)} errors, {len(f) - len(e)} warnings {dict(c)}")
+            print(f"{p}: {len(e)} errors, {len(f) - len(e) - len(raw)} warnings"
+                  + (f", {len(raw)} raw bits (apart)" if ra else "") + f" {dict(c)}")
             for x in e[:20]:
                 print(f"  {x['rule']}: {x['where']}: {x['why']}")
     if "--json" in sys.argv:

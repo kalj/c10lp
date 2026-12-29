@@ -91,3 +91,9 @@ designs: `python3 checks/drc90/drc.py out/*.fasm` where the files are.
 Certified strict examples (8): 0 findings. Carry designs (5): E5 once each at the chain start, a spec gap closed by
 A4's extension in this version. Standard / developer-flow outputs (388): E8 in 15 files, on `RAW.CLEAR_*` lines the
 assembler writes outside strict mode; refusing them is the intended behaviour.
+
+## `--raw-apart` (for #89)
+
+Files from the standard / developer flow carry `RAW.*` lines, which E8 refuses. With `--raw-apart` those lines are
+counted apart (R0) so that the other rules still give their verdict on such a file. A file with any raw bit is
+still never reported clean (exit 1).

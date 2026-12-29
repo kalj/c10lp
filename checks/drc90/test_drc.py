@@ -95,6 +95,14 @@ expect("a chain across an unlisted boundary", base + ch.replace("X30_Y20.LE4", "
 # 9. unknown feature and raw bit: refused
 expect("an unknown feature", base + "\nLAB_X6_Y9.LE6.SOMETHING_NEW\n", "E8")
 expect("a raw bit", base + "\nRAW.SET_F100_B10_P3\n", "E8")
+# --raw-apart: a raw bit is counted apart, the other rules still fire, and the file is still not clean
+fr = drc.check(base + "\nRAW.CLEAR_F100_B10_P3\n" + f"{dest}.C4_X1_Y1_N0_I0\nC4_X1_Y1_N0_I0.LE_BUFFER_X6_Y9_N0_I0\n", raw_apart=True)
+if not (any(x["severity"] == "R" for x in fr) and any(x["rule"].startswith("E1") for x in fr)
+        and not any(x["rule"].startswith("E8") for x in fr)):
+    print("FAIL: control '--raw-apart': expected a raw bit apart, E1 raised, no E8")
+    ok = False
+else:
+    print("ok: control '--raw-apart': the raw bit apart, the double driver still raised")
 # warnings
 expect("a stub", base + "\nC4_X1_Y1_N0_I5.LE_BUFFER_X6_Y9_N0_I0\n", "W2", warn=True)
 un = next(l for l in lines if ".DATAA.LOCAL_INTERCONNECT_" in l).rsplit(".", 2)[0]
