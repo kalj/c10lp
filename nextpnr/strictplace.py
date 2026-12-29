@@ -347,7 +347,10 @@ def main() -> int:
         if best is None or (r["unreachable"], r["cost"]) < (best["unreachable"], best["cost"]):
             best = r
     regions = best["regions"]
+    chain = set(regions.get("_chain", []))
     for u, p_ in best["pos"].items():
+        if u in chain:
+            continue                                     # F1 (#98): a carry chain is placed by nextpnr as one cluster
         regions[u] = [list(p_)]                          # one LE: [x, y, LE]
     json.dump(regions, open(best["rpath"], "w"))
     print(f"strictplace: {len(best['pos'])} LUTs on LEs in {best['labs']} LABs; LUT inputs or LAB lines without a strict path "

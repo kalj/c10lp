@@ -242,7 +242,7 @@ def main() -> int:
         try:
             import ynet as _yn
             _l, _r, _p, _d = _yn.read(os.path.join(OUT, f"{top}.json"), top)
-            _des, _ck = _yn.pack(_l, _r)
+            _des, _ck = _yn.pack(_l, _r, carry=os.environ.get("C10LP_CARRY") == "1")
             _uses = {}
             for _k, _dd in _des.items():
                 for _net in _dd["inputs"].values():
@@ -258,7 +258,8 @@ def main() -> int:
             if _bad and os.environ.get("C10LP_REGCOMB_TEST") != "1":
                 why.append(f"a registered LE's combinational output read by other logic ({', '.join(_bad[:4])}): a form of "
                            f"issue #47 never validated against Quartus")
-        except Exception as _ex:                         # noqa: BLE001  (fail closed if the check can't run)
+        except (Exception, SystemExit) as _ex:           # noqa: BLE001  (fail closed if the check can't run; a
+            # SystemExit too: ynet.pack's refusal ended the run before the file was renamed .refused)
             why.append(f"the registered-LE output check failed to run: {_ex}")
         mm = re.search(r"not modelled: (\{.*?\})", out or "")
         if mm:

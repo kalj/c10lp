@@ -453,6 +453,11 @@ def main() -> int:
                 raise SystemExit("C10LP_PIN_LE: no LE without a constraint of its own")
             regions[free[0]] = [[px_, py_, pn_ // 2]]      # N is Quartus's (0, 2, .. 30); region_row's LE index is N / 2
             print(f"pinned {free[0]} to LE X{px_}Y{py_} N{pn_} (C10LP_PIN_LE)", flush=True)
+        if chain_pos:
+            # F1 (#98): carry-chain cells may use LE13 / LE15, which strict placement otherwise leaves out (region_row.py):
+            # a chain runs through consecutive LEs and crosses LABs from LE15. Their outputs leave over their own local
+            # line or buffers; an output that can't be routed refuses the design
+            regions["_chain"] = sorted(chain_pos)
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},

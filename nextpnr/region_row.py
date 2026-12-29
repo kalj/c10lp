@@ -41,6 +41,10 @@ per = json.load(open(os.environ["C10LP_CELL_REGIONS"])) if os.environ.get("C10LP
 # cells that must stay out of some LABs (c10lp_netlist.py "_avoid": registers whose controls differ from the output
 # register's): without a set of their own, the global rectangle minus those LABs
 avoid = per.pop("_avoid", {"labs": [], "cells": []})
+# F1 (#98): carry-chain cells (c10lp_netlist.py "_chain") get all 16 LEs: a chain runs through consecutive LEs, LE13 / LE15
+# included, and crosses into the next LAB from LE15
+chain = set(per.pop("_chain", []))
+ALL_LES = list(range(16))
 bad = {tuple(l) for l in avoid["labs"]}
 for c in avoid["cells"]:
     if c not in per:
@@ -58,8 +62,14 @@ for i, (c, labs) in enumerate(sorted(per.items())):
         ctx.createRectangularRegion(names[c], labs[0][0], labs[0][1], labs[0][0], labs[0][1])
         rest = labs[1:]
     for e in rest:
-        add_lab(names[c], e[0], e[1], [e[2]] if len(e) == 3 else LES)
+        add_lab(names[c], e[0], e[1], [e[2]] if len(e) == 3 else (ALL_LES if c in chain else LES))
+if chain and STRICT:
+    ctx.createRectangularRegion("c10lp_chain_region", 0, 29, 0, 29)
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            add_lab("c10lp_chain_region", x, y, ALL_LES)
 for name, cell in ctx.cells:
     if cell.type in ("LUT4", "DFF"):
         own = name[2:] if name.startswith("r_") else name
-        ctx.constrainCellToRegion(name, names.get(own, "c10lp_region"))
+        dflt = "c10lp_chain_region" if (own in chain and STRICT) else "c10lp_region"
+        ctx.constrainCellToRegion(name, names.get(own, dflt))
