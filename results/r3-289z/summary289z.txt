@@ -1,0 +1,19 @@
+r3-289z: zen's r3-289 chunks p289_local_08/09/10 (481 each incl. the #60 control) at 99cb3d9 (default tables, sdecode 578,932),
+tiersample --farspan 4 --keys 481 --builds 6 --workers 8 --pack 5, seeds 10708/10709/10710.
+  p289_local_08 (seed 10708): control code cell not set; far side not applicable 0; confirmed 240, not measured 177, far side not measured 58, far side undecided 3, too few honoured builds 1, code cell not set 1, code lacks a far cell 1
+  p289_local_09 (seed 10709): control code cell not set; far side not applicable 0; confirmed 232, not measured 197, far side not measured 47, code lacks a far cell 2, too few honoured builds 1, code cell not set 1, possible extra cell 1
+  p289_local_10 (seed 10710): control code cell not set; far side not applicable 0; confirmed 275, not measured 101, far side not measured 98, too few honoured builds 3, possible extra cell 2, code cell not set 1, far side undecided 1
+total (3 controls included): confirmed 747, not measured 475, far side not measured 203, too few honoured builds 5, far side undecided 4, code cell not set 3, code lacks a far cell 3, possible extra cell 3
+measured without the controls: 753; wrong or doubtful 6 (0.80%); far side undecided 4
+far side not applicable: 0 in all three chunks, so no --near phase (r3-289b style) was needed.
+flagged (controls left out):
+  p289_local_08  LE_BUFFER_X3_Y1_N0_I19->R4_X4_Y1_N0_I14: code lacks a far cell, code [[-19, -40], [-17, -40]], extra None, honoured 6
+  p289_local_08  LE_BUFFER_X3_Y1_N0_I4->R4_X4_Y1_N0_I0: far side undecided, code [[-19, -7], [-17, -7]], extra None, honoured 6
+  p289_local_08  LE_BUFFER_X3_Y2_N0_I10->R4_X4_Y2_N0_I10: far side undecided, code [[-19, -15], [-17, -16]], extra None, honoured 6
+  p289_local_08  LE_BUFFER_X4_Y2_N0_I22->R4_X4_Y2_N0_I14: far side undecided, code [[-18, -52], [-17, -51]], extra None, honoured 5
+  p289_local_09  LE_BUFFER_X7_Y5_N0_I17->R4_X4_Y5_N0_I26: possible extra cell, code [[118, -38], [119, -37]], extra [[115, -39], [115, -38], [115, -30]], honoured 6
+  p289_local_09  LE_BUFFER_X8_Y2_N0_I17->R4_X5_Y2_N0_I25: code lacks a far cell, code [[118, -38], [119, -37]], extra None, honoured 6
+  p289_local_09  R4_X2_Y11_N0_I15->R4_X5_Y11_N0_I14: code lacks a far cell, code [[-18, -63]], extra None, honoured 6
+  p289_local_10  R4_X12_Y13_N0_I17->R4_X8_Y13_N0_I20: possible extra cell, code [[118, 2], [120, 3]], extra [[115, 8]], honoured 5
+  p289_local_10  R4_X13_Y14_N0_I17->R4_X9_Y14_N0_I20: possible extra cell, code [[118, 2], [120, 3]], extra [[115, -1], [115, 0], [115, 7], [115, 8], [122, 7], [123, 7]], honoured 5
+  p289_local_10  R4_X2_Y14_N0_I7->R4_X6_Y14_N0_I8: far side undecided, code [[-18, -28], [-17, -28]], extra None, honoured 6
