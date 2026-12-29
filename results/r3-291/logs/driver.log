@@ -1,0 +1,7 @@
+2026-12-29 04:45:16 worktree at 29f18c9, 5056 inputs; sdecode (default): 578932 strict switches (578428 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 04:45:17 r291_01 start pid/PGID 2821049, stop 13828s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-291-run/chunks/r291_01.json --keys 481 --builds 12 --controls 4 --workers 8 --pack 5 --seed 109101 --out out/r291_01.json, MemAvailable 46 GB, running 1
+2026-12-29 04:47:17 r291_02 start pid/PGID 2821531, stop 13828s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-291-run/chunks/r291_02.json --keys 481 --builds 12 --controls 4 --workers 8 --pack 5 --seed 109102 --out out/r291_02.json, MemAvailable 38 GB, running 2
+2026-12-29 04:49:17 r291_03 start pid/PGID 2863267, stop 13828s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-291-run/chunks/r291_03.json --keys 481 --builds 12 --controls 4 --workers 8 --pack 5 --seed 109103 --out out/r291_03.json, MemAvailable 33 GB, running 3
+2026-12-29 04:51:17 r291_04 start pid/PGID 2986746, stop 1144s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-291-run/chunks/r291_04.json --keys 28 --builds 12 --controls 4 --workers 8 --pack 5 --seed 109104 --out out/r291_04.json, MemAvailable 30 GB, running 4
+2026-12-29 04:58:37 r291_04 rc=0 full 7 min, 88 builds
+2026-12-29 04:58:37 r291_04 r3-291 r291_04 (full, rc=0, 7 min, 88 builds): control code cell not set | far side not applicable 0 per verdict (control left out): confirmed 22, far side not measured 5 | total 27 
