@@ -305,6 +305,9 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
     for inst, m in (masks or {}).items():
         insts[inst]["mask"] = m
     by_net = {d["net"]: i for i, d in insts.items()}
+    # F1: an arithmetic LE whose sum nobody reads is named in the .rcf after its carry-out net (as Quartus does)
+    by_net.update({d["arith"]["cout"]: i for i, d in insts.items()
+                   if (d.get("arith") or {}).get("sum_unused") and d["arith"].get("cout")})
     by_src = {d["src"]: i for i, d in insts.items() if d.get("src")}     # instance names (ynet.py designs)
     loc_of = dict(les)
     brs = {aliases.get(k, k): v for k, v in F.branches(rcf).items()}
@@ -320,6 +323,16 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
             phys[(inst, sig)] = PHYS.get(pport)
     # LUT cells
     cin_read = {d["arith"]["cin"] for d in insts.values() if d.get("arith") and d["arith"].get("cin")}
+    # each arithmetic LE's position in its chain (0 at the start), for the carry polarity
+    by_cout_ = {d["arith"]["cout"]: i for i, d in insts.items() if d.get("arith") and d["arith"].get("cout")}
+    chain_k = {}
+    for i, d in insts.items():
+        if d.get("arith"):
+            k, cur = 0, d
+            while cur["arith"].get("cin") and cur["arith"]["cin"] in by_cout_ and k < 4096:
+                cur = insts[by_cout_[cur["arith"]["cin"]]]
+                k += 1
+            chain_k[i] = k
     for inst, d in insts.items():
         if inst not in loc_of:
             continue
@@ -360,10 +373,12 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
             # an odd LE (N2, N6, ...) drives its carry-out inverted, so its carry half (d = 0) is stored inverted when
             # a next LE reads it; an even LE reads the inverted carry, so its mask is stored with c inverted (a chain
             # start's mask doesn't depend on c)
-            le = n // 2
-            if le % 2 and ar.get("cout") in cin_read:
+            # (by position in the chain, k = 0 at its start: rd996000's chain starting at N2 showed the alternation
+            # follows the chain, not the LE's parity in its LAB; the chains fitted first all started at even LEs)
+            k = chain_k.get(inst, 0)
+            if k % 2 and ar.get("cout") in cin_read:
                 mask ^= 0x00FF
-            elif not le % 2 and ar.get("cin"):
+            elif not k % 2 and ar.get("cin"):
                 mask = sum((mask >> (i ^ 4) & 1) << i for i in range(16))
         a.lut(x, y, n, mask, perm)
     # routing and LUT input muxes

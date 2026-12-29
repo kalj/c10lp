@@ -466,3 +466,41 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+def design4(seed: int) -> str:
+    """F1 (#98), arithmetic: 1-3 blocks, each one of: a counter (+1), an accumulator (+ pins), a down-counter (- pins),
+    or a comparison (a counter against pins, the result registered); widths 4..20; some with a clock enable or a
+    synchronous load / clear from a pin. Q is the parity of a few bits of every block (so each chain is observable)."""
+    rnd = random.Random(seed ^ 0xA417)
+    pins = ["A", "B", "C", "D"]
+    lines = [f"// random design {seed}, generator 4 (mapping/designcheck.py design4: arithmetic)",
+             f"module rd{seed}(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);"]
+    obs = []
+    for b in range(rnd.randint(1, 3)):
+        w = rnd.randint(4, 20)
+        kind = rnd.choice(["cnt", "acc", "sub", "cmp"])
+        r = f"s{b}"
+        lines.append(f"  reg [{w - 1}:0] {r} = 0;")
+        k = rnd.randint(1, 4)
+        op = "{" + ", ".join(rnd.sample(pins, k)) + "}"
+        nxt = {"cnt": f"{r} + 1'b1", "acc": f"{r} + {op}", "sub": f"{r} - {op}", "cmp": f"{r} + 1'b1"}[kind]
+        ctl = rnd.choice([None, "en", "load", "sclr"])
+        cp = rnd.choice(pins)
+        if ctl == "en":
+            body = f"if ({cp}) {r} <= {nxt};"
+        elif ctl == "load":
+            body = f"if ({cp}) {r} <= {w}'d{rnd.randint(0, 2 ** min(w, 16) - 1)}; else {r} <= {nxt};"
+        elif ctl == "sclr":
+            body = f"if ({cp}) {r} <= 0; else {r} <= {nxt};"
+        else:
+            body = f"{r} <= {nxt};"
+        lines.append(f"  always @(posedge K) {body}")
+        if kind == "cmp":
+            lines.append(f"  reg c{b} = 0;")
+            lines.append(f"  always @(posedge K) c{b} <= {r} < {{{op}, {w - k}'d{rnd.randint(0, 2 ** min(w - k, 12) - 1)}}};"
+                         if w > k else f"  always @(posedge K) c{b} <= {r} < {op};")
+            obs.append(f"c{b}")
+        obs += [f"{r}[{i}]" for i in sorted(rnd.sample(range(w), min(w, rnd.randint(1, 3))))]
+    lines.append(f"  assign Q = {' ^ '.join(obs)};")
+    lines.append("endmodule")
+    return "\n".join(lines) + "\n"

@@ -359,7 +359,10 @@ def main() -> int:
             inst = next(i for i, (lx, ly, ln) in les.items() if (lx, ly, ln) == (x, y, 2 * le))
             if path and path[-1].startswith(("LOCAL_INTERCONNECT", "LOCAL_LINE")):
                 logical = asm.PORTS[j]
-                dest = f"\tdest = ( {design[inst]['net']}, {logical} ), route_port = {INV[inp]};"
+                # F1: an arithmetic LE whose sum nobody reads is named by Quartus after its carry-out net (cmp8's .rcf)
+                ar_ = design[inst].get("arith") or {}
+                dn_ = ar_["cout"] if ar_.get("sum_unused") and ar_.get("cout") else design[inst]["net"]
+                dest = f"\tdest = ( {dn_}, {logical} ), route_port = {INV[inp]};"
                 blocks[name].append((path, dest))
                 nroutes += 1
             elif not path and inp == 0:

@@ -156,6 +156,8 @@ def _one(seed: int, regions: list) -> dict:
     mx = int(os.environ.get("SV_MAXREG", "8"))
     if os.environ.get("SV_GEN") == "3":                  # issue #47's pattern on purpose (designcheck.design3)
         return run_design(f"rd{seed}", DC.design3(seed), regions)
+    if os.environ.get("SV_GEN") == "4":                  # F1 (#98): arithmetic (designcheck.design4; with C10LP_CARRY=1)
+        return run_design(f"rd{seed}", DC.design4(seed), regions)
     if os.environ.get("SV_GEN") == "2":                  # the broader generator (issue #3)
         return run_design(f"rd{seed}", DC.design2(seed, mx), regions)
     return run_design(f"rd{seed}", DC.design(seed, mx, os.environ.get("SV_ENA") == "1"), regions)
