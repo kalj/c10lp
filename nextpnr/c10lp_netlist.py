@@ -253,10 +253,27 @@ def main() -> int:
                     reach_ctl[s_].setdefault(pin[4:], set()).add((int(mm[1]), int(mm[2])))
         pin_of = {ports[p][0]: INPUTS[p] for p, d_ in dirs.items() if d_ == "input" and p in INPUTS}
         groups = {}
+        # F1 (#98): the members of a carry chain in one LAB share one LAB set: every member gets the pins (and pin
+        # controls) of all members in its LAB segment (the whole chain within a LAB; a longer one per 16 LEs), so the
+        # members' sets meet; the start then gets them (below, shifted for longer chains). Without this, each member
+        # took the few LABs nearest the box's centre for its own pins, and the sets of a comparison fed by two pins
+        # didn't meet (8 of r3-295's 600 refused)
+        seg_pins = {}
+        for m, (r, k, ln) in chain_pos.items():
+            key = (r, k // 16 if ln > 16 else 0)
+            dm = design[m]
+            seg_pins.setdefault(key, (set(), set()))
+            seg_pins[key][0].update(pin_of[n] for n in dm["inputs"].values() if n in pin_of)
+            seg_pins[key][1].update((pin_of[dm[c]], s_) for c, s_ in (("ena", 2), ("clrn", 0), ("sclr", 2))
+                                    if dm.get(c) in pin_of)
         for inst, d in sorted(design.items()):
             pins = {pin_of[n] for n in d["inputs"].values() if n in pin_of}
             # a control from a pin (enable: slot 2, async clear: slot 0): its line must feed that slot
             cpins = [(pin_of[d[c]], s_) for c, s_ in (("ena", 2), ("clrn", 0), ("sclr", 2)) if d.get(c) in pin_of]
+            if inst in chain_pos:
+                r_, k_, ln_ = chain_pos[inst]
+                sp_, sc_ = seg_pins[(r_, k_ // 16 if ln_ > 16 else 0)]
+                pins, cpins = set(sp_), sorted(sc_)
             if not (pins or cpins) or (out_le and inst in pinned):
                 continue
             labs = set.intersection(*([reach.get(p, set()) for p in pins] + [reach_ctl[s_].get(p, set())
@@ -474,6 +491,36 @@ def main() -> int:
             # a chain runs through consecutive LEs and crosses LABs from LE15. Their outputs leave over their own local
             # line or buffers; an output that can't be routed refuses the design
             regions["_chain"] = sorted(chain_pos)
+            # a region on a chain member that isn't the start (a pin-fed member's LABs; nextpnr places a chain from its
+            # start and doesn't meet a child's region): every member's LAB set, shifted to the start's LAB (a chain
+            # longer than a LAB starts k / 16 LABs above member k), intersected, becomes the start's; single-LE
+            # entries (the output LE) were already moved to the start above
+            for root in sorted({r for r, _k, _l in chain_pos.values()}):
+                allow = None
+                for m, (r, k, ln) in chain_pos.items():
+                    if r != root or m not in regions:
+                        continue
+                    ent = regions[m]
+                    if any(len(e) == 3 for e in ent):
+                        if m != root:
+                            raise SystemExit(f"{m}: an LE constraint on a carry chain member (internal)")
+                        continue
+                    dy = k // 16 if ln > 16 else 0
+                    labs_m = {(e[0], e[1] + dy) for e in ent}
+                    allow = labs_m if allow is None else allow & labs_m
+                    if m != root:
+                        del regions[m]
+                if allow is None:
+                    continue
+                if root in regions and any(len(e) == 3 for e in regions[root]):
+                    keep = [e for e in regions[root] if (e[0], e[1]) in allow]
+                    if not keep:
+                        raise SystemExit(f"carry chain from {root}: no output-LE candidate in its pin-fed members' LABs")
+                    regions[root] = keep
+                else:
+                    if not allow:
+                        raise SystemExit(f"carry chain from {root}: its pin-fed members share no reachable LAB")
+                    regions[root] = [list(l) for l in sorted(allow)]
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},
