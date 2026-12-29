@@ -514,8 +514,9 @@ def main() -> int:
         e["verdict"] = v_
         verdicts[v_] = verdicts.get(v_, 0) + 1
     n = (verdicts.get("confirmed", 0) + verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0)
-         + verdicts.get("code lacks a far cell", 0))
+         + verdicts.get("code lacks a far cell", 0) + verdicts.get("far flag (to replicate)", 0))
     k = verdicts.get("code cell not set", 0) + verdicts.get("possible extra cell", 0) + verdicts.get("code lacks a far cell", 0)
+    k += verdicts.get("far flag (to replicate)", 0)      # (lib/farrule.py FLAG: the main verdict of a far flag since 2026-12-29)
     dst = a[a.index("--out") + 1] if "--out" in a else os.path.join(OUT, "tiersample.json")
     if farspan:                                          # (the read lists are ~35,000 cells per switch: keep the count)
         for e in res.values():
