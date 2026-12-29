@@ -426,7 +426,20 @@ class Strict:
                 table = self.ccls
         return key, lab, table
 
+    # #102 (DECISIONS 2026-12-29): a code carried from its class is not certified at the rim without validation
+    # evidence there, whatever tier carries it (Kepler: a rule, not only the list of 85,426 deferred that morning, so it
+    # covers entries and later solves too)
+    _CLASS_CARRIED = ("solved for its class", "measured for its class", "measured (pooled corner)")
+
     def status(self, u: str, v: str, cells=None, tag=None) -> str:
+        r = self._status(u, v, cells, tag)
+        if os.environ.get("C10LP_GOALD") == "1" and r.startswith(self._CLASS_CARRIED):
+            import rim as _rim
+            if _rim.at_rim(u, v) and f"{u}->{v}" not in Strict.validated():
+                return "not: rim deferral: a class-carried code at the rim without validation evidence (#102)"
+        return r
+
+    def _status(self, u: str, v: str, cells=None, tag=None) -> str:
         """"rule", "measured here", "measured for its class", or a reason it isn't (starting with "not")."""
         import muxanalyse as MA
         if cells is None:
@@ -636,9 +649,11 @@ _H_LONG = "long wire into R24 / C16: waits for #80's validation"
 _H_EXIST = "not seen used by Quartus at this position: a probe showing it exists"
 _H_HOLE = "next to the LAB grid's hole: a measurement at this position"
 _H_HELD = "held: a measurement disagrees or is pending (see the reason's issue)"
+_H_RIM = "at the die's rim, deferred (#102): validation evidence at this position (a validated design using it)"
 # #93 (Kepler): the hint for each reason certify gives, by its exact text (the f-string reasons by their fixed prefix);
 # tests/test_unblock_hint.py fails on a reason in this file with no entry, so a new reason can't land on a wrong hint
 UNBLOCK = {
+    "not: rim deferral: a class-carried code at the rim without validation evidence (#102)": _H_RIM,
     "not measured": _H_NOCODE,
     "not priced": _H_NOCODE,
     "not: Quartus refuses it in forced routes and never routes it (d1_excluded.json, #54)": _H_REFUSED,
