@@ -1,0 +1,16 @@
+SV_GRID: 24 boxes of 8 x 6 LABs over the die
+rd997377: not certified (12 regions), 29 s
+rd997150: certified in 9,13,16,18, equivalent True, cross-check IDENTICAL, 29 s
+rd997473: certified in 9,19,16,24, equivalent True, cross-check IDENTICAL, 30 s
+rd997024: certified in 17,19,24,24, equivalent True, cross-check IDENTICAL, 30 s
+rd997288: certified in 17,19,24,24, equivalent True, cross-check IDENTICAL, 30 s
+rd997151: not certified (12 regions), 39 s
+rd997429: not certified (12 regions), 42 s
+rd997498: certified in 25,25,32,30, equivalent True, cross-check IDENTICAL, 17 s
+rd997517: certified in 17,13,24,18, equivalent True, cross-check IDENTICAL, 16 s
+rd997360: not certified (12 regions), 49 s
+rd997446: not certified (12 regions), 50 s
+rd997418: not certified (12 regions), 51 s
+rd997058: not certified (12 regions), 53 s
+rd997072: not certified (12 regions), 934 s
+600 fresh designs: 592 certified (98%, C2); decompiled and proven equivalent 592/592 (C5); Quartus cross-check bit-identical 592/592; false certificates 0 (C4)
