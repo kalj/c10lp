@@ -1,0 +1,9 @@
+2026-12-29 08:53:52 waiting for r3-292 all.done
+2026-12-29 09:19:36 worktree at 3384179, 5056 inputs; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-293 (fresh copy of nextpnr-f1)
+2026-12-29 09:22:05 sdecode default: 578682 strict switches (578179 LAB pips, 503 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 09:22:05 holds: rim list 87320; held before 3446; added 87320; already held 0; held after 90766
+ M out/assoc_hold.json
+2026-12-29 09:24:23 sdecode rim held: 491347 strict switches (490862 LAB pips, 485 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 09:24:54 strict-db done: chipdb 9484ab429f6b3078, tables b4df32cc89cf12e7, .fp b4df32cc89cf12e7; 86004 pips over the types
+2026-12-29 09:27:29 chipdb: 963 LAB tiles, 32 tile types, 89069 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-293/out/chipdb-10CL
+2026-12-29 09:28:23 examples_check rc=1: examples (goald): FAIL (logged, not a STOP for this measurement)
