@@ -347,6 +347,14 @@ class Strict:
         # its own issue)
         self.assoc_held = set((load("assoc_hold.json") or {}).get("held", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
         self.assoc_reason = (load("assoc_hold.json") or {}).get("held", {}) if os.environ.get("C10LP_GOALD") == "1" else {}
+        if os.environ.get("C10LP_GOALD") == "1":
+            # #102: a hold made only for lack of evidence (the rim deferral, decision A) lifts once the switch is
+            # validated (used in a design bit-identical to Quartus: the evidence it waited for); holds from a probe's
+            # verdict stay
+            why0_ = (load("assoc_hold.json") or {}).get("_held_r3276", {})
+            val_ = Strict.validated()
+            self.assoc_held -= {h for h, w in why0_.items() if h in val_ and isinstance(w, str)
+                                and (w.startswith("#102 rim deferral") or "decision A (Karl 2026-12-29)" in w)}
         if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_RIM_RULE") == "0":
             # evidence runs (#102): the holds made for lack of evidence (the rim deferral, decision A) lift with the
             # rule; holds from a probe's verdict stay (their reason names the probe)
