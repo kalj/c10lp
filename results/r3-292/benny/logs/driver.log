@@ -127,3 +127,6 @@
 2026-12-29 09:12:19 pushed: r3-292: near_0181 rc=0 (near, full, 12 min, 242 builds)
 2026-12-29 09:18:39 r292_020 rc=0 full 36 min, 767 builds
 2026-12-29 09:18:39 r292_020 r3-292 r292_020 (far, full, rc=0, 36 min, 767 builds): control code cell not set | far side not applicable 0 | no_code 0 per verdict (control left out): confirmed 310, far side not measured 90, not measured 72, far side undecided 3, too few honoured builds 2, possible extra cell 2, code lacks a far cell 1 | total 480 
+2026-12-29 09:18:44 pushed: r3-292: r292_020 rc=0 (far, full, 36 min, 767 builds)
+2026-12-29 09:18:44 near_0191 rc=0 full 6 min, 157 builds
+2026-12-29 09:18:44 near_0191 r3-292 near_0191 (near, full, rc=0, 6 min, 157 builds): control code cell not set | far side not applicable 0 | no_code 0 per verdict (control left out): confirmed 95, not measured 1, too few honoured builds 1 | total 97 
