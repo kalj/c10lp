@@ -10,6 +10,27 @@ How to read the output below:
 - "new" counts builds with ALL those cells set (out of honoured builds), and controls with any of them set (out of controls).
 
 ```
+C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32 | r3-292: 6/2, cells [(68, 44), (69, 45)] | all cells 15/30 (any 15), controls 4/6
+C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30 | r3-292: 5/2, cells [(67, 173), (69, 172)] | all cells 19/30 (any 19), controls 4/6
+C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16 | no old far-set record | new honoured 30, controls 6
+LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2 | no old far-set record | new honoured 28, controls 3
+LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5 | r3-289: 6/2, cells [(68, 44), (69, 45), (170, 42)] | all cells 13/27 (any 14), controls 2/6
+LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18 | r3-292: 6/2, cells [(105, 1647), (108, 1646)] | all cells 12/30 (any 12), controls 2/6
+LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1 | r3-289: 6/2, cells [(73, 1933)] | all cells 6/28 (any 6), controls 1/4
+LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I10 | local-289: 6/2, cells [(134, 241), (136, 241)] | all cells 14/29 (any 14), controls 3/4
+LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7 | local-289: 6/2, cells [(134, 280), (136, 280)] | all cells 18/30 (any 18), controls 3/4
+LE_BUFFER_X3_Y1_N0_I19->R4_X4_Y1_N0_I14 | r3-289z: 6/2, cells [(140, 75), (142, 75)] | all cells 14/27 (any 14), controls 4/6
+LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11 | no old far-set record | new honoured 0, controls 0
+LE_BUFFER_X6_Y1_N0_I16->R4_X6_Y1_N0_I10 | r3-283: 4/2, cells [(137, 78)] | all cells 9/29 (any 9), controls 3/5
+LE_BUFFER_X8_Y2_N0_I17->R4_X5_Y2_N0_I25 | r3-289z: 6/2, cells [(312, 146), (314, 147)] | all cells 15/29 (any 15), controls 3/6
+R4_X1_Y1_N0_I23->LOCAL_INTERCONNECT_X1_Y1_N0_I32 | r3-289: 5/2, cells [(173, 68), (174, 68)] | all cells 9/23 (any 9), controls 1/2
+R4_X2_Y11_N0_I15->R4_X5_Y11_N0_I14 | r3-289z: 6/2, cells [(70, 767), (73, 767)] | all cells 21/30 (any 21), controls 3/6
+R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20 | r3-292: 6/2, cells [(210, 75), (212, 75)] | all cells 17/30 (any 17), controls 2/5
+R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21 | r3-292: 6/2, cells [(68, 44), (69, 45)] | all cells 14/26 (any 15), controls 4/5
+R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10 | r3-292: 6/2, cells [(208, 162), (209, 162)] | all cells 20/30 (any 20), controls 2/6
+R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33 | r3-292: 5/2, cells [(1599, 1975), (1602, 1974)] | all cells 1/28 (any 1), controls 1/5
+R4_X34_Y20_N0_I14->R4_X37_Y20_N0_I15 | local-289: 6/2, cells [(1705, 1389)] | all cells 7/30 (any 7), controls 1/6
+R4_X7_Y1_N0_I31->R4_X3_Y1_N0_I30 | local-289: 6/2, cells [(416, 51)] | all cells 19/29 (any 19), controls 6/6
 ```
 
 In all 18 flaws with an old record, the old far cells are set in only part of the builds that use the hop
