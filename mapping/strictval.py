@@ -322,6 +322,13 @@ def main() -> int:
         if os.environ.get("SV_GRID_X"):                 # only boxes overlapping these columns ("x0,x1"), e.g. a boundary
             gx0, gx1 = map(int, os.environ["SV_GRID_X"].split(","))
             regions = [r for r in regions if int(r["box"].split(",")[0]) <= gx1 and int(r["box"].split(",")[2]) >= gx0]
+        if os.environ.get("SV_RIM") == "1":
+            # #102 evidence runs: only boxes touching the die's rim (lib/rim.py: X <= 2, X >= 37, Y1, Y28), so the
+            # designs' routes use rim switches (r3-296 over the whole die: 89 rim switches in 600 identical designs)
+            def _touch(b):
+                x0_, y0_, x1_, y1_ = map(int, b.split(","))
+                return x0_ <= 2 or x1_ >= 37 or y0_ <= 1 or y1_ >= 28
+            regions = [r for r in regions if _touch(r["box"])]
         print(f"SV_GRID: {len(regions)} boxes of {w_} x {h_} LABs over the die", flush=True)
     elif os.environ.get("SV_REGIONS"):
         # issue #5: only these boxes ("x0,y0,x1,y1;..."), in this order (e.g. outside the measured area)
