@@ -13,6 +13,12 @@ found, what had and hadn't caught it, and how it is contained.
 | 2026-12-29 | `LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1`: the code lacks a far cell, (73, 1933) | until the hold of 2026-12-29 | No | r3-289 (benny), as above. Position: corner X1Y28 | Held |
 | 2026-12-29 | `LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5`: the code lacks a far cell, (68, 44) / (69, 45) / (170, 42) | until the hold of 2026-12-29 | No | r3-289 (benny), as above. Position: corner X1Y1 | Held |
 | 2026-12-29 | `R4_X34_Y20_N0_I14->R4_X37_Y20_N0_I15`: the code lacks a far cell, (1705, 1389) | until the hold of 2026-12-29 | No | r3-289 (zen's chunk 03, results/local-289/). Position: R4 ending at X37, the right edge-near columns | Held |
+| 2026-12-29 | `LE_BUFFER_X3_Y1_N0_I19->R4_X4_Y1_N0_I14`: the code lacks a far cell, (140, 75), (142, 75) | until the hold of 2026-12-29 morning | No | r3-289z (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
+| 2026-12-29 | `R4_X2_Y11_N0_I15->R4_X5_Y11_N0_I14`: the code lacks a far cell, (70, 767), (73, 767) | until the hold of 2026-12-29 morning | No | r3-289z (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
+| 2026-12-29 | `LE_BUFFER_X8_Y2_N0_I17->R4_X5_Y2_N0_I25`: the code lacks a far cell, (312, 146), (314, 147) | until the hold of 2026-12-29 morning | No | r3-289z (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
+| 2026-12-29 | `LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I10`: the code lacks a far cell, (134, 241), (136, 241) | until the hold of 2026-12-29 morning | No | r3-289 zen 06-07 (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
+| 2026-12-29 | `R4_X7_Y1_N0_I31->R4_X3_Y1_N0_I30`: the code lacks a far cell, (416, 51) | until the hold of 2026-12-29 morning | No | r3-289 zen 06-07 (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
+| 2026-12-29 | `LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7`: the code lacks a far cell, (134, 280), (136, 280) | until the hold of 2026-12-29 morning | No | r3-289 zen 06-07 (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
 
 **The entries' honest figure after the re-check:** 3 faulty codes found in the 42,421 switches #71 and #78 entered
 (r3-278 / r3-279 / r3-283, 28 Dec). All three were at edge positions, where #46, #60, #72 and #74 also sat; the re-check of every
@@ -21,3 +27,5 @@ class-carried certified switch at the edges and around the hole (r3-281) is done
 **The rate where it was measured** (Kepler, 2026-12-28): among the held switches without position-level evidence, 1 faulty code in about 3,700 probes measured (r3-283's 1,945 and zen's four chunks' ~1,760); quote that figure, not the earlier estimate from 2 in 298. All three flaws sit at edge positions (X37 / X38, X4 / X5, Y1).
 
 **r3-289 (29 Dec):** 4 more "code lacks a far cell" in about 4,700 measured switches of r3-281's unevidenced group (benny's 3,066 + zen's chunks 01-04): 3 at the X1 corners, 1 at X37. Again edges.
+
+**After r3-289 / r3-289z (29 Dec, morning):** 13 flaws in all, every one at the die's rim (X1-X5, X36-X40, Y1-Y4, Y28 corners). Kepler on #102: rim rule proposed; the rim sample (r3-292) measures the class-carried codes there.
