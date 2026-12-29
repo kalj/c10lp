@@ -25,6 +25,7 @@ st = certify.Strict(m)
 free = certify.Strict(m)
 free.assoc_held = set()
 free.class_held = set()
+VAL = certify.Strict.validated()          # identical-build evidence: own_design's calibration set
 n = 0
 with gzip.open(sys.argv[1], "wt") as f:
     for h in sorted(x if isinstance(x, str) else "->".join(x) for x in st.observed()):
@@ -34,6 +35,6 @@ with gzip.open(sys.argv[1], "wt") as f:
         except Exception as e:                                    # noqa: BLE001  (the export must not stop on one PIP)
             b = None
         f.write(json.dumps({"pip": h, "bits": sorted(map(list, b)) if b else None, "status": st.status(u, v),
-                            "tier": free._status(u, v)}) + "\n")
+                            "tier": free._status(u, v), "validated": h in VAL}) + "\n")
         n += 1
 print(n, "PIPs exported")

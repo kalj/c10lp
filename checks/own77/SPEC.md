@@ -78,3 +78,22 @@ set per bit, shrinking by intersection (0.7 GB on a synthetic 500 builds of 2,50
 uncoded PIP first. Two more controls: a bit that travels with an uncoded PIP is no candidate on its coded
 companion; a build marked `"filtered": true` has D1 skipped (a zone-filtered bit list makes code bits outside the
 filter read as missing: 2,889 of the first run's 2,927 D1 instances).
+
+### Version 3 (after benny's second run and Tycho's question on replication, 2026-12-29)
+
+What the second run showed (`results/own77/v2`, 726a182; my reading on #77): of the 263 candidates on certified
+PIPs in the routing zone, 93 (35%) sit on PIPs with identical-build evidence, where a missing bit is impossible; that
+is about the share of validated PIPs in the table, so the list as a whole carries little signal. A candidate from
+500 builds is a screening result, as a far flag is (#74).
+
+- **Calibration** is now part of every run: the table may mark PIPs `"validated"` (export_bits.py does), and the
+  findings give the validated share among candidates against the share among all eligible certified PIPs.
+- **Judge** (`--judge findings.json`): the replication, on any set of builds and best on the whole corpus. Per
+  candidate: the bit set in h of H builds with the PIP, in k of K builds where its destination is undriven, in s of S
+  builds where another source drives the destination. Replicated when H >= 12, K >= 6, h / H >= 0.9, k = 0.
+- **A1d**: destination-level candidates for bits that A1 loses to a sibling (benny's seeded miss).
+- **--baseline**: a code bit set in the empty design is not "missing" (the 5 certified D1 pairs of the second run),
+  and certified PIPs with such a bit are counted (S5).
+- The uncoded-PIP list holds only PIPs in at least 10 builds, with their build count.
+
+Controls: 17 checks.
