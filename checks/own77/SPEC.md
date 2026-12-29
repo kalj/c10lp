@@ -52,7 +52,7 @@ are (benny), on a builds file in the format of the docstring, and only its findi
 | D1 missing | a bit of an on-PIP's code is not set in the build |
 | D2 unowned | a set bit is in no on-PIP's code; split into "owned in the table by a PIP that is off" and "in nobody's code"; builds with uncoded PIPs are marked, since unowned bits are expected there |
 | D3 double | a set bit is in the codes of two on-PIPs into different destinations |
-| A1 candidate missing bit | over all builds: a bit set and unowned in n >= 3 builds with PIP p and in no build without p ("n of m builds with p") |
+| A1 candidate missing bit | for a bit set and unowned in n >= 3 builds: the PIPs on in every one of those builds. If one of them has no code, the bit is put down to it (a candidate code for that PIP) and is no candidate. Otherwise each coded PIP with n / m >= 0.3 is a candidate, listed when at most 3 PIPs fit |
 | A2 shared-bit verdict | for each bit the table gives to two destinations: in builds with exactly one side on, is it set? |
 
 Controls (`test_own_design.py`, synthetic builds): clean builds report nothing; a cleared code bit (D1); a stray
@@ -69,3 +69,12 @@ What comes back to the issue: `findings.json` (counts, PIP names, bit positions,
 of builds). Two inputs, kept apart: the corpus sample (about 500 builds), and the probe builds of the 21 flaws
 with their controls. The second is the checker's real control: A1 must name each flaw's PIP with its missing far
 bits. If it names fewer than 21, the difference is the finding.
+
+### Version 2 of A1 (after benny's first run, 2026-12-29)
+
+The first version kept a counter per (PIP, bit) pair: 60 GB on 500 builds, and 158,725 candidates, because every
+corpus build has PIPs without a code whose bits are unowned and co-occur with everything. Version 2 keeps one PIP
+set per bit, shrinking by intersection (0.7 GB on a synthetic 500 builds of 2,500 PIPs), and puts a bit down to an
+uncoded PIP first. Two more controls: a bit that travels with an uncoded PIP is no candidate on its coded
+companion; a build marked `"filtered": true` has D1 skipped (a zone-filtered bit list makes code bits outside the
+filter read as missing: 2,889 of the first run's 2,927 D1 instances).

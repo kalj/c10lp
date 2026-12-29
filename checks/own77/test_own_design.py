@@ -48,6 +48,16 @@ bl = [build(f"f{i}", [P[4], P[(i + 5) % 9 + 9]], extra=[far]) for i in range(4)]
 r = D.run(code, cert, bl)
 got = [x for x in r["A1 candidates"] if x["pip"] == P[4] and tuple(x["bit"]) == far]
 check("a PIP with a far bit its code lacks: A1 names the PIP and the bit", len(got) == 1 and got[0]["builds"] == 4 and got[0]["of builds with the pip"] == 5, r["A1 candidates"][:3])
+# an uncoded PIP that always travels with a coded one: its bits are put down to it, and are no candidate on the coded PIP
+unc = "R24_X1_Y1_N0_I0->C4_X9_Y9_N0_I1"
+bl2 = [dict(build(f"u{i}", [P[6], P[(i + 1) % 5 + 9]], extra=[(8888, 1, 1)]), pips=[P[6], P[(i + 1) % 5 + 9], unc]) for i in range(4)]
+r = D.run(code, cert, bl2 + clean[:2])
+check("a bit that travels with an uncoded PIP: put down to it, no candidate on its coded companion",
+      r["counts"].get("A1 bits explained by an uncoded PIP") == 1 and not r["A1 candidates"]
+      and r["A1 uncoded PIPs (bits put down to them)"].get(unc) == 1, r["counts"])
+# a filtered build: D1 is skipped
+r = D.run(code, cert, [dict(build("x", [P[0]], drop=[next(iter(code[P[0]]))]), filtered=True)])
+check("a build with filtered set bits: D1 skipped", r["counts"]["D1 missing (pip, bit) pairs"] == 0)
 # control for A1: the same bit also set in a build without the PIP is not a candidate
 r = D.run(code, cert, bl + [build("y", [P[1]], extra=[far])])
 check("the same bit also set without the PIP: no A1 candidate", not [x for x in r["A1 candidates"] if tuple(x["bit"]) == far])
