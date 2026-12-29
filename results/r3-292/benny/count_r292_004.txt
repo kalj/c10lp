@@ -1,0 +1,3 @@
+r3-292 r292_004 (far, full, rc=0, 38 min, 768 builds): control code cell not set | far side not applicable 0 | no_code 0
+per verdict (control left out): confirmed 377, far side not measured 60, not measured 36, too few honoured builds 6, possible extra cell 1 | total 480
+  R4_X35_Y4_N0_I15->LOCAL_INTERCONNECT_X37_Y4_N0_I14: possible extra cell, code [[13, -64], [14, -63]], extra [[10, -71], [10, -70]], honoured 5, controls 0
