@@ -1,0 +1,9 @@
+r3-291 r291_01 (full, rc=0, 56 min, 1480 builds): control code cell not set | far side not applicable 0
+per verdict (control left out): confirmed 393, far side not measured 85, far side undecided 2 | total 480
+r3-291 r291_02 (full, rc=0, 59 min, 1521 builds): control code cell not set | far side not applicable 0
+per verdict (control left out): confirmed 419, far side not measured 61 | total 480
+r3-291 r291_03 (full, rc=0, 59 min, 1500 builds): control code cell not set | far side not applicable 0
+per verdict (control left out): confirmed 406, far side not measured 73, too few honoured builds 1 | total 480
+r3-291 r291_04 (full, rc=0, 7 min, 88 builds): control code cell not set | far side not applicable 0
+per verdict (control left out): confirmed 22, far side not measured 5 | total 27
+total over 4 chunks (controls left out): confirmed 1240, far side not measured 224, far side undecided 2, too few honoured builds 1 | total 1467
