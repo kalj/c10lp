@@ -1,0 +1,76 @@
+# r3-292 (benny, chunks r292_001..020 + near parts) at 29f18c9; zen ran 021-028 (025-028 dropped per coordinator)
+# 20 far chunks + 10 near parts, 15372 builds; all controls 'code cell not set'; far side not applicable 652 (all re-run at position)
+# totals (far side not applicable counted in their near parts): confirmed 7879, far side not measured 1138, not measured 516, too few honoured builds 27, far side undecided 17, possible extra cell 17, code lacks a far cell 6
+
+r292_002   far  rc=0  31 min  644 builds control 'code cell not set' na 79: confirmed 318, far side not measured 69, not measured 14 | total 401
+r292_001   far  rc=0  34 min  770 builds control 'code cell not set' na 0: confirmed 433, far side not measured 39, not measured 7, far side undecided 1 | total 480
+r292_003   far  rc=0  35 min  685 builds control 'code cell not set' na 52: confirmed 334, far side not measured 68, not measured 24, possible extra cell 2 | total 428
+near_0021  near rc=0   7 min  128 builds control 'code cell not set' na 0: confirmed 76, possible extra cell 2, too few honoured builds 1 | total 79
+r292_004   far  rc=0  38 min  768 builds control 'code cell not set' na 0: confirmed 377, far side not measured 60, not measured 36, too few honoured builds 6, possible extra cell 1 | total 480
+near_0031  near rc=0   6 min   85 builds control 'code cell not set' na 0: confirmed 52 | total 52
+r292_005   far  rc=0  37 min  766 builds control 'code cell not set' na 0: confirmed 407, far side not measured 52, not measured 18, too few honoured builds 3 | total 480
+r292_007   far  rc=0  34 min  705 builds control 'code cell not set' na 40: confirmed 392, far side not measured 47, not measured 1 | total 440
+r292_006   far  rc=0  38 min  770 builds control 'code cell not set' na 0: confirmed 431, far side not measured 39, not measured 10 | total 480
+r292_008   far  rc=0  37 min  711 builds control 'code cell not set' na 35: confirmed 341, far side not measured 64, not measured 40 | total 445
+near_0071  near rc=0   5 min   66 builds control 'code cell not set' na 0: confirmed 40 | total 40
+near_0081  near rc=0   5 min   58 builds control 'code cell not set' na 0: confirmed 33, not measured 1, too few honoured builds 1 | total 35
+r292_009   far  rc=0  39 min  768 builds control 'code cell not set' na 0: confirmed 397, not measured 42, far side not measured 36, too few honoured builds 5 | total 480
+r292_012   far  rc=0  27 min  535 builds control 'code cell not set' na 147: confirmed 291, far side not measured 40, not measured 2 | total 333
+r292_010   far  rc=0  38 min  766 builds control 'code cell not set' na 0: confirmed 397, far side not measured 53, not measured 29, possible extra cell 1 | total 480
+r292_011   far  rc=0  36 min  747 builds control 'code cell not set' na 10: confirmed 395, far side not measured 70, not measured 4, code lacks a far cell 1 | total 470
+near_0111  near rc=0   4 min   19 builds control 'code cell not set' na 0: confirmed 10 | total 10
+near_0121  near rc=0  11 min  237 builds control 'code cell not set' na 0: confirmed 142, not measured 4, too few honoured builds 1 | total 147
+r292_013   far  rc=0  36 min  723 builds control 'code cell not set' na 28: confirmed 338, far side not measured 62, not measured 49, far side undecided 2, too few honoured builds 1 | total 452
+near_0131  near rc=0   5 min   47 builds control 'code cell not set' na 0: confirmed 27, possible extra cell 1 | total 28
+r292_014   far  rc=0  38 min  769 builds control 'code cell not set' na 0: confirmed 357, far side not measured 61, not measured 56, too few honoured builds 3, far side undecided 2, code lacks a far cell 1 | total 480
+r292_015   far  rc=0  38 min  764 builds control 'code cell not set' na 0: confirmed 366, far side not measured 56, not measured 51, far side undecided 3, possible extra cell 2, code lacks a far cell 1, too few honoured builds 1 | total 480
+r292_016   far  rc=0  38 min  767 builds control 'code cell not set' na 0: confirmed 412, far side not measured 50, not measured 18 | total 480
+r292_018   far  rc=0  26 min  530 builds control 'code cell not set' na 150: confirmed 273, far side not measured 51, not measured 3, far side undecided 2, code lacks a far cell 1 | total 330
+r292_017   far  rc=0  35 min  741 builds control 'code cell not set' na 14: confirmed 387, far side not measured 71, possible extra cell 3, not measured 2, too few honoured builds 1, code lacks a far cell 1, far side undecided 1 | total 466
+near_0171  near rc=0   4 min   24 builds control 'code cell not set' na 0: confirmed 14 | total 14
+r292_019   far  rc=0  32 min  613 builds control 'code cell not set' na 97: confirmed 288, far side not measured 60, not measured 31, far side undecided 3, possible extra cell 1 | total 383
+near_0181  near rc=0  12 min  242 builds control 'code cell not set' na 0: confirmed 146, possible extra cell 2, too few honoured builds 1, not measured 1 | total 150
+r292_020   far  rc=0  36 min  767 builds control 'code cell not set' na 0: confirmed 310, far side not measured 90, not measured 72, far side undecided 3, too few honoured builds 2, possible extra cell 2, code lacks a far cell 1 | total 480
+near_0191  near rc=0   6 min  157 builds control 'code cell not set' na 0: confirmed 95, not measured 1, too few honoured builds 1 | total 97
+
+# flagged (possible extra cell / code lacks a far cell / far side undecided) with code, extra, honoured, controls:
+near_0021   LE_BUFFER_X39_Y18_N0_I15->LOCAL_INTERCONNECT_X38_Y18_N0_I7: possible extra cell, code [[13, -27], [15, -27]], extra [[10, -30], [10, -25], [10, -24]], honoured 6, controls 0
+near_0021   LE_BUFFER_X39_Y22_N0_I20->LOCAL_INTERCONNECT_X39_Y22_N0_I35: possible extra cell, code [[-16, -43], [-13, -44]], extra [[-19, -41], [-17, -42]], honoured 4, controls 0
+near_0131   LE_BUFFER_X24_Y28_N0_I7->LOCAL_INTERCONNECT_X23_Y28_N0_I3: possible extra cell, code [[13, -11], [15, -11]], extra [[10, -17], [10, -16], [10, -9], [10, -8]], honoured 6, controls 0
+near_0181   LE_BUFFER_X21_Y28_N0_I24->LOCAL_INTERCONNECT_X20_Y28_N0_I12: possible extra cell, code [[13, -55], [15, -56]], extra [[10, -63], [10, -62], [10, -55], [10, -54], [10, -47]], honoured 6, controls 0
+near_0181   LE_BUFFER_X7_Y28_N0_I13->LOCAL_INTERCONNECT_X6_Y28_N0_I6: possible extra cell, code [[13, -23], [15, -23]], extra [[10, -30]], honoured 6, controls 0
+r292_001    C4_X40_Y24_N0_I13->LOCAL_INTERCONNECT_X40_Y24_N0_I1: far side undecided, code [[13, -4], [15, -4]], extra None, honoured 6, controls 2
+r292_003    LE_BUFFER_X39_Y24_N0_I7->C4_X38_Y20_N0_I14: possible extra cell, code [[19, 268], [20, 269]], extra [[16, 267]], honoured 6, controls 2
+r292_003    LE_BUFFER_X39_Y27_N0_I7->C4_X38_Y23_N0_I14: possible extra cell, code [[19, 268], [20, 269]], extra [[19, 271], [21, 270]], honoured 6, controls 0
+r292_004    R4_X35_Y4_N0_I15->LOCAL_INTERCONNECT_X37_Y4_N0_I14: possible extra cell, code [[13, -64], [14, -63]], extra [[10, -71], [10, -70]], honoured 5, controls 0
+r292_010    C4_X36_Y28_N0_I1->LOCAL_INTERCONNECT_X36_Y28_N0_I1: possible extra cell, code [[13, -4], [14, -3]], extra [[10, -9], [10, -8], [10, -1], [10, 0]], honoured 6, controls 0
+r292_011    C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32: code lacks a far cell, code [[-16, -19], [-15, -20]], extra None, honoured 6, controls 2
+r292_013    R4_X2_Y2_N0_I10->C4_X2_Y3_N0_I7: far side undecided, code [[19, -112], [21, -112]], extra None, honoured 5, controls 2
+r292_013    R4_X6_Y1_N0_I10->LOCAL_INTERCONNECT_X7_Y1_N0_I35: far side undecided, code [[-16, -43], [-15, -44]], extra None, honoured 5, controls 2
+r292_014    R4_X1_Y1_N0_I31->LOCAL_INTERCONNECT_X4_Y1_N0_I37: far side undecided, code [[-16, -60], [-14, -60]], extra None, honoured 6, controls 2
+r292_014    R4_X1_Y3_N0_I26->LOCAL_INTERCONNECT_X1_Y3_N0_I10: far side undecided, code [[14, -43]], extra None, honoured 6, controls 2
+r292_014    R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10: code lacks a far cell, code [[19, -128], [22, -128]], extra None, honoured 6, controls 2
+r292_015    C4_X22_Y27_N0_I10->LOCAL_INTERCONNECT_X22_Y28_N0_I0: possible extra cell, code [[13, 0], [15, 0]], extra [[10, -8], [10, -1], [10, 0]], honoured 6, controls 0
+r292_015    R4_X1_Y1_N0_I4->LOCAL_INTERCONNECT_X4_Y1_N0_I19: far side undecided, code [[-19, -18], [-17, -17]], extra None, honoured 6, controls 2
+r292_015    R4_X27_Y28_N0_I7->LOCAL_INTERCONNECT_X28_Y28_N0_I7: possible extra cell, code [[13, -28], [15, -27]], extra [[10, -25], [10, -24]], honoured 6, controls 0
+r292_015    R4_X2_Y28_N0_I9->LOCAL_INTERCONNECT_X4_Y28_N0_I9: far side undecided, code [[14, -40]], extra None, honoured 6, controls 2
+r292_015    R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33: code lacks a far cell, code [[-16, -27], [-13, -28]], extra None, honoured 5, controls 2
+r292_015    R4_X3_Y1_N0_I9->LOCAL_INTERCONNECT_X4_Y1_N0_I23: far side undecided, code [[-18, -41], [-17, -41]], extra None, honoured 6, controls 2
+r292_017    C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30: code lacks a far cell, code [[-14, -3]], extra None, honoured 5, controls 2
+r292_017    C4_X1_Y3_N0_I7->LOCAL_INTERCONNECT_X2_Y5_N0_I23: far side undecided, code [[-18, -41], [-17, -42]], extra None, honoured 5, controls 2
+r292_017    C4_X2_Y26_N0_I8->LOCAL_INTERCONNECT_X2_Y26_N0_I4: possible extra cell, code [[13, -16], [14, -16]], extra [[10, -24], [10, -17], [10, -16], [10, -9], [10, -8]], honoured 6, controls 0
+r292_017    C4_X30_Y28_N0_I9->LOCAL_INTERCONNECT_X30_Y28_N0_I11: possible extra cell, code [[13, -47], [15, -48]], extra [[10, -55], [10, -54]], honoured 6, controls 0
+r292_017    LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2: possible extra cell, code [[-19, 1], [-17, 1]], extra [[-15, -6]], honoured 6, controls 2
+r292_018    LE_BUFFER_X1_Y27_N0_I14->C4_X1_Y23_N0_I16: far side undecided, code [[19, 258], [21, 258]], extra None, honoured 6, controls 2
+r292_018    LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18: code lacks a far cell, code [[19, 240], [21, 240]], extra None, honoured 6, controls 2
+r292_018    LE_BUFFER_X1_Y8_N0_I10->C4_X1_Y4_N0_I15: far side undecided, code [[19, 265], [22, 265]], extra None, honoured 5, controls 2
+r292_019    LE_BUFFER_X3_Y3_N0_I9->C4_X2_Y4_N0_I4: far side undecided, code [[19, -87], [20, -88]], extra None, honoured 5, controls 2
+r292_019    R4_X10_Y28_N0_I10->LOCAL_INTERCONNECT_X11_Y28_N0_I10: possible extra cell, code [[13, -44], [15, -43]], extra [[10, -47], [10, -46], [10, -39], [10, -38]], honoured 6, controls 0
+r292_019    R4_X2_Y28_N0_I14->LOCAL_INTERCONNECT_X3_Y28_N0_I13: far side undecided, code [[13, -60], [15, -59]], extra None, honoured 6, controls 2
+r292_019    R4_X6_Y1_N0_I10->LOCAL_INTERCONNECT_X8_Y1_N0_I35: far side undecided, code [[-15, -44]], extra None, honoured 6, controls 2
+r292_020    R4_X1_Y1_N0_I19->LOCAL_INTERCONNECT_X3_Y1_N0_I17: far side undecided, code [[-18, -5], [-17, -6]], extra None, honoured 6, controls 2
+r292_020    R4_X2_Y1_N0_I22->LOCAL_INTERCONNECT_X3_Y1_N0_I32: far side undecided, code [[-16, -19], [-15, -19]], extra None, honoured 6, controls 2
+r292_020    R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20: code lacks a far cell, code [[-18, -21], [-17, -22]], extra None, honoured 6, controls 2
+r292_020    R4_X6_Y1_N0_I22->LOCAL_INTERCONNECT_X6_Y1_N0_I32: far side undecided, code [[-16, -19], [-14, -19]], extra None, honoured 6, controls 2
+r292_020    R4_X6_Y28_N0_I14->LOCAL_INTERCONNECT_X8_Y28_N0_I13: possible extra cell, code [[13, -59], [15, -60]], extra [[10, -63], [10, -62], [10, -55], [10, -54]], honoured 6, controls 0
+r292_020    R4_X9_Y28_N0_I1->LOCAL_INTERCONNECT_X11_Y28_N0_I1: possible extra cell, code [[13, -4], [15, -3]], extra [[10, -9], [10, -8], [10, -1], [10, 0]], honoured 6, controls 0
