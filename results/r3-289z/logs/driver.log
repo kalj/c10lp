@@ -4,3 +4,6 @@
 2026-12-29 04:09:32 p289_local_10 start pid/PGID 3650367, stop 8056s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-289z-run/chunks/p289_local_10.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 10710 --out out/p289_local_10.json, MemAvailable 40 GB, running 3
 2026-12-29 04:37:12 p289_local_08 rc=0 full 31 min, 764 builds
 2026-12-29 04:37:12 p289_local_08 far side not applicable: 0
+2026-12-29 04:37:15 pushed: r3-289z: p289_local_08 rc=0 (full, 31 min, 764 builds)
+2026-12-29 04:39:35 p289_local_09 rc=0 full 32 min, 761 builds
+2026-12-29 04:39:35 p289_local_09 far side not applicable: 0
