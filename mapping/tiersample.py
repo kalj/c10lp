@@ -25,6 +25,8 @@ The error rate's 95% upper bound (Clopper-Pearson) over the measured keys is pri
   (--farspan N --hops FILE: #60's far-end measurement: every routing-zone cell of the LABs along each switch's long
    wire, up to N LABs either way, read in every build and control, minus what the build's own routes explain)
   (--at FILE: a JSON list of switches "u->v": each key measured at that switch's position, one per key; #52)
+  (--near FILE: a JSON list of switches "u->v": each switch at its own position with its model code, one entry per
+   switch, near side only: for switches without a long wire; those without a model code are listed in _no_code)
   (--pack K: up to K probes / controls share one build in place of random context nets; shuffled partners)
   (--from-partial FILE: the verdicts from a stopped run's FILE (its --out + ".partial"), with the run's own arguments)
 Builds go to C10LP_FUZZ (default out/tiersample_builds/): bitstreams, never pushed.
@@ -102,6 +104,7 @@ def main() -> int:
                 at[ks_] = (u_, v_, pv_[1], pv_[2])
         prov = sorted(at)
     far, mcode = {}, {}
+    no_code = []                                         # --near: listed switches without a model code
     if "--cells" in a:
         # #60: hops (any certification source) with cells far from their code that may belong to it ({"held": {hop:
         # [[frame, row, ...], ...]}}, out/assoc_hold.json); each measured at its own position with its model cells as
@@ -121,6 +124,33 @@ def main() -> int:
             far[h] = [(c[0], c[1]) for c in cs]
             mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
         prov = sorted(at)
+    if "--near" in a:
+        # r3-289b (2026-12-29): the near-side probe of each listed switch ("u->v") at its own position, with the code
+        # the switch model certifies it with (any source: class-carried codes too), one entry per switch (--at keeps one
+        # per accepted key). For switches without a long wire, whose code lies within the LAB: no far side to read. A
+        # switch without a model code is not probed (fail-closed: listed in "_no_code")
+        import switchmodel as S_
+        import lutpos as LP_
+        m_ = S_.Model()
+        for h in json.load(open(a[a.index("--near") + 1])):
+            u_, v_ = h.split("->")
+            pv_ = CS.parse(v_)
+            a0 = CS.vanchor(pv_[1], pv_[2], anc) if pv_ else None
+            mc = m_.bits(u_, v_) or []
+            if not (a0 and mc):
+                no_code.append(h)
+                continue
+            at[h] = (u_, v_, pv_[1], pv_[2])
+            mcode[h] = [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc]
+        if at:
+            # the run's own control: the first switch again, with one code cell moved one row (a code that can't be
+            # right): it must come out "code cell not set", or the run can't catch a wrong code (zero needs a control)
+            h0 = sorted(at)[0]
+            at[h0 + "#seeded"] = at[h0]
+            mcode[h0 + "#seeded"] = [[mcode[h0][0][0], mcode[h0][0][1] + 1]] + mcode[h0][1:]
+        prov = sorted(at)
+        print(f"--near: {len(at) - bool(at)} switches with a model code (+ 1 seeded control), {len(no_code)} without "
+              f"(not probed)", flush=True)
     farspan = int(a[a.index("--farspan") + 1]) if "--farspan" in a else 0
     far_na = {}                                           # --hops switches the far-span measurement can't take
     if farspan:
@@ -496,6 +526,8 @@ def main() -> int:
                 if k_ in e:
                     e[k_] = [[c for c in x if tuple(c) not in bgfar] for x in e[k_]]
             e["far background cells"] = len(bgfar)
+    if no_code:
+        res["_no_code"] = no_code
     if far_na:
         res["_far_side_not_applicable"] = far_na
         print(f"far side not applicable (not measured): {len(far_na)} of the --hops switches, e.g. "
