@@ -1,0 +1,5 @@
+r3-292 r292_018 (far, full, rc=0, 26 min, 530 builds): control code cell not set | far side not applicable 150 | no_code 0
+per verdict (control left out): confirmed 273, far side not measured 51, not measured 3, far side undecided 2, code lacks a far cell 1 | total 330
+  LE_BUFFER_X1_Y27_N0_I14->C4_X1_Y23_N0_I16: far side undecided, code [[19, 258], [21, 258]], extra None, honoured 6, controls 2
+  LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18: code lacks a far cell, code [[19, 240], [21, 240]], extra None, honoured 6, controls 2
+  LE_BUFFER_X1_Y8_N0_I10->C4_X1_Y4_N0_I15: far side undecided, code [[19, 265], [22, 265]], extra None, honoured 5, controls 2
