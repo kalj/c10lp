@@ -1,0 +1,9 @@
+# r3-301b at 4e382ac (worktree c10lp-r3-297 moved; NEXTPNR_DIR=nextpnr-r3-297): sdecode: 576312 strict switches (575818 LAB pips, 494 more from pin paths) -> /home/kalle/claude-c1; strict db 464a6cc9fcd32ef3, tables 76ae60311f0d6bb5; examples: examples (goald): FAIL
+## pilot: rc=143, 63 min, --jobs 12, MemAvailable min 8 GB
+rd1001102: certified in 1,1,8,6, equivalent True, cross-check IDENTICAL, 427 s
+rd1001119: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 404 s
+rd1001108: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 1689 s
+rd1001107: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 2512 s
+## pilot (20 designs): 19 identical, 330 new rim PIPs, 17.37 per design (gate >= 1.55)
+## big: rc=143, 0 min, --jobs 12, MemAvailable min 2 GB
+SV_GRID: 9 boxes of 8 x 6 LABs over the die
