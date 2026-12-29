@@ -1,0 +1,177 @@
+r3-295 refusals: 14 of 600 (seed 997000, SV_GEN=4, C10LP_CARRY=1, 9f6a7ae)
+
+## rd997024: causes {'placement': 12}, 40 s
+// random design 997024, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997024(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [12:0] s0 = 0;
+  always @(posedge K) s0 <= s0 - {D, A, B};
+  assign Q = s0[10];
+endmodule
+
+
+## rd997058: causes {'placement': 12}, 55 s
+// random design 997058, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997058(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [13:0] s0 = 0;
+  always @(posedge K) s0 <= s0 + 1'b1;
+  reg c0 = 0;
+  always @(posedge K) c0 <= s0 < {{A, D}, 12'd108};
+  reg [19:0] s1 = 0;
+  always @(posedge K) s1 <= s1 - {C};
+  reg [18:0] s2 = 0;
+  always @(posedge K) if (B) s2 <= s2 + {D};
+  assign Q = c0 ^ s0[3] ^ s0[11] ^ s1[9] ^ s2[1] ^ s2[15] ^ s2[16];
+endmodule
+
+
+## rd997072: causes {'placement': 3, 'timeout': 2}, 1200 s (budget)
+// random design 997072, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997072(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [12:0] s0 = 0;
+  always @(posedge K) s0 <= s0 + {C, A, B};
+  reg [16:0] s1 = 0;
+  always @(posedge K) if (C) s1 <= s1 + 1'b1;
+  reg c1 = 0;
+  always @(posedge K) c1 <= s1 < {{D, A, C, B}, 13'd3413};
+  reg [4:0] s2 = 0;
+  always @(posedge K) if (A) s2 <= s2 + 1'b1;
+  assign Q = s0[0] ^ s0[4] ^ s0[5] ^ c1 ^ s1[4] ^ s2[1] ^ s2[2];
+endmodule
+
+
+## rd997150: causes {'placement': 12}, 37 s
+// random design 997150, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997150(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [4:0] s0 = 0;
+  always @(posedge K) s0 <= s0 - {D, C, A};
+  assign Q = s0[3];
+endmodule
+
+
+## rd997151: causes {'placement': 12}, 39 s
+// random design 997151, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997151(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [19:0] s0 = 0;
+  always @(posedge K) if (D) s0 <= 20'd44577; else s0 <= s0 + {B, D, A};
+  reg [19:0] s1 = 0;
+  always @(posedge K) if (B) s1 <= 20'd50252; else s1 <= s1 + 1'b1;
+  reg c1 = 0;
+  always @(posedge K) c1 <= s1 < {{A, C, B}, 17'd322};
+  reg [18:0] s2 = 0;
+  always @(posedge K) if (C) s2 <= s2 + 1'b1;
+  reg c2 = 0;
+  always @(posedge K) c2 <= s2 < {{A, D, C, B}, 15'd1879};
+  assign Q = s0[1] ^ c1 ^ s1[7] ^ s1[19] ^ c2 ^ s2[6] ^ s2[18];
+endmodule
+
+
+## rd997288: causes {'placement': 12}, 38 s
+// random design 997288, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997288(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [7:0] s0 = 0;
+  always @(posedge K) s0 <= s0 - {A, B, D};
+  assign Q = s0[7];
+endmodule
+
+
+## rd997360: causes {'placement': 12}, 49 s
+// random design 997360, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997360(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [3:0] s0 = 0;
+  always @(posedge K) if (D) s0 <= 0; else s0 <= s0 + {B};
+  reg [18:0] s1 = 0;
+  always @(posedge K) s1 <= s1 + 1'b1;
+  reg c1 = 0;
+  always @(posedge K) c1 <= s1 < {{D, C, A}, 16'd1901};
+  reg [19:0] s2 = 0;
+  always @(posedge K) if (A) s2 <= s2 + {D, B, A, C};
+  assign Q = s0[2] ^ c1 ^ s1[11] ^ s1[15] ^ s2[7] ^ s2[8] ^ s2[17];
+endmodule
+
+
+## rd997377: causes {'placement': 11, 'routing: no path': 1}, 27 s
+// random design 997377, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997377(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [5:0] s0 = 0;
+  always @(posedge K) if (B) s0 <= 0; else s0 <= s0 + {D, B};
+  reg [13:0] s1 = 0;
+  always @(posedge K) if (B) s1 <= s1 + 1'b1;
+  reg c1 = 0;
+  always @(posedge K) c1 <= s1 < {{D, A, B}, 11'd1806};
+  reg [10:0] s2 = 0;
+  always @(posedge K) if (A) s2 <= 11'd224; else s2 <= s2 + 1'b1;
+  reg c2 = 0;
+  always @(posedge K) c2 <= s2 < {{D, B, A, C}, 7'd11};
+  assign Q = s0[0] ^ s0[2] ^ c1 ^ s1[2] ^ s1[8] ^ c2 ^ s2[4] ^ s2[9];
+endmodule
+
+
+## rd997418: causes {'placement': 12}, 54 s
+// random design 997418, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997418(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [12:0] s0 = 0;
+  always @(posedge K) if (A) s0 <= 13'd1598; else s0 <= s0 + 1'b1;
+  reg [19:0] s1 = 0;
+  always @(posedge K) if (B) s1 <= s1 + 1'b1;
+  reg c1 = 0;
+  always @(posedge K) c1 <= s1 < {{A, C, D, B}, 16'd3854};
+  assign Q = s0[10] ^ c1 ^ s1[13];
+endmodule
+
+
+## rd997429: causes {'placement': 12}, 42 s
+// random design 997429, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997429(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [17:0] s0 = 0;
+  always @(posedge K) if (C) s0 <= s0 + 1'b1;
+  reg c0 = 0;
+  always @(posedge K) c0 <= s0 < {{A, C, D, B}, 14'd3323};
+  reg [17:0] s1 = 0;
+  always @(posedge K) if (D) s1 <= 0; else s1 <= s1 + 1'b1;
+  reg c1 = 0;
+  always @(posedge K) c1 <= s1 < {{B, D, A, C}, 14'd367};
+  reg [18:0] s2 = 0;
+  always @(posedge K) if (D) s2 <= 19'd57857; else s2 <= s2 + 1'b1;
+  reg c2 = 0;
+  always @(posedge K) c2 <= s2 < {{D, A, B, C}, 15'd2230};
+  assign Q = c0 ^ s0[1] ^ s0[2] ^ s0[16] ^ c1 ^ s1[0] ^ s1[7] ^ s1[12] ^ c2 ^ s2[16];
+endmodule
+
+
+## rd997446: causes {'placement': 9, 'routing: no path': 3}, 54 s
+// random design 997446, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997446(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [18:0] s0 = 0;
+  always @(posedge K) if (C) s0 <= s0 + 1'b1;
+  reg c0 = 0;
+  always @(posedge K) c0 <= s0 < {{A, C, B}, 16'd1340};
+  assign Q = c0 ^ s0[2] ^ s0[11] ^ s0[14];
+endmodule
+
+
+## rd997473: causes {'placement': 12}, 39 s
+// random design 997473, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997473(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [9:0] s0 = 0;
+  always @(posedge K) s0 <= s0 - {B, A, C, D};
+  assign Q = s0[8];
+endmodule
+
+
+## rd997498: causes {'placement': 12}, 43 s
+// random design 997498, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997498(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [19:0] s0 = 0;
+  always @(posedge K) if (B) s0 <= s0 + {B, D};
+  assign Q = s0[14];
+endmodule
+
+
+## rd997517: causes {'placement': 12}, 42 s
+// random design 997517, generator 4 (mapping/designcheck.py design4: arithmetic)
+module rd997517(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);
+  reg [13:0] s0 = 0;
+  always @(posedge K) if (C) s0 <= s0 - {C, A, B, D};
+  assign Q = s0[10];
+endmodule
+
