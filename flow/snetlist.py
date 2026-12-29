@@ -217,6 +217,11 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         if pv is None:
             problems.append(f"LE X{x}Y{y} N{n} takes the carry with no LE before it (stray carry select): refused")
             continue
+        if pv not in usedset and pv not in carry_set:
+            # #98 condition 3: below a chain's end Quartus leaves an empty LE ('00', no LUT cells: 448 of 476 chain
+            # builds) or a plain one ('10'); a carry LE after an LE that isn't placed never occurs: a stray select
+            problems.append(f"LE X{x}Y{y} N{n} takes the carry from an LE that isn't placed (stray carry select): refused")
+            continue
         inputs[(x, y, n, 0)] = cout(*pv)
     regs = []
     for x, y, n in sorted(usedset | carry_set):
