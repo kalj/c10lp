@@ -98,3 +98,7 @@
 2026-12-29 08:32:36 r292_018 start pid/PGID 1231791, stop 8056s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-292-run/chunks/r292_018.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 1092018 --out out/r292_018.json, MemAvailable 30 GB, running 4
 2026-12-29 08:39:37 r292_015 rc=0 full 38 min, 764 builds
 2026-12-29 08:39:37 r292_015 r3-292 r292_015 (far, full, rc=0, 38 min, 764 builds): control code cell not set | far side not applicable 0 | no_code 0 per verdict (control left out): confirmed 366, far side not measured 56, not measured 51, far side undecided 3, possible extra cell 2, code lacks a far cell 1, too few honoured builds 1 | total 480 
+2026-12-29 08:39:41 pushed: r3-292: r292_015 rc=0 (far, full, 38 min, 764 builds)
+2026-12-29 08:39:41 r292_019 start pid/PGID 1980583, stop 8056s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-292-run/chunks/r292_019.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 1092019 --out out/r292_019.json, MemAvailable 36 GB, running 4
+2026-12-29 08:41:21 r292_016 rc=0 full 38 min, 767 builds
+2026-12-29 08:41:21 r292_016 r3-292 r292_016 (far, full, rc=0, 38 min, 767 builds): control code cell not set | far side not applicable 0 | no_code 0 per verdict (control left out): confirmed 412, far side not measured 50, not measured 18 | total 480 
