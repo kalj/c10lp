@@ -738,8 +738,11 @@ def main() -> int:
             ch.add_node(members)
     if CARRY and cross_lab_link():
         # F1: LE15's carry-out joined to CARRY_DN of the LAB below, wherever that is a LAB tile
+        # only at boundaries a Quartus build showed (carry_links.json "boundaries", Kepler on #98: a class-level link
+        # applied everywhere is what failed at the edges for routing)
+        bnd = {tuple(b) for b in json.load(open(os.path.join(OUT, "carry_links.json"))).get("boundaries", [])}
         for x, y in sorted(labs):
-            if (x, y - 1) in labs:
+            if (x, y - 1) in labs and (x, y) in bnd:
                 ch.add_node([NodeWire(x, y, "LE15_COUT"), NodeWire(x, y - 1, "CARRY_DN")])
     ch.add_node([NodeWire(0, 0, "GCLK")] + [NodeWire(x, y, "GCLK") for x, y in sorted(labs)]
                 + [NodeWire(x, y, "GCLK") for (x, y), nm in sorted(tnames.items()) if nm.startswith("M9K_")])
