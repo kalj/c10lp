@@ -1,0 +1,6 @@
+# r3-294 at 742ac67 (NEXTPNR_DIR=nextpnr-r3-294, fresh copy of nextpnr-f1): sdecode: 488935 strict switches (488450 LAB pips, 485 more from pin paths) -> /home/kalle/claude-c1; strict db 51f2b578d090b91b, tables d7e46ca5ea0afe0c; examples: examples (goald): PASS
+## small: rc=0, 17 min, --jobs 12, MemAvailable min 47 GB
+rd994597: certified in 1,25,8,30, equivalent True, cross-check IDENTICAL, 18 s
+rd994598: certified in 17,1,24,6, equivalent True, cross-check IDENTICAL, 16 s
+rd994599: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 16 s
+600 fresh designs: 600 certified (100%, C2); decompiled and proven equivalent 600/600 (C5); Quartus cross-check bit-identical 600/600; false certificates 0 (C4)
