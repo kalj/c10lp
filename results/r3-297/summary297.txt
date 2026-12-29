@@ -4,3 +4,20 @@ rd1000299: certified in 25,1,32,6, equivalent True, cross-check IDENTICAL, 16 s
 rd1000015: certified in 1,25,8,30, equivalent True, cross-check IDENTICAL, 667 s
 rd1000270: certified in 1,25,8,30, equivalent True, cross-check IDENTICAL, 165 s
 600 fresh designs: 600 certified (100%, C2); decompiled and proven equivalent 600/600 (C5); Quartus cross-check bit-identical 600/600; false certificates 0 (C4)
+strictval_goald_wd_benny20261229rimbox: 600 identical designs; rim-list switches used 120 distinct, 165 uses; designs using any 89
+boxes used (identical designs: box -> designs, rim-list uses):
+  33,19,40,24: 44 designs, 20 rim uses
+  17,1,24,6: 40 designs, 0 rim uses
+  1,7,8,12: 40 designs, 0 rim uses
+  33,13,40,18: 40 designs, 17 rim uses
+  1,1,8,6: 40 designs, 1 rim uses
+  9,1,16,6: 40 designs, 0 rim uses
+  1,25,8,30: 40 designs, 15 rim uses
+  17,25,24,30: 40 designs, 2 rim uses
+  33,7,40,12: 40 designs, 5 rim uses
+  25,25,32,30: 40 designs, 11 rim uses
+  33,25,40,30: 40 designs, 40 rim uses
+  25,1,32,6: 40 designs, 0 rim uses
+  9,25,16,30: 40 designs, 9 rim uses
+  33,1,40,6: 40 designs, 9 rim uses
+  1,19,8,24: 36 designs, 36 rim uses
