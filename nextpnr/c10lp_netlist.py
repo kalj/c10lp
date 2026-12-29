@@ -84,8 +84,9 @@ def main() -> int:
     if carry:
         by_src = {d["src"]: i for i, d in design.items()}
         for ch in ynet.chains(luts, regs, ports)[0]:
-            for k, nm_ in enumerate(ch):
-                chain_pos[by_src[nm_]] = (by_src[ch[0]], k, len(ch))
+            extra = 1 if f"{ch[-1]}$cout" in by_src else 0         # a carry-out brought out by one more LE (ynet.pack)
+            for k, nm_ in enumerate(ch + ([f"{ch[-1]}$cout"] if extra else [])):
+                chain_pos[by_src[nm_]] = (by_src[ch[0]], k, len(ch) + extra)
     out_net = ports[[p for p, d in dirs.items() if d == "output"][0]][0]
     if len(clocks) > 1:
         # one global clock is all the flow supports: refuse rather than put every register on one of them (issue #14)

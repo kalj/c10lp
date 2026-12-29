@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import collections
 import json
+import os
 import re
 import sys
 
@@ -144,6 +145,40 @@ def pack(luts: dict, regs: dict, carry: bool = False):
         if ar:
             raise SystemExit(f"{len(ar)} carry-chain LE(s) (e.g. {ar[0]}): carry chains aren't supported by this stage yet "
                              "(#98); build without C10LP_CARRY")
+    if carry:
+        # F1 (#98): a carry-out read by logic (a comparison's result) can't leave the chain except through one more LE:
+        # as Quartus does, the chain gets an extra arithmetic LE whose sum is its carry-in (mask: sum = c, the upper
+        # half's c = 1 entries, 0xF000), and the logic reads that LE's output. Only at a chain's end: a carry-out read
+        # by logic and by the next LE would need the chain split there (refused)
+        ar = {n: L for n, L in luts.items() if L.get("arith")}
+        nxt_ci = {L["arith"]["cin"] for L in ar.values() if L["arith"]["cin"]}
+        read = {v for L in luts.values() for v in L["inputs"].values()} | {r["d"] for r in regs.values()} \
+            | {v for r in regs.values() for k, v in r.items() if k in ("ena", "clrn", "sclr")}
+        luts, regs = dict(luts), {k: dict(v) for k, v in regs.items()}
+        for n, L in sorted(ar.items()):
+            co = L["arith"]["cout"]
+            if not co or co not in read:
+                continue
+            if co in nxt_ci:
+                raise SystemExit(f"{n}: its carry-out feeds the next LE and logic: a chain split isn't supported (#98)")
+            new = f"{co}$co"
+            for m, M in list(luts.items()):
+                if co in M["inputs"].values():
+                    luts[m] = dict(M, inputs={p: (new if v == co else v) for p, v in M["inputs"].items()})
+            for r in regs.values():
+                for k in ("d", "ena", "clrn", "sclr"):
+                    if r.get(k) == co:
+                        r[k] = new
+            luts[f"{n}$cout"] = dict(mask=0xF000, inputs={}, out=new, arith=dict(cin=co, cout=None, start=False))
+        # an arithmetic LE whose sum nobody reads (a comparison's chain): Quartus then stores only the carry half, in
+        # another cell layout (docs/RESULTS.md "Arithmetic mode"), which the assembler doesn't write yet: refused, not
+        # built with a layout Quartus never uses (cmp8: certified and proven, but 33 core bits from Quartus's build)
+        read2 = {v for L in luts.values() for v in L["inputs"].values()} | {r["d"] for r in regs.values()} \
+            | {v for r in regs.values() for k, v in r.items() if k in ("ena", "clrn", "sclr")}
+        unused = [n for n, L in luts.items() if L.get("arith") and L["out"] not in read2 and not n.endswith("$cout")]
+        if unused and os.environ.get("C10LP_CARRY_SUM_UNUSED") != "1":
+            raise SystemExit(f"{len(unused)} arithmetic LE(s) whose sum is unused (e.g. {unused[0]}, a comparison): "
+                             f"Quartus's carry-only layout isn't modelled yet (#98)")
     loads = collections.Counter()
     for l in luts.values():
         for v in l["inputs"].values():
