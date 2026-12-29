@@ -10,11 +10,14 @@ feature-bit table: it reads only WHAT is switched on (FASM v2 lines), never whic
 Rules (SPEC.md has the reasoning; E = error, W = warning):
   E1 two-drivers      a wire, LE input port or control-mux output with two different sources switched on
   E2 floating-source  a wire that is read (by a PIP, an LE input or a control mux) and has no path back to a driver
-  E3 driven-driver    a primary driver (LE_BUFFER, IO_DATAIN, LOCAL_LINE) used as the destination of a PIP
+  E3 driven-driver    a primary driver (LE_BUFFER, IO_DATAIN, LOCAL_LINE) used as the destination of a PIP; an output
+                      select of an LE (OSEL.SECOND_PATH<p>) that would drive a buffer outside the LE's own pair
   E4 dead-le-output   an LE output (LE_BUFFER or LOCAL_LINE) is read, but that LE has neither a LUT nor a register
   E5 undriven-input   a LUT's function depends on an input with nothing switched onto it (and no carry / feedback)
   E6 no-clock         an LE with a register in a LAB with no clock switched on
   E7 no-control       an LE using ENA / SCLR / CLRN in a LAB whose control mux for it has no source
+  E9 carry-chain      an LE takes the carry (CIN.CHAIN) but the LE before it in the chain has no LUT, or the chain
+                      crosses a LAB boundary that is not in carry_boundaries.json
   E8 unknown-feature  a line this checker cannot interpret (fail closed), or a RAW.* bit
   W1 unused-input     a source is switched onto a LUT input the function does not depend on
   W2 stub             a routing wire is driven and nothing reads it
@@ -24,6 +27,7 @@ from __future__ import annotations
 import collections
 import json
 import re
+import os
 import sys
 
 WIRE = re.compile(r"^[A-Z0-9_]+_X\d+_Y\d+_N\d+_I\d+$")
@@ -77,6 +81,17 @@ def parse(text: str):
             continue
         unknown.append(raw)
     return pips, les, labs, unknown
+
+
+def carry_boundaries() -> set:
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "carry_boundaries.json")
+    return {tuple(b) for b in json.load(open(p))["boundaries"]}
+
+
+def carry_prev(k):
+    """The LE whose carry-out LE k reads (#90, Tycho 2026-12-29): slot N - 2, or for slot 0 slot 30 of the LAB above."""
+    x, y, n = k
+    return (x, y, n - 2) if n else (x, y + 1, 30)
 
 
 def depends(init: int, k: int) -> bool:
@@ -145,9 +160,24 @@ def check(text: str) -> list[dict]:
             ctl_lab[(int(m[1]), int(m[2]))].add(d)
         if d.startswith("BLK_CLK_BUF_"):
             clk_lab.add((int(m[1]), int(m[2])))
+    feeds_chain = {carry_prev(k) for k, le in les.items() if "CIN.CHAIN" in le["flags"]}
+    bnd = None
     for k, le in sorted(les.items()):
         nm = f"LAB_X{k[0]}_Y{k[1]}.LE{k[2]}"
         fl = le["flags"]
+        if "CIN.CHAIN" in fl:
+            pv = carry_prev(k)
+            if pv not in les or "init" not in les[pv]:
+                add("E9 carry-chain", "E", nm, f"takes the carry of LE{pv[2]} at X{pv[0]}Y{pv[1]}, which has no LUT")
+            if k[2] == 0:
+                bnd = carry_boundaries() if bnd is None else bnd
+                if (k[0], k[1] + 1) not in bnd:               # listed by the upper LAB (carry_boundaries.json)
+                    add("E9 carry-chain", "E", nm, "the chain crosses a LAB boundary with no Quartus evidence")
+        for f in fl:
+            if f.startswith("OSEL.SECOND_PATH"):
+                p_ = f[len("OSEL.SECOND_PATH"):]
+                if p_ not in ("0", "1"):                          # drives LE_BUFFER I<N + p>: its own pair only
+                    add("E3 driven-driver", "E", nm, f"{f}: would drive LE_BUFFER I{k[2]}+{p_}, outside the LE's own pair")
         if "init" in le:
             perm = le.get("perm")
             if perm is None or sorted(perm) != [0, 1, 2, 3]:
@@ -160,6 +190,8 @@ def check(text: str) -> list[dict]:
                 if dep and not drv:
                     if "CIN.CHAIN" in fl and p in ("DATAC", "DATAD"):
                         continue                                  # carry LE: c from the chain, d reads 1 by design (#98)
+                    if k in feeds_chain and p == "DATAD":
+                        continue                                  # a chain start: arithmetic too, no CIN.CHAIN (A4)
                     free.append(p)
                 if drv and not dep:
                     add("W1 unused-input", "W", f"{nm}.{p}", "a source is switched on; the function ignores it")

@@ -77,6 +77,21 @@ fb = next(l for l in lines if l.endswith(".FEEDBACK"))
 le_ = fb.rsplit(".", 1)[0]
 expect("feedback without a register", "\n".join(l for l in lines if l != le_ + ".FFPAIR"), "E5")
 expect("feedback plus a source on DATAC", base + f"\n{le_}.DATAC.LOCAL_INTERCONNECT_X1_Y1_N0_I0\n", "E1")
+# 8b. carry chains (A4, E9): a start + one carry LE is clean; the carry LE without its start, a second-path select
+#     outside the LE's pair, and a chain across an unlisted boundary are flagged
+ch = ("\nLAB_X30_Y20.LE4.LUT.INIT[15:0] = 16'h33CC\nLAB_X30_Y20.LE4.LUT.PERM[7:0] = 8'b11100100\nLAB_X30_Y20.LE4.USED\n"
+      "LAB_X30_Y20.LE4.DATAA.LOCAL_INTERCONNECT_X6_Y9_N0_I19\n"
+      "LAB_X30_Y20.LE6.LUT.INIT[15:0] = 16'h6666\nLAB_X30_Y20.LE6.LUT.PERM[7:0] = 8'b11100100\nLAB_X30_Y20.LE6.CIN.CHAIN\n"
+      "LAB_X30_Y20.LE6.DATAA.LOCAL_INTERCONNECT_X6_Y9_N0_I19\n")
+e_, w_ = rules(base + ch)
+if e_:
+    print(f"FAIL: a clean two-LE chain has errors: {sorted(e_)}: {[f for f in drc.check(base + ch) if f['severity'] == 'E'][:2]}")
+    ok = False
+else:
+    print("ok: a clean two-LE carry chain: 0 errors (the start's unconnected d is accepted)")
+expect("a carry LE whose predecessor is empty", base + "\n".join(l for l in ch.splitlines() if ".LE4." not in l) + "\n", "E9")
+expect("a second-path select outside the LE's pair", base + "\nLAB_X6_Y9.LE6.OSEL.SECOND_PATH2\n", "E3")
+expect("a chain across an unlisted boundary", base + ch.replace("X30_Y20.LE4", "X30_Y99.LE30").replace("X30_Y20.LE6", "X30_Y98.LE0"), "E9")
 # 9. unknown feature and raw bit: refused
 expect("an unknown feature", base + "\nLAB_X6_Y9.LE6.SOMETHING_NEW\n", "E8")
 expect("a raw bit", base + "\nRAW.SET_F100_B10_P3\n", "E8")
