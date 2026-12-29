@@ -1,0 +1,8 @@
+r3-292 r292_020 (far, full, rc=0, 36 min, 767 builds): control code cell not set | far side not applicable 0 | no_code 0
+per verdict (control left out): confirmed 310, far side not measured 90, not measured 72, far side undecided 3, too few honoured builds 2, possible extra cell 2, code lacks a far cell 1 | total 480
+  R4_X1_Y1_N0_I19->LOCAL_INTERCONNECT_X3_Y1_N0_I17: far side undecided, code [[-18, -5], [-17, -6]], extra None, honoured 6, controls 2
+  R4_X2_Y1_N0_I22->LOCAL_INTERCONNECT_X3_Y1_N0_I32: far side undecided, code [[-16, -19], [-15, -19]], extra None, honoured 6, controls 2
+  R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20: code lacks a far cell, code [[-18, -21], [-17, -22]], extra None, honoured 6, controls 2
+  R4_X6_Y1_N0_I22->LOCAL_INTERCONNECT_X6_Y1_N0_I32: far side undecided, code [[-16, -19], [-14, -19]], extra None, honoured 6, controls 2
+  R4_X6_Y28_N0_I14->LOCAL_INTERCONNECT_X8_Y28_N0_I13: possible extra cell, code [[13, -59], [15, -60]], extra [[10, -63], [10, -62], [10, -55], [10, -54]], honoured 6, controls 0
+  R4_X9_Y28_N0_I1->LOCAL_INTERCONNECT_X11_Y28_N0_I1: possible extra cell, code [[13, -4], [15, -3]], extra [[10, -9], [10, -8], [10, -1], [10, 0]], honoured 6, controls 0
