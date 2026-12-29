@@ -10,3 +10,6 @@
 2026-12-29 09:28:25 pushed: r3-293: setup (rim held: 491347 strict switches (490862 LAB pips, 485 more from pin paths) -> /home/kalle/claude-c1)
 2026-12-29 09:28:25 small start pid/PGID 2204096: SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_wd_benny20261229_rim.json 300 993000 --jobs 12 --regions 12
 2026-12-29 09:37:45 small rc=0 9 min MemAvailable min 43 GB
+2026-12-29 09:37:48 pushed: r3-293: small batch (300) done
+2026-12-29 09:37:48 big start pid/PGID 2517180: SV_MAXREG=120 SV_DESIGN_BUDGET=3600 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_big_benny20261229_rim.json 60 993500 --jobs 12 --regions 12
+2026-12-29 09:56:28 big rc=0 18 min MemAvailable min 52 GB
