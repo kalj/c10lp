@@ -347,6 +347,12 @@ class Strict:
         # its own issue)
         self.assoc_held = set((load("assoc_hold.json") or {}).get("held", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
         self.assoc_reason = (load("assoc_hold.json") or {}).get("held", {}) if os.environ.get("C10LP_GOALD") == "1" else {}
+        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_RIM_RULE") == "0":
+            # evidence runs (#102): the holds made for lack of evidence (the rim deferral, decision A) lift with the
+            # rule; holds from a probe's verdict stay (their reason names the probe)
+            why_ = (load("assoc_hold.json") or {}).get("_held_r3276", {})
+            self.assoc_held -= {h for h, w in why_.items() if isinstance(w, str)
+                                and (w.startswith("#102 rim deferral") or "decision A (Karl 2026-12-29)" in w)}
         # and whole class keys (a class measured at some rows and applied at others lacked a cell 278 rows away:
         # rd99532, 2026-12-16)
         self.class_held = set((load("assoc_hold.json") or {}).get("held_class_keys", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
