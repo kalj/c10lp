@@ -15,3 +15,6 @@
 2026-12-29 12:42:35 examples logged only (validation database with C10LP_PREFER)
 2026-12-29 12:42:35 small start pid/PGID 171189: SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_wd_benny20261229rim.json 600 999000 --jobs 12 --regions 12
 2026-12-29 13:02:55 small rc=0 20 min MemAvailable min 46 GB
+2026-12-29 13:02:58 pushed: r3-296: small batch (600) done
+2026-12-29 13:02:58 big start pid/PGID 799934: SV_MAXREG=120 SV_DESIGN_BUDGET=3600 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_big_benny20261229rim.json 120 999500 --jobs 12 --regions 12
+2026-12-29 13:27:38 big rc=0 24 min MemAvailable min 50 GB
