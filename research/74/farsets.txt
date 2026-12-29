@@ -1,0 +1,44 @@
+== C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16
+   (no far-set record found)
+== LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11
+   (no far-set record found)
+== LE_BUFFER_X6_Y1_N0_I16->R4_X6_Y1_N0_I10
+   r3-283/r3283_chunk05.json.gz             honoured 4 ctl 2  all-builds-not-ctl [(137, 78)]  majority [(137, 78), (138, 43), (173, 43)]
+== R4_X1_Y1_N0_I23->LOCAL_INTERCONNECT_X1_Y1_N0_I32
+   r3-289/r3289_chunk08.json.gz             honoured 5 ctl 2  all-builds-not-ctl [(173, 68), (174, 68)]  majority [(173, 68), (174, 68), (176, 43)]
+== LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1
+   r3-289/r3289_chunk19.json.gz             honoured 6 ctl 2  all-builds-not-ctl [(73, 1933)]  majority [(73, 1933)]
+== LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5
+   r3-289/r3289_chunk19.json.gz             honoured 6 ctl 2  all-builds-not-ctl [(68, 44), (69, 45), (170, 42)]  majority [(68, 44), (69, 45), (170, 42)]
+== R4_X34_Y20_N0_I14->R4_X37_Y20_N0_I15
+   local-289/tp_p289_local_03.json.gz       honoured 6 ctl 2  all-builds-not-ctl [(1705, 1389)]  majority [(1705, 1389)]
+== LE_BUFFER_X3_Y1_N0_I19->R4_X4_Y1_N0_I14
+   r3-289z/r3289z_p289_local_08.json.gz     honoured 6 ctl 2  all-builds-not-ctl [(140, 75), (142, 75)]  majority [(140, 75), (142, 75)]
+   r3-292/benny/r3292_r292_018.json.gz      honoured 6 ctl 2  all-builds-not-ctl []  majority []
+== R4_X2_Y11_N0_I15->R4_X5_Y11_N0_I14
+   r3-289z/r3289z_p289_local_09.json.gz     honoured 6 ctl 2  all-builds-not-ctl [(70, 767), (73, 767)]  majority [(70, 767), (73, 767)]
+== LE_BUFFER_X8_Y2_N0_I17->R4_X5_Y2_N0_I25
+   r3-289z/r3289z_p289_local_09.json.gz     honoured 6 ctl 2  all-builds-not-ctl [(312, 146), (314, 147)]  majority [(312, 146), (314, 147)]
+== LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I10
+   local-289/tp_p289_local_06.json.gz       honoured 6 ctl 2  all-builds-not-ctl [(134, 241), (136, 241)]  majority [(134, 241), (136, 241)]
+== R4_X7_Y1_N0_I31->R4_X3_Y1_N0_I30
+   local-289/tp_p289_local_06.json.gz       honoured 6 ctl 2  all-builds-not-ctl [(416, 51)]  majority [(416, 51)]
+== LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7
+   local-289/tp_p289_local_07.json.gz       honoured 6 ctl 2  all-builds-not-ctl [(134, 280), (136, 280)]  majority [(134, 280), (136, 280)]
+== R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21
+   r3-292/zen/tp_r292_022.json.gz           honoured 6 ctl 2  all-builds-not-ctl [(68, 44), (69, 45)]  majority [(68, 44), (69, 45), (170, 42)]
+== C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32
+   r3-292/benny/r3292_r292_011.json.gz      honoured 6 ctl 2  all-builds-not-ctl [(68, 44), (69, 45)]  majority [(68, 44), (69, 45), (70, 34), (71, 35)]
+== R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10
+   r3-292/benny/r3292_r292_014.json.gz      honoured 6 ctl 2  all-builds-not-ctl [(208, 162), (209, 162)]  majority [(208, 162), (209, 162)]
+== R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33
+   r3-292/benny/r3292_r292_015.json.gz      honoured 5 ctl 2  all-builds-not-ctl [(1599, 1975), (1602, 1974)]  majority [(1599, 1975), (1602, 1974)]
+== LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18
+   r3-292/benny/r3292_r292_018.json.gz      honoured 6 ctl 2  all-builds-not-ctl [(105, 1647), (108, 1646)]  majority [(105, 1647), (108, 1646)]
+== C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30
+   r3-292/benny/r3292_r292_017.json.gz      honoured 5 ctl 2  all-builds-not-ctl [(67, 173), (69, 172)]  majority [(67, 173), (69, 172)]
+== R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20
+   r3-292/benny/r3292_r292_020.json.gz      honoured 6 ctl 2  all-builds-not-ctl [(210, 75), (212, 75)]  majority [(210, 75), (212, 75)]
+== LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2
+   r3-292/benny/r3-292c/r3292c_far.json.gz  honoured 10 ctl 2  all-builds-not-ctl []  majority []
+   r3-292/benny/r3292_r292_017.json.gz      honoured 6 ctl 2  all-builds-not-ctl []  majority []
