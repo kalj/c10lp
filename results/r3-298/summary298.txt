@@ -1,0 +1,6 @@
+# r3-298 at 21ecbb6 (worktree c10lp-r3-297 moved; NEXTPNR_DIR=nextpnr-r3-297): sdecode: 578629 strict switches (578126 LAB pips, 503 more from pin paths) -> /home/kalle/claude-c1; strict db 4341b9a9394c715d, tables 1d6d2c0066075a2b; examples: examples (goald): FAIL
+## big: rc=0, 45 min, --jobs 12, MemAvailable min 51 GB
+rd999983: certified in 17,25,24,30, equivalent True, cross-check IDENTICAL, 951 s
+rd1000000: certified in 9,25,16,30, equivalent True, cross-check IDENTICAL, 914 s
+rd999985: certified in 17,25,24,30, equivalent True, cross-check IDENTICAL, 1813 s
+240 fresh designs: 240 certified (100%, C2); decompiled and proven equivalent 240/240 (C5); Quartus cross-check bit-identical 240/240; false certificates 0 (C4)
