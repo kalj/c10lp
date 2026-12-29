@@ -21,6 +21,12 @@ found, what had and hadn't caught it, and how it is contained.
 | 2026-12-29 | `LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7`: the code lacks a far cell, (134, 280), (136, 280) | until the hold of 2026-12-29 morning | No | r3-289 zen 06-07 (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
 | 2026-12-29 | `R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21`: the code lacks a far cell | until the hold of 2026-12-29 07:45 | No | r3-292, the rim sample (one probe per (key, rim class)); its group (3 switches, Y1) held | Held |
 | 2026-12-29 | `C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32`: the code lacks a far cell (honoured 6, 2 controls) | until the hold of 2026-12-29 08:05 | No | r3-292 (benny, r292_011); its group (4 switches, X1) held | Held |
+| 2026-12-29 | `R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10`: code lacks a far cell (honoured 6, 2 controls) | until the holds of 2026-12-29 morning | No | r3-292, the rim sample (benny; results/r3-292/benny/); its (key, rim class) group held | Held; the whole unevidenced rim deferred |
+| 2026-12-29 | `R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33`: code lacks a far cell (honoured 5, 2 controls) | until the holds of 2026-12-29 morning | No | r3-292, the rim sample (benny; results/r3-292/benny/); its (key, rim class) group held | Held; the whole unevidenced rim deferred |
+| 2026-12-29 | `LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18`: code lacks a far cell (honoured 6, 2 controls) | until the holds of 2026-12-29 morning | No | r3-292, the rim sample (benny; results/r3-292/benny/); its (key, rim class) group held | Held; the whole unevidenced rim deferred |
+| 2026-12-29 | `C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30`: code lacks a far cell (honoured 5, 2 controls) | until the holds of 2026-12-29 morning | No | r3-292, the rim sample (benny; results/r3-292/benny/); its (key, rim class) group held | Held; the whole unevidenced rim deferred |
+| 2026-12-29 | `R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20`: code lacks a far cell (honoured 6, 2 controls) | until the holds of 2026-12-29 morning | No | r3-292, the rim sample (benny; results/r3-292/benny/); its (key, rim class) group held | Held; the whole unevidenced rim deferred |
+| 2026-12-29 | `LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2`: an extra cell (-15, -6) set in all 10 honoured builds, in neither of 2 controls (r3-292c): the code lacks it | until the holds of 2026-12-29 morning | No | r3-292, the rim sample (benny; results/r3-292/benny/); its (key, rim class) group held | Held; the whole unevidenced rim deferred |
 
 **The entries' honest figure after the re-check:** 3 faulty codes found in the 42,421 switches #71 and #78 entered
 (r3-278 / r3-279 / r3-283, 28 Dec). All three were at edge positions, where #46, #60, #72 and #74 also sat; the re-check of every
@@ -31,3 +37,5 @@ class-carried certified switch at the edges and around the hole (r3-281) is done
 **r3-289 (29 Dec):** 4 more "code lacks a far cell" in about 4,700 measured switches of r3-281's unevidenced group (benny's 3,066 + zen's chunks 01-04): 3 at the X1 corners, 1 at X37. Again edges.
 
 **After r3-289 / r3-289z (29 Dec, morning):** 13 flaws in all, every one at the die's rim (X1-X5, X36-X40, Y1-Y4, Y28 corners). Kepler on #102: rim rule proposed; the rim sample (r3-292) measures the class-carried codes there.
+
+**The rim sample (r3-292, 29 Dec):** 7,879 rim codes confirmed, 8 flaws (above and the two from 07:45 / 08:05), all at the outermost rows and columns. With r3-293 showing the whole rim can be held at no measured cost, the unevidenced rim is deferred (DECISIONS 2026-12-29), not probed further.
