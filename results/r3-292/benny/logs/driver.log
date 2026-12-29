@@ -29,3 +29,7 @@
 2026-12-29 06:38:40 r292_007 start pid/PGID 1334389, stop 8056s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-292-run/chunks/r292_007.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 1092007 --out out/r292_007.json, MemAvailable 34 GB, running 4
 2026-12-29 06:39:40 near_0031 rc=0 full 6 min, 85 builds
 2026-12-29 06:39:40 near_0031 r3-292 near_0031 (near, full, rc=0, 6 min, 85 builds): control code cell not set | far side not applicable 0 | no_code 0 per verdict (control left out): confirmed 52 | total 52 
+2026-12-29 06:39:42 pushed: r3-292: near_0031 rc=0 (near, full, 6 min, 85 builds)
+2026-12-29 06:40:42 r292_008 start pid/PGID 1475058, stop 8056s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-292-run/chunks/r292_008.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 1092008 --out out/r292_008.json, MemAvailable 32 GB, running 4
+2026-12-29 07:07:06 r292_005 rc=0 full 37 min, 766 builds
+2026-12-29 07:07:06 r292_005 r3-292 r292_005 (far, full, rc=0, 37 min, 766 builds): control code cell not set | far side not applicable 0 | no_code 0 per verdict (control left out): confirmed 407, far side not measured 52, not measured 18, too few honoured builds 3 | total 480 
