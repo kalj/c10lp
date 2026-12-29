@@ -74,3 +74,32 @@ Reading: the extra cells are almost all ANOTHER WIRE'S DRIVER SETTING: a C4 driv
 pair of a new shape (+17/+18, 5 flaws, all Y1-Y2 near X0-X4). H4': at the rim, Quartus drives one extra wire along with
 the named switch (a hidden second segment). Next: identify that wire per flaw (row -> track via c4drv / r4drv tables) and
 check whether it is the continuation of the named wire past the die edge.
+
+## Reverse lookup of the far cells in the strict switch table (reverse.py / reverse.txt)
+No far set is exactly the code of any switch in strict_switches_goald.json (so the hidden setting isn't a known PIP).
+One clear case: C4_X37_Y17_I5->R4_X38_Y17's far cell (1869,1121) is in the code of ALL 5 drivers of the SOURCE wire
+C4_X37_Y17_I5 (R4_X36_Y16_I23, R4_X37_Y16_I23, LE_X37_Y16_I14, LE_X38_Y16_I11/I13 -> C4_X37_Y17_I5): a cell
+shared by the source wire's driver mux.
+H5 (alternative, to rule out before H4'): some flaws are a probe artefact. The honoured builds all drive the source
+wire U; if the controls don't (or drive it through another mux group), U's driver cells appear "set in every honoured
+build and in no control" and get read as a missing far bit of U->V. To check: what the controls route
+(tiersample's control choice), and whether the far cells of the 12 wire-sourced flaws are U-driver cells. H5 can't
+explain the 8 LE_BUFFER-sourced flaws (an LE buffer has no driver mux), so it is at most a partial explanation.
+
+## The controls drive the same source u (tiersample: "the same source u to other targets v2"), so a cell of u's
+## own driver should appear in the controls too: H5 is weak unless the path INTO u differs between builds and controls.
+
+## Far cell vs the flaw's own code (shift.py / shift.txt; anchors per switchmodel, rough for LE drivers)
+Frame distance far - code, in columns (35 frames each):
+- about one R4 span (3-4 columns) along the row: R4_X2_Y11->R4_X5 (-4), LE_X8_Y2->R4_X5_I25 (-4), R4_X7_Y1->R4_X3 (+4),
+  R4_X34_Y20->R4_X37 (-3.6), R4_X1_Y1_I23->LI_X1 (+3), R4_X2_Y2->C4_X1_Y3 (+3), LE_X1_Y1->R4_X2_Y1 (+3, third cell)
+- 2 columns: R4_X2_Y1_I6->LI_X3 (-2), R4_X2_Y1_I23->LI_X3 (+2)
+- 1 column: R4_X30_Y28->LI_X31_Y28 (exactly the code's shape moved -35 frames, +18 rows), LE_X2_Y4->R4_X3 (+1)
+- 0 columns (vertical): C4 sources/targets (C4_X0_Y2, C4_X0_Y4, LE_X1_Y27->C4_X1_Y23): far cells in the same frames,
+  rows apart (about one C4 span).
+Reading: the far cell tends to sit ONE WIRE SPAN AWAY from the code, i.e. at the other end of the long wire in the
+switch: the "far span" the probe reads. For R4_X7_Y1_I31 (left-going, span X7..X10, driver X10) the far cell X10+15
+is in the left-going driver band of X10, i.e. the far end of u holds u's own driver.
+Open: whether these far-end cells are (a) u's driver at the far end, set because at the rim u can be reached only
+one way (then H5 with a fixed upstream path), or (b) a far-end connection of the wire at the edge.
+Test for (a): the honoured builds' routes into u (need the tiersample build routes; not in the records).
