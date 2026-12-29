@@ -1,0 +1,42 @@
+r3-289 (benny's part: entries 0..9008 of results/r3-289/probe13809.json), default goal D, 578,952 switches;
+tiersample --farspan 4 --builds 6 --workers 8 --pack 5, seeds 106001-106019; chunk01 at 8f045ce, chunks 02-19 at 89447c7 (race fix).
+Per chunk (19 controls included in the counts):
+  chunk01: sampled 476, far side not applicable 0: confirmed 230, not measured 133, far side not measured 108, too few honoured builds 3, code cell not set 1, far side undecided 1
+  chunk02: sampled 476, far side not applicable 0: confirmed 310, not measured 134, far side not measured 30, far side undecided 1, code cell not set 1
+  chunk03: sampled 476, far side not applicable 0: confirmed 300, not measured 143, far side not measured 32, code cell not set 1
+  chunk04: sampled 475, far side not applicable 0: confirmed 253, not measured 200, far side not measured 21, code cell not set 1
+  chunk05: sampled 475, far side not applicable 0: confirmed 246, not measured 178, far side not measured 50, code cell not set 1
+  chunk06: sampled 475, far side not applicable 0: confirmed 274, far side not measured 127, not measured 72, far side undecided 1, code cell not set 1
+  chunk07: sampled 451, far side not applicable 24: confirmed 262, not measured 132, far side not measured 53, too few honoured builds 2, code cell not set 1, possible extra cell 1
+  chunk08: sampled 229, far side not applicable 246: confirmed 102, not measured 88, far side not measured 36, code cell not set 1, far side undecided 1, code lacks a far cell 1
+  chunk09: sampled 163, far side not applicable 312: confirmed 86, not measured 56, far side not measured 17, far side undecided 2, code cell not set 1, too few honoured builds 1
+  chunk10: sampled 99, far side not applicable 376: confirmed 52, not measured 40, far side not measured 5, code cell not set 1, far side undecided 1
+  chunk11: sampled 137, far side not applicable 338: confirmed 70, not measured 61, far side not measured 5, code cell not set 1
+  chunk12: sampled 103, far side not applicable 372: confirmed 59, not measured 38, far side not measured 4, code cell not set 1, possible extra cell 1
+  chunk13: sampled 103, far side not applicable 372: confirmed 71, not measured 24, far side not measured 7, code cell not set 1
+  chunk14: sampled 186, far side not applicable 289: not measured 132, confirmed 45, far side not measured 6, code cell not set 1, possible extra cell 1, far side undecided 1
+  chunk15: sampled 89, far side not applicable 386: not measured 41, confirmed 36, far side not measured 10, code cell not set 1, possible extra cell 1
+  chunk16: sampled 213, far side not applicable 262: not measured 157, confirmed 44, far side not measured 8, far side undecided 3, code cell not set 1
+  chunk17: sampled 97, far side not applicable 378: confirmed 45, not measured 45, far side not measured 4, too few honoured builds 2, code cell not set 1
+  chunk18: sampled 382, far side not applicable 93: confirmed 240, far side not measured 69, not measured 66, far side undecided 4, too few honoured builds 2, code cell not set 1
+  chunk19: sampled 475, far side not applicable 0: confirmed 333, far side not measured 77, not measured 57, far side undecided 3, code lacks a far cell 2, code cell not set 1, too few honoured builds 1, possible extra cell 1
+total: confirmed 3058, not measured 1797, far side not measured 669, code cell not set 19, far side undecided 18, too few honoured builds 11, possible extra cell 5, code lacks a far cell 3
+measured without the 19 controls: 3066; wrong or doubtful 8 (0.26%)
+far side not applicable (not sampled at all, for r3-289b): 3448: no long wire (C4 / C16 / R4 / R24) to read along 3448
+wrong or doubtful (controls left out):
+  1  possible extra cell  [[19, -77], [22, -77]]
+      LE_BUFFER_X10_Y19_N0_I3->C4_X9_Y20_N0_I2  (honoured 6, chunk07)
+  1  code lacks a far cell  [[-16, -20], [-14, -20]]
+      R4_X1_Y1_N0_I23->LOCAL_INTERCONNECT_X1_Y1_N0_I32  (honoured 5, chunk08)
+  1  possible extra cell  [[13, -11], [14, -11]]
+      R4_X37_Y5_N0_I20->LOCAL_INTERCONNECT_X38_Y5_N0_I3  (honoured 6, chunk12)
+  1  possible extra cell  [[-16, -51], [-14, -52]]
+      R4_X3_Y14_N0_I11->LOCAL_INTERCONNECT_X3_Y14_N0_I36  (honoured 5, chunk14)
+  1  possible extra cell  [[13, -63], [15, -64]]
+      R4_X37_Y2_N0_I15->LOCAL_INTERCONNECT_X40_Y2_N0_I14  (honoured 6, chunk15)
+  1  code lacks a far cell  [[-19, -10], [-17, -9]]
+      LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1  (honoured 6, chunk19)
+  1  possible extra cell  [[118, 2], [120, 3]]
+      R4_X6_Y4_N0_I17->R4_X2_Y4_N0_I17  (honoured 6, chunk19)
+  1  code lacks a far cell  [[-19, -23], [-17, -24]]
+      LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5  (honoured 6, chunk19)
