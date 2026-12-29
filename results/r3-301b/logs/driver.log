@@ -16,3 +16,9 @@
 2026-12-29 19:07:16 big rc=143 0 min MemAvailable min 2 GB
 2026-12-29 19:07:19 pushed: r3-301b: Done (240 designs SV_MAXREG=200, X-edge boxes)
 2026-12-29 19:07:19 rim used: strictval_goald_big_benny20261229rimx200: 19 identical designs; rim-list switches used 891 distinct, 1053 uses; designs using any 18 new versus r3-296..300 (5,688 proven): 330, 17.37 per design boxes used (identical designs: box -> designs, rim-list uses):   33,7,40,12: 8 designs, 485 rim uses   33,19,40,24: 3 designs, 68 rim uses   1,7,8,12: 2 designs, 13 rim uses   33,1,40,6: 2 designs, 276 rim uses   33,13,40,18: 2 designs, 134 rim uses   1,25,8,30: 1 designs, 2 rim uses   1,1,8,6: 1 designs, 75 rim uses 
+2026-12-29 19:07:21 pushed: r3-301b: rim-list switches validated by identical designs
+2026-12-29 19:07:21 driver finished
+2026-12-29 19:08:19 run2: continuing the 240 (first big start stopped by the memory guard, my side job)
+2026-12-29 19:08:19 run2: tables 76ae60311f0d6bb5, .fp 76ae60311f0d6bb5
+2026-12-29 19:08:19 big2 start pid/PGID 3558856: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_RIM=x SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_big_benny20261229rimx200.json 240 1001100 --jobs 12 --regions 12
+2026-12-29 21:41:01 big2 rc=0 152 min MemAvailable min 46 GB
