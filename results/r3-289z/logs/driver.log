@@ -1,0 +1,6 @@
+2026-12-29 04:05:31 worktree at 99cb3d9, 5056 inputs; sdecode (default): 578932 strict switches (578428 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 04:05:31 p289_local_08 start pid/PGID 3594311, stop 8056s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-289z-run/chunks/p289_local_08.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 10708 --out out/p289_local_08.json, MemAvailable 54 GB, running 1
+2026-12-29 04:07:31 p289_local_09 start pid/PGID 3594795, stop 8056s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-289z-run/chunks/p289_local_09.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 10709 --out out/p289_local_09.json, MemAvailable 46 GB, running 2
+2026-12-29 04:09:32 p289_local_10 start pid/PGID 3650367, stop 8056s, --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-289z-run/chunks/p289_local_10.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 10710 --out out/p289_local_10.json, MemAvailable 40 GB, running 3
+2026-12-29 04:37:12 p289_local_08 rc=0 full 31 min, 764 builds
+2026-12-29 04:37:12 p289_local_08 far side not applicable: 0
