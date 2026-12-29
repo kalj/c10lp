@@ -9,3 +9,6 @@
 2026-12-29 03:18:02 examples_check rc=0: examples (goald): PASS
 2026-12-29 03:18:02 small start pid/PGID 2742227: SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_wd_benny20261229.json 600 990000 --jobs 12 --regions 12
 2026-12-29 03:38:02 small rc=0 20 min MemAvailable min 38 GB
+2026-12-29 03:38:05 pushed: r3-290: small batch (600) done
+2026-12-29 03:38:05 big start pid/PGID 3375451: SV_MAXREG=120 SV_DESIGN_BUDGET=3600 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_big_benny20261229.json 120 991000 --jobs 12 --regions 12
+2026-12-29 04:02:05 big rc=0 24 min MemAvailable min 40 GB
