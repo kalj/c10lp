@@ -1,0 +1,10 @@
+2026-12-29 17:47:34 waiting for /home/kalle/claude-c10lp-workdir/r3-301-run/commit
+2026-12-29 17:47:35 worktree at 4e382ac, moved from r3-297; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-297 (r3-297's copy of nextpnr-f1)
+2026-12-29 17:49:35 sdecode: 576312 strict switches (575818 LAB pips, 494 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 17:50:06 strict-db done: chipdb a218a8ad0d427fcb, tables b8cec70b5b615ffe, .fp b8cec70b5b615ffe
+2026-12-29 17:52:43 chipdb: 963 LAB tiles, 32 tile types, 89069 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-297/out/chipdb-10CL
+2026-12-29 17:53:40 examples_check rc=1: examples (goald): FAIL
+2026-12-29 17:53:40 examples logged only (validation database with C10LP_PREFER)
+2026-12-29 17:53:40 pilot start pid/PGID 3452035: SV_MAXREG=120 SV_DESIGN_BUDGET=3600 SV_RIM=x SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_big_benny20261229rimx.json 20 1001000 --jobs 12 --regions 12
+2026-12-29 17:55:40 pilot rc=0 2 min MemAvailable min 53 GB
+2026-12-29 17:55:40 pilot: 20 identical designs, 27 new rim PIPs, 1.35 per design (gate: >= 2.28, r3-300)

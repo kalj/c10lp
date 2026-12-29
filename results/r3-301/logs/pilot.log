@@ -1,0 +1,22 @@
+SV_GRID: 9 boxes of 8 x 6 LABs over the die
+rd1001002: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 35 s
+rd1001005: certified in 33,13,40,18, equivalent True, cross-check IDENTICAL, 39 s
+rd1001006: certified in 1,7,8,12, equivalent True, cross-check IDENTICAL, 40 s
+rd1001010: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 40 s
+rd1001008: certified in 1,25,8,30, equivalent True, cross-check IDENTICAL, 40 s
+rd1001011: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 41 s
+rd1001001: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 41 s
+rd1001004: certified in 33,19,40,24, equivalent True, cross-check IDENTICAL, 42 s
+rd1001003: certified in 1,1,8,6, equivalent True, cross-check IDENTICAL, 47 s
+rd1001007: certified in 1,1,8,6, equivalent True, cross-check IDENTICAL, 48 s
+rd1001009: certified in 33,19,40,24, equivalent True, cross-check IDENTICAL, 55 s
+rd1001015: certified in 1,7,8,12, equivalent True, cross-check IDENTICAL, 18 s
+rd1001014: certified in 33,13,40,18, equivalent True, cross-check IDENTICAL, 19 s
+rd1001017: certified in 1,25,8,30, equivalent True, cross-check IDENTICAL, 20 s
+rd1001016: certified in 1,1,8,6, equivalent True, cross-check IDENTICAL, 24 s
+rd1001013: certified in 33,19,40,24, equivalent True, cross-check IDENTICAL, 25 s
+rd1001019: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 24 s
+rd1001018: certified in 33,19,40,24, equivalent True, cross-check IDENTICAL, 28 s
+rd1001012: certified in 1,7,8,12, equivalent True, cross-check IDENTICAL, 75 s
+rd1001000: certified in 33,19,40,24, equivalent True, cross-check IDENTICAL, 114 s
+20 fresh designs: 20 certified (100%, C2); decompiled and proven equivalent 20/20 (C5); Quartus cross-check bit-identical 20/20; false certificates 0 (C4)
