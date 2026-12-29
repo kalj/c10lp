@@ -269,7 +269,8 @@ Older code, file names and issues use some earlier terms; they are listed in the
 | **strict table** | the PIPs strict mode may route over (`out/strict_switches_goald.json`) | certified PIPs |
 | **certificate** | a design whose every PIP is in the strict table, whose bitstream decodes with no unknown bits, and whose decompiled netlist Yosys proves equivalent to the source. Says nothing about Quartus | certified by construction |
 | **cross-check** | our bitstream compared with Quartus's build of the same design (our routing forced): **identical** or **different**. A certified design whose cross-check differs is a **false certificate** | Quartus check |
-| **rim** | a PIP with an end at X <= 2, X >= 37, Y1, Y28 or in the hole's class (`lib/rim.py`); where every flaw so far was found | edge |
+| **rim** | a PIP with an end at X <= 2, X >= 37, Y1, Y28 or in the hole's class (`lib/rim.py`); where every flaw so far was found (19 of 21; two lie just inside, DECISIONS 2026-12-29). **Not the same as the edge position class** | (new) |
+| **edge** (position class) | LAB positions with X <= 1, X >= 38, Y <= 1 or Y >= 25 (`indegree.pclass`); one of the position classes a class key is split by. Differs from the rim: it has rows 25-27 but not X2, X37 or the hole. Related: **edgecol** (X4-5, X36-38), a class of its own in the entry cuts (#78) | |
 | **flaw** | a PIP that was in the strict table and whose feature bits a probe or cross-check showed wrong (`docs/goal_d/FLAWS.md`) | faulty code |
 | **held** | withdrawn from the strict table because a probe flagged it or a measurement disagrees; lifts only on a clean probe | held |
 | **deferred** | withdrawn for lack of evidence (the rim rule, decision A); lifts on identical-build evidence or a double probe pass | held (rim deferral) |
