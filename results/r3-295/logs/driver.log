@@ -1,0 +1,4 @@
+2026-12-29 11:11:10 worktree at 9f6a7ae, 5056 inputs; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-295 (fresh copy of nextpnr-f1); C10LP_GOALD=1 C10LP_CARRY=1
+2026-12-29 11:13:08 sdecode: 488935 strict switches (488450 LAB pips, 485 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 11:13:39 strict-db done: chipdb f68cb50217cc765e, tables cd5ca31ab5593f87, .fp cd5ca31ab5593f87; 
+2026-12-29 11:16:15 chipdb: 963 LAB tiles, 32 tile types, 90381 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-295/out/chipdb-10CL
