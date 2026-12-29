@@ -9,8 +9,12 @@ BUILDS, one JSON line per Quartus build of a memory with KNOWN random contents, 
   {"build": "name", "site": "X13_Y10", "layout": "x9 (9x1024)", "width": 9, "depth": 1024,
    "contents": "<hex, depth*width bits, logical bit a*width+b is bit number a*width+b of the integer>",
    "bits": [[frame, index, plane], ...]}          the bits set in the build inside the block's frames (raw)
-A group is (site, layout).  LAYOUT (optional, exported from the main flow's table), one line per logical bit:
-  {"site": "X13_Y10", "layout": "x9 (9x1024)", "addr": a, "bit": b, "cell": [frame, index, plane]}
+A group is (site, width, depth); the "layout" text is not used.  LAYOUT (optional, exported from the main flow's
+table by mapping/m9klayout_export.py), one line per (site, layout), cells in logical order (index a * width + b):
+  {"site": "X13_Y4", "layout": [width, depth], "cells": [[frame, index, plane], ...]}
+(the per-bit form {"site", "width", "depth", "addr", "bit", "cell"} is read too).
+--table-only: no builds; report S1, the sites whose table layout is not a translation of the commonest one, per
+layout: the sites that C1's builds must include.
 
 Per group, with N builds: the signature of a cell is the set of builds where it is set; the signature of a logical
 bit is the set of builds whose contents have it 1.  A cell stores a logical bit when the signatures are equal (or
@@ -99,10 +103,15 @@ def learn(builds):
 def run(builds, table=()):
     groups = collections.defaultdict(list)
     for b in builds:
-        groups[(b["site"], b["layout"])].append(b)
+        groups[(b["site"], f'{b["width"]}x{b["depth"]}')].append(b)
     tab = collections.defaultdict(dict)
     for e in table:
-        tab[(e["site"], e["layout"])][(e["addr"], e["bit"])] = tuple(e["cell"])
+        if "cells" in e:
+            w, d = e["layout"]
+            for k, c in enumerate(e["cells"]):
+                tab[(e["site"], f"{w}x{d}")][divmod(k, w)] = tuple(c)
+        else:
+            tab[(e["site"], f'{e["width"]}x{e["depth"]}')][(e["addr"], e["bit"])] = tuple(e["cell"])
     out, cnt, rel = {}, collections.Counter(), collections.defaultdict(dict)
     for g, bl in sorted(groups.items()):
         m, inv, f = learn(bl)
@@ -130,7 +139,21 @@ def run(builds, table=()):
                 p1.append({"layout": lay, "sites": [names[0], s], "logical bits placed differently": len(dif),
                            "first": [list(dif[0]), a[dif[0]], b[dif[0]]]})
     cnt["P1 site pairs whose layouts are not a translation"] = len(p1)
-    return {"counts": dict(cnt), "P1": p1, "groups": out}
+    return {"counts": dict(cnt), "P1": p1, "groups": out, "S1": table_shapes(tab)}
+
+
+def table_shapes(tab):
+    """Per layout: the table's sites grouped by relative shape (cells minus the site's first cell)."""
+    shapes = collections.defaultdict(lambda: collections.defaultdict(list))
+    for (site, lay), t in tab.items():
+        ks = sorted(t)
+        f0 = t[ks[0]]
+        shapes[lay][hash(tuple((t[k][0] - f0[0], t[k][1] - f0[1], t[k][2] - f0[2]) for k in ks))].append(site)
+    out = {}
+    for lay, g in shapes.items():
+        gs = sorted(g.values(), key=len, reverse=True)
+        out[lay] = {"sites": sum(map(len, gs)), "shapes": len(gs), "sites off the commonest shape": sorted(sum(gs[1:], []))}
+    return out
 
 
 def main() -> int:
@@ -138,13 +161,17 @@ def main() -> int:
     if not a:
         print(__doc__)
         return 2
-    with opn(a[0]) as f:
-        builds = [json.loads(x) for x in f if x.strip()]
+    builds = []
+    if "--table-only" not in a:
+        with opn(a[0]) as f:
+            builds = [json.loads(x) for x in f if x.strip()]
     table = []
     if "--table" in a:
         with opn(a[a.index("--table") + 1]) as f:
             table = [json.loads(x) for x in f if x.strip()]
     r = run(builds, table)
+    for lay, e in sorted(r["S1"].items()):
+        print(f"S1 table {lay}: {e['sites']} sites, {e['shapes']} shapes; off the commonest: {e['sites off the commonest shape']}")
     for k, v in r["counts"].items():
         print(f"{k}: {v}")
     if "--out" in a:

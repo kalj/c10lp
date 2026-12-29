@@ -8,10 +8,10 @@ A certificate for a design with a block memory claims four things. Each gets its
 
 | | claim | check | where it runs | status |
 |---|---|---|---|---|
-| C1 | the contents are stored where the table says | `layout_learn.py`: learn the layout from builds, compare with the exported table | where the builds are (benny) | written, 10 controls |
-| C2 | the contents written are the source's | `rom_contents.py`: source init values against the FASM contents features | anywhere, on FASM | specified below |
-| C3 | the block's mode is what the design needs | `mode_check.py`: the mode features against the netlist's primitive parameters | anywhere, on FASM | specified below |
-| C4 | every port is driven as the netlist says | an extension of `checks/drc90/drc.py` (new rules E10 to E13) | anywhere, on FASM | specified below |
+| C1 | the contents are stored where the table says | `layout_learn.py`: learn the layout from builds, compare with the exported table | where the builds are (benny) | written, 12 controls |
+| C2 | the contents written are the source's | `m9k_check.py` rules R1 to R4: the netlist's INIT against the FASM contents | anywhere, on FASM | written, 21 controls for C2 to C4 |
+| C3 | the block's mode is what the design needs | `m9k_check.py` rules M1 to M3 | anywhere, on FASM | written (ROM; RAM types are refused until their primitives exist) |
+| C4 | every port is driven as the netlist says | `m9k_check.py` rules E10 to E13 | anywhere, on FASM | written |
 
 ## C1 `layout_learn.py` (written)
 
@@ -76,3 +76,16 @@ Controls: one seeded fault per rule, plus a clean ROM and a clean RAM.
 The routes' bit codes (the tap and path tables): those are PIPs and belong under the strict table's evidence rules
 and the corpus sweep (`checks/own77`). Timing. The behaviour of silicon (power-up output, read-during-write): only
 the board tests show that.
+
+## As written (2026-12-29, after the names were settled in docs/FASM_NAMES.md, 6195d92)
+
+C2 to C4 are one tool, `m9k_check.py DESIGN.fasm NETLIST.json`, with the rules of its header: R1 to R4 (contents),
+M1 to M3 (mode), E10 to E13 (ports). The sections above were the plan; where they differ, the header is right.
+- A memory is a netlist cell whose type is in the tool's `KNOWN` table: today `C10LP_M9K_ROM` only (its port list
+  from `yosys/c10lp_m9k_bb.v`). Any other memory cell type or parameter is M2, refused: a new primitive must be
+  added here, with controls, before a design using it can pass.
+- A cell is matched to its block by `--place CELL=M9K_X_Y`, else by equal contents.
+- Assumed and to be confirmed by the first real run: bit `addr * width + bit` of the cell's INIT parameter is the
+  logical bit of the same index in the FASM's INIT.
+- C1 reads the export of `mapping/m9klayout_export.py` (`results/m9k106/layout_export.jsonl.gz`). `--table-only`
+  lists, per layout, the sites whose table layout is not a translation of the commonest one (S1).

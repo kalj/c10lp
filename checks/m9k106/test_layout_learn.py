@@ -38,7 +38,11 @@ def builds(site, lay, n=N, stuck=None, extra=None, invert=()):
 
 
 def table(site, lay):
-    return [{"site": site, "layout": "x9", "addr": a, "bit": b, "cell": list(c)} for (a, b), c in lay.items()]
+    return [{"site": site, "width": W, "depth": D, "addr": a, "bit": b, "cell": list(c)} for (a, b), c in lay.items()]
+
+
+def compact(site, lay):
+    return [{"site": site, "layout": [W, D], "cells": [list(lay[divmod(k, W)]) for k in range(W * D)]}]
 
 
 def check(name, cond, got=""):
@@ -53,7 +57,7 @@ c = r["counts"]
 check("a scrambled layout is learned completely and equals the table",
       c["learned logical bits"] == W * D and not any(c.get(k) for k in ("L1 no cell", "L3 unexplained", "T1 table differs",
                                                                          "T3 table lacks", "L4 ambiguous")), c)
-check("the fixed cells are listed", len(r["groups"]["X13_Y10 | x9"]["fixed"]) == 2)
+check("the fixed cells are listed", len(r["groups"][f"X13_Y10 | {W}x{D}"]["fixed"]) == 2)
 t = table("X13_Y10", la)
 t[5]["cell"], t[77]["cell"] = t[77]["cell"], t[5]["cell"]
 c = L.run(builds("X13_Y10", la), t)["counts"]
@@ -65,7 +69,7 @@ check("a logical bit that never reaches the bitstream: L1", c["L1 no cell"] == 1
 c = L.run(builds("X13_Y10", la, extra=(999, 1, 1)))["counts"]
 check("a cell that varies and is no logical bit: L3", c["L3 unexplained"] == 1, c)
 r = L.run(builds("X13_Y10", la, invert={(2, 2)}))
-check("a bit stored inverted is learned and marked", r["groups"]["X13_Y10 | x9"]["stored inverted"] == 1
+check("a bit stored inverted is learned and marked", r["groups"][f"X13_Y10 | {W}x{D}"]["stored inverted"] == 1
       and not r["counts"].get("L1 no cell"), r["counts"])
 c = L.run(builds("X13_Y10", la, n=6))["counts"]
 check("six builds: ambiguous, no guess, no false L1 / L3", c["L4 ambiguous"] > 400 and not c.get("L1 no cell")
@@ -79,5 +83,11 @@ lc[k1], lc[k2] = lc[k2], lc[k1]
 r = L.run(builds("X13_Y10", la) + builds("X25_Y20", lc))
 check("a second site with two bits placed differently: P1 names it",
       r["counts"]["P1 site pairs whose layouts are not a translation"] == 1 and r["P1"][0]["logical bits placed differently"] == 2, r["P1"])
+c = L.run(builds("X13_Y10", la), compact("X13_Y10", la))["counts"]
+check("the compact table format (cells in logical order) agrees too", c["learned logical bits"] == W * D and not c.get("T1 table differs")
+      and not c.get("T3 table lacks"), c)
+s1 = L.run([], compact("X13_Y10", la) + compact("X25_Y20", lb) + compact("X13_Y4", lc))["S1"][f"{W}x{D}"]
+check("table only: the site whose layout is no translation of the others is named",
+      s1["shapes"] == 2 and s1["sites off the commonest shape"] == ["X13_Y4"], s1)
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
