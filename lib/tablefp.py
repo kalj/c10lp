@@ -56,6 +56,10 @@ def settings(env=None) -> dict:
             s["C10LP_ENTRY56"] = "1"
     if env.get("C10LP_CARRY") == "1":
         s["C10LP_CARRY"] = "1"                                   # F1 (#98): listed only when on (default fingerprints unchanged)
+    if env.get("C10LP_RIM_RULE") == "0":
+        # #102: the rim rule off, for evidence runs only (validation designs that may use rim switches; an identical
+        # one validates them); listed only when off, so the default fingerprint is unchanged
+        s["C10LP_RIM_RULE"] = "0"
     return s
 
 

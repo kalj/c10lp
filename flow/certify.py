@@ -433,7 +433,10 @@ class Strict:
 
     def status(self, u: str, v: str, cells=None, tag=None) -> str:
         r = self._status(u, v, cells, tag)
-        if os.environ.get("C10LP_GOALD") == "1" and r.startswith(self._CLASS_CARRIED):
+        # (C10LP_RIM_RULE=0: off, for evidence runs only: validation designs may use rim switches, and a design
+        # bit-identical to Quartus validates the ones it uses; recorded in the settings and the table fingerprint)
+        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_RIM_RULE") != "0" \
+                and r.startswith(self._CLASS_CARRIED):
             import rim as _rim
             if _rim.at_rim(u, v) and f"{u}->{v}" not in Strict.validated():
                 return "not: rim deferral: a class-carried code at the rim without validation evidence (#102)"
