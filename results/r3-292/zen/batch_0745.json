@@ -1,0 +1,89 @@
+{
+ "hold": {
+  "LE_BUFFER_X39_Y18_N0_I15->LOCAL_INTERCONNECT_X38_Y18_N0_I7": [
+   "r3-292 (rim sample)",
+   "possible extra cell",
+   [
+    [
+     1895,
+     1254
+    ],
+    [
+     1895,
+     1259
+    ],
+    [
+     1895,
+     1260
+    ]
+   ]
+  ],
+  "LE_BUFFER_X39_Y22_N0_I20->LOCAL_INTERCONNECT_X39_Y22_N0_I35": [
+   "r3-292 (rim sample)",
+   "possible extra cell",
+   [
+    [
+     1901,
+     1523
+    ],
+    [
+     1903,
+     1522
+    ]
+   ]
+  ],
+  "LE_BUFFER_X39_Y24_N0_I7->C4_X38_Y20_N0_I14": [
+   "r3-292 (rim sample)",
+   "possible extra cell",
+   [
+    [
+     1901,
+     1691
+    ]
+   ]
+  ],
+  "LE_BUFFER_X39_Y27_N0_I7->C4_X38_Y23_N0_I14": [
+   "r3-292 (rim sample)",
+   "possible extra cell",
+   [
+    [
+     1904,
+     1905
+    ],
+    [
+     1906,
+     1904
+    ]
+   ]
+  ],
+  "R4_X35_Y4_N0_I15->LOCAL_INTERCONNECT_X37_Y4_N0_I14": [
+   "r3-292 (rim sample)",
+   "possible extra cell",
+   [
+    [
+     1860,
+     233
+    ],
+    [
+     1860,
+     234
+    ]
+   ]
+  ],
+  "R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21": [
+   "r3-292 (rim sample)",
+   "code lacks a far cell",
+   [
+    [
+     68,
+     44
+    ],
+    [
+     69,
+     45
+    ]
+   ]
+  ]
+ },
+ "release": {}
+}
