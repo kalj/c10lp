@@ -1,0 +1,17 @@
+2026-12-29 12:30:38 waiting for /home/kalle/claude-c10lp-workdir/r3-296-run/commit
+2026-12-29 12:30:50 worktree at 625c6ed, 5056 inputs; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-296 (fresh copy of nextpnr-f1)
+2026-12-29 12:32:49 sdecode: 488935 strict switches (488450 LAB pips, 485 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 12:33:20 strict-db done: chipdb 6092506afaa4d65d, tables bee6c15ee7871aab, .fp bee6c15ee7871aab
+2026-12-29 12:33:44 STOPPED by worker (pgid 151666): strict count 488,935, not ~578k: the 87,320 rim switches are held in out/assoc_hold.json (742ac67), which C10LP_RIM_RULE=0 doesn't release; asked the coordinator
+2026-12-29 12:34:29 run2: holds released: #102 rim deferral: deleted: 85426;decision A (Karl 2026-12-29): deleted: 4253;of them on the rim list: 87262;held after: 3499 ; rim-list switches still held: 58;
+2026-12-29 12:34:29 worktree at 625c6ed (+ released holds); NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-296 (fresh copy of nextpnr-f1)
+2026-12-29 12:36:24 run2 STOPPED by worker (pgid 168131): coordinator moved the fix into the commit (27c7656); hand edit reverted, worktree to 27c7656
+2026-12-29 12:36:31 run3: worktree at 27c7656, assoc_hold.json as committed (0 changed tracked files)
+2026-12-29 12:36:31 worktree at 27c7656 ; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-296 (fresh copy of nextpnr-f1)
+2026-12-29 12:38:31 sdecode: 578629 strict switches (578126 LAB pips, 503 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 12:39:02 strict-db done: chipdb 4341b9a9394c715d, tables bee6c15ee7871aab, .fp bee6c15ee7871aab
+2026-12-29 12:41:39 chipdb: 963 LAB tiles, 32 tile types, 89069 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-296/out/chipdb-10CL
+2026-12-29 12:42:35 examples_check rc=1: examples (goald): FAIL
+2026-12-29 12:42:35 examples logged only (validation database with C10LP_PREFER)
+2026-12-29 12:42:35 small start pid/PGID 171189: SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_wd_benny20261229rim.json 600 999000 --jobs 12 --regions 12
+2026-12-29 13:02:55 small rc=0 20 min MemAvailable min 46 GB
