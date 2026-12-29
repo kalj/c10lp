@@ -22,3 +22,5 @@
 2026-12-29 19:08:19 run2: tables 76ae60311f0d6bb5, .fp 76ae60311f0d6bb5
 2026-12-29 19:08:19 big2 start pid/PGID 3558856: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_RIM=x SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_big_benny20261229rimx200.json 240 1001100 --jobs 12 --regions 12
 2026-12-29 21:41:01 big2 rc=0 152 min MemAvailable min 46 GB
+2026-12-29 21:41:06 pushed: r3-301b: Done, run2 (240 designs SV_MAXREG=200, X-edge boxes)
+2026-12-29 21:41:06 rim used: strictval_goald_big_benny20261229rimx200: 238 identical designs; rim-list switches used 5524 distinct, 10949 uses; designs using any 215 new versus r3-296..300 (5,688 proven): 2769, 11.63 per design boxes used (identical designs: box -> designs, rim-list uses):   33,19,40,24: 53 designs, 3032 rim uses   33,7,40,12: 52 designs, 2838 rim uses   1,7,8,12: 31 designs, 613 rim uses   33,13,40,18: 30 designs, 1524 rim uses   33,1,40,6: 23 designs, 1214 rim uses   33,25,40,30: 19 designs, 1123 rim uses   1,1,8,6: 18 designs, 290 rim uses   1,25,8,30: 10 designs, 247 rim uses   1,19,8,24: 2 designs, 68 rim uses 
