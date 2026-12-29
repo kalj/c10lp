@@ -19,6 +19,8 @@ found, what had and hadn't caught it, and how it is contained.
 | 2026-12-29 | `LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I10`: the code lacks a far cell, (134, 241), (136, 241) | until the hold of 2026-12-29 morning | No | r3-289 zen 06-07 (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
 | 2026-12-29 | `R4_X7_Y1_N0_I31->R4_X3_Y1_N0_I30`: the code lacks a far cell, (416, 51) | until the hold of 2026-12-29 morning | No | r3-289 zen 06-07 (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
 | 2026-12-29 | `LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7`: the code lacks a far cell, (134, 280), (136, 280) | until the hold of 2026-12-29 morning | No | r3-289 zen 06-07 (far-span probe at its own position; results/local-289/batch_0629.json) | Held |
+| 2026-12-29 | `R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21`: the code lacks a far cell | until the hold of 2026-12-29 07:45 | No | r3-292, the rim sample (one probe per (key, rim class)); its group (3 switches, Y1) held | Held |
+| 2026-12-29 | `C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32`: the code lacks a far cell (honoured 6, 2 controls) | until the hold of 2026-12-29 08:05 | No | r3-292 (benny, r292_011); its group (4 switches, X1) held | Held |
 
 **The entries' honest figure after the re-check:** 3 faulty codes found in the 42,421 switches #71 and #78 entered
 (r3-278 / r3-279 / r3-283, 28 Dec). All three were at edge positions, where #46, #60, #72 and #74 also sat; the re-check of every
