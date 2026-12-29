@@ -117247,7 +117247,15 @@
   "R4_X30_Y8_N0_I29->R24_X9_Y8_N0_I0": [],
   "C4_X26_Y18_N0_I22->C16_X26_Y2_N0_I1": [],
   "C4_X18_Y10_N0_I22->C16_X18_Y0_N0_I6": [],
-  "C16_X1_Y1_N0_I4->R4_X0_Y6_N0_I110": []
+  "C16_X1_Y1_N0_I4->R4_X0_Y6_N0_I110": [],
+  "C4_X25_Y7_N0_I15->C16_X25_Y0_N0_I1": [],
+  "C4_X5_Y23_N0_I23->C16_X5_Y7_N0_I1": [],
+  "C4_X9_Y11_N0_I15->C16_X9_Y0_N0_I3": [],
+  "R4_X13_Y12_N0_I32->C16_X14_Y0_N0_I5": [],
+  "R4_X14_Y11_N0_I30->C16_X16_Y0_N0_I6": [],
+  "R4_X22_Y11_N0_I22->C16_X24_Y0_N0_I2": [],
+  "R4_X30_Y10_N0_I30->C16_X31_Y0_N0_I5": [],
+  "R4_X31_Y10_N0_I29->R24_X8_Y10_N0_I0": []
  },
  "held_class_keys": {
   "C4|19|-1|-2|LOCAL_INTERCONNECT|23|x6y2": "#52 r3-161: a model-only cell set in every build (the class code may lack it)",
@@ -211961,7 +211969,15 @@
   "R4_X30_Y8_N0_I29->R24_X9_Y8_N0_I0": "#77 bitstream-side check (Kepler's own_design.py ae76648, run by benny on 500 Quartus corpus builds): a code bit of this correlation-tier PIP is clear in Quartus builds that use it; held until re-measured.",
   "C4_X26_Y18_N0_I22->C16_X26_Y2_N0_I1": "#77 bitstream-side check (Kepler's own_design.py ae76648, run by benny on 500 Quartus corpus builds): a code bit of this correlation-tier PIP is clear in Quartus builds that use it; held until re-measured.",
   "C4_X18_Y10_N0_I22->C16_X18_Y0_N0_I6": "#77 bitstream-side check (Kepler's own_design.py ae76648, run by benny on 500 Quartus corpus builds): a code bit of this correlation-tier PIP is clear in Quartus builds that use it; held until re-measured.",
-  "C16_X1_Y1_N0_I4->R4_X0_Y6_N0_I110": "#77 bitstream-side check (Kepler's own_design.py ae76648, run by benny on 500 Quartus corpus builds): a code bit of this correlation-tier PIP is clear in Quartus builds that use it; held until re-measured."
+  "C16_X1_Y1_N0_I4->R4_X0_Y6_N0_I110": "#77 bitstream-side check (Kepler's own_design.py ae76648, run by benny on 500 Quartus corpus builds): a code bit of this correlation-tier PIP is clear in Quartus builds that use it; held until re-measured.",
+  "C4_X25_Y7_N0_I15->C16_X25_Y0_N0_I1": "#77 whole-corpus sweep (benny, results/own77/sweep 91570ab; all 161,911 corpus builds, raw bits; controls: 4,551 identically-validated rim PIPs 0 flagged, 4 seeded wrong codes 4 flagged): this correlation-tier code has bits clear in some uses of the PIP; held until re-measured.",
+  "C4_X5_Y23_N0_I23->C16_X5_Y7_N0_I1": "#77 whole-corpus sweep (benny, results/own77/sweep 91570ab; all 161,911 corpus builds, raw bits; controls: 4,551 identically-validated rim PIPs 0 flagged, 4 seeded wrong codes 4 flagged): this correlation-tier code has bits clear in some uses of the PIP; held until re-measured.",
+  "C4_X9_Y11_N0_I15->C16_X9_Y0_N0_I3": "#77 whole-corpus sweep (benny, results/own77/sweep 91570ab; all 161,911 corpus builds, raw bits; controls: 4,551 identically-validated rim PIPs 0 flagged, 4 seeded wrong codes 4 flagged): this correlation-tier code has bits clear in some uses of the PIP; held until re-measured.",
+  "R4_X13_Y12_N0_I32->C16_X14_Y0_N0_I5": "#77 whole-corpus sweep (benny, results/own77/sweep 91570ab; all 161,911 corpus builds, raw bits; controls: 4,551 identically-validated rim PIPs 0 flagged, 4 seeded wrong codes 4 flagged): this correlation-tier code has bits clear in some uses of the PIP; held until re-measured.",
+  "R4_X14_Y11_N0_I30->C16_X16_Y0_N0_I6": "#77 whole-corpus sweep (benny, results/own77/sweep 91570ab; all 161,911 corpus builds, raw bits; controls: 4,551 identically-validated rim PIPs 0 flagged, 4 seeded wrong codes 4 flagged): this correlation-tier code has bits clear in some uses of the PIP; held until re-measured.",
+  "R4_X22_Y11_N0_I22->C16_X24_Y0_N0_I2": "#77 whole-corpus sweep (benny, results/own77/sweep 91570ab; all 161,911 corpus builds, raw bits; controls: 4,551 identically-validated rim PIPs 0 flagged, 4 seeded wrong codes 4 flagged): this correlation-tier code has bits clear in some uses of the PIP; held until re-measured.",
+  "R4_X30_Y10_N0_I30->C16_X31_Y0_N0_I5": "#77 whole-corpus sweep (benny, results/own77/sweep 91570ab; all 161,911 corpus builds, raw bits; controls: 4,551 identically-validated rim PIPs 0 flagged, 4 seeded wrong codes 4 flagged): this correlation-tier code has bits clear in some uses of the PIP; held until re-measured.",
+  "R4_X31_Y10_N0_I29->R24_X8_Y10_N0_I0": "#77 whole-corpus sweep (benny, results/own77/sweep 91570ab; all 161,911 corpus builds, raw bits; controls: 4,551 identically-validated rim PIPs 0 flagged, 4 seeded wrong codes 4 flagged): this correlation-tier code has bits clear in some uses of the PIP; held until re-measured."
  },
  "_released_r3276": {
   "R4_X19_Y26_N0_I26->LOCAL_INTERCONNECT_X21_Y26_N0_I23": "#102: clean far-span probe at its own position (ph_local_01, 2026-12-28)",
