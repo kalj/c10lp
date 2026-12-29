@@ -1,0 +1,839 @@
+{
+"summary": {
+"certified PIPs with a code": 486692,
+"of them used in the corpus": 476243,
+"flagged (a code bit clear in >= 1 use)": 28,
+"flagged with all bits clear in every use": 17,
+"control: proven PIPs used / flagged": [
+4551,
+0
+],
+"control: seeded wrong codes used / flagged": [
+4,
+4
+],
+"builds": 161911,
+"flagged by status": {
+"measured for its class": 15,
+"measured here": 13
+}
+},
+"flags": [
+{
+"pip": "C16_X1_Y1_N0_I4->R4_X0_Y6_N0_I110",
+"status": "measured here (correlation)",
+"uses": 1350,
+"all set": 1053,
+"some clear": 297,
+"all clear": 0,
+"clear per code bit": [
+{
+"bit": [
+72,
+150,
+6
+],
+"clear": 297
+},
+{
+"bit": [
+101,
+143,
+6
+],
+"clear": 0
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "C4_X18_Y10_N0_I22->C16_X18_Y0_N0_I6",
+"status": "measured here (correlation)",
+"uses": 43,
+"all set": 17,
+"some clear": 0,
+"all clear": 26,
+"clear per code bit": [
+{
+"bit": [
+945,
+242,
+7
+],
+"clear": 26
+},
+{
+"bit": [
+948,
+24,
+6
+],
+"clear": 26
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "C4_X25_Y7_N0_I15->C16_X25_Y0_N0_I1",
+"status": "measured here (correlation)",
+"uses": 27,
+"all set": 19,
+"some clear": 0,
+"all clear": 8,
+"clear per code bit": [
+{
+"bit": [
+1448,
+32,
+7
+],
+"clear": 8
+},
+{
+"bit": [
+1451,
+65,
+7
+],
+"clear": 8
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "C4_X26_Y18_N0_I22->C16_X26_Y2_N0_I1",
+"status": "measured here (correlation)",
+"uses": 698,
+"all set": 35,
+"some clear": 34,
+"all clear": 629,
+"clear per code bit": [
+{
+"bit": [
+1483,
+7,
+6
+],
+"clear": 663
+},
+{
+"bit": [
+1486,
+24,
+6
+],
+"clear": 629
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "C4_X5_Y23_N0_I23->C16_X5_Y7_N0_I1",
+"status": "measured here (correlation)",
+"uses": 53,
+"all set": 7,
+"some clear": 0,
+"all clear": 46,
+"clear per code bit": [
+{
+"bit": [
+238,
+235,
+6
+],
+"clear": 46
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "C4_X9_Y11_N0_I15->C16_X9_Y0_N0_I3",
+"status": "measured here (correlation)",
+"uses": 910,
+"all set": 895,
+"some clear": 0,
+"all clear": 15,
+"clear per code bit": [
+{
+"bit": [
+381,
+209,
+7
+],
+"clear": 15
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X11_Y15_N0_I0->R4_X12_Y15_N0_I1#seeded",
+"status": "solved for its class (corpus, equal to the model)",
+"uses": 335,
+"all set": 0,
+"some clear": 335,
+"all clear": 0,
+"clear per code bit": [
+{
+"bit": [
+453,
+70,
+3
+],
+"clear": 335
+},
+{
+"bit": [
+454,
+70,
+3
+],
+"clear": 0
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X11_Y20_N0_I0->R4_X12_Y20_N0_I2#seeded",
+"status": "solved for its class (corpus, equal to the model)",
+"uses": 935,
+"all set": 0,
+"some clear": 935,
+"all clear": 0,
+"clear per code bit": [
+{
+"bit": [
+453,
+168,
+2
+],
+"clear": 935
+},
+{
+"bit": [
+454,
+168,
+2
+],
+"clear": 0
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X11_Y25_N0_I0->R4_X12_Y25_N0_I1#seeded",
+"status": "solved for its class (corpus, equal to the model)",
+"uses": 293,
+"all set": 0,
+"some clear": 293,
+"all clear": 0,
+"clear per code bit": [
+{
+"bit": [
+453,
+14,
+0
+],
+"clear": 293
+},
+{
+"bit": [
+454,
+14,
+0
+],
+"clear": 0
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X11_Y5_N0_I0->R4_X12_Y5_N0_I1#seeded",
+"status": "solved for its class (corpus, equal to the model)",
+"uses": 410,
+"all set": 0,
+"some clear": 410,
+"all clear": 0,
+"clear per code bit": [
+{
+"bit": [
+453,
+124,
+6
+],
+"clear": 410
+},
+{
+"bit": [
+454,
+124,
+6
+],
+"clear": 0
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y10_N0_I3->R4_X26_Y10_N0_I19",
+"status": "measured for its class",
+"uses": 156,
+"all set": 0,
+"some clear": 0,
+"all clear": 156,
+"clear per code bit": [
+{
+"bit": [
+1593,
+220,
+5
+],
+"clear": 156
+},
+{
+"bit": [
+1595,
+220,
+5
+],
+"clear": 156
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y13_N0_I1->R4_X26_Y13_N0_I20",
+"status": "measured for its class",
+"uses": 365,
+"all set": 0,
+"some clear": 0,
+"all clear": 365,
+"clear per code bit": [
+{
+"bit": [
+1593,
+183,
+4
+],
+"clear": 365
+},
+{
+"bit": [
+1595,
+183,
+4
+],
+"clear": 365
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y14_N0_I3->R4_X26_Y14_N0_I19",
+"status": "measured for its class",
+"uses": 239,
+"all set": 0,
+"some clear": 0,
+"all clear": 239,
+"clear per code bit": [
+{
+"bit": [
+1593,
+249,
+4
+],
+"clear": 239
+},
+{
+"bit": [
+1595,
+249,
+4
+],
+"clear": 239
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y15_N0_I1->R4_X26_Y15_N0_I20",
+"status": "measured for its class",
+"uses": 253,
+"all set": 0,
+"some clear": 0,
+"all clear": 253,
+"clear per code bit": [
+{
+"bit": [
+1593,
+71,
+3
+],
+"clear": 253
+},
+{
+"bit": [
+1595,
+71,
+3
+],
+"clear": 253
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y17_N0_I1->R4_X26_Y17_N0_I20",
+"status": "measured for its class",
+"uses": 404,
+"all set": 0,
+"some clear": 0,
+"all clear": 404,
+"clear per code bit": [
+{
+"bit": [
+1593,
+211,
+3
+],
+"clear": 404
+},
+{
+"bit": [
+1595,
+211,
+3
+],
+"clear": 404
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y19_N0_I1->R4_X26_Y19_N0_I20",
+"status": "measured for its class",
+"uses": 294,
+"all set": 0,
+"some clear": 0,
+"all clear": 294,
+"clear per code bit": [
+{
+"bit": [
+1593,
+99,
+2
+],
+"clear": 294
+},
+{
+"bit": [
+1595,
+99,
+2
+],
+"clear": 294
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y21_N0_I1->R4_X26_Y21_N0_I20",
+"status": "measured for its class",
+"uses": 269,
+"all set": 0,
+"some clear": 0,
+"all clear": 269,
+"clear per code bit": [
+{
+"bit": [
+1593,
+239,
+2
+],
+"clear": 269
+},
+{
+"bit": [
+1595,
+239,
+2
+],
+"clear": 269
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y22_N0_I3->R4_X26_Y22_N0_I19",
+"status": "measured for its class",
+"uses": 223,
+"all set": 0,
+"some clear": 0,
+"all clear": 223,
+"clear per code bit": [
+{
+"bit": [
+1593,
+53,
+1
+],
+"clear": 223
+},
+{
+"bit": [
+1595,
+53,
+1
+],
+"clear": 223
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y25_N0_I1->R4_X26_Y25_N0_I20",
+"status": "measured for its class",
+"uses": 196,
+"all set": 0,
+"some clear": 0,
+"all clear": 196,
+"clear per code bit": [
+{
+"bit": [
+1593,
+15,
+0
+],
+"clear": 196
+},
+{
+"bit": [
+1595,
+15,
+0
+],
+"clear": 196
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y26_N0_I3->R4_X26_Y26_N0_I19",
+"status": "measured for its class",
+"uses": 212,
+"all set": 0,
+"some clear": 0,
+"all clear": 212,
+"clear per code bit": [
+{
+"bit": [
+1593,
+81,
+0
+],
+"clear": 212
+},
+{
+"bit": [
+1595,
+81,
+0
+],
+"clear": 212
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y3_N0_I1->R4_X26_Y3_N0_I20",
+"status": "measured for its class",
+"uses": 140,
+"all set": 0,
+"some clear": 0,
+"all clear": 140,
+"clear per code bit": [
+{
+"bit": [
+1593,
+236,
+7
+],
+"clear": 140
+},
+{
+"bit": [
+1595,
+236,
+7
+],
+"clear": 140
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y5_N0_I1->R4_X26_Y5_N0_I20",
+"status": "measured for its class",
+"uses": 290,
+"all set": 0,
+"some clear": 0,
+"all clear": 290,
+"clear per code bit": [
+{
+"bit": [
+1593,
+125,
+6
+],
+"clear": 290
+},
+{
+"bit": [
+1595,
+125,
+6
+],
+"clear": 290
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y6_N0_I3->R4_X26_Y6_N0_I19",
+"status": "measured for its class",
+"uses": 149,
+"all set": 0,
+"some clear": 0,
+"all clear": 149,
+"clear per code bit": [
+{
+"bit": [
+1593,
+191,
+6
+],
+"clear": 149
+},
+{
+"bit": [
+1595,
+191,
+6
+],
+"clear": 149
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y7_N0_I1->R4_X26_Y7_N0_I20",
+"status": "measured for its class",
+"uses": 129,
+"all set": 0,
+"some clear": 0,
+"all clear": 129,
+"clear per code bit": [
+{
+"bit": [
+1593,
+14,
+5
+],
+"clear": 129
+},
+{
+"bit": [
+1595,
+14,
+5
+],
+"clear": 129
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "LE_BUFFER_X30_Y9_N0_I1->R4_X26_Y9_N0_I20",
+"status": "measured for its class",
+"uses": 273,
+"all set": 0,
+"some clear": 0,
+"all clear": 273,
+"clear per code bit": [
+{
+"bit": [
+1593,
+154,
+5
+],
+"clear": 273
+},
+{
+"bit": [
+1595,
+154,
+5
+],
+"clear": 273
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "R4_X13_Y12_N0_I32->C16_X14_Y0_N0_I5",
+"status": "measured here (correlation)",
+"uses": 2480,
+"all set": 2476,
+"some clear": 0,
+"all clear": 4,
+"clear per code bit": [
+{
+"bit": [
+815,
+36,
+6
+],
+"clear": 4
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "R4_X14_Y11_N0_I30->C16_X16_Y0_N0_I6",
+"status": "measured here (correlation)",
+"uses": 89,
+"all set": 83,
+"some clear": 0,
+"all clear": 6,
+"clear per code bit": [
+{
+"bit": [
+885,
+217,
+7
+],
+"clear": 6
+},
+{
+"bit": [
+887,
+205,
+7
+],
+"clear": 6
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "R4_X22_Y11_N0_I22->C16_X24_Y0_N0_I2",
+"status": "measured here (correlation)",
+"uses": 34,
+"all set": 12,
+"some clear": 0,
+"all clear": 22,
+"clear per code bit": [
+{
+"bit": [
+1155,
+217,
+7
+],
+"clear": 22
+},
+{
+"bit": [
+1157,
+205,
+7
+],
+"clear": 22
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "R4_X27_Y8_N0_I24->R24_X5_Y8_N0_I0",
+"status": "measured here (correlation)",
+"uses": 1075,
+"all set": 5,
+"some clear": 0,
+"all clear": 1070,
+"clear per code bit": [
+{
+"bit": [
+273,
+35,
+5
+],
+"clear": 1070
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "R4_X30_Y10_N0_I30->C16_X31_Y0_N0_I5",
+"status": "measured here (correlation)",
+"uses": 25,
+"all set": 11,
+"some clear": 0,
+"all clear": 14,
+"clear per code bit": [
+{
+"bit": [
+1662,
+147,
+7
+],
+"clear": 14
+},
+{
+"bit": [
+1664,
+135,
+7
+],
+"clear": 14
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "R4_X30_Y8_N0_I29->R24_X9_Y8_N0_I0",
+"status": "measured here (correlation)",
+"uses": 496,
+"all set": 0,
+"some clear": 0,
+"all clear": 496,
+"clear per code bit": [
+{
+"bit": [
+346,
+20,
+5
+],
+"clear": 496
+}
+],
+"identical-design proven": false
+},
+{
+"pip": "R4_X31_Y10_N0_I29->R24_X8_Y10_N0_I0",
+"status": "measured here (correlation)",
+"uses": 45,
+"all set": 0,
+"some clear": 0,
+"all clear": 45,
+"clear per code bit": [
+{
+"bit": [
+308,
+159,
+5
+],
+"clear": 45
+}
+],
+"identical-design proven": false
+}
+]
+}
