@@ -64,7 +64,7 @@ electrical model here (`CFG.`, `BASELINE.`, `CLOCK.`, `OUTPATH.`, `PERIPH.`) are
 
 ## Controls (`test_drc.py`)
 
-The committed example passes with 0 errors and 0 warnings. Twenty seeded faults (and a clean two-LE carry chain that must pass), each flagged by its rule: a
+The committed example passes with 0 errors and 0 warnings. Nineteen seeded faults (and a clean two-LE carry chain that must pass), each flagged by its rule: a
 second driver on a routing wire and on a LUT input (E1); a used LUT input with its source removed (E5); a read wire
 with its driver removed, and a loop with no driver (E2); the output of an empty LE read, and an output select on an
 empty LE (E4); a PIP into an LE output (E3); a register with no clock (E6); an enable with no control-mux source
