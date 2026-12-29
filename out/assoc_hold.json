@@ -24412,6 +24412,190 @@
     346,
     869
    ]
+  ],
+  "LE_BUFFER_X10_Y19_N0_I3->C4_X9_Y20_N0_I2": [
+   [
+    391,
+    1350
+   ]
+  ],
+  "R4_X37_Y2_N0_I15->LOCAL_INTERCONNECT_X40_Y2_N0_I14": [
+   [
+    1965,
+    101
+   ],
+   [
+    1965,
+    102
+   ],
+   [
+    1965,
+    109
+   ]
+  ],
+  "R4_X37_Y5_N0_I20->LOCAL_INTERCONNECT_X38_Y5_N0_I3": [
+   [
+    1895,
+    357
+   ],
+   [
+    1895,
+    358
+   ],
+   [
+    1895,
+    365
+   ],
+   [
+    1895,
+    366
+   ]
+  ],
+  "R4_X3_Y14_N0_I11->LOCAL_INTERCONNECT_X3_Y14_N0_I36": [
+   [
+    137,
+    952
+   ],
+   [
+    139,
+    953
+   ]
+  ],
+  "LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1": [
+   [
+    73,
+    1933
+   ]
+  ],
+  "R4_X6_Y4_N0_I17->R4_X2_Y4_N0_I17": [
+   [
+    236,
+    312
+   ]
+  ],
+  "LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5": [
+   [
+    68,
+    44
+   ],
+   [
+    69,
+    45
+   ],
+   [
+    170,
+    42
+   ]
+  ],
+  "R4_X1_Y1_N0_I23->LOCAL_INTERCONNECT_X1_Y1_N0_I32": [
+   [
+    173,
+    68
+   ],
+   [
+    174,
+    68
+   ]
+  ],
+  "LE_BUFFER_X40_Y28_N0_I17->R4_X37_Y28_N0_I26": [
+   [
+    1965,
+    1954
+   ]
+  ],
+  "C4_X36_Y7_N0_I1->R4_X37_Y9_N0_I0": [
+   [
+    1834,
+    651
+   ]
+  ],
+  "LE_BUFFER_X5_Y6_N0_I29->R4_X2_Y6_N0_I31": [
+   [
+    240,
+    384
+   ]
+  ],
+  "LE_BUFFER_X39_Y10_N0_I12->R4_X36_Y10_N0_I25": [
+   [
+    1934,
+    704
+   ]
+  ],
+  "LE_BUFFER_X40_Y27_N0_I19->R4_X37_Y27_N0_I33": [
+   [
+    1968,
+    1867
+   ],
+   [
+    1969,
+    1878
+   ],
+   [
+    1970,
+    1867
+   ]
+  ],
+  "R4_X34_Y20_N0_I14->R4_X37_Y20_N0_I15": [
+   [
+    1705,
+    1389
+   ]
+  ],
+  "LE_BUFFER_X1_Y28_N0_I11->LOCAL_INTERCONNECT_X1_Y28_N0_I32": [
+   [
+    70,
+    1957
+   ]
+  ],
+  "LE_BUFFER_X1_Y2_N0_I22->LOCAL_INTERCONNECT_X1_Y2_N0_I25": [
+   [
+    71,
+    113
+   ]
+  ],
+  "LE_BUFFER_X10_Y18_N0_I28->LOCAL_INTERCONNECT_X10_Y18_N0_I37": [
+   [
+    389,
+    1225
+   ]
+  ],
+  "LE_BUFFER_X1_Y28_N0_I19->LOCAL_INTERCONNECT_X1_Y28_N0_I10": [
+   [
+    96,
+    1937
+   ],
+   [
+    96,
+    1938
+   ],
+   [
+    96,
+    1945
+   ],
+   [
+    96,
+    1946
+   ]
+  ],
+  "LE_BUFFER_X2_Y12_N0_I12->LOCAL_INTERCONNECT_X2_Y12_N0_I5": [
+   [
+    131,
+    839
+   ],
+   [
+    131,
+    840
+   ]
+  ],
+  "LE_BUFFER_X2_Y28_N0_I12->LOCAL_INTERCONNECT_X2_Y28_N0_I5": [
+   [
+    131,
+    1959
+   ],
+   [
+    131,
+    1960
+   ]
   ]
  },
  "held_class_keys": {
@@ -26780,7 +26964,27 @@
   "LE_BUFFER_X8_Y13_N0_I7->R4_X8_Y13_N0_I5": "#102 / r3-281 (2026-12-28): the edge / hole re-check left it undecided (or flagged it); certified, not validated. Probe r3-285; release on a clean probe.",
   "LE_BUFFER_X11_Y21_N0_I31->R4_X8_Y21_N0_I29": "#102 / r3-281 (2026-12-28): the edge / hole re-check left it undecided (or flagged it); certified, not validated. Probe r3-285; release on a clean probe.",
   "LE_BUFFER_X8_Y21_N0_I31->R4_X9_Y21_N0_I15": "#102 / r3-281 (2026-12-28): the edge / hole re-check left it undecided (or flagged it); certified, not validated. Probe r3-285; release on a clean probe.",
-  "LE_BUFFER_X12_Y13_N0_I31->R4_X9_Y13_N0_I31": "#102 / r3-281 (2026-12-28): the edge / hole re-check left it undecided (or flagged it); certified, not validated. Probe r3-285; release on a clean probe."
+  "LE_BUFFER_X12_Y13_N0_I31->R4_X9_Y13_N0_I31": "#102 / r3-281 (2026-12-28): the edge / hole re-check left it undecided (or flagged it); certified, not validated. Probe r3-285; release on a clean probe.",
+  "LE_BUFFER_X10_Y19_N0_I3->C4_X9_Y20_N0_I2": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "R4_X37_Y2_N0_I15->LOCAL_INTERCONNECT_X40_Y2_N0_I14": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "R4_X37_Y5_N0_I20->LOCAL_INTERCONNECT_X38_Y5_N0_I3": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "R4_X3_Y14_N0_I11->LOCAL_INTERCONNECT_X3_Y14_N0_I36": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "R4_X6_Y4_N0_I17->R4_X2_Y4_N0_I17": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "R4_X1_Y1_N0_I23->LOCAL_INTERCONNECT_X1_Y1_N0_I32": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X40_Y28_N0_I17->R4_X37_Y28_N0_I26": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "C4_X36_Y7_N0_I1->R4_X37_Y9_N0_I0": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X5_Y6_N0_I29->R4_X2_Y6_N0_I31": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X39_Y10_N0_I12->R4_X36_Y10_N0_I25": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X40_Y27_N0_I19->R4_X37_Y27_N0_I33": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "R4_X34_Y20_N0_I14->R4_X37_Y20_N0_I15": "#102 / r3-289 zen (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X1_Y28_N0_I11->LOCAL_INTERCONNECT_X1_Y28_N0_I32": "#102 / r3-289b (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X1_Y2_N0_I22->LOCAL_INTERCONNECT_X1_Y2_N0_I25": "#102 / r3-289b (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X10_Y18_N0_I28->LOCAL_INTERCONNECT_X10_Y18_N0_I37": "#102 / r3-289b (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X1_Y28_N0_I19->LOCAL_INTERCONNECT_X1_Y28_N0_I10": "#102 / r3-289b (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X2_Y12_N0_I12->LOCAL_INTERCONNECT_X2_Y12_N0_I5": "#102 / r3-289b (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+  "LE_BUFFER_X2_Y28_N0_I12->LOCAL_INTERCONNECT_X2_Y28_N0_I5": "#102 / r3-289b (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe."
  },
  "_released_r3276": {
   "R4_X29_Y5_N0_I19->LOCAL_INTERCONNECT_X31_Y5_N0_I2": "#102: clean far-span probe at its own position (ph_local_01, 2026-12-28)",
