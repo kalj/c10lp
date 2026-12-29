@@ -1,0 +1,4 @@
+r3-292 near_0021 (near, full, rc=0, 7 min, 128 builds): control code cell not set | far side not applicable 0 | no_code 0
+per verdict (control left out): confirmed 76, possible extra cell 2, too few honoured builds 1 | total 79
+  LE_BUFFER_X39_Y18_N0_I15->LOCAL_INTERCONNECT_X38_Y18_N0_I7: possible extra cell, code [[13, -27], [15, -27]], extra [[10, -30], [10, -25], [10, -24]], honoured 6, controls 0
+  LE_BUFFER_X39_Y22_N0_I20->LOCAL_INTERCONNECT_X39_Y22_N0_I35: possible extra cell, code [[-16, -43], [-13, -44]], extra [[-19, -41], [-17, -42]], honoured 4, controls 0
