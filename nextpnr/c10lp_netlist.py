@@ -85,6 +85,11 @@ def main() -> int:
         by_src = {d["src"]: i for i, d in design.items()}
         for ch in ynet.chains(luts, regs, ports)[0]:
             extra = 1 if f"{ch[-1]}$cout" in by_src else 0         # a carry-out brought out by one more LE (ynet.pack)
+            if len(ch) + extra > 32 and os.environ.get("C10LP_CARRY_LONG") != "1":
+                # Kepler on #98 (point 3): chains crossing two or more LAB boundaries have no random validation yet
+                # (the 824 identical designs cross at most one); refused until they do (C10LP_CARRY_LONG=1: validation)
+                raise SystemExit(f"a {len(ch) + extra}-LE carry chain (more than 32 LEs, two or more LAB boundaries): "
+                                 "not validated yet (#98)")
             for k, nm_ in enumerate(ch + ([f"{ch[-1]}$cout"] if extra else [])):
                 chain_pos[by_src[nm_]] = (by_src[ch[0]], k, len(ch) + extra)
     out_net = ports[[p for p, d in dirs.items() if d == "output"][0]][0]

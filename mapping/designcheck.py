@@ -477,7 +477,7 @@ def design4(seed: int) -> str:
              f"module rd{seed}(input wire K, input wire A, input wire B, input wire C, input wire D, output wire Q);"]
     obs = []
     for b in range(rnd.randint(1, 3)):
-        w = rnd.randint(4, 20)
+        w = rnd.randint(*map(int, os.environ.get("SV_W4", "4,20").split(",")))   # SV_W4="lo,hi": chain widths
         kind = rnd.choice(["cnt", "acc", "sub", "cmp"])
         r = f"s{b}"
         lines.append(f"  reg [{w - 1}:0] {r} = 0;")
