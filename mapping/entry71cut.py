@@ -92,7 +92,7 @@ def main() -> int:
                     rejudged_cls[(nb, kc[1])] += 1
                     e = dict(e, verdict=nb, **{"far verdict": fv})
             if "far cells" in e:                         # a far-span run: only its flags count (its sample is the near-confirmed)
-                if e["verdict"] in ("code lacks a far cell", "code cell not set"):   # (any switch: fail-closed, also on a rerun)
+                if e["verdict"] in ("code lacks a far cell", "far flag (to replicate)", "code cell not set"):   # (any switch: fail-closed, also on a rerun)
                     farbad.add((kc, f"{u}->{v}"))
                 if not e78:
                     continue                             # #78: the far-span probe is the aimed probe (its verdict counts)
@@ -103,7 +103,7 @@ def main() -> int:
                 best[kc] = e["verdict"]
             # fail-closed (Kepler's condition (a), 2026-12-23): a contradicting verdict in any run removes the pair; a
             # "possible extra cell" counts as one unless the same switch was confirmed in a later run (with controls)
-            if e["verdict"] in ("code cell not set", "code lacks a far cell"):
+            if e["verdict"] in ("code cell not set", "code lacks a far cell", "far flag (to replicate)"):
                 contra.add(kc)
             elif e["verdict"] == "possible extra cell":
                 pend[kc].add(f"{u}->{v}")
