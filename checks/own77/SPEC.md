@@ -42,9 +42,30 @@ everywhere, so no static rule on the table flags it: of the 21, S4 flags none. T
 | S3 contained in a sibling | 109,857 PIPs (88,430 certified) |
 | S4 odd count (warning) | 447 PIPs (228 certified: 212 inside, 16 at the rim) |
 
-## Next step (needs Tycho: bitstreams are not committed)
+## The bitstream side: `own_design.py`
 
-`own_design.py` (not written yet): per design, the PIP list and the list of set routing bits; every set bit owned
-by exactly one PIP that is on, every bit of every PIP that is on set. Run over Quartus builds this gives #77's
-unknown bits per build from a second implementation; run over the probe builds of the 21 flaws it must report the
-missing far bit of each (the control).
+Karl's decision (2026-12-29): set-bit lists of Quartus builds stay off GitHub. So this part runs where the builds
+are (benny), on a builds file in the format of the docstring, and only its findings file comes back.
+
+| Check | Statement |
+|---|---|
+| D1 missing | a bit of an on-PIP's code is not set in the build |
+| D2 unowned | a set bit is in no on-PIP's code; split into "owned in the table by a PIP that is off" and "in nobody's code"; builds with uncoded PIPs are marked, since unowned bits are expected there |
+| D3 double | a set bit is in the codes of two on-PIPs into different destinations |
+| A1 candidate missing bit | over all builds: a bit set and unowned in n >= 3 builds with PIP p and in no build without p ("n of m builds with p") |
+| A2 shared-bit verdict | for each bit the table gives to two destinations: in builds with exactly one side on, is it set? |
+
+Controls (`test_own_design.py`, synthetic builds): clean builds report nothing; a cleared code bit (D1); a stray
+bit (D2, nobody); a bit of an off PIP (D2, off-owner); a PIP that carries a far bit its code lacks in 4 of its 5
+builds (A1 names PIP and bit); the same bit also set without the PIP (no candidate); a bit given to two
+destinations (A2 shows it set with the true owner alone and clear with the other; the wrong claim also shows as D1).
+
+How to run (benny):
+
+    C10LP_GOALD=1 python3 checks/own77/export_bits.py /tmp/bits.jsonl.gz      # the table at the commit in use
+    python3 checks/own77/own_design.py /tmp/bits.jsonl.gz BUILDS.jsonl.gz --out findings.json
+
+What comes back to the issue: `findings.json` (counts, PIP names, bit positions, per-build totals; no bit lists
+of builds). Two inputs, kept apart: the corpus sample (about 500 builds), and the probe builds of the 21 flaws
+with their controls. The second is the checker's real control: A1 must name each flaw's PIP with its missing far
+bits. If it names fewer than 21, the difference is the finding.
