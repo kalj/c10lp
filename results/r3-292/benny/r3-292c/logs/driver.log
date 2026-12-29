@@ -1,0 +1,7 @@
+2026-12-29 07:07:48 waiting for r3-292 all.done
+lists: far 12 (+ #60 control), near 5
+2026-12-29 09:19:19 r3292c_far start: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-292c-run/list_far.json --keys 13 --controls 4 --builds 10 --workers 8 --pack 5 --seed 1094001 --out out/r3292c_far.json, stop 672s
+2026-12-29 09:20:19 r3292c_near start: --near /home/kalle/claude-c10lp-workdir/r3-292c-run/list_near.json --keys 6 --controls 4 --builds 10 --workers 8 --pack 5 --seed 1094002 --out out/r3292c_near.json, stop 504s
+2026-12-29 09:23:14 r3292c_far rc=0, 34 builds
+2026-12-29 09:23:31 r3292c_near rc=0, 23 builds
+2026-12-29 09:23:31 report: 20 lines

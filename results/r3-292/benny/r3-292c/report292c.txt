@@ -1,0 +1,22 @@
+r3-292c per switch: verdict | honoured | controls | extra cells | code
+## r3292c_far
+C4_X22_Y27_N0_I10->LOCAL_INTERCONNECT_X22_Y28_N0_I0: far side not measured | honoured 10 | controls 0 | extra None | code [[13, 0], [15, 0]]
+C4_X2_Y26_N0_I8->LOCAL_INTERCONNECT_X2_Y26_N0_I4: confirmed | honoured 10 | controls 2 | extra None | code [[13, -16], [14, -16]]
+C4_X30_Y28_N0_I9->LOCAL_INTERCONNECT_X30_Y28_N0_I11: far side not measured | honoured 9 | controls 0 | extra None | code [[13, -47], [15, -48]]
+C4_X36_Y28_N0_I1->LOCAL_INTERCONNECT_X36_Y28_N0_I1: far side not measured | honoured 10 | controls 0 | extra None | code [[13, -4], [14, -3]]
+LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2: possible extra cell | honoured 10 | controls 2 | extra [[-15, -6]] | code [[-19, 1], [-17, 1]]
+LE_BUFFER_X39_Y24_N0_I7->C4_X38_Y20_N0_I14: confirmed | honoured 10 | controls 3 | extra None | code [[19, 268], [20, 269]]
+LE_BUFFER_X39_Y27_N0_I7->C4_X38_Y23_N0_I14: confirmed | honoured 10 | controls 3 | extra None | code [[19, 268], [20, 269]]
+R4_X10_Y28_N0_I10->LOCAL_INTERCONNECT_X11_Y28_N0_I10: confirmed | honoured 10 | controls 2 | extra None | code [[13, -44], [15, -43]]
+R4_X27_Y28_N0_I7->LOCAL_INTERCONNECT_X28_Y28_N0_I7: confirmed | honoured 9 | controls 4 | extra None | code [[13, -28], [15, -27]]
+R4_X35_Y4_N0_I15->LOCAL_INTERCONNECT_X37_Y4_N0_I14: confirmed | honoured 10 | controls 2 | extra None | code [[13, -64], [14, -63]]
+R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20: code cell not set | honoured 10 | controls 3 | extra None | code [[12, -47]]
+R4_X6_Y28_N0_I14->LOCAL_INTERCONNECT_X8_Y28_N0_I13: confirmed | honoured 10 | controls 2 | extra None | code [[13, -59], [15, -60]]
+R4_X9_Y28_N0_I1->LOCAL_INTERCONNECT_X11_Y28_N0_I1: confirmed | honoured 10 | controls 3 | extra None | code [[13, -4], [15, -3]]
+## r3292c_near
+LE_BUFFER_X21_Y28_N0_I24->LOCAL_INTERCONNECT_X20_Y28_N0_I12: confirmed | honoured 9 | controls 3 | extra None | code [[13, -55], [15, -56]]
+LE_BUFFER_X21_Y28_N0_I24->LOCAL_INTERCONNECT_X20_Y28_N0_I12#seeded: code cell not set | honoured 9 | controls 2 | extra None | code [[13, -54], [15, -56]]
+LE_BUFFER_X24_Y28_N0_I7->LOCAL_INTERCONNECT_X23_Y28_N0_I3: confirmed | honoured 9 | controls 2 | extra None | code [[13, -11], [15, -11]]
+LE_BUFFER_X39_Y18_N0_I15->LOCAL_INTERCONNECT_X38_Y18_N0_I7: confirmed | honoured 10 | controls 3 | extra None | code [[13, -27], [15, -27]]
+LE_BUFFER_X39_Y22_N0_I20->LOCAL_INTERCONNECT_X39_Y22_N0_I35: confirmed | honoured 6 | controls 3 | extra None | code [[-16, -43], [-13, -44]]
+LE_BUFFER_X7_Y28_N0_I13->LOCAL_INTERCONNECT_X6_Y28_N0_I6: confirmed | honoured 10 | controls 1 | extra None | code [[13, -23], [15, -23]]
