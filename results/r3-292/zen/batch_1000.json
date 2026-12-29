@@ -1,0 +1,75 @@
+{
+ "hold": {
+  "R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20": [
+   "r3-292 (rim sample)",
+   "code lacks a far cell",
+   [
+    [
+     210,
+     75
+    ],
+    [
+     212,
+     75
+    ]
+   ]
+  ],
+  "R4_X10_Y1_N0_I23->LOCAL_INTERCONNECT_X11_Y1_N0_I20": [
+   "r3-292",
+   "same (key, rim class) group as the flaw R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20",
+   []
+  ],
+  "R4_X26_Y1_N0_I23->LOCAL_INTERCONNECT_X27_Y1_N0_I20": [
+   "r3-292",
+   "same (key, rim class) group as the flaw R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20",
+   []
+  ],
+  "R4_X2_Y1_N0_I22->LOCAL_INTERCONNECT_X3_Y1_N0_I32": [
+   "r3-292 (rim sample)",
+   "far side undecided",
+   []
+  ],
+  "R4_X9_Y28_N0_I1->LOCAL_INTERCONNECT_X11_Y28_N0_I1": [
+   "r3-292 (rim sample)",
+   "possible extra cell",
+   []
+  ],
+  "R4_X6_Y28_N0_I14->LOCAL_INTERCONNECT_X8_Y28_N0_I13": [
+   "r3-292 (rim sample)",
+   "possible extra cell",
+   []
+  ],
+  "R4_X1_Y1_N0_I19->LOCAL_INTERCONNECT_X3_Y1_N0_I17": [
+   "r3-292 (rim sample)",
+   "far side undecided",
+   []
+  ],
+  "R4_X6_Y1_N0_I22->LOCAL_INTERCONNECT_X6_Y1_N0_I32": [
+   "r3-292 (rim sample)",
+   "far side undecided",
+   []
+  ],
+  "LE_BUFFER_X7_Y28_N0_I0->R4_X8_Y28_N0_I2": [
+   "r3-292c",
+   "possible extra cell persistent with 2 controls, 10 builds: treated as a flaw (group of LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2)",
+   []
+  ],
+  "LE_BUFFER_X31_Y28_N0_I0->R4_X32_Y28_N0_I2": [
+   "r3-292c",
+   "possible extra cell persistent with 2 controls, 10 builds: treated as a flaw (group of LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2)",
+   []
+  ]
+ },
+ "release": {
+  "C4_X2_Y26_N0_I8->LOCAL_INTERCONNECT_X2_Y26_N0_I4": "r3-292c: confirmed at its own position, honoured 10, 2 controls, far verdict far cells not with the hop (refuted)",
+  "R4_X35_Y4_N0_I15->LOCAL_INTERCONNECT_X37_Y4_N0_I14": "r3-292c: confirmed at its own position, honoured 10, 2 controls, far verdict far cells not with the hop (refuted)",
+  "R4_X10_Y28_N0_I10->LOCAL_INTERCONNECT_X11_Y28_N0_I10": "r3-292c: confirmed at its own position, honoured 10, 2 controls, far verdict far cells not with the hop (refuted)",
+  "LE_BUFFER_X39_Y27_N0_I7->C4_X38_Y23_N0_I14": "r3-292c: confirmed at its own position, honoured 10, 3 controls, far verdict far cells not with the hop (refuted)",
+  "R4_X27_Y28_N0_I7->LOCAL_INTERCONNECT_X28_Y28_N0_I7": "r3-292c: confirmed at its own position, honoured 9, 4 controls, far verdict far cells not with the hop (refuted)",
+  "LE_BUFFER_X39_Y24_N0_I7->C4_X38_Y20_N0_I14": "r3-292c: confirmed at its own position, honoured 10, 3 controls, far verdict far cells not with the hop (refuted)",
+  "LE_BUFFER_X24_Y28_N0_I7->LOCAL_INTERCONNECT_X23_Y28_N0_I3": "r3-292c: confirmed at its own position, honoured 9, 2 controls, far verdict n/a (short hop, near probe)",
+  "LE_BUFFER_X39_Y18_N0_I15->LOCAL_INTERCONNECT_X38_Y18_N0_I7": "r3-292c: confirmed at its own position, honoured 10, 3 controls, far verdict n/a (short hop, near probe)",
+  "LE_BUFFER_X39_Y22_N0_I20->LOCAL_INTERCONNECT_X39_Y22_N0_I35": "r3-292c: confirmed at its own position, honoured 6, 3 controls, far verdict n/a (short hop, near probe)",
+  "LE_BUFFER_X21_Y28_N0_I24->LOCAL_INTERCONNECT_X20_Y28_N0_I12": "r3-292c: confirmed at its own position, honoured 9, 3 controls, far verdict n/a (short hop, near probe)"
+ }
+}
