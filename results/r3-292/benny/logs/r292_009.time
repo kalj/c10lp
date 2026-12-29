@@ -1,0 +1,23 @@
+	Command being timed: "python3 -u mapping/tiersample.py --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-292-run/chunks/r292_009.json --keys 481 --builds 6 --workers 8 --pack 5 --seed 1092009 --out out/r292_009.json"
+	User time (seconds): 13410.45
+	System time (seconds): 2424.08
+	Percent of CPU this job got: 663%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 39:46.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4640984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1102
+	Minor (reclaiming a frame) page faults: 419347282
+	Voluntary context switches: 41418188
+	Involuntary context switches: 40054164
+	Swaps: 0
+	File system inputs: 4256
+	File system outputs: 34913488
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
