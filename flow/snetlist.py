@@ -166,8 +166,60 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         region = max(r for r in (0, 13, 21, 30) if r <= x)  # the row clock region of the LAB's column (asm ROWSEL_FRAME)
         if ("rowclock", region, y) not in rules:
             problems.append(f"LAB X{x}Y{y} has a register but no row clock select for its region (X{region}, Y{y})")
+    # F1 (#98): carry chains. An LE whose c-input select cells ('used', 'feedback') are both clear while its LUT cells
+    # are set takes the carry: its c position (physical input 0) is the previous LE's carry-out (N-2; LE0's from LE15
+    # of the LAB above). Every LE's carry-out is the stored mask's DATAD = 0 half (physical input 1 = 0) at its own
+    # inputs and carry-in (docs/RESULTS.md "Arithmetic mode"; the stored masks carry Quartus's alternating polarity, so
+    # the hardware needs no inversion). A carry-in that can't be traced to an LE is refused.
+    import routegraph as G
+    labs_ = {(k[1], k[2]) for k in rules if len(k) > 2 and isinstance(k[1], int) and isinstance(k[2], int)}
+    def mask_of(x, y, n):
+        try:
+            cells = [_cell(f, b, p) for f, b, p in lutpos._predict_phys(x, y, n)]
+        except (ValueError, KeyError):
+            return None
+        return sum(1 << i for i, (f, b, p) in enumerate(cells) if rbf[32 + f * 255 + b] >> p & 1)
+    usedset = set(used)
+    carry_le = sorted((x, y, n) for x, y in labs_ for n in range(0, 32, 2)
+                      if (x, y, n) not in usedset and ("feedback", x, y, n) not in rules and mask_of(x, y, n))
+    cdefs, cdone = [], set()
+    def prev_of(x, y, n):
+        return (x, y, n - 2) if n else ((x, y + 1, 30) if (x, y + 1) in labs_ or mask_of(x, y + 1, 30) is not None else None)
+    def cout(x, y, n, depth=0):
+        """The carry-out wire of LE (x, y, n), defined once."""
+        nm = f"co_{x}_{y}_{n}"
+        if (x, y, n) in cdone:
+            return nm
+        m = mask_of(x, y, n)
+        if m is None or depth > 64:
+            problems.append(f"carry-out of X{x}Y{y} N{n}: not an LE position (or the chain doesn't end): refused")
+            cdone.add((x, y, n)); cdefs.append(f"  wire {nm} = 1'b0;")
+            return nm
+        lo = [m >> j & 1 for j in range(16) if not (j >> 1) & 1]           # phys1 (DATAD) = 0: j in 0,1,4,5,8,9,12,13
+        dep_c = any(m >> j & 1 != m >> (j ^ 1) & 1 for j in range(16) if not (j >> 1) & 1)
+        cin = cout(*prev_of(x, y, n), depth + 1) if dep_c and prev_of(x, y, n) else ("1'b0" if not dep_c else None)
+        if cin is None:
+            problems.append(f"carry-out of X{x}Y{y} N{n} depends on its carry-in, which has no LE before it: refused")
+            cin = "1'b0"
+        ins_ = [inputs.get((x, y, n, j), "1'b1") for j in range(4)]
+        if (x, y, n) in carry_set:
+            ins_[0] = cin
+        cdone.add((x, y, n))
+        cdefs.append(f"  wire {nm} = m_{x}_{y}_{n}[{{{ins_[3]}, {ins_[2]}, 1'b0, {ins_[0] if (x, y, n) in carry_set else cin}}}];"
+                     if (x, y, n) in usedset or (x, y, n) in carry_set
+                     else f"  wire {nm} = 16'h{m:04x} >> {{{ins_[3]}, {ins_[2]}, 1'b0, {cin}}} & 1'b1;")
+        return nm
+    carry_set = set(carry_le)
+    for x, y, n in carry_le:
+        if (x, y, n, 0) in inputs:
+            problems.append(f"LE X{x}Y{y} N{n} takes the carry but also has a routed input 0: refused")
+        pv = prev_of(x, y, n)
+        if pv is None:
+            problems.append(f"LE X{x}Y{y} N{n} takes the carry with no LE before it (stray carry select): refused")
+            continue
+        inputs[(x, y, n, 0)] = cout(*pv)
     regs = []
-    for x, y, n in used:
+    for x, y, n in sorted(usedset | carry_set):
         # normalised as asm.finish writes them (a plane-boundary LE's mask bits at raw byte 253 are in the next plane:
         # rd188169's two N24 LEs at Y22 read as other functions, "not proven equivalent", 2026-12-26)
         import routegraph as G
@@ -218,8 +270,8 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
             decl_alias.append(f"  wire \\{nm}[0] ;")
             alias.append(f"  assign \\{nm}[0]  = q_{x}_{y}_{n};")
     src = f"module decoded({decl});\n"
-    src += "\n".join(extra + lines + regs + decl_alias + alias) + f"\n  assign Q = {q or "1'b0"};\nendmodule\n"
-    return src, problems, len(used)
+    src += "\n".join(extra + lines + cdefs + regs + decl_alias + alias) + f"\n  assign Q = {q or "1'b0"};\nendmodule\n"
+    return src, problems, len(usedset | carry_set)
 
 
 
@@ -232,7 +284,7 @@ def prove(top: str, path: str):
     stay unproven at every stage (Kepler on #88)."""
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
-    load = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; hierarchy -top {top}; proc; "
+    load = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; hierarchy -top {top}; proc; "
             f"flatten; opt_clean; splitnets; rename {top} gold; "
             f"read_verilog {path}; rename decoded gate; proc; opt_clean; ")
     # 1) registers paired by name, the pairing proven (induction depth 10: depth 2 left true points unproven, rd9645; depth 5 in a 25-LE design, rd39251);
