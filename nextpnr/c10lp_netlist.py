@@ -326,6 +326,21 @@ def main() -> int:
                 cand = sorted(set(cand) & good) or cand
             oi_ = next(i for i, d in design.items() if d["net"] == out_net or (d["registered"] and d["q"] == out_net))
             regions[oi_] = [list(c) for c in cand]
+            if oi_ in chain_pos:
+                # F1 (#98): the output LE is a chain member (k LEs from the start): its candidates become the chain
+                # start's (nextpnr places a chain from its start; a region on a member isn't met). A chain within a LAB
+                # starts k LEs lower and must fit the LAB; a longer one starts at LE0, k / 16 LABs up, the output LE
+                # at LE k % 16
+                root, k, ln = chain_pos[oi_]
+                if ln > 16:
+                    rc = [[x, y + k // 16, 0] for x, y, n in cand if n == k % 16]
+                else:
+                    rc = [[x, y, n - k] for x, y, n in cand if n - k >= 0 and n - k + ln <= 16]
+                if not rc:
+                    raise SystemExit(f"the output LE is LE {k} of a {ln}-LE carry chain: no output-LE candidate allows "
+                                     "the chain there")
+                del regions[oi_]
+                regions[root] = rc
             # all the output LE's candidates in one LAB (a small --out-region, e.g. a strict build): the LAB control rule
             # then needs the same avoidance as a fixed output LE (above), or a differently enabled register placed
             # there first leaves no room for the output register (lock in X20Y13-X21Y13, 2026-12-03)
