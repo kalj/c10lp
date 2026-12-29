@@ -1,1 +1,6 @@
 # r3-295 at 9f6a7ae, C10LP_GOALD=1 C10LP_CARRY=1, NEXTPNR_DIR=nextpnr-r3-295 (fresh copy of nextpnr-f1): sdecode: 488935 strict switches (488450 LAB pips, 485 more from pin paths) -> /home/kalle/claude-c1; strict db f68cb50217cc765e, tables cd5ca31ab5593f87
+## arith: rc=0, 39 min, --jobs 12, MemAvailable min 50 GB
+rd997330: certified in 1,1,8,6, equivalent True, cross-check IDENTICAL, 920 s
+rd997397: certified in 9,19,16,24, equivalent True, cross-check IDENTICAL, 921 s
+rd997523: certified in 9,7,16,12, equivalent True, cross-check IDENTICAL, 915 s
+600 fresh designs: 586 certified (97%, C2); decompiled and proven equivalent 586/586 (C5); Quartus cross-check bit-identical 586/586; false certificates 0 (C4)

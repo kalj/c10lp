@@ -2,3 +2,6 @@
 2026-12-29 11:13:08 sdecode: 488935 strict switches (488450 LAB pips, 485 more from pin paths) -> /home/kalle/claude-c1
 2026-12-29 11:13:39 strict-db done: chipdb f68cb50217cc765e, tables cd5ca31ab5593f87, .fp cd5ca31ab5593f87; 
 2026-12-29 11:16:15 chipdb: 963 LAB tiles, 32 tile types, 90381 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-295/out/chipdb-10CL
+2026-12-29 11:16:17 pushed: r3-295: setup (carry strict db f68cb50217cc765e)
+2026-12-29 11:16:17 arith start pid/PGID 3458838: C10LP_GOALD=1 C10LP_CARRY=1 SV_GEN=4 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_carry_benny20261229.json 600 997000 --jobs 12 --regions 12
+2026-12-29 11:55:57 arith rc=0 39 min MemAvailable min 50 GB
