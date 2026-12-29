@@ -45,6 +45,12 @@ def settings(env=None) -> dict:
     """The effective values of the database-shaping settings in env (default: the environment)."""
     env = os.environ if env is None else env
     s = {k: env.get(k, d) or d for k, d in DB_SETTINGS.items()}
+    if s.get("C10LP_PREFER"):
+        # the preference list by its contents, not its path (benny, r3-300: the same list under another path gave a new
+        # fingerprint, and an edited list under the same path would have kept the old one)
+        p_ = s["C10LP_PREFER"]
+        s["C10LP_PREFER"] = ("sha256:" + hashlib.sha256(open(p_, "rb").read()).hexdigest()[:16]) if os.path.exists(p_) \
+            else "missing:" + p_
     if s["C10LP_GOALD"] != "1":
         s["C10LP_ENTRY71"] = "0"                                 # #71's entry acts in goal D only: goal C's fingerprint stays
     else:
@@ -56,6 +62,8 @@ def settings(env=None) -> dict:
             s["C10LP_ENTRY56"] = "1"
     if env.get("C10LP_CARRY") == "1":
         s["C10LP_CARRY"] = "1"                                   # F1 (#98): listed only when on (default fingerprints unchanged)
+    if env.get("C10LP_CARRY_LONG") == "1":
+        s["C10LP_CARRY_LONG"] = "1"                              # F1: chains over 32 LEs allowed (validation runs only; Kepler)
     if env.get("C10LP_RIM_RULE") == "0":
         # #102: the rim rule off, for evidence runs only (validation designs that may use rim switches; an identical
         # one validates them); listed only when off, so the default fingerprint is unchanged
