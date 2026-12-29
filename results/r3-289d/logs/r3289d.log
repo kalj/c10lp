@@ -1,0 +1,4 @@
+--near: 13 switches with a model code (+ 1 seeded control), 0 without (not probed)
+planner: 8080 PIPs Quartus is recorded refusing left out (#94)
+14 sampled of 14 one-machine keys: {'code cell not set': 1, 'confirmed': 13}
+measured 14: wrong or doubtful 1 -> error rate 7.14%, 95% upper bound 33.87% (counting every 'possible extra cell' as an error until followed up)

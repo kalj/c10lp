@@ -1,0 +1,16 @@
+r3-289d per switch: verdict | honoured | controls | extra cells | code
+LE_BUFFER_X1_Y28_N0_I11->LOCAL_INTERCONNECT_X1_Y28_N0_I32: confirmed | honoured 20 | controls 2 | extra None | code [[-16, -20], [-13, -19]]
+LE_BUFFER_X1_Y28_N0_I11->LOCAL_INTERCONNECT_X1_Y28_N0_I32#seeded: code cell not set | honoured 16 | controls 2 | extra None | code [[-16, -19], [-13, -19]]
+LE_BUFFER_X1_Y2_N0_I22->LOCAL_INTERCONNECT_X1_Y2_N0_I25: confirmed | honoured 20 | controls 1 | extra None | code [[-18, -49], [-17, -50]]
+LE_BUFFER_X36_Y28_N0_I8->LOCAL_INTERCONNECT_X36_Y28_N0_I3: confirmed | honoured 9 | controls 2 | extra None | code [[13, -12], [14, -11]]
+LE_BUFFER_X38_Y4_N0_I8->LOCAL_INTERCONNECT_X38_Y4_N0_I3: confirmed | honoured 10 | controls 3 | extra None | code [[13, -12], [14, -11]]
+LE_BUFFER_X3_Y4_N0_I22->LOCAL_INTERCONNECT_X3_Y4_N0_I25: confirmed | honoured 20 | controls 2 | extra None | code [[-18, -49], [-17, -50]]
+LE_BUFFER_X40_Y17_N0_I19->LOCAL_INTERCONNECT_X40_Y17_N0_I10: confirmed | honoured 13 | controls 3 | extra None | code [[13, -43], [14, -44]]
+LE_BUFFER_X40_Y20_N0_I12->LOCAL_INTERCONNECT_X40_Y20_N0_I5: confirmed | honoured 15 | controls 1 | extra None | code [[13, -20], [14, -19]]
+LE_BUFFER_X40_Y23_N0_I12->LOCAL_INTERCONNECT_X40_Y23_N0_I5: confirmed | honoured 12 | controls 2 | extra None | code [[13, -20], [14, -19]]
+LE_BUFFER_X40_Y26_N0_I3->LOCAL_INTERCONNECT_X40_Y26_N0_I30: confirmed | honoured 20 | controls 3 | extra None | code [[-16, -4], [-13, -3]]
+LE_BUFFER_X40_Y28_N0_I19->LOCAL_INTERCONNECT_X40_Y28_N0_I10: confirmed | honoured 20 | controls 3 | extra None | code [[13, -43], [14, -44]]
+R4_X37_Y2_N0_I15->LOCAL_INTERCONNECT_X40_Y2_N0_I14: confirmed | honoured 20 | controls 1 | extra None | code [[13, -63], [15, -64]]
+R4_X37_Y5_N0_I20->LOCAL_INTERCONNECT_X38_Y5_N0_I3: confirmed | honoured 19 | controls 3 | extra None | code [[13, -11], [14, -11]]
+R4_X3_Y14_N0_I11->LOCAL_INTERCONNECT_X3_Y14_N0_I36: confirmed | honoured 15 | controls 2 | extra None | code [[-16, -51], [-14, -52]]
+_no_code: 0
