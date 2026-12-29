@@ -18,3 +18,5 @@
 2026-12-29 13:02:58 pushed: r3-296: small batch (600) done
 2026-12-29 13:02:58 big start pid/PGID 799934: SV_MAXREG=120 SV_DESIGN_BUDGET=3600 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_big_benny20261229rim.json 120 999500 --jobs 12 --regions 12
 2026-12-29 13:27:38 big rc=0 24 min MemAvailable min 50 GB
+2026-12-29 13:27:42 pushed: r3-296: Done (big batch 120)
+2026-12-29 13:27:42 rim used: strictval_goald_wd_benny20261229rim: 600 identical designs; rim-list switches used 89 distinct, 125 uses; designs using any 66 strictval_goald_big_benny20261229rim: 120 identical designs; rim-list switches used 949 distinct, 1100 uses; designs using any 58 

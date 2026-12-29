@@ -9,3 +9,5 @@ rd999513: certified in 17,19,24,24, equivalent True, cross-check IDENTICAL, 916 
 rd999609: certified in 17,19,24,24, equivalent True, cross-check IDENTICAL, 917 s
 rd999618: certified in 17,7,24,12, equivalent True, cross-check IDENTICAL, 918 s
 120 fresh designs: 120 certified (100%, C2); decompiled and proven equivalent 120/120 (C5); Quartus cross-check bit-identical 120/120; false certificates 0 (C4)
+strictval_goald_wd_benny20261229rim: 600 identical designs; rim-list switches used 89 distinct, 125 uses; designs using any 66
+strictval_goald_big_benny20261229rim: 120 identical designs; rim-list switches used 949 distinct, 1100 uses; designs using any 58
