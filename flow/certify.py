@@ -444,15 +444,34 @@ class Strict:
     # evidence there, whatever tier carries it (Kepler: a rule, not only the list of 85,426 deferred that morning, so it
     # covers entries and later solves too)
     _CLASS_CARRIED = ("solved for its class", "measured for its class", "measured (pooled corner)")
+    _POS_CONFIRMED = None
+
+    @staticmethod
+    def position_confirmed() -> set:
+        """Switches a probe confirmed at their own position (out/position_confirmed.json, #102): evidence like validation."""
+        if Strict._POS_CONFIRMED is None:
+            import json
+            p = os.path.join(HERE, "out", "position_confirmed.json")
+            Strict._POS_CONFIRMED = set(json.load(open(p)).get("confirmed", [])) if os.path.exists(p) else set()
+        return Strict._POS_CONFIRMED
+
+    @staticmethod
+    def _rim_rule_tier(u: str, r: str) -> bool:
+        """The tiers the rim rule covers: the class-carried ones, and (Kepler on #102, 29 Dec: 4 of the 21 flaws) the rule
+        tier for R4 -> R4 and LE buffer -> R4, a code carried to its position just the same."""
+        if r.startswith(Strict._CLASS_CARRIED):
+            return True
+        return r.startswith("rule") and (u.startswith("R4_") or u.startswith("LE_BUFFER_")) and "->" not in u
 
     def status(self, u: str, v: str, cells=None, tag=None) -> str:
         r = self._status(u, v, cells, tag)
         # (C10LP_RIM_RULE=0: off, for evidence runs only: validation designs may use rim switches, and a design
         # bit-identical to Quartus validates the ones it uses; recorded in the settings and the table fingerprint)
         if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_RIM_RULE") != "0" \
-                and r.startswith(self._CLASS_CARRIED):
+                and self._rim_rule_tier(u, r) and (not r.startswith("rule") or v.startswith("R4_")):
             import rim as _rim
-            if _rim.at_rim(u, v) and f"{u}->{v}" not in Strict.validated():
+            h_ = f"{u}->{v}"
+            if _rim.at_rim(u, v) and h_ not in Strict.validated() and h_ not in Strict.position_confirmed():
                 return "not: rim deferral: a class-carried code at the rim without validation evidence (#102)"
         return r
 
@@ -711,6 +730,9 @@ def main() -> int:
         if r["certified"]:
             for w in clear_warnings(sys.argv[2]):
                 print(w)                                 # (a NOTE when the netlist is missing; design.py shows both)
+        if r["certified"] and os.environ.get("C10LP_RIM_RULE") == "0":
+            # #102: an evidence run's certificate (the rim rule off) isn't a load certificate
+            print("NOTE: an evidence run (C10LP_RIM_RULE=0): not loadable without a same-run Quartus comparison")
         print("STRICT: certified by construction" if r["certified"] else
               f"STRICT: refused, {len(r['missing'])} hops neither rule nor measured here")
         return 0 if r["certified"] else 1

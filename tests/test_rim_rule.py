@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """#102 (Kepler, 2026-12-29): the rim rule is a rule, not a list.  No certified switch may be (a) class-carried
-(solved / measured for its class / pooled corner), (b) at the rim (lib/rim.py), and (c) without validation evidence:
+(solved / measured for its class / pooled corner, or the rule tier for R4 / LE buffer -> R4), (b) at the rim (lib/rim.py), and (c) without validation evidence or a confirmation at its own position:
 
   1. in the built strict table (out/strict_switches_goald.json), each switch at the rim without validation evidence:
      its tier (certify.Strict._status, before the rule) is not class-carried;
@@ -23,8 +23,13 @@ import rim  # noqa: E402
 import switchmodel as S  # noqa: E402
 
 st = C.Strict(S.Model())
-val = C.Strict.validated()
+val = C.Strict.validated() | C.Strict.position_confirmed()
 CC = C.Strict._CLASS_CARRIED
+
+
+def covered(u, v, t):
+    """The tiers the rule covers: class-carried, and the rule tier for R4 / LE buffer -> R4 (Kepler, 29 Dec)."""
+    return C.Strict._rim_rule_tier(u, t) and (not t.startswith("rule") or v.startswith("R4_"))
 
 # 1. the built table
 tab = json.load(open(os.path.join(HERE, "out", "strict_switches_goald.json")))
@@ -34,7 +39,7 @@ for h in tab:
     if h in val or not rim.at_rim(u, v):
         continue
     t = st._status(u, v)
-    if t.startswith(CC):
+    if covered(u, v, t):
         bad.append((h, t))
 if bad:
     print(f"FAIL: {len(bad)} class-carried rim switches without validation in the strict table, e.g. {bad[:2]}")
@@ -55,7 +60,7 @@ for nm in ("entry56",):
         if h in val or not rim.at_rim(u, v):
             continue
         t = st_e._status(u, v)
-        if t.startswith(CC):
+        if covered(u, v, t):
             n += 1
             if not st_e.status(u, v).startswith("not: rim deferral"):
                 print(f"FAIL: {nm} on: {h} ({t}) not refused at the rim")

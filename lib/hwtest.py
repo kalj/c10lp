@@ -317,6 +317,12 @@ def c6_check(top: str) -> list:
     import subprocess as _sp
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     errs = []
+    # #102 (Kepler, 29 Dec, point 3): a file built with the rim rule off (an evidence run) is safe only through its
+    # same-run Quartus comparison; it never loads on its certificate alone
+    sp_ = os.path.join(here, "out", f"ypnr_{top}.settings.json")
+    built_off = os.path.exists(sp_) and (json.load(open(sp_)).get("settings") or {}).get("C10LP_RIM_RULE") == "0"
+    if os.environ.get("C10LP_RIM_RULE") == "0" or built_off:
+        return ["an evidence run (C10LP_RIM_RULE=0): not loadable without a same-run Quartus comparison"]
     r = _sp.run([sys.executable, "flow/certify.py", "--strict", top], cwd=here, capture_output=True, text=True)
     if "certified by construction" not in r.stdout:
         errs.append("not strict-certified")

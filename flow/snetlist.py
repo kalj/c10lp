@@ -197,6 +197,13 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
             return nm
         lo = [m >> j & 1 for j in range(16) if not (j >> 1) & 1]           # phys1 (DATAD) = 0: j in 0,1,4,5,8,9,12,13
         dep_c = any(m >> j & 1 != m >> (j ^ 1) & 1 for j in range(16) if not (j >> 1) & 1)
+        if dep_c and (x, y, n) not in carry_set:
+            # Kepler on #98 (29 Dec): which signal a plain LE's carry half sees when it depends on c (its own data-c, or
+            # the chain) isn't measured, and the two give different functions; the flow never makes one (a chain
+            # start's mask doesn't depend on c): refused, not assumed
+            problems.append(f"X{x}Y{y} N{n}: a plain LE whose carry half depends on c feeds a carry LE: refused")
+            cdone.add((x, y, n)); cdefs.append(f"  wire {nm} = 1'b0;")
+            return nm
         cin = cout(*prev_of(x, y, n), depth + 1) if dep_c and prev_of(x, y, n) else ("1'b0" if not dep_c else None)
         if cin is None:
             problems.append(f"carry-out of X{x}Y{y} N{n} depends on its carry-in, which has no LE before it: refused")
