@@ -322,6 +322,9 @@ def main() -> int:
         if os.environ.get("SV_GRID_X"):                 # only boxes overlapping these columns ("x0,x1"), e.g. a boundary
             gx0, gx1 = map(int, os.environ["SV_GRID_X"].split(","))
             regions = [r for r in regions if int(r["box"].split(",")[0]) <= gx1 and int(r["box"].split(",")[2]) >= gx0]
+        if os.environ.get("SV_RIM") == "x":
+            # only the boxes touching the left or right edge (r3-300: the top / bottom interior boxes gave little)
+            regions = [r for r in regions if int(r["box"].split(",")[0]) <= 2 or int(r["box"].split(",")[2]) >= 37]
         if os.environ.get("SV_RIM") == "1":
             # #102 evidence runs: only boxes touching the die's rim (lib/rim.py: X <= 2, X >= 37, Y1, Y28), so the
             # designs' routes use rim switches (r3-296 over the whole die: 89 rim switches in 600 identical designs)
