@@ -23,6 +23,8 @@ def add_lab(region, x, y, les=LES):
     if _BELS is None:
         _BELS = set(ctx.getBels())
     for n in les:
+        if STRICT and (x, y, n) == (10, 10, 0):
+            continue    # #99: the baseline's own D5 driver LE; a design using it is refused by the decoder (false refusal)
         for k in ("LUT", "FF"):
             b = f"X{x}Y{y}/LE{n}_{k}"
             if b not in _BELS:

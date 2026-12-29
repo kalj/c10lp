@@ -22367,16 +22367,6 @@
     906
    ]
   ],
-  "LE_BUFFER_X6_Y1_N0_I16->R4_X6_Y1_N0_I10": [
-   [
-    243,
-    54
-   ],
-   [
-    244,
-    55
-   ]
-  ],
   "LE_BUFFER_X6_Y1_N0_I18->R4_X6_Y1_N0_I10": [
    [
     243,
@@ -24461,40 +24451,10 @@
     953
    ]
   ],
-  "LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1": [
-   [
-    73,
-    1933
-   ]
-  ],
   "R4_X6_Y4_N0_I17->R4_X2_Y4_N0_I17": [
    [
     236,
     312
-   ]
-  ],
-  "LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5": [
-   [
-    68,
-    44
-   ],
-   [
-    69,
-    45
-   ],
-   [
-    170,
-    42
-   ]
-  ],
-  "R4_X1_Y1_N0_I23->LOCAL_INTERCONNECT_X1_Y1_N0_I32": [
-   [
-    173,
-    68
-   ],
-   [
-    174,
-    68
    ]
   ],
   "LE_BUFFER_X40_Y28_N0_I17->R4_X37_Y28_N0_I26": [
@@ -24535,46 +24495,10 @@
     1867
    ]
   ],
-  "R4_X34_Y20_N0_I14->R4_X37_Y20_N0_I15": [
-   [
-    1705,
-    1389
-   ]
-  ],
   "LE_BUFFER_X1_Y2_N0_I22->LOCAL_INTERCONNECT_X1_Y2_N0_I25": [
    [
     71,
     113
-   ]
-  ],
-  "LE_BUFFER_X3_Y1_N0_I19->R4_X4_Y1_N0_I14": [
-   [
-    140,
-    75
-   ],
-   [
-    142,
-    75
-   ]
-  ],
-  "R4_X2_Y11_N0_I15->R4_X5_Y11_N0_I14": [
-   [
-    70,
-    767
-   ],
-   [
-    73,
-    767
-   ]
-  ],
-  "LE_BUFFER_X8_Y2_N0_I17->R4_X5_Y2_N0_I25": [
-   [
-    312,
-    146
-   ],
-   [
-    314,
-    147
    ]
   ],
   "LE_BUFFER_X7_Y5_N0_I17->R4_X4_Y5_N0_I26": [
@@ -24635,22 +24559,6 @@
     1388
    ]
   ],
-  "LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I10": [
-   [
-    134,
-    241
-   ],
-   [
-    136,
-    241
-   ]
-  ],
-  "R4_X7_Y1_N0_I31->R4_X3_Y1_N0_I30": [
-   [
-    416,
-    51
-   ]
-  ],
   "LE_BUFFER_X2_Y2_N0_I4->R4_X3_Y2_N0_I0": [
    [
     134,
@@ -24659,16 +24567,6 @@
    [
     135,
     165
-   ]
-  ],
-  "LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7": [
-   [
-    134,
-    280
-   ],
-   [
-    136,
-    280
    ]
   ],
   "R4_X5_Y1_N0_I17->R4_X2_Y1_N0_I20": [],
@@ -24901,29 +24799,6 @@
   "LE_BUFFER_X2_Y14_N0_I10->R4_X3_Y14_N0_I8": [],
   "LE_BUFFER_X2_Y14_N0_I17->R4_X3_Y14_N0_I9": [],
   "LE_BUFFER_X40_Y20_N0_I12->LOCAL_INTERCONNECT_X40_Y20_N0_I5": [],
-  "R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21": [
-   [
-    68,
-    44
-   ],
-   [
-    69,
-    45
-   ]
-  ],
-  "C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32": [
-   [
-    68,
-    44
-   ],
-   [
-    69,
-    45
-   ]
-  ],
-  "C4_X0_Y6_N0_I8->LOCAL_INTERCONNECT_X1_Y7_N0_I32": [],
-  "C4_X0_Y10_N0_I8->LOCAL_INTERCONNECT_X1_Y11_N0_I32": [],
-  "C4_X0_Y22_N0_I8->LOCAL_INTERCONNECT_X1_Y23_N0_I32": [],
   "C4_X36_Y28_N0_I1->LOCAL_INTERCONNECT_X36_Y28_N0_I1": [
    [
     1825,
@@ -24942,23 +24817,9 @@
     1984
    ]
   ],
-  "R4_X10_Y1_N0_I6->LOCAL_INTERCONNECT_X11_Y1_N0_I21": [],
-  "R4_X26_Y1_N0_I6->LOCAL_INTERCONNECT_X27_Y1_N0_I21": [],
   "LE_BUFFER_X3_Y3_N0_I9->C4_X2_Y4_N0_I4": [],
   "R4_X2_Y28_N0_I14->LOCAL_INTERCONNECT_X3_Y28_N0_I13": [],
   "R4_X6_Y1_N0_I10->LOCAL_INTERCONNECT_X8_Y1_N0_I35": [],
-  "LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18": [
-   [
-    105,
-    1647
-   ],
-   [
-    108,
-    1646
-   ]
-  ],
-  "LE_BUFFER_X1_Y7_N0_I17->C4_X1_Y3_N0_I18": [],
-  "LE_BUFFER_X1_Y11_N0_I17->C4_X1_Y7_N0_I18": [],
   "LE_BUFFER_X1_Y8_N0_I10->C4_X1_Y4_N0_I15": [],
   "LE_BUFFER_X1_Y27_N0_I14->C4_X1_Y23_N0_I16": [],
   "C4_X30_Y28_N0_I9->LOCAL_INTERCONNECT_X30_Y28_N0_I11": [
@@ -24971,18 +24832,6 @@
     1930
    ]
   ],
-  "C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30": [
-   [
-    67,
-    173
-   ],
-   [
-    69,
-    172
-   ]
-  ],
-  "C4_X0_Y8_N0_I5->LOCAL_INTERCONNECT_X1_Y9_N0_I30": [],
-  "C4_X0_Y24_N0_I5->LOCAL_INTERCONNECT_X1_Y25_N0_I30": [],
   "LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2": [
    [
     858,
@@ -25000,19 +24849,6 @@
   ],
   "R4_X1_Y1_N0_I31->LOCAL_INTERCONNECT_X4_Y1_N0_I37": [],
   "R4_X1_Y3_N0_I26->LOCAL_INTERCONNECT_X1_Y3_N0_I10": [],
-  "R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10": [
-   [
-    208,
-    162
-   ],
-   [
-    209,
-    162
-   ]
-  ],
-  "R4_X2_Y6_N0_I30->C4_X1_Y7_N0_I10": [],
-  "R4_X2_Y10_N0_I30->C4_X1_Y11_N0_I10": [],
-  "R4_X2_Y22_N0_I30->C4_X1_Y23_N0_I10": [],
   "R4_X3_Y1_N0_I9->LOCAL_INTERCONNECT_X4_Y1_N0_I23": [],
   "R4_X2_Y28_N0_I9->LOCAL_INTERCONNECT_X4_Y28_N0_I9": [],
   "C4_X22_Y27_N0_I10->LOCAL_INTERCONNECT_X22_Y28_N0_I0": [
@@ -25029,19 +24865,6 @@
     1984
    ]
   ],
-  "R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33": [
-   [
-    1599,
-    1975
-   ],
-   [
-    1602,
-    1974
-   ]
-  ],
-  "R4_X6_Y28_N0_I7->LOCAL_INTERCONNECT_X7_Y28_N0_I33": [],
-  "R4_X14_Y28_N0_I7->LOCAL_INTERCONNECT_X15_Y28_N0_I33": [],
-  "R4_X22_Y28_N0_I7->LOCAL_INTERCONNECT_X23_Y28_N0_I33": [],
   "R4_X1_Y1_N0_I4->LOCAL_INTERCONNECT_X4_Y1_N0_I19": [],
   "C4_X40_Y24_N0_I13->LOCAL_INTERCONNECT_X40_Y24_N0_I1": [],
   "R4_X2_Y1_N0_I27->LOCAL_INTERCONNECT_X3_Y1_N0_I35": [],
@@ -29459,18 +29282,6 @@
   "R4_X7_Y27_N0_I30->R4_X3_Y27_N0_I32": [],
   "R4_X9_Y1_N0_I30->R4_X5_Y1_N0_I32": [],
   "R4_X9_Y25_N0_I30->R4_X5_Y25_N0_I32": [],
-  "R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20": [
-   [
-    210,
-    75
-   ],
-   [
-    212,
-    75
-   ]
-  ],
-  "R4_X10_Y1_N0_I23->LOCAL_INTERCONNECT_X11_Y1_N0_I20": [],
-  "R4_X26_Y1_N0_I23->LOCAL_INTERCONNECT_X27_Y1_N0_I20": [],
   "R4_X2_Y1_N0_I22->LOCAL_INTERCONNECT_X3_Y1_N0_I32": [],
   "R4_X9_Y28_N0_I1->LOCAL_INTERCONNECT_X11_Y28_N0_I1": [],
   "R4_X6_Y28_N0_I14->LOCAL_INTERCONNECT_X8_Y28_N0_I13": [],
@@ -119379,7 +119190,6 @@
   "R4_X7_Y5_N0_I28->R4_X4_Y5_N0_I24": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
   "C4_X4_Y11_N0_I15->R4_X5_Y11_N0_I4": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
   "R4_X3_Y13_N0_I7->R4_X6_Y13_N0_I6": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
-  "LE_BUFFER_X6_Y1_N0_I16->R4_X6_Y1_N0_I10": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
   "LE_BUFFER_X6_Y1_N0_I18->R4_X6_Y1_N0_I10": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
   "C4_X5_Y25_N0_I7->R4_X6_Y25_N0_I15": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
   "LE_BUFFER_X6_Y2_N0_I28->R4_X6_Y2_N0_I14": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
@@ -119628,29 +119438,19 @@
   "R4_X37_Y2_N0_I15->LOCAL_INTERCONNECT_X40_Y2_N0_I14": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "R4_X37_Y5_N0_I20->LOCAL_INTERCONNECT_X38_Y5_N0_I3": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "R4_X3_Y14_N0_I11->LOCAL_INTERCONNECT_X3_Y14_N0_I36": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
-  "LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "R4_X6_Y4_N0_I17->R4_X2_Y4_N0_I17": "#102 / r3-289 (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
-  "LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
-  "R4_X1_Y1_N0_I23->LOCAL_INTERCONNECT_X1_Y1_N0_I32": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "LE_BUFFER_X40_Y28_N0_I17->R4_X37_Y28_N0_I26": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "C4_X36_Y7_N0_I1->R4_X37_Y9_N0_I0": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "LE_BUFFER_X5_Y6_N0_I29->R4_X2_Y6_N0_I31": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "LE_BUFFER_X39_Y10_N0_I12->R4_X36_Y10_N0_I25": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "LE_BUFFER_X40_Y27_N0_I19->R4_X37_Y27_N0_I33": "#102 / r3-289 zen (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
-  "R4_X34_Y20_N0_I14->R4_X37_Y20_N0_I15": "#102 / r3-289 zen (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
   "LE_BUFFER_X1_Y2_N0_I22->LOCAL_INTERCONNECT_X1_Y2_N0_I25": "#102 / r3-289b (2026-12-29): possible extra cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
-  "LE_BUFFER_X3_Y1_N0_I19->R4_X4_Y1_N0_I14": "#102 / r3-289z (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
-  "R4_X2_Y11_N0_I15->R4_X5_Y11_N0_I14": "#102 / r3-289z (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
-  "LE_BUFFER_X8_Y2_N0_I17->R4_X5_Y2_N0_I25": "#102 / r3-289z (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "LE_BUFFER_X7_Y5_N0_I17->R4_X4_Y5_N0_I26": "#102 / r3-289z (2026-12-29 morning): possible extra cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "R4_X13_Y14_N0_I17->R4_X9_Y14_N0_I20": "#102 / r3-289z (2026-12-29 morning): possible extra cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "R4_X12_Y13_N0_I17->R4_X8_Y13_N0_I20": "#102 / r3-289z (2026-12-29 morning): possible extra cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "LE_BUFFER_X2_Y3_N0_I6->R4_X3_Y3_N0_I1": "#102 / r3-289 zen 06-07 (2026-12-29 morning): possible extra cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "LE_BUFFER_X2_Y20_N0_I21->R4_X3_Y20_N0_I8": "#102 / r3-289 zen 06-07 (2026-12-29 morning): possible extra cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
-  "LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I10": "#102 / r3-289 zen 06-07 (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
-  "R4_X7_Y1_N0_I31->R4_X3_Y1_N0_I30": "#102 / r3-289 zen 06-07 (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "LE_BUFFER_X2_Y2_N0_I4->R4_X3_Y2_N0_I0": "#102 / r3-289 zen 06-07 (2026-12-29 morning): possible extra cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
-  "LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7": "#102 / r3-289 zen 06-07 (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "R4_X5_Y1_N0_I17->R4_X2_Y1_N0_I20": "#102 / r3-291 (2026-12-29 morning): far side not measured at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "R4_X2_Y22_N0_I15->R4_X5_Y22_N0_I13": "#102 / r3-291 (2026-12-29 morning): far side not measured at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "R4_X32_Y28_N0_I0->R4_X36_Y28_N0_I2": "#102 / r3-291 (2026-12-29 morning): far side not measured at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
@@ -119881,26 +119681,13 @@
   "LE_BUFFER_X2_Y14_N0_I10->R4_X3_Y14_N0_I8": "#102 / r3-291 zen (2026-12-29 morning): far side not measured at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "LE_BUFFER_X2_Y14_N0_I17->R4_X3_Y14_N0_I9": "#102 / r3-291 zen (2026-12-29 morning): far side not measured at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
   "LE_BUFFER_X40_Y20_N0_I12->LOCAL_INTERCONNECT_X40_Y20_N0_I5": "#102 / r3-289c/d (2026-12-29 morning): confirmed with 1 control(s) at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
-  "R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21": "#102 / r3-292 (rim sample) (2026-12-29 07:45): code lacks a far cell at its own position (results/r3-292/zen/batch_0745.json). Release only on a clean probe.",
-  "C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32": "#102 / r3-292 (rim sample) (2026-12-29 08:05): code lacks a far cell (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
-  "C4_X0_Y6_N0_I8->LOCAL_INTERCONNECT_X1_Y7_N0_I32": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
-  "C4_X0_Y10_N0_I8->LOCAL_INTERCONNECT_X1_Y11_N0_I32": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
-  "C4_X0_Y22_N0_I8->LOCAL_INTERCONNECT_X1_Y23_N0_I32": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
   "C4_X36_Y28_N0_I1->LOCAL_INTERCONNECT_X36_Y28_N0_I1": "#102 / r3-292 (rim sample) (2026-12-29 08:05): possible extra cell (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
-  "R4_X10_Y1_N0_I6->LOCAL_INTERCONNECT_X11_Y1_N0_I21": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
-  "R4_X26_Y1_N0_I6->LOCAL_INTERCONNECT_X27_Y1_N0_I21": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
   "LE_BUFFER_X3_Y3_N0_I9->C4_X2_Y4_N0_I4": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X2_Y28_N0_I14->LOCAL_INTERCONNECT_X3_Y28_N0_I13": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X6_Y1_N0_I10->LOCAL_INTERCONNECT_X8_Y1_N0_I35": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18": "#102 / r3-292 (rim sample) (2026-12-29 09:30): code lacks a far cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "LE_BUFFER_X1_Y7_N0_I17->C4_X1_Y3_N0_I18": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "LE_BUFFER_X1_Y11_N0_I17->C4_X1_Y7_N0_I18": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "LE_BUFFER_X1_Y8_N0_I10->C4_X1_Y4_N0_I15": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "LE_BUFFER_X1_Y27_N0_I14->C4_X1_Y23_N0_I16": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "C4_X30_Y28_N0_I9->LOCAL_INTERCONNECT_X30_Y28_N0_I11": "#102 / r3-292 (rim sample) (2026-12-29 09:30): possible extra cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30": "#102 / r3-292 (rim sample) (2026-12-29 09:30): code lacks a far cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "C4_X0_Y8_N0_I5->LOCAL_INTERCONNECT_X1_Y9_N0_I30": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "C4_X0_Y24_N0_I5->LOCAL_INTERCONNECT_X1_Y25_N0_I30": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "LE_BUFFER_X15_Y28_N0_I0->R4_X16_Y28_N0_I2": "#102 / r3-292 (rim sample) (2026-12-29 09:30): possible extra cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "C4_X1_Y3_N0_I7->LOCAL_INTERCONNECT_X2_Y5_N0_I23": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X6_Y1_N0_I10->LOCAL_INTERCONNECT_X7_Y1_N0_I35": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
@@ -119908,17 +119695,9 @@
   "LE_BUFFER_X7_Y28_N0_I13->LOCAL_INTERCONNECT_X6_Y28_N0_I6": "#102 / r3-292 (rim sample) (2026-12-29 09:30): possible extra cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X1_Y1_N0_I31->LOCAL_INTERCONNECT_X4_Y1_N0_I37": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X1_Y3_N0_I26->LOCAL_INTERCONNECT_X1_Y3_N0_I10": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10": "#102 / r3-292 (rim sample) (2026-12-29 09:30): code lacks a far cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X2_Y6_N0_I30->C4_X1_Y7_N0_I10": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X2_Y10_N0_I30->C4_X1_Y11_N0_I10": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X2_Y22_N0_I30->C4_X1_Y23_N0_I10": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X3_Y1_N0_I9->LOCAL_INTERCONNECT_X4_Y1_N0_I23": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X2_Y28_N0_I9->LOCAL_INTERCONNECT_X4_Y28_N0_I9": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "C4_X22_Y27_N0_I10->LOCAL_INTERCONNECT_X22_Y28_N0_I0": "#102 / r3-292 (rim sample) (2026-12-29 09:30): possible extra cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33": "#102 / r3-292 (rim sample) (2026-12-29 09:30): code lacks a far cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X6_Y28_N0_I7->LOCAL_INTERCONNECT_X7_Y28_N0_I33": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X14_Y28_N0_I7->LOCAL_INTERCONNECT_X15_Y28_N0_I33": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X22_Y28_N0_I7->LOCAL_INTERCONNECT_X23_Y28_N0_I33": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X1_Y1_N0_I4->LOCAL_INTERCONNECT_X4_Y1_N0_I19": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "C4_X40_Y24_N0_I13->LOCAL_INTERCONNECT_X40_Y24_N0_I1": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X2_Y1_N0_I27->LOCAL_INTERCONNECT_X3_Y1_N0_I35": "#102 / r3-292 (rim sample) (2026-12-29 09:30): far side undecided (results/r3-292/zen/batch_0930.json). Release on position evidence.",
@@ -124190,9 +123969,6 @@
   "R4_X7_Y27_N0_I30->R4_X3_Y27_N0_I32": "#102 / decision A (Karl 2026-12-29) + Kepler's point 2 (2026-12-29 09:30): certified without position evidence: at the rim and not confirmed, or not measurable (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X9_Y1_N0_I30->R4_X5_Y1_N0_I32": "#102 / decision A (Karl 2026-12-29) + Kepler's point 2 (2026-12-29 09:30): certified without position evidence: at the rim and not confirmed, or not measurable (results/r3-292/zen/batch_0930.json). Release on position evidence.",
   "R4_X9_Y25_N0_I30->R4_X5_Y25_N0_I32": "#102 / decision A (Karl 2026-12-29) + Kepler's point 2 (2026-12-29 09:30): certified without position evidence: at the rim and not confirmed, or not measurable (results/r3-292/zen/batch_0930.json). Release on position evidence.",
-  "R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20": "#102 / r3-292 (rim sample) (2026-12-29 10:00): code lacks a far cell (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
-  "R4_X10_Y1_N0_I23->LOCAL_INTERCONNECT_X11_Y1_N0_I20": "#102 / r3-292 (2026-12-29 10:00): same (key, rim class) group as the flaw R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20 (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
-  "R4_X26_Y1_N0_I23->LOCAL_INTERCONNECT_X27_Y1_N0_I20": "#102 / r3-292 (2026-12-29 10:00): same (key, rim class) group as the flaw R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20 (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
   "R4_X2_Y1_N0_I22->LOCAL_INTERCONNECT_X3_Y1_N0_I32": "#102 / r3-292 (rim sample) (2026-12-29 10:00): far side undecided (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
   "R4_X9_Y28_N0_I1->LOCAL_INTERCONNECT_X11_Y28_N0_I1": "#102 / r3-292 (rim sample) (2026-12-29 10:00): possible extra cell (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
   "R4_X6_Y28_N0_I14->LOCAL_INTERCONNECT_X8_Y28_N0_I13": "#102 / r3-292 (rim sample) (2026-12-29 10:00): possible extra cell (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
@@ -212784,7 +212560,147 @@
   "LE_BUFFER_X24_Y28_N0_I7->LOCAL_INTERCONNECT_X23_Y28_N0_I3": "2026-12-29: r3-292c: confirmed at its own position, honoured 9, 2 controls, far verdict n/a (short hop, near probe); evidence results/r3-292/benny/r3-292c",
   "LE_BUFFER_X39_Y18_N0_I15->LOCAL_INTERCONNECT_X38_Y18_N0_I7": "2026-12-29: r3-292c: confirmed at its own position, honoured 10, 3 controls, far verdict n/a (short hop, near probe); evidence results/r3-292/benny/r3-292c",
   "LE_BUFFER_X39_Y22_N0_I20->LOCAL_INTERCONNECT_X39_Y22_N0_I35": "2026-12-29: r3-292c: confirmed at its own position, honoured 6, 3 controls, far verdict n/a (short hop, near probe); evidence results/r3-292/benny/r3-292c",
-  "LE_BUFFER_X21_Y28_N0_I24->LOCAL_INTERCONNECT_X20_Y28_N0_I12": "2026-12-29: r3-292c: confirmed at its own position, honoured 9, 3 controls, far verdict n/a (short hop, near probe); evidence results/r3-292/benny/r3-292c"
+  "LE_BUFFER_X21_Y28_N0_I24->LOCAL_INTERCONNECT_X20_Y28_N0_I12": "2026-12-29: r3-292c: confirmed at its own position, honoured 9, 3 controls, far verdict n/a (short hop, near probe); evidence results/r3-292/benny/r3-292c",
+  "LE_BUFFER_X6_Y1_N0_I16->R4_X6_Y1_N0_I10": {
+   "was": "#102 (Kepler, 2026-12-28): an entered switch (#71 / #78) the corpus check couldn't judge (r3-278v: fewer than 2 other inputs with known codes routed), not validated, not probed at its own position. Release on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "R4_X1_Y1_N0_I23->LOCAL_INTERCONNECT_X1_Y1_N0_I32": {
+   "was": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "LE_BUFFER_X1_Y28_N0_I6->R4_X2_Y28_N0_I1": {
+   "was": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "LE_BUFFER_X1_Y1_N0_I14->R4_X2_Y1_N0_I5": {
+   "was": "#102 / r3-289 (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "R4_X34_Y20_N0_I14->R4_X37_Y20_N0_I15": {
+   "was": "#102 / r3-289 zen (2026-12-29): code lacks a far cell at its own position (results/local-289/hold_batch_0229.json, c4bf80f). Re-probe with more controls; release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "LE_BUFFER_X3_Y1_N0_I19->R4_X4_Y1_N0_I14": {
+   "was": "#102 / r3-289z (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "R4_X2_Y11_N0_I15->R4_X5_Y11_N0_I14": {
+   "was": "#102 / r3-289z (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "LE_BUFFER_X8_Y2_N0_I17->R4_X5_Y2_N0_I25": {
+   "was": "#102 / r3-289z (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I10": {
+   "was": "#102 / r3-289 zen 06-07 (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "R4_X7_Y1_N0_I31->R4_X3_Y1_N0_I30": {
+   "was": "#102 / r3-289 zen 06-07 (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7": {
+   "was": "#102 / r3-289 zen 06-07 (2026-12-29 morning): code lacks a far cell at its own position (results/local-289/batch_0629.json, 4431b1b). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 07:45): code lacks a far cell at its own position (results/r3-292/zen/batch_0745.json). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 08:05): code lacks a far cell (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): code lacks a far cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): code lacks a far cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): code lacks a far cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): code lacks a far cell (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 10:00): code lacks a far cell (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
+   "released": "withdrawn flaw (#74, Karl 2026-12-29): the far-cell verdict did not replicate (rerun of 146 builds: research/74 f4be89b; power check e5a0887; Kepler's review); falls back under the rim rule (certified only with evidence at its position)"
+  },
+  "C4_X0_Y10_N0_I8->LOCAL_INTERCONNECT_X1_Y11_N0_I32": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "C4_X0_Y22_N0_I8->LOCAL_INTERCONNECT_X1_Y23_N0_I32": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "C4_X0_Y24_N0_I5->LOCAL_INTERCONNECT_X1_Y25_N0_I30": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "C4_X0_Y6_N0_I8->LOCAL_INTERCONNECT_X1_Y7_N0_I32": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "C4_X0_Y8_N0_I5->LOCAL_INTERCONNECT_X1_Y9_N0_I30": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw C4_X0_Y4_N0_I5->LOCAL_INTERCONNECT_X1_Y5_N0_I30 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "LE_BUFFER_X1_Y11_N0_I17->C4_X1_Y7_N0_I18": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "LE_BUFFER_X1_Y7_N0_I17->C4_X1_Y3_N0_I18": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw LE_BUFFER_X1_Y27_N0_I17->C4_X1_Y23_N0_I18 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X10_Y1_N0_I23->LOCAL_INTERCONNECT_X11_Y1_N0_I20": {
+   "was": "#102 / r3-292 (2026-12-29 10:00): same (key, rim class) group as the flaw R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20 (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X10_Y1_N0_I6->LOCAL_INTERCONNECT_X11_Y1_N0_I21": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X14_Y28_N0_I7->LOCAL_INTERCONNECT_X15_Y28_N0_I33": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X22_Y28_N0_I7->LOCAL_INTERCONNECT_X23_Y28_N0_I33": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X26_Y1_N0_I23->LOCAL_INTERCONNECT_X27_Y1_N0_I20": {
+   "was": "#102 / r3-292 (2026-12-29 10:00): same (key, rim class) group as the flaw R4_X2_Y1_N0_I23->LOCAL_INTERCONNECT_X3_Y1_N0_I20 (results/r3-292/zen/batch_1000.json). Release only on a clean probe.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X26_Y1_N0_I6->LOCAL_INTERCONNECT_X27_Y1_N0_I21": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 08:05): same (key, rim class) group as the flaw R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21 (results/r3-292/zen/batch_0805.json). Release only on a clean probe.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X2_Y10_N0_I30->C4_X1_Y11_N0_I10": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X2_Y22_N0_I30->C4_X1_Y23_N0_I10": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X2_Y6_N0_I30->C4_X1_Y7_N0_I10": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X2_Y2_N0_I30->C4_X1_Y3_N0_I10 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  },
+  "R4_X6_Y28_N0_I7->LOCAL_INTERCONNECT_X7_Y28_N0_I33": {
+   "was": "#102 / r3-292 (rim sample) (2026-12-29 09:30): same (key, rim class) group as the flaw R4_X30_Y28_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I33 (results/r3-292/zen/batch_0930.json). Release on position evidence.",
+   "released": "group hold of a withdrawn flaw (#74, Karl 2026-12-29): released with it; falls back under the rim rule"
+  }
  },
  "_deferred_rim": "2026-12-29 (Karl: holds are temporary, defer where it saves work; Kepler's rim rule, #102): every certified class-carried rim switch without validation evidence is held as a deferral, not a verdict. r3-293 measured the cost: 300 / 300 + 60 / 60 certified and identical with all of them held (results/r3-293/). To be won back in bulk (the edge-wire mechanism, steered validation designs).",
  "_note_position_confirmed": "out/position_confirmed.json lists double probe passes; a hold outranks it (Kepler's nit, 29 Dec): a listed PIP that is held stays held."

@@ -260,20 +260,20 @@ Older code, file names and issues use some earlier terms; they are listed in the
 | Term | Meaning | Earlier term |
 |---|---|---|
 | **identical-build evidence** | the PIP is used in one of our designs whose whole bitstream is bit-identical to Quartus's build of the same netlist with our placement and routing forced. Covers every feature bit of every PIP the design uses, anywhere in the file | validated, existence validation |
-| **double probe pass** | two independent probes at the PIP's own position both passed, and no probe flagged it (`out/position_confirmed.json`) | (new) |
+| **corpus sweep pass** | every feature bit of the PIP set in every Quartus corpus build that uses it (all ~162,000 builds, raw bits), with at least 3 uses (`out/corpus_swept.json`). Shows no feature bit is missing; says nothing about a missing far bit | (new, 29 Dec) |
 | **probe pass** | one probe at the PIP's own position found its feature bits complete: set in every honoured specimen, no bit along the far span set with the PIP that they lack, no bit beyond what the controls explain (>= 2 controls). Weaker than identical-build evidence: one known flaw passed one probe and was caught by another | confirmed |
-| **probe flag** | a probe found the feature bits wrong at that position: **missing near bit** (a feature bit not set), **missing far bit** (a far-span bit set with the PIP that the features lack), **extra bit** (set with the PIP, not in the features, not in the controls) | code cell not set; code lacks a far cell; possible extra cell |
+| **probe flag** | a screening result, not yet a flaw (#74, 29 Dec): a probe found the feature bits wrong at that position: **missing near bit** (a feature bit not set), **missing far bit** (a far-span bit set with the PIP that the features lack), **extra bit** (set with the PIP, not in the features, not in the controls) | code cell not set; code lacks a far cell; possible extra cell |
 | **position-measured** | feature bits measured from corpus builds at exactly this position | measured here |
 | **class-solved / class-measured / pooled** | feature bits solved or measured for the PIP's class key and applied at every position of the class, not measured at this one. Together: **class-carried** | solved / measured for its class, pooled corner |
 | **rule tier** | feature bits from goal C's structural rule, applied at a position (also carried, not measured there) | rule |
 | **strict table** | the PIPs strict mode may route over (`out/strict_switches_goald.json`) | certified PIPs |
 | **certificate** | a design whose every PIP is in the strict table, whose bitstream decodes with no unknown bits, and whose decompiled netlist Yosys proves equivalent to the source. Says nothing about Quartus | certified by construction |
 | **cross-check** | our bitstream compared with Quartus's build of the same design (our routing forced): **identical** or **different**. A certified design whose cross-check differs is a **false certificate** | Quartus check |
-| **rim** | a PIP with an end at X <= 2, X >= 37, Y1, Y28 or in the hole's class (`lib/rim.py`); where every flaw so far was found (19 of 21; two lie just inside, DECISIONS 2026-12-29). **Not the same as the edge position class** | (new) |
+| **rim** | a PIP with an end at X <= 2, X >= 37, Y1, Y28 or in the hole's class (`lib/rim.py`); where the first flaws were found, 18 of which were withdrawn as chance verdicts (DECISIONS 2026-12-29); the rim rule stays as an instrument. **Not the same as the edge position class** | (new) |
 | **edge** (position class) | LAB positions with X <= 1, X >= 38, Y <= 1 or Y >= 25 (`indegree.pclass`); one of the position classes a class key is split by. Differs from the rim: it has rows 25-27 but not X2, X37 or the hole. Related: **edgecol** (X4-5, X36-38), a class of its own in the entry cuts (#78) | |
-| **flaw** | a PIP that was in the strict table and whose feature bits a probe or cross-check showed wrong (`docs/goal_d/FLAWS.md`) | faulty code |
+| **flaw** | a PIP that was in the strict table and whose feature bits a cross-check, or a probe flag **replicated** with a fresh seed (>= 12 honoured builds, 6 controls, the flagged bits set with the PIP in >= 90% and in no control), showed wrong (`docs/goal_d/FLAWS.md`). 18 of the first 21 were withdrawn as chance verdicts (29 Dec) | faulty code |
 | **held** | withdrawn from the strict table because a probe flagged it or a measurement disagrees; lifts only on a clean probe | held |
-| **deferred** | withdrawn for lack of evidence (the rim rule, decision A); lifts on identical-build evidence or a double probe pass | held (rim deferral) |
+| **deferred** | withdrawn for lack of evidence (the rim rule, decision A); lifts on identical-build evidence, a probe pass or a corpus sweep pass | held (rim deferral) |
 | **evidence run** | a validation run with the rim rule off (`C10LP_RIM_RULE=0`), to gather identical-build evidence for deferred PIPs; its certificates are not load certificates | (new) |
 
 ## Repository layout

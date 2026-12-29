@@ -140,7 +140,7 @@ def timing(work: str):
 def main() -> int:
     path, top = sys.argv[1], sys.argv[2]
     luts, regs, _ports, _dirs = ynet.read(path, top)
-    design, _ = ynet.pack(luts, regs, carry=os.environ.get("C10LP_CARRY") == "1", ports=_ports)   # F1 (#98)
+    design, _ = ynet.pack(luts, regs, carry=os.environ.get("C10LP_CARRY", "1") != "0", ports=_ports)   # F1 (#98)
     # Quartus names a register-output net by the register's name
     qname = {d["q"]: f"r_{i}" for i, d in design.items() if d["registered"]}
     ours = re.sub(r"signal_name = (\S+) \{", lambda m: f"signal_name = {qname.get(m.group(1), m.group(1))} {{",

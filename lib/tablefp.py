@@ -60,8 +60,8 @@ def settings(env=None) -> dict:
         # #56 entry (goal D only): off by default; listed only when on, so no existing fingerprint changes (as #78 was)
         if env.get("C10LP_ENTRY56") == "1":
             s["C10LP_ENTRY56"] = "1"
-    if env.get("C10LP_CARRY") == "1":
-        s["C10LP_CARRY"] = "1"                                   # F1 (#98): listed only when on (default fingerprints unchanged)
+    if env.get("C10LP_CARRY", "1") == "0":
+        s["C10LP_CARRY"] = "0"                                   # F1 (#98): carry chains on by default since 2026-12-30 (Karl); listed only when off
     if env.get("C10LP_CARRY_LONG") == "1":
         s["C10LP_CARRY_LONG"] = "1"                              # F1: chains over 32 LEs allowed (validation runs only; Kepler)
     if env.get("C10LP_RIM_RULE") == "0":
@@ -88,7 +88,7 @@ def fingerprint(env=None) -> str:
         # goal D's tables: the solved per-row keys, the row-pooled keys and the directly measured codes (2026-12-14)
         names += ["measured_classsolve_accepted.json", "measured_classsolve_accepted_pooled.json", "measured_goald_direct.json",
                   "goald_exists.json", "assoc_hold.json", "mux_outliers.json", "overclaim_fix.json", "superseded_goald.json",
-                  "position_confirmed.json"]                    # (#102: double probe passes exempt rim PIPs)  # (#60, #52: goal D only)
+                  "position_confirmed.json", "corpus_swept.json"]                    # (#102: double probe passes exempt rim PIPs)  # (#60, #52: goal D only)
         if settings(env)["C10LP_GOALD_LONG"] == "1":                # #59: default on (Karl, 2026-12-18); =0 turns it off
             names += ["longcodes_goald.json", "longcodes_goald_keys.json"]
         if settings(env)["C10LP_ENTRY71"] == "1":                  # #71 entry: on by default in goal D since 2026-12-23 (Karl); =0 turns it off
@@ -99,7 +99,7 @@ def fingerprint(env=None) -> str:
             names += ["entry56_codes.json", "entry56_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
-    if settings(env).get("C10LP_CARRY") == "1":
+    if settings(env).get("C10LP_CARRY") != "0":
         names.append("carry_links.json")                         # F1 (#98): the carry links' evidence list
     missing = [f for f in names if not os.path.exists(os.path.join(OUT, f))]
     if missing and os.environ.get("C10LP_ALLOW_MISSING_TABLES") != "1":

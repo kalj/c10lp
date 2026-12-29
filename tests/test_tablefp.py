@@ -23,7 +23,8 @@ COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_po
            "entry71_codes.json", "entry71_keys.json",             # #71: in the fingerprint when C10LP_ENTRY71=1 (default in goal D since 2026-12-23)
            "entry78_codes.json", "entry78_keys.json",             # #78: likewise (C10LP_ENTRY78, default in goal D since 2026-12-26)
            "entry71_candidates.json",   # #69 Part B: read only by sdecode's ownership mode (C10LP_OWN=1), a cache never used for strict
-           "carry_links.json",          # F1 (#98): in the fingerprint when C10LP_CARRY=1 (the only setting arch_gen reads it in)
+           "corpus_swept.json",          # #102 / #77: corpus sweep passes (Karl 2026-12-29)
+           "carry_links.json",          # F1 (#98): in the fingerprint unless C10LP_CARRY=0 (the only setting arch_gen reads it in)
            "position_confirmed.json"}   # #102: in the fingerprint when C10LP_GOALD=1 (only certify reads it, in goal D)
 
 

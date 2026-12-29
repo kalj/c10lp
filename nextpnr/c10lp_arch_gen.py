@@ -95,7 +95,7 @@ STRICT = os.environ.get("C10LP_STRICT") == "1"
 # F1 (#98), in development: carry chains (C10LP_CARRY=1): per LE a carry-in / carry-out on its LUT4 bel, and the
 # dedicated links between LEs observed in Quartus-accepted pinned chain builds (out/carry_links.json, the evidence
 # list); inside a LAB only for now (strict mode's chains stay within LE0-LE12)
-CARRY = os.environ.get("C10LP_CARRY") == "1"
+CARRY = os.environ.get("C10LP_CARRY", "1") != "0"
 
 
 def cross_lab_link() -> bool:

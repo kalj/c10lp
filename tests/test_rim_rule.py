@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """#102 (Kepler, 2026-12-29): the rim rule is a rule, not a list.  No certified switch may be (a) class-carried
-(solved / measured for its class / pooled corner, or the rule tier for R4 / LE buffer -> R4), (b) at the rim (lib/rim.py), and (c) without validation evidence or a confirmation at its own position:
+(solved / measured for its class / pooled corner, or the rule tier for R4 / LE buffer -> R4), (b) at the rim (lib/rim.py), and (c) without evidence at its own position (identical-build evidence, a probe pass, or a corpus sweep pass: Karl, 2026-12-29):
 
   1. in the built strict table (out/strict_switches_goald.json), each switch at the rim without validation evidence:
      its tier (certify.Strict._status, before the rule) is not class-carried;
@@ -23,7 +23,7 @@ import rim  # noqa: E402
 import switchmodel as S  # noqa: E402
 
 st = C.Strict(S.Model())
-val = C.Strict.validated() | C.Strict.position_confirmed()
+val = C.Strict.validated() | C.Strict.position_confirmed() | C.Strict.corpus_swept()
 CC = C.Strict._CLASS_CARRIED
 
 

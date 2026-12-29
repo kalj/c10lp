@@ -351,10 +351,13 @@ class Strict:
             # #102: a hold made only for lack of evidence (the rim deferral, decision A) lifts once the switch is
             # validated (used in a design bit-identical to Quartus: the evidence it waited for); holds from a probe's
             # verdict stay
+            # (Karl, 2026-12-29 evening, #74 / #77: a corpus sweep pass counts as that evidence too, and the single-probe-
+            # pass re-hold of 5300c2f is such a hold)
             why0_ = (load("assoc_hold.json") or {}).get("_held_r3276", {})
-            val_ = Strict.validated()
+            val_ = Strict.validated() | Strict.corpus_swept()
             self.assoc_held -= {h for h, w in why0_.items() if h in val_ and isinstance(w, str)
-                                and (w.startswith("#102 rim deferral") or "decision A (Karl 2026-12-29)" in w)}
+                                and (w.startswith("#102 rim deferral") or "decision A (Karl 2026-12-29)" in w
+                                     or "released 28 Dec on ONE probe pass" in w)}
         if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_RIM_RULE") == "0":
             # evidence runs (#102): the holds made for lack of evidence (the rim deferral, decision A) lift with the
             # rule; holds from a probe's verdict stay (their reason names the probe)
@@ -446,6 +449,19 @@ class Strict:
     _CLASS_CARRIED = ("solved for its class", "measured for its class", "measured (pooled corner)")
     _POS_CONFIRMED = None
 
+    _SWEPT = None
+
+    @staticmethod
+    def corpus_swept() -> set:
+        """Certified PIPs whose every code bit is set in every Quartus corpus use, with >= 3 uses (out/corpus_swept.json;
+        benny's whole-corpus sweep, #77 / #102; Karl 2026-12-29): evidence at the position for the rim rule and for the
+        holds made for lack of evidence. It says nothing about a missing far bit (#74)."""
+        if Strict._SWEPT is None:
+            import json
+            p = os.path.join(HERE, "out", "corpus_swept.json")
+            Strict._SWEPT = set(json.load(open(p)).get("swept", {})) if os.path.exists(p) else set()
+        return Strict._SWEPT
+
     @staticmethod
     def position_confirmed() -> set:
         """Switches a probe confirmed at their own position (out/position_confirmed.json, #102): evidence like validation."""
@@ -471,7 +487,8 @@ class Strict:
                 and self._rim_rule_tier(u, r) and (not r.startswith("rule") or v.startswith("R4_")):
             import rim as _rim
             h_ = f"{u}->{v}"
-            if _rim.at_rim(u, v) and h_ not in Strict.validated() and h_ not in Strict.position_confirmed():
+            if _rim.at_rim(u, v) and h_ not in Strict.validated() and h_ not in Strict.position_confirmed() \
+                    and h_ not in Strict.corpus_swept():
                 return "not: rim deferral: a class-carried code at the rim without validation evidence (#102)"
         return r
 
@@ -685,7 +702,8 @@ _H_LONG = "long wire into R24 / C16: waits for #80's validation"
 _H_EXIST = "not seen used by Quartus at this position: a probe showing it exists"
 _H_HOLE = "next to the LAB grid's hole: a measurement at this position"
 _H_HELD = "held: a measurement disagrees or is pending (see the reason's issue)"
-_H_RIM = "at the die's rim, deferred (#102): validation evidence at this position (a validated design using it)"
+_H_RIM = ("at the die's rim, deferred (#102): evidence at this position (a validated design using it, a probe pass, or a "
+          "corpus sweep pass with >= 3 uses)")
 # #93 (Kepler): the hint for each reason certify gives, by its exact text (the f-string reasons by their fixed prefix);
 # tests/test_unblock_hint.py fails on a reason in this file with no entry, so a new reason can't land on a wrong hint
 UNBLOCK = {

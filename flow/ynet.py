@@ -144,7 +144,7 @@ def pack(luts: dict, regs: dict, carry: bool = False, ports: dict | None = None)
         ar = [n for n, L in luts.items() if L.get("arith")]
         if ar:
             raise SystemExit(f"{len(ar)} carry-chain LE(s) (e.g. {ar[0]}): carry chains aren't supported by this stage yet "
-                             "(#98); build without C10LP_CARRY")
+                             "(#98); build with carry chains on (the default; C10LP_CARRY=0 turns them off)")
     if carry:
         # F1 (#98): a carry-out read by logic (a comparison's result) can't leave the chain except through one more LE:
         # as Quartus does, the chain gets an extra arithmetic LE whose sum is its carry-in (mask: sum = c, the upper

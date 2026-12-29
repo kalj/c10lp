@@ -76,7 +76,7 @@ def main() -> int:
     path, top, out = [a for i, a in enumerate(args) if not a.startswith("--")
                       and (i == 0 or args[i - 1] not in ("--out-le", "--out-region", "--pin-region"))][:3]
     luts, regs, ports, dirs = ynet.read(path, top)
-    carry = os.environ.get("C10LP_CARRY") == "1"
+    carry = os.environ.get("C10LP_CARRY", "1") != "0"
     if carry:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
     design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
@@ -85,10 +85,12 @@ def main() -> int:
         by_src = {d["src"]: i for i, d in design.items()}
         for ch in ynet.chains(luts, regs, ports)[0]:
             extra = 1 if f"{ch[-1]}$cout" in by_src else 0         # a carry-out brought out by one more LE (ynet.pack)
-            if len(ch) + extra > 32 and os.environ.get("C10LP_CARRY_LONG") != "1":
-                # Kepler on #98 (point 3): chains crossing two or more LAB boundaries have no random validation yet
-                # (the 824 identical designs cross at most one); refused until they do (C10LP_CARRY_LONG=1: validation)
-                raise SystemExit(f"a {len(ch) + extra}-LE carry chain (more than 32 LEs, two or more LAB boundaries): "
+            if len(ch) + extra > 48 and os.environ.get("C10LP_CARRY_LONG") != "1":
+                # Kepler on #98 (point 3): chains are allowed as far as random validation covers them. Up to 32 LEs
+                # (one LAB boundary): 824 identical designs; 33..48 (two boundaries): the wide batch
+                # strictval_goald_f1long_wd20261229, 101 identical, 0 false. Three or more boundaries: refused until
+                # validated (C10LP_CARRY_LONG=1: validation runs)
+                raise SystemExit(f"a {len(ch) + extra}-LE carry chain (more than 48 LEs, three or more LAB boundaries): "
                                  "not validated yet (#98)")
             for k, nm_ in enumerate(ch + ([f"{ch[-1]}$cout"] if extra else [])):
                 chain_pos[by_src[nm_]] = (by_src[ch[0]], k, len(ch) + extra)

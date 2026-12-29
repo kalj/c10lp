@@ -69,7 +69,7 @@ def main() -> int:
                "-map yosys/c10lp_mul_map.v -D DSP_A_MAXWIDTH=18 -D DSP_B_MAXWIDTH=18 -D DSP_A_MINWIDTH=2 "
                "-D DSP_B_MINWIDTH=2 -D DSP_NAME=\\$__MUL18X18 t:\\$mul; ")
     syn = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
-    if os.environ.get("C10LP_CARRY") == "1":
+    if os.environ.get("C10LP_CARRY", "1") != "0":
         # F1 (#98), in development: adders / counters / comparisons onto carry chains (yosys/c10lp_alu_map.v, proven by
         # tests/test_alu_map.py); the later stages refuse carry cells until they support them (ynet.pack)
         rom = (rom or "") + "read_verilog -lib yosys/c10lp_alu_bb.v; "
@@ -242,7 +242,7 @@ def main() -> int:
         try:
             import ynet as _yn
             _l, _r, _p, _d = _yn.read(os.path.join(OUT, f"{top}.json"), top)
-            _des, _ck = _yn.pack(_l, _r, carry=os.environ.get("C10LP_CARRY") == "1", ports=_p)
+            _des, _ck = _yn.pack(_l, _r, carry=os.environ.get("C10LP_CARRY", "1") != "0", ports=_p)
             _uses = {}
             for _k, _dd in _des.items():
                 for _net in _dd["inputs"].values():
