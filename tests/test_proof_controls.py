@@ -25,10 +25,19 @@ s = open(src).read()
 # flip a mask bit the LUT can actually read: an input tied to a constant (a carry LE's, e.g. {1'b1, q, 1'b1, co})
 # makes half its indices unreachable, and flipping one of those is a truly equivalent change (2026-12-29: with carry
 # chains on by default, bit 0 of cnt_en's first mask was unreachable and the "mutation" was rightly proven)
+# ("readable" = consistent with the constant inputs; a bit can still be unobservable if two inputs carry the same
+# signal: if this control ever passes a mutation as equivalent again, check that first. Kepler's nit, #74)
 m = re.search(r"wire \[15:0\] (m_\w+) = 16'h([0-9a-f]{4});", s)
-idx = re.search(re.escape(m[1]) + r"\[\{([^}]*)\}\]", s)[1].split(",")       # MSB first: bit 3 .. bit 0
+if not m:
+    sys.exit("FAIL: no LUT mask found in the decompiled netlist (format changed?): the control can't run")
+ix = re.search(re.escape(m[1]) + r"\[\{([^}]*)\}\]", s)
+if not ix:
+    sys.exit(f"FAIL: no index expression for {m[1]} (format changed?): the control can't run")
+idx = ix[1].split(",")                                                     # MSB first: bit 3 .. bit 0
 fixed = {3 - i: int(t.strip()[-1]) for i, t in enumerate(idx) if re.fullmatch(r"\s*1'b[01]\s*", t)}
-bit = min(k for k in range(16) if all((k >> b) & 1 == v for b, v in fixed.items()))
+bit = min((k for k in range(16) if all((k >> b) & 1 == v for b, v in fixed.items())), default=None)
+if bit is None:
+    sys.exit(f"FAIL: no readable bit in {m[1]} (inputs {idx}): the control can't run")
 lut = s.replace(m[0], m[0].replace(m[2], f"{int(m[2], 16) ^ (1 << bit):04x}"), 1)
 e = re.search(r"always @\(posedge K\) if \(([^)]+)\) (q_\w+) <=", s)
 ena = s.replace(e[0], f"always @(posedge K) if (1'b1) {e[2]} <=", 1)

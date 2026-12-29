@@ -63,6 +63,31 @@ def refusal_cause(txt: str, top: str) -> str:
     return "other: " + (m[0][:120] if m else "no error line")
 
 
+def longest_chain(top: str) -> int | None:
+    """The longest carry chain in the design, in cells (Kepler on #74, 2026-12-29: chain-length limits must follow the
+    records): from nextpnr's input netlist (out/npnr_TOP.json), following each LE's COUT to the cell whose carry-in
+    input it feeds. None if the netlist is missing."""
+    p = os.path.join(OUT, f"npnr_{top}.json")
+    if not os.path.exists(p):
+        return None
+    m = next(iter(json.load(open(p))["modules"].values()))
+    cout = {b: n for n, c in m["cells"].items() for b in c["connections"].get("COUT", [])}
+    nxt = {}
+    for n, c in m["cells"].items():
+        for port, bits in c["connections"].items():
+            if port in ("CIN", "I[2]", "I[3]"):
+                for b in bits:
+                    if b in cout and cout[b] != n:
+                        nxt[cout[b]] = n
+    best = 0
+    for h in set(nxt) - set(nxt.values()):
+        k, x = 1, h
+        while x in nxt and k <= len(nxt):
+            x, k = nxt[x], k + 1
+        best = max(best, k)
+    return best
+
+
 def used_switches(top: str) -> dict | None:
     """The switches the certified file uses, from its decode (out/decoded_TOP.pkl, flow/design.py), each with what
     certified it (certify.Strict.status) and its goal-C class key or goal-D solved key where it has one (issue #5: which
@@ -244,6 +269,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
                                      capture_output=True, text=True).stdout.split("\n")
             rec["dirty"] = [ln[3:] for ln in changed if ln.strip()]
             rec["switches"] = used_switches(top)            # issue #5: which switches / class keys the design used
+            rec["longest_chain"] = longest_chain(top)      # F1 (#98, #74): the longest carry chain, in cells
             break
     else:
         rec["certified"] = False
