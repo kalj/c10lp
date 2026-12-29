@@ -1,0 +1,9 @@
+2026-12-29 16:40:20 waiting for /home/kalle/claude-c10lp-workdir/r3-300-run/commit
+2026-12-29 16:40:21 worktree at c8652be, moved from r3-297; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-297 (r3-297's copy of nextpnr-f1)
+2026-12-29 16:42:21 sdecode: 578629 strict switches (578126 LAB pips, 503 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 16:42:52 strict-db done: chipdb 4341b9a9394c715d, tables a7d27516c074bab2, .fp a7d27516c074bab2
+2026-12-29 16:45:29 chipdb: 963 LAB tiles, 32 tile types, 89069 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-297/out/chipdb-10CL
+2026-12-29 16:46:23 examples_check rc=1: examples (goald): FAIL
+2026-12-29 16:46:23 examples logged only (validation database with C10LP_PREFER)
+2026-12-29 16:46:23 big start pid/PGID 2743047: SV_MAXREG=120 SV_DESIGN_BUDGET=3600 SV_RIM=1 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_big_benny20261229rimbig3.json 480 1000520 --jobs 12 --regions 12
+2026-12-29 17:42:24 big rc=0 56 min MemAvailable min 49 GB
