@@ -17,3 +17,6 @@ Our FASM v2 names, for comparison with other Cyclone IV E / 10 LP tools ([Discus
 | Periphery | `PERIPH.F<k>_B<p>_P<b> = 1'b<v>` (E2's clock-input tile, raw bits) | raw |
 | Unnamed bits | `RAW.SET_F<f>_B<b>_P<p>` (and `CLEAR`, `UNSET`, `UNCLEAR`); certify refuses any | raw |
 | Arithmetic LE | none yet (carry chains: goal F); planned: the EP4CE22 side's `MODE.ARITH` / `CIN.*` form | — |
+| M9K contents | `M9K_X<x>_Y<y>.INIT[9215:0]` in **logical** order, layout-free: bit `addr * width + bit` of the memory as the source sees it (a narrower layout's unused bits are 0); the physical cells come from the layout table (`mapping/m9klayout_export.py`) | named (F2, #106; Kepler's proposal) |
+| M9K port configuration | `M9K_X_Y.PORT_<A/B>.WIDTH.X<w>` (w = 1, 2, 4, 9, 18, 36), `.DEPTH.D<d>`, `M9K_X_Y.DOUT<k>.REGISTERED`, `M9K_X_Y.MODE.<ROM/SP/SDP>`, `M9K_X_Y.RDW.<NEW_DATA/OLD_DATA>` (read-during-write) | named (F2, #106) |
+| M9K port inputs | `M9K_X_Y.PORT_<A/B>.<pin>.<source wire>` (pin = `ADDR<k>`, `DATA<k>`, `WE`, `RE`, `CLK`, `ENA`), a PIP like any other into the block's input mux | named (F2, #106) |
