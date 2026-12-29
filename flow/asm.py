@@ -353,6 +353,8 @@ def assemble(name: str, rcf: str, les: dict, posmux: dict | None = None, masks: 
             perm[3] = free.pop(0)
         perm = tuple(p if p is not None else free.pop(0) for p in perm)
         mask = d["mask"]
+        if ar and ar.get("sum_unused"):
+            mask &= 0x00FF          # F1: a sum nobody reads: Quartus stores only the carry half (docs/RESULTS.md)
         if ar:
             # F1 (#98): the carry alternates polarity along a LAB's LEs (fitted on Quartus's cnt12c build, 12/12 LEs):
             # an odd LE (N2, N6, ...) drives its carry-out inverted, so its carry half (d = 0) is stored inverted when

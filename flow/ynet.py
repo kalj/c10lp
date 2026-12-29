@@ -137,7 +137,7 @@ def roms(path: str, top: str) -> dict:
     return out
 
 
-def pack(luts: dict, regs: dict, carry: bool = False):
+def pack(luts: dict, regs: dict, carry: bool = False, ports: dict | None = None):
     # F1 (#98): arithmetic LEs (carry chains) only where the caller supports them; elsewhere stop, so a chain is never
     # built as plain LUTs (its carry-in would be lost)
     if not carry:
@@ -170,15 +170,15 @@ def pack(luts: dict, regs: dict, carry: bool = False):
                     if r.get(k) == co:
                         r[k] = new
             luts[f"{n}$cout"] = dict(mask=0xF000, inputs={}, out=new, arith=dict(cin=co, cout=None, start=False))
-        # an arithmetic LE whose sum nobody reads (a comparison's chain): Quartus then stores only the carry half, in
-        # another cell layout (docs/RESULTS.md "Arithmetic mode"), which the assembler doesn't write yet: refused, not
-        # built with a layout Quartus never uses (cmp8: certified and proven, but 33 core bits from Quartus's build)
+        # an arithmetic LE whose sum nobody reads (a comparison's chain): Quartus stores only its carry half, the sum
+        # half 0 (docs/RESULTS.md "Arithmetic mode"); marked so the assembler writes it that way (cmp8: bit-identical)
         read2 = {v for L in luts.values() for v in L["inputs"].values()} | {r["d"] for r in regs.values()} \
             | {v for r in regs.values() for k, v in r.items() if k in ("ena", "clrn", "sclr")}
-        unused = [n for n, L in luts.items() if L.get("arith") and L["out"] not in read2 and not n.endswith("$cout")]
-        if unused and os.environ.get("C10LP_CARRY_SUM_UNUSED") != "1":
-            raise SystemExit(f"{len(unused)} arithmetic LE(s) whose sum is unused (e.g. {unused[0]}, a comparison): "
-                             f"Quartus's carry-only layout isn't modelled yet (#98)")
+        # (only with the ports known: a sum driving an output pin is read; without them nothing is marked)
+        port_bits = {b for bits in ports.values() for b in bits} if ports is not None else None
+        for n in [n for n, L in luts.items() if port_bits is not None and L.get("arith") and L["out"] not in read2
+                  and L["out"] not in port_bits and not n.endswith("$cout")]:
+            luts[n] = dict(luts[n], arith=dict(luts[n]["arith"], sum_unused=True))
     loads = collections.Counter()
     for l in luts.values():
         for v in l["inputs"].values():

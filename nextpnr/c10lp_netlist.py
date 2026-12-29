@@ -79,7 +79,7 @@ def main() -> int:
     carry = os.environ.get("C10LP_CARRY") == "1"
     if carry:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
-    design, clocks = ynet.pack(luts, regs, carry=carry)
+    design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
     chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
     if carry:
         by_src = {d["src"]: i for i, d in design.items()}
