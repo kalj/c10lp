@@ -7,3 +7,13 @@ rd1001107: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 2512 
 ## pilot (20 designs): 19 identical, 330 new rim PIPs, 17.37 per design (gate >= 1.55)
 ## big: rc=143, 0 min, --jobs 12, MemAvailable min 2 GB
 SV_GRID: 9 boxes of 8 x 6 LABs over the die
+strictval_goald_big_benny20261229rimx200: 19 identical designs; rim-list switches used 891 distinct, 1053 uses; designs using any 18
+new versus r3-296..300 (5,688 proven): 330, 17.37 per design
+boxes used (identical designs: box -> designs, rim-list uses):
+  33,7,40,12: 8 designs, 485 rim uses
+  33,19,40,24: 3 designs, 68 rim uses
+  1,7,8,12: 2 designs, 13 rim uses
+  33,1,40,6: 2 designs, 276 rim uses
+  33,13,40,18: 2 designs, 134 rim uses
+  1,25,8,30: 1 designs, 2 rim uses
+  1,1,8,6: 1 designs, 75 rim uses
