@@ -1,0 +1,2821 @@
+{
+ "table": "export_bits.py at master 5300c2f (C10LP_GOALD=1): 1,151,246 PIPs seen used, 620,990 with bits",
+ "counts": {
+  "PIPs with bits": 620990,
+  "certified": 482775,
+  "bits": 519956,
+  "muxes": 94526,
+  "S1 bits claimed from two destinations": 4311,
+  "S1 with one certified destination (note)": 3452,
+  "S3 PIPs contained in a sibling": 109857,
+  "S3 certified": 88430,
+  "S2 with no certified PIP (note)": 293,
+  "errors": 13,
+  "warnings": 479
+ },
+ "errors": [
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    142,
+    162,
+    5
+   ],
+   "pips": [
+    {
+     "pip": "C16_X3_Y1_N0_I0->R4_X0_Y10_N0_I124",
+     "certified": true
+    },
+    {
+     "pip": "C4_X2_Y9_N0_I0->LOCAL_INTERCONNECT_X3_Y10_N0_I37",
+     "certified": true
+    },
+    {
+     "pip": "R4_X1_Y10_N0_I14->LOCAL_INTERCONNECT_X3_Y10_N0_I37",
+     "certified": false
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    168,
+    31,
+    7
+   ],
+   "pips": [
+    {
+     "pip": "C16_X3_Y1_N0_I2->C16_X3_Y2_N0_I0",
+     "certified": true
+    },
+    {
+     "pip": "IO_DATAIN_X3_Y0_N1_I1->C16_X3_Y1_N0_I2",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    171,
+    60,
+    7
+   ],
+   "pips": [
+    {
+     "pip": "C16_X3_Y1_N0_I2->C16_X3_Y2_N0_I0",
+     "certified": true
+    },
+    {
+     "pip": "IO_DATAIN_X3_Y0_N1_I1->C16_X3_Y1_N0_I2",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    245,
+    20,
+    5
+   ],
+   "pips": [
+    {
+     "pip": "LE_BUFFER_X5_Y8_N0_I29->C4_X5_Y4_N0_I22",
+     "certified": true
+    },
+    {
+     "pip": "LE_BUFFER_X6_Y8_N0_I30->C4_X5_Y4_N0_I22",
+     "certified": false
+    },
+    {
+     "pip": "R24_X1_Y8_N0_I0->C4_X5_Y4_N0_I22",
+     "certified": true
+    },
+    {
+     "pip": "R4_X23_Y8_N0_I24->R24_X1_Y8_N0_I0",
+     "certified": true
+    },
+    {
+     "pip": "R4_X3_Y8_N0_I31->C4_X5_Y4_N0_I22",
+     "certified": true
+    },
+    {
+     "pip": "R4_X4_Y8_N0_I31->C4_X5_Y4_N0_I22",
+     "certified": true
+    },
+    {
+     "pip": "R4_X5_Y8_N0_I31->C4_X5_Y4_N0_I22",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    245,
+    238,
+    7
+   ],
+   "pips": [
+    {
+     "pip": "C4_X5_Y4_N0_I23->C4_X5_Y0_N0_I45",
+     "certified": true
+    },
+    {
+     "pip": "LE_BUFFER_X5_Y4_N0_I31->C4_X5_Y0_N0_I23",
+     "certified": true
+    },
+    {
+     "pip": "LE_BUFFER_X5_Y4_N0_I31->C4_X5_Y0_N0_I45",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    245,
+    242,
+    7
+   ],
+   "pips": [
+    {
+     "pip": "R24_X1_Y4_N0_I0->C4_X5_Y0_N0_I41",
+     "certified": true
+    },
+    {
+     "pip": "R4_X23_Y4_N0_I24->R24_X1_Y4_N0_I0",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    247,
+    239,
+    7
+   ],
+   "pips": [
+    {
+     "pip": "LE_BUFFER_X5_Y4_N0_I31->C4_X5_Y0_N0_I23",
+     "certified": true
+    },
+    {
+     "pip": "LE_BUFFER_X5_Y4_N0_I31->C4_X5_Y0_N0_I45",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    280,
+    58,
+    6
+   ],
+   "pips": [
+    {
+     "pip": "LE_BUFFER_X6_Y5_N0_I29->C4_X6_Y1_N0_I59",
+     "certified": false
+    },
+    {
+     "pip": "LE_BUFFER_X7_Y5_N0_I30->C4_X6_Y1_N0_I23",
+     "certified": true
+    },
+    {
+     "pip": "LE_BUFFER_X7_Y5_N0_I30->C4_X6_Y1_N0_I59",
+     "certified": true
+    },
+    {
+     "pip": "R24_X0_Y5_N0_I20->C4_X6_Y1_N0_I59",
+     "certified": false
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    281,
+    58,
+    6
+   ],
+   "pips": [
+    {
+     "pip": "LE_BUFFER_X7_Y5_N0_I30->C4_X6_Y1_N0_I23",
+     "certified": true
+    },
+    {
+     "pip": "LE_BUFFER_X7_Y5_N0_I30->C4_X6_Y1_N0_I59",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    282,
+    131,
+    6
+   ],
+   "pips": [
+    {
+     "pip": "R24_X8_Y6_N0_I0->R4_X4_Y6_N0_I31",
+     "certified": true
+    },
+    {
+     "pip": "R4_X4_Y6_N0_I31->C4_X6_Y2_N0_I22",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    283,
+    53,
+    6
+   ],
+   "pips": [
+    {
+     "pip": "C16_X6_Y4_N0_I1->C4_X6_Y0_N0_I2",
+     "certified": true
+    },
+    {
+     "pip": "C4_X6_Y20_N0_I28->C16_X6_Y4_N0_I1",
+     "certified": true
+    },
+    {
+     "pip": "R24_X5_Y20_N0_I0->C16_X6_Y4_N0_I1",
+     "certified": false
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    381,
+    48,
+    7
+   ],
+   "pips": [
+    {
+     "pip": "C16_X9_Y0_N0_I5->R4_X6_Y1_N0_I33",
+     "certified": true
+    },
+    {
+     "pip": "C4_X9_Y15_N0_I15->C16_X9_Y0_N0_I5",
+     "certified": true
+    },
+    {
+     "pip": "R24_X9_Y15_N0_I21->C16_X9_Y0_N0_I5",
+     "certified": false
+    },
+    {
+     "pip": "R4_X9_Y15_N0_I88->C16_X9_Y0_N0_I5",
+     "certified": false
+    }
+   ]
+  },
+  {
+   "rule": "S1 shared-bit",
+   "bit": [
+    1025,
+    172,
+    4
+   ],
+   "pips": [
+    {
+     "pip": "C16_X21_Y3_N0_I0->R4_X18_Y13_N0_I20",
+     "certified": true
+    },
+    {
+     "pip": "C4_X20_Y10_N0_I2->LOCAL_INTERCONNECT_X21_Y13_N0_I31",
+     "certified": true
+    },
+    {
+     "pip": "R4_X18_Y13_N0_I20->LOCAL_INTERCONNECT_X21_Y13_N0_I31",
+     "certified": true
+    },
+    {
+     "pip": "R4_X19_Y13_N0_I3->LOCAL_INTERCONNECT_X21_Y13_N0_I31",
+     "certified": true
+    }
+   ]
+  }
+ ],
+ "warnings_certified": [
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X14_Y13_N0_I35",
+   "bits": [
+    [
+     789,
+     137,
+     4
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X13_Y11_N0_I12->LOCAL_INTERCONNECT_X14_Y13_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X13_Y11_N0_I16->LOCAL_INTERCONNECT_X14_Y13_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X14_Y17_N0_I35",
+   "bits": [
+    [
+     789,
+     165,
+     3
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X13_Y15_N0_I12->LOCAL_INTERCONNECT_X14_Y17_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X13_Y15_N0_I16->LOCAL_INTERCONNECT_X14_Y17_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X14_Y21_N0_I35",
+   "bits": [
+    [
+     789,
+     193,
+     2
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X13_Y19_N0_I12->LOCAL_INTERCONNECT_X14_Y21_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X13_Y19_N0_I16->LOCAL_INTERCONNECT_X14_Y21_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X14_Y25_N0_I35",
+   "bits": [
+    [
+     789,
+     221,
+     1
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X13_Y23_N0_I12->LOCAL_INTERCONNECT_X14_Y25_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X13_Y23_N0_I16->LOCAL_INTERCONNECT_X14_Y25_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X14_Y5_N0_I35",
+   "bits": [
+    [
+     789,
+     79,
+     6
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X13_Y3_N0_I12->LOCAL_INTERCONNECT_X14_Y5_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X13_Y3_N0_I16->LOCAL_INTERCONNECT_X14_Y5_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X14_Y9_N0_I35",
+   "bits": [
+    [
+     789,
+     108,
+     5
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X13_Y7_N0_I12->LOCAL_INTERCONNECT_X14_Y9_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X13_Y7_N0_I16->LOCAL_INTERCONNECT_X14_Y9_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X19_Y15_N0_I35",
+   "bits": [
+    [
+     954,
+     26,
+     3
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X18_Y12_N0_I14->LOCAL_INTERCONNECT_X19_Y15_N0_I35",
+     "certified": true
+    },
+    {
+     "pip": "C4_X18_Y12_N0_I16->LOCAL_INTERCONNECT_X19_Y15_N0_I35",
+     "certified": false
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X19_Y19_N0_I35",
+   "bits": [
+    [
+     954,
+     54,
+     2
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X18_Y16_N0_I14->LOCAL_INTERCONNECT_X19_Y19_N0_I35",
+     "certified": true
+    },
+    {
+     "pip": "C4_X18_Y16_N0_I16->LOCAL_INTERCONNECT_X19_Y19_N0_I35",
+     "certified": false
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X19_Y7_N0_I35",
+   "bits": [
+    [
+     954,
+     220,
+     6
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X18_Y4_N0_I14->LOCAL_INTERCONNECT_X19_Y7_N0_I35",
+     "certified": true
+    },
+    {
+     "pip": "C4_X18_Y4_N0_I16->LOCAL_INTERCONNECT_X19_Y7_N0_I35",
+     "certified": false
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X19_Y11_N0_I35",
+   "bits": [
+    [
+     954,
+     249,
+     5
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X18_Y8_N0_I14->LOCAL_INTERCONNECT_X19_Y11_N0_I35",
+     "certified": true
+    },
+    {
+     "pip": "C4_X18_Y8_N0_I16->LOCAL_INTERCONNECT_X19_Y11_N0_I35",
+     "certified": false
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X22_Y13_N0_I35",
+   "bits": [
+    [
+     1059,
+     137,
+     4
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X21_Y11_N0_I12->LOCAL_INTERCONNECT_X22_Y13_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X21_Y11_N0_I16->LOCAL_INTERCONNECT_X22_Y13_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X22_Y17_N0_I35",
+   "bits": [
+    [
+     1059,
+     165,
+     3
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X21_Y15_N0_I12->LOCAL_INTERCONNECT_X22_Y17_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X21_Y15_N0_I16->LOCAL_INTERCONNECT_X22_Y17_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X22_Y21_N0_I35",
+   "bits": [
+    [
+     1059,
+     193,
+     2
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X21_Y19_N0_I12->LOCAL_INTERCONNECT_X22_Y21_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X21_Y19_N0_I16->LOCAL_INTERCONNECT_X22_Y21_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X22_Y25_N0_I35",
+   "bits": [
+    [
+     1059,
+     221,
+     1
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X21_Y23_N0_I12->LOCAL_INTERCONNECT_X22_Y25_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X21_Y23_N0_I16->LOCAL_INTERCONNECT_X22_Y25_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X22_Y5_N0_I35",
+   "bits": [
+    [
+     1059,
+     79,
+     6
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X21_Y3_N0_I12->LOCAL_INTERCONNECT_X22_Y5_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X21_Y3_N0_I16->LOCAL_INTERCONNECT_X22_Y5_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X22_Y9_N0_I35",
+   "bits": [
+    [
+     1059,
+     108,
+     5
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X21_Y7_N0_I12->LOCAL_INTERCONNECT_X22_Y9_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X21_Y7_N0_I16->LOCAL_INTERCONNECT_X22_Y9_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "C16_X27_Y8_N0_I0",
+   "bits": [
+    [
+     1518,
+     235,
+     6
+    ],
+    [
+     1520,
+     229,
+     6
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "R24_X11_Y7_N0_I0->C16_X27_Y8_N0_I0",
+     "certified": false
+    },
+    {
+     "pip": "R24_X4_Y7_N0_I0->C16_X27_Y8_N0_I0",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "C16_X27_Y12_N0_I0",
+   "bits": [
+    [
+     1518,
+     13,
+     4
+    ],
+    [
+     1520,
+     7,
+     4
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "R24_X11_Y11_N0_I0->C16_X27_Y12_N0_I0",
+     "certified": false
+    },
+    {
+     "pip": "R24_X4_Y11_N0_I0->C16_X27_Y12_N0_I0",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X30_Y13_N0_I35",
+   "bits": [
+    [
+     1601,
+     137,
+     4
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X29_Y11_N0_I12->LOCAL_INTERCONNECT_X30_Y13_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X29_Y11_N0_I16->LOCAL_INTERCONNECT_X30_Y13_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X30_Y17_N0_I35",
+   "bits": [
+    [
+     1601,
+     165,
+     3
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X29_Y15_N0_I12->LOCAL_INTERCONNECT_X30_Y17_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X29_Y15_N0_I16->LOCAL_INTERCONNECT_X30_Y17_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X30_Y21_N0_I35",
+   "bits": [
+    [
+     1601,
+     193,
+     2
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X29_Y19_N0_I12->LOCAL_INTERCONNECT_X30_Y21_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X29_Y19_N0_I16->LOCAL_INTERCONNECT_X30_Y21_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X30_Y25_N0_I35",
+   "bits": [
+    [
+     1601,
+     221,
+     1
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X29_Y23_N0_I12->LOCAL_INTERCONNECT_X30_Y25_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X29_Y23_N0_I16->LOCAL_INTERCONNECT_X30_Y25_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X30_Y5_N0_I35",
+   "bits": [
+    [
+     1601,
+     79,
+     6
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X29_Y3_N0_I12->LOCAL_INTERCONNECT_X30_Y5_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X29_Y3_N0_I16->LOCAL_INTERCONNECT_X30_Y5_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X30_Y9_N0_I35",
+   "bits": [
+    [
+     1601,
+     108,
+     5
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X29_Y7_N0_I12->LOCAL_INTERCONNECT_X30_Y9_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X29_Y7_N0_I16->LOCAL_INTERCONNECT_X30_Y9_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X38_Y13_N0_I35",
+   "bits": [
+    [
+     1871,
+     137,
+     4
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X37_Y11_N0_I12->LOCAL_INTERCONNECT_X38_Y13_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X37_Y11_N0_I16->LOCAL_INTERCONNECT_X38_Y13_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X38_Y17_N0_I35",
+   "bits": [
+    [
+     1871,
+     165,
+     3
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X37_Y15_N0_I12->LOCAL_INTERCONNECT_X38_Y17_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X37_Y15_N0_I16->LOCAL_INTERCONNECT_X38_Y17_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X38_Y25_N0_I35",
+   "bits": [
+    [
+     1871,
+     221,
+     1
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X37_Y23_N0_I12->LOCAL_INTERCONNECT_X38_Y25_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X37_Y23_N0_I16->LOCAL_INTERCONNECT_X38_Y25_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X38_Y5_N0_I35",
+   "bits": [
+    [
+     1871,
+     79,
+     6
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X37_Y3_N0_I12->LOCAL_INTERCONNECT_X38_Y5_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X37_Y3_N0_I16->LOCAL_INTERCONNECT_X38_Y5_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X6_Y25_N0_I35",
+   "bits": [
+    [
+     247,
+     221,
+     1
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X5_Y23_N0_I12->LOCAL_INTERCONNECT_X6_Y25_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X5_Y23_N0_I16->LOCAL_INTERCONNECT_X6_Y25_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X6_Y9_N0_I35",
+   "bits": [
+    [
+     247,
+     108,
+     5
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X5_Y7_N0_I12->LOCAL_INTERCONNECT_X6_Y9_N0_I35",
+     "certified": false
+    },
+    {
+     "pip": "C4_X5_Y7_N0_I16->LOCAL_INTERCONNECT_X6_Y9_N0_I35",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "LOCAL_INTERCONNECT_X9_Y22_N0_I10",
+   "bits": [
+    [
+     380,
+     12,
+     1
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "C4_X9_Y20_N0_I12->LOCAL_INTERCONNECT_X9_Y22_N0_I10",
+     "certified": false
+    },
+    {
+     "pip": "R4_X9_Y22_N0_I26->LOCAL_INTERCONNECT_X9_Y22_N0_I10",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S2 same-code",
+   "destination": "C16_X27_Y4_N0_I0",
+   "bits": [
+    [
+     1518,
+     206,
+     7
+    ],
+    [
+     1520,
+     200,
+     7
+    ]
+   ],
+   "pips": [
+    {
+     "pip": "R24_X11_Y3_N0_I0->C16_X27_Y4_N0_I0",
+     "certified": false
+    },
+    {
+     "pip": "R24_X4_Y3_N0_I0->C16_X27_Y4_N0_I0",
+     "certified": true
+    }
+   ]
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C16_X2_Y12_N0_I0->R4_X3_Y22_N0_I0",
+   "certified": true,
+   "bits": 2,
+   "usual": 3,
+   "positions": 20
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X20_Y11_N0_I22->LOCAL_INTERCONNECT_X21_Y14_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 165
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X20_Y19_N0_I22->LOCAL_INTERCONNECT_X21_Y22_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 165
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X20_Y7_N0_I22->LOCAL_INTERCONNECT_X21_Y10_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 165
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X4_Y3_N0_I22->LOCAL_INTERCONNECT_X5_Y6_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 165
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X4_Y7_N0_I22->LOCAL_INTERCONNECT_X5_Y10_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 165
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X5_Y0_N0_I5->LOCAL_INTERCONNECT_X6_Y0_N0_I18",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 442
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X6_Y5_N0_I1->R4_X7_Y6_N0_I16",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 32
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X32_Y3_N0_I17->LOCAL_INTERCONNECT_X33_Y4_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 155
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X10_Y21_N0_I1->LOCAL_INTERCONNECT_X10_Y21_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X10_Y25_N0_I1->LOCAL_INTERCONNECT_X10_Y25_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X10_Y5_N0_I1->LOCAL_INTERCONNECT_X10_Y5_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X10_Y9_N0_I1->LOCAL_INTERCONNECT_X10_Y9_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X26_Y13_N0_I1->LOCAL_INTERCONNECT_X26_Y13_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X26_Y17_N0_I1->LOCAL_INTERCONNECT_X26_Y17_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X26_Y21_N0_I1->LOCAL_INTERCONNECT_X26_Y21_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X26_Y5_N0_I1->LOCAL_INTERCONNECT_X26_Y5_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X26_Y9_N0_I1->LOCAL_INTERCONNECT_X26_Y9_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X9_Y21_N0_I1->LOCAL_INTERCONNECT_X9_Y21_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X9_Y5_N0_I1->LOCAL_INTERCONNECT_X9_Y5_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X9_Y9_N0_I1->LOCAL_INTERCONNECT_X9_Y9_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 143
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X11_Y5_N0_I23->LOCAL_INTERCONNECT_X12_Y8_N0_I16",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 85
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X10_Y4_N0_I21->LOCAL_INTERCONNECT_X10_Y7_N0_I9",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 91
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X10_Y8_N0_I21->LOCAL_INTERCONNECT_X10_Y11_N0_I9",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 91
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X26_Y12_N0_I21->LOCAL_INTERCONNECT_X26_Y15_N0_I9",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 91
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X26_Y16_N0_I21->LOCAL_INTERCONNECT_X26_Y19_N0_I9",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 91
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X26_Y4_N0_I21->LOCAL_INTERCONNECT_X26_Y7_N0_I9",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 91
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X28_Y10_N0_I12->LOCAL_INTERCONNECT_X29_Y12_N0_I28",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 59
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X28_Y14_N0_I12->LOCAL_INTERCONNECT_X29_Y16_N0_I28",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 59
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X28_Y18_N0_I12->LOCAL_INTERCONNECT_X29_Y20_N0_I28",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 59
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X28_Y22_N0_I12->LOCAL_INTERCONNECT_X29_Y24_N0_I28",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 59
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X28_Y6_N0_I12->LOCAL_INTERCONNECT_X29_Y8_N0_I28",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 59
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X5_Y0_N0_I7->LOCAL_INTERCONNECT_X6_Y0_N0_I18",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 44
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X36_Y11_N0_I5->R4_X37_Y12_N0_I16",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 33
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X36_Y7_N0_I5->R4_X37_Y8_N0_I16",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 33
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X32_Y14_N0_I12->C4_X32_Y10_N0_I12",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 155
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X32_Y22_N0_I12->C4_X32_Y18_N0_I12",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 155
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X33_Y23_N0_I12->C4_X33_Y19_N0_I12",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 155
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X32_Y13_N0_I12->C4_X32_Y10_N0_I12",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 99
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X32_Y21_N0_I12->C4_X32_Y18_N0_I12",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 99
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X33_Y22_N0_I12->C4_X33_Y19_N0_I12",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 99
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X14_Y15_N0_I16->R24_X15_Y17_N0_I0",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 21
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X21_Y2_N0_I1->R4_X18_Y3_N0_I18",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 24
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X28_Y3_N0_I3->R4_X25_Y4_N0_I18",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 21
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "C4_X36_Y3_N0_I3->R4_X33_Y4_N0_I18",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 21
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R24_X27_Y10_N0_I0->C4_X33_Y6_N0_I16",
+   "certified": true,
+   "bits": 2,
+   "usual": 3,
+   "positions": 38
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R24_X27_Y14_N0_I0->C4_X33_Y10_N0_I16",
+   "certified": true,
+   "bits": 2,
+   "usual": 3,
+   "positions": 38
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y11_N0_I23->LOCAL_INTERCONNECT_X2_Y11_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y12_N0_I23->LOCAL_INTERCONNECT_X2_Y12_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y13_N0_I23->LOCAL_INTERCONNECT_X2_Y13_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y22_N0_I23->LOCAL_INTERCONNECT_X2_Y22_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y23_N0_I23->LOCAL_INTERCONNECT_X2_Y23_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y24_N0_I23->LOCAL_INTERCONNECT_X2_Y24_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y25_N0_I23->LOCAL_INTERCONNECT_X2_Y25_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y3_N0_I23->LOCAL_INTERCONNECT_X2_Y3_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y4_N0_I23->LOCAL_INTERCONNECT_X2_Y4_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y5_N0_I23->LOCAL_INTERCONNECT_X2_Y5_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y6_N0_I23->LOCAL_INTERCONNECT_X2_Y6_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y7_N0_I23->LOCAL_INTERCONNECT_X2_Y7_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y8_N0_I23->LOCAL_INTERCONNECT_X2_Y8_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X1_Y9_N0_I23->LOCAL_INTERCONNECT_X2_Y9_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y10_N0_I23->LOCAL_INTERCONNECT_X26_Y10_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y11_N0_I23->LOCAL_INTERCONNECT_X26_Y11_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y12_N0_I23->LOCAL_INTERCONNECT_X26_Y12_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y13_N0_I23->LOCAL_INTERCONNECT_X26_Y13_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y14_N0_I23->LOCAL_INTERCONNECT_X26_Y14_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y15_N0_I23->LOCAL_INTERCONNECT_X26_Y15_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y16_N0_I23->LOCAL_INTERCONNECT_X26_Y16_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y17_N0_I23->LOCAL_INTERCONNECT_X26_Y17_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y18_N0_I23->LOCAL_INTERCONNECT_X26_Y18_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y19_N0_I23->LOCAL_INTERCONNECT_X26_Y19_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y20_N0_I23->LOCAL_INTERCONNECT_X26_Y20_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y21_N0_I23->LOCAL_INTERCONNECT_X26_Y21_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y22_N0_I23->LOCAL_INTERCONNECT_X26_Y22_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y23_N0_I23->LOCAL_INTERCONNECT_X26_Y23_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y24_N0_I23->LOCAL_INTERCONNECT_X26_Y24_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y25_N0_I23->LOCAL_INTERCONNECT_X26_Y25_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y26_N0_I23->LOCAL_INTERCONNECT_X26_Y26_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y27_N0_I23->LOCAL_INTERCONNECT_X26_Y27_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y2_N0_I23->LOCAL_INTERCONNECT_X26_Y2_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y3_N0_I23->LOCAL_INTERCONNECT_X26_Y3_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y4_N0_I23->LOCAL_INTERCONNECT_X26_Y4_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y5_N0_I23->LOCAL_INTERCONNECT_X26_Y5_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y6_N0_I23->LOCAL_INTERCONNECT_X26_Y6_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y7_N0_I23->LOCAL_INTERCONNECT_X26_Y7_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y8_N0_I23->LOCAL_INTERCONNECT_X26_Y8_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X25_Y9_N0_I23->LOCAL_INTERCONNECT_X26_Y9_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y10_N0_I23->LOCAL_INTERCONNECT_X10_Y10_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y11_N0_I23->LOCAL_INTERCONNECT_X10_Y11_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y12_N0_I23->LOCAL_INTERCONNECT_X10_Y12_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y13_N0_I23->LOCAL_INTERCONNECT_X10_Y13_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y21_N0_I23->LOCAL_INTERCONNECT_X10_Y21_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y22_N0_I23->LOCAL_INTERCONNECT_X10_Y22_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y23_N0_I23->LOCAL_INTERCONNECT_X10_Y23_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y24_N0_I23->LOCAL_INTERCONNECT_X10_Y24_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y25_N0_I23->LOCAL_INTERCONNECT_X10_Y25_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y26_N0_I23->LOCAL_INTERCONNECT_X10_Y26_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y27_N0_I23->LOCAL_INTERCONNECT_X10_Y27_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y2_N0_I23->LOCAL_INTERCONNECT_X10_Y2_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y3_N0_I23->LOCAL_INTERCONNECT_X10_Y3_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y4_N0_I23->LOCAL_INTERCONNECT_X10_Y4_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y5_N0_I23->LOCAL_INTERCONNECT_X10_Y5_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y6_N0_I23->LOCAL_INTERCONNECT_X10_Y6_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y7_N0_I23->LOCAL_INTERCONNECT_X10_Y7_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y8_N0_I23->LOCAL_INTERCONNECT_X10_Y8_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y9_N0_I23->LOCAL_INTERCONNECT_X10_Y9_N0_I20",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 744
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X10_Y10_N0_I4->LOCAL_INTERCONNECT_X10_Y10_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X10_Y13_N0_I4->LOCAL_INTERCONNECT_X10_Y13_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X10_Y25_N0_I4->LOCAL_INTERCONNECT_X10_Y25_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X10_Y5_N0_I4->LOCAL_INTERCONNECT_X10_Y5_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X10_Y6_N0_I4->LOCAL_INTERCONNECT_X10_Y6_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X10_Y9_N0_I4->LOCAL_INTERCONNECT_X10_Y9_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y10_N0_I4->LOCAL_INTERCONNECT_X26_Y10_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y13_N0_I4->LOCAL_INTERCONNECT_X26_Y13_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y14_N0_I4->LOCAL_INTERCONNECT_X26_Y14_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y16_N0_I4->LOCAL_INTERCONNECT_X26_Y16_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y17_N0_I4->LOCAL_INTERCONNECT_X26_Y17_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y18_N0_I4->LOCAL_INTERCONNECT_X26_Y18_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y20_N0_I4->LOCAL_INTERCONNECT_X26_Y20_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y21_N0_I4->LOCAL_INTERCONNECT_X26_Y21_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y22_N0_I4->LOCAL_INTERCONNECT_X26_Y22_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y24_N0_I4->LOCAL_INTERCONNECT_X26_Y24_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y5_N0_I4->LOCAL_INTERCONNECT_X26_Y5_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y6_N0_I4->LOCAL_INTERCONNECT_X26_Y6_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X26_Y9_N0_I4->LOCAL_INTERCONNECT_X26_Y9_N0_I4",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 262
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X12_Y13_N0_I4->LOCAL_INTERCONNECT_X14_Y13_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X12_Y17_N0_I4->LOCAL_INTERCONNECT_X14_Y17_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X12_Y21_N0_I4->LOCAL_INTERCONNECT_X14_Y21_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X12_Y6_N0_I4->LOCAL_INTERCONNECT_X14_Y6_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X12_Y9_N0_I4->LOCAL_INTERCONNECT_X14_Y9_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y11_N0_I4->LOCAL_INTERCONNECT_X22_Y11_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y12_N0_I4->LOCAL_INTERCONNECT_X22_Y12_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y13_N0_I4->LOCAL_INTERCONNECT_X22_Y13_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y15_N0_I4->LOCAL_INTERCONNECT_X22_Y15_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y16_N0_I4->LOCAL_INTERCONNECT_X22_Y16_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y17_N0_I4->LOCAL_INTERCONNECT_X22_Y17_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y19_N0_I4->LOCAL_INTERCONNECT_X22_Y19_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y20_N0_I4->LOCAL_INTERCONNECT_X22_Y20_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y21_N0_I4->LOCAL_INTERCONNECT_X22_Y21_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y22_N0_I4->LOCAL_INTERCONNECT_X22_Y22_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y23_N0_I4->LOCAL_INTERCONNECT_X22_Y23_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y24_N0_I4->LOCAL_INTERCONNECT_X22_Y24_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y5_N0_I4->LOCAL_INTERCONNECT_X22_Y5_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y7_N0_I4->LOCAL_INTERCONNECT_X22_Y7_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y8_N0_I4->LOCAL_INTERCONNECT_X22_Y8_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y9_N0_I4->LOCAL_INTERCONNECT_X22_Y9_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y11_N0_I4->LOCAL_INTERCONNECT_X30_Y11_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y13_N0_I4->LOCAL_INTERCONNECT_X30_Y13_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y14_N0_I4->LOCAL_INTERCONNECT_X30_Y14_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y15_N0_I4->LOCAL_INTERCONNECT_X30_Y15_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y17_N0_I4->LOCAL_INTERCONNECT_X30_Y17_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y19_N0_I4->LOCAL_INTERCONNECT_X30_Y19_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y21_N0_I4->LOCAL_INTERCONNECT_X30_Y21_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y5_N0_I4->LOCAL_INTERCONNECT_X30_Y5_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y7_N0_I4->LOCAL_INTERCONNECT_X30_Y7_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y9_N0_I4->LOCAL_INTERCONNECT_X30_Y9_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y11_N0_I4->LOCAL_INTERCONNECT_X6_Y11_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y12_N0_I4->LOCAL_INTERCONNECT_X6_Y12_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y24_N0_I4->LOCAL_INTERCONNECT_X6_Y24_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y25_N0_I4->LOCAL_INTERCONNECT_X6_Y25_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y5_N0_I4->LOCAL_INTERCONNECT_X6_Y5_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y7_N0_I4->LOCAL_INTERCONNECT_X6_Y7_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y8_N0_I4->LOCAL_INTERCONNECT_X6_Y8_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y9_N0_I4->LOCAL_INTERCONNECT_X6_Y9_N0_I4",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 559
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y9_N0_I15->R24_X13_Y9_N0_I0",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 94
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y10_N0_I17->LOCAL_INTERCONNECT_X12_Y10_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y12_N0_I17->LOCAL_INTERCONNECT_X12_Y12_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y13_N0_I17->LOCAL_INTERCONNECT_X12_Y13_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y21_N0_I17->LOCAL_INTERCONNECT_X12_Y21_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y22_N0_I17->LOCAL_INTERCONNECT_X12_Y22_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y24_N0_I17->LOCAL_INTERCONNECT_X12_Y24_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y5_N0_I17->LOCAL_INTERCONNECT_X12_Y5_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y6_N0_I17->LOCAL_INTERCONNECT_X12_Y6_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y8_N0_I17->LOCAL_INTERCONNECT_X12_Y8_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y9_N0_I17->LOCAL_INTERCONNECT_X12_Y9_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X19_Y12_N0_I17->LOCAL_INTERCONNECT_X20_Y12_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X19_Y16_N0_I17->LOCAL_INTERCONNECT_X20_Y16_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X19_Y20_N0_I17->LOCAL_INTERCONNECT_X20_Y20_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X19_Y24_N0_I17->LOCAL_INTERCONNECT_X20_Y24_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X19_Y8_N0_I17->LOCAL_INTERCONNECT_X20_Y8_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X23_Y12_N0_I17->LOCAL_INTERCONNECT_X24_Y12_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X23_Y16_N0_I17->LOCAL_INTERCONNECT_X24_Y16_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X23_Y20_N0_I17->LOCAL_INTERCONNECT_X24_Y20_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X23_Y24_N0_I17->LOCAL_INTERCONNECT_X24_Y24_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X23_Y8_N0_I17->LOCAL_INTERCONNECT_X24_Y8_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X27_Y12_N0_I17->LOCAL_INTERCONNECT_X28_Y12_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X27_Y16_N0_I17->LOCAL_INTERCONNECT_X28_Y16_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X27_Y20_N0_I17->LOCAL_INTERCONNECT_X28_Y20_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X27_Y24_N0_I17->LOCAL_INTERCONNECT_X28_Y24_N0_I15",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 248
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X23_Y25_N0_I19->LOCAL_INTERCONNECT_X22_Y25_N0_I2",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 82
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X23_Y26_N0_I19->LOCAL_INTERCONNECT_X22_Y26_N0_I2",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 82
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X31_Y25_N0_I19->LOCAL_INTERCONNECT_X30_Y25_N0_I2",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 82
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X7_Y25_N0_I19->LOCAL_INTERCONNECT_X6_Y25_N0_I2",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 82
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X7_Y26_N0_I19->LOCAL_INTERCONNECT_X6_Y26_N0_I2",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 82
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X14_Y8_N0_I29->C4_X13_Y4_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 133
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X4_Y10_N0_I29->C4_X3_Y6_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 133
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X6_Y8_N0_I29->C4_X5_Y4_N0_I21",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 133
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y22_N0_I9->LOCAL_INTERCONNECT_X9_Y22_N0_I9",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 197
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y6_N0_I9->LOCAL_INTERCONNECT_X9_Y6_N0_I9",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 197
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X11_Y3_N0_I15->R24_X12_Y3_N0_I0",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 104
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X17_Y10_N0_I16->LOCAL_INTERCONNECT_X19_Y10_N0_I3",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 363
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y21_N0_I16->LOCAL_INTERCONNECT_X11_Y21_N0_I3",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 363
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y25_N0_I16->LOCAL_INTERCONNECT_X11_Y25_N0_I3",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 363
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X9_Y9_N0_I16->LOCAL_INTERCONNECT_X11_Y9_N0_I3",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 363
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X18_Y13_N0_I20->C4_X19_Y9_N0_I14",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 104
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X18_Y9_N0_I20->C4_X19_Y5_N0_I14",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 104
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X19_Y11_N0_I20->C4_X20_Y7_N0_I14",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 104
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X35_Y25_N0_I20->C4_X36_Y21_N0_I14",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 104
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X3_Y12_N0_I20->C4_X4_Y8_N0_I14",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 104
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X3_Y8_N0_I20->C4_X4_Y4_N0_I14",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 104
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X14_Y12_N0_I30->LOCAL_INTERCONNECT_X17_Y12_N0_I27",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 271
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X14_Y16_N0_I30->LOCAL_INTERCONNECT_X17_Y16_N0_I27",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 271
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X14_Y20_N0_I30->LOCAL_INTERCONNECT_X17_Y20_N0_I27",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 271
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X14_Y24_N0_I30->LOCAL_INTERCONNECT_X17_Y24_N0_I27",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 271
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X14_Y26_N0_I30->LOCAL_INTERCONNECT_X17_Y26_N0_I27",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 271
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X14_Y8_N0_I30->LOCAL_INTERCONNECT_X17_Y8_N0_I27",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 271
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y12_N0_I24->LOCAL_INTERCONNECT_X22_Y12_N0_I33",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 218
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X20_Y8_N0_I24->LOCAL_INTERCONNECT_X22_Y8_N0_I33",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 218
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y10_N0_I24->LOCAL_INTERCONNECT_X30_Y10_N0_I33",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 218
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y14_N0_I24->LOCAL_INTERCONNECT_X30_Y14_N0_I33",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 218
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y21_N0_I24->LOCAL_INTERCONNECT_X30_Y21_N0_I33",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 218
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y8_N0_I24->LOCAL_INTERCONNECT_X30_Y8_N0_I33",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 218
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X28_Y9_N0_I24->LOCAL_INTERCONNECT_X30_Y9_N0_I33",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 218
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X7_Y3_N0_I12->R24_X8_Y3_N0_I0",
+   "certified": true,
+   "bits": 2,
+   "usual": 1,
+   "positions": 26
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X31_Y14_N0_I0->C4_X32_Y10_N0_I12",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 80
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X31_Y22_N0_I0->C4_X32_Y18_N0_I12",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 80
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X32_Y23_N0_I0->C4_X33_Y19_N0_I12",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 80
+  },
+  {
+   "rule": "S4 odd-count",
+   "pip": "R4_X32_Y27_N0_I0->C4_X33_Y23_N0_I12",
+   "certified": true,
+   "bits": 1,
+   "usual": 2,
+   "positions": 80
+  }
+ ]
+}
