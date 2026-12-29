@@ -1,0 +1,66 @@
+{
+ "hold": {
+  "C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32": [
+   "r3-292 (rim sample)",
+   "code lacks a far cell",
+   [
+    [
+     68,
+     44
+    ],
+    [
+     69,
+     45
+    ]
+   ]
+  ],
+  "C4_X0_Y6_N0_I8->LOCAL_INTERCONNECT_X1_Y7_N0_I32": [
+   "r3-292 (rim sample)",
+   "same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32",
+   []
+  ],
+  "C4_X0_Y10_N0_I8->LOCAL_INTERCONNECT_X1_Y11_N0_I32": [
+   "r3-292 (rim sample)",
+   "same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32",
+   []
+  ],
+  "C4_X0_Y22_N0_I8->LOCAL_INTERCONNECT_X1_Y23_N0_I32": [
+   "r3-292 (rim sample)",
+   "same (key, rim class) group as the flaw C4_X0_Y2_N0_I8->LOCAL_INTERCONNECT_X1_Y3_N0_I32",
+   []
+  ],
+  "C4_X36_Y28_N0_I1->LOCAL_INTERCONNECT_X36_Y28_N0_I1": [
+   "r3-292 (rim sample)",
+   "possible extra cell",
+   [
+    [
+     1825,
+     1975
+    ],
+    [
+     1825,
+     1976
+    ],
+    [
+     1825,
+     1983
+    ],
+    [
+     1825,
+     1984
+    ]
+   ]
+  ],
+  "R4_X10_Y1_N0_I6->LOCAL_INTERCONNECT_X11_Y1_N0_I21": [
+   "r3-292 (rim sample)",
+   "same (key, rim class) group as the flaw R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21",
+   []
+  ],
+  "R4_X26_Y1_N0_I6->LOCAL_INTERCONNECT_X27_Y1_N0_I21": [
+   "r3-292 (rim sample)",
+   "same (key, rim class) group as the flaw R4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I21",
+   []
+  ]
+ },
+ "release": {}
+}
