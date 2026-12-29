@@ -116,5 +116,10 @@ check("judge: 5 builds with the PIP: not measured", j["judged"][0]["verdict"] ==
 j = D.judge([{"pip": P[6], "bit": real}], jb + [dict(build("s", [P[9]], extra=[real]), pips=[P[9], sib])])
 check("judge: the bit set with a sibling into the same destination is counted apart, the verdict stands",
       j["judged"][0]["verdict"] == "replicated" and j["judged"][0]["another source into the destination"] == [1, 1], j)
+# raw bits: 13 of 14 uses is an association, not a replication
+jb2 = [dict(b) for b in jb]
+jb2[0] = build("j0", [P[6], P[9]])
+j = D.judge([{"pip": P[6], "bit": real}], jb2)
+check("judge: the bit in 13 of 14 uses and no control: associated, not replicated", j["judged"][0]["verdict"] == "associated", j)
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

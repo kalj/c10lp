@@ -49,9 +49,13 @@ Over all builds:
   Judge (--judge)            replication of A1 candidates on ANY set of builds, the whole corpus for choice.  Per
                              candidate (PIP u->v, bit): H = builds with the PIP, h of them with the bit set (raw,
                              whoever owns it); K = builds where nothing drives v, k with the bit set; S = builds
-                             where another source drives v, s with the bit set.  "replicated" when H >= 12, K >= 6,
-                             h / H >= 0.9 and k = 0 (the #74 rule; controls are builds with v undriven, so a mux bit
-                             shared with siblings is not refuted by them: s shows it).  Needs unfiltered bits.
+                             where another source drives v, s with the bit set.  With H >= 12, K >= 6 and k = 0:
+                             "replicated" when the bit is set in every use (at most 0.2% of uses without it: the
+                             bits are raw, so a bit of the PIP is always there; both seeded bits of the corpus run
+                             had h = H), "associated" when 0.9 <= h / H below that (it travels with something that
+                             usually accompanies the PIP: a lead for attribution, never a flaw; the R24 bit of the
+                             first corpus run, 19,384 of 21,385).  Controls are builds with v undriven, so a mux bit
+                             shared with siblings is not refuted by them: s shows it.  Needs unfiltered bits.
   A2 shared-bit verdict      for each bit the table gives to PIPs of two destinations: in builds where exactly one
                              side is on, is the bit set?  "set with A only: n of m; with B only: n of m".
                              Settles own_static's S1 findings and the worklist of one-side-certified bits.
@@ -68,6 +72,7 @@ RECALL = 0.3       # the share of the PIP's builds that must show the bit
 MAXFIT = 3         # list a bit only if at most this many coded PIPs fit it
 UNC_MIN = 10       # an uncoded PIP's candidate bits are listed only if it is in this many builds (rare PIPs share everything)
 REP_H, REP_K, REP_SHARE = 12, 6, 0.9      # the judge's thresholds (as lib/farrule.py's replicate(), #74)
+REP_EXC = 0.002    # raw bits: a bit of the PIP is set in EVERY use; this share of uses may lack it (wrong route records)
 
 
 def opn(p):
@@ -118,7 +123,8 @@ def judge(cands, builds):
     out, cnt = [], collections.Counter()
     for c, (H, h, K, k, S, s) in zip(cands, n):
         v = ("not measured" if H < REP_H or K < REP_K else
-             "replicated" if h >= REP_SHARE * H and k == 0 else "not replicated")
+             "replicated" if H - h <= REP_EXC * H and k == 0 else
+             "associated" if h >= REP_SHARE * H and k == 0 else "not replicated")
         cnt[v] += 1
         out.append({"pip": c["pip"], "bit": list(c["bit"]), "verdict": v, "with the PIP": [h, H],
                     "destination undriven": [k, K], "another source into the destination": [s, S]})
