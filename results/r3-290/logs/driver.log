@@ -1,0 +1,11 @@
+2026-12-29 03:08:31 worktree at c91eaaf, 5056 inputs; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-f1
+2026-12-29 03:10:29 sdecode: 578932 strict switches (578428 LAB pips, 504 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-r3-290/out/strict_switches_goald.json
+2026-12-29 03:10:30 r3-289d start: --near out/list289d.json --keys 14 --controls 4 --builds 20 --workers 8 --pack 5 --seed 109101 --out out/r3289d.json, stop 984s
+2026-12-29 03:13:59 r3-289d rc=0, 69 builds
+2026-12-29 03:13:59 r3-289d seeded: LE_BUFFER_X1_Y28_N0_I11->LOCAL_INTERCONNECT_X1_Y28_N0_I32#seeded: code cell not set | honoured 16 | controls 2 
+2026-12-29 03:14:01 pushed: r3-289d: near-side re-probe, 4 controls / 20 builds, of the 13 r3-289c switches with < 2 controls (rc=0, 69 builds)
+2026-12-29 03:14:31 strict-db done: chipdb 34115f619b51ccc1, tables 392cd1e0bd27f97f, .fp 392cd1e0bd27f97f
+2026-12-29 03:17:07 chipdb: 963 LAB tiles, 32 tile types, 89069 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-290/out/chipdb-10CL
+2026-12-29 03:18:02 examples_check rc=0: examples (goald): PASS
+2026-12-29 03:18:02 small start pid/PGID 2742227: SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_wd_benny20261229.json 600 990000 --jobs 12 --regions 12
+2026-12-29 03:38:02 small rc=0 20 min MemAvailable min 38 GB
