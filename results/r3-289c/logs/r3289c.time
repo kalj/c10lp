@@ -1,0 +1,23 @@
+	Command being timed: "python3 -u mapping/tiersample.py --near /home/kalle/claude-c10lp-workdir/r3-289c-run/list289c.json --keys 51 --controls 4 --builds 10 --workers 8 --pack 5 --seed 109001 --out out/r3289c.json"
+	User time (seconds): 2013.88
+	System time (seconds): 571.22
+	Percent of CPU this job got: 838%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:08.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1322700
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 335
+	Minor (reclaiming a frame) page faults: 75352316
+	Voluntary context switches: 19812763
+	Involuntary context switches: 1599880
+	Swaps: 0
+	File system inputs: 408
+	File system outputs: 3739584
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
