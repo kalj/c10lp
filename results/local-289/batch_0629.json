@@ -1,0 +1,1333 @@
+{
+ "hold": {
+  "LE_BUFFER_X3_Y1_N0_I19->R4_X4_Y1_N0_I14": [
+   "r3-289z",
+   "code lacks a far cell",
+   [
+    [
+     140,
+     75
+    ],
+    [
+     142,
+     75
+    ]
+   ]
+  ],
+  "R4_X2_Y11_N0_I15->R4_X5_Y11_N0_I14": [
+   "r3-289z",
+   "code lacks a far cell",
+   [
+    [
+     70,
+     767
+    ],
+    [
+     73,
+     767
+    ]
+   ]
+  ],
+  "LE_BUFFER_X8_Y2_N0_I17->R4_X5_Y2_N0_I25": [
+   "r3-289z",
+   "code lacks a far cell",
+   [
+    [
+     312,
+     146
+    ],
+    [
+     314,
+     147
+    ]
+   ]
+  ],
+  "LE_BUFFER_X7_Y5_N0_I17->R4_X4_Y5_N0_I26": [
+   "r3-289z",
+   "possible extra cell",
+   [
+    [
+     306,
+     335
+    ],
+    [
+     306,
+     336
+    ],
+    [
+     306,
+     344
+    ]
+   ]
+  ],
+  "R4_X13_Y14_N0_I17->R4_X9_Y14_N0_I20": [
+   "r3-289z",
+   "possible extra cell",
+   [
+    [
+     481,
+     1003
+    ],
+    [
+     481,
+     1004
+    ],
+    [
+     481,
+     1011
+    ],
+    [
+     481,
+     1012
+    ],
+    [
+     488,
+     1011
+    ],
+    [
+     489,
+     1011
+    ]
+   ]
+  ],
+  "R4_X12_Y13_N0_I17->R4_X8_Y13_N0_I20": [
+   "r3-289z",
+   "possible extra cell",
+   [
+    [
+     446,
+     942
+    ]
+   ]
+  ],
+  "LE_BUFFER_X2_Y3_N0_I6->R4_X3_Y3_N0_I1": [
+   "r3-289 zen 06-07",
+   "possible extra cell",
+   [
+    [
+     136,
+     231
+    ]
+   ]
+  ],
+  "LE_BUFFER_X2_Y20_N0_I21->R4_X3_Y20_N0_I8": [
+   "r3-289 zen 06-07",
+   "possible extra cell",
+   [
+    [
+     141,
+     1388
+    ]
+   ]
+  ],
+  "LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I10": [
+   "r3-289 zen 06-07",
+   "code lacks a far cell",
+   [
+    [
+     134,
+     241
+    ],
+    [
+     136,
+     241
+    ]
+   ]
+  ],
+  "R4_X7_Y1_N0_I31->R4_X3_Y1_N0_I30": [
+   "r3-289 zen 06-07",
+   "code lacks a far cell",
+   [
+    [
+     416,
+     51
+    ]
+   ]
+  ],
+  "LE_BUFFER_X2_Y2_N0_I4->R4_X3_Y2_N0_I0": [
+   "r3-289 zen 06-07",
+   "possible extra cell",
+   [
+    [
+     134,
+     164
+    ],
+    [
+     135,
+     165
+    ]
+   ]
+  ],
+  "LE_BUFFER_X2_Y4_N0_I17->R4_X3_Y4_N0_I7": [
+   "r3-289 zen 06-07",
+   "code lacks a far cell",
+   [
+    [
+     134,
+     280
+    ],
+    [
+     136,
+     280
+    ]
+   ]
+  ],
+  "R4_X5_Y1_N0_I17->R4_X2_Y1_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X2_Y22_N0_I15->R4_X5_Y22_N0_I13": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X32_Y28_N0_I0->R4_X36_Y28_N0_I2": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X29_Y21_N0_I0->R4_X38_Y21_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X32_Y20_N0_I0->R4_X36_Y20_N0_I2": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X2_Y23_N0_I15->R4_X5_Y23_N0_I14": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X2_Y14_N0_I3->R4_X5_Y14_N0_I16": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X5_Y14_N0_I3->R4_X9_Y14_N0_I16": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X5_Y3_N0_I17->R4_X1_Y3_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X1_Y1_N0_I17->LOCAL_INTERCONNECT_X1_Y1_N0_I15": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y2_N0_I0->R4_X37_Y2_N0_I1": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X4_Y14_N0_I12->R4_X8_Y14_N0_I14": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y5_N0_I0->R4_X37_Y5_N0_I2": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X29_Y25_N0_I0->R4_X38_Y25_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X2_Y2_N0_I15->R4_X5_Y2_N0_I13": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X29_Y5_N0_I0->R4_X38_Y5_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X13_Y13_N0_I17->R4_X9_Y13_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X1_Y28_N0_I32->C4_X0_Y24_N0_I23": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X40_Y16_N0_I8->C4_X40_Y17_N0_I6": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X12_Y22_N0_I17->R4_X8_Y22_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X8_Y14_N0_I17->R4_X9_Y14_N0_I7": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X12_Y21_N0_I17->R4_X8_Y21_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X1_Y1_N0_I28->LOCAL_INTERCONNECT_X2_Y1_N0_I36": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X5_Y1_N0_I17->R4_X1_Y1_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y28_N0_I16->R4_X37_Y28_N0_I3": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y25_N0_I0->R4_X37_Y25_N0_I2": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X3_Y20_N0_I1->R4_X7_Y20_N0_I2": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X2_Y3_N0_I27->LOCAL_INTERCONNECT_X5_Y3_N0_I24": [
+   "r3-291",
+   "too few honoured builds",
+   []
+  ],
+  "R4_X40_Y2_N0_I8->C4_X40_Y3_N0_I6": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X5_Y23_N0_I17->R4_X1_Y23_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X12_Y14_N0_I17->R4_X8_Y14_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X29_Y13_N0_I0->R4_X38_Y13_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X5_Y2_N0_I17->R4_X1_Y2_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X38_Y1_N0_I0->LOCAL_INTERCONNECT_X38_Y1_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X12_Y22_N0_I17->R4_X9_Y22_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y27_N0_I16->R4_X37_Y27_N0_I16": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X7_Y20_N0_I2->R4_X4_Y20_N0_I19": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y8_N0_I0->R4_X37_Y8_N0_I1": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X29_Y2_N0_I0->C4_X39_Y3_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X34_Y3_N0_I15->R4_X37_Y3_N0_I14": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X39_Y1_N0_I9->LOCAL_INTERCONNECT_X40_Y1_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X29_Y9_N0_I0->R4_X38_Y9_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X40_Y28_N0_I7->C4_X40_Y24_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y3_N0_I16->R4_X37_Y3_N0_I16": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X3_Y20_N0_I15->R4_X7_Y20_N0_I13": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X1_Y3_N0_I17->LOCAL_INTERCONNECT_X1_Y3_N0_I15": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X29_Y17_N0_I0->R4_X38_Y17_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X6_Y14_N0_I25->R4_X2_Y14_N0_I21": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X1_Y2_N0_I17->LOCAL_INTERCONNECT_X1_Y2_N0_I15": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X6_Y28_N0_I25->R4_X2_Y28_N0_I24": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X39_Y2_N0_I9->LOCAL_INTERCONNECT_X40_Y2_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y1_N0_I16->R4_X37_Y1_N0_I1": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X24_Y12_N0_I0->R4_X37_Y12_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X34_Y1_N0_I15->R4_X38_Y1_N0_I13": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X1_Y21_N0_I17->LOCAL_INTERCONNECT_X1_Y21_N0_I15": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X1_Y28_N0_I32->LOCAL_INTERCONNECT_X1_Y28_N0_I29": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X12_Y20_N0_I17->R4_X8_Y20_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X2_Y3_N0_I15->R4_X5_Y3_N0_I14": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X5_Y28_N0_I18->R4_X1_Y28_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X13_Y21_N0_I17->R4_X9_Y21_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X4_Y20_N0_I15->R4_X7_Y20_N0_I13": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X5_Y21_N0_I17->R4_X1_Y21_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X34_Y2_N0_I15->R4_X37_Y2_N0_I13": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X5_Y20_N0_I17->R4_X1_Y20_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X2_Y21_N0_I15->R4_X6_Y21_N0_I13": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X33_Y2_N0_I16->R4_X37_Y2_N0_I4": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X2_Y1_N0_I15->R4_X5_Y1_N0_I15": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X39_Y2_N0_I5->LOCAL_INTERCONNECT_X40_Y2_N0_I32": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R24_X24_Y24_N0_I0->R4_X37_Y24_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X40_Y27_N0_I7->C4_X40_Y23_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X12_Y12_N0_I17->R4_X8_Y12_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X4_Y20_N0_I0->R4_X8_Y20_N0_I2": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X34_Y1_N0_I15->R4_X37_Y1_N0_I15": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X8_Y20_N0_I28->C4_X7_Y21_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y4_N0_I0->C4_X40_Y5_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y4_N0_I6->R4_X37_Y4_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y15_N0_I12->R4_X37_Y15_N0_I23": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y3_N0_I10->R4_X37_Y3_N0_I23": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y28_N0_I17->R4_X37_Y28_N0_I27": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y3_N0_I8->R4_X37_Y3_N0_I18": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X5_Y14_N0_I17->C4_X5_Y10_N0_I18": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y18_N0_I0->C4_X40_Y14_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y8_N0_I8->R4_X37_Y8_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y4_N0_I14->C4_X40_Y5_N0_I5": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X4_Y28_N0_I17->R4_X5_Y28_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y17_N0_I14->R4_X37_Y17_N0_I25": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y21_N0_I0->C4_X40_Y22_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y27_N0_I0->C4_X40_Y23_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y3_N0_I0->C4_X40_Y4_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y9_N0_I0->C4_X40_Y10_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y22_N0_I0->C4_X40_Y18_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y4_N0_I14->R4_X37_Y4_N0_I21": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y16_N0_I0->C4_X40_Y17_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X3_Y14_N0_I10->R4_X4_Y14_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y27_N0_I23->R4_X37_Y27_N0_I28": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y18_N0_I0->C4_X40_Y19_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y1_N0_I0->C4_X40_Y2_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y26_N0_I0->C4_X40_Y22_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y6_N0_I0->C4_X40_Y7_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y11_N0_I0->C4_X40_Y12_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y28_N0_I6->R4_X37_Y28_N0_I19": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y20_N0_I0->C4_X40_Y21_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y26_N0_I0->C4_X40_Y27_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X4_Y20_N0_I6->C4_X4_Y21_N0_I2": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y1_N0_I6->R4_X37_Y1_N0_I21": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X4_Y14_N0_I2->C4_X4_Y10_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y17_N0_I25->R4_X37_Y17_N0_I32": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y7_N0_I0->C4_X40_Y8_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X4_Y20_N0_I8->R4_X1_Y20_N0_I18": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y28_N0_I2->C4_X40_Y24_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y27_N0_I19->R4_X37_Y27_N0_I25": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y25_N0_I0->C4_X40_Y26_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X4_Y14_N0_I2->R4_X5_Y14_N0_I2": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y28_N0_I17->C4_X40_Y24_N0_I18": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y13_N0_I0->C4_X40_Y14_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y10_N0_I0->C4_X40_Y11_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y19_N0_I0->C4_X40_Y15_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y5_N0_I0->C4_X40_Y6_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y23_N0_I0->C4_X40_Y24_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y2_N0_I2->C4_X40_Y3_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y15_N0_I0->C4_X40_Y11_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y10_N0_I0->C4_X40_Y6_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y15_N0_I0->C4_X40_Y16_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y12_N0_I19->R4_X37_Y12_N0_I31": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y5_N0_I17->R4_X37_Y5_N0_I24": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y24_N0_I0->C4_X40_Y25_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y6_N0_I0->C4_X40_Y2_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y23_N0_I0->C4_X40_Y19_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X5_Y14_N0_I2->R4_X6_Y14_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y2_N0_I0->C4_X40_Y3_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y7_N0_I0->C4_X40_Y3_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y11_N0_I0->C4_X40_Y7_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y4_N0_I6->R4_X37_Y4_N0_I19": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y28_N0_I14->R4_X37_Y28_N0_I23": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y17_N0_I17->R4_X37_Y17_N0_I24": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X39_Y28_N0_I19->R4_X36_Y28_N0_I33": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X2_Y28_N0_I7->LOCAL_INTERCONNECT_X2_Y28_N0_I7": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I4->LOCAL_INTERCONNECT_X1_Y28_N0_I32": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I3->LOCAL_INTERCONNECT_X1_Y28_N0_I33": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y3_N0_I18->C4_X0_Y4_N0_I7": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X40_Y28_N0_I5->LOCAL_INTERCONNECT_X40_Y28_N0_I3": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X2_Y14_N0_I17->R4_X3_Y14_N0_I14": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X1_Y28_N0_I6->LOCAL_INTERCONNECT_X2_Y28_N0_I29": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y26_N0_I2->LOCAL_INTERCONNECT_X1_Y28_N0_I31": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y23_N0_I18->C4_X0_Y24_N0_I7": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X40_Y27_N0_I11->LOCAL_INTERCONNECT_X40_Y28_N0_I7": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y22_N0_I16->C4_X0_Y23_N0_I6": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y24_N0_I24->C4_X0_Y25_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y28_N0_I15->C4_X0_Y24_N0_I17": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I5->LOCAL_INTERCONNECT_X1_Y28_N0_I18": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X38_Y28_N0_I25->R4_X39_Y28_N0_I11": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y4_N0_I28->C4_X0_Y5_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y21_N0_I18->LOCAL_INTERCONNECT_X1_Y21_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I6->LOCAL_INTERCONNECT_X1_Y28_N0_I29": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y2_N0_I16->LOCAL_INTERCONNECT_X1_Y2_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C16_X37_Y15_N0_I0->R4_X38_Y25_N0_I1": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y2_N0_I16->C4_X0_Y3_N0_I6": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X1_Y28_N0_I2->LOCAL_INTERCONNECT_X2_Y28_N0_I27": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y14_N0_I9->LOCAL_INTERCONNECT_X1_Y14_N0_I35": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y21_N0_I20->LOCAL_INTERCONNECT_X1_Y22_N0_I25": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y4_N0_I20->LOCAL_INTERCONNECT_X1_Y5_N0_I25": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y4_N0_I20->LOCAL_INTERCONNECT_X1_Y4_N0_I25": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y1_N0_I15->R4_X1_Y1_N0_I7": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y28_N0_I7->C4_X0_Y24_N0_I14": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y4_N0_I24->C4_X0_Y5_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y2_N0_I24->C4_X0_Y3_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y14_N0_I11->C4_X0_Y10_N0_I16": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y1_N0_I18->R4_X1_Y1_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y27_N0_I3->LOCAL_INTERCONNECT_X1_Y27_N0_I33": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y22_N0_I28->C4_X0_Y23_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y3_N0_I16->C4_X0_Y4_N0_I6": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X2_Y4_N0_I28->R4_X2_Y4_N0_I13": [
+   "r3-291",
+   "far side undecided",
+   []
+  ],
+  "C4_X0_Y28_N0_I9->LOCAL_INTERCONNECT_X1_Y28_N0_I36": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y5_N0_I24->C4_X0_Y6_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X2_Y1_N0_I19->R4_X3_Y1_N0_I6": [
+   "r3-291",
+   "far side undecided",
+   []
+  ],
+  "LE_BUFFER_X1_Y23_N0_I24->C4_X0_Y24_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X40_Y27_N0_I7->LOCAL_INTERCONNECT_X40_Y28_N0_I3": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y3_N0_I22->C4_X0_Y4_N0_I8": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y21_N0_I16->R4_X1_Y21_N0_I6": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y20_N0_I28->C4_X0_Y21_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y22_N0_I24->C4_X0_Y23_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X40_Y26_N0_I0->LOCAL_INTERCONNECT_X40_Y28_N0_I0": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y3_N0_I24->C4_X0_Y4_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y28_N0_I9->R4_X1_Y28_N0_I16": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I11->LOCAL_INTERCONNECT_X1_Y28_N0_I35": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y20_N0_I8->C4_X1_Y21_N0_I3": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C16_X36_Y15_N0_I0->C4_X36_Y23_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y21_N0_I18->R4_X1_Y21_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y14_N0_I28->C4_X0_Y10_N0_I21": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C16_X36_Y15_N0_I0->R4_X37_Y25_N0_I5": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y14_N0_I29->C4_X1_Y10_N0_I23": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y4_N0_I18->LOCAL_INTERCONNECT_X1_Y4_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y2_N0_I22->C4_X0_Y3_N0_I8": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y2_N0_I18->LOCAL_INTERCONNECT_X1_Y2_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C16_X37_Y11_N0_I0->C4_X37_Y24_N0_I7": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y22_N0_I22->C4_X0_Y23_N0_I8": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X39_Y28_N0_I21->R4_X36_Y28_N0_I25": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X2_Y4_N0_I15->R4_X2_Y4_N0_I7": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X2_Y20_N0_I28->C4_X1_Y21_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I10->LOCAL_INTERCONNECT_X1_Y28_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y14_N0_I0->C4_X1_Y10_N0_I12": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I2->LOCAL_INTERCONNECT_X1_Y28_N0_I26": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y1_N0_I24->C4_X0_Y2_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X39_Y4_N0_I23->R4_X36_Y4_N0_I28": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y2_N0_I28->C4_X0_Y3_N0_I10": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I7->LOCAL_INTERCONNECT_X1_Y28_N0_I21": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C16_X35_Y18_N0_I0->R4_X36_Y28_N0_I3": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y28_N0_I24->C4_X0_Y24_N0_I21": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y21_N0_I23->LOCAL_INTERCONNECT_X1_Y21_N0_I29": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y22_N0_I18->LOCAL_INTERCONNECT_X1_Y22_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y28_N0_I9->C4_X0_Y24_N0_I15": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y5_N0_I18->LOCAL_INTERCONNECT_X1_Y5_N0_I22": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y1_N0_I22->C4_X0_Y2_N0_I8": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y21_N0_I24->C4_X0_Y22_N0_I9": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C16_X5_Y7_N0_I0->C4_X5_Y23_N0_I11": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X38_Y28_N0_I6->LOCAL_INTERCONNECT_X39_Y28_N0_I29": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y4_N0_I0->LOCAL_INTERCONNECT_X1_Y4_N0_I34": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I8->LOCAL_INTERCONNECT_X1_Y28_N0_I19": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y23_N0_I22->C4_X0_Y24_N0_I8": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X1_Y4_N0_I22->C4_X0_Y5_N0_I8": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y28_N0_I0->LOCAL_INTERCONNECT_X1_Y28_N0_I34": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "C4_X0_Y12_N0_I0->LOCAL_INTERCONNECT_X1_Y12_N0_I34": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X7_Y20_N0_I17->R4_X3_Y20_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X8_Y27_N0_I17->R4_X4_Y27_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X9_Y28_N0_I31->R4_X5_Y28_N0_I32": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X8_Y1_N0_I17->R4_X4_Y1_N0_I20": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "R4_X8_Y14_N0_I30->R4_X4_Y14_N0_I32": [
+   "r3-291",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X2_Y14_N0_I10->R4_X3_Y14_N0_I8": [
+   "r3-291 zen",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X2_Y14_N0_I17->R4_X3_Y14_N0_I9": [
+   "r3-291 zen",
+   "far side not measured",
+   []
+  ],
+  "LE_BUFFER_X40_Y20_N0_I12->LOCAL_INTERCONNECT_X40_Y20_N0_I5": [
+   "r3-289c/d",
+   "confirmed with 1 control(s)",
+   []
+  ]
+ },
+ "release": {
+  "LE_BUFFER_X10_Y18_N0_I28->LOCAL_INTERCONNECT_X10_Y18_N0_I37": "near-side re-probe at its own position: confirmed, honoured 9, 4 controls (r3-289c/d)",
+  "LE_BUFFER_X2_Y12_N0_I12->LOCAL_INTERCONNECT_X2_Y12_N0_I5": "near-side re-probe at its own position: confirmed, honoured 8, 4 controls (r3-289c/d)",
+  "LE_BUFFER_X1_Y28_N0_I19->LOCAL_INTERCONNECT_X1_Y28_N0_I10": "near-side re-probe at its own position: confirmed, honoured 10, 3 controls (r3-289c/d)",
+  "LE_BUFFER_X1_Y28_N0_I11->LOCAL_INTERCONNECT_X1_Y28_N0_I32": "near-side re-probe at its own position: confirmed, honoured 20, 2 controls (r3-289c/d)",
+  "LE_BUFFER_X2_Y28_N0_I12->LOCAL_INTERCONNECT_X2_Y28_N0_I5": "near-side re-probe at its own position: confirmed, honoured 8, 3 controls (r3-289c/d)"
+ }
+}
