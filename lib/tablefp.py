@@ -101,6 +101,11 @@ def fingerprint(env=None) -> str:
     for f in names:
         p = os.path.join(OUT, f)
         h.update(f.encode() + (open(p, "rb").read() if os.path.exists(p) else b"-"))
+    # the code that turns the tables into the strict table (benny, r3-296: the same tables and settings gave a
+    # 488,935 and a 578,629 database at two commits, since certify.py decides what the holds and the rim rule refuse)
+    if goald(env):
+        for f in ("flow/certify.py", "lib/rim.py"):
+            h.update(f.encode() + open(os.path.join(HERE, f), "rb").read())
     r = subprocess.run(["git", "ls-files", "--", "data/*.json"], cwd=HERE, capture_output=True, text=True)
     for f in sorted(r.stdout.split()):
         h.update(f.encode() + open(os.path.join(HERE, f), "rb").read())
