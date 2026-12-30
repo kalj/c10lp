@@ -1,0 +1,985 @@
+{
+ "C4_X10_Y25_N0_I13->LOCAL_INTERCONNECT_X11_Y25_N0_I30": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 23,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X10_Y25_N0_I17->LOCAL_INTERCONNECT_X11_Y25_N0_I33": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X10_Y25_N0_I17->R4_X7_Y26_N0_I23": {
+  "tier": "measured (pooled corner)",
+  "verdict": "routed",
+  "routed in builds": 3,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X10_Y25_N0_I20->LOCAL_INTERCONNECT_X11_Y26_N0_I36": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 5,
+  "records (dirs)": []
+ },
+ "C4_X10_Y25_N0_I20->R4_X7_Y25_N0_I32": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X10_Y25_N0_I20->R4_X7_Y26_N0_I28": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X10_Y25_N0_I21->LOCAL_INTERCONNECT_X11_Y26_N0_I36": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 2,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X10_Y25_N0_I21->R4_X7_Y26_N0_I33": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X11_Y25_N0_I18->LOCAL_INTERCONNECT_X12_Y25_N0_I23": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 3,
+  "records (dirs)": []
+ },
+ "C4_X11_Y25_N0_I18->R4_X8_Y26_N0_I24": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X11_Y25_N0_I23->C4_X11_Y22_N0_I23": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X13_Y25_N0_I15->C4_X13_Y21_N0_I15": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X13_Y25_N0_I23->LOCAL_INTERCONNECT_X14_Y25_N0_I29": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X14_Y25_N0_I13->LOCAL_INTERCONNECT_X15_Y25_N0_I30": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 4,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X14_Y25_N0_I16->LOCAL_INTERCONNECT_X14_Y26_N0_I5": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X14_Y25_N0_I17->LOCAL_INTERCONNECT_X15_Y25_N0_I33": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X15_Y25_N0_I12->LOCAL_INTERCONNECT_X15_Y25_N0_I0": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X16_Y25_N0_I12->R4_X13_Y26_N0_I17": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X16_Y25_N0_I20->R4_X13_Y25_N0_I30": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X16_Y25_N0_I22->R4_X17_Y26_N0_I15": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X16_Y26_N0_I20->R4_X13_Y26_N0_I29": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X20_Y25_N0_I12->R4_X17_Y26_N0_I17": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X20_Y25_N0_I13->LOCAL_INTERCONNECT_X20_Y25_N0_I1": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X20_Y25_N0_I13->LOCAL_INTERCONNECT_X21_Y26_N0_I17": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X20_Y25_N0_I19->R4_X17_Y26_N0_I33": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X20_Y25_N0_I22->R4_X21_Y26_N0_I15": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X21_Y25_N0_I12->LOCAL_INTERCONNECT_X22_Y26_N0_I16": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 1,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X21_Y25_N0_I17->LOCAL_INTERCONNECT_X21_Y25_N0_I7": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 2,
+  "records (dirs)": []
+ },
+ "C4_X21_Y25_N0_I23->R4_X18_Y26_N0_I31": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X21_Y26_N0_I13->R4_X22_Y26_N0_I3": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I13->R4_X23_Y25_N0_I3": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I15->LOCAL_INTERCONNECT_X22_Y25_N0_I4": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I17->LOCAL_INTERCONNECT_X22_Y25_N0_I7": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I17->LOCAL_INTERCONNECT_X22_Y26_N0_I7": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I17->LOCAL_INTERCONNECT_X23_Y25_N0_I33": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I17->R4_X19_Y26_N0_I23": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I20->LOCAL_INTERCONNECT_X23_Y25_N0_I25": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 2,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I20->LOCAL_INTERCONNECT_X23_Y26_N0_I36": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I20->R4_X19_Y26_N0_I28": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X22_Y25_N0_I22->R4_X19_Y26_N0_I32": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X23_Y25_N0_I13->LOCAL_INTERCONNECT_X24_Y26_N0_I17": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X23_Y25_N0_I20->LOCAL_INTERCONNECT_X23_Y25_N0_I11": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X24_Y25_N0_I20->R4_X21_Y26_N0_I26": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X25_Y25_N0_I19->C4_X25_Y21_N0_I19": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 3,
+  "records (dirs)": []
+ },
+ "C4_X26_Y25_N0_I13->LOCAL_INTERCONNECT_X26_Y26_N0_I1": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 1,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 4,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X26_Y25_N0_I13->R4_X27_Y25_N0_I3": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X26_Y25_N0_I14->LOCAL_INTERCONNECT_X26_Y26_N0_I3": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 3,
+  "records (dirs)": []
+ },
+ "C4_X26_Y25_N0_I23->LOCAL_INTERCONNECT_X27_Y25_N0_I29": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X27_Y25_N0_I13->LOCAL_INTERCONNECT_X27_Y25_N0_I1": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 2,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X27_Y25_N0_I14->LOCAL_INTERCONNECT_X27_Y25_N0_I3": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X27_Y25_N0_I18->R4_X24_Y26_N0_I24": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X27_Y25_N0_I23->C4_X27_Y22_N0_I23": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X28_Y25_N0_I12->R4_X25_Y26_N0_I17": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X28_Y25_N0_I13->LOCAL_INTERCONNECT_X28_Y25_N0_I1": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 2,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X28_Y25_N0_I13->LOCAL_INTERCONNECT_X29_Y25_N0_I17": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X28_Y25_N0_I19->R4_X25_Y26_N0_I33": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X28_Y25_N0_I20->LOCAL_INTERCONNECT_X28_Y25_N0_I11": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X28_Y25_N0_I20->R4_X25_Y26_N0_I26": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 2,
+  "records (dirs)": []
+ },
+ "C4_X28_Y25_N0_I22->LOCAL_INTERCONNECT_X28_Y26_N0_I13": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 4,
+  "records (dirs)": []
+ },
+ "C4_X28_Y25_N0_I22->R4_X29_Y26_N0_I15": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X28_Y25_N0_I23->LOCAL_INTERCONNECT_X28_Y25_N0_I14": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X29_Y25_N0_I13->C4_X29_Y21_N0_I13": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 1,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 4,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X29_Y25_N0_I15->C4_X29_Y21_N0_I15": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 5,
+  "records (dirs)": []
+ },
+ "C4_X29_Y25_N0_I19->C4_X29_Y21_N0_I19": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X30_Y25_N0_I13->R4_X31_Y25_N0_I3": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X30_Y25_N0_I16->LOCAL_INTERCONNECT_X31_Y25_N0_I20": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 2,
+  "records (dirs)": []
+ },
+ "C4_X30_Y25_N0_I17->LOCAL_INTERCONNECT_X31_Y25_N0_I33": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X30_Y25_N0_I17->R4_X27_Y26_N0_I23": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X30_Y25_N0_I20->R4_X27_Y26_N0_I28": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X30_Y3_N0_I13->R24_X31_Y5_N0_I0": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 4,
+  "of them in the corpus": false,
+  "forced, honoured": 3,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_long4b"
+  ]
+ },
+ "C4_X30_Y6_N0_I15->R24_X31_Y6_N0_I0": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 5,
+  "of them in the corpus": false,
+  "forced, honoured": 4,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_long4b"
+  ]
+ },
+ "C4_X30_Y7_N0_I13->R24_X31_Y9_N0_I0": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 2,
+  "of them in the corpus": false,
+  "forced, honoured": 2,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_long4b"
+  ]
+ },
+ "C4_X31_Y25_N0_I13->LOCAL_INTERCONNECT_X32_Y25_N0_I17": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X31_Y25_N0_I15->LOCAL_INTERCONNECT_X31_Y25_N0_I4": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 2,
+  "records (dirs)": []
+ },
+ "C4_X31_Y25_N0_I21->LOCAL_INTERCONNECT_X32_Y25_N0_I36": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 3,
+  "records (dirs)": []
+ },
+ "C4_X32_Y25_N0_I12->LOCAL_INTERCONNECT_X32_Y25_N0_I0": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X32_Y25_N0_I12->R4_X29_Y26_N0_I17": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X32_Y25_N0_I18->LOCAL_INTERCONNECT_X32_Y25_N0_I9": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X32_Y25_N0_I20->R4_X29_Y25_N0_I30": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X32_Y25_N0_I22->R4_X33_Y26_N0_I15": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X32_Y26_N0_I20->R4_X29_Y26_N0_I29": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X33_Y25_N0_I16->C4_X33_Y21_N0_I16": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 3,
+  "records (dirs)": []
+ },
+ "C4_X34_Y25_N0_I13->C4_X34_Y21_N0_I13": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 5,
+  "records (dirs)": []
+ },
+ "C4_X35_Y25_N0_I20->C4_X35_Y21_N0_I20": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 3,
+  "records (dirs)": []
+ },
+ "C4_X35_Y25_N0_I20->LOCAL_INTERCONNECT_X35_Y26_N0_I11": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X36_Y25_N0_I12->R4_X33_Y26_N0_I17": {
+  "tier": "measured (pooled corner)",
+  "verdict": "routed",
+  "routed in builds": 1,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X36_Y25_N0_I19->R4_X33_Y26_N0_I33": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X5_Y25_N0_I20->LOCAL_INTERCONNECT_X6_Y25_N0_I36": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X5_Y25_N0_I22->LOCAL_INTERCONNECT_X6_Y25_N0_I28": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X5_Y26_N0_I13->R4_X6_Y26_N0_I3": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X6_Y25_N0_I13->R4_X7_Y25_N0_I3": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X6_Y25_N0_I16->LOCAL_INTERCONNECT_X6_Y25_N0_I5": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X6_Y25_N0_I17->LOCAL_INTERCONNECT_X7_Y25_N0_I33": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 3,
+  "of them in the corpus": true,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_corpus"
+  ]
+ },
+ "C4_X6_Y25_N0_I20->LOCAL_INTERCONNECT_X7_Y26_N0_I36": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 6,
+  "records (dirs)": []
+ },
+ "C4_X7_Y25_N0_I12->LOCAL_INTERCONNECT_X7_Y25_N0_I0": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X7_Y25_N0_I12->LOCAL_INTERCONNECT_X8_Y25_N0_I30": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "forced, never honoured",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 1,
+  "records (dirs)": []
+ },
+ "C4_X8_Y25_N0_I12->LOCAL_INTERCONNECT_X9_Y26_N0_I16": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X8_Y25_N0_I22->R4_X9_Y26_N0_I15": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X9_Y25_N0_I20->R4_X6_Y25_N0_I29": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "C4_X9_Y26_N0_I13->R4_X10_Y26_N0_I3": {
+  "tier": "measured (pooled corner)",
+  "verdict": "neither",
+  "routed in builds": 0,
+  "of them in the corpus": false,
+  "forced, honoured": 0,
+  "forced, not honoured": 0,
+  "records (dirs)": []
+ },
+ "LE_BUFFER_X29_Y9_N0_I30->C4_X28_Y5_N0_I23": {
+  "tier": "measured here (driver)",
+  "verdict": "routed",
+  "routed in builds": 147,
+  "of them in the corpus": false,
+  "forced, honoured": 147,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp-bl2/out/bl3_builds"
+  ]
+ },
+ "LE_BUFFER_X30_Y19_N0_I31->LOCAL_INTERCONNECT_X31_Y19_N0_I29": {
+  "tier": "measured here",
+  "verdict": "routed",
+  "routed in builds": 300,
+  "of them in the corpus": false,
+  "forced, honoured": 300,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp-bl2/out/bl3_builds"
+  ]
+ },
+ "LE_BUFFER_X37_Y7_N0_I26->LOCAL_INTERCONNECT_X36_Y7_N0_I12": {
+  "tier": "measured here",
+  "verdict": "routed",
+  "routed in builds": 291,
+  "of them in the corpus": false,
+  "forced, honoured": 291,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp-bl2/out/bl3_builds"
+  ]
+ },
+ "LE_BUFFER_X7_Y7_N0_I30->C4_X6_Y8_N0_I11": {
+  "tier": "measured here (driver)",
+  "verdict": "routed",
+  "routed in builds": 160,
+  "of them in the corpus": false,
+  "forced, honoured": 160,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp-bl2/out/bl3_builds"
+  ]
+ },
+ "R4_X27_Y18_N0_I1->R24_X31_Y18_N0_I0": {
+  "tier": "solved for its class (corpus, equal to the model)",
+  "verdict": "routed",
+  "routed in builds": 17,
+  "of them in the corpus": false,
+  "forced, honoured": 6,
+  "forced, not honoured": 0,
+  "records (dirs)": [
+   "c10lp/out/fuzz_long"
+  ]
+ }
+}

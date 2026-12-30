@@ -1,0 +1,2676 @@
+{
+"C4_X0_Y24_N0_I5->LOCAL_INTERCONNECT_X1_Y25_N0_I30": {
+"max k/K": 0.0,
+"uses": 1415,
+"bits k/K": [
+[
+0,
+157621
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X11_Y21_N0_I9->R4_X7_Y21_N0_I20": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+160480
+],
+[
+0,
+160480
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X1_Y11_N0_I17->C4_X1_Y7_N0_I18": {
+"max k/K": 0.0,
+"uses": 294,
+"bits k/K": [
+[
+0,
+159388
+],
+[
+0,
+159388
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X1_Y7_N0_I17->C4_X1_Y3_N0_I18": {
+"max k/K": 0.0,
+"uses": 152,
+"bits k/K": [
+[
+0,
+159980
+],
+[
+0,
+159980
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X40_Y16_N0_I28->R4_X36_Y16_N0_I30": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161400
+],
+[
+0,
+161400
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X40_Y17_N0_I28->R4_X36_Y17_N0_I32": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161716
+],
+[
+0,
+161716
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X40_Y8_N0_I28->R4_X36_Y8_N0_I30": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161243
+],
+[
+0,
+161243
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X40_Y9_N0_I28->R4_X36_Y9_N0_I32": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161683
+],
+[
+0,
+161683
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X5_Y11_N0_I24->R4_X1_Y11_N0_I28": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161255
+],
+[
+0,
+161255
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X5_Y11_N0_I9->R4_X1_Y11_N0_I20": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+146482
+],
+[
+0,
+146482
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X5_Y12_N0_I24->R4_X1_Y12_N0_I33": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161308
+],
+[
+0,
+161308
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X5_Y5_N0_I5->R4_X1_Y5_N0_I21": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161294
+],
+[
+0,
+161294
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X5_Y7_N0_I24->R4_X1_Y7_N0_I28": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161665
+],
+[
+0,
+161665
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X5_Y7_N0_I9->R4_X1_Y7_N0_I20": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160651
+],
+[
+0,
+160651
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X6_Y25_N0_I1->R4_X2_Y25_N0_I20": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161508
+],
+[
+0,
+161508
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X6_Y25_N0_I24->R4_X2_Y25_N0_I30": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161280
+],
+[
+0,
+161280
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X6_Y3_N0_I1->R4_X2_Y3_N0_I20": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161792
+],
+[
+0,
+161792
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X6_Y5_N0_I1->R4_X2_Y5_N0_I20": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161733
+],
+[
+0,
+161733
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X6_Y5_N0_I24->R4_X2_Y5_N0_I30": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161668
+],
+[
+0,
+161668
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X6_Y9_N0_I24->R4_X2_Y9_N0_I30": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161471
+],
+[
+0,
+161471
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X7_Y13_N0_I28->R4_X3_Y13_N0_I30": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161523
+],
+[
+0,
+161523
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X8_Y1_N0_I1->R4_X4_Y1_N0_I20": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160298
+],
+[
+0,
+160298
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X8_Y1_N0_I18->R4_X4_Y1_N0_I27": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160244
+],
+[
+0,
+160244
+]
+],
+"baseline bits": 0
+},
+"LE_BUFFER_X8_Y28_N0_I24->R4_X4_Y28_N0_I28": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+159961
+],
+[
+0,
+159961
+]
+],
+"baseline bits": 0
+},
+"R24_X17_Y2_N0_I0->C4_X38_Y3_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161239
+],
+[
+0,
+161239
+]
+],
+"baseline bits": 0
+},
+"R24_X17_Y6_N0_I0->C4_X37_Y7_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161722
+],
+[
+0,
+161722
+]
+],
+"baseline bits": 0
+},
+"R24_X2_Y23_N0_I0->C4_X20_Y24_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161053
+],
+[
+0,
+161053
+]
+],
+"baseline bits": 0
+},
+"R4_X1_Y11_N0_I11->R4_X5_Y11_N0_I9": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+160043
+],
+[
+0,
+160043
+]
+],
+"baseline bits": 0
+},
+"R4_X1_Y27_N0_I11->R4_X5_Y27_N0_I9": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+157243
+],
+[
+0,
+157243
+]
+],
+"baseline bits": 0
+},
+"R4_X1_Y3_N0_I11->R4_X5_Y3_N0_I9": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+158444
+],
+[
+0,
+158444
+]
+],
+"baseline bits": 0
+},
+"R4_X1_Y4_N0_I19->C16_X4_Y5_N0_I0": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+156548
+],
+[
+0,
+156548
+]
+],
+"baseline bits": 0
+},
+"R4_X1_Y7_N0_I11->R4_X5_Y7_N0_I9": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160344
+],
+[
+0,
+160344
+]
+],
+"baseline bits": 0
+},
+"R4_X20_Y1_N0_I9->R4_X23_Y1_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+159181
+],
+[
+0,
+159181
+]
+],
+"baseline bits": 0
+},
+"R4_X22_Y28_N0_I7->LOCAL_INTERCONNECT_X23_Y28_N0_I33": {
+"max k/K": 0.0,
+"uses": 499,
+"bits k/K": [
+[
+0,
+155312
+],
+[
+0,
+155312
+]
+],
+"baseline bits": 0
+},
+"R4_X26_Y1_N0_I23->LOCAL_INTERCONNECT_X27_Y1_N0_I20": {
+"max k/K": 0.0,
+"uses": 1054,
+"bits k/K": [
+[
+0,
+156022
+],
+[
+0,
+156022
+]
+],
+"baseline bits": 0
+},
+"R4_X2_Y10_N0_I30->C4_X1_Y11_N0_I10": {
+"max k/K": 0.0,
+"uses": 90,
+"bits k/K": [
+[
+0,
+160560
+],
+[
+0,
+160560
+]
+],
+"baseline bits": 0
+},
+"R4_X2_Y22_N0_I30->C4_X1_Y23_N0_I10": {
+"max k/K": 0.0,
+"uses": 68,
+"bits k/K": [
+[
+0,
+161185
+],
+[
+0,
+161185
+]
+],
+"baseline bits": 0
+},
+"R4_X2_Y3_N0_I9->R4_X5_Y3_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161610
+],
+[
+0,
+161610
+]
+],
+"baseline bits": 0
+},
+"R4_X2_Y6_N0_I10->R4_X5_Y6_N0_I8": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161349
+]
+],
+"baseline bits": 0
+},
+"R4_X2_Y6_N0_I30->C4_X1_Y7_N0_I10": {
+"max k/K": 0.0,
+"uses": 46,
+"bits k/K": [
+[
+0,
+160804
+],
+[
+0,
+160804
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y10_N0_I6->R4_X37_Y10_N0_I5": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161613
+],
+[
+0,
+161613
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y11_N0_I9->R4_X37_Y11_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161464
+],
+[
+0,
+161464
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y12_N0_I10->R4_X37_Y12_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161565
+],
+[
+0,
+161565
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y12_N0_I4->R4_X37_Y12_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161716
+],
+[
+0,
+161716
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y14_N0_I14->R4_X37_Y14_N0_I15": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161748
+],
+[
+0,
+161748
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y15_N0_I12->R4_X37_Y15_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161597
+],
+[
+0,
+161597
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y15_N0_I14->R4_X37_Y15_N0_I11": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161530
+],
+[
+0,
+161530
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y16_N0_I0->R4_X37_Y16_N0_I1": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161517
+],
+[
+0,
+161517
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y16_N0_I3->R4_X37_Y16_N0_I5": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161685
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y16_N0_I4->R4_X37_Y16_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161617
+],
+[
+0,
+161617
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y18_N0_I5->R4_X37_Y18_N0_I9": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161308
+],
+[
+0,
+161308
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y20_N0_I11->R4_X37_Y20_N0_I10": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161616
+],
+[
+0,
+161616
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y20_N0_I4->R4_X37_Y20_N0_I16": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161700
+],
+[
+0,
+161700
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y21_N0_I15->R4_X37_Y21_N0_I15": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161809
+],
+[
+0,
+161809
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y22_N0_I6->R4_X37_Y22_N0_I5": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161317
+],
+[
+0,
+161317
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y23_N0_I14->R4_X37_Y23_N0_I11": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161649
+],
+[
+0,
+161649
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y23_N0_I16->R4_X37_Y23_N0_I16": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161623
+],
+[
+0,
+161623
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y24_N0_I4->R4_X37_Y24_N0_I16": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161743
+],
+[
+0,
+161743
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y26_N0_I6->R4_X37_Y26_N0_I5": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161603
+],
+[
+0,
+161603
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y26_N0_I7->R4_X37_Y26_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161679
+],
+[
+0,
+161679
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y3_N0_I10->R4_X37_Y3_N0_I12": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160999
+],
+[
+0,
+160999
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y4_N0_I10->R4_X37_Y4_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161719
+],
+[
+0,
+161719
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y4_N0_I4->R4_X37_Y4_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161063
+],
+[
+0,
+161063
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y5_N0_I11->R4_X37_Y5_N0_I9": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161690
+],
+[
+0,
+161690
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y7_N0_I10->R4_X37_Y7_N0_I12": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161368
+],
+[
+0,
+161368
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y8_N0_I10->R4_X37_Y8_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161685
+],
+[
+0,
+161685
+]
+],
+"baseline bits": 0
+},
+"R4_X33_Y8_N0_I4->R4_X37_Y8_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160662
+],
+[
+0,
+160662
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y10_N0_I11->R4_X38_Y10_N0_I9": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+160507
+],
+[
+0,
+160507
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y10_N0_I3->R4_X37_Y10_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161788
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y11_N0_I7->R4_X38_Y11_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+159642
+],
+[
+0,
+159642
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y13_N0_I5->R4_X38_Y13_N0_I9": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161010
+],
+[
+0,
+161010
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y13_N0_I7->R4_X38_Y13_N0_I6": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161665
+],
+[
+0,
+161665
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y14_N0_I11->R4_X38_Y14_N0_I9": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161131
+],
+[
+0,
+161131
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y14_N0_I5->R4_X38_Y14_N0_I1": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161254
+],
+[
+0,
+161254
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y15_N0_I3->R4_X38_Y15_N0_I5": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161440
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y17_N0_I0->R4_X38_Y17_N0_I1": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160745
+],
+[
+0,
+160745
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y17_N0_I10->R4_X37_Y17_N0_I12": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161452
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y17_N0_I12->R4_X38_Y17_N0_I11": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161696
+],
+[
+0,
+161696
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y17_N0_I3->R4_X37_Y17_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161733
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y17_N0_I5->R4_X38_Y17_N0_I9": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161018
+],
+[
+0,
+161018
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y17_N0_I7->R4_X38_Y17_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161329
+],
+[
+0,
+161329
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y18_N0_I1->R4_X38_Y18_N0_I0": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161783
+],
+[
+0,
+161783
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y18_N0_I12->R4_X38_Y18_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161724
+],
+[
+0,
+161724
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y19_N0_I10->R4_X38_Y19_N0_I7": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161582
+],
+[
+0,
+161582
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y19_N0_I3->R4_X38_Y19_N0_I5": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161718
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y19_N0_I7->R4_X38_Y19_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161719
+],
+[
+0,
+161719
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y22_N0_I3->R4_X37_Y22_N0_I16": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161811
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y24_N0_I10->R4_X37_Y24_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161626
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y25_N0_I5->R4_X38_Y25_N0_I9": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161533
+],
+[
+0,
+161533
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y26_N0_I1->R4_X38_Y26_N0_I0": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161851
+],
+[
+0,
+161851
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y26_N0_I10->R4_X37_Y26_N0_I8": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161530
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y26_N0_I3->R4_X37_Y26_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161823
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y26_N0_I9->R4_X37_Y26_N0_I10": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161535
+],
+[
+0,
+161535
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y27_N0_I9->R4_X37_Y27_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+160181
+],
+[
+0,
+160181
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y3_N0_I10->R4_X38_Y3_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161712
+],
+[
+0,
+161712
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y3_N0_I4->R4_X38_Y3_N0_I16": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161766
+],
+[
+0,
+161766
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y3_N0_I5->R4_X38_Y3_N0_I8": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161523
+],
+[
+0,
+161523
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y4_N0_I11->R4_X38_Y4_N0_I9": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161755
+],
+[
+0,
+161755
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y5_N0_I3->R4_X37_Y5_N0_I16": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161732
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y5_N0_I5->R4_X38_Y5_N0_I9": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161392
+],
+[
+0,
+161392
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y5_N0_I7->R4_X38_Y5_N0_I6": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161517
+],
+[
+0,
+161517
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y6_N0_I10->R4_X37_Y6_N0_I8": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161668
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y6_N0_I11->R4_X38_Y6_N0_I9": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161654
+],
+[
+0,
+161654
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y6_N0_I5->R4_X38_Y6_N0_I1": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161181
+],
+[
+0,
+161181
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y6_N0_I9->R4_X38_Y6_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+160883
+],
+[
+0,
+160883
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y7_N0_I10->R4_X38_Y7_N0_I7": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161721
+],
+[
+0,
+161721
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y7_N0_I5->R4_X38_Y7_N0_I8": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161392
+],
+[
+0,
+161392
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y7_N0_I7->R4_X38_Y7_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161494
+],
+[
+0,
+161494
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y9_N0_I5->R4_X38_Y9_N0_I9": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161501
+],
+[
+0,
+161501
+]
+],
+"baseline bits": 0
+},
+"R4_X34_Y9_N0_I7->R4_X38_Y9_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161551
+],
+[
+0,
+161551
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y10_N0_I11->R4_X39_Y10_N0_I10": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161406
+],
+[
+0,
+161406
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y10_N0_I7->R4_X39_Y10_N0_I6": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161569
+],
+[
+0,
+161569
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y11_N0_I10->R4_X38_Y11_N0_I7": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161700
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y11_N0_I14->R4_X38_Y11_N0_I15": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161729
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y12_N0_I14->R4_X39_Y12_N0_I15": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161589
+],
+[
+0,
+161589
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y12_N0_I15->R4_X39_Y12_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161864
+],
+[
+0,
+161864
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y13_N0_I9->R4_X39_Y13_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161360
+],
+[
+0,
+161360
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y14_N0_I7->R4_X39_Y14_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161790
+],
+[
+0,
+161790
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y15_N0_I10->R4_X39_Y15_N0_I12": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161741
+],
+[
+0,
+161741
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y17_N0_I14->R4_X38_Y17_N0_I15": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161154
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y17_N0_I4->R4_X39_Y17_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161703
+],
+[
+0,
+161703
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y17_N0_I9->R4_X39_Y17_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160830
+],
+[
+0,
+160830
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y18_N0_I16->R4_X39_Y18_N0_I3": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161582
+],
+[
+0,
+161582
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y18_N0_I3->R4_X38_Y18_N0_I4": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161664
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y18_N0_I7->R4_X39_Y18_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161783
+],
+[
+0,
+161783
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y21_N0_I12->R4_X39_Y21_N0_I13": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161798
+],
+[
+0,
+161798
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y21_N0_I14->R4_X38_Y21_N0_I15": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161707
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y21_N0_I16->R4_X39_Y21_N0_I16": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161516
+],
+[
+0,
+161516
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y21_N0_I9->R4_X39_Y21_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161573
+],
+[
+0,
+161573
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y22_N0_I10->R4_X38_Y22_N0_I12": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161748
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y22_N0_I10->R4_X39_Y22_N0_I7": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161788
+],
+[
+0,
+161788
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y22_N0_I3->R4_X39_Y22_N0_I5": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161782
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y25_N0_I7->R4_X39_Y25_N0_I8": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161695
+],
+[
+0,
+161695
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y25_N0_I9->R4_X38_Y25_N0_I10": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160907
+],
+[
+0,
+160907
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y25_N0_I9->R4_X39_Y25_N0_I6": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161196
+],
+[
+0,
+161196
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y28_N0_I14->R4_X39_Y28_N0_I15": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161557
+],
+[
+0,
+161557
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y28_N0_I15->R4_X39_Y28_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161869
+],
+[
+0,
+161869
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y2_N0_I10->R4_X38_Y2_N0_I12": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161265
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y3_N0_I10->R4_X38_Y3_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161712
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y7_N0_I10->R4_X38_Y7_N0_I7": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161721
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y8_N0_I14->R4_X39_Y8_N0_I15": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161356
+],
+[
+0,
+161356
+]
+],
+"baseline bits": 0
+},
+"R4_X35_Y9_N0_I9->R4_X39_Y9_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161613
+],
+[
+0,
+161613
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y10_N0_I12->R4_X40_Y10_N0_I14": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161802
+],
+[
+0,
+161802
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y11_N0_I3->R4_X39_Y11_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161242
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y11_N0_I6->R4_X40_Y11_N0_I5": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161778
+],
+[
+0,
+161778
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y12_N0_I12->R4_X40_Y12_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161456
+],
+[
+0,
+161456
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y13_N0_I4->R4_X40_Y13_N0_I16": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161767
+],
+[
+0,
+161767
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y16_N0_I14->R4_X39_Y16_N0_I15": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161791
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y17_N0_I4->R4_X40_Y17_N0_I16": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161764
+],
+[
+0,
+161764
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y17_N0_I9->R4_X39_Y17_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+160830
+],
+[
+0,
+160830
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y18_N0_I10->R4_X40_Y18_N0_I12": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161830
+],
+[
+0,
+161830
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y18_N0_I7->R4_X40_Y18_N0_I7": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160798
+],
+[
+0,
+160798
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y1_N0_I4->R4_X40_Y1_N0_I16": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+160500
+],
+[
+0,
+160500
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y21_N0_I4->R4_X40_Y21_N0_I16": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161742
+],
+[
+0,
+161742
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y21_N0_I9->R4_X39_Y21_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161573
+],
+[
+0,
+161573
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y24_N0_I12->R4_X40_Y24_N0_I13": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161841
+],
+[
+0,
+161841
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y24_N0_I16->R4_X40_Y24_N0_I16": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161762
+],
+[
+0,
+161762
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y25_N0_I0->R4_X40_Y25_N0_I1": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161749
+],
+[
+0,
+161749
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y25_N0_I9->R4_X39_Y25_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161196
+],
+[
+0,
+161196
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y28_N0_I16->R4_X40_Y28_N0_I16": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161506
+],
+[
+0,
+161506
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y5_N0_I9->R4_X39_Y5_N0_I6": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161525
+],
+[
+0,
+161525
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y6_N0_I10->R4_X39_Y6_N0_I7": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161694
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y6_N0_I7->R4_X40_Y6_N0_I7": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+160908
+],
+[
+0,
+160908
+]
+],
+"baseline bits": 0
+},
+"R4_X36_Y7_N0_I14->R4_X39_Y7_N0_I13": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161703
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y10_N0_I14->R4_X40_Y10_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161749
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y11_N0_I30->R4_X34_Y11_N0_I30": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161436
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y12_N0_I12->R4_X40_Y12_N0_I13": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161456
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y14_N0_I14->R4_X40_Y14_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161754
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y15_N0_I30->R4_X34_Y15_N0_I30": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161304
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y17_N0_I15->R4_X40_Y17_N0_I12": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161816
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y18_N0_I10->R4_X40_Y18_N0_I12": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161830
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y18_N0_I14->R4_X40_Y18_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161714
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y21_N0_I15->R4_X40_Y21_N0_I12": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161846
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y22_N0_I14->R4_X40_Y22_N0_I13": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161696
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y26_N0_I10->R4_X40_Y26_N0_I12": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161599
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y26_N0_I14->R4_X40_Y26_N0_I13": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161802
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y26_N0_I32->R4_X33_Y26_N0_I28": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161215
+],
+[
+0,
+161215
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y2_N0_I3->R4_X40_Y2_N0_I16": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+160968
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y6_N0_I3->R4_X40_Y6_N0_I16": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+160551
+]
+],
+"baseline bits": 0
+},
+"R4_X37_Y8_N0_I12->R4_X40_Y8_N0_I13": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161648
+]
+],
+"baseline bits": 0
+},
+"R4_X4_Y12_N0_I19->R4_X1_Y12_N0_I19": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+159869
+]
+],
+"baseline bits": 0
+},
+"R4_X5_Y4_N0_I18->R4_X1_Y4_N0_I17": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161820
+],
+[
+0,
+161820
+]
+],
+"baseline bits": 0
+},
+"R4_X5_Y4_N0_I19->R4_X1_Y4_N0_I19": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160733
+],
+[
+0,
+160733
+]
+],
+"baseline bits": 0
+},
+"R4_X5_Y5_N0_I26->R4_X1_Y5_N0_I28": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+160755
+],
+[
+0,
+160755
+]
+],
+"baseline bits": 0
+},
+"R4_X6_Y28_N0_I7->LOCAL_INTERCONNECT_X7_Y28_N0_I33": {
+"max k/K": 0.0,
+"uses": 90,
+"bits k/K": [
+[
+0,
+153497
+],
+[
+0,
+153497
+]
+],
+"baseline bits": 0
+},
+"R4_X6_Y3_N0_I22->R4_X2_Y3_N0_I25": {
+"max k/K": 0.0,
+"uses": 1,
+"bits k/K": [
+[
+0,
+161481
+],
+[
+0,
+161481
+]
+],
+"baseline bits": 0
+},
+"R4_X6_Y3_N0_I29->R4_X2_Y3_N0_I33": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161890
+],
+[
+0,
+161890
+]
+],
+"baseline bits": 0
+},
+"R4_X6_Y4_N0_I26->R4_X2_Y4_N0_I28": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+161844
+],
+[
+0,
+161844
+]
+],
+"baseline bits": 0
+},
+"R4_X6_Y6_N0_I17->R4_X2_Y6_N0_I17": {
+"max k/K": 0.0,
+"uses": 0,
+"bits k/K": [
+[
+0,
+161811
+],
+[
+0,
+161811
+]
+],
+"baseline bits": 0
+},
+"R4_X8_Y21_N0_I22->C16_X11_Y22_N0_I0": {
+"max k/K": 0.0,
+"uses": 2,
+"bits k/K": [
+[
+0,
+158247
+],
+[
+0,
+158247
+]
+],
+"baseline bits": 0
+}
+}
