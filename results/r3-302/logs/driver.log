@@ -1,0 +1,25 @@
+2026-12-29 21:43:06 waiting for /home/kalle/claude-c10lp-workdir/r3-302-run/commit
+2026-12-29 21:58:39 worktree c10lp-r3-302 at 1ca2d34, 5056 inputs from copy.txt; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-297
+2026-12-29 22:00:40 sdecode: 574330 strict switches (573836 LAB pips, 494 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 22:01:11 strict-db done: chipdb 7cbd1ef464f8bed3, tables 770d6b710d9c63e4, .fp 770d6b710d9c63e4
+2026-12-29 22:03:47 chipdb: 963 LAB tiles, 32 tile types, 90381 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-302/out/chipdb-10CL
+2026-12-29 22:04:30 examples_check rc=0: examples (goald): PASS
+2026-12-29 22:04:30 pilotA start pid/PGID 4187089: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RIM=x SV_RES=out/strictval_goald_r3302_A.json 5 1002000 --jobs 3 --regions 12
+2026-12-29 22:05:00 pilotB start pid/PGID 4189498: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RIM=x SV_GEN=4 SV_RES=out/strictval_goald_r3302_B.json 5 1002120 --jobs 3 --regions 12
+2026-12-29 22:05:30 pilotC start pid/PGID 1249: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_r3302_C.json 5 1002240 --jobs 3 --regions 12
+2026-12-29 22:06:00 pilotD start pid/PGID 6510: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_GEN=4 SV_RES=out/strictval_goald_r3302_D.json 5 1002360 --jobs 3 --regions 12
+2026-12-29 22:06:20 pilotB rc=0 1 min MemAvailable min 55 GB
+2026-12-29 22:08:00 pilotD rc=0 2 min MemAvailable min 55 GB
+2026-12-29 22:14:10 pilotA rc=0 9 min MemAvailable min 54 GB
+2026-12-29 22:22:10 pilotC rc=0 16 min MemAvailable min 54 GB
+2026-12-29 22:22:10 20-design check: 20 recorded, 20 identical
+2026-12-29 22:22:10 20-design check clean: going on to 480
+2026-12-29 22:22:10 bigA start pid/PGID 26155: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RIM=x SV_RES=out/strictval_goald_r3302_A.json 120 1002000 --jobs 3 --regions 12
+2026-12-29 22:22:40 bigB start pid/PGID 28662: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RIM=x SV_GEN=4 SV_RES=out/strictval_goald_r3302_B.json 120 1002120 --jobs 3 --regions 12
+2026-12-29 22:23:10 bigC start pid/PGID 34937: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_r3302_C.json 120 1002240 --jobs 3 --regions 12
+2026-12-29 22:23:40 bigD start pid/PGID 42141: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_GEN=4 SV_RES=out/strictval_goald_r3302_D.json 120 1002360 --jobs 3 --regions 12
+2026-12-29 22:40:20 bigB rc=0 17 min MemAvailable min 46 GB
+2026-12-29 22:46:40 bigD rc=0 23 min MemAvailable min 46 GB
+2026-12-30 03:06:19 bigA rc=0 284 min MemAvailable min 35 GB
+2026-12-30 03:13:39 bigC rc=0 290 min MemAvailable min 35 GB
+2026-12-30 03:13:41 released / carry: quarter A: 120 designs, 116 identical, designs using a carry PIP 0 quarter B: 120 designs, 120 identical, designs using a carry PIP 0 quarter C: 120 designs, 114 identical, designs using a carry PIP 0 quarter D: 120 designs, 119 identical, designs using a carry PIP 0 released rim-lift PIPs used by identical designs: 2233 distinct of 90686, 2615 uses released single-pass PIPs used by identical designs: 79 distinct of 2304, 97 uses carry PIPs (names with COUT / CIN / CARRY) used: 0 distinct, 0 uses 

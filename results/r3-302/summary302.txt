@@ -1,0 +1,42 @@
+# r3-302 at 1ca2d34 (fresh worktree c10lp-r3-302; NEXTPNR_DIR=nextpnr-r3-297): sdecode: 574330 strict switches (573836 LAB pips, 494 more from pin paths) -> /home/kalle/claude-c1; strict db 7cbd1ef464f8bed3, tables 770d6b710d9c63e4; examples: examples (goald): PASS
+## pilotB: rc=0, 1 min, --jobs 3, MemAvailable min 55 GB
+rd1002121: certified in 33,13,40,18, equivalent True, cross-check IDENTICAL, 23 s
+rd1002123: certified in 1,1,8,6, equivalent True, cross-check IDENTICAL, 20 s
+rd1002124: certified in 33,25,40,30, equivalent True, cross-check IDENTICAL, 39 s
+5 fresh designs: 5 certified (100%, C2); decompiled and proven equivalent 5/5 (C5); Quartus cross-check bit-identical 5/5; false certificates 0 (C4)
+## pilotD: rc=0, 2 min, --jobs 3, MemAvailable min 55 GB
+rd1002364: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 16 s
+rd1002363: certified in 25,25,32,30, equivalent True, cross-check IDENTICAL, 24 s
+rd1002362: certified in 1,19,8,24, equivalent True, cross-check IDENTICAL, 105 s
+5 fresh designs: 5 certified (100%, C2); decompiled and proven equivalent 5/5 (C5); Quartus cross-check bit-identical 5/5; false certificates 0 (C4)
+## pilotA: rc=0, 9 min, --jobs 3, MemAvailable min 54 GB
+rd1002004: certified in 33,13,40,18, equivalent True, cross-check IDENTICAL, 18 s
+rd1002003: certified in 33,19,40,24, equivalent True, cross-check IDENTICAL, 40 s
+rd1002000: certified in 33,13,40,18, equivalent True, cross-check IDENTICAL, 570 s
+5 fresh designs: 5 certified (100%, C2); decompiled and proven equivalent 5/5 (C5); Quartus cross-check bit-identical 5/5; false certificates 0 (C4)
+## pilotC: rc=0, 16 min, --jobs 3, MemAvailable min 54 GB
+rd1002244: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 19 s
+rd1002240: certified in 9,7,16,12, equivalent True, cross-check IDENTICAL, 549 s
+rd1002243: certified in 9,7,16,12, equivalent True, cross-check IDENTICAL, 973 s
+5 fresh designs: 5 certified (100%, C2); decompiled and proven equivalent 5/5 (C5); Quartus cross-check bit-identical 5/5; false certificates 0 (C4)
+## 20-design check: 20 recorded, 20 identical; false: 0
+## bigB: rc=0, 17 min, --jobs 3, MemAvailable min 46 GB
+rd1002236: certified in 33,25,40,30, equivalent True, cross-check IDENTICAL, 27 s
+rd1002238: certified in 33,13,40,18, equivalent True, cross-check IDENTICAL, 18 s
+rd1002239: certified in 1,7,8,12, equivalent True, cross-check IDENTICAL, 17 s
+120 fresh designs: 120 certified (100%, C2); decompiled and proven equivalent 120/120 (C5); Quartus cross-check bit-identical 120/120; false certificates 0 (C4)
+## bigD: rc=0, 23 min, --jobs 3, MemAvailable min 46 GB
+rd1002478: certified in 9,13,16,18, equivalent True, cross-check IDENTICAL, 15 s
+rd1002479: certified in 25,19,32,24, equivalent True, cross-check IDENTICAL, 16 s
+rd1002418: certified in 33,25,40,30, equivalent True, cross-check IDENTICAL, 917 s
+120 fresh designs: 119 certified (99%, C2); decompiled and proven equivalent 119/119 (C5); Quartus cross-check bit-identical 119/119; false certificates 0 (C4)
+## bigA: rc=0, 284 min, --jobs 3, MemAvailable min 35 GB
+rd1002119: certified in 33,25,40,30, equivalent True, cross-check IDENTICAL, 31 s
+rd1002113: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 646 s
+rd1002109: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 891 s
+120 fresh designs: 116 certified (96%, C2); decompiled and proven equivalent 116/116 (C5); Quartus cross-check bit-identical 116/116; false certificates 0 (C4)
+## bigC: rc=0, 290 min, --jobs 3, MemAvailable min 35 GB
+rd1002359: certified in 33,19,40,24, equivalent True, cross-check IDENTICAL, 119 s
+rd1002356: not certified (12 regions), 1670 s
+rd1002357: certified in 17,7,24,12, equivalent True, cross-check IDENTICAL, 3077 s
+120 fresh designs: 114 certified (95%, C2); decompiled and proven equivalent 114/114 (C5); Quartus cross-check bit-identical 114/114; false certificates 0 (C4)

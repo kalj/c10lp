@@ -1,0 +1,7 @@
+SV_GRID: 24 boxes of 8 x 6 LABs over the die
+rd1002241: certified in 17,7,24,12, equivalent True, cross-check IDENTICAL, 18 s
+rd1002242: certified in 17,19,24,24, equivalent True, cross-check IDENTICAL, 182 s
+rd1002244: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 19 s
+rd1002240: certified in 9,7,16,12, equivalent True, cross-check IDENTICAL, 549 s
+rd1002243: certified in 9,7,16,12, equivalent True, cross-check IDENTICAL, 973 s
+5 fresh designs: 5 certified (100%, C2); decompiled and proven equivalent 5/5 (C5); Quartus cross-check bit-identical 5/5; false certificates 0 (C4)
