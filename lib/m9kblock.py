@@ -112,3 +112,53 @@ def read(rbf: bytes, site: str, owned=frozenset()) -> dict:
         problems.append(f"{len(unknown)} set bits without a name: {unknown[:3]}")
     return {"used": used, "layout": layout, "words": words, "unknown": [at[o] for o in unknown],
             "owned": len(on & own), "problems": problems}
+
+
+# FASM (docs/FASM_NAMES.md): the block's own features; its routes are PIPs like any other
+SOURCE_LAYOUTS = {(1, 8192), (2, 4096), (4, 2048), (9, 1024), (9, 512), (18, 512), (36, 256)}
+
+
+def features(site: str, layout: tuple[int, int], words: list[int]) -> list[str]:
+    """The FASM lines of a ROM in a source layout (9x512 is written as such; in the bits it is an 18x512)."""
+    w, d = layout
+    if layout not in SOURCE_LAYOUTS or len(words) != d or any(v >> w or v < 0 for v in words):
+        raise ValueError(f"m9kblock: not the contents of a {w}x{d} ROM")
+    init = sum(v << (a * w) for a, v in enumerate(words))
+    m = f"M9K_{site}"
+    return [f"{m}.MODE.ROM", f"{m}.PORT_A.WIDTH.X{w}", f"{m}.PORT_A.DEPTH.D{d}", f"{m}.INIT[9215:0] = 9216'h{init:X}"]
+
+
+def block_cells(site: str, layout: tuple[int, int], words: list[int]) -> tuple[set, set]:
+    """(set, clear): the cells a ROM changes from the empty design, without its routes."""
+    w, _d = layout
+    want = config((18, 512) if layout == (9, 512) else layout)
+    on = {cell(site, o) for o in want - EMPTY}
+    on |= {m9kpatch.cell(site, a, b, layout) for a, v in enumerate(words) for b in range(w) if v >> b & 1}
+    return on, {cell(site, o) for o in EMPTY - want}
+
+
+def parse(lines: list[str]) -> dict:
+    """{site: (layout, words)} from M9K_* lines (features()'s names only).  Raises on an unknown feature, a value given
+    twice, a missing one, a layout that isn't one of the seven, or contents beyond it."""
+    import re
+    got: dict = {}
+    for ln in lines:
+        m = re.fullmatch(r"M9K_(X(?:13|25)_Y(?:[1-9]|1\d|2[0-8]))\.(MODE|PORT_A\.WIDTH|PORT_A\.DEPTH|INIT)"
+                         r"(?:\.(ROM|X\d+|D\d+)|\[9215:0\] = 9216'h([0-9A-Fa-f]+))", ln.strip())
+        if not m:
+            raise ValueError(f"m9kblock: unknown M9K feature {ln[:80]!r}")
+        site, key, val, init = m.groups()
+        good = {"MODE": val == "ROM", "PORT_A.WIDTH": bool(val) and val[0] == "X", "PORT_A.DEPTH": bool(val) and val[0] == "D",
+                "INIT": init is not None}[key]
+        if not good or key in got.setdefault(site, {}):
+            raise ValueError(f"m9kblock: {'bad' if not good else 'repeated'} feature {ln[:80]!r}")
+        got[site][key] = int(init, 16) if init is not None else val
+    out = {}
+    for site, g in got.items():
+        if len(g) != 4:
+            raise ValueError(f"m9kblock: M9K_{site} needs MODE, WIDTH, DEPTH and INIT, has {sorted(g)}")
+        w, d, init = int(g["PORT_A.WIDTH"][1:]), int(g["PORT_A.DEPTH"][1:]), g["INIT"]
+        if (w, d) not in SOURCE_LAYOUTS or init >> (w * d):
+            raise ValueError(f"m9kblock: M9K_{site}: {w}x{d} isn't a layout, or INIT goes beyond it")
+        out[site] = ((w, d), [init >> (a * w) & ((1 << w) - 1) for a in range(d)])
+    return out

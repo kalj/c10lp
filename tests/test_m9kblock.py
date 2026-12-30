@@ -7,7 +7,9 @@ was shown on 148 local ROM builds (RESEARCH_LOG, 2026-12-30).
   2. random contents, 6 layouts, at a plain site, the two wrap rows and both edges: read back exactly, no problem;
   3. seeded faults, each must be reported: every named config bit flipped, one at a time; an unnamed bit (accepted when
      the caller names it); an array cell the x4 layout doesn't address; a contents bit in an unused block; a flipped
-     contents bit reads back as that word only."""
+     contents bit reads back as that word only;
+  4. FASM: 7 source layouts, words -> features -> parse -> cells -> bitstream -> read gives the words back; malformed
+     features (unknown name, repeated, missing, not a layout, contents beyond it, a site without a block) are refused."""
 import os
 import random
 import sys
@@ -73,5 +75,35 @@ check("a contents bit in an unused block is reported", bool(r["problems"]), r["p
 r = M.read(flip(b, m9kpatch.cell(site, 77, 2, x4)), site)
 check("a flipped contents bit changes that word only", [i for i in range(2048) if r["words"][i] != words[i]] == [77]
       and r["words"][77] == words[77] ^ 4 and not r["problems"], r["problems"])
+bad = []
+for i, lay in enumerate(sorted(M.SOURCE_LAYOUTS)):
+    w, d = lay
+    st = ("X13_Y1", "X13_Y18", "X25_Y11", "X25_Y28")[i % 4]
+    words = [rnd.randrange(1 << w) for _ in range(d)]
+    got = M.parse(M.features(st, lay, words))
+    on, off = M.block_cells(st, *got[st])
+    clash = [c for c in on if M.is_set(base, c)] + [c for c in off if not M.is_set(base, c)]
+    r = M.read(flip(base, *on, *off), st)
+    if got != {st: (lay, words)} or clash or r["words"] != words or r["problems"]:
+        bad.append((st, lay, clash[:2], r["problems"]))
+check("7 source layouts: words -> FASM -> bits -> words", not bad, bad)
+good = M.features("X13_Y5", (9, 512), [1] * 512)
+
+
+def refused(lines):
+    try:
+        M.parse(lines)
+    except ValueError:
+        return True
+    return False
+
+
+faults = {"unknown feature": good + ["M9K_X13_Y5.DOUT0.REGISTERED"], "another mode": ["M9K_X13_Y5.MODE.SP"] + good[1:],
+          "repeated": good + good[:1], "missing width": good[:1] + good[2:],
+          "not a layout": [good[0], good[1], "M9K_X13_Y5.PORT_A.DEPTH.D256", good[3]],
+          "contents beyond the layout": good[:3] + ["M9K_X13_Y5.INIT[9215:0] = 9216'h1" + "0" * 1200],
+          "no block at the site": [ln.replace("X13", "X14") for ln in good], "row 29": [ln.replace("Y5", "Y29") for ln in good]}
+quiet = [k for k, v in faults.items() if not refused(v)]
+check(f"{len(faults)} malformed FASM blocks are refused, the good one isn't", not quiet and not refused(good), quiet)
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
