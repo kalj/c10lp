@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""lib/m9kblock.py (#106 criterion 3): a block written into the empty design by the layout table reads back word for
+word, and every bit that isn't as measured is reported.  Synthetic (no Quartus bitstream); the agreement with Quartus
+was shown on 148 local ROM builds (RESEARCH_LOG, 2026-12-30).
+  1. the empty design: all 56 blocks read as unused, without a problem;
+  2. random contents, 6 layouts, at a plain site, the two wrap rows and both edges: read back exactly, no problem;
+  3. seeded faults, each must be reported: every named config bit flipped, one at a time; an unnamed bit (accepted when
+     the caller names it); an array cell the x4 layout doesn't address; a contents bit in an unused block; a flipped
+     contents bit reads back as that word only."""
+import os
+import random
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "hwtests")]
+import m9kblock as M  # noqa: E402
+import m9kpatch  # noqa: E402
+
+base = open(os.path.join(HERE, "out", "lo_quartus_0000.rbf"), "rb").read()
+ok = True
+
+
+def check(name, cond, got=""):
+    global ok
+    print(("ok: " if cond else "FAIL: ") + name + ("" if cond else f" ({got})"))
+    ok &= bool(cond)
+
+
+def flip(buf, *cells):
+    b = bytearray(buf)
+    for f, p, pl in cells:
+        b[M.HDR + f * M.FB + p] ^= 1 << pl
+    return bytes(b)
+
+
+def block(site, layout, words):
+    w, d = layout
+    diff = [M.cell(site, o) for o in M.config(layout) ^ M.EMPTY]
+    return flip(base, *diff, *(m9kpatch.cell(site, a, b, layout) for a in range(d) for b in range(w) if words[a] >> b & 1))
+
+
+bad = [s for x in (13, 25) for y in range(1, 29) if (r := M.read(base, s := f"X{x}_Y{y}"))["used"] or r["problems"]]
+check("the empty design: 56 unused blocks, no problem", not bad, bad[:3])
+rnd, bad, n = random.Random(106), [], 0
+for site in ("X13_Y10", "X13_Y11", "X25_Y18", "X25_Y1", "X13_Y28"):
+    for lay in [*M.WIDTH, M.X36]:
+        words = [rnd.randrange(1 << lay[0]) for _ in range(lay[1])]
+        r = M.read(block(site, lay, words), site)
+        n += 1
+        if r["words"] != words or r["layout"] != lay or r["problems"]:
+            bad.append((site, lay, r["problems"]))
+check(f"{n} synthetic blocks (5 sites x 6 layouts) read back exactly", n == 30 and not bad, bad[:3])
+
+site, x4 = "X25_Y20", (4, 2048)
+words = [rnd.randrange(16) for _ in range(2048)]
+b = block(site, x4, words)
+quiet = [o for o in M.NAMED if not M.read(flip(b, M.cell(site, o)), site)["problems"]]
+check(f"each of the {len(M.NAMED)} named config bits flipped is reported", not quiet, quiet)
+quiet = [o for o in M.NAMED if not M.read(flip(base, M.cell(site, o)), site)["problems"]]
+check("the same in an unused block", not quiet, quiet)
+free = M.cell(site, (260, -20))
+r = M.read(flip(b, free), site)
+check("an unnamed bit in the band is reported", r["unknown"] == [free] and r["problems"], r["problems"])
+r = M.read(flip(b, free), site, owned={free})
+check("the same bit named by the caller is accepted", not r["problems"] and r["owned"] == 1, r["problems"])
+used4 = {m9kpatch.cell(site, a, q, x4) for a in range(2048) for q in range(4)}
+spare = next(c for a in range(256) for q in range(36) if (c := m9kpatch.cell(site, a, q, M.X36)) not in used4)
+r = M.read(flip(b, spare), site)
+check("an array cell the layout doesn't address is reported", len(r["problems"]) == 1, r["problems"])
+r = M.read(flip(base, spare), site)
+check("a contents bit in an unused block is reported", bool(r["problems"]), r["problems"])
+r = M.read(flip(b, m9kpatch.cell(site, 77, 2, x4)), site)
+check("a flipped contents bit changes that word only", [i for i in range(2048) if r["words"][i] != words[i]] == [77]
+      and r["words"][77] == words[77] ^ 4 and not r["problems"], r["problems"])
+print("PASS" if ok else "FAIL")
+sys.exit(0 if ok else 1)
