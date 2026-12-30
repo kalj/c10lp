@@ -1,0 +1,54 @@
+2026-12-29 23:48:40 probe303 start: far 3263, near 1059 until 07:15
+2026-12-29 23:48:43 far batch 0 start PGID 626130: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_0.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303000 --out out/probe303_far_0.json
+2026-12-29 23:48:43 near batch 0 start PGID 626137: --near /home/kalle/claude-c10lp-workdir/r3-303-run/p303_near_0.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303000 --out out/probe303_near_0.json
+2026-12-30 00:25:47 far batch 0 done: measured 54: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 6.60% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 00:25:50 far batch 1 start PGID 1769617: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_1.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303001 --out out/probe303_far_1.json
+2026-12-30 00:29:08 near batch 0 done: measured 191: wrong or doubtful 4 -> error rate 2.09%, 95% upper bound 5.28% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 00:29:11 near batch 1 start PGID 1845735: --near /home/kalle/claude-c10lp-workdir/r3-303-run/p303_near_1.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303001 --out out/probe303_near_1.json
+2026-12-30 01:00:14 far batch 1 done: measured 43: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 8.22% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 01:00:17 far batch 2 start PGID 2858973: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_2.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303002 --out out/probe303_far_2.json
+2026-12-30 01:09:55 near batch 1 done: measured 189: wrong or doubtful 4 -> error rate 2.12%, 95% upper bound 5.33% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 01:09:58 near batch 2 start PGID 3130371: --near /home/kalle/claude-c10lp-workdir/r3-303-run/p303_near_2.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303002 --out out/probe303_near_2.json
+2026-12-30 01:34:21 far batch 2 done: measured 41: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 8.60% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 01:34:24 far batch 3 start PGID 3925481: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_3.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303003 --out out/probe303_far_3.json
+2026-12-30 01:51:23 near batch 2 done: measured 185: wrong or doubtful 2 -> error rate 1.08%, 95% upper bound 3.85% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 01:51:26 near batch 3 start PGID 232906: --near /home/kalle/claude-c10lp-workdir/r3-303-run/p303_near_3.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303003 --out out/probe303_near_3.json
+2026-12-30 02:13:08 far batch 3 done: measured 58: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 6.16% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 02:13:11 far batch 4 start PGID 890524: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_4.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303004 --out out/probe303_far_4.json
+2026-12-30 02:33:11 near batch 3 done: measured 183: wrong or doubtful 2 -> error rate 1.09%, 95% upper bound 3.89% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 02:33:14 near batch 4 start PGID 1511616: --near /home/kalle/claude-c10lp-workdir/r3-303-run/p303_near_4.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303004 --out out/probe303_near_4.json
+2026-12-30 02:47:35 far batch 4 done: measured 47: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 7.55% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 02:47:38 far batch 5 start PGID 1965430: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_5.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303005 --out out/probe303_far_5.json
+2026-12-30 03:10:58 near batch 4 done: measured 180: wrong or doubtful 4 -> error rate 2.22%, 95% upper bound 5.59% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 03:11:01 near batch 5 start PGID 2791542: --near /home/kalle/claude-c10lp-workdir/r3-303-run/p303_near_5.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303005 --out out/probe303_near_5.json
+2026-12-30 03:20:42 far batch 5 done: measured 63: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 5.69% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 03:20:42 near batch 5 done: measured 58: wrong or doubtful 2 -> error rate 3.45%, 95% upper bound 11.91% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 03:20:45 far batch 6 start PGID 3163771: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_6.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303006 --out out/probe303_far_6.json
+2026-12-30 03:25:05 far2 batch 16 start PGID 3248379: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_16.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303016 --out out/probe303_far_16.json
+2026-12-30 03:33:46 far batch 16 done: measured 17: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 19.51% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 03:33:49 far2 batch 15 start PGID 3597394: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_15.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303015 --out out/probe303_far_15.json
+2026-12-30 03:47:47 far batch 6 done: measured 63: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 5.69% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 03:47:50 far batch 7 start PGID 4137695: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_7.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303007 --out out/probe303_far_7.json
+2026-12-30 04:02:52 far batch 15 done: measured 64: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 5.60% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 04:02:55 far2 batch 14 start PGID 556397: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_14.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303014 --out out/probe303_far_14.json
+2026-12-30 04:14:52 far batch 7 done: measured 60: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 5.96% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 04:14:55 far batch 8 start PGID 1080841: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_8.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303008 --out out/probe303_far_8.json
+2026-12-30 04:26:17 far batch 14 done: measured 43: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 8.22% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 04:26:20 far2 batch 13 start PGID 1539575: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_13.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303013 --out out/probe303_far_13.json
+2026-12-30 04:39:18 far batch 8 done: measured 49: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 7.25% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 04:39:21 far batch 9 start PGID 2062935: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_9.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303009 --out out/probe303_far_9.json
+2026-12-30 04:51:42 far batch 13 done: measured 44: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 8.04% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 04:51:45 far2 batch 12 start PGID 2546512: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_12.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303012 --out out/probe303_far_12.json
+2026-12-30 04:52:30 probe303.sh far stream stopped (PIDs 626067 626076 2062933) so it does not rerun far2's batches; far3 takes batch 9's end + 10, 11
+2026-12-30 05:04:28 far batch 9 done: measured 47: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 7.55% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 05:04:31 far3 batch 10 start PGID 3052100: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_10.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303010 --out out/probe303_far_10.json
+2026-12-30 05:15:47 far batch 12 done: measured 48: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 7.40% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 05:15:47 far2 finished
+2026-12-30 05:16:01 far4 batch 11 start PGID 3557502: --farspan 4 --hops /home/kalle/claude-c10lp-workdir/r3-303-run/p303_far_11.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 303011 --out out/probe303_far_11.json
+2026-12-30 05:27:33 far batch 10 done: measured 51: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 6.98% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 05:27:33 far3: batch 11 already taken, stop
+2026-12-30 05:27:33 far3 finished
+2026-12-30 05:31:29 near_r batch start PGID 4150963: --near /home/kalle/claude-c10lp-workdir/r3-303-run/p303_near_r.json --keys 200 --builds 8 --controls 2 --pack 5 --workers 5 --seed 304000 --out out/probe303_near_r.json
+2026-12-30 05:39:43 far batch 11 done: measured 54: wrong or doubtful 0 -> error rate 0.00%, 95% upper bound 6.60% (counting every 'possible extra cell' as an error until followed up)
+2026-12-30 05:39:43 far4 finished
+2026-12-30 05:52:10 near_r batch done: measured 113: wrong or doubtful 4 -> error rate 3.54%, 95% upper bound 8.82% (counting every 'possible extra cell' as an error until followed up)
