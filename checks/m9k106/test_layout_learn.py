@@ -89,5 +89,12 @@ check("the compact table format (cells in logical order) agrees too", c["learned
 s1 = L.run([], compact("X13_Y10", la) + compact("X25_Y20", lb) + compact("X13_Y4", lc))["S1"][f"{W}x{D}"]
 check("table only: the site whose layout is no translation of the others is named",
       s1["shapes"] == 2 and s1["sites off the commonest shape"] == ["X13_Y4"], s1)
+L.FORMAT.update({253, 254})
+r = L.run(builds("X13_Y10", la, extra=(999, 253, 1)))
+g = r["groups"][f"X13_Y10 | {W}x{D}"]
+check("a varying cell at a format index is counted apart, not as L3", not r["counts"].get("L3 unexplained") and len(g["format cells"]) == 1, r["counts"])
+c = L.run(builds("X13_Y10", la, extra=(999, 7, 1)))["counts"]
+check("... and a varying cell elsewhere is still L3", c["L3 unexplained"] == 1, c)
+L.FORMAT.clear()
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

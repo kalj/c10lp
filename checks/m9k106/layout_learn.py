@@ -13,6 +13,10 @@ A group is (site, width, depth); the "layout" text is not used.  LAYOUT (optiona
 table by mapping/m9klayout_export.py), one line per (site, layout), cells in logical order (index a * width + b):
   {"site": "X13_Y4", "layout": [width, depth], "cells": [[frame, index, plane], ...]}
 (the per-bit form {"site", "width", "depth", "addr", "bit", "cell"} is read too).
+--format-index I,J,...: cell indices that hold the frame format, not memory state (the frames' check bytes, 253 and
+254 on this chip: they change with any contents).  Varying cells there are counted as "format cells" and are no L3.
+A logical bit whose learned cell or table cell lies at such an index is still reported (L6 / T1): contents never
+live in a check byte.
 --table-only: no builds; report S1, the sites whose table layout is not a translation of the commonest one, per
 layout: the sites that C1's builds must include.
 
@@ -44,6 +48,9 @@ import sys
 
 def opn(p):
     return gzip.open(p, "rt") if p.endswith(".gz") else open(p)
+
+
+FORMAT = set()
 
 
 def learn(builds):
@@ -96,7 +103,10 @@ def learn(builds):
         if s == full:
             f["fixed"].append(c)
         elif c not in used and s not in amb and (full ^ s) not in amb:
-            f["L3 unexplained"].append([c, bin(s).count("1")])
+            f["format cells" if c[1] in FORMAT else "L3 unexplained"].append([c, bin(s).count("1")])
+    for k, cs in m.items():
+        if any(c[1] in FORMAT for c in cs):
+            f["L6 learned at a format index"].append(k)
     return m, inv, {k: sorted(v) for k, v in f.items()}
 
 
@@ -161,6 +171,8 @@ def main() -> int:
     if not a:
         print(__doc__)
         return 2
+    if "--format-index" in a:
+        FORMAT.update(int(x) for x in a[a.index("--format-index") + 1].split(","))
     builds = []
     if "--table-only" not in a:
         with opn(a[0]) as f:
