@@ -50,9 +50,8 @@ Over all builds:
                              candidate (PIP u->v, bit): H = builds with the PIP, h of them with the bit set (raw,
                              whoever owns it); K = builds where nothing drives v, k with the bit set; S = builds
                              where another source drives v, s with the bit set.  With H >= 12, K >= 6 and k = 0:
-                             "replicated" when the bit is set in every use (at most 1% of uses without it: the
-                             bits are raw, so a bit of the PIP is always there; both seeded bits of the corpus run
-                             had h = H), "associated" when 0.9 <= h / H below that (it travels with something that
+                             "replicated" when the bit is set in at least as many uses as the PIP's least-set code bit
+                             (the bits are raw, so a bit of the PIP is there whenever its code bits are), "associated" when 0.9 <= h / H below that (it travels with something that
                              usually accompanies the PIP: a lead for attribution, never a flaw; the R24 bit of the
                              first corpus run, 19,384 of 21,385).  Controls are builds with v undriven, so a mux bit
                              shared with siblings is not refuted by them: s shows it.  Needs unfiltered bits.
@@ -72,9 +71,9 @@ RECALL = 0.3       # the share of the PIP's builds that must show the bit
 MAXFIT = 3         # list a bit only if at most this many coded PIPs fit it
 UNC_MIN = 10       # an uncoded PIP's candidate bits are listed only if it is in this many builds (rare PIPs share everything)
 REP_H, REP_K, REP_SHARE = 12, 6, 0.9      # the judge's thresholds (as lib/farrule.py's replicate(), #74)
-REP_EXC = 0.01     # raw bits: a bit of the PIP is set in EVERY use; this share of uses may lack it (wrong route
-                   # records).  0.2% at first; the whole-corpus screen's one real-looking lead had 407 of 411 (1.0%),
-                   # all 15 seeded bits h = H, the R24 "associated" bit 90.6%: the gap between 1% and 9% is wide
+# (no fixed tolerance for "every use": the candidate is compared with the PIP's own code bits in the same builds.
+#  0.2% and then 1% were tried; the whole-corpus lead had its code bits in 411 of 411 uses and the candidate in 407,
+#  which is a bit that travels with the PIP, not a bit of it: benny's dual check, 2026-12-30)
 
 
 def opn(p):
@@ -102,8 +101,12 @@ def dest(p):
     return p.partition("->")[2]
 
 
-def judge(cands, builds):
-    """cands: [{"pip", "bit"}, ...]; builds: iterable -> the candidates with their counts and a verdict."""
+def judge(cands, builds, code=None):
+    """cands: [{"pip", "bit"}, ...]; builds: iterable; code: the table's bits per PIP -> the candidates with their
+    counts and a verdict.  "replicated" needs the candidate set in at least as many uses as the PIP's least-set code
+    bit (in every use, if the PIP has no code or no table is given)."""
+    code = code or {}
+    hc = [dict.fromkeys(code.get(norm(c["pip"]), ()), 0) for c in cands]
     by_dest = collections.defaultdict(list)
     for i, c in enumerate(cands):
         by_dest[dest(norm(c["pip"]))].append(i)
@@ -122,13 +125,18 @@ def judge(cands, builds):
                 a = 0 if norm(c["pip"]) in on else (4 if d in driven else 2)
                 n[i][a] += 1
                 n[i][a + 1] += tuple(c["bit"]) in sb
+                if a == 0:
+                    for x in hc[i]:
+                        hc[i][x] += x in sb
     out, cnt = [], collections.Counter()
-    for c, (H, h, K, k, S, s) in zip(cands, n):
+    for c, (H, h, K, k, S, s), hx in zip(cands, n, hc):
+        ref = min(hx.values()) if hx else H
         v = ("not measured" if H < REP_H or K < REP_K else
-             "replicated" if H - h <= REP_EXC * H and k == 0 else
+             "replicated" if h >= ref and h >= REP_SHARE * H and k == 0 else
              "associated" if h >= REP_SHARE * H and k == 0 else "not replicated")
         cnt[v] += 1
         out.append({"pip": c["pip"], "bit": list(c["bit"]), "verdict": v, "with the PIP": [h, H],
+                    "the PIP's least-set code bit": [ref, H],
                     "destination undriven": [k, K], "another source into the destination": [s, S]})
     return {"builds": nb, "counts": dict(cnt), "judged": out}
 
@@ -287,7 +295,7 @@ def main() -> int:
         f0 = json.load(opn(a[a.index("--judge") + 1]))
         cands = f0["A1 candidates"] if isinstance(f0, dict) else f0
         with opn(a[1]) as f:
-            r = judge(cands, (json.loads(line) for line in f if line.strip()))
+            r = judge(cands, (json.loads(line) for line in f if line.strip()), code)
         print(r["builds"], "builds;", r["counts"])
         if "--out" in a:
             json.dump(r, open(a[a.index("--out") + 1], "w"), indent=0)

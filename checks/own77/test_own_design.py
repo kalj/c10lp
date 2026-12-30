@@ -121,12 +121,19 @@ jb2 = [dict(b) for b in jb]
 jb2[0] = build("j0", [P[6], P[9]])
 j = D.judge([{"pip": P[6], "bit": real}], jb2)
 check("judge: the bit in 13 of 14 uses and no control: associated, not replicated", j["judged"][0]["verdict"] == "associated", j)
-# 407 of 411 uses (the screen's lead): replicated; 370 of 411: associated
-def many(h, H):
-    bl = [build(f"h{i}", [P[6], P[(i % 5) + 9]], extra=[real] if i < h else []) for i in range(H)]
+# the whole-corpus lead: code bits in 411 of 411 uses, the candidate in 407: associated.  With a code bit that is
+# itself missing in 4 uses (wrong route records), 407 of 411 replicates
+def many(h, H, codeh=None):
+    cb = sorted(code[P[6]])[0]
+    bl = [build(f"h{i}", [P[6], P[(i % 5) + 9]], extra=[real] if i < h else [],
+                drop=[cb] if codeh is not None and i >= codeh else []) for i in range(H)]
     return bl + [build(f"u{i}", [P[(i % 5) + 9], P[i % 5]]) for i in range(8)]
-j1, j2 = D.judge([{"pip": P[6], "bit": real}], many(407, 411)), D.judge([{"pip": P[6], "bit": real}], many(372, 411))
-check("judge: 407 of 411 uses is replicated, 372 of 411 (90.5%) is associated",
-      j1["judged"][0]["verdict"] == "replicated" and j2["judged"][0]["verdict"] == "associated", (j1["counts"], j2["counts"]))
+j1 = D.judge([{"pip": P[6], "bit": real}], many(407, 411), code)
+j2 = D.judge([{"pip": P[6], "bit": real}], many(407, 411, codeh=407), code)
+j3 = D.judge([{"pip": P[6], "bit": real}], many(411, 411), code)
+check("judge: candidate 407 of 411 while the code bits are 411 of 411: associated",
+      j1["judged"][0]["verdict"] == "associated" and j1["judged"][0]["the PIP's least-set code bit"] == [411, 411], j1["judged"])
+check("judge: ... replicated when a code bit is also only in 407, and when the candidate is in all 411",
+      j2["judged"][0]["verdict"] == "replicated" and j3["judged"][0]["verdict"] == "replicated", (j2["counts"], j3["counts"]))
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
