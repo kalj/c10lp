@@ -43,7 +43,9 @@ def _code_hash() -> str:
 
 def _variant(strict: bool) -> str:
     goald = os.environ.get("C10LP_GOALD") == "1"
-    return ("strict" if strict else "all") + ("_goald" if goald and strict else "")
+    # both variants per goal (#107, 30 Dec): goal C (the test suite) and goal D shared walk_all.pkl, so each test run
+    # evicted goal D's 'all' walk and the next table tripwire rebuilt it (~7 min)
+    return ("strict" if strict else "all") + ("_goald" if goald else "")
 
 
 def _key(strict: bool) -> str:
