@@ -1,0 +1,140 @@
+{
+ "summary": {
+  "builds": 161911,
+  "swept PIPs with a code": 93010,
+  "swept PIPs without a code (not in master table or sweep tables)": 0,
+  "swept: max k/K per PIP": {
+   "0": 92988,
+   "(0, 0.1%]": 22,
+   "(0.1%, 1%]": 0,
+   "(1%, 10%]": 0,
+   "(10%, 50%]": 0,
+   "> 50%": 0,
+   "no live bit (all baseline or K=0)": 0
+  },
+  "swept: flagged (> 1%)": 0,
+  "certified PIPs used >= 1 corpus build": 565005,
+  "certified used: max k/K per PIP": {
+   "0": 564939,
+   "(0, 0.1%]": 45,
+   "(0.1%, 1%]": 16,
+   "(1%, 10%]": 3,
+   "(10%, 50%]": 0,
+   "> 50%": 0,
+   "no live bit (all baseline or K=0)": 2
+  },
+  "certified used: flagged (> 1%)": 3,
+  "baseline code bits (excepted)": 12,
+  "control: proven PIPs used": 8308,
+  "control: proven max k/K": {
+   "0": 8304,
+   "(0, 0.1%]": 4,
+   "(0.1%, 1%]": 0,
+   "(1%, 10%]": 0,
+   "(10%, 50%]": 0,
+   "> 50%": 0,
+   "no live bit (all baseline or K=0)": 0
+  },
+  "control: C4_X5_Y21 PIP": {
+   "uses": 411,
+   "max k/K": 0.0,
+   "bits": [
+    {
+     "bit": [
+      238,
+      8,
+      1
+     ],
+     "baseline": false,
+     "k": 0,
+     "K": 161248
+    },
+    {
+     "bit": [
+      241,
+      21,
+      1
+     ],
+     "baseline": false,
+     "k": 0,
+     "K": 161248
+    }
+   ]
+  },
+  "control: seeded (code on always-set bits)": {
+   "R24_X2_Y24_N0_I0->C4_X8_Y25_N0_I7#seeded": 1.0,
+   "R24_X26_Y24_N0_I0->C4_X38_Y25_N0_I7#seeded": 1.0,
+   "R24_X2_Y24_N0_I0->C4_X12_Y25_N0_I7#seeded": 1.0,
+   "R24_X2_Y24_N0_I0->C4_X25_Y25_N0_I6#seeded": 1.0
+  }
+ },
+ "flagged swept": [],
+ "flagged certified used": [
+  {
+   "pip": "IO_DATAIN_X3_Y0_N2_I1->C16_X4_Y1_N0_I2",
+   "swept": false,
+   "proven (identical designs)": false,
+   "uses": 48402,
+   "code source": "master",
+   "max k/K": 0.03615,
+   "bits": [
+    {
+     "bit": [
+      200,
+      10,
+      7
+     ],
+     "baseline": false,
+     "k/K": [
+      3881,
+      107365
+     ]
+    }
+   ]
+  },
+  {
+   "pip": "IO_DATAIN_X3_Y0_N4_I0->C16_X3_Y1_N0_I5",
+   "swept": false,
+   "proven (identical designs)": false,
+   "uses": 27735,
+   "code source": "master",
+   "max k/K": 0.01581,
+   "bits": [
+    {
+     "bit": [
+      164,
+      9,
+      7
+     ],
+     "baseline": false,
+     "k/K": [
+      2090,
+      132236
+     ]
+    }
+   ]
+  },
+  {
+   "pip": "IO_DATAIN_X3_Y0_N1_I0->C16_X3_Y1_N0_I1",
+   "swept": false,
+   "proven (identical designs)": false,
+   "uses": 30579,
+   "code source": "master",
+   "max k/K": 0.0104,
+   "bits": [
+    {
+     "bit": [
+      165,
+      12,
+      7
+     ],
+     "baseline": false,
+     "k/K": [
+      1203,
+      115620
+     ]
+    }
+   ]
+  }
+ ]
+}
