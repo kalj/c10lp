@@ -96,8 +96,10 @@ def main() -> int:
     nkeys, nb, nets, seed, workers = opt("--keys", 300), opt("--builds", 4), opt("--nets", 20), opt("--seed", 5150), opt("--workers", 8)
     pack, tasks = opt("--pack", 1), []
     # --controls N (default 2): control builds per probe; Kepler on #78 (2026-12-25): a far verdict needs >= 2 usable
-    # controls, and a cell refutes only if in every one, so a retry asks for more (at most 4: seed offsets 5..8)
-    nctl = min(opt("--controls", 2), 4)
+    # controls, and a cell refutes only if in every one, so a retry asks for more. At most 8 (30 Dec, was 4: the
+    # replication bar in DECISIONS 2026-12-29 is 6 controls). Without --pack a key's builds and controls take seed
+    # offsets ki*10 + 0..4 and + 5..; more than 5 builds or controls overlap the next key's: use --pack for those
+    nctl = min(opt("--controls", 2), 8)
     acc = json.load(open(os.path.join(OUT, "measured_classsolve_accepted.json")))
     import switchmodel as S_e
     for nm_ in S_e.entries():

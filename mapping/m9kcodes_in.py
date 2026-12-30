@@ -2,9 +2,9 @@
 rom2 and rom2p builds): hops INTO the block, i.e. into M4K_* inputs or into the local interconnect of the M9K columns
 X13 / X25 (no LABs there; the address and data inputs arrive there).
 
-The model has no codes for these destinations, so the window is the destination tile itself: the M9K column's frames
-(between the LAB columns either side: X13 = frames 506..802, X25 = 1178..1470) at the site's rows +-2, in the same
-plane-unrolled byte units as lutpos.ROW / basegen.labs().  Rule as mapping/m9kcodes.py: per hop, the window cells set in
+The model has no codes for these destinations, so the window is the destination tile and its neighbours: the M9K
+column's frames and those of the LAB columns either side (X13: frames 471..837, X25: 1143..1505) at the site's rows +-3,
+in the same plane-unrolled byte units as lutpos.ROW / basegen.labs().  Rule as mapping/m9kcodes.py: per hop, the window cells set in
 every build that uses it, minus those set in builds where the destination is undriven.  The undriven builds are taken
 from the same site first (the block is placed and its ROM contents are in the window there), then from other sites.
 
@@ -28,13 +28,15 @@ MIN = int(os.environ.get("M9KC_MIN", "1"))
 FB = 255; HDR = 32
 
 def col_frames(x):
-    """The frames of an M9K column x: after the LAB column x-1 (35 frames), up to the LAB column x+1."""
+    """The frames of an M9K column x and of the LAB columns either side (30 Dec: with the column alone, 1,963 of 6,515
+    input hops with >= 10 uses had an empty code and the cells found sat at the column's edges): from the LAB column x-1
+    to the end of the LAB column x+1 (35 frames each)."""
     a, b = R._col_frame(x - 1), R._col_frame(x + 1)
-    return a + 35, b                      # [f0, f1)
+    return a, b + 35                      # [f0, f1)
 
 def unrolled_range(y):
-    """Rows y-2..y+2 as [u0, u1) in plane-unrolled byte units (byte + PLANE_START[bit]); a row is 70 units high."""
-    rows = [r for r in range(y - 2, y + 3) if r in lutpos.ROW]
+    """Rows y-3..y+3 as [u0, u1) in plane-unrolled byte units (byte + PLANE_START[bit]); a row is 70 units high."""
+    rows = [r for r in range(y - 3, y + 4) if r in lutpos.ROW]
     us = [lutpos.ROW[r][0] + lutpos.PLANE_START[lutpos.ROW[r][1]] for r in rows]
     return min(us), max(us) + 70
 
@@ -113,7 +115,8 @@ for n, (h, idx) in enumerate(sorted(use.items())):
 #   A "undriven": for 5 real hops with >= 10 uses (seed 106), a fake hop of as many builds drawn from the same-site
 #     builds where the destination is UNDRIVEN (at most half of them); those builds are left out of its undriven set.
 #     It must come out empty.
-#   B "other source": the code of a different source into the same destination with >= 3 uses; it must differ.
+#   B "other source": for 5 hops with a NON-EMPTY code, the code of the most-used different source into the same
+#     destination with a non-empty code (>= 3 uses); it must differ.
 rnd = random.Random(106)
 cands = sorted(h for h in res if res[h]["uses"] >= 10)
 by_dst = collections.defaultdict(list)
@@ -126,7 +129,12 @@ for h in rnd.sample(cands, min(5, len(cands))):
     idx = rnd.sample(und_all, min(res[h]["uses"], len(und_all) // 2))
     cells, nu = measure(idx, v, window(x, y), site, frozenset(idx))
     ctl["CONTROL:" + h] = {"uses": len(idx), "undriven": nu, "cells": cells}
-    o = [k for k in by_dst[v] if k != h and res[k]["uses"] >= 3]
+# B (30 Dec): only non-empty codes count (an empty real code is "not measured", and empty = empty is no test): 5 hops with
+# >= 10 uses and a non-empty code (seed 106), against the most-used other source with a non-empty code (>= 3 uses)
+candsB = [h for h in cands if res[h]["cells"]]
+for h in random.Random(106).sample(candsB, min(5, len(candsB))):
+    v = h.split("->")[1]
+    o = [k for k in by_dst[v] if k != h and res[k]["uses"] >= 3 and res[k]["cells"]]
     if o:
         k = max(o, key=lambda q: res[q]["uses"])
         oth["OTHER:" + h] = {"other": k, "uses": res[k]["uses"], "differs": res[k]["cells"] != res[h]["cells"]}

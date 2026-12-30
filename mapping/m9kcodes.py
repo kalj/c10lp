@@ -98,8 +98,8 @@ json.dump(res, open(os.environ.get("M9KC_OUT", "out/m9kcodes.json"), "w"))
 #   A "undriven": for 5 real hops with >= 10 uses (seed 106), a fake hop of as many builds drawn from the same-site
 #     builds where the destination is UNDRIVEN; those builds are left out of its undriven set, so the test is not
 #     trivial. It must come out empty.
-#   B "other source": for the same hops, the code of a different source into the same destination with >= 3 uses at
-#     the same site (a different single source drives it there). It must differ from the real hop's code.
+#   B "other source": for 5 hops with >= 10 uses and a NON-EMPTY code, the code of the most-used different source into
+#     the same destination at the same site with a non-empty code (>= 3 uses). It must differ from the real hop's code.
 # Written next to the codes (<M9KC_OUT>_control.json), so the codes file is unchanged.
 import random
 rnd = random.Random(106); ctl = {}; oth = {}
@@ -113,7 +113,12 @@ for h in rnd.sample(sorted(x for x in res if res[x]["uses"] >= 10), min(5, sum(v
     s_idx = set(idx)
     und = [i for i in undriven(v, site) if i not in s_idx]
     ctl["CONTROL:" + h] = {"uses": len(idx), "cells": sorted(measure(idx, und, w))}
-    o = [x for x in by_dst[(v, site)] if x != h and res[x]["uses"] >= 3]
+# B (30 Dec): only non-empty codes count (an empty real code is "not measured"): 5 hops with >= 10 uses and a non-empty
+# code (seed 106), against the most-used other source into the same destination at the same site with a non-empty code
+candsB = sorted(x for x in res if res[x]["uses"] >= 10 and res[x]["cells"])
+for h in random.Random(106).sample(candsB, min(5, len(candsB))):
+    v = h.split("->")[1]; site = site_of(h)
+    o = [x for x in by_dst[(v, site)] if x != h and res[x]["uses"] >= 3 and res[x]["cells"]]
     if o:
         x = max(o, key=lambda k: res[k]["uses"])
         oth["OTHER:" + h] = {"other": x, "uses": res[x]["uses"], "differs": res[x]["cells"] != res[h]["cells"]}
