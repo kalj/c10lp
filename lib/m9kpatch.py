@@ -50,7 +50,10 @@ def cell(site: str, word: int, bit: int, layout=(9, 512)) -> tuple[int, int, int
     low, plane = lutpos.ROW[y]
     row, pos = LAYOUTS[layout](word, bit)
     byte = low - 14 - pos
-    if byte < 2:                      # same per-byte wrap as LUT cells: top of the frame, plane + 1
+    # per-byte wrap to the top of the frame, plane + 1 (as LUT cells), except byte 1 in planes 0-3: measured by
+    # Kepler's independent layout check (#106 C1, 4,416 Quartus ROM builds, 30 Dec): at row 18 (plane 2) Quartus keeps
+    # byte 1 in place, at row 11 (plane 4) it wraps; the only two rows with a byte-1 position
+    if byte < 1 or (byte == 1 and plane >= 4):
         plane += 1
         byte += 251 if plane >= 5 else 252
     return F[x] + row, byte, plane

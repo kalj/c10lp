@@ -1,5 +1,5 @@
 {
-"_what": "Corpus-swept evidence (#77 / #102 / #74, Karl 2026-12-29): certified PIPs whose every code bit is set in every Quartus corpus use (all 161,911 builds, raw bits), with at least 3 uses. Lifts holds made for lack of evidence (rim deferral, decision A, the single-probe-pass re-hold) and exempts from the rim rule, like identical-build evidence. Says nothing about a missing far bit.",
+"_what": "Corpus-swept evidence (#77 / #102 / #74, Karl 2026-12-29): certified PIPs whose every code bit is set in every Quartus corpus use (all 161,911 builds, raw bits), with at least 3 uses. Lifts holds made for lack of evidence (rim deferral, decision A, the single-probe-pass re-hold) and exempts from the rim rule, like identical-build evidence. Says nothing about a missing far bit. Dual (Kepler, 2026-12-30): every code bit of a swept PIP is also clear (k/K <= 0.1%) in the builds where its destination is undriven, so the code isn't made of bits set anyway: 0 of 93,010 above 1% (benny, results/own77/dual b4c7b35; seeded always-set codes 4 / 4 fail).",
 "source": "results/own77/sweep-rim (benny, 40012ad; table 0950dad); controls: 5,631 proven PIPs 0 flagged, 4 seeded wrong codes 4 flagged; power check research/74 e5a0887",
 "min_uses": 3,
 "groups": {

@@ -318,7 +318,8 @@ def summary(res: dict) -> str:
     return (f"{n} fresh designs: {len(cert)} certified ({100 * len(cert) // max(n, 1)}%, C2); decompiled and proven "
             f"equivalent {len(eq)}/{len(cert)} (C5); Quartus cross-check bit-identical {len(ident)}/{len(cert)}; "
             f"false certificates {len(false)} (C4){': ' + ', '.join(false) if false else ''}"
-            + (f"; cross-check didn't run {len(unver)}: {', '.join(unver)}" if unver else ""))
+            + (f"; NOT VERIFIED (Quartus build failed; neither identical nor false) {len(unver)}: {', '.join(unver)}"
+               if unver else ""))
 
 
 def main() -> int:
@@ -382,7 +383,7 @@ def main() -> int:
             os.replace(RES + ".tmp", RES)
             x = rec.get("xcheck", {})
             print(f"rd{s}: " + (f"certified in {rec['region']}, equivalent {rec['equivalent']}, cross-check "
-                                f"{'IDENTICAL' if rec['identical'] else 'DIFFERENT ' + str(x)}" if rec.get("certified")
+                                f"{'IDENTICAL' if rec['identical'] else ('NOT VERIFIED (Quartus build failed)' if rec.get('unverified') else 'DIFFERENT ' + str(x))}" if rec.get("certified")
                                 else f"not certified ({len(rec['tried'])} regions{', budget' if rec.get('budget') else ''})") + f", {rec['seconds']} s", flush=True)
     print(summary(res))
     return 0

@@ -455,7 +455,9 @@ class Strict:
     def corpus_swept() -> set:
         """Certified PIPs whose every code bit is set in every Quartus corpus use, with >= 3 uses (out/corpus_swept.json;
         benny's whole-corpus sweep, #77 / #102; Karl 2026-12-29): evidence at the position for the rim rule and for the
-        holds made for lack of evidence. It says nothing about a missing far bit (#74)."""
+        holds made for lack of evidence. With the dual (Kepler, 2026-12-30): every code bit is also clear where the
+        PIP's destination is undriven (0 of 93,010 above 1%; results/own77/dual), so the code isn't made of bits that are
+        set anyway. It says nothing about a missing far bit (#74)."""
         if Strict._SWEPT is None:
             import json
             p = os.path.join(HERE, "out", "corpus_swept.json")
