@@ -1,0 +1,44 @@
+[
+{
+"pip": "R24_X5_Y14_N0_I0->R24_X29_Y14_N0_I0",
+"bit": [
+1862,
+196,
+4
+],
+"verdict": "replicated",
+"with the PIP": [
+19384,
+21385
+],
+"destination undriven": [
+0,
+138360
+],
+"another source into the destination": [
+107,
+2166
+]
+},
+{
+"pip": "C4_X5_Y21_N0_I9->C16_X5_Y23_N0_I0",
+"bit": [
+238,
+218,
+0
+],
+"verdict": "replicated",
+"with the PIP": [
+407,
+411
+],
+"destination undriven": [
+0,
+161248
+],
+"another source into the destination": [
+53,
+252
+]
+}
+]
