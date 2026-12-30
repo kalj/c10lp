@@ -1,0 +1,8 @@
+2026-12-30 07:45:44 worktree c10lp-bl2 at 6195d92, 5056 inputs from copy.txt; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-bl2
+2026-12-30 07:47:43 sdecode: 574330 strict switches (573836 LAB pips, 494 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-bl
+2026-12-30 07:48:14 strict-db done: chipdb 7cbd1ef464f8bed3, tables 770d6b710d9c63e4, .fp 770d6b710d9c63e4
+2026-12-30 07:51:32 examples_check rc=0: examples (goald): PASS
+2026-12-30 07:51:32 start wd PGID 1179379 (300 from 190000, --jobs 16), big PGID 1179380 (60 from 191000, SV_MAXREG=120, --jobs 10); timeout 4 h each
+2026-12-30 08:16:41 wd rc=0: 300 fresh designs: 300 certified (100%, C2); decompiled and proven equivalent 300/300 (C5); Quartus cross-check bit-identical 300/300; false certificates 0 (C4)
+2026-12-30 08:16:41 big rc=0: 60 fresh designs: 60 certified (100%, C2); decompiled and proven equivalent 60/60 (C5); Quartus cross-check bit-identical 60/60; false certificates 0 (C4)
+2026-12-30 08:16:41 MemAvailable min 42 GB
