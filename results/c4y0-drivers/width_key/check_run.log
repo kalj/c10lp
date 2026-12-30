@@ -1,0 +1,49 @@
+{
+ "corpus builds read": 80737,
+ "half-B builds checked": 80737,
+ "hops >= 10 half-A uses": 7244,
+ "tested (class code placed)": 7242,
+ "groups": {
+  "class code = own code": 7159,
+  "own code differs: class code": 80,
+  "no class code (two sites, neither code a subset of the other)": 2,
+  "own code empty: class code": 3
+ },
+ "sweep (all corpus uses)": {
+  "pass": 7189,
+  "flag": 41,
+  "too few": 12
+ },
+ "sweep (held-out uses only)": {
+  "pass": 7189,
+  "flag": 41,
+  "too few": 12
+ },
+ "sweep by group": {
+  "class code = own code": {
+   "pass": 7112,
+   "flag": 36,
+   "too few": 11
+  },
+  "own code empty: class code": {
+   "pass": 3
+  },
+  "no class code (two sites, neither code a subset of the other)": {},
+  "own code differs: class code": {
+   "pass": 74,
+   "flag": 5,
+   "too few": 1
+  }
+ },
+ "dual": {
+  "0": 7126,
+  "(0, 0.1%]": 48,
+  "(0.1%, 1%]": 65,
+  "no live cell": 2,
+  "(1%, 10%]": 1
+ },
+ "dual cells set in the baseline (excepted)": 4,
+ "tests with K >= 10": 7242,
+ "control A (sweep seeds, >= 3 uses)": "44/44 flagged",
+ "control B (dual seeds)": "12/12 > 1%"
+}
