@@ -1,0 +1,31 @@
+4045 2-cell codes (>= 10 uses); 9 share a cell with an uncertified PIP elsewhere; 0 deviating sites; 0 classes with a tied majority; 4036 placed
+8624 new builds, 0 without .rbf
+{
+ "2-cell codes (>= 10 uses)": 4045,
+ "held out, uncertified other": 9,
+ "deviating sites": 0,
+ "tests": 4036,
+ "new builds": 8624,
+ "builds without .rbf": 0,
+ "sweep": {
+  "class code (= the site's own)": {
+   "pass": 3978,
+   "too few": 49
+  },
+  "held out: cell of an uncertified PIP elsewhere": {
+   "pass": 9
+  }
+ },
+ "dual": {
+  "class code (= the site's own)": {
+   "0": 4027
+  },
+  "held out: cell of an uncertified PIP elsewhere": {
+   "0": 9
+  }
+ },
+ "dual cells set in the baseline (excepted)": 0,
+ "tests with K >= 10": 4036,
+ "control A (sweep, seeded one-frame moves)": "24/24 flagged: PASS",
+ "control B (dual, seeded always-set cell)": "12/12 > 1%: PASS"
+}
