@@ -99,5 +99,18 @@ check("a column with its own code shows as a position class of 3 sites against 3
       len(pc) == 2 and all(sorted(map(len, v.values())) == [3, 3] for v in pc.values()), pc)
 codes["X->Y"] = {"uses": 9, "cells": []}
 check("a hop that is no block hop is reported, not judged", R.run(codes, own, lo)["counts"].get("not a block hop") == 1)
+codes, own, lo = world()
+for x, y in SITES:
+    d = f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I7"
+    a = (10 * x - 20, 8 * y, 3)
+    own[a].append((f"R4_X{x - 4}_Y{y}_N0_I1->{d}", d, True))
+    lo[d] = a
+    codes[f"C4_X{x - 1}_Y{y}_N0_I9->{d}"] = {"uses": 9, "cells": [[a[0] + 1, a[1], 3], [a[0] + 2, a[1] + (y == 4 and x == 25), 3]]}
+r = R.run(codes, own, lo)
+check("a hop into the block column's own local line is a block hop, anchored by the table, and judged (C1 at X25_Y4)",
+      "not a block hop" not in r["counts"] and r["counts"]["kinds measured"] == 4
+      and r["sites by number of deviating kinds"] == {"X25_Y4": 1}, r["counts"])
+codes["C4_X5_Y2_N0_I9->LOCAL_INTERCONNECT_X6_Y2_N0_I7"] = {"uses": 9, "cells": []}
+check("... a local line in another column is not", R.run(codes, own, lo)["counts"].get("not a block hop") == 1)
 print("PASS" if not fails else f"{fails} FAILED")
 sys.exit(bool(fails))

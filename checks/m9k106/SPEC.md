@@ -102,6 +102,8 @@ the table. Inputs: the codes file of `mapping/m9kcodes.py` (hop, uses, cells) an
   lacks, only the code's shape).
 - **Assumption R1:** the cell triples of the codes file use the table export's convention (frame, byte, plane).
   If not, C2 finds nothing and C6 fires everywhere; both are visible.
+- **Block hops** also include hops into or out of `LOCAL_INTERCONNECT` nodes of the block columns (X13, X25),
+  the block's own local lines; these destinations are in the routing table, so they get a table anchor.
 - **Assumption R2:** node names follow `KIND_X_Y_N_I`; other names are reported ("not a block hop"), not judged.
 - **Limits:** the measurement removes cells seen with the destination undriven, so a code bit that is also set by
   something common is lost upstream and shows only as C3 (size) or C5 (same code). A code wrong in the same way at

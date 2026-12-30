@@ -6,9 +6,11 @@ Reads only data and imports nothing from the main flow:
   CODES.json        {"<src>-><dst>": {"uses": n, "cells": [[frame, byte, plane], ...]}, ...}   (mapping/m9kcodes.py)
   TABLE.jsonl.gz    the routing table exported by checks/own77/export_bits.py (one line per PIP: bits, status)
 
-  python3 route_codes.py CODES.json TABLE.jsonl.gz [--min-uses 5] [--json OUT]
+  python3 route_codes.py CODES.json[,MORE.json] TABLE.jsonl.gz [--min-uses 5] [--block-columns 13,25] [--json OUT]
 
-A block hop is one whose source or destination is an M4K_* node; that node's X, Y is the hop's site.
+A block hop is one whose source or destination is an M4K_* node, or a LOCAL_INTERCONNECT node in a block column
+(--block-columns, default 13,25: the block's own local lines, where most hops into the block end; benny on #106);
+that node's X, Y is the hop's site (an M4K_* node first, else the destination, else the source).
 Its kind is (source kind, source index, destination kind, destination index, dx, dy), dx / dy = the other end's
 position relative to the site.  Hops of one kind at different sites are the same switch of the block's pattern.
 
@@ -35,6 +37,7 @@ import re
 import sys
 
 FAR_F, FAR_B = 12, 40
+COLS = {13, 25}
 NAME = re.compile(r"^(.*)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
 
 
@@ -64,10 +67,13 @@ def kind_site(hop):
     pu, pv = parse(u), parse(v)
     if not pu or not pv:
         return None
+    own_line = lambda p: p[0] == "LOCAL_INTERCONNECT" and p[1] in COLS  # noqa: E731
     if pu[0].startswith("M4K"):
         site, other = pu, pv
-    elif pv[0].startswith("M4K"):
+    elif pv[0].startswith("M4K") or own_line(pv):
         site, other = pv, pu
+    elif own_line(pu):
+        site, other = pu, pv
     else:
         return None
     return (pu[0], pu[3], pv[0], pv[3], other[1] - site[1], other[2] - site[2]), (site[1], site[2])
@@ -157,9 +163,15 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     js = a.pop(a.index("--json") + 1) if "--json" in a else None
     mu = int(a.pop(a.index("--min-uses") + 1)) if "--min-uses" in a else 5
+    if "--block-columns" in a:
+        COLS.clear()
+        COLS.update(int(x) for x in a.pop(a.index("--block-columns") + 1).split(","))
     a = [x for x in a if not x.startswith("--")]
     own, lo = load_table(a[1])
-    r = run(json.load(open(a[0])), own, lo, mu)
+    codes = {}
+    for p in a[0].split(","):
+        codes.update(json.load(open(p)))
+    r = run(codes, own, lo, mu)
     for k, v in r["counts"].items():
         print(f"{v:7d}  {k}")
     print("sites by number of deviating kinds:", dict(list(r["sites by number of deviating kinds"].items())[:12]))
