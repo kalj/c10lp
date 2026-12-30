@@ -1,5 +1,5 @@
 # bl2b at 6195d92 (worktree c10lp-bl2, nextpnr-bl2, default flags, tables 770d6b710d9c63e4)
-wd (1000 whole-die from 194000, --jobs 20) rc=143: 
-big (200, SV_MAXREG=120, from 196000, --jobs 10) rc=143: 
-unverified (cross-check build failed): none
-MemAvailable min 36 GB
+wd (1000 whole-die from 194000, --jobs 20) rc=0: 1000 fresh designs: 1000 certified (100%, C2); decompiled and proven equivalent 1000/1000 (C5); Quartus cross-check bit-identical 991/1000; false certificates 0 (C4); cross-check didn't run 9: rd194398, rd194394, rd194395, rd194401, rd194393, rd194396, rd194397, rd194399, rd194400
+big (200, SV_MAXREG=120, from 196000, --jobs 10) rc=0: 200 fresh designs: 198 certified (99%, C2); decompiled and proven equivalent 198/198 (C5); Quartus cross-check bit-identical 197/198; false certificates 0 (C4); cross-check didn't run 1: rd196088
+unverified (cross-check build failed): rd194398 rd194394 rd194395 rd194401 rd194393 rd194396 rd194397 rd194399 rd194400 rd196088
+MemAvailable min 38 GB
