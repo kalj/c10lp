@@ -1,0 +1,7 @@
+learned keys 8711 from ordinary certified switches; keys with more than one code: 1812
+C4 Y0 {'switches': 14563, 'certified now': 25, 'keyed (rule gives a home in the grid)': 12574, 'predicted (a learned code)': 3817, 'not certified, predicted': 3813, 'certified: prediction agrees': 3, 'certified: prediction differs': 1}
+C4 Y0 not keyed {'switches': 4939, 'certified now': 4, 'keyed (rule gives a home in the grid)': 0, 'predicted (a learned code)': 0}
+C4 Y1 I0-47 (I/O-driven) {'switches': 82, 'certified now': 1, 'keyed (rule gives a home in the grid)': 0, 'predicted (a learned code)': 0}
+C4 Y1 I48-59 {'switches': 6856, 'certified now': 6, 'keyed (rule gives a home in the grid)': 6068, 'predicted (a learned code)': 4347, 'not certified, predicted': 4343, 'certified: prediction agrees': 4, 'certified: prediction differs': 0}
+R4 X0 {'switches': 2251, 'certified now': 1, 'keyed (rule gives a home in the grid)': 2198, 'predicted (a learned code)': 939, 'not certified, predicted': 939}
+R4 X0 not keyed {'switches': 5702, 'certified now': 0, 'keyed (rule gives a home in the grid)': 0, 'predicted (a learned code)': 0}
