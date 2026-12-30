@@ -4,6 +4,7 @@ frames / bytes): per block hop, the cells set in every build that uses it, minus
 destination is undriven. Local; only the codes (cell lists) and counts leave.
   M9KC_ROUTES=dir(s, ':'-separated) M9KC_WORK=work dir with the .rbf  M9KC_OUT=codes.json  python3 mapping/m9kcodes.py"""
 import json, glob, os, sys, collections, gzip
+import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(HERE)
 sys.path[:0] = ["lib", "flow", "mapping"]; os.environ["C10LP_GOALD"] = "1"
 import switchmodel as S
@@ -22,7 +23,7 @@ def window(v):
             fs = [c[0] for c in cells]; bs = [(c[1], c[2]) for c in cells]
             win[v] = (min(fs) - 2, max(fs) + 2, {c[1] for c in cells} | {c[1] + d for c in cells for d in (-2, -1, 1, 2)})
     return win[v]
-base = open("out/lo_quartus_0000.rbf", "rb").read()
+base = open("out/lo_quartus_0000.rbf", "rb").read(); BASE = np.frombuffer(base, np.uint8)
 builds = []; bsite = []
 for f in sorted(g for D in DS for g in glob.glob(D + "/*.route.json")):
     d = json.load(open(f)); _, l, s, r = d["design"].split(":")[:4]
@@ -41,18 +42,43 @@ for f in sorted(g for D in DS for g in glob.glob(D + "/*.route.json")):
     for p in d["paths"].values():
         ns = [n[0] for n in p]
         for a, b in zip(ns, ns[1:]): hops.add(f"{a}->{b}"); dsts.add(b)
-    builds.append((hops, dsts, open(rb, "rb").read()))
+    builds.append((hops, dsts, np.frombuffer(open(rb, "rb").read(), np.uint8)))
     bsite.append(s)
-def cellset(rbf, w):
-    f0, f1, bytes_ = w; out = set()
-    for f in range(f0, f1 + 1):
-        o = 32 + f * 255
-        for i in bytes_:
-            if 0 <= i < 255:
-                x = rbf[o + i] & ~base[o + i]
-                for p in range(8):
-                    if x >> p & 1: out.add((f, i, p))
-    return out
+_WIDX = {}
+def widx(w):
+    """The window's byte offsets in the file (frames f0..f1 x the window's bytes in 0..254), cached per window.
+    (numpy, 30 Dec: same cells as the per-bit loop it replaces; docs/PERFORMANCE.md)"""
+    k = (w[0], w[1], tuple(sorted(w[2])))
+    if k not in _WIDX:
+        bs = np.array([i for i in sorted(w[2]) if 0 <= i < 255], dtype=np.int64)
+        fr = np.arange(w[0], w[1] + 1, dtype=np.int64)
+        _WIDX[k] = (32 + fr[:, None] * 255 + bs[None, :]).ravel(), fr, bs
+    return _WIDX[k]
+def cells_of(byts, w):
+    """Set bits of a window's byte vector (already masked against the baseline) as (frame, byte, plane) cells."""
+    off, fr, bs = widx(w)
+    out = []
+    for j in np.nonzero(byts)[0]:
+        x = int(byts[j]); f = int(fr[j // len(bs)]); i = int(bs[j % len(bs)])
+        out += [(f, i, p_) for p_ in range(8) if x >> p_ & 1]
+    return set(out)
+def site_of(h):
+    return bsite[use[h][0]]
+def undriven(v, site):
+    """Up to 300 builds where v is undriven, the hop's own site first (as m9kcodes_in.py): bits constant at a site
+    (its ROM, its output muxes) are then subtracted too. (30 Dec: with builds from anywhere, a same-site fake hop kept
+    3-4 cells in 3 of 5 controls on zen's 1,176-build corpus.)"""
+    same = [i for i, (hh, dd, b) in enumerate(builds) if v not in dd and bsite[i] == site]
+    rest = [i for i, (hh, dd, b) in enumerate(builds) if v not in dd and bsite[i] != site]
+    return (same + rest)[:300]
+def measure(idx_use, idx_und, w):
+    """Bitwise: AND over the builds that use the hop, minus OR over (up to 300) builds where the destination is
+    undriven, minus the baseline: the same set logic as before, on bytes."""
+    off = widx(w)[0]; nb = ~BASE[off]
+    inter = np.bitwise_and.reduce(np.stack([builds[i][2][off] for i in idx_use]), axis=0) & nb
+    if idx_und:
+        inter &= ~np.bitwise_or.reduce(np.stack([builds[i][2][off] for i in idx_und]), axis=0)
+    return cells_of(inter, w)
 use = collections.defaultdict(list)
 for i, (h, _d, _b) in enumerate(builds):
     for x in h:
@@ -61,10 +87,8 @@ res = {}; nowin = 0
 for h, idx in use.items():
     v = h.split("->")[1]; w = window(v)
     if not w: nowin += 1; continue
-    inter = set.intersection(*(cellset(builds[i][2], w) for i in idx))
-    und = [cellset(b, w) for (hh, dd, b) in builds if v not in dd][:300]
-    if und: inter -= set().union(*und)
-    res[h] = {"uses": len(idx), "cells": sorted(inter)}
+    und = undriven(v, site_of(h))
+    res[h] = {"uses": len(idx), "cells": sorted(measure(idx, und, w))}
 print(len(builds), "builds;", len(res), "hops measured;", nowin, "without a window")
 c = collections.Counter((min(v["uses"], 10) >= 3, len(v["cells"])) for v in res.values())
 print("(>=3 uses, code size):", sorted(c.items())[:20])
@@ -79,10 +103,8 @@ for h in rnd.sample(sorted(x for x in res if res[x]["uses"] >= 10), min(5, sum(v
     pool = [i for i in range(len(builds)) if bsite[i] == site and i not in u]
     if len(pool) < 3: continue
     idx = rnd.sample(pool, min(res[h]["uses"], len(pool)))
-    inter = set.intersection(*(cellset(builds[i][2], w) for i in idx))
-    und = [cellset(b, w) for (hh, dd, b) in builds if v not in dd][:300]
-    if und: inter -= set().union(*und)
-    ctl["CONTROL:" + h] = {"uses": len(idx), "cells": sorted(inter)}
+    und = undriven(v, site_of(h))
+    ctl["CONTROL:" + h] = {"uses": len(idx), "cells": sorted(measure(idx, und, w))}
 ok = all(not c["cells"] for c in ctl.values())
 print("control", "PASS (all empty)" if ok else "FAIL", [len(c["cells"]) for c in ctl.values()])
 json.dump({"control": ctl, "control_pass": ok}, open(os.environ.get("M9KC_OUT", "out/m9kcodes.json").replace(".json", "") + "_control.json", "w"))
