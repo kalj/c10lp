@@ -21,7 +21,7 @@ Typical first session (about 14 compiles):
   python3 xdev.py build --jobs 2
   python3 xdev.py report
 
-Environment: QUARTUS_BIN (default ~/intelFPGA_lite/21.1/quartus/bin).
+Environment: QUARTUS_BIN (default /opt/intelFPGA_lite/21.1/quartus/bin; moved from ~/intelFPGA_lite on 30 Dec).
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ import rbfgeom  # noqa: E402
 # byte-identical (two runs each way).  A default only: an _JAVA_OPTIONS already set is kept.
 os.environ.setdefault("_JAVA_OPTIONS", "-XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -XX:+UseSerialGC")
 QUARTUS_BIN = os.environ.get("QUARTUS_BIN",
-                             os.path.expanduser("~/intelFPGA_lite/21.1/quartus/bin"))
+                             "/opt/intelFPGA_lite/21.1/quartus/bin")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 
 # Determinism settings copied from Cyclone_CRAM_Mapper fuzz/config.py.
