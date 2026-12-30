@@ -30,7 +30,7 @@ per-build bits stay on benny. These files hold hop names, cell positions, counts
 | H4: some destination lines have 3-cell codes | lines where every code is 3+ | **refuted:** 0 lines; the 68 lines with an oversized code also have 1- and 2-cell codes |
 | H8: the oversized code contains its class's 2-cell code (kind, column, y mod 4, from other sites) | subset test | **217 of the 241 testable** (27 C4, 98 control input, 92 R4); 24 don't; 353 have no 2-cell code of their class elsewhere (243 of them control inputs) |
 
-- **After H1 + H3** (`companion.py`): 170 codes come out with 2 cells, 339 keep 3+ and 25 drop below 2.
+- **After H1 + H3** (`companion.py`): 170 codes come out with 2 cells, 399 keep 3+ and 25 drop below 2.
 - **Low contrast is the common factor:**
   - The oversized R4 / C4 codes have few builds where another source drives the same destination: median 30 and 8,
     against 69 and 77 for the 2-cell codes of the same kinds.
