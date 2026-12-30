@@ -1,0 +1,4021 @@
+{
+ "C4_X24_Y2_N0_I23->C4_X24_Y0_N0_I44": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y2_N0_I5"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "C4_X40_Y2_N0_I21->C4_X40_Y0_N0_I37": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X20_Y2_N0_I4->C4_X20_Y0_N0_I1": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X21_Y1_N0_I29"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X17_Y1_N0_I31",
+    "cells set": 0,
+    "build set": "rp_02"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "LE_BUFFER_X24_Y2_N0_I25->C4_X24_Y0_N0_I37": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I0"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X25_Y1_N0_I2",
+    "cells set": 0,
+    "build set": "c4y0_32"
+   },
+   {
+    "next": "C4_X24_Y2_N0_I0",
+    "cells set": 0,
+    "build set": "c4y1_13"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I2",
+    "cells set": 0,
+    "build set": "c4y1_14"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I2",
+    "cells set": 0,
+    "build set": "c4y1_3"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I2",
+    "cells set": 0,
+    "build set": "c4y1_12"
+   },
+   {
+    "next": "C4_X24_Y2_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_34"
+   },
+   {
+    "next": "C4_X24_Y2_N0_I0",
+    "cells set": 0,
+    "build set": "rp_00"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I2",
+    "cells set": 0,
+    "build set": "rp_02"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I17",
+    "cells set": 0,
+    "build set": "rp_04"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "LE_BUFFER_X17_Y2_N0_I12->C4_X17_Y0_N0_I15": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I11"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_23"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   }
+  ],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X24_Y2_N0_I21->C4_X24_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_33"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_30"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_29"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_29"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_13"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_15"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "rp_01"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_04"
+   }
+  ],
+  "usual next hop builds": 39,
+  "usual next hop, all cells set": 39
+ },
+ "C4_X24_Y2_N0_I22->C4_X24_Y0_N0_I41": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I13"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X33_Y2_N0_I10->C4_X33_Y0_N0_I15": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I11"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_11"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_50"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_24"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "LE_BUFFER_X17_Y3_N0_I17->C4_X17_Y0_N0_I26": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I2"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_30"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X14_Y2_N0_I17",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I2",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y1_10"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y1_14"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I2",
+    "cells set": 0,
+    "build set": "c4y1_4"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_29"
+   },
+   {
+    "next": "R4_X14_Y2_N0_I17",
+    "cells set": 0,
+    "build set": "c4y0_3"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I2",
+    "cells set": 0,
+    "build set": "c4y1_8"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_2"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_17"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "r4x0_1"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y1_1"
+   },
+   {
+    "next": "R4_X14_Y2_N0_I17",
+    "cells set": 0,
+    "build set": "rp_06"
+   }
+  ],
+  "usual next hop builds": 33,
+  "usual next hop, all cells set": 33
+ },
+ "LE_BUFFER_X33_Y2_N0_I21->C4_X33_Y0_N0_I31": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_34"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y1_16"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "rp_03"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "LE_BUFFER_X33_Y2_N0_I21->C4_X33_Y0_N0_I35": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I1"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_40"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y1_14"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_15"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_15"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_39"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   }
+  ],
+  "usual next hop builds": 35,
+  "usual next hop, all cells set": 35
+ },
+ "LE_BUFFER_X17_Y2_N0_I14->C4_X17_Y0_N0_I23": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I5"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I22",
+    "cells set": 0,
+    "build set": "c4y0_27"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I22",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I22",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I5",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I22",
+    "cells set": 0,
+    "build set": "c4y0_11"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I9",
+    "cells set": 0,
+    "build set": "c4y0_41"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I22",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I9",
+    "cells set": 0,
+    "build set": "c4y0_17"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I5",
+    "cells set": 0,
+    "build set": "c4y0_26"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I5",
+    "cells set": 0,
+    "build set": "c4y0_49"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I5",
+    "cells set": 0,
+    "build set": "rp_02"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I5",
+    "cells set": 0,
+    "build set": "rp_09"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X24_Y2_N0_I19->C4_X24_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "r4x0_0"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_12"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_35"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_29"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_28"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_3"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_10"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_02"
+   }
+  ],
+  "usual next hop builds": 34,
+  "usual next hop, all cells set": 34
+ },
+ "LE_BUFFER_X33_Y3_N0_I6->C4_X33_Y0_N0_I6": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I0"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "r4x0_2"
+   },
+   {
+    "next": "R4_X34_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_40"
+   },
+   {
+    "next": "R4_X30_Y2_N0_I31",
+    "cells set": 0,
+    "build set": "c4y1_13"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "C4_X4_Y2_N0_I12->C4_X4_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X5_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "C4_X24_Y2_N0_I20->C4_X24_Y0_N0_I33": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I1"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X21_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "rp_05"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X17_Y4_N0_I14->C4_X17_Y0_N0_I21": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I7"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y3_N0_I28",
+    "cells set": 0,
+    "build set": "c4y0_33"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I23",
+    "cells set": 0,
+    "build set": "c4y1_10"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I6",
+    "cells set": 0,
+    "build set": "c4y1_10"
+   },
+   {
+    "next": "R4_X14_Y3_N0_I28",
+    "cells set": 0,
+    "build set": "c4y0_11"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I23",
+    "cells set": 0,
+    "build set": "c4y0_9"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_9"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_12"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y1_4"
+   },
+   {
+    "next": "R4_X14_Y3_N0_I33",
+    "cells set": 0,
+    "build set": "c4y1_12"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_29"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_21"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I23",
+    "cells set": 0,
+    "build set": "c4y0_21"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_8"
+   },
+   {
+    "next": "R4_X14_Y3_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_43"
+   },
+   {
+    "next": "R4_X14_Y2_N0_I31",
+    "cells set": 0,
+    "build set": "c4y0_31"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I23",
+    "cells set": 0,
+    "build set": "c4y0_31"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_49"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I6",
+    "cells set": 0,
+    "build set": "c4y0_47"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I23",
+    "cells set": 0,
+    "build set": "c4y0_48"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I6",
+    "cells set": 0,
+    "build set": "rp_06"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "rp_03"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "rp_08"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X24_Y2_N0_I8->C4_X24_Y0_N0_I13": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I11"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X21_Y1_N0_I26",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I26",
+    "cells set": 0,
+    "build set": "rp_01"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "LE_BUFFER_X17_Y2_N0_I23->C4_X17_Y0_N0_I35": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I1"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_43"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "rp_06"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "rp_01"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "rp_01"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "rp_07"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "rp_04"
+   }
+  ],
+  "usual next hop builds": 31,
+  "usual next hop, all cells set": 31
+ },
+ "LE_BUFFER_X24_Y2_N0_I17->C4_X24_Y0_N0_I25": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I2"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_30"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y1_5"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_36"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_1"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_12"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_42"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_18"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_28"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_2"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_13"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "rp_00"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "rp_00"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "rp_07"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "rp_02"
+   }
+  ],
+  "usual next hop builds": 29,
+  "usual next hop, all cells set": 29
+ },
+ "C4_X24_Y2_N0_I21->C4_X24_Y0_N0_I37": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X24_Y2_N0_I4->C4_X24_Y0_N0_I5": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I14"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X25_Y1_N0_I15",
+    "cells set": 0,
+    "build set": "c4y0_21"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I15",
+    "cells set": 0,
+    "build set": "c4y0_25"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I29",
+    "cells set": 0,
+    "build set": "c4y1_15"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I15",
+    "cells set": 0,
+    "build set": "c4y1_6"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I29",
+    "cells set": 0,
+    "build set": "c4y0_31"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I29",
+    "cells set": 0,
+    "build set": "rp_07"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I29",
+    "cells set": 0,
+    "build set": "rp_07"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "C4_X24_Y3_N0_I23->C4_X24_Y0_N0_I44": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y2_N0_I5"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "LE_BUFFER_X24_Y2_N0_I21->C4_X24_Y0_N0_I33": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I1"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X21_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_36"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_1"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_35"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y1_1"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "LE_BUFFER_X33_Y2_N0_I23->C4_X33_Y0_N0_I35": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I1"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_40"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_11"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y1_0"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_46"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "rp_02"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X17_Y2_N0_I21->C4_X17_Y0_N0_I35": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I1"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_9"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_42"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y1_17"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_46"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "rp_06"
+   }
+  ],
+  "usual next hop builds": 32,
+  "usual next hop, all cells set": 32
+ },
+ "C4_X17_Y2_N0_I23->C4_X17_Y0_N0_I47": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I8"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X18_Y1_N0_I7",
+    "cells set": 0,
+    "build set": "c4y0_48"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X17_Y2_N0_I21->C4_X17_Y0_N0_I31": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_26"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "rp_00"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "rp_09"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "rp_04"
+   }
+  ],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "C4_X33_Y4_N0_I17->C4_X33_Y0_N0_I21": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I7"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "C4_X17_Y2_N0_I22->C4_X17_Y0_N0_I43": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I13"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I31",
+    "cells set": 0,
+    "build set": "c4y1_5"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "LE_BUFFER_X33_Y2_N0_I8->C4_X33_Y0_N0_I15": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I11"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y1_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_41"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_15"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_15"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "rp_00"
+   }
+  ],
+  "usual next hop builds": 31,
+  "usual next hop, all cells set": 31
+ },
+ "C4_X33_Y2_N0_I22->C4_X33_Y0_N0_I43": {
+  "verdict": "companion (cells off whenever the usual line is undriven; set only where another net drives it)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I13"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 1,
+    "build set": "c4y0_33"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_33"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_32"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_15"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_3"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_3"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_8"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "rp_07"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25,
+  "builds where the usual line is driven by another net": 1
+ },
+ "C4_X40_Y2_N0_I23->C4_X40_Y0_N0_I44": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y2_N0_I5"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X37_Y1_N0_I27",
+    "cells set": 0,
+    "build set": "c4y0_7"
+   },
+   {
+    "next": "R4_X37_Y1_N0_I27",
+    "cells set": 0,
+    "build set": "c4y1_4"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "C4_X8_Y2_N0_I19->C4_X8_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X8_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "C4_X17_Y3_N0_I17->C4_X17_Y0_N0_I21": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I7"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "LE_BUFFER_X33_Y2_N0_I8->C4_X33_Y0_N0_I11": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I9"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "rp_06"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "rp_01"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "rp_04"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "C4_X17_Y3_N0_I18->C4_X17_Y0_N0_I26": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I2"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X18_Y2_N0_I2",
+    "cells set": 0,
+    "build set": "c4y0_2"
+   }
+  ],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X17_Y2_N0_I20->C4_X16_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X16_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X17_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_9"
+   },
+   {
+    "next": "R4_X13_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y1_2"
+   },
+   {
+    "next": "R4_X17_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_26"
+   },
+   {
+    "next": "R4_X13_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "rp_01"
+   }
+  ],
+  "usual next hop builds": 31,
+  "usual next hop, all cells set": 31
+ },
+ "LE_BUFFER_X33_Y2_N0_I6->C4_X33_Y0_N0_I11": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I9"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "c4y0_5"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "c4y1_14"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I24",
+    "cells set": 0,
+    "build set": "c4y0_15"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "c4y1_6"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "c4y0_43"
+   }
+  ],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "C4_X40_Y2_N0_I23->C4_X40_Y0_N0_I45": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X17_Y2_N0_I6->C4_X17_Y0_N0_I11": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I9"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X18_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "r4x0_0"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "c4y1_10"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "c4y1_3"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "c4y0_50"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I24",
+    "cells set": 0,
+    "build set": "c4y0_39"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I24",
+    "cells set": 0,
+    "build set": "c4y1_8"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X1_Y2_N0_I21->C4_X1_Y0_N0_I31": {
+  "verdict": "companion (cells off whenever the usual line is undriven; set only where another net drives it)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X1_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X0_Y1_N0_I86",
+    "cells set": 0,
+    "build set": "r4x0_2"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_11"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 1,
+    "build set": "c4y0_11"
+   },
+   {
+    "next": "R4_X0_Y1_N0_I86",
+    "cells set": 0,
+    "build set": "c4y0_42"
+   },
+   {
+    "next": "R4_X0_Y1_N0_I86",
+    "cells set": 0,
+    "build set": "c4y1_17"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y1_0"
+   },
+   {
+    "next": "R4_X0_Y1_N0_I86",
+    "cells set": 0,
+    "build set": "c4y0_39"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_14"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_2"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_17"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_46"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_49"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25,
+  "builds where the usual line is driven by another net": 1
+ },
+ "LE_BUFFER_X1_Y2_N0_I19->C4_X1_Y0_N0_I31": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X1_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_23"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_19"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_1"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_39"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_17"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_43"
+   },
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "rp_03"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "C4_X33_Y2_N0_I23->C4_X33_Y0_N0_I47": {
+  "verdict": "companion (cells off whenever the usual line is undriven; set only where another net drives it)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I8"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y1_N0_I7",
+    "cells set": 0,
+    "build set": "c4y0_28"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I25",
+    "cells set": 2,
+    "build set": "rp_00"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I25",
+    "cells set": 0,
+    "build set": "rp_01"
+   }
+  ],
+  "usual next hop builds": 28,
+  "usual next hop, all cells set": 28,
+  "builds where the usual line is driven by another net": 1
+ },
+ "C4_X40_Y2_N0_I22->C4_X40_Y0_N0_I41": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I13"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "C4_X1_Y2_N0_I19->C4_X1_Y0_N0_I31": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X1_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X2_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "rp_02"
+   }
+  ],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X33_Y2_N0_I17->C4_X33_Y0_N0_I27": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I2"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_6"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_41"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y1_12"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "c4y0_39"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 0,
+    "build set": "r4x0_3"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y1_6"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "rp_08"
+   }
+  ],
+  "usual next hop builds": 33,
+  "usual next hop, all cells set": 33
+ },
+ "LE_BUFFER_X24_Y2_N0_I6->C4_X24_Y0_N0_I5": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I14"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X25_Y1_N0_I15",
+    "cells set": 0,
+    "build set": "c4y0_3"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "LE_BUFFER_X33_Y2_N0_I4->C4_X33_Y0_N0_I7": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I14",
+   "R4_X34_Y1_N0_I13"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 29,
+  "usual next hop, all cells set": 26
+ },
+ "LE_BUFFER_X17_Y3_N0_I6->C4_X17_Y0_N0_I6": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I0"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_32"
+   },
+   {
+    "next": "R4_X14_Y2_N0_I31",
+    "cells set": 0,
+    "build set": "c4y0_12"
+   },
+   {
+    "next": "R4_X14_Y2_N0_I31",
+    "cells set": 0,
+    "build set": "c4y0_39"
+   },
+   {
+    "next": "R4_X18_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_8"
+   }
+  ],
+  "usual next hop builds": 29,
+  "usual next hop, all cells set": 29
+ },
+ "C4_X17_Y4_N0_I17->C4_X17_Y0_N0_I21": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I7"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X18_Y1_N0_I6",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "LE_BUFFER_X24_Y2_N0_I6->C4_X24_Y0_N0_I9": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I10"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X25_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_32"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_9"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I28",
+    "cells set": 0,
+    "build set": "c4y0_12"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_41"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y0_3"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I6",
+    "cells set": 0,
+    "build set": "c4y0_10"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I28",
+    "cells set": 0,
+    "build set": "rp_06"
+   },
+   {
+    "next": "R4_X25_Y1_N0_I6",
+    "cells set": 0,
+    "build set": "cert3_builds"
+   }
+  ],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "C4_X17_Y3_N0_I13->C4_X17_Y0_N0_I6": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "LE_BUFFER_X17_Y2_N0_I22->C4_X16_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X16_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X13_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_11"
+   },
+   {
+    "next": "R4_X17_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_26"
+   }
+  ],
+  "usual next hop builds": 31,
+  "usual next hop, all cells set": 31
+ },
+ "LE_BUFFER_X17_Y2_N0_I8->C4_X17_Y0_N0_I11": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I9"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X18_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "r4x0_2"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "c4y0_12"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I24",
+    "cells set": 0,
+    "build set": "c4y1_14"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I24",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "c4y0_26"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I10",
+    "cells set": 0,
+    "build set": "r4x0_1"
+   },
+   {
+    "next": "R4_X14_Y1_N0_I24",
+    "cells set": 0,
+    "build set": "c4y0_48"
+   }
+  ],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X33_Y2_N0_I19->C4_X33_Y0_N0_I31": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_5"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I4",
+    "cells set": 0,
+    "build set": "c4y0_26"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_26"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "LE_BUFFER_X33_Y2_N0_I22->C4_X32_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X32_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X33_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_32"
+   },
+   {
+    "next": "R4_X33_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_05"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "LE_BUFFER_X33_Y4_N0_I14->C4_X33_Y0_N0_I21": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I7"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "c4y0_33"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I23",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X30_Y3_N0_I28",
+    "cells set": 0,
+    "build set": "c4y0_50"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I23",
+    "cells set": 0,
+    "build set": "c4y0_34"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I23",
+    "cells set": 0,
+    "build set": "c4y0_34"
+   },
+   {
+    "next": "R4_X30_Y3_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_4"
+   },
+   {
+    "next": "R4_X34_Y2_N0_I14",
+    "cells set": 0,
+    "build set": "rp_03"
+   }
+  ],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "C4_X33_Y3_N0_I13->C4_X33_Y0_N0_I6": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "C4_X33_Y3_N0_I17->C4_X33_Y0_N0_I21": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I7"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X1_Y2_N0_I27->C4_X1_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X1_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X15_Y2_N0_I11->C4_X16_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X16_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "LE_BUFFER_X8_Y2_N0_I19->C4_X8_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X8_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_51"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_13"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_46"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_46"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_49"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_03"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X22_Y2_N0_I14->C4_X24_Y0_N0_I41": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I13"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X9_Y2_N0_I22->C4_X8_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X8_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_43"
+   }
+  ],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X15_Y2_N0_I24->C4_X17_Y0_N0_I23": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I5"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X22_Y2_N0_I28->C4_X24_Y0_N0_I33": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I1"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X16_Y2_N0_I31->C4_X17_Y0_N0_I43": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I13"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I31",
+    "cells set": 0,
+    "build set": "c4y0_14"
+   }
+  ],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X23_Y2_N0_I15->C4_X24_Y0_N0_I45": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X22_Y2_N0_I5->C4_X24_Y0_N0_I17": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I10"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "LE_BUFFER_X9_Y2_N0_I25->C4_X9_Y0_N0_I39": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X10_Y1_N0_I15"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X10_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "r4x0_0"
+   },
+   {
+    "next": "R4_X10_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_35"
+   },
+   {
+    "next": "R4_X6_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_15"
+   },
+   {
+    "next": "R4_X10_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_50"
+   },
+   {
+    "next": "R4_X10_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_04"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "R4_X16_Y4_N0_I7->C4_X17_Y0_N0_I21": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I7"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X16_Y2_N0_I24->C4_X17_Y0_N0_I23": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I5"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X21_Y2_N0_I18->C4_X21_Y0_N0_I3": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X22_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X23_Y2_N0_I28->C4_X24_Y0_N0_I33": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I1"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X23_Y2_N0_I27->C4_X24_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X17_Y2_N0_I10->C4_X17_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "R4_X23_Y2_N0_I26->C4_X24_Y0_N0_I25": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I2"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X18_Y3_N0_I19->C4_X17_Y0_N0_I6": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X15_Y2_N0_I14->C4_X17_Y0_N0_I43": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I13"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X23_Y3_N0_I32->C4_X24_Y0_N0_I44": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y2_N0_I5"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X18_Y4_N0_I24->C4_X17_Y0_N0_I21": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I7"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y2_N0_I31",
+    "cells set": 0,
+    "build set": "c4y0_1"
+   }
+  ],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X15_Y2_N0_I7->C4_X17_Y0_N0_I23": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I5"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X15_Y2_N0_I27->C4_X16_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X16_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X9_Y2_N0_I18->C4_X8_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X8_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_11"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_17"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_7"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_8"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_47"
+   }
+  ],
+  "usual next hop builds": 28,
+  "usual next hop, all cells set": 28
+ },
+ "R4_X19_Y2_N0_I27->C4_X21_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X22_Y1_N0_I31"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "R4_X23_Y2_N0_I8->C4_X24_Y0_N0_I25": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I2"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X22_Y2_N0_I20->C4_X24_Y0_N0_I9": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I10"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X21_Y1_N0_I28",
+    "cells set": 0,
+    "build set": "rp_07"
+   }
+  ],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X22_Y2_N0_I15->C4_X24_Y0_N0_I45": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X15_Y2_N0_I10->C4_X16_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X16_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X20_Y2_N0_I17->C4_X20_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X21_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X18_Y2_N0_I33->C4_X17_Y0_N0_I35": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I1"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X14_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "c4y0_50"
+   }
+  ],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "R4_X16_Y2_N0_I12->C4_X17_Y0_N0_I35": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I1"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X23_Y2_N0_I10->C4_X24_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X21_Y2_N0_I30->C4_X21_Y0_N0_I39": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X22_Y1_N0_I15"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X20_Y2_N0_I10->C4_X21_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X22_Y1_N0_I31"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "LE_BUFFER_X9_Y2_N0_I20->C4_X8_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X8_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_9"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X9_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_06"
+   }
+  ],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X18_Y2_N0_I11->C4_X20_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X20_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X16_Y2_N0_I26->C4_X17_Y0_N0_I27": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I2",
+   "R4_X18_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X18_Y2_N0_I32->C4_X17_Y0_N0_I47": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X17_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X23_Y2_N0_I23->C4_X24_Y0_N0_I17": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I10"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X21_Y1_N0_I26",
+    "cells set": 0,
+    "build set": "c4y0_33"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I26",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I26",
+    "cells set": 0,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I26",
+    "cells set": 0,
+    "build set": "c4y1_14"
+   },
+   {
+    "next": "R4_X21_Y1_N0_I26",
+    "cells set": 0,
+    "build set": "rp_03"
+   }
+  ],
+  "usual next hop builds": 20,
+  "usual next hop, all cells set": 20
+ },
+ "R4_X18_Y2_N0_I27->C4_X20_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X20_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X20_Y2_N0_I13->C4_X21_Y0_N0_I39": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X22_Y1_N0_I15"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X21_Y2_N0_I18->C4_X20_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X21_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X25_Y2_N0_I12->C4_X24_Y0_N0_I33": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I1"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X32_Y2_N0_I21->C4_X33_Y0_N0_I15": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I11"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "R4_X31_Y2_N0_I10->C4_X33_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X24_Y2_N0_I30->C4_X24_Y0_N0_I37": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 18,
+  "usual next hop, all cells set": 18
+ },
+ "R4_X36_Y2_N0_I27->C4_X36_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X36_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X32_Y3_N0_I26->C4_X33_Y0_N0_I26": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I2"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X38_Y2_N0_I3->C4_X40_Y0_N0_I9": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I10"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X37_Y2_N0_I29->C4_X37_Y0_N0_I39": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X38_Y1_N0_I15"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X33_Y3_N0_I26->C4_X33_Y0_N0_I26": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I2"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I19",
+    "cells set": 0,
+    "build set": "rp_05"
+   }
+  ],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X38_Y2_N0_I15->C4_X40_Y0_N0_I45": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 31,
+  "usual next hop, all cells set": 31
+ },
+ "R4_X33_Y2_N0_I31->C4_X33_Y0_N0_I43": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I13",
+   "R4_X30_Y1_N0_I31"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y1_N0_I12",
+    "cells set": 0,
+    "build set": "c4y1_12"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X34_Y2_N0_I22->C4_X33_Y0_N0_I15": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I11"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X25_Y3_N0_I32->C4_X24_Y0_N0_I44": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y2_N0_I5"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X37_Y2_N0_I30->C4_X37_Y0_N0_I39": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X38_Y1_N0_I15"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X33_Y2_N0_I23->C4_X33_Y0_N0_I19": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I10"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X32_Y2_N0_I10->C4_X32_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X32_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X33_Y2_N0_I32->C4_X33_Y0_N0_I47": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X38_Y2_N0_I4->C4_X40_Y0_N0_I13": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I11"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X24_Y2_N0_I18->C4_X24_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I14"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X32_Y2_N0_I28->C4_X33_Y0_N0_I35": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I1"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X31_Y2_N0_I4->C4_X33_Y0_N0_I15": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I11"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X34_Y2_N0_I24->C4_X33_Y0_N0_I23": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I5"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X38_Y2_N0_I11->C4_X40_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X31_Y2_N0_I11->C4_X32_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X32_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X32_Y2_N0_I4->C4_X33_Y0_N0_I15": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I11"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "R4_X32_Y2_N0_I15->C4_X33_Y0_N0_I47": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 28,
+  "usual next hop, all cells set": 28
+ },
+ "R4_X24_Y2_N0_I25->C4_X24_Y0_N0_I25": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I2"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X24_Y2_N0_I14->C4_X24_Y0_N0_I41": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I13"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X39_Y2_N0_I2->C4_X40_Y0_N0_I5": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I14"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X32_Y2_N0_I23->C4_X33_Y0_N0_I19": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I10"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X34_Y2_N0_I32->C4_X33_Y0_N0_I47": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X24_Y2_N0_I26->C4_X24_Y0_N0_I25": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I2"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X34_Y2_N0_I19->C4_X33_Y0_N0_I7": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I14"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X37_Y2_N0_I0->C4_X37_Y0_N0_I3": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X38_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X33_Y2_N0_I26->C4_X33_Y0_N0_I27": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I2",
+   "R4_X34_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X26_Y2_N0_I17->C4_X28_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X29_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X34_Y3_N0_I19->C4_X33_Y0_N0_I6": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I0"
+  ],
+  "different next hop": [
+   {
+    "next": "C4_X33_Y0_N0_I47",
+    "cells set": 0,
+    "build set": "c4y0_16"
+   }
+  ],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X24_Y2_N0_I32->C4_X24_Y0_N0_I45": {
+  "verdict": "no clean evidence (every different-next-hop build has the usual line driven by another net)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I8"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X21_Y1_N0_I24",
+    "cells set": 1,
+    "build set": "c4y0_31"
+   }
+  ],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21,
+  "builds where the usual line is driven by another net": 1
+ },
+ "R4_X39_Y2_N0_I11->C4_X40_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X38_Y2_N0_I11->C4_X37_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X38_Y1_N0_I31"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X24_Y2_N0_I13->C4_X24_Y0_N0_I37": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I0"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X32_Y2_N0_I12->C4_X33_Y0_N0_I35": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I1"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "R4_X25_Y2_N0_I33->C4_X24_Y0_N0_I33": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I1"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X21_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "rp_07"
+   }
+  ],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X29_Y2_N0_I11->C4_X28_Y0_N0_I29": {
+  "verdict": "no clean evidence (every different-next-hop build has the usual line driven by another net)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X28_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X25_Y1_N0_I18",
+    "cells set": 1,
+    "build set": "c4y0_38"
+   }
+  ],
+  "usual next hop builds": 56,
+  "usual next hop, all cells set": 56,
+  "builds where the usual line is driven by another net": 1
+ },
+ "R4_X36_Y2_N0_I11->C4_X37_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X38_Y1_N0_I31"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "R4_X26_Y2_N0_I18->C4_X28_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X29_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "R4_X32_Y2_N0_I27->C4_X33_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X24_Y2_N0_I4->C4_X24_Y0_N0_I13": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I11"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X28_Y2_N0_I27->C4_X28_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X28_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "R4_X24_Y2_N0_I17->C4_X24_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I14"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X32_Y4_N0_I7->C4_X33_Y0_N0_I21": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I7"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X32_Y2_N0_I6->C4_X33_Y0_N0_I19": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I10"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X31_Y2_N0_I15->C4_X33_Y0_N0_I47": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I8"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X34_Y1_N0_I7",
+    "cells set": 0,
+    "build set": "c4y0_41"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I7",
+    "cells set": 0,
+    "build set": "c4y1_16"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I7",
+    "cells set": 0,
+    "build set": "c4y0_10"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X25_Y2_N0_I32->C4_X24_Y0_N0_I45": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X24_Y1_N0_I8"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X35_Y2_N0_I11->C4_X37_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X38_Y1_N0_I31"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X30_Y2_N0_I27->C4_X32_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X32_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X32_Y2_N0_I10->C4_X33_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "R4_X8_Y2_N0_I13->C4_X9_Y0_N0_I39": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X10_Y1_N0_I15"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X9_Y2_N0_I0->C4_X9_Y0_N0_I3": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X10_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "C4_X4_Y2_N0_I19->C4_X4_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X4_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X39_Y2_N0_I4->C4_X40_Y0_N0_I13": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I11"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X5_Y2_N0_I0->C4_X4_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X5_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X9_Y2_N0_I27->C4_X9_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X9_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X8_Y2_N0_I11->C4_X9_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X9_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X39_Y2_N0_I5->C4_X40_Y0_N0_I17": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I10"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "C4_X33_Y2_N0_I18->C4_X33_Y0_N0_I27": {
+  "verdict": "companion (cells off whenever the usual line is undriven; set only where another net drives it)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I2"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_7"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_12"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 1,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 1,
+    "build set": "c4y1_14"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I0",
+    "cells set": 1,
+    "build set": "c4y0_41"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_8"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "rp_00"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 1,
+    "build set": "rp_04"
+   }
+  ],
+  "usual next hop builds": 97,
+  "usual next hop, all cells set": 97,
+  "builds where the usual line is driven by another net": 4
+ },
+ "R4_X40_Y2_N0_I1->C4_X40_Y0_N0_I5": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I14"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X6_Y2_N0_I27->C4_X8_Y0_N0_I29": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X8_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 26,
+  "usual next hop, all cells set": 26
+ },
+ "R4_X39_Y2_N0_I8->C4_X40_Y0_N0_I25": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X40_Y1_N0_I2"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X9_Y2_N0_I18->C4_X9_Y0_N0_I3": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X10_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X8_Y2_N0_I27->C4_X9_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X9_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "R4_X7_Y2_N0_I10->C4_X9_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X9_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 23,
+  "usual next hop, all cells set": 23
+ },
+ "C4_X21_Y2_N0_I21->C4_X21_Y0_N0_I39": {
+  "verdict": "companion (cells off whenever the usual line is undriven; set only where another net drives it)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X22_Y1_N0_I15"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_51"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_30"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_27"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_27"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_27"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_27"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_27"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 1,
+    "build set": "c4y1_5"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_5"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_5"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_5"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_32"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_22"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_36"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_23"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_23"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_23"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_23"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_23"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_0"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_6"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_6"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_6"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_19"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_19"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_1"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 1,
+    "build set": "c4y0_9"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_9"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_9"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_9"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_9"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_9"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_35"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_2"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 1,
+    "build set": "c4y0_20"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_3"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_41"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 1,
+    "build set": "c4y0_15"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 1,
+    "build set": "c4y1_17"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_4"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y1_4"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_21"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 1,
+    "build set": "c4y0_28"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_0"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_50"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_24"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "r4x0_3"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_34"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_34"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_34"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_34"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_16"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_16"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_11"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_8"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_8"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_6"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_6"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y1_6"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 1,
+    "build set": "c4y1_6"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_26"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_31"
+   },
+   {
+    "next": "R4_X22_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_31"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_49"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_49"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_49"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "c4y0_45"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_06"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_06"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_06"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_01"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_03"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_03"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_07"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_07"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_07"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_07"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_02"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 1,
+    "build set": "rp_09"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_09"
+   },
+   {
+    "next": "R4_X18_Y1_N0_I20",
+    "cells set": 0,
+    "build set": "rp_04"
+   }
+  ],
+  "usual next hop builds": 142,
+  "usual next hop, all cells set": 142,
+  "builds where the usual line is driven by another net": 8
+ },
+ "R4_X4_Y2_N0_I17->C4_X4_Y0_N0_I1": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X5_Y1_N0_I29"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "LE_BUFFER_X4_Y2_N0_I19->C4_X4_Y0_N0_I29": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X4_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X1_Y1_N0_I18",
+    "cells set": 0,
+    "build set": "c4y0_6"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_18"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_18"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "r4x0_3"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_17"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_49"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_45"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "c4y0_45"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_03"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_08"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_05"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_05"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_05"
+   },
+   {
+    "next": "R4_X5_Y1_N0_I1",
+    "cells set": 0,
+    "build set": "rp_05"
+   }
+  ],
+  "usual next hop builds": 21,
+  "usual next hop, all cells set": 21
+ },
+ "LE_BUFFER_X33_Y2_N0_I14->C4_X33_Y0_N0_I19": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I10"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I33",
+    "cells set": 0,
+    "build set": "c4y0_37"
+   },
+   {
+    "next": "R4_X34_Y1_N0_I8",
+    "cells set": 0,
+    "build set": "c4y0_2"
+   }
+  ],
+  "usual next hop builds": 28,
+  "usual next hop, all cells set": 28
+ },
+ "R4_X32_Y2_N0_I31->C4_X33_Y0_N0_I43": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I13"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 27,
+  "usual next hop, all cells set": 27
+ },
+ "R4_X33_Y2_N0_I25->C4_X33_Y0_N0_I27": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I2"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_29"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_39"
+   },
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "c4y0_16"
+   }
+  ],
+  "usual next hop builds": 22,
+  "usual next hop, all cells set": 22
+ },
+ "R4_X33_Y2_N0_I27->C4_X33_Y0_N0_I31": {
+  "verdict": "companion (cells off with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I3"
+  ],
+  "different next hop": [
+   {
+    "next": "R4_X30_Y1_N0_I21",
+    "cells set": 0,
+    "build set": "rp_01"
+   }
+  ],
+  "usual next hop builds": 25,
+  "usual next hop, all cells set": 25
+ },
+ "R4_X33_Y2_N0_I28->C4_X33_Y0_N0_I35": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 2,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X33_Y1_N0_I1"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 24,
+  "usual next hop, all cells set": 24
+ },
+ "R4_X7_Y2_N0_I27->C4_X9_Y0_N0_I31": {
+  "verdict": "no evidence (no build with a different next hop)",
+  "flagged cells": 1,
+  "usual next": [
+   "LOCAL_INTERCONNECT_X9_Y1_N0_I3"
+  ],
+  "different next hop": [],
+  "usual next hop builds": 19,
+  "usual next hop, all cells set": 19
+ }
+}

@@ -106,3 +106,26 @@ for far flags, the flagged cells.
 **The 3 certified switches at the bar** (`replication/cert3.json`, `cert3_run.sh`; one batch, `--builds 32 --controls 8`,
 seed 806100, 22:26–22:45). All 3 are confirmed: C4_X6_Y4_N0_I23->C4_X6_Y0_N0_I46 (30 honoured builds, 8 controls),
 R24_X4_Y3_N0_I0->C4_X22_Y0_N0_I23 (22, 6), R24_X4_Y3_N0_I0->C4_X27_Y0_N0_I21 (19, 7). The seeded wrong code was caught.
+
+## The 185 far-flag candidates at the bar not covered by the next-hop test (benny, 30 Dec 23:40)
+
+Kepler's amendment on #74: a replicated far flag is a flaw candidate until shown to stay with the switch under a different
+next hop. `replication/farcand/` checks the 185 at-bar far flags not in the next-hop test, **in existing builds only**
+(the screening runs, bprobe/bprobe2, plus the replication, next-hop and cert3 builds in c10lp-brepl). A switch counts
+when any routed path uses it, not only as a probe. In every build where the switch continues to a node other than its
+usual next node, `scan.py` reads the flagged cells. `recheck.py` checks the "stays" and "mixed" cases: in each such
+build, does another net drive the switch's usual local line?
+
+| Verdict | Switches |
+|---|---|
+| companion: cells off with a different next hop | 66 (61 directly; 5 more after the recheck) |
+| stays with the switch | **0** |
+| no clean evidence: the one different-next-hop build has the usual line driven by another net | 2 (R4_X29_Y2_N0_I11->C4_X28_Y0_N0_I29, R4_X24_Y2_N0_I32->C4_X24_Y0_N0_I45) |
+| no evidence: no build with a different next hop | 117 |
+
+- **Line driven or not decides the flagged cells, in both directions** (`recheck.py`):
+  - 17 different-next-hop builds have the flagged cells set; in all 17, another net drives the switch's usual local line.
+  - 102 have them clear; in none of them is that line driven.
+- **With the usual next hop**, the flagged cells are set in every build for 184 of the 185 switches.
+- The 66 companion switches have 1–22 different-next-hop builds each (median 4).
+- The 117 + 2 without clean evidence need new builds (the next-hop test's method); none were made here.
