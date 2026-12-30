@@ -67,3 +67,28 @@ neighbouring LABs' own use; this is a screening figure, not a verdict.
 
 **Timings** (benny, next to other jobs): output side 1 min 22 s on round 1 and ~2 min on all builds; input side 4 min
 on round 1 (bytewise) and ~6 min on all builds with the wider window; consistency < 10 s.
+
+## Ownership subtraction and row-residue keying (#106; benny, 2026-12-30 21:40)
+
+After Kepler's check (#106, comment 8231584119): `mapping/m9kown.py` (research/106 **186edc4**) removes from each code
+every cell the routing table (checks/own77/export_bits.py at master 20dfaa0, 1,151,247 PIPs) gives to a certified PIP
+of a different destination; each changed hop keeps a `removed` list (cell, owning PIP). `m9kconsist.py --ymod4` keys
+kinds also by the destination row mod 4.
+
+| File | Content |
+|---|---|
+| `m9k_codes_out_own.json.gz` | output codes after the subtraction |
+| `m9k_codes_in_own.json.gz` | input codes after the subtraction (screening, no class claims) |
+| `m9k_consist_own_ymod4.json` | consistency of both, keyed by (kind, column, y mod 4), per site split by code size |
+
+**Output side** (≥ 10 uses, 4,114 hops): 130 of the 192 oversized codes become 2-cell, 62 stay 3+; none of the 3,915
+two-cell codes changes. The 3 one-cell codes become empty: M4K_BUFFER_X13_Y{9,13,21}_N0_I12 → R4_X10_Y*_N0_I22, whose
+only cell is a shared cell of LOCAL_INTERCONNECT_X12_Y*_N0_I32, the next hop's destination in all 25–27 builds using
+them (R4_X10 I22 → LI_X12 I32). Their own code lies outside the window: **not measured**, not an empty code.
+Sizes after: 2 cells 4,045 / 3: 35 / 4: 22 / ≥ 5: 5 / empty 7 (4 empty before).
+
+**Input side** (screening): 122 oversized codes become 2-cell, 594 stay 3+, 63 two-cell codes lose a cell, none emptied.
+
+**Consistency, output, keyed by (column, y mod 4)**: before the subtraction 3,921 sites equal, 58 superset, 43 subset,
+7 other (keyed by column only: 3,776 / 91 / 35 / 155). After: 3,988 equal, 19 superset, 17 subset, 2 other; of the
+2-cell codes 3,952 equal and 13 subset; 637 kinds the same at every site, 22 differ.

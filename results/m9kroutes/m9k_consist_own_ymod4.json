@@ -1,0 +1,76 @@
+{
+ "uses>=3": {
+  "kinds": {
+   "in:differs at some site": 818,
+   "in:same at every site": 2383,
+   "in:single site": 1055,
+   "out:differs at some site": 39,
+   "out:same at every site": 891,
+   "out:single site": 155
+  },
+  "sites": {
+   "in:equal": 12726,
+   "in:other": 229,
+   "in:subset": 206,
+   "in:superset": 875,
+   "out:equal": 5509,
+   "out:other": 3,
+   "out:subset": 28,
+   "out:superset": 37
+  },
+  "sites by code size": {
+   "in:2-cell:equal": 7606,
+   "in:2-cell:other": 38,
+   "in:2-cell:subset": 106,
+   "in:2-cell:superset": 159,
+   "in:other size:equal": 5120,
+   "in:other size:other": 191,
+   "in:other size:subset": 100,
+   "in:other size:superset": 716,
+   "out:2-cell:equal": 5450,
+   "out:2-cell:subset": 24,
+   "out:other size:equal": 59,
+   "out:other size:other": 3,
+   "out:other size:subset": 4,
+   "out:other size:superset": 37
+  },
+  "keyed by": "(kind, column, y mod 4)"
+ },
+ "uses>=10": {
+  "kinds": {
+   "in:differs at some site": 255,
+   "in:same at every site": 1156,
+   "in:single site": 751,
+   "out:differs at some site": 22,
+   "out:same at every site": 637,
+   "out:single site": 72
+  },
+  "sites": {
+   "in:equal": 5129,
+   "in:other": 76,
+   "in:subset": 66,
+   "in:superset": 276,
+   "out:equal": 3988,
+   "out:other": 2,
+   "out:subset": 17,
+   "out:superset": 19
+  },
+  "sites by code size": {
+   "in:2-cell:equal": 3008,
+   "in:2-cell:other": 17,
+   "in:2-cell:subset": 34,
+   "in:2-cell:superset": 54,
+   "in:other size:equal": 2121,
+   "in:other size:other": 59,
+   "in:other size:subset": 32,
+   "in:other size:superset": 222,
+   "out:2-cell:equal": 3952,
+   "out:2-cell:subset": 13,
+   "out:other size:equal": 36,
+   "out:other size:other": 2,
+   "out:other size:subset": 4,
+   "out:other size:superset": 19
+  },
+  "keyed by": "(kind, column, y mod 4)"
+ }
+}
