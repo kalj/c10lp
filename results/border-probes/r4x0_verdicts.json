@@ -1,0 +1,6155 @@
+{
+"_what": "Border probes, rule r4x0: tiersample --farspan 4 --hops with the predicted codes (--pcodes, research/74 borders), --far-seeded, --builds 8 --controls 3 --pack 5, c10lp-bprobe at 4d7b2f2 (= master 4368393's tiersample / rcffuzz), planner edges from C10LP_FUZZ_ROUTED_FILE (corpus-routed hops). A verdict counts with >= 6 honoured builds. No bits.",
+"counts": {
+"confirmed": 725,
+"far side not measured": 19,
+"too few honoured (< 6)": 13,
+"far side undecided": 3,
+"too few honoured builds": 2,
+"far flag (to replicate)": 1
+},
+"seeded controls": {
+"code cell not set": 4
+},
+"missing batches": [],
+"per PIP": {
+"C16_X3_Y10_N0_I0->R4_X0_Y23_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C16_X3_Y14_N0_I0->R4_X0_Y27_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I1->R4_X0_Y11_N0_I111": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I11->R4_X0_Y11_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I12->R4_X0_Y11_N0_I71": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I13->R4_X0_Y11_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 7,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y10_N0_I13->R4_X0_Y13_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I14->R4_X0_Y13_N0_I108": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I15->R4_X0_Y11_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I15->R4_X0_Y13_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I16->R4_X0_Y13_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I17->R4_X0_Y11_N0_I95": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I17->R4_X0_Y13_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I18->R4_X0_Y11_N0_I103": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I18->R4_X0_Y13_N0_I88": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I19->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I19->R4_X0_Y13_N0_I88": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I2->R4_X0_Y13_N0_I76": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I20->R4_X0_Y11_N0_I107": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I20->R4_X0_Y13_N0_I76": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I21->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I22->R4_X0_Y13_N0_I120": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I23->R4_X0_Y13_N0_I104": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I3->R4_X0_Y11_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I3->R4_X0_Y13_N0_I72": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I8->R4_X0_Y11_N0_I111": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y10_N0_I8->R4_X0_Y13_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I0->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I10->R4_X0_Y11_N0_I95": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I11->R4_X0_Y11_N0_I91": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I11->R4_X0_Y13_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y11_N0_I2->R4_X0_Y11_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I2->R4_X0_Y13_N0_I88": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I23->R4_X0_Y13_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I3->R4_X0_Y11_N0_I91": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I3->R4_X0_Y13_N0_I72": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I4->R4_X0_Y13_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I5->R4_X0_Y13_N0_I92": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I6->R4_X0_Y13_N0_I104": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I7->R4_X0_Y11_N0_I87": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I7->R4_X0_Y13_N0_I108": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I8->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I8->R4_X0_Y13_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y11_N0_I9->R4_X0_Y13_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 7,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y12_N0_I0->R4_X0_Y13_N0_I120": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I1->R4_X0_Y13_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I10->R4_X0_Y13_N0_I76": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I11->R4_X0_Y13_N0_I88": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I19->R4_X0_Y13_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 7,
+"no path": 1,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y12_N0_I20->R4_X0_Y13_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I20->R4_X0_Y13_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I21->R4_X0_Y13_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I22->R4_X0_Y13_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I3->R4_X0_Y13_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I4->R4_X0_Y13_N0_I72": {
+"batch": "r4x0_0",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 3,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I7->R4_X0_Y13_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I9->R4_X0_Y13_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y12_N0_I9->R4_X0_Y13_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I1->R4_X0_Y13_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I10->R4_X0_Y13_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I10->R4_X0_Y13_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I11->R4_X0_Y13_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I11->R4_X0_Y13_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 1,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y13_N0_I2->R4_X0_Y13_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I20->R4_X0_Y13_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I6->R4_X0_Y13_N0_I92": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I7->R4_X0_Y13_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y13_N0_I8->R4_X0_Y13_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I0->R4_X0_Y21_N0_I104": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I0->R4_X0_Y21_N0_I108": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I1->R4_X0_Y21_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I10->R4_X0_Y21_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I10->R4_X0_Y21_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I11->R4_X0_Y21_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I11->R4_X0_Y21_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I12->R4_X0_Y23_N0_I95": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I13->R4_X0_Y21_N0_I76": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I14->R4_X0_Y23_N0_I135": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I15->R4_X0_Y21_N0_I72": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I16->R4_X0_Y23_N0_I119": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I16->R4_X0_Y23_N0_I123": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I17->R4_X0_Y21_N0_I92": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I18->R4_X0_Y23_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I19->R4_X0_Y23_N0_I91": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I2->R4_X0_Y21_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I2->R4_X0_Y23_N0_I87": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I20->R4_X0_Y21_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I20->R4_X0_Y21_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I20->R4_X0_Y23_N0_I103": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I22->R4_X0_Y21_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I23->R4_X0_Y23_N0_I99": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I3->R4_X0_Y21_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I3->R4_X0_Y23_N0_I111": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I4->R4_X0_Y23_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I5->R4_X0_Y23_N0_I95": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I6->R4_X0_Y21_N0_I92": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I6->R4_X0_Y23_N0_I103": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I7->R4_X0_Y21_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I7->R4_X0_Y23_N0_I99": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I8->R4_X0_Y21_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I8->R4_X0_Y23_N0_I135": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y21_N0_I9->R4_X0_Y23_N0_I123": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I1->R4_X0_Y23_N0_I111": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I10->R4_X0_Y23_N0_I107": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I11->R4_X0_Y23_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I12->R4_X0_Y23_N0_I71": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I13->R4_X0_Y23_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I13->R4_X0_Y25_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I14->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I15->R4_X0_Y23_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I15->R4_X0_Y25_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I16->R4_X0_Y25_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I17->R4_X0_Y23_N0_I95": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I17->R4_X0_Y25_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I18->R4_X0_Y23_N0_I103": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I18->R4_X0_Y25_N0_I88": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I19->R4_X0_Y23_N0_I135": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I20->R4_X0_Y23_N0_I107": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I20->R4_X0_Y25_N0_I76": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I21->R4_X0_Y23_N0_I123": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I22->R4_X0_Y25_N0_I120": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I23->R4_X0_Y25_N0_I104": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y22_N0_I3->R4_X0_Y23_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I5->R4_X0_Y23_N0_I91": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I7->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I8->R4_X0_Y23_N0_I111": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I8->R4_X0_Y25_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y22_N0_I9->R4_X0_Y25_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I0->R4_X0_Y23_N0_I135": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I10->R4_X0_Y23_N0_I95": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I11->R4_X0_Y23_N0_I91": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I11->R4_X0_Y25_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I12->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 6,
+"no path": 1,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y23_N0_I13->R4_X0_Y23_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I14->R4_X0_Y25_N0_I92": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I15->R4_X0_Y23_N0_I111": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I15->R4_X0_Y25_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I16->R4_X0_Y25_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I17->R4_X0_Y23_N0_I95": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I17->R4_X0_Y25_N0_I104": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I18->R4_X0_Y25_N0_I76": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I2->R4_X0_Y23_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 2,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I2->R4_X0_Y25_N0_I88": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I20->R4_X0_Y23_N0_I119": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I23->R4_X0_Y25_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I23->R4_X0_Y25_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I3->R4_X0_Y23_N0_I91": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I4->R4_X0_Y23_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I4->R4_X0_Y25_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I5->R4_X0_Y25_N0_I92": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I7->R4_X0_Y23_N0_I87": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I7->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I8->R4_X0_Y23_N0_I123": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I8->R4_X0_Y25_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y23_N0_I9->R4_X0_Y25_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I0->R4_X0_Y25_N0_I120": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I1->R4_X0_Y25_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I10->R4_X0_Y25_N0_I76": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I11->R4_X0_Y25_N0_I88": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I12->R4_X0_Y25_N0_I68": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I13->R4_X0_Y25_N0_I76": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I13->R4_X0_Y27_N0_I103": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I14->R4_X0_Y27_N0_I99": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I15->R4_X0_Y25_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I16->R4_X0_Y25_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I16->R4_X0_Y27_N0_I135": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I17->R4_X0_Y25_N0_I92": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I17->R4_X0_Y27_N0_I119": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I17->R4_X0_Y27_N0_I123": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I18->R4_X0_Y25_N0_I104": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I18->R4_X0_Y27_N0_I87": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I19->R4_X0_Y25_N0_I124": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I2->R4_X0_Y27_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I20->R4_X0_Y25_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I20->R4_X0_Y25_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I21->R4_X0_Y25_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I21->R4_X0_Y27_N0_I103": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I21->R4_X0_Y27_N0_I99": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I22->R4_X0_Y25_N0_I128": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I22->R4_X0_Y27_N0_I119": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I23->R4_X0_Y27_N0_I79": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I3->R4_X0_Y25_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I3->R4_X0_Y27_N0_I111": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I4->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I7->R4_X0_Y25_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I7->R4_X0_Y27_N0_I99": {
+"batch": "r4x0_0",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I8->R4_X0_Y27_N0_I107": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I9->R4_X0_Y25_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I9->R4_X0_Y25_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y24_N0_I9->R4_X0_Y27_N0_I123": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I0->R4_X0_Y25_N0_I104": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 2,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I0->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I1->R4_X0_Y25_N0_I100": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I10->R4_X0_Y25_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I10->R4_X0_Y25_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I11->R4_X0_Y25_N0_I112": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I11->R4_X0_Y25_N0_I96": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I2->R4_X0_Y25_N0_I132": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 7,
+"no path": 2,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y25_N0_I2->R4_X0_Y27_N0_I87": {
+"batch": "r4x0_0",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 2,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y25_N0_I3->R4_X0_Y25_N0_I84": {
+"batch": "r4x0_0",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I3->R4_X0_Y27_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I4->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I5->R4_X0_Y27_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I6->R4_X0_Y25_N0_I92": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I6->R4_X0_Y27_N0_I103": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I7->R4_X0_Y25_N0_I128": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I7->R4_X0_Y27_N0_I99": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I8->R4_X0_Y25_N0_I100": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I8->R4_X0_Y27_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y25_N0_I9->R4_X0_Y27_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y26_N0_I1->R4_X0_Y27_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y26_N0_I10->R4_X0_Y27_N0_I107": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y26_N0_I11->R4_X0_Y27_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y26_N0_I3->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y26_N0_I5->R4_X0_Y27_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y26_N0_I6->R4_X0_Y27_N0_I87": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y26_N0_I8->R4_X0_Y27_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y27_N0_I0->R4_X0_Y27_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y27_N0_I10->R4_X0_Y27_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y27_N0_I11->R4_X0_Y27_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y27_N0_I2->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y27_N0_I3->R4_X0_Y27_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y27_N0_I4->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y27_N0_I7->R4_X0_Y27_N0_I87": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y27_N0_I8->R4_X0_Y27_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I1->R4_X0_Y3_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I11->R4_X0_Y3_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I13->R4_X0_Y5_N0_I128": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I14->R4_X0_Y5_N0_I108": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I15->R4_X0_Y5_N0_I124": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I20->R4_X0_Y5_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I23->R4_X0_Y5_N0_I104": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I3->R4_X0_Y3_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I3->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y2_N0_I8->R4_X0_Y3_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I0->R4_X0_Y3_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I11->R4_X0_Y3_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "far side undecided",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell in every honoured build and in some, not all, controls: undecided"
+},
+"C4_X3_Y3_N0_I11->R4_X0_Y5_N0_I128": {
+"batch": "r4x0_1",
+"verdict": "far side undecided",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell in every honoured build and in some, not all, controls: undecided"
+},
+"C4_X3_Y3_N0_I13->R4_X0_Y3_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I14->R4_X0_Y5_N0_I92": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I16->R4_X0_Y5_N0_I124": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I18->R4_X0_Y5_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I23->R4_X0_Y5_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I3->R4_X0_Y3_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I3->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y3_N0_I8->R4_X0_Y3_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I10->R4_X0_Y5_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I11->R4_X0_Y5_N0_I88": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set with the hop and in every control (u's, not the hop's)"
+},
+"C4_X3_Y4_N0_I12->R4_X0_Y5_N0_I68": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I13->R4_X0_Y5_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I13->R4_X0_Y7_N0_I103": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I14->R4_X0_Y7_N0_I99": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I17->R4_X0_Y5_N0_I92": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I17->R4_X0_Y7_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I18->R4_X0_Y5_N0_I104": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I18->R4_X0_Y7_N0_I87": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I2->R4_X0_Y7_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I21->R4_X0_Y5_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I21->R4_X0_Y7_N0_I103": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I4->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I7->R4_X0_Y5_N0_I84": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I7->R4_X0_Y7_N0_I99": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I8->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I8->R4_X0_Y7_N0_I107": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I9->R4_X0_Y5_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I9->R4_X0_Y5_N0_I96": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y4_N0_I9->R4_X0_Y7_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I0->R4_X0_Y5_N0_I104": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I1->R4_X0_Y5_N0_I100": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I10->R4_X0_Y5_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I10->R4_X0_Y5_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I11->R4_X0_Y5_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I11->R4_X0_Y5_N0_I96": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I12->R4_X0_Y7_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I14->R4_X0_Y7_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I15->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I16->R4_X0_Y7_N0_I119": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I17->R4_X0_Y5_N0_I92": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I2->R4_X0_Y5_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I2->R4_X0_Y7_N0_I87": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I20->R4_X0_Y5_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I20->R4_X0_Y5_N0_I96": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I20->R4_X0_Y7_N0_I103": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I23->R4_X0_Y7_N0_I99": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I4->R4_X0_Y7_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I5->R4_X0_Y7_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I7->R4_X0_Y5_N0_I128": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I7->R4_X0_Y7_N0_I99": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I8->R4_X0_Y5_N0_I100": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I8->R4_X0_Y7_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y5_N0_I9->R4_X0_Y7_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I1->R4_X0_Y7_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I10->R4_X0_Y7_N0_I107": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I11->R4_X0_Y7_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I12->R4_X0_Y7_N0_I71": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I14->R4_X0_Y9_N0_I108": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I15->R4_X0_Y7_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I17->R4_X0_Y7_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I18->R4_X0_Y7_N0_I103": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I18->R4_X0_Y9_N0_I88": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I19->R4_X0_Y7_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I19->R4_X0_Y9_N0_I88": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I20->R4_X0_Y7_N0_I107": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I20->R4_X0_Y9_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I23->R4_X0_Y9_N0_I104": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 2,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I3->R4_X0_Y7_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I3->R4_X0_Y9_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I8->R4_X0_Y7_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I8->R4_X0_Y9_N0_I96": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y6_N0_I9->R4_X0_Y9_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 3,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I10->R4_X0_Y7_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I11->R4_X0_Y7_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I11->R4_X0_Y9_N0_I128": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I12->R4_X0_Y9_N0_I108": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I13->R4_X0_Y7_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I14->R4_X0_Y9_N0_I92": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I15->R4_X0_Y7_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I15->R4_X0_Y9_N0_I96": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 2,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I16->R4_X0_Y9_N0_I124": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I17->R4_X0_Y7_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I17->R4_X0_Y9_N0_I104": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I18->R4_X0_Y9_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "far side not measured",
+"honoured": 7,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y7_N0_I2->R4_X0_Y9_N0_I88": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I20->R4_X0_Y7_N0_I119": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I23->R4_X0_Y9_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I23->R4_X0_Y9_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I3->R4_X0_Y7_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I3->R4_X0_Y9_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I5->R4_X0_Y9_N0_I92": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I7->R4_X0_Y9_N0_I108": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I8->R4_X0_Y7_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I8->R4_X0_Y9_N0_I124": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y7_N0_I9->R4_X0_Y9_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I10->R4_X0_Y9_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I11->R4_X0_Y9_N0_I88": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I12->R4_X0_Y9_N0_I68": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I13->R4_X0_Y11_N0_I103": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I13->R4_X0_Y9_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I14->R4_X0_Y11_N0_I99": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I15->R4_X0_Y9_N0_I100": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I17->R4_X0_Y11_N0_I119": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I17->R4_X0_Y9_N0_I92": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I18->R4_X0_Y11_N0_I87": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I18->R4_X0_Y9_N0_I104": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I19->R4_X0_Y9_N0_I124": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I2->R4_X0_Y11_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I20->R4_X0_Y9_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I21->R4_X0_Y9_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I22->R4_X0_Y11_N0_I119": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I22->R4_X0_Y9_N0_I128": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I23->R4_X0_Y11_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I3->R4_X0_Y11_N0_I111": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I3->R4_X0_Y9_N0_I100": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I4->R4_X0_Y9_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I7->R4_X0_Y11_N0_I99": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I7->R4_X0_Y9_N0_I84": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I9->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I9->R4_X0_Y9_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y8_N0_I9->R4_X0_Y9_N0_I96": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I1->R4_X0_Y9_N0_I100": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I10->R4_X0_Y9_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I10->R4_X0_Y9_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I11->R4_X0_Y9_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I11->R4_X0_Y9_N0_I96": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I12->R4_X0_Y11_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I13->R4_X0_Y9_N0_I76": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I14->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I15->R4_X0_Y9_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I16->R4_X0_Y11_N0_I119": {
+"batch": "r4x0_1",
+"verdict": "far flag (to replicate)",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cell set in every honoured build, in no control: the code lacks it"
+},
+"C4_X3_Y9_N0_I16->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "far side not measured",
+"honoured": 6,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"C4_X3_Y9_N0_I19->R4_X0_Y11_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I2->R4_X0_Y11_N0_I87": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I2->R4_X0_Y9_N0_I132": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I20->R4_X0_Y11_N0_I103": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I20->R4_X0_Y9_N0_I112": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I20->R4_X0_Y9_N0_I96": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I4->R4_X0_Y11_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I5->R4_X0_Y11_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I7->R4_X0_Y11_N0_I99": {
+"batch": "r4x0_1",
+"verdict": "too few honoured builds",
+"honoured": 2,
+"no path": 0,
+"controls": 2,
+"far verdict": null
+},
+"C4_X3_Y9_N0_I7->R4_X0_Y9_N0_I128": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I8->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I8->R4_X0_Y9_N0_I100": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"C4_X3_Y9_N0_I9->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I10->R4_X0_Y11_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I12->R4_X0_Y11_N0_I75": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I12->R4_X0_Y11_N0_I91": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I14->R4_X0_Y11_N0_I95": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I17->R4_X0_Y11_N0_I103": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I19->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I21->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I23->R4_X0_Y11_N0_I107": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I23->R4_X0_Y11_N0_I119": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I23->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I25->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I25->R4_X0_Y11_N0_I127": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I29->R4_X0_Y11_N0_I131": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I6->R4_X0_Y11_N0_I79": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y11_N0_I8->R4_X0_Y11_N0_I87": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I10->R4_X0_Y13_N0_I72": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I17->R4_X0_Y13_N0_I108": {
+"batch": "r4x0_1",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I19->R4_X0_Y13_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I19->R4_X0_Y13_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I21->R4_X0_Y13_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I25->R4_X0_Y13_N0_I120": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I29->R4_X0_Y13_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I4->R4_X0_Y13_N0_I76": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I6->R4_X0_Y13_N0_I76": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I6->R4_X0_Y13_N0_I88": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y13_N0_I8->R4_X0_Y13_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"LE_BUFFER_X3_Y13_N0_I8->R4_X0_Y13_N0_I88": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I10->R4_X0_Y1_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I12->R4_X0_Y1_N0_I84": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I14->R4_X0_Y1_N0_I84": {
+"batch": "r4x0_2",
+"verdict": "far side undecided",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell in every honoured build and in some, not all, controls: undecided"
+},
+"LE_BUFFER_X3_Y1_N0_I14->R4_X0_Y1_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I17->R4_X0_Y1_N0_I104": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I17->R4_X0_Y1_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I19->R4_X0_Y1_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I19->R4_X0_Y1_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I2->R4_X0_Y1_N0_I68": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I2->R4_X0_Y1_N0_I80": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I21->R4_X0_Y1_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I23->R4_X0_Y1_N0_I112": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I23->R4_X0_Y1_N0_I132": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I25->R4_X0_Y1_N0_I120": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I29->R4_X0_Y1_N0_I116": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I29->R4_X0_Y1_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y1_N0_I8->R4_X0_Y1_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I12->R4_X0_Y21_N0_I84": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I14->R4_X0_Y21_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I17->R4_X0_Y21_N0_I104": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I17->R4_X0_Y21_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I19->R4_X0_Y21_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I19->R4_X0_Y21_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 2,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I2->R4_X0_Y21_N0_I80": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 2,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I21->R4_X0_Y21_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I25->R4_X0_Y21_N0_I120": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I29->R4_X0_Y21_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I4->R4_X0_Y21_N0_I76": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I6->R4_X0_Y21_N0_I76": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y21_N0_I8->R4_X0_Y21_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I10->R4_X0_Y23_N0_I111": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I10->R4_X0_Y23_N0_I75": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I12->R4_X0_Y23_N0_I75": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I12->R4_X0_Y23_N0_I91": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I14->R4_X0_Y23_N0_I95": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I21->R4_X0_Y23_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I23->R4_X0_Y23_N0_I107": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I23->R4_X0_Y23_N0_I119": {
+"batch": "r4x0_2",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 1,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"LE_BUFFER_X3_Y23_N0_I23->R4_X0_Y23_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I25->R4_X0_Y23_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I25->R4_X0_Y23_N0_I127": {
+"batch": "r4x0_2",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I29->R4_X0_Y23_N0_I115": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I29->R4_X0_Y23_N0_I131": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I6->R4_X0_Y23_N0_I79": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I6->R4_X0_Y23_N0_I87": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I8->R4_X0_Y23_N0_I111": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y23_N0_I8->R4_X0_Y23_N0_I87": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y25_N0_I10->R4_X0_Y25_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y25_N0_I14->R4_X0_Y25_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y25_N0_I17->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y25_N0_I19->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y25_N0_I21->R4_X0_Y25_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y25_N0_I25->R4_X0_Y25_N0_I120": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y25_N0_I29->R4_X0_Y25_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I10->R4_X0_Y27_N0_I111": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I10->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I12->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I12->R4_X0_Y27_N0_I91": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I19->R4_X0_Y27_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I21->R4_X0_Y27_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I23->R4_X0_Y27_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I25->R4_X0_Y27_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I25->R4_X0_Y27_N0_I127": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I29->R4_X0_Y27_N0_I131": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y27_N0_I8->R4_X0_Y27_N0_I87": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I10->R4_X0_Y3_N0_I75": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I12->R4_X0_Y3_N0_I75": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I12->R4_X0_Y3_N0_I91": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 2,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I14->R4_X0_Y3_N0_I91": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I14->R4_X0_Y3_N0_I95": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I19->R4_X0_Y3_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I23->R4_X0_Y3_N0_I107": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I23->R4_X0_Y3_N0_I119": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I23->R4_X0_Y3_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I25->R4_X0_Y3_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I25->R4_X0_Y3_N0_I127": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I29->R4_X0_Y3_N0_I115": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I29->R4_X0_Y3_N0_I131": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y3_N0_I8->R4_X0_Y3_N0_I87": {
+"batch": "r4x0_2",
+"verdict": "too few honoured (< 6)",
+"honoured": 4,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I10->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I14->R4_X0_Y5_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I17->R4_X0_Y5_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I19->R4_X0_Y5_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I19->R4_X0_Y5_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I21->R4_X0_Y5_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I25->R4_X0_Y5_N0_I120": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I29->R4_X0_Y5_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y5_N0_I6->R4_X0_Y5_N0_I88": {
+"batch": "r4x0_2",
+"verdict": "far side not measured",
+"honoured": 7,
+"no path": 2,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"LE_BUFFER_X3_Y5_N0_I8->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "too few honoured (< 6)",
+"honoured": 4,
+"no path": 2,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I12->R4_X0_Y7_N0_I75": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I12->R4_X0_Y7_N0_I91": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I14->R4_X0_Y7_N0_I95": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I17->R4_X0_Y7_N0_I99": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I19->R4_X0_Y7_N0_I99": {
+"batch": "r4x0_2",
+"verdict": "too few honoured builds",
+"honoured": 3,
+"no path": 1,
+"controls": 2,
+"far verdict": null
+},
+"LE_BUFFER_X3_Y7_N0_I21->R4_X0_Y7_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I23->R4_X0_Y7_N0_I107": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I23->R4_X0_Y7_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I25->R4_X0_Y7_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I25->R4_X0_Y7_N0_I127": {
+"batch": "r4x0_2",
+"verdict": "too few honoured (< 6)",
+"honoured": 4,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I29->R4_X0_Y7_N0_I115": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I29->R4_X0_Y7_N0_I131": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I6->R4_X0_Y7_N0_I87": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y7_N0_I8->R4_X0_Y7_N0_I87": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y9_N0_I10->R4_X0_Y9_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "far side not measured",
+"honoured": 7,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"LE_BUFFER_X3_Y9_N0_I14->R4_X0_Y9_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y9_N0_I17->R4_X0_Y9_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y9_N0_I19->R4_X0_Y9_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y9_N0_I19->R4_X0_Y9_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y9_N0_I21->R4_X0_Y9_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y9_N0_I25->R4_X0_Y9_N0_I120": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y9_N0_I29->R4_X0_Y9_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"LE_BUFFER_X3_Y9_N0_I8->R4_X0_Y9_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y11_N0_I10->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y11_N0_I17->R4_X0_Y11_N0_I83": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y11_N0_I24->R4_X0_Y11_N0_I95": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y11_N0_I25->R4_X0_Y11_N0_I103": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y11_N0_I27->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y11_N0_I29->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I17->R4_X0_Y13_N0_I80": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I20->R4_X0_Y13_N0_I88": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I21->R4_X0_Y13_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I22->R4_X0_Y13_N0_I100": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I24->R4_X0_Y13_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I25->R4_X0_Y13_N0_I104": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I26->R4_X0_Y13_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I27->R4_X0_Y13_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I28->R4_X0_Y13_N0_I96": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I29->R4_X0_Y13_N0_I132": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I3->R4_X0_Y13_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I31->R4_X0_Y13_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y13_N0_I33->R4_X0_Y13_N0_I112": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y1_N0_I20->R4_X0_Y1_N0_I88": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y1_N0_I21->R4_X0_Y1_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y1_N0_I24->R4_X0_Y1_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y1_N0_I25->R4_X0_Y1_N0_I104": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y1_N0_I27->R4_X0_Y1_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y1_N0_I31->R4_X0_Y1_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I17->R4_X0_Y21_N0_I80": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I21->R4_X0_Y21_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I22->R4_X0_Y21_N0_I100": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I23->R4_X0_Y21_N0_I84": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I24->R4_X0_Y21_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I25->R4_X0_Y21_N0_I104": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I26->R4_X0_Y21_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I27->R4_X0_Y21_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I28->R4_X0_Y21_N0_I96": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I29->R4_X0_Y21_N0_I132": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I30->R4_X0_Y21_N0_I120": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I31->R4_X0_Y21_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y21_N0_I33->R4_X0_Y21_N0_I112": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I10->R4_X0_Y23_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I17->R4_X0_Y23_N0_I83": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I19->R4_X0_Y23_N0_I79": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I24->R4_X0_Y23_N0_I95": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I25->R4_X0_Y23_N0_I103": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I26->R4_X0_Y23_N0_I99": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I27->R4_X0_Y23_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I29->R4_X0_Y23_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y23_N0_I31->R4_X0_Y23_N0_I131": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I17->R4_X0_Y25_N0_I80": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I21->R4_X0_Y25_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I22->R4_X0_Y25_N0_I100": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I23->R4_X0_Y25_N0_I84": {
+"batch": "r4x0_2",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"R4_X3_Y25_N0_I24->R4_X0_Y25_N0_I92": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I25->R4_X0_Y25_N0_I104": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I26->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I27->R4_X0_Y25_N0_I124": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I28->R4_X0_Y25_N0_I96": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I29->R4_X0_Y25_N0_I132": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I30->R4_X0_Y25_N0_I120": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I31->R4_X0_Y25_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y25_N0_I33->R4_X0_Y25_N0_I112": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I10->R4_X0_Y27_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"R4_X3_Y27_N0_I17->R4_X0_Y27_N0_I83": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I19->R4_X0_Y27_N0_I79": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I22->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I24->R4_X0_Y27_N0_I95": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I25->R4_X0_Y27_N0_I103": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I26->R4_X0_Y27_N0_I99": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I27->R4_X0_Y27_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I29->R4_X0_Y27_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y27_N0_I31->R4_X0_Y27_N0_I131": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y3_N0_I10->R4_X0_Y3_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y3_N0_I29->R4_X0_Y3_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y5_N0_I25->R4_X0_Y5_N0_I104": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y5_N0_I3->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y5_N0_I31->R4_X0_Y5_N0_I128": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y7_N0_I10->R4_X0_Y7_N0_I135": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y7_N0_I25->R4_X0_Y7_N0_I103": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y7_N0_I29->R4_X0_Y7_N0_I123": {
+"batch": "r4x0_2",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y9_N0_I22->R4_X0_Y9_N0_I100": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y9_N0_I25->R4_X0_Y9_N0_I104": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y9_N0_I26->R4_X0_Y9_N0_I108": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y9_N0_I27->R4_X0_Y9_N0_I124": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y9_N0_I28->R4_X0_Y9_N0_I96": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y9_N0_I3->R4_X0_Y9_N0_I72": {
+"batch": "r4x0_3",
+"verdict": "too few honoured (< 6)",
+"honoured": 5,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X3_Y9_N0_I33->R4_X0_Y9_N0_I112": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I17->R4_X0_Y11_N0_I83": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I18->R4_X0_Y11_N0_I71": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I19->R4_X0_Y11_N0_I79": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I20->R4_X0_Y11_N0_I87": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I21->R4_X0_Y11_N0_I111": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I22->R4_X0_Y11_N0_I75": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I23->R4_X0_Y11_N0_I91": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I24->R4_X0_Y11_N0_I95": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I25->R4_X0_Y11_N0_I103": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I27->R4_X0_Y11_N0_I135": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I28->R4_X0_Y11_N0_I107": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I29->R4_X0_Y11_N0_I123": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set with the hop and in every control (u's, not the hop's)"
+},
+"R4_X4_Y11_N0_I30->R4_X0_Y11_N0_I127": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I31->R4_X0_Y11_N0_I131": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I32->R4_X0_Y11_N0_I115": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y11_N0_I33->R4_X0_Y11_N0_I119": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I17->R4_X0_Y13_N0_I80": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I18->R4_X0_Y13_N0_I68": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I19->R4_X0_Y13_N0_I76": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I20->R4_X0_Y13_N0_I88": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I21->R4_X0_Y13_N0_I72": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I22->R4_X0_Y13_N0_I100": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I23->R4_X0_Y13_N0_I84": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I24->R4_X0_Y13_N0_I92": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I25->R4_X0_Y13_N0_I104": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I26->R4_X0_Y13_N0_I108": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I27->R4_X0_Y13_N0_I124": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I28->R4_X0_Y13_N0_I96": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I29->R4_X0_Y13_N0_I132": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I30->R4_X0_Y13_N0_I120": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I31->R4_X0_Y13_N0_I128": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I32->R4_X0_Y13_N0_I116": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y13_N0_I33->R4_X0_Y13_N0_I112": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I18->R4_X0_Y1_N0_I68": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I19->R4_X0_Y1_N0_I76": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I20->R4_X0_Y1_N0_I88": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I21->R4_X0_Y1_N0_I72": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I22->R4_X0_Y1_N0_I100": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I23->R4_X0_Y1_N0_I84": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I24->R4_X0_Y1_N0_I92": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I25->R4_X0_Y1_N0_I104": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I26->R4_X0_Y1_N0_I108": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I27->R4_X0_Y1_N0_I124": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I28->R4_X0_Y1_N0_I96": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set with the hop and in every control (u's, not the hop's)"
+},
+"R4_X4_Y1_N0_I29->R4_X0_Y1_N0_I132": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I30->R4_X0_Y1_N0_I120": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I31->R4_X0_Y1_N0_I128": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I32->R4_X0_Y1_N0_I116": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y1_N0_I33->R4_X0_Y1_N0_I112": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I17->R4_X0_Y21_N0_I80": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I18->R4_X0_Y21_N0_I68": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I19->R4_X0_Y21_N0_I76": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I21->R4_X0_Y21_N0_I72": {
+"batch": "r4x0_3",
+"verdict": "far side not measured",
+"honoured": 7,
+"no path": 1,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"R4_X4_Y21_N0_I22->R4_X0_Y21_N0_I100": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I23->R4_X0_Y21_N0_I84": {
+"batch": "r4x0_3",
+"verdict": "far side not measured",
+"honoured": 8,
+"no path": 0,
+"controls": 1,
+"far verdict": "far side not measured (fewer than 2 controls)"
+},
+"R4_X4_Y21_N0_I24->R4_X0_Y21_N0_I92": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I25->R4_X0_Y21_N0_I104": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I26->R4_X0_Y21_N0_I108": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I27->R4_X0_Y21_N0_I124": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I28->R4_X0_Y21_N0_I96": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I29->R4_X0_Y21_N0_I132": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I30->R4_X0_Y21_N0_I120": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I31->R4_X0_Y21_N0_I128": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I32->R4_X0_Y21_N0_I116": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y21_N0_I33->R4_X0_Y21_N0_I112": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I17->R4_X0_Y23_N0_I83": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 6,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I18->R4_X0_Y23_N0_I71": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I19->R4_X0_Y23_N0_I79": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I20->R4_X0_Y23_N0_I87": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I21->R4_X0_Y23_N0_I111": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I22->R4_X0_Y23_N0_I75": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I23->R4_X0_Y23_N0_I91": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I24->R4_X0_Y23_N0_I95": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I25->R4_X0_Y23_N0_I103": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I26->R4_X0_Y23_N0_I99": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I27->R4_X0_Y23_N0_I135": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I28->R4_X0_Y23_N0_I107": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I29->R4_X0_Y23_N0_I123": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set with the hop and in every control (u's, not the hop's)"
+},
+"R4_X4_Y23_N0_I30->R4_X0_Y23_N0_I127": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I31->R4_X0_Y23_N0_I131": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I32->R4_X0_Y23_N0_I115": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y23_N0_I33->R4_X0_Y23_N0_I119": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I17->R4_X0_Y25_N0_I80": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I18->R4_X0_Y25_N0_I68": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I19->R4_X0_Y25_N0_I76": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I20->R4_X0_Y25_N0_I88": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I22->R4_X0_Y25_N0_I100": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I23->R4_X0_Y25_N0_I84": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I24->R4_X0_Y25_N0_I92": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I25->R4_X0_Y25_N0_I104": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I26->R4_X0_Y25_N0_I108": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I27->R4_X0_Y25_N0_I124": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I28->R4_X0_Y25_N0_I96": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I29->R4_X0_Y25_N0_I132": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I30->R4_X0_Y25_N0_I120": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I31->R4_X0_Y25_N0_I128": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I32->R4_X0_Y25_N0_I116": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y25_N0_I33->R4_X0_Y25_N0_I112": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I17->R4_X0_Y27_N0_I83": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I18->R4_X0_Y27_N0_I71": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I19->R4_X0_Y27_N0_I79": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I20->R4_X0_Y27_N0_I87": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I21->R4_X0_Y27_N0_I111": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I22->R4_X0_Y27_N0_I75": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I23->R4_X0_Y27_N0_I91": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I24->R4_X0_Y27_N0_I95": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I25->R4_X0_Y27_N0_I103": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I26->R4_X0_Y27_N0_I99": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I27->R4_X0_Y27_N0_I135": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I28->R4_X0_Y27_N0_I107": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I29->R4_X0_Y27_N0_I123": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set with the hop and in every control (u's, not the hop's)"
+},
+"R4_X4_Y27_N0_I30->R4_X0_Y27_N0_I127": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I31->R4_X0_Y27_N0_I131": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I32->R4_X0_Y27_N0_I115": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y27_N0_I33->R4_X0_Y27_N0_I119": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y3_N0_I19->R4_X0_Y3_N0_I79": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y3_N0_I21->R4_X0_Y3_N0_I111": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y3_N0_I22->R4_X0_Y3_N0_I75": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y3_N0_I32->R4_X0_Y3_N0_I115": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I19->R4_X0_Y5_N0_I76": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I21->R4_X0_Y5_N0_I72": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 1,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I22->R4_X0_Y5_N0_I100": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I23->R4_X0_Y5_N0_I84": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I25->R4_X0_Y5_N0_I104": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 2,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I26->R4_X0_Y5_N0_I108": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I27->R4_X0_Y5_N0_I124": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I28->R4_X0_Y5_N0_I96": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set with the hop and in every control (u's, not the hop's)"
+},
+"R4_X4_Y5_N0_I30->R4_X0_Y5_N0_I120": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I31->R4_X0_Y5_N0_I128": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I32->R4_X0_Y5_N0_I116": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y5_N0_I33->R4_X0_Y5_N0_I112": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I18->R4_X0_Y7_N0_I71": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I21->R4_X0_Y7_N0_I111": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I22->R4_X0_Y7_N0_I75": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I25->R4_X0_Y7_N0_I103": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I27->R4_X0_Y7_N0_I135": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I28->R4_X0_Y7_N0_I107": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I29->R4_X0_Y7_N0_I123": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set with the hop and in every control (u's, not the hop's)"
+},
+"R4_X4_Y7_N0_I30->R4_X0_Y7_N0_I127": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I31->R4_X0_Y7_N0_I131": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I32->R4_X0_Y7_N0_I115": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y7_N0_I33->R4_X0_Y7_N0_I119": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I17->R4_X0_Y9_N0_I80": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I18->R4_X0_Y9_N0_I68": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I19->R4_X0_Y9_N0_I76": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I20->R4_X0_Y9_N0_I88": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I21->R4_X0_Y9_N0_I72": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I23->R4_X0_Y9_N0_I84": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I25->R4_X0_Y9_N0_I104": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I26->R4_X0_Y9_N0_I108": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I27->R4_X0_Y9_N0_I124": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 7,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I29->R4_X0_Y9_N0_I132": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I30->R4_X0_Y9_N0_I120": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I31->R4_X0_Y9_N0_I128": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I32->R4_X0_Y9_N0_I116": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+},
+"R4_X4_Y9_N0_I33->R4_X0_Y9_N0_I112": {
+"batch": "r4x0_3",
+"verdict": "confirmed",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cells not with the hop (refuted)"
+}
+},
+"seeded": {
+"C16_X3_Y10_N0_I0->R4_X0_Y23_N0_I79#seeded": {
+"batch": "r4x0_0",
+"verdict": "code cell not set",
+"honoured": 5,
+"no path": 1,
+"controls": 3,
+"far verdict": "far cell set in every honoured build, in no control: the code lacks it"
+},
+"C4_X3_Y25_N0_I3->R4_X0_Y27_N0_I111#seeded": {
+"batch": "r4x0_1",
+"verdict": "code cell not set",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set in every honoured build, in no control: the code lacks it"
+},
+"LE_BUFFER_X3_Y13_N0_I19->R4_X0_Y13_N0_I108#seeded": {
+"batch": "r4x0_2",
+"verdict": "code cell not set",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set in every honoured build, in no control: the code lacks it"
+},
+"R4_X3_Y9_N0_I22->R4_X0_Y9_N0_I100#seeded": {
+"batch": "r4x0_3",
+"verdict": "code cell not set",
+"honoured": 8,
+"no path": 0,
+"controls": 3,
+"far verdict": "far cell set in every honoured build, in no control: the code lacks it"
+}
+}
+}
