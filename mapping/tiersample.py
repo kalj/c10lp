@@ -61,6 +61,29 @@ def upper95(k: int, n: int) -> float:
     return hi
 
 
+def pcode_rel(pc, a0):
+    """--pcodes: an absolute code [[frame, byte, plane], ...] -> tiersample's code form (frame, row) relative to a0."""
+    import lutpos as LP_
+    return [[f - a0[0], i + LP_.PLANE_START[q] - a0[1]] for f, i, q in pc]
+
+
+def seeded_code(code):
+    """A run's own seeded control: the code with its first cell moved one row (a code that can't be right)."""
+    return [[code[0][0], code[0][1] + 1]] + [list(c) for c in code[1:]]
+
+
+def code_verdict(obs, code, controls, min_honoured):
+    """The near-code verdict from the honoured builds' cell sets (obs) and the controls' (as in main)."""
+    if not obs:
+        return "not measured", None
+    if any(not code <= o for o in obs):
+        return "code cell not set", None
+    if len(obs) < min_honoured:
+        return "too few honoured builds", None
+    extra = set.intersection(*obs) - code - set().union(*[set(map(tuple, c)) for c in controls])
+    return ("possible extra cell", sorted(extra)) if extra else ("confirmed", None)
+
+
 def main() -> int:
     import basegen as B
     import classsolve as CS
@@ -215,6 +238,16 @@ def main() -> int:
                 tab_, MA_ = _BITS["_codes"]
                 k_ = CS.key_of(u_, v_, anc, MA_)
                 ccode = (tab_.get("|".join(map(str, k_))) or {}).get("code") if k_ else None
+            # --pcodes FILE (benny, border probes 2026-12-30): {"u->v": [[frame, byte, plane], ...]} absolute predicted
+            # codes (research/74 borders), tested in place of the model's / class code
+            if "--pcodes" in a:
+                if "_pcodes" not in _BITS:
+                    _BITS["_pcodes"] = json.load(open(a[a.index("--pcodes") + 1]))
+                pc_ = _BITS["_pcodes"].get(h)
+                if pc_ and a0:
+                    ccode = pcode_rel(pc_, a0)
+                elif "--pcodes-only" in a:
+                    ccode, mc = None, []
             if not (cells_ and a0 and (mc or ccode)):
                 # Kepler on #74 (2026-12-26): said, not silently dropped: no long wire to read along (a neighbour link,
                 # an LE -> line hop), no anchor, or no code to test
@@ -225,6 +258,12 @@ def main() -> int:
             far[h] = sorted(c for c in cells_ - lutset if _zone_r(*c) == "routing")
             mcode[h] = ([list(c) for c in ccode] if ccode else
                         [[f - a0[0], i + LP_.PLANE_START[p] - a0[1]] for f, i, p in mc])
+        if at and "--far-seeded" in a:
+            # benny 2026-12-30: the far run's own control too (as --near's): the first switch again, one code cell
+            # moved one row; it must come out "code cell not set"
+            h0 = sorted(at)[0]
+            at[h0 + "#seeded"] = at[h0]; far[h0 + "#seeded"] = far[h0]
+            mcode[h0 + "#seeded"] = seeded_code(mcode[h0])
         prov = sorted(at)
         import limuxcells as LMC
         _LIM = {tuple(c) for c in json.load(open(LMC.ensure()))}
@@ -484,19 +523,10 @@ def main() -> int:
         if a0_ and obs:                                  # the template background out of the near window
             bgrel = {(c // R_ - a0_[0], c % R_ - a0_[1]) for c in bgnear}
             obs = [o - (bgrel - code) for o in obs]
-        if not obs:
-            v_ = "not measured"
-        elif any(not code <= o for o in obs):
-            v_ = "code cell not set"
-        elif len(obs) < MIN_HONOURED:
-            # Kepler on #63 (2026-12-19): two of three "lacks a far cell" verdicts from 2-3 honoured builds were false
-            # alarms, so no "confirmed", "possible extra cell" or "lacks" from fewer than MIN_HONOURED builds
-            v_ = "too few honoured builds"
-        elif set.intersection(*obs) - code - set().union(*[set(map(tuple, c)) for c in e["controls"]]):
-            v_ = "possible extra cell"
-            e["extra"] = sorted(set.intersection(*obs) - code - set().union(*[set(map(tuple, c)) for c in e["controls"]]))
-        else:
-            v_ = "confirmed"
+        # Kepler on #63 (2026-12-19): no "confirmed", "possible extra cell" or "lacks" from fewer than MIN_HONOURED builds
+        v_, ex_ = code_verdict(obs, code, e["controls"], MIN_HONOURED)
+        if ex_ is not None:
+            e["extra"] = ex_
         if "far cells" in e and len(obs) >= MIN_HONOURED:
             fb = [set(map(tuple, x)) for x in e["far set (builds)"]]
             # background cells (set in most builds, with the hop or without) are removed first, as they are from the stored
