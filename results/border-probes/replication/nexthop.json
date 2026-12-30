@@ -1,0 +1,2583 @@
+{
+"_what": "Next-hop test (#74), benny 2026-12-30 22:03-22:12: 40 replicated far flags from the banded columns; each forced 8x with its usual next node marked used (planner picks a different next hop) and 3x with the usual next node; per honoured build: next node, how many of the switch's flagged cells were set. nexthop.py at 6c98331.",
+"C4_X21_Y2_N0_I19->C4_X21_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X22_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X22_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X22_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X22_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X22_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 1,
+"old": 0
+}
+},
+"C4_X36_Y2_N0_I19->C4_X36_Y0_N0_I29": {
+"new": [
+{
+"next": "R4_X33_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X33_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X33_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X33_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X36_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X36_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X36_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X17_Y2_N0_I14->C4_X17_Y0_N0_I11": {
+"new": [
+{
+"next": "R4_X18_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I10",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I10",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I10",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I10",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I10",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I9",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I9",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I9",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X24_Y2_N0_I18->C4_X24_Y0_N0_I25": {
+"new": [
+{
+"next": "R4_X25_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X25_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X25_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X25_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I2",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I2",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I2",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X17_Y2_N0_I17->C4_X17_Y0_N0_I23": {
+"new": [
+{
+"next": "R4_X18_Y1_N0_I5",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I5",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X14_Y1_N0_I22",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X14_Y1_N0_I22",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X14_Y1_N0_I22",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X14_Y1_N0_I22",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X10_Y2_N0_I20->C4_X9_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X9_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X9_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 1,
+"old": 1
+}
+},
+"C4_X20_Y2_N0_I19->C4_X20_Y0_N0_I29": {
+"new": [
+{
+"next": "R4_X17_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X17_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X17_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X20_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X20_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X20_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X20_Y2_N0_I2->C4_X20_Y0_N0_I1": {
+"new": [
+{
+"next": "R4_X21_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X17_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X17_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X17_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X17_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X21_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X21_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X21_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X38_Y2_N0_I1->C4_X37_Y0_N0_I3": {
+"new": [
+{
+"next": "R4_X34_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I13",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"R4_X19_Y2_N0_I10->C4_X21_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X22_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X22_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X22_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X22_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X22_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 1,
+"old": 0
+}
+},
+"C4_X40_Y2_N0_I18->C4_X40_Y0_N0_I25": {
+"new": [
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I2",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I2",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I2",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {
+"new": 1
+},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X17_Y2_N0_I16->C4_X17_Y0_N0_I19": {
+"new": [
+{
+"next": "R4_X18_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X14_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X14_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X18_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I10",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I10",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I10",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X17_Y2_N0_I13->C4_X17_Y0_N0_I7": {
+"new": [
+{
+"next": "R4_X14_Y1_N0_I32",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I32",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I32",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I13",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I13",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I13",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I32",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I32",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I14",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I14",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I14",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X10_Y2_N0_I1->C4_X9_Y0_N0_I3": {
+"new": [
+{
+"next": "R4_X6_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I28",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X10_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X10_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X10_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X9_Y2_N0_I19->C4_X9_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X9_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X9_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X9_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X36_Y2_N0_I21->C4_X36_Y0_N0_I29": {
+"new": [
+{
+"next": "R4_X37_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X33_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X33_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X33_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X36_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X36_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X36_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 1,
+"old": 0
+}
+},
+"C4_X33_Y2_N0_I19->C4_X33_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X34_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X30_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X30_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X30_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X37_Y2_N0_I19->C4_X37_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 1,
+"old": 0
+}
+},
+"C4_X40_Y2_N0_I19->C4_X40_Y0_N0_I29": {
+"new": [
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {
+"new": 1
+},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X37_Y2_N0_I19->C4_X37_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 1,
+"old": 0
+}
+},
+"LE_BUFFER_X29_Y2_N0_I22->C4_X28_Y0_N0_I29": {
+"new": [
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X29_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X29_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X29_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X28_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X28_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X28_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 1,
+"old": 0
+}
+},
+"C4_X24_Y2_N0_I17->C4_X24_Y0_N0_I21": {
+"new": [
+{
+"next": "R4_X25_Y1_N0_I3",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I3",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I5",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I5",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I5",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I3",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I5",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {
+"new": 1
+},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X33_Y2_N0_I14->C4_X33_Y0_N0_I11": {
+"new": [
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X30_Y1_N0_I24",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X30_Y1_N0_I24",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X30_Y1_N0_I24",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I9",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I9",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I9",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X24_Y2_N0_I15->C4_X24_Y0_N0_I13": {
+"new": [
+{
+"next": "R4_X21_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X25_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X25_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X25_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X25_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X29_Y2_N0_I1->C4_X28_Y0_N0_I1": {
+"new": [
+{
+"next": "R4_X25_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X29_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X29_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X29_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {
+"new": 1
+},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X33_Y2_N0_I17->C4_X33_Y0_N0_I23": {
+"new": [
+{
+"next": "R4_X34_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X30_Y1_N0_I22",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I5",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X30_Y1_N0_I22",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I9",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X30_Y1_N0_I22",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X38_Y2_N0_I22->C4_X37_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I31",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 1,
+"old": 0
+}
+},
+"C4_X40_Y2_N0_I20->C4_X40_Y0_N0_I33": {
+"new": [
+{
+"next": "R4_X37_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I1",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I1",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I1",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X24_Y2_N0_I19->C4_X24_Y0_N0_I29": {
+"new": [
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X21_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"LE_BUFFER_X10_Y2_N0_I22->C4_X9_Y0_N0_I31": {
+"new": [
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I4",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I21",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X9_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X9_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X9_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X17_Y2_N0_I15->C4_X17_Y0_N0_I15": {
+"new": [
+{
+"next": "R4_X18_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X18_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X14_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X17_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X36_Y2_N0_I12->C4_X36_Y0_N0_I1": {
+"new": [
+{
+"next": "R4_X33_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X33_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X33_Y1_N0_I31",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X37_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X37_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X37_Y1_N0_I29",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X24_Y2_N0_I13->C4_X24_Y0_N0_I5": {
+"new": [
+{
+"next": "R4_X21_Y1_N0_I29",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I29",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X25_Y1_N0_I15",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I29",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I29",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I29",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I29",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X21_Y1_N0_I29",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I14",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I14",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X24_Y1_N0_I14",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X9_Y2_N0_I21->C4_X9_Y0_N0_I39": {
+"new": [
+{
+"next": "R4_X10_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I20",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X10_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X6_Y1_N0_I20",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X10_Y1_N0_I15",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X10_Y1_N0_I15",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X10_Y1_N0_I15",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X40_Y2_N0_I15->C4_X40_Y0_N0_I13": {
+"new": [
+{
+"next": "R4_X37_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X37_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X37_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X37_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X37_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X37_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X37_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X37_Y1_N0_I26",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X33_Y2_N0_I16->C4_X33_Y0_N0_I19": {
+"new": [
+{
+"next": "R4_X30_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X30_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I8",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I10",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I10",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I10",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X28_Y2_N0_I19->C4_X28_Y0_N0_I29": {
+"new": [
+{
+"next": "R4_X29_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X29_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X25_Y1_N0_I18",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X28_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X28_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X28_Y1_N0_I3",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X37_Y2_N0_I21->C4_X37_Y0_N0_I39": {
+"new": [
+{
+"next": "R4_X34_Y1_N0_I20",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I20",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I20",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I20",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I20",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X38_Y1_N0_I1",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X34_Y1_N0_I20",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I15",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I15",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X38_Y1_N0_I15",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {
+"new": 1
+},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X40_Y2_N0_I17->C4_X40_Y0_N0_I21": {
+"new": [
+{
+"next": "R4_X37_Y1_N0_I25",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I25",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I25",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I25",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I25",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I25",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I25",
+"flagged cells set": 0,
+"of": 1
+},
+{
+"next": "R4_X37_Y1_N0_I25",
+"flagged cells set": 0,
+"of": 1
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+},
+{
+"next": "LOCAL_INTERCONNECT_X40_Y1_N0_I5",
+"flagged cells set": 1,
+"of": 1
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+},
+"C4_X33_Y2_N0_I15->C4_X33_Y0_N0_I15": {
+"new": [
+{
+"next": "R4_X34_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X30_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X30_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X34_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X30_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X30_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X30_Y1_N0_I33",
+"flagged cells set": 0,
+"of": 2
+},
+{
+"next": "R4_X34_Y1_N0_I14",
+"flagged cells set": 0,
+"of": 2
+}
+],
+"old": [
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+},
+{
+"next": "LOCAL_INTERCONNECT_X33_Y1_N0_I11",
+"flagged cells set": 2,
+"of": 2
+}
+],
+"not honoured": {},
+"no path": {
+"new": 0,
+"old": 0
+}
+}
+}

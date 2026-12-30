@@ -54,3 +54,51 @@ probe LUTs at LCCOMB_X6_Y0 in the I/O row, Quartus rejected those builds at fit,
 - **Not measured, 6**: 4 with no path in any try (LE_BUFFER_X5_Y2_N0_I19->C4_X5_Y0_N0_I31, LE_BUFFER_X5_Y2_N0_I2->C4_X5_Y0_N0_I3,
   LE_BUFFER_X6_Y3_N0_I14->C4_X6_Y0_N0_I19, R4_X41_Y4_N0_I2->C4_X40_Y0_N0_I7), 2 with 7 no-path tries.
 - **Possible extra cell, 1**: LE_BUFFER_X39_Y2_N0_I1->C4_X38_Y0_N0_I0 (8 honoured, 2 controls); to replicate.
+
+## C4 Y0 replication and next-hop test (benny, 30 Dec 20:17-22:24)
+
+Files in `replication/`. Every C4 Y0 screening result except "confirmed" (1,466 switches) ran again with fresh seeds:
+tiersample `--farspan 4 --hops --pcodes --pcodes-only --far-seeded --keys 1000 --builds 16 --controls 6 --pack 5` at
+research/74-ctl8 **6c98331** (master 6cb108a with the `--controls` cap raised to 8), 10 batches of about 150 (`run.sh`).
+Batches stopped by the memory guard were resumed with `resume.py` (`runr2.sh`). It skips builds whose route record
+exists, so no build was made twice. Planning is deterministic per seed. `c4y0_replication.json` gives, per switch, the
+screening and replication verdicts, honoured builds, controls, predicted code, next hops with their table status, and,
+for far flags, the flagged cells.
+
+| Screening verdict | Switches | Confirmed | Far flag | Far undecided | Far not measured | Too few honoured | Not measured |
+|---|---|---|---|---|---|---|---|
+| Far flag | 489 | 57 | 428 | 3 | 1 | 0 | 0 |
+| Too few honoured | 568 | 540 | 14 | 2 | 1 | 10 | 1 |
+| Far side not measured | 357 | 341 | 12 | 0 | 4 | 0 | 0 |
+| Far side undecided | 45 | 39 | 3 | 3 | 0 | 0 | 0 |
+| Not measured | 6 | 3 | 2 | 0 | 0 | 0 | 1 |
+| Possible extra cell | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| **All** | **1,466** | **981** | **459** | **8** | **6** | **10** | **2** |
+
+- **No wrong code.** 0 "code cell not set" among the 1,466. All 10 seeded wrong codes were caught.
+- **At the bar** (≥ 12 honoured builds and 6 controls): 407 confirmed, 225 far flags. 1,178 switches had ≥ 12
+  honoured builds; 782 got all 6 controls (a control is only counted when the far side was measured).
+- **Possible extra cell:** LE_BUFFER_X39_Y2_N0_I1->C4_X38_Y0_N0_I0 is now confirmed, with no extra cell.
+- **The 3 certified switches in this set are all confirmed:**
+  - C4_X6_Y4_N0_I23->C4_X6_Y0_N0_I46: 15 honoured, 5 controls.
+  - R24_X4_Y3_N0_I0->C4_X22_Y0_N0_I23: 12 honoured, 4 controls.
+  - R24_X4_Y3_N0_I0->C4_X27_Y0_N0_I21: 10 honoured, 4 controls.
+
+  None reaches the 6-control bar.
+- **Far flags replicate (428 of 489) but are cells of the next hop.**
+  - In every honoured build, every one of the 459 far flags continues from the C4 Y0 wire into a LOCAL_INTERCONNECT_X*_Y1
+    line by a hop with no table code. The far-side reader could therefore not subtract that hop's cells.
+  - Most confirmed switches also continue by an uncoded hop (904 of 981). The uncoded next hop is a precondition for a
+    flag, not a predictor of one.
+  - **Next-hop test** (`nexthop.py`, `nexthop.json`, 40 far flags from X9, X17, X20, X21, X24, X28, X33, X36, X37, X40;
+    49 flagged cells). Each switch was forced 8 times with its usual next node marked used, and 3 times with the usual
+    next node:
+
+    | Next hop | Honoured builds | Flagged cells all set | None set |
+    |---|---|---|---|
+    | usual (LOCAL_INTERCONNECT_X*_Y1) | 119 | 119 | 0 |
+    | different (R4_X*_Y1) | 307 | 1 | 306 |
+
+  - The one exception: in that build a context net drove the same local line (R4_X29_Y1_N0_I20 ->
+    LOCAL_INTERCONNECT_X28_Y1_N0_I3), and the cell was set.
+  - The flagged cells follow the next hop, not the C4 Y0 switch. **The C4 Y0 border predictions stand.**
