@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""#106 (F2): equivalence of two netlists with M9K ROMs (cell C10LP_M9K_ROM).  Yosys has no SAT model for the block, so
+it is cut out of both sides:
+  - contents: compared here, all 512 words of 9 bits, exactly (an x bit in the source is read as 0, as the flow
+    writes it);
+  - outputs: one free input per ROM bit, the same for both sides;
+  - clock and address: outputs of both sides, to be proven equal like the design's own outputs.
+Why that is enough: the block is synchronous, its output after a clock edge depends only on contents and on clock and
+address before it.  With equal contents, and equal outputs up to a step, equal clocks and addresses at that step (proven
+for every value of the free inputs) give equal outputs after it.  The first outputs, before any clock edge, are free,
+so nothing is assumed about them beyond both sides being the same block."""
+from __future__ import annotations
+
+import copy
+import itertools
+import json
+import os
+import re
+import subprocess
+import tempfile
+
+ROM = "C10LP_M9K_ROM"
+PINS = {"PORT_R_CLK": 1, "PORT_R_ADDR": 9, "PORT_R_RD_DATA": 9}
+
+
+def _init(cell: dict) -> str:
+    v = cell["parameters"]["INIT"]
+    if not isinstance(v, str) or not re.fullmatch(r"[01xz]*", v) or len(v) > 4608:
+        raise ValueError("m9kproof: INIT isn't a bit string of at most 4608 bits")
+    return v.replace("x", "0").replace("z", "0").rjust(4608, "0")
+
+
+def roms(mod: dict) -> dict:
+    """{cell name: contents}, every ROM cell checked: exactly the known pins, all at full width."""
+    out = {}
+    for n, c in mod["cells"].items():
+        if c["type"] == ROM:
+            if {p: len(b) for p, b in c["connections"].items()} != PINS or set(c["parameters"]) != {"INIT"}:
+                raise ValueError(f"m9kproof: {n}: not the ROM cell's pins and parameters")
+            out[n] = _init(c)
+    return out
+
+
+def pairings(gold: dict, gate: dict, limit: int = 24):
+    """The ways to pair the ROMs with equal contents (one, unless two ROMs have the same contents), at most `limit`."""
+    by = {}
+    for n, v in gold.items():
+        by.setdefault(v, ([], []))[0].append(n)
+    for n, v in gate.items():
+        by.setdefault(v, ([], []))[1].append(n)
+    if any(len(a) != len(b) for a, b in by.values()):
+        return
+    groups = [(sorted(a), sorted(b)) for a, b in by.values()]
+    ways = itertools.product(*(itertools.permutations(b) for _a, b in groups))
+    for w in itertools.islice(ways, limit):
+        yield [(g, t) for (a, _b), p in zip(groups, w) for g, t in zip(a, p)]
+
+
+def cut(mod: dict, order: list[str]) -> dict:
+    """The module with its ROMs (all of them, in this order) replaced by ports m9k<i>_clk, m9k<i>_addr, m9k<i>_q."""
+    mod = copy.deepcopy(mod)
+    mod.get("attributes", {}).pop("top", None)           # two modules marked top: hierarchy would drop one
+    if sorted(order) != sorted(roms(mod)):
+        raise ValueError("m9kproof: the order must name every ROM once")
+    for i, n in enumerate(order):
+        con = mod["cells"].pop(n)["connections"]
+        for pin, nm, d in (("PORT_R_CLK", "clk", "output"), ("PORT_R_ADDR", "addr", "output"), ("PORT_R_RD_DATA", "q", "input")):
+            p = f"m9k{i}_{nm}"
+            if p in mod["ports"] or p in mod["netnames"]:
+                raise ValueError(f"m9kproof: the design already has a net named {p}")
+            mod["ports"][p] = {"direction": d, "bits": con[pin]}
+            mod["netnames"][p] = {"hide_name": 0, "bits": con[pin], "attributes": {}}
+    return mod
+
+
+PROVE = ("equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq {k}; equiv_induct -seq {k}; "
+         "equiv_status -assert")
+
+
+def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
+    """Two modules (Yosys JSON, same ports) -> (proven, how or why not).  `load`: Yosys commands that read the
+    simulation models of the other cells.  Raises if Yosys ends in anything but a proof or unproven points."""
+    a, b = roms(gold), roms(gate)
+    last = f"contents: {len(a)} ROMs against {len(b)}, no pairing with equal contents"
+    for way in pairings(a, b):
+        with tempfile.TemporaryDirectory() as td:
+            f = os.path.join(td, "pair.json")
+            json.dump({"modules": {"gold": cut(gold, [g for g, _ in way]), "gate": cut(gate, [t for _, t in way])}}, open(f, "w"))
+            for k in (2, 10):
+                cmd = (f"read_json {f}; {load} hierarchy; proc; flatten; opt_clean; " + PROVE.format(k=k))
+                p = subprocess.run(["yosys", "-p", cmd], capture_output=True, text=True)
+                m = re.findall(r"Of those cells (\d+) are proven and (\d+) are unproven", p.stdout)
+                if not m or (p.returncode != 0) != (int(m[-1][1]) > 0):
+                    raise RuntimeError("m9kproof: Yosys did not finish the proof: " + (p.stderr.strip() or p.stdout[-300:])[-300:])
+                if p.returncode == 0:
+                    return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}"
+                last = f"{m[-1][1]} points unproven"
+    return False, last

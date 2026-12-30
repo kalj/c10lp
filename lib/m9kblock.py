@@ -13,6 +13,10 @@ read() drops nothing.  A caller that certifies must refuse when 'problems' is no
 here (one clock, no enable, output unregistered) is known; any other mode shows as a config bit with the wrong value or
 as an unknown bit.  9x512 has the x18 code and the x18 cells: it reads as 18x512 with bits 9..17 clear.
 
+The clock's source is read, not assumed (CLOCK; benny over 17,248 builds at all 56 sites, 2026-12-30): control input I0 or
+I1, or the block's own clock buffer.  It belongs to the clock PIP (PORT_A.CLK.<source wire>, docs/FASM_NAMES.md); a
+caller that has the route compares the two.
+
 Measured on 148 Quartus ROM builds (7 layouts at X13_Y4, X13_Y10, X25_Y12, X25_Y20) and the empty design at all 56 sites,
 2026-12-30.  Offsets: (frame - F[X], plane-unrolled byte position - ROW[Y]'s)."""
 from __future__ import annotations
@@ -26,22 +30,24 @@ EMPTY = frozenset({
     (-11, -32), (-11, -30), (-11, -29), (-10, -30), (-9, -31), (-8, -31), (-8, -30), (-8, -29), (-7, -30), (-3, -64),
     (-3, -60), (-3, -58), (-3, -55), (-3, -54), (-3, -7), (-3, -5), (-3, -2), (-3, -1), (-2, -64), (-1, -65), (-1, -64),
     (-1, -61), (-1, -55), (-1, -8), (-1, -2), (-1, 1)})
-USED_CLEAR, USED_SET = frozenset({(-11, -32)}), frozenset({(-10, -32), (-5, -17), (-2, -52), (-2, 0)})
+USED_SET = frozenset({(-2, -52), (-2, 0)})
+CLK_CELLS = ((-11, -32), (-10, -32))
+CLOCK = {"BUF": frozenset({(-11, -32)}), "I0": frozenset(), "I1": frozenset({(-10, -32)})}     # both set: not a source
 X36_CLEAR, X36_SET = frozenset({(-11, -30), (-3, -64), (-2, -64)}), frozenset({(-3, -51)})
 NOT_X36 = (-1, -11)                                    # set in every layout but x36
 WIDTH = {(1, 8192): (-1, -9), (2, 4096): (-2, -9), (4, 2048): (-3, -9), (9, 1024): (-1, -10), (18, 512): (-2, -10)}
 X36 = (36, 256)
 
 
-def config(layout: tuple[int, int] | None) -> frozenset:
-    """The offsets set in a block's configuration: unused (None) or a ROM of the layout."""
+def config(layout: tuple[int, int] | None, clock: str | None = None) -> frozenset:
+    """The offsets set in a block's configuration: unused (None) or a ROM of the layout with its clock from `clock`."""
     if layout is None:
         return EMPTY
-    s = (EMPTY - USED_CLEAR) | USED_SET
+    s = (EMPTY - set(CLK_CELLS)) | CLOCK[clock] | USED_SET
     return (s - X36_CLEAR) | X36_SET if layout == X36 else s | {NOT_X36, WIDTH[layout]}
 
 
-NAMED = EMPTY | USED_SET | X36_SET | {NOT_X36} | set(WIDTH.values())
+NAMED = EMPTY | USED_SET | set(CLK_CELLS) | X36_SET | {NOT_X36} | set(WIDTH.values())
 
 
 def _site(site: str) -> tuple[int, int]:
@@ -73,7 +79,7 @@ def is_set(rbf: bytes, c) -> bool:
 
 
 def read(rbf: bytes, site: str, owned=frozenset()) -> dict:
-    """{"used", "layout": (w, d) or None, "words", "unknown": [cells], "owned": n, "problems": [texts]}"""
+    """{"used", "layout": (w, d) or None, "clock": "BUF" / "I0" / "I1" or None, "words", "unknown": [cells], "owned": n, "problems": [texts]}"""
     x, y = _site(site)
     f0, pos = m9kpatch.F[x], _positions(y)
     at = {(f - f0, u): (f, b, p) for f in range(f0 - 11, END[x]) for u, (b, p) in pos.items()}
@@ -83,13 +89,16 @@ def read(rbf: bytes, site: str, owned=frozenset()) -> dict:
     own = {back[c] for c in owned if c in back}
     problems = []
     codes = [lay for lay, o in WIDTH.items() if o in on]
-    used = bool(on & USED_SET) or bool(codes) or not USED_CLEAR <= on or bool(on & array)
-    layout = None
+    used = bool(on & USED_SET) or bool(codes) or on & set(CLK_CELLS) != CLOCK["BUF"] or bool(on & array)
+    layout = clock = None
     if used:
         if len(codes) > 1:
             problems.append(f"more than one width code: {codes}")
         layout = codes[0] if codes else X36
-    want = config(layout)
+        clock = next((k for k, v in CLOCK.items() if v == on & set(CLK_CELLS)), None)
+        if clock is None:
+            problems.append("both clock select cells are set: no measured clock source")
+    want = config(layout, clock or "BUF") | (set(CLK_CELLS) if used and clock is None else set())
     for o in sorted(NAMED):
         if (o in on) != (o in want) and not (len(codes) > 1 and o in WIDTH.values()):
             problems.append(f"config bit {o} is {'set' if o in on else 'clear'}, "
@@ -110,7 +119,7 @@ def read(rbf: bytes, site: str, owned=frozenset()) -> dict:
     unknown = sorted(on - array - NAMED - own)
     if unknown:
         problems.append(f"{len(unknown)} set bits without a name: {unknown[:3]}")
-    return {"used": used, "layout": layout, "words": words, "unknown": [at[o] for o in unknown],
+    return {"used": used, "layout": layout, "clock": clock, "words": words, "unknown": [at[o] for o in unknown],
             "owned": len(on & own), "problems": problems}
 
 
@@ -128,10 +137,10 @@ def features(site: str, layout: tuple[int, int], words: list[int]) -> list[str]:
     return [f"{m}.MODE.ROM", f"{m}.PORT_A.WIDTH.X{w}", f"{m}.PORT_A.DEPTH.D{d}", f"{m}.INIT[9215:0] = 9216'h{init:X}"]
 
 
-def block_cells(site: str, layout: tuple[int, int], words: list[int]) -> tuple[set, set]:
-    """(set, clear): the cells a ROM changes from the empty design, without its routes."""
+def block_cells(site: str, layout: tuple[int, int], words: list[int], clock: str) -> tuple[set, set]:
+    """(set, clear): the cells a ROM changes from the empty design, with its clock select, without its routes."""
     w, _d = layout
-    want = config((18, 512) if layout == (9, 512) else layout)
+    want = config((18, 512) if layout == (9, 512) else layout, clock)
     on = {cell(site, o) for o in want - EMPTY}
     on |= {m9kpatch.cell(site, a, b, layout) for a, v in enumerate(words) for b in range(w) if v >> b & 1}
     return on, {cell(site, o) for o in EMPTY - want}

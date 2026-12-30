@@ -7,7 +7,7 @@ was shown on 148 local ROM builds (RESEARCH_LOG, 2026-12-30).
   2. random contents, 6 layouts, at a plain site, the two wrap rows and both edges: read back exactly, no problem;
   3. seeded faults, each must be reported: every named config bit flipped, one at a time; an unnamed bit (accepted when
      the caller names it); an array cell the x4 layout doesn't address; a contents bit in an unused block; a flipped
-     contents bit reads back as that word only;
+ contents bit reads back as that word only; both clock select cells set;
   4. FASM: 7 source layouts, words -> features -> parse -> cells -> bitstream -> read gives the words back; malformed
      features (unknown name, repeated, missing, not a layout, contents beyond it, a site without a block) are refused."""
 import os
@@ -36,9 +36,9 @@ def flip(buf, *cells):
     return bytes(b)
 
 
-def block(site, layout, words):
+def block(site, layout, words, clock="I1"):
     w, d = layout
-    diff = [M.cell(site, o) for o in M.config(layout) ^ M.EMPTY]
+    diff = [M.cell(site, o) for o in M.config(layout, clock) ^ M.EMPTY]
     return flip(base, *diff, *(m9kpatch.cell(site, a, b, layout) for a in range(d) for b in range(w) if words[a] >> b & 1))
 
 
@@ -48,17 +48,20 @@ rnd, bad, n = random.Random(106), [], 0
 for site in ("X13_Y10", "X13_Y11", "X25_Y18", "X25_Y1", "X13_Y28"):
     for lay in [*M.WIDTH, M.X36]:
         words = [rnd.randrange(1 << lay[0]) for _ in range(lay[1])]
-        r = M.read(block(site, lay, words), site)
+        clk = sorted(M.CLOCK)[n % 3]
+        r = M.read(block(site, lay, words, clk), site)
         n += 1
-        if r["words"] != words or r["layout"] != lay or r["problems"]:
+        if r["words"] != words or r["clock"] != clk or r["layout"] != lay or r["problems"]:
             bad.append((site, lay, r["problems"]))
 check(f"{n} synthetic blocks (5 sites x 6 layouts) read back exactly", n == 30 and not bad, bad[:3])
 
 site, x4 = "X25_Y20", (4, 2048)
 words = [rnd.randrange(16) for _ in range(2048)]
 b = block(site, x4, words)
-quiet = [o for o in M.NAMED if not M.read(flip(b, M.cell(site, o)), site)["problems"]]
-check(f"each of the {len(M.NAMED)} named config bits flipped is reported", not quiet, quiet)
+faulty = {o: M.read(flip(b, M.cell(site, o)), site) for o in M.NAMED}
+quiet = {o: v["clock"] for o, v in faulty.items() if not v["problems"]}
+check(f"each of the {len(M.NAMED)} named config bits flipped is reported; the I1 clock cell reads as another source",
+      quiet == {(-10, -32): "I0"}, quiet)
 quiet = [o for o in M.NAMED if not M.read(flip(base, M.cell(site, o)), site)["problems"]]
 check("the same in an unused block", not quiet, quiet)
 free = M.cell(site, (260, -20))
@@ -81,7 +84,7 @@ for i, lay in enumerate(sorted(M.SOURCE_LAYOUTS)):
     st = ("X13_Y1", "X13_Y18", "X25_Y11", "X25_Y28")[i % 4]
     words = [rnd.randrange(1 << w) for _ in range(d)]
     got = M.parse(M.features(st, lay, words))
-    on, off = M.block_cells(st, *got[st])
+    on, off = M.block_cells(st, *got[st], ("BUF", "I0", "I1")[i % 3])
     clash = [c for c in on if M.is_set(base, c)] + [c for c in off if not M.is_set(base, c)]
     r = M.read(flip(base, *on, *off), st)
     if got != {st: (lay, words)} or clash or r["words"] != words or r["problems"]:
