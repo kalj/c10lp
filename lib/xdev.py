@@ -195,6 +195,9 @@ class Job:
         if self.design.startswith("rom2:"):
             _, wd, site, spec = self.design.split(":")
             return f"{self.dev}__rom2-{wd}-{site}-{spec}__{self.pins}"
+        if self.design.startswith("rom2p:"):
+            _, wd, site, spec, seed = self.design.split(":")
+            return f"{self.dev}__rom2p-{wd}-{site}-{spec}-s{seed}__{self.pins}"
         if self.design.startswith("rom:"):
             _, site, spec = self.design.split(":")
             return f"{self.dev}__rom-{site}-{spec}__{self.pins}"
@@ -759,6 +762,27 @@ endmodule
   assign Q = ^q;
 endmodule
 """
+    if job.design.startswith("rom2p:"):
+        # rom2p:WxD:SITE:SPEC:SEED (#106 F2 phase 2): rom2 with its address counter a[i] and an enable LUT "en" (A ->
+        # counter enable) placed in LABs drawn from SEED around the site (qsf()), so the block's address and control
+        # inputs are driven from varied LABs and sides.  The counter bits stay named registers a[i]; the parity tree is free.
+        _, wd, _site, _spec, _seed = job.design.split(":")
+        w, d = (int(v) for v in wd.split("x"))
+        ab = (d - 1).bit_length()
+        p = PRIM[fam]
+        return f"""module fuzz_top(input wire A, B, C, D, output wire Q);
+  wire e;
+  {p}_lcell_comb #(.lut_mask(16'hAAAA), .sum_lutc_input("datac"), .dont_touch("on")) en (.dataa(A), .combout(e));
+  (* keep *) reg [{ab - 1}:0] a = {ab}'d0;
+  always @(posedge B) if (e) a <= a + {ab}'d1;
+  wire [{w - 1}:0] q;
+  altsyncram #(.operation_mode("ROM"), .width_a({w}), .widthad_a({ab}), .numwords_a({d}),
+    .lpm_type("altsyncram"), .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"),
+    .init_file("rom.mif"), .intended_device_family("{fam}")) u (
+    .clock0(B), .address_a(a), .q_a(q));
+  assign Q = ^q;
+endmodule
+"""
     if job.design.startswith("xrkn:"):
         # xrkn:K:DX:DY:SEED: like xrk with K nets; g0 = parity(d0..d3), g1 = parity(d4..), q = g0 ^ g1 drives Q
         # (K <= 4: g0 = parity of all, q = g0)
@@ -1098,6 +1122,21 @@ IO_VARIANTS.update({
 })
 
 
+_REAL_LABS = None
+
+
+def _real_labs() -> list:
+    """The 963 real LAB positions (x, y) (mapping/basegen.labs(); imported only for rom2p, so no other design pays for it)."""
+    global _REAL_LABS
+    if _REAL_LABS is None:
+        mp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mapping")
+        if mp not in sys.path:
+            sys.path.append(mp)
+        import basegen
+        _REAL_LABS = [xy for xy, _f, _b in basegen.labs()]
+    return _REAL_LABS
+
+
 def qsf(job: Job) -> str:
     fam, part = DEVICES[job.dev]
     vidor = job.pins in ("vidor", "vidorlo") or job.pins.startswith("vidor+")
@@ -1283,6 +1322,22 @@ def qsf(job: Job) -> str:
         _, _wd, site, _spec = job.design.split(":")
         L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
+    elif job.design.startswith("rom2p:"):
+        # rom2p (#106 F2 phase 2): the M9K at SITE; each counter bit a[i] in a register slot of a real LAB
+        # (basegen.labs()) drawn from SEED within +-6 columns / +-8 rows of the site, and the enable LUT "en" likewise
+        import random as _random
+        _, wd, site, _spec, seed = job.design.split(":")
+        ab = (int(wd.split("x")[1]) - 1).bit_length()
+        sx, sy = (int(v) for v in site[1:].split("_Y"))
+        near = sorted(xy for xy in _real_labs() if abs(xy[0] - sx) <= 6 and abs(xy[1] - sy) <= 8)
+        rnd = _random.Random(f"rom2p:{site}:{seed}")
+        slots = rnd.sample([(x, y, n) for x, y in near for n in range(16)], ab + 1)
+        L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
+        for i, (x, y, n) in enumerate(slots[:ab]):
+            L.append(f'set_location_assignment FF_X{x}_Y{y}_N{2 * n + 1} -to "a[{i}]"')
+        x, y, n = slots[ab]
+        L.append(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{2 * n} -to "en"')
+        L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
     elif job.design.startswith("xrkn:"):
         import random as _random
         _, k, dx, dy, seed = job.design.split(":")
@@ -1431,6 +1486,10 @@ def extra_files(job) -> dict[str, str]:
         return {"rom.mif": rom_mif(rom_words("r1"))}
     if job.design.startswith("rom2:"):
         _, wd, _site, spec = job.design.split(":")
+        w, d = (int(v) for v in wd.split("x"))
+        return {"rom.mif": rom_mif(rom_words(spec, w, d), w)}
+    if job.design.startswith("rom2p:"):
+        _, wd, _site, spec, _seed = job.design.split(":")
         w, d = (int(v) for v in wd.split("x"))
         return {"rom.mif": rom_mif(rom_words(spec, w, d), w)}
     if job.design.startswith("ram:"):

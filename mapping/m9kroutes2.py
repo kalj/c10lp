@@ -12,7 +12,7 @@ fixed-pin ones.  Each build's back-annotated routes go to <name>.route.json (pat
 plus "pins"); the .rbf stays in the work dir (codes are measured from it).  Quartus content stays on local disk: only
 hop names / counts / codes derived from it leave.
 
-  m9kroutes2.py N [S0] [--sites X13_Y1,X25_Y7,...]
+  m9kroutes2.py N [S0] [--sites X13_Y1,X25_Y7,...] [--placed]   (--placed: xdev rom2p, counter placed from the seed)
   env: W workers (6), M9KR_OUT (out/m9kroutes2), M9KR_WORK (out/tmp/rcf_m9k2),
        M9KR_PINS (out/iomux_all.json: mapping/iomux.py's output; honoured, non-control records give the pin pool)
   m9kroutes2.py --count [DIR]   per-site hop use counts over DIR's route.json files (stdout, JSON; no bits)"""
@@ -33,14 +33,16 @@ def pin_pool():
     return sorted({r["pin"] for r in d.values() if r.get("honoured") and not r.get("control") and r["pin"] not in taken})
 
 
-def jobs(n, s0, sites, pool):
+def jobs(n, s0, sites, pool, placed=False):
+    """placed (--placed, #106 phase 2): xdev's rom2p design instead of rom2: the address counter and its enable LUT in
+    LABs drawn from the same seed around the site (the pin draw is the same as for rom2)"""
     out = []
     for k in range(n):
         for site in sites:
             for lay in LAYOUTS:
                 rnd = random.Random(f"{s0 + k}:{lay}:{site}")
                 pins = "vidor+" + ",".join(f"{sig}-{p}" for sig, p in zip("ABCDQ", rnd.sample(pool, 5)))
-                out.append((f"rom2:{lay}:{site}:r{s0 + k}", pins))
+                out.append((f"rom2p:{lay}:{site}:r{s0 + k}:{s0 + k}" if placed else f"rom2:{lay}:{site}:r{s0 + k}", pins))
     return out
 
 
@@ -51,11 +53,12 @@ def one(job):
     if os.path.exists(os.path.join(OUT, name + ".route.json")):
         return "cached"
     try:
-        pr = F.Project(xdev.Job("c10_016", d, (10, 10, 0), pins), ROOT)
+        job_ = xdev.Job("c10_016", d, (10, 10, 0), pins)
+        pr = F.Project(job_, ROOT)
         brs = F.branches(pr.base_rcf)
         paths = {f"{sg}#{k}": [[n] for n in res] for sg, bl in brs.items() for k, (res, _d) in enumerate(bl)}
         dests = {f"{sg}#{k}": list(dst) if dst else None for sg, bl in brs.items() for k, (_r, dst) in enumerate(bl)}
-        json.dump({"job": name, "design": d, "pins": pins, "paths": paths, "dests": dests},
+        json.dump({"job": name, "build": job_.name, "design": d, "pins": pins, "paths": paths, "dests": dests},
                   open(os.path.join(OUT, name + ".route.json"), "w"))
         return "ok"
     except (SystemExit, Exception) as e:  # noqa: BLE001
@@ -63,8 +66,9 @@ def one(job):
 
 
 def is_block(u, v):
-    """A block hop: out of the M9K's output buffer, or into its control inputs."""
-    return u.startswith("M4K_BUFFER") or v.startswith("M4K_")
+    """A block hop: out of the M9K's output buffer, into its control inputs, or (since rom2p) into the local interconnect
+    of an M9K column (X13 / X25): the address and data inputs arrive there"""
+    return u.startswith("M4K_BUFFER") or v.startswith("M4K_") or v.startswith(("LOCAL_INTERCONNECT_X13_", "LOCAL_INTERCONNECT_X25_"))
 
 
 def count(dirs):
@@ -96,11 +100,14 @@ if __name__ == "__main__":
         i = a.index("--sites")
         sites = a[i + 1].split(",")
         del a[i:i + 2]
+    placed = "--placed" in a
+    if placed:
+        a.remove("--placed")
     n = int(a[0]) if a else 3
     s0 = int(a[1]) if len(a) > 1 else 7000
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(ROOT, exist_ok=True)
-    js = jobs(n, s0, sites, pin_pool())
+    js = jobs(n, s0, sites, pin_pool(), placed)
     with ThreadPoolExecutor(int(os.environ.get("W", "6"))) as ex:
         res = list(ex.map(one, js))
     print(collections.Counter(r.split()[0] for r in res), len(js))
