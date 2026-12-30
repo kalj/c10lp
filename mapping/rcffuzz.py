@@ -39,6 +39,18 @@ HOLE = lambda p: p and 1 <= p[1] <= 9 and 14 <= p[2] <= 20            # the LAB 
 HOLE_OK = os.environ.get("C10LP_FUZZ_NO_HOLE") != "1"
 
 
+_LABSET = None
+
+
+def _labset() -> set:
+    """The die's real LAB positions (basegen.labs(): rows 1..28 of the LAB columns, the LAB-less block left out)."""
+    global _LABSET
+    if _LABSET is None:
+        import basegen
+        _LABSET = {p for p, _f, _r in basegen.labs()}
+    return _LABSET
+
+
 class Planner:
     def __init__(self):
         import strictgap as SG
@@ -255,7 +267,7 @@ class Planner:
             if le in used_le:
                 continue
             ports = [q for q in range(4) if f"LI|{pl[3]}|{q}|{(n // 2) % 2}" in self.li]
-            if ports:
+            if ports and (pl[1], pl[2]) in _labset():           # a real LAB (benny, 30 Dec: not the I/O row)
                 dst = next(((pl[1], pl[2], m) for m in range(0, 26, 2) if (pl[1], pl[2], m) not in used_le | {le}), None)
                 if dst:
                     return path, self.pin_of_io[path[0]], le, dst, ports
@@ -282,6 +294,10 @@ class Planner:
         if len(set(path)) != len(path) or any(n in used for n in path):
             return None
         pb, pl = S.parse(path[0]), S.parse(path[-1])
+        # both ends must be real LABs (benny, 30 Dec: the I/O row has local lines but no LABs; a LUT placed at
+        # LCCOMB_X6_Y0 made 162 builds of one probe batch fail in the fitter, 171016 "illegal location assignment")
+        if (pl[1], pl[2]) not in _labset() or (pb[1], pb[2]) not in _labset():
+            return None
         src_le = (pb[1], pb[2], pb[3] - pb[3] % 2)
         # slots 26 / 30 as sources: excluded since the fuzzer's first version (28da53f, no reason recorded);
         # C10LP_FUZZ_ALLSLOTS=1 (2026-12-20) tests them: 2,792 never-seen certified switches start there
