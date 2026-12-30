@@ -115,6 +115,10 @@ def fingerprint(env=None) -> str:
     if goald(env):
         for f in ("flow/certify.py", "lib/rim.py"):
             h.update(f.encode() + open(os.path.join(HERE, f), "rb").read())
+        # the committed evidence the certifier reads (Strict.validated / observed, and through them the exact-hop gate):
+        # without it a change of evidence alone left the fingerprint, and so the walk cache, unchanged (30 Dec, #107)
+        for f in sorted(glob.glob(os.path.join(HERE, "docs", "goal_d", "existence*.json*"))):
+            h.update(os.path.relpath(f, HERE).encode() + open(f, "rb").read())
     r = subprocess.run(["git", "ls-files", "--", "data/*.json"], cwd=HERE, capture_output=True, text=True)
     for f in sorted(r.stdout.split()):
         h.update(f.encode() + open(os.path.join(HERE, f), "rb").read())
