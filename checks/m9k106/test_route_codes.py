@@ -112,5 +112,10 @@ check("a hop into the block column's own local line is a block hop, anchored by 
       and r["sites by number of deviating kinds"] == {"X25_Y4": 1}, r["counts"])
 codes["C4_X5_Y2_N0_I9->LOCAL_INTERCONNECT_X6_Y2_N0_I7"] = {"uses": 9, "cells": []}
 check("... a local line in another column is not", R.run(codes, own, lo)["counts"].get("not a block hop") == 1)
+codes, own, lo = world()
+del lo["R4_X25_Y4_N0_I3"]
+r = R.run(codes, own, lo)
+check("a destination without a table anchor is compared by shape among its like, not against anchored sites (no C1)",
+      "C1 site differs" not in r["counts"], r["counts"])
 print("PASS" if not fails else f"{fails} FAILED")
 sys.exit(bool(fails))

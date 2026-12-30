@@ -137,7 +137,11 @@ def run(codes, own, lo, min_uses=5):
     classes = {}
     dev = collections.Counter()
     one = 0
-    for kind, sites in rel.items():
+    split = {}
+    for kind, sites in rel.items():                     # a table-anchored code and a shape-only one are not comparable
+        for s_, (t, c_) in sites.items():               # (first run on real codes, 30 Dec: they were counted as differing)
+            split.setdefault(kind + (t,), {})[s_] = (t, c_)
+    for kind, sites in split.items():
         cnt = collections.Counter(sites.values())
         if len(cnt) == 1:
             one += 1
@@ -149,10 +153,10 @@ def run(codes, own, lo, min_uses=5):
             if c != common:
                 dev[f"X{s[0]}_Y{s[1]}"] += 1
                 f["C1 site differs"].append([k, f"X{s[0]}_Y{s[1]}", c[0], list(map(list, c[1]))])
-    return {"counts": {**{k: len(v) for k, v in f.items()}, "hops": len(codes), "kinds measured": len(rel),
+    return {"counts": {**{k: len(v) for k, v in f.items()}, "hops": len(codes), "kinds measured": len(split),
                        "kinds with one code at every measured site": one,
-                       "kinds measured at one site only": sum(1 for s in rel.values() if len(s) == 1),
-                       "kinds anchored by shape only": sum(1 for s in rel.values() if any(t == "shape" for t, _ in s.values()))},
+                       "kinds measured at one site only": sum(1 for s in split.values() if len(s) == 1),
+                       "kinds anchored by shape only": sum(1 for k in split if k[-1] == "shape")},
             "sites by number of deviating kinds": dict(dev.most_common()),
             "rows by number of deviations": dict(collections.Counter(
                 {y: sum(n for s, n in dev.items() if s.endswith(f"_Y{y}")) for y in {s.split('_Y')[1] for s in dev}}).most_common()),
