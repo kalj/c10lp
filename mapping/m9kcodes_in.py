@@ -8,9 +8,8 @@ plane-unrolled byte units as lutpos.ROW / basegen.labs().  Rule as mapping/m9kco
 every build that uses it, minus those set in builds where the destination is undriven.  The undriven builds are taken
 from the same site first (the block is placed and its ROM contents are in the window there), then from other sites.
 
-Control (seeded wrong code): for a real input hop h with >= 10 uses, a fake hop "CONTROL:<h>" whose builds are the same
-number of builds drawn at random (seeded) from the builds AT THE SAME SITE that do not use h, measured in h's window by the same rule.  It must
-come out empty (no cells); a non-empty control means the rule finds codes that are not there, and the run is not usable.
+Controls (as mapping/m9kcodes.py): A, a fake hop of same-site builds where the destination is undriven (left out of
+its undriven set) must come out empty; B, a different source into the same destination must have a different code.
 
 Local; only the codes (cell lists), counts and the control result leave.
   M9KC_ROUTES=dir(s, ':'-separated)  M9KC_WORK=dir(s) with the .rbf (':'-separated)  M9KC_OUT=codes_in.json
@@ -90,17 +89,17 @@ use = collections.defaultdict(list)
 for i, b in enumerate(builds):
     for h in b[1]: use[h].append(i)
 
-def measure(idx, v, w, site):
-    inter = None
-    for i in idx:
-        c = bits(builds[i][3], w); inter = c if inter is None else inter & c
-    und = [i for i in by_site[site] if v not in builds[i][2]][:300]
+def measure(idx, v, w, site, exclude=frozenset()):
+    """Bytewise (as mapping/m9kcodes.py): AND over the builds that use the hop, minus the baseline, minus OR over up to
+    300 builds where v is undriven (same site first); the window mask is applied once, after."""
+    f0, f1, m = w; sl = slice(HDR + f0 * FB, HDR + f1 * FB)
+    und = [i for i in by_site[site] if v not in builds[i][2] and i not in exclude][:300]
     und += [i for i in range(len(builds)) if builds[i][0] != site and v not in builds[i][2]][:max(0, 300 - len(und))]
-    for i in und:
-        if not inter.any(): break
-        inter &= ~bits(builds[i][3], w)
-    f0 = w[0]
-    return sorted((int(f0 + f), int(b), int(p)) for f, b, p in zip(*np.nonzero(inter))), len(und)
+    inter = np.bitwise_and.reduce(np.stack([builds[i][3][sl] for i in idx]), axis=0) & ~base[sl]
+    if und:
+        inter &= ~np.bitwise_or.reduce(np.stack([builds[i][3][sl] for i in und]), axis=0)
+    c = np.unpackbits(inter.reshape(f1 - f0, FB, 1), axis=2, bitorder="little").astype(bool) & m
+    return sorted((int(f0 + f), int(b), int(p)) for f, b, p in zip(*np.nonzero(c))), len(und)
 
 res = {}
 for n, (h, idx) in enumerate(sorted(use.items())):
@@ -110,20 +109,31 @@ for n, (h, idx) in enumerate(sorted(use.items())):
     res[h] = {"uses": len(idx), "undriven": nu, "cells": cells}
     if n % 500 == 0: print(n, "/", len(use), flush=True)
 
+# controls (#106, design of 30 Dec 17:15; the same as mapping/m9kcodes.py):
+#   A "undriven": for 5 real hops with >= 10 uses (seed 106), a fake hop of as many builds drawn from the same-site
+#     builds where the destination is UNDRIVEN (at most half of them); those builds are left out of its undriven set.
+#     It must come out empty.
+#   B "other source": the code of a different source into the same destination with >= 3 uses; it must differ.
 rnd = random.Random(106)
 cands = sorted(h for h in res if res[h]["uses"] >= 10)
-ctl = {}
+by_dst = collections.defaultdict(list)
+for h in res: by_dst[h.split("->")[1]].append(h)
+ctl = {}; oth = {}
 for h in rnd.sample(cands, min(5, len(cands))):
-    v = h.split("->")[1]; m = P.match(v); x, y = int(m.group(1)), int(m.group(2))
-    u = set(use[h])                         # the hard case: builds at the same site (block placed, ROM contents in
-    pool = [i for i in by_site[f"X{x}_Y{y}"] if i not in u]     # the window) that do not use h
-    if len(pool) < 3: continue
-    idx = rnd.sample(pool, min(res[h]["uses"], len(pool)))
-    cells, nu = measure(idx, v, window(x, y), f"X{x}_Y{y}")
+    v = h.split("->")[1]; m = P.match(v); x, y = int(m.group(1)), int(m.group(2)); site = f"X{x}_Y{y}"
+    und_all = [i for i in by_site[site] if v not in builds[i][2]]
+    if len(und_all) < 6: continue
+    idx = rnd.sample(und_all, min(res[h]["uses"], len(und_all) // 2))
+    cells, nu = measure(idx, v, window(x, y), site, frozenset(idx))
     ctl["CONTROL:" + h] = {"uses": len(idx), "undriven": nu, "cells": cells}
-ok = all(not c["cells"] for c in ctl.values())
-print(len(res), "input hops measured; control", "PASS (all empty)" if ok else "FAIL",
-      [len(c["cells"]) for c in ctl.values()])
+    o = [k for k in by_dst[v] if k != h and res[k]["uses"] >= 3]
+    if o:
+        k = max(o, key=lambda q: res[q]["uses"])
+        oth["OTHER:" + h] = {"other": k, "uses": res[k]["uses"], "differs": res[k]["cells"] != res[h]["cells"]}
+okA = all(not c["cells"] for c in ctl.values()); okB = all(c["differs"] for c in oth.values()); ok = okA and okB
+print(len(res), "input hops measured; control A (undriven fake hop)", "PASS (all empty)" if okA else "FAIL",
+      [len(c["cells"]) for c in ctl.values()], "| control B (other source differs)", "PASS" if okB else "FAIL",
+      f"{sum(c['differs'] for c in oth.values())}/{len(oth)}")
 c = collections.Counter((min(v["uses"], 10) >= 3, len(v["cells"])) for v in res.values())
 print("(>=3 uses, code size):", sorted(c.items())[:20])
-json.dump({"hops": res, "control": ctl, "control_pass": ok}, open(OUT, "w"))
+json.dump({"hops": res, "control": ctl, "other_source": oth, "control_pass": ok}, open(OUT, "w"))
