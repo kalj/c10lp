@@ -8,7 +8,7 @@
           set in every honoured build of that record and in none of its controls.
 --fresh:  the records of the replication run(s): another seed, the flagged hops forced again.  Their far sets are
           pooled per hop over all files given.
-Each flagged hop gets lib/farrule.py's replicate() verdict: replicated (a flaw), not replicated (withdraw the flag),
+Each flagged hop gets lib/farrule.py's replicate() verdict: replicated (a flaw candidate; a flaw after farrule.attribute()), not replicated (withdraw the flag),
 or not measured (fewer than 12 honoured builds or 6 controls in the fresh runs, or the hop is not in them).
 Exit status 1 if any flag replicated."""
 import collections
@@ -71,4 +71,4 @@ if __name__ == "__main__":
                                                        for c, d in e["cells"].items()))
     if "--out" in a:
         json.dump(r, open(a[o + 1], "w"), indent=1)
-    sys.exit(1 if r["counts"].get(F.FLAW) else 0)
+    sys.exit(1 if r["counts"].get(F.CANDIDATE) else 0)   # (a flaw candidate since 2026-12-30: lib/farrule.py attribute())

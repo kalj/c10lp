@@ -11,7 +11,7 @@ import numpy as np, routegraph as G
 m = json.load(open("out/measurehop_r3101.json"))
 hops = {k: [tuple(c) for c in e["always set in window"]] for k, e in m.items()}
 st = {k: {"neg": 0, "uctl": 0, "negset": collections.Counter(), "uctlset": collections.Counter()} for k in hops}
-for rp in glob.glob(os.path.expanduser("~/.cache/c10lp-corpus/*.route.json")):
+for rp in glob.glob(os.path.join(__import__("corpusdir").default(), "*.route.json")):
     try: rt = json.load(open(rp))
     except Exception: continue
     edges = set()

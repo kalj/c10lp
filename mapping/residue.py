@@ -131,7 +131,7 @@ def main() -> int:
     import limuxcells as LMC
     lp = LMC.ensure()
     _G.update(ix=ix, m=S.Model(), dec=SD.Decoder(), lut=lut, lim={tuple(c) for c in json.load(open(lp))}, le={},
-              bits={}, z={}, CS=CS, dirs=[os.environ.get("C10LP_CORPUS", os.path.expanduser("~/.cache/c10lp-corpus")),
+              bits={}, z={}, CS=CS, dirs=[__import__("corpusdir").get(),
                                           os.environ.get("C10LP_FUZZ", os.path.join(OUT, "fuzz_corpus"))])
     _G["decoder"] = "--decoder" in a                     # (needs the decoder cache for the active mode)
     builds = list(range(len(ix["names"])))[:int(opt("--limit", "100000000"))]

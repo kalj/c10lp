@@ -8,7 +8,10 @@ Fixtures are the counts of benny's runs (research/74, rerun.md and powercheck.tx
   2. the power check: a truly missing cell at 30 / 30 honoured and 0 / 6 controls, and its weakest flagged case
      (26 / 27, 0 / 6), must become a flaw; the one miss (26 / 30, 0 / 3 controls) is "not measured";
   3. the screening verdict's main verdict is "far flag (to replicate)", not a flaw;
-  4. too few builds or controls: not measured, whatever the cells do."""
+  4. too few builds or controls: not measured, whatever the cells do;
+  6. attribution (Kepler on #74, 2026-12-30): a replicated flag is a flaw candidate; it is a flaw only when its cell
+     stays with the switch under a different next hop, and a companion when it moves with the next hop (the counts of
+     benny's C4 Y0 next-hop test: usual 119 / 119, different 1 / 307)."""
 import os
 import sys
 
@@ -54,15 +57,15 @@ REFUTED = [
 bad = []
 for hop, cells, h, n, k, m in REFUTED:
     v, _ = F.replicate(cells, sets(cells, h, n), sets(cells, k, m))
-    if v == F.FLAW:
+    if v == F.CANDIDATE:
         bad.append(hop)
 check(f"the {len(REFUTED)} refuted flaws' old far cells at the rerun's counts: none becomes a flaw", not bad, bad)
 # 2. the power check
 c = [(72, 74, 7)]
 v, d = F.replicate(c, sets(c, 30, 30), sets(c, 0, 6))
-check("a truly missing cell at 30 / 30 honoured, 0 / 6 controls: a flaw", v == F.FLAW, v)
+check("a truly missing cell at 30 / 30 honoured, 0 / 6 controls: a flaw", v == F.CANDIDATE, v)
 v, _ = F.replicate(c, sets(c, 26, 27), sets(c, 0, 6))
-check("the weakest flagged power-check case (26 / 27, 0 / 6): a flaw", v == F.FLAW, v)
+check("the weakest flagged power-check case (26 / 27, 0 / 6): a flaw", v == F.CANDIDATE, v)
 v, _ = F.replicate(c, sets(c, 26, 30), sets(c, 0, 3))
 check("the power check's one miss (26 / 30, 0 / 3 controls): not measured", v == F.REP_TOO_FEW, v)
 v, _ = F.replicate(c, sets(c, 26, 30), sets(c, 0, 6))
@@ -73,7 +76,7 @@ check("set in every honoured build and in one control: not replicated", v == F.N
 two = [(1, 1), (2, 2)]
 v, d = F.replicate(two, [{(1, 1)} | ({(2, 2)} if i < 6 else set()) for i in range(12)], [set() for _ in range(6)])
 check("two flagged cells, one of them real: a flaw; the detail tells them apart",
-      v == F.FLAW and d[(1, 1)][0] == 12 and d[(2, 2)][0] == 6, (v, d))
+      v == F.CANDIDATE and d[(1, 1)][0] == 12 and d[(2, 2)][0] == 6, (v, d))
 # 3. the screening verdict
 fv = F.verdict([{(9, 9)}] * 6, [set(), set()], set())
 check("screening: a cell in 6 / 6 honoured builds and 0 / 2 controls is a far flag, not a flaw",
@@ -98,9 +101,31 @@ scr = rec((1, 1), (2, 2), 6, 2, 1.0)
 scr["E->F"] = {"far verdict": F.LACKS, "far set (builds)": [[(3, 3)]] * 6, "far set (controls)": [[], []]}
 r = R.run([scr], [rec((1, 1), (2, 2), 12, 6, 0.5)])
 check("records: the real flag replicates, the chance flag does not, the hop absent from the fresh run is not measured",
-      r["flags"]["A->B"]["verdict"] == F.FLAW and r["flags"]["C->D"]["verdict"] == F.NOT_REPLICATED
+      r["flags"]["A->B"]["verdict"] == F.CANDIDATE and r["flags"]["C->D"]["verdict"] == F.NOT_REPLICATED
       and r["flags"]["E->F"]["verdict"] == F.REP_TOO_FEW and "(5, 5)" not in r["flags"]["A->B"]["cells"], r)
 r = R.run([scr], [rec((1, 1), (2, 2), 6, 3, 0.5), rec((1, 1), (2, 2), 6, 3, 0.5)])
-check("records: two fresh files are pooled (6 + 6 builds, 3 + 3 controls)", r["flags"]["A->B"]["verdict"] == F.FLAW, r["counts"])
+check("records: two fresh files are pooled (6 + 6 builds, 3 + 3 controls)", r["flags"]["A->B"]["verdict"] == F.CANDIDATE, r["counts"])
+# 6. attribution
+check("a replicated flag is a candidate, not a flaw", "candidate" in F.CANDIDATE and F.CANDIDATE != F.FLAW
+      and F.REPLICATED_OLD != F.FLAW)
+v, d = F.attribute(c, sets(c, 0, 8), sets(c, 3, 3))
+check("cell clear in 8 / 8 builds with another next hop, set in 3 / 3 usual: a companion", v == F.COMPANION, (v, d))
+v, _ = F.attribute(c, sets(c, 1, 8), sets(c, 3, 3))
+check("the test's one exception (set in 1 of 8 other builds, a context net on the line): still a companion", v == F.COMPANION, v)
+v, _ = F.attribute(c, sets(c, 1, 307), sets(c, 119, 119))
+check("the pooled C4 Y0 counts (1 / 307 other, 119 / 119 usual): a companion", v == F.COMPANION, v)
+v, _ = F.attribute(c, sets(c, 8, 8), sets(c, 3, 3))
+check("cell set in 8 / 8 builds with another next hop: it stays with the switch, a flaw", v == F.FLAW, v)
+v, _ = F.attribute(c, sets(c, 3, 3), [])
+check("3 / 3 other builds and no usual builds: a flaw (the minimum)", v == F.FLAW, v)
+v, _ = F.attribute(c, sets(c, 2, 2), sets(c, 3, 3))
+check("2 builds with another next hop: not measured", v == F.ATTR_TOO_FEW, v)
+v, _ = F.attribute(c, sets(c, 4, 8), sets(c, 3, 3))
+check("set in half of the other builds: undecided", v == F.ATTR_UNDECIDED, v)
+v, _ = F.attribute(c, sets(c, 0, 8), sets(c, 1, 3))
+check("clear with another next hop but not reproduced with the usual one: undecided", v == F.ATTR_UNDECIDED, v)
+v, d = F.attribute(two, [{(1, 1)} for _ in range(6)], [{(1, 1), (2, 2)} for _ in range(3)])
+check("two cells, one stays and one moves: a flaw, and the detail tells them apart",
+      v == F.FLAW and d[(1, 1)][0] == 6 and d[(2, 2)][0] == 0, (v, d))
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

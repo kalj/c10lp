@@ -34,7 +34,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 OUT = os.path.join(HERE, "out")
-CORPUS = os.path.expanduser(os.environ.get("C10LP_CORPUS", "~/.cache/c10lp-corpus"))
+CORPUS = __import__("corpusdir").get()
 INDEX = os.environ.get("C10LP_INDEX", os.path.join(OUT, "corpus_index.pkl"))
 NODE = re.compile(r"(\w+?)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
 KINDS = ("LE_BUFFER", "R4", "C4", "LOCAL_INTERCONNECT")
