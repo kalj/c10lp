@@ -25,7 +25,7 @@ Findings
   C3 size               the code has no cell, or more or fewer cells than is most common for its destination kind.
   C4 few uses           fewer uses than --min-uses: not converged; left out of C1 and C5 and of the "common" codes.
   C5 same code          two sources into one destination have the same code: the mux could not tell them apart.
-  C6 far from anchor    with a table anchor: a code cell more than FAR_F frames or FAR_B bytes from it
+  C6 far from anchor    with a table anchor: a code cell more than FAR_F frames or FAR_B rows from it
                         (a code measured at, or copied to, the wrong place).
 The summary names the position classes: for every kind with more than one relative code, which sites have which;
 and per site, in how many kinds it deviates.  These are flags for the measurement, not certificates.
@@ -37,6 +37,15 @@ import re
 import sys
 
 FAR_F, FAR_B = 12, 40
+# Row space (lib/lutpos.py's docstring and PLANE_START, copied as data): a cell's position along the column is
+# byte + PLANE_START[plane]; planes 7..5 are 251 bytes long, 4..1 are 252.  Byte 252 of plane p and byte 2 of plane
+# p - 1 are therefore neighbours.  Codes are compared as (frame, row) so that a code straddling a plane boundary has
+# the same shape as its class (30 Dec: comparing byte and plane apart counted six such codes as deviating, wrongly).
+PLANE_START = {7: 0, 6: 251, 5: 502, 4: 753, 3: 1005, 2: 1257, 1: 1509, 0: 1761}
+
+
+def fr(b):
+    return (b[0], b[1] + PLANE_START[b[2]])
 COLS = {13, 25}
 NAME = re.compile(r"^(.*)_X(\d+)_Y(\d+)_N(\d+)_I(\d+)$")
 
@@ -57,7 +66,7 @@ def load_table(path):
         for b in r["bits"] or ():
             b = tuple(b)
             own[b].append((r["pip"], d, not r["status"].startswith("not")))
-            if d not in lo or b < lo[d]:
+            if d not in lo or fr(b) < fr(lo[d]):
                 lo[d] = b
     return own, lo
 
@@ -95,7 +104,7 @@ def run(codes, own, lo, min_uses=5):
             continue
         kind, site = ks
         v = h.split("->")[1]
-        cells = sorted(map(tuple, c["cells"]))
+        cells = sorted(map(tuple, c["cells"]), key=fr)
         few = c["uses"] < min_uses
         if few:
             f["C4 few uses"].append([h, c["uses"]])
@@ -116,12 +125,12 @@ def run(codes, own, lo, min_uses=5):
             continue
         a = lo.get(v)
         if a:
-            if any(abs(b[0] - a[0]) > FAR_F or abs(b[1] - a[1]) > FAR_B for b in cells):
+            if any(abs(b[0] - a[0]) > FAR_F or abs(fr(b)[1] - fr(a)[1]) > FAR_B for b in cells):
                 f["C6 far from anchor"].append([h, [list(b) for b in cells], list(a)])
-            rel[kind][site] = ("table", tuple((b[0] - a[0], b[1] - a[1], b[2] - a[2]) for b in cells))
+            rel[kind][site] = ("table", tuple((b[0] - a[0], fr(b)[1] - fr(a)[1]) for b in cells))
         else:
             a = cells[0]
-            rel[kind][site] = ("shape", tuple((b[0] - a[0], b[1] - a[1], b[2] - a[2]) for b in cells))
+            rel[kind][site] = ("shape", tuple((b[0] - a[0], fr(b)[1] - fr(a)[1]) for b in cells))
     for h, c in sorted(codes.items()):
         ks = kind_site(h)
         if ks and c["uses"] >= min_uses and c["cells"]:

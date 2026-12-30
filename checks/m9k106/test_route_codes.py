@@ -117,5 +117,18 @@ del lo["R4_X25_Y4_N0_I3"]
 r = R.run(codes, own, lo)
 check("a destination without a table anchor is compared by shape among its like, not against anchored sites (no C1)",
       "C1 site differs" not in r["counts"], r["counts"])
+codes, own, lo = world()
+x, y = 13, 9                                           # a 7th site whose mux straddles a plane boundary
+d = f"R4_X{x}_Y{y}_N0_I3"
+a = (10 * x, 250, 5)                                   # plane 5 is 251 bytes long: byte 250 is its last, then (0, 4)
+own[a].append((f"C4_X{x}_Y{y}_N0_I0->{d}", d, True))
+lo[d] = a
+codes[f"M4K_BUFFER_X{x}_Y{y}_N0_I0->{d}"] = {"uses": 20, "cells": [[a[0] + 2, 250, 5], [a[0] + 3, 0, 4]]}
+codes[f"M4K_BUFFER_X{x}_Y{y}_N0_I1->{d}"] = {"uses": 20, "cells": [[a[0] + 2, 250, 5], [a[0] + 4, 0, 4]]}
+r = R.run(codes, own, lo)
+check("a code straddling a plane boundary has its class's shape: no C1, no C6",
+      "C1 site differs" not in r["counts"] and "C6 far from anchor" not in r["counts"], r["counts"])
+codes[f"M4K_BUFFER_X{x}_Y{y}_N0_I0->{d}"]["cells"][1] = [a[0] + 3, 1, 4]
+check("... and one row further across the boundary is a C1", R.run(codes, own, lo)["counts"].get("C1 site differs") == 1)
 print("PASS" if not fails else f"{fails} FAILED")
 sys.exit(bool(fails))
