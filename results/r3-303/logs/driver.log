@@ -1,0 +1,16 @@
+2026-12-29 23:01:01 worktree c10lp-r3-303 at a9642aa, 5056 inputs from copy.txt; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-r3-296; PREFER 4342 PIPs
+2026-12-29 23:04:56 sdecode: 578651 strict switches (578157 LAB pips, 494 more from pin paths) -> /home/kalle/claude-c1
+2026-12-29 23:05:32 strict-db done: chipdb 9221a4a229097708, tables db5110a6ea9d9423, .fp db5110a6ea9d9423
+2026-12-29 23:08:20 chipdb: 963 LAB tiles, 32 tile types, 90381 pips over the types -> /home/kalle/claude-c10lp-workdir/c10lp-r3-303/out/chipdb-10CL
+2026-12-29 23:09:11 examples_check rc=1: examples (goald): FAIL (logged only: evidence database)
+2026-12-29 23:09:11 pilot start pid/PGID 443425: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_RIM=x SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_r3303.json 20 1003000 --jobs 16 --regions 12
+2026-12-29 23:45:51 pilot rc=0 36 min MemAvailable min 47 GB
+2026-12-29 23:45:51 20-design check: 20 recorded, 20 identical, 20 new list PIPs, 1.00 per design
+2026-12-29 23:45:51 20-design check clean: going on (800 seeds, until ~07:30)
+2026-12-29 23:45:51 big start pid/PGID 594578: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_RIM=x SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_r3303.json 800 1003000 --jobs 16 --regions 12
+2026-12-30 05:13:02 big: FALSE CERTIFICATE / failed equivalence: stopping
+rd1003620: certified in 33,13,40,18, equivalent True, cross-check DIFFERENT {'honoured': None, 'core_differing': None, 'periphery': None, 'timing': 'not run'}, 900 s
+2026-12-30 05:13:22 big: FALSE CERTIFICATE / failed equivalence: stopping
+rd1003620: certified in 33,13,40,18, equivalent True, cross-check DIFFERENT {'honoured': None, 'core_differing': None, 'periphery': None, 'timing': 'not run'}, 900 s
+2026-12-30 05:13:22 big rc=143 327 min MemAvailable min 35 GB
+2026-12-30 05:13:23 big: 616 recorded, 606 identical, 209 new list PIPs, 0.34 per design

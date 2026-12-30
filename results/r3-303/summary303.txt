@@ -1,0 +1,13 @@
+# r3-303 at a9642aa (fresh worktree c10lp-r3-303; NEXTPNR_DIR=nextpnr-r3-296; RIM_RULE=0, PREFER prefer303.json): sdecode: 578651 strict switches (578157 LAB pips, 494 more from pin paths) -> /home/kalle/claude-c1; strict db 9221a4a229097708, tables db5110a6ea9d9423; examples: examples (goald): FAIL
+## pilot: rc=0, 36 min, --jobs 16, MemAvailable min 47 GB
+rd1003007: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 1092 s
+rd1003014: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 1872 s
+rd1003006: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 2196 s
+20 fresh designs: 20 certified (100%, C2); decompiled and proven equivalent 20/20 (C5); Quartus cross-check bit-identical 20/20; false certificates 0 (C4)
+## 20-design check: 20 recorded, 20 identical; 20 new list PIPs (1.00 per design)
+## big: rc=143, 327 min, --jobs 16, MemAvailable min 35 GB
+rd1003625: certified in 1,7,8,12, equivalent True, cross-check IDENTICAL, 52 s
+rd1003590: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 1784 s
+rd1003620: certified in 33,13,40,18, equivalent True, cross-check DIFFERENT {'honoured': None, 'core_differing': None, 'periphery': None, 'timing': 'not run'}, 900 s
+rd1003629: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 71 s
+## total: 616 recorded, 606 identical; 209 new list PIPs (0.34 per design)
