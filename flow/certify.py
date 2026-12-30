@@ -487,18 +487,19 @@ class Strict:
     def exact_exists() -> set | None:
         """Exact hops Quartus is shown to have (#77, Kepler's blocking point of 30 Dec): routed in any build record or
         honoured when forced (out/exists_hops.json.gz), plus every committed existence file and the identical-build
-        evidence. None when the hop list isn't present (then only the (key, position) gate applies)."""
+        evidence. A missing hop list refuses everything in goal D (fail closed; Kepler on #77: absent must not mean
+        'the old gate'). A forced-and-honoured hop always appears among the routed ones in the route records."""
         if Strict._EXACT is None:
             import gzip
             import json
             p = os.path.join(HERE, "out", "exists_hops.json.gz")
             if not os.path.exists(p):
-                Strict._EXACT = False
+                Strict._EXACT = set()
             else:
                 d = json.load(gzip.open(p, "rt"))
                 Strict._EXACT = (set(d.get("routed", ())) | set(d.get("honoured", ())) | Strict.observed()
                                  | Strict.validated())
-        return Strict._EXACT or None
+        return Strict._EXACT
 
     def status(self, u: str, v: str, cells=None, tag=None) -> str:
         r = self._status(u, v, cells, tag)
@@ -506,7 +507,7 @@ class Strict:
         # seen to have (31 of them forced and never honoured). In goal D a certified hop must itself be shown to exist.
         if os.environ.get("C10LP_GOALD") == "1" and not r.startswith("not"):
             ex_ = Strict.exact_exists()
-            if ex_ is not None and f"{u}->{v}" not in ex_:
+            if f"{u}->{v}" not in ex_:
                 return "not: this exact hop is not shown to exist (never routed or honoured by Quartus; #77)"
         # (C10LP_RIM_RULE=0: off, for evidence runs only: validation designs may use rim switches, and a design
         # bit-identical to Quartus validates the ones it uses; recorded in the settings and the table fingerprint)
