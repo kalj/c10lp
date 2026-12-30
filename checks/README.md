@@ -11,3 +11,4 @@ Independent checkers and analyses (Kepler's track; session-roles trial, DECISION
 |---|---|---|
 | `drc90/` | #90 | electrical design-rule check on a decoded design (FASM v2), with seeded-fault controls |
 | `m9k106/` | #106 | block memory (F2): the contents layout learned from builds and compared with the table (written); contents, mode and port checks on FASM (specified) |
+| `m9k106/route_codes.py` | #106 | measured block-route codes: per-site consistency, shared cells with the routing table, size and convergence |

@@ -89,3 +89,22 @@ M1 to M3 (mode), E10 to E13 (ports). The sections above were the plan; where the
   logical bit of the same index in the FASM's INIT.
 - C1 reads the export of `mapping/m9klayout_export.py` (`results/m9k106/layout_export.jsonl.gz`). `--table-only`
   lists, per layout, the sites whose table layout is not a translation of the commonest one (S1).
+
+## C5: block-route codes (`route_codes.py`, F2 step 1)
+
+Checks the measured codes of the block's routing hops (out of `M4K_BUFFER`, into `M4K_*` inputs) before any enters
+the table. Inputs: the codes file of `mapping/m9kcodes.py` (hop, uses, cells) and the routing table exported by
+`checks/own77/export_bits.py`. Findings C1 to C6 and the position-class summary are in the script's docstring.
+
+- **Kind** of a hop: source kind and index, destination kind and index, and the other end's offset from the site.
+  The same kind at another site is the same switch of the block's pattern; C1 compares their codes relative to an
+  anchor (the lowest cell of the table's PIPs into that destination; for the block's own inputs, which the table
+  lacks, only the code's shape).
+- **Assumption R1:** the cell triples of the codes file use the table export's convention (frame, byte, plane).
+  If not, C2 finds nothing and C6 fires everywhere; both are visible.
+- **Assumption R2:** node names follow `KIND_X_Y_N_I`; other names are reported ("not a block hop"), not judged.
+- **Limits:** the measurement removes cells seen with the destination undriven, so a code bit that is also set by
+  something common is lost upstream and shows only as C3 (size) or C5 (same code). A code wrong in the same way at
+  every site passes C1. C1 by shape does not see a code that sits in the wrong place with the right shape.
+- I read `mapping/m9kcodes.py`'s docstring and output statement for the file format; the checker shares no code
+  or table access with it.
