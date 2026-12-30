@@ -11,3 +11,9 @@ rd1003590: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 1784 
 rd1003620: certified in 33,13,40,18, equivalent True, cross-check DIFFERENT {'honoured': None, 'core_differing': None, 'periphery': None, 'timing': 'not run'}, 900 s
 rd1003629: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 71 s
 ## total: 616 recorded, 606 identical; 209 new list PIPs (0.34 per design)
+## big2 (continuation): rc=124
+rd1003789: certified in 33,1,40,6, equivalent True, cross-check IDENTICAL, 1494 s
+rd1003788: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 1945 s
+rd1003755: not certified (9 regions), 3069 s
+rd1003742: not certified (9 regions), 3780 s
+## total after continuation: 799 recorded, 783 identical; 257 new list PIPs (0.33 per design)

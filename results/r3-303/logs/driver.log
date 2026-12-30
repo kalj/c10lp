@@ -14,3 +14,12 @@ rd1003620: certified in 33,13,40,18, equivalent True, cross-check DIFFERENT {'ho
 rd1003620: certified in 33,13,40,18, equivalent True, cross-check DIFFERENT {'honoured': None, 'core_differing': None, 'periphery': None, 'timing': 'not run'}, 900 s
 2026-12-30 05:13:22 big rc=143 327 min MemAvailable min 35 GB
 2026-12-30 05:13:23 big: 616 recorded, 606 identical, 209 new list PIPs, 0.34 per design
+2026-12-30 05:13:30 pushed: r3-303: Done (616 designs; 209 new rim PIPs, 0.34 per identical design)
+2026-12-30 05:13:30 driver finished
+2026-12-30 05:14:19 big2 (continuation after the 05:13 false alarm) start pid/PGID 3478982, 616 recorded: SV_MAXREG=200 SV_DESIGN_BUDGET=5400 SV_RIM=x SV_SPREAD=1 SV_GRID=8,6 C10LP_SEED_EARLY=6 C10LP_OUT_REGION=1,1,40,28 SV_RES=out/strictval_goald_r3303.json 800 1003000 --jobs 16 --regions 12, timeout 8141 s
+2026-12-30 05:59:58 2c big3 start pid/PGID 728888, timeout 5402 s, 600 seeds from 1004000, --jobs 8, out/strictval_goald_r3303b.json
+2026-12-30 07:30:12 2c big3 rc=124 MemAvailable min 51 GB; rd1004124: certified in 33,7,40,12, equivalent True, cross-check IDENTICAL, 16 s
+2026-12-30 07:30:17 2c: 119 recorded, 116 identical, 30 new list PIPs beyond new303.json, 0.55 list PIPs per identical design
+2026-12-30 07:30:20 pushed: r3-303 part 2c
+2026-12-30 07:30:26 big2 rc=124 136 min MemAvailable min 45 GB
+2026-12-30 07:30:31 after continuation: 799 recorded, 783 identical, 257 new list PIPs, 0.33 per design
