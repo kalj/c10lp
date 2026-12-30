@@ -3,7 +3,8 @@
 measurement uses minus OR over undriven builds):
   - AND over the forced builds in which h is present in the back-annotated routes (B: another source into u; H: another
     layout) removes cells that belong to the source hop or the layout;
-  - minus OR over the forced builds in which h is absent and u is driven (u ending another net: honoured A) removes the
+  - minus OR over the forced builds in which h is absent, u is driven and d is undriven (v3; v2 also took builds with d
+    driven by another source, which again removed cells shared between sources: control B 86/89) removes the
     cells of the hop into u and of u itself;
   - builds in which only d is driven, by another source (A's moved clock, LL): a cell is removed only if it is set in
     >= 90% of them over >= 3 distinct sources (a layout / port cell, the H3 rule).  (v1 subtracted every cell set there;
@@ -12,8 +13,8 @@ Presence is read from each forced build's own back-annotation, not from what was
 Gate (per group, CI / LL): >= 50% of forcings honoured AND >= half the group's hops shrink to a regular code.
    analyse.py OUT.json"""
 import json, os, sys, glob, collections
-W = "/home/kalle/claude-c10lp-workdir"; D = W + "/c10lp-m9kc/out/m9kc_pilot"; HDR, FB = 32, 255
-plan = json.load(open(W + "/m9kc-run/plan_pilot.json")); run = json.load(open(D + "/run.json"))
+W = "/home/kalle/claude-c10lp-workdir"; D = os.environ.get("M9KC_OUT", W + "/c10lp-m9kc/out/m9kc_pilot"); HDR, FB = 32, 255
+plan = json.load(open(os.environ.get("M9KC_PLAN", W + "/m9kc-run/plan_pilot.json"))); run = json.load(open(D + "/run.json"))
 s1 = json.load(open(W + "/m9kin/contrast/step1.json"))
 old = {h: [tuple(c) for c in v["cells"]] for h, v in s1["remaining"].items()}
 extra = {d["dest"] for d in plan["destinations"] if d.get("extra")}
@@ -29,8 +30,8 @@ for x in run:
     u, d = h.split("->")
     on = {c for c in old[h] if bit(rbf, c)}
     if h in hops: P["present"].append((x["kind"], on))
-    elif u in nodes: P["absent"].append((x["kind"], on, d in nodes, u in nodes))
-    elif d in nodes:
+    elif u in nodes and d not in nodes: P["absent"].append((x["kind"], on, d in nodes, u in nodes))
+    elif d in nodes:        # (v3) d driven by another source, whether or not u is also driven: H3 rule only
         src = next((f"{a[0]}" for p in rj["paths"].values() for a, b in zip(p, p[1:]) if b[0] == d), None)
         P["other"].append((x["kind"], on, src))
 out, t = {}, collections.Counter()

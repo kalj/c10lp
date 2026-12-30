@@ -12,7 +12,7 @@
   },
   "LL": {
    "forcings honoured": "98/115 (85%)",
-   "hops regular": "6/8",
+   "hops regular": "8/8",
    "gate": "PASS"
   }
  },
@@ -100,8 +100,8 @@
    },
    "regular": true,
    "forced uses": 16,
-   "u driven elsewhere": 1,
-   "other-source builds": 7,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
    "other sources": 4,
    "forcings": {
     "B/honoured": 12,
@@ -438,20 +438,24 @@
    ],
    "new cells": [
     [
+     1449,
+     29,
+     6
+    ],
+    [
      1451,
      29,
      6
     ]
    ],
    "removed": {
-    "[1449, 29, 6]": "set without the hop (LL, du driven)",
-    "[1458, 147, 7]": "set without the hop (LL, du driven)"
+    "[1458, 147, 7]": "layout/port cell: set in 100% of 9 builds with 3 other sources into d"
    },
    "regular": true,
    "forced uses": 2,
-   "u driven elsewhere": 9,
-   "other-source builds": 0,
-   "other sources": 0,
+   "u driven elsewhere": 0,
+   "other-source builds": 9,
+   "other sources": 3,
    "forcings": {
     "LL/honoured": 9,
     "H/honoured": 2,
@@ -499,8 +503,8 @@
    },
    "regular": true,
    "forced uses": 15,
-   "u driven elsewhere": 3,
-   "other-source builds": 5,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
    "other sources": 3,
    "forcings": {
     "B/honoured": 12,
@@ -592,9 +596,9 @@
    },
    "regular": true,
    "forced uses": 7,
-   "u driven elsewhere": 4,
-   "other-source builds": 4,
-   "other sources": 1,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
+   "other sources": 2,
    "forcings": {
     "LL/not honoured": 4,
     "LL/honoured": 8,
@@ -636,9 +640,9 @@
    },
    "regular": true,
    "forced uses": 4,
-   "u driven elsewhere": 8,
-   "other-source builds": 4,
-   "other sources": 1,
+   "u driven elsewhere": 0,
+   "other-source builds": 12,
+   "other sources": 3,
    "forcings": {
     "LL/honoured": 12,
     "H/honoured": 4
@@ -869,8 +873,8 @@
    },
    "regular": true,
    "forced uses": 11,
-   "u driven elsewhere": 1,
-   "other-source builds": 7,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
    "other sources": 5,
    "forcings": {
     "B/honoured": 8,
@@ -1187,17 +1191,22 @@
      4
     ]
    ],
-   "new cells": [],
+   "new cells": [
+    [
+     782,
+     228,
+     4
+    ]
+   ],
    "removed": {
     "[781, 225, 4]": "clear in a forced use (H)",
-    "[783, 225, 4]": "clear in a forced use (H)",
-    "[782, 228, 4]": "set without the hop (LL, du driven)"
+    "[783, 225, 4]": "clear in a forced use (H)"
    },
-   "regular": false,
+   "regular": true,
    "forced uses": 8,
-   "u driven elsewhere": 8,
-   "other-source builds": 0,
-   "other sources": 0,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
+   "other sources": 2,
    "forcings": {
     "LL/not honoured": 4,
     "LL/honoured": 8,
@@ -1294,9 +1303,9 @@
    },
    "regular": true,
    "forced uses": 16,
-   "u driven elsewhere": 2,
-   "other-source builds": 6,
-   "other sources": 3,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
+   "other sources": 4,
    "forcings": {
     "B/honoured": 12,
     "A/honoured": 2,
@@ -1349,17 +1358,17 @@
     ]
    ],
    "removed": {
-    "[1478, 224, 7]": "set without the hop (H, du driven)",
-    "[1472, 224, 7]": "set without the hop (H, du driven)",
-    "[1474, 226, 7]": "set without the hop (H, du driven)",
-    "[1471, 211, 7]": "set without the hop (H, du driven)",
-    "[1478, 216, 7]": "set without the hop (H, du driven)"
+    "[1471, 211, 7]": "layout/port cell: set in 100% of 10 builds with 3 other sources into d",
+    "[1472, 224, 7]": "layout/port cell: set in 100% of 10 builds with 3 other sources into d",
+    "[1474, 226, 7]": "layout/port cell: set in 100% of 10 builds with 3 other sources into d",
+    "[1478, 216, 7]": "layout/port cell: set in 100% of 10 builds with 3 other sources into d",
+    "[1478, 224, 7]": "layout/port cell: set in 100% of 10 builds with 3 other sources into d"
    },
    "regular": true,
    "forced uses": 3,
-   "u driven elsewhere": 5,
-   "other-source builds": 5,
-   "other sources": 2,
+   "u driven elsewhere": 0,
+   "other-source builds": 10,
+   "other sources": 3,
    "forcings": {
     "H/not honoured": 2,
     "LL/not honoured": 3,
@@ -1461,7 +1470,13 @@
      4
     ]
    ],
-   "new cells": [],
+   "new cells": [
+    [
+     1443,
+     41,
+     4
+    ]
+   ],
    "removed": {
     "[1474, 33, 4]": "clear in a forced use (H)",
     "[1475, 32, 4]": "clear in a forced use (H)",
@@ -1470,14 +1485,13 @@
     "[1472, 23, 4]": "clear in a forced use (H)",
     "[1478, 31, 4]": "clear in a forced use (H)",
     "[1474, 32, 4]": "clear in a forced use (H)",
-    "[1471, 18, 4]": "clear in a forced use (H)",
-    "[1443, 41, 4]": "set without the hop (LL, du driven)"
+    "[1471, 18, 4]": "clear in a forced use (H)"
    },
-   "regular": false,
+   "regular": true,
    "forced uses": 2,
-   "u driven elsewhere": 12,
-   "other-source builds": 0,
-   "other sources": 0,
+   "u driven elsewhere": 0,
+   "other-source builds": 12,
+   "other sources": 4,
    "forcings": {
     "H/honoured": 2,
     "LL/honoured": 11,

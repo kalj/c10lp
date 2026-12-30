@@ -31,7 +31,7 @@ The first version (`pilot_analysis_v1_wrong_rule.json.gz`) subtracted every cell
 | Group | forcings honoured | hops → regular (1–2 cells) | gate |
 |---|---|---|---|
 | CI, multi-destination lines | 131/211 (62%) | **10/10** | **PASS** |
-| LL | 98/115 (85%) | 6/8 (2 empty) | **PASS** |
+| LL | 98/115 (85%) | **8/8** (v2: 6/8, 2 empty) | **PASS** |
 | CI, single-destination lines | 121/215 (56%) | **2/12** | **FAIL** |
 
 **What is left in the 10 single-destination CI codes** (all into control input I0; block offsets, frame - F[X] and unrolled - ROW[Y]'s):
@@ -41,4 +41,5 @@ The first version (`pilot_analysis_v1_wrong_rule.json.gz`) subtracted every cell
 - So they belong neither to the hop into u nor to the layout, and nothing separates them from u -> I0 by this method. They look like a 3-cell code structure of the I0 input mux (shared cells (-9,-46) / (-4,-46) plus a per-line cell); that is a question for Kepler, not a certified finding.
 - Two codes (X25_Y12 I68, X13_Y19 I71) became regular through B.
 
-**LL:** two codes (LI_X13_Y14 I6 from C4, LI_X23_Y11 I18) came out empty. Every cell was clear in some forced use of the hop (in another layout), so those codes are not the hop's. They stay out.
+**LL, corrected 31 Dec ~01:05 (v3).** The two "empty" LL codes of v2 were an artefact of the rule. v2 subtracted every cell set in builds where u was driven elsewhere, including builds where d was also driven by another source, which removes cells shared between sources. Control B (another source into d must have a different code) caught it at 86/89.
+v3 subtracts only builds where u is driven and d is undriven; builds with d driven by another source go to the H3 rule only. Pilot LL is 8/8 regular under v3; the CI rows are unchanged. v2 is kept as `pilot_analysis_v2_superseded.json.gz`. Controls: see ../ll/.

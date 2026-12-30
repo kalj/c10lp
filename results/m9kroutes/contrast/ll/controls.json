@@ -1,0 +1,1114 @@
+{
+ "summary": {
+  "A (fake hop from undriven builds is empty)": "117/117",
+  "B (another source into d differs)": "103/103",
+  "S (seeded foreign cell removed)": "10/10",
+  "S kinds": {
+   "set where u is driven elsewhere": 8,
+   "layout/port-like": 2
+  }
+ },
+ "A": {
+  "LOCAL_INTERCONNECT_X13_Y18_N0_I31->M4K_LEFT_CONTROL_INPUT_X13_Y18_N0_I0": {
+   "undriven builds": 7,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y21_N0_I48->M4K_LEFT_CONTROL_INPUT_X25_Y21_N0_I1": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y12_N0_I21->M4K_LEFT_CONTROL_INPUT_X25_Y12_N0_I1": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y4_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y4_N0_I0": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y25_N0_I75->M4K_LEFT_CONTROL_INPUT_X13_Y25_N0_I1": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y11_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I0": {
+   "undriven builds": 6,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X25_Y3_N0_I4->LOCAL_INTERCONNECT_X25_Y4_N0_I6": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y19_N0_I60->M4K_LEFT_CONTROL_INPUT_X13_Y19_N0_I1": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X26_Y12_N0_I20->LOCAL_INTERCONNECT_X25_Y12_N0_I3": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y26_N0_I6->LOCAL_INTERCONNECT_X13_Y26_N0_I6": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y3_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y3_N0_I0": {
+   "undriven builds": 18,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y26_N0_I22->M4K_LEFT_CONTROL_INPUT_X25_Y26_N0_I0": {
+   "undriven builds": 8,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y4_N0_I61->M4K_LEFT_CONTROL_INPUT_X25_Y4_N0_I1": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y15_N0_I61->M4K_LEFT_CONTROL_INPUT_X13_Y15_N0_I1": {
+   "undriven builds": 3,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y28_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y28_N0_I0": {
+   "undriven builds": 13,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y23_N0_I23->M4K_LEFT_CONTROL_INPUT_X13_Y23_N0_I1": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y14_N0_I6->LOCAL_INTERCONNECT_X13_Y14_N0_I6": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y20_N0_I9->LOCAL_INTERCONNECT_X13_Y20_N0_I9": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X23_Y3_N0_I18->LOCAL_INTERCONNECT_X25_Y3_N0_I39": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y19_N0_I71->M4K_LEFT_CONTROL_INPUT_X13_Y19_N0_I0": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X23_Y11_N0_I18->LOCAL_INTERCONNECT_X25_Y11_N0_I39": {
+   "undriven builds": 10,
+   "cells set in all": [],
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y12_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y12_N0_I0": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y18_N0_I32->LOCAL_INTERCONNECT_X13_Y18_N0_I78": {
+   "undriven builds": 18,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X11_Y22_N0_I5->LOCAL_INTERCONNECT_X13_Y22_N0_I59": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y11_N0_I7->LOCAL_INTERCONNECT_X25_Y14_N0_I67": {
+   "undriven builds": 11,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X24_Y4_N0_I21->LOCAL_INTERCONNECT_X25_Y4_N0_I56": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y5_N0_I25->LOCAL_INTERCONNECT_X25_Y5_N0_I64": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y6_N0_I19->LOCAL_INTERCONNECT_X13_Y6_N0_I53": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y21_N0_I0->LOCAL_INTERCONNECT_X13_Y21_N0_I65": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y17_N0_I25->LOCAL_INTERCONNECT_X25_Y17_N0_I64": {
+   "undriven builds": 14,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y24_N0_I17->LOCAL_INTERCONNECT_X25_Y26_N0_I78": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y20_N0_I25->LOCAL_INTERCONNECT_X25_Y20_N0_I64": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X11_Y22_N0_I19->LOCAL_INTERCONNECT_X13_Y22_N0_I17": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y25_N0_I19->LOCAL_INTERCONNECT_X13_Y25_N0_I52": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y18_N0_I22->LOCAL_INTERCONNECT_X13_Y18_N0_I19": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y28_N0_I2->LOCAL_INTERCONNECT_X25_Y28_N0_I73": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X12_Y5_N0_I8->LOCAL_INTERCONNECT_X13_Y5_N0_I22": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y15_N0_I19->LOCAL_INTERCONNECT_X13_Y15_N0_I68": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X23_Y21_N0_I15->LOCAL_INTERCONNECT_X25_Y21_N0_I77": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y25_N0_I14->LOCAL_INTERCONNECT_X13_Y25_N0_I75": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X12_Y21_N0_I8->LOCAL_INTERCONNECT_X13_Y21_N0_I22": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y0_N0_I23->LOCAL_INTERCONNECT_X25_Y3_N0_I72": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y16_N0_I16->LOCAL_INTERCONNECT_X13_Y17_N0_I60": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y16_N0_I9->LOCAL_INTERCONNECT_X13_Y16_N0_I9": {
+   "undriven builds": 14,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y14_N0_I2->LOCAL_INTERCONNECT_X13_Y14_N0_I52": {
+   "undriven builds": 19,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X23_Y20_N0_I2->LOCAL_INTERCONNECT_X25_Y20_N0_I53": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y13_N0_I25->LOCAL_INTERCONNECT_X25_Y13_N0_I64": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X11_Y25_N0_I5->LOCAL_INTERCONNECT_X13_Y25_N0_I59": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y11_N0_I3->LOCAL_INTERCONNECT_X25_Y13_N0_I56": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y25_N0_I0->LOCAL_INTERCONNECT_X13_Y25_N0_I48": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y16_N0_I16->LOCAL_INTERCONNECT_X13_Y16_N0_I60": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X25_Y26_N0_I16->LOCAL_INTERCONNECT_X25_Y26_N0_I55": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y13_N0_I19->LOCAL_INTERCONNECT_X13_Y13_N0_I52": {
+   "undriven builds": 17,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y13_N0_I21->LOCAL_INTERCONNECT_X13_Y13_N0_I57": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y20_N0_I32->LOCAL_INTERCONNECT_X13_Y20_N0_I78": {
+   "undriven builds": 15,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y6_N0_I2->LOCAL_INTERCONNECT_X25_Y8_N0_I53": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X24_Y20_N0_I15->LOCAL_INTERCONNECT_X25_Y20_N0_I77": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X12_Y1_N0_I8->LOCAL_INTERCONNECT_X13_Y1_N0_I22": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y20_N0_I5->LOCAL_INTERCONNECT_X25_Y20_N0_I56": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X12_Y19_N0_I0->LOCAL_INTERCONNECT_X13_Y19_N0_I48": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I75": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X25_Y22_N0_I8->LOCAL_INTERCONNECT_X25_Y22_N0_I64": {
+   "undriven builds": 13,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y7_N0_I14->LOCAL_INTERCONNECT_X13_Y9_N0_I63": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y21_N0_I21->LOCAL_INTERCONNECT_X13_Y21_N0_I57": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X25_Y25_N0_I21->LOCAL_INTERCONNECT_X25_Y25_N0_I57": {
+   "undriven builds": 14,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y24_N0_I14->LOCAL_INTERCONNECT_X13_Y26_N0_I72": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y0_N0_I36->LOCAL_INTERCONNECT_X25_Y2_N0_I54": {
+   "undriven builds": 13,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y11_N0_I8->LOCAL_INTERCONNECT_X13_Y11_N0_I73": {
+   "undriven builds": 14,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y20_N0_I30->LOCAL_INTERCONNECT_X25_Y20_N0_I74": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X9_Y2_N0_I16->LOCAL_INTERCONNECT_X13_Y2_N0_I18": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y1_N0_I32->LOCAL_INTERCONNECT_X13_Y1_N0_I78": {
+   "undriven builds": 16,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y21_N0_I25->LOCAL_INTERCONNECT_X25_Y21_N0_I64": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X11_Y25_N0_I31->LOCAL_INTERCONNECT_X13_Y25_N0_I46": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y5_N0_I32->LOCAL_INTERCONNECT_X13_Y5_N0_I78": {
+   "undriven builds": 13,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X24_Y28_N0_I15->LOCAL_INTERCONNECT_X25_Y28_N0_I77": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y14_N0_I23->LOCAL_INTERCONNECT_X25_Y14_N0_I78": {
+   "undriven builds": 13,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X23_Y13_N0_I22->LOCAL_INTERCONNECT_X25_Y13_N0_I57": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y22_N0_I18->LOCAL_INTERCONNECT_X25_Y22_N0_I65": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y4_N0_I3->LOCAL_INTERCONNECT_X25_Y5_N0_I59": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X21_Y12_N0_I6->LOCAL_INTERCONNECT_X25_Y12_N0_I21": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y2_N0_I32->LOCAL_INTERCONNECT_X13_Y2_N0_I78": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y18_N0_I4->LOCAL_INTERCONNECT_X25_Y19_N0_I51": {
+   "undriven builds": 18,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X11_Y24_N0_I8->LOCAL_INTERCONNECT_X13_Y24_N0_I64": {
+   "undriven builds": 9,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y9_N0_I2->LOCAL_INTERCONNECT_X25_Y12_N0_I53": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X23_Y5_N0_I32->LOCAL_INTERCONNECT_X25_Y5_N0_I47": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y25_N0_I25->LOCAL_INTERCONNECT_X25_Y25_N0_I64": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y6_N0_I32->LOCAL_INTERCONNECT_X13_Y6_N0_I78": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X11_Y17_N0_I5->LOCAL_INTERCONNECT_X13_Y17_N0_I59": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y23_N0_I23->LOCAL_INTERCONNECT_X13_Y23_N0_I78": {
+   "undriven builds": 12,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y14_N0_I0->LOCAL_INTERCONNECT_X13_Y14_N0_I48": {
+   "undriven builds": 18,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X11_Y13_N0_I33->LOCAL_INTERCONNECT_X13_Y13_N0_I70": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y1_N0_I50->LOCAL_INTERCONNECT_X25_Y4_N0_I22": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y1_N0_I49->LOCAL_INTERCONNECT_X13_Y2_N0_I51": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y22_N0_I0->LOCAL_INTERCONNECT_X13_Y22_N0_I48": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y24_N0_I9->LOCAL_INTERCONNECT_X13_Y24_N0_I9": {
+   "undriven builds": 10,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X24_Y8_N0_I32->LOCAL_INTERCONNECT_X25_Y8_N0_I78": {
+   "undriven builds": 16,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y11_N0_I3->LOCAL_INTERCONNECT_X25_Y12_N0_I56": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y22_N0_I19->LOCAL_INTERCONNECT_X13_Y22_N0_I53": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y0_N0_I19->LOCAL_INTERCONNECT_X25_Y2_N0_I76": {
+   "undriven builds": 18,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y2_N0_I22->LOCAL_INTERCONNECT_X25_Y5_N0_I75": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y13_N0_I11->LOCAL_INTERCONNECT_X13_Y16_N0_I76": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y24_N0_I25->LOCAL_INTERCONNECT_X25_Y24_N0_I64": {
+   "undriven builds": 6,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y19_N0_I17->LOCAL_INTERCONNECT_X13_Y19_N0_I38": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X23_Y17_N0_I2->LOCAL_INTERCONNECT_X25_Y17_N0_I53": {
+   "undriven builds": 14,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y26_N0_I32->LOCAL_INTERCONNECT_X13_Y26_N0_I78": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y17_N0_I32->LOCAL_INTERCONNECT_X13_Y17_N0_I78": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X23_Y3_N0_I26->LOCAL_INTERCONNECT_X25_Y3_N0_I23": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y26_N0_I0->LOCAL_INTERCONNECT_X13_Y26_N0_I48": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X13_Y23_N0_I14->LOCAL_INTERCONNECT_X13_Y26_N0_I43": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y22_N0_I32->LOCAL_INTERCONNECT_X13_Y22_N0_I78": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X10_Y9_N0_I21->LOCAL_INTERCONNECT_X13_Y9_N0_I57": {
+   "undriven builds": 10,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X12_Y0_N0_I41->LOCAL_INTERCONNECT_X13_Y1_N0_I75": {
+   "undriven builds": 13,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X25_Y28_N0_I11->LOCAL_INTERCONNECT_X25_Y28_N0_I10": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X13_Y2_N0_I22->LOCAL_INTERCONNECT_X13_Y2_N0_I58": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X22_Y24_N0_I30->LOCAL_INTERCONNECT_X25_Y24_N0_I74": {
+   "undriven builds": 9,
+   "cells set in all": [],
+   "pass": true
+  },
+  "C4_X24_Y28_N0_I5->LOCAL_INTERCONNECT_X25_Y28_N0_I56": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  },
+  "R4_X9_Y13_N0_I12->LOCAL_INTERCONNECT_X13_Y13_N0_I26": {
+   "undriven builds": 20,
+   "cells set in all": [],
+   "pass": true
+  }
+ },
+ "B": {
+  "LOCAL_INTERCONNECT_X13_Y18_N0_I31->M4K_LEFT_CONTROL_INPUT_X13_Y18_N0_I0": {
+   "others": 12,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y21_N0_I48->M4K_LEFT_CONTROL_INPUT_X25_Y21_N0_I1": {
+   "others": 10,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y12_N0_I21->M4K_LEFT_CONTROL_INPUT_X25_Y12_N0_I1": {
+   "others": 9,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y4_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y4_N0_I0": {
+   "others": 10,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y27_N0_I60->M4K_LEFT_CONTROL_INPUT_X13_Y27_N0_I1": {
+   "others": 10,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y25_N0_I75->M4K_LEFT_CONTROL_INPUT_X13_Y25_N0_I1": {
+   "others": 11,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y19_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y19_N0_I0": {
+   "others": 11,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y11_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I0": {
+   "others": 12,
+   "pass": true
+  },
+  "C4_X25_Y3_N0_I4->LOCAL_INTERCONNECT_X25_Y4_N0_I6": {
+   "others": 7,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y19_N0_I60->M4K_LEFT_CONTROL_INPUT_X13_Y19_N0_I1": {
+   "others": 9,
+   "pass": true
+  },
+  "R4_X26_Y12_N0_I20->LOCAL_INTERCONNECT_X25_Y12_N0_I3": {
+   "others": 8,
+   "pass": true
+  },
+  "R4_X13_Y26_N0_I6->LOCAL_INTERCONNECT_X13_Y26_N0_I6": {
+   "others": 7,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y3_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y3_N0_I0": {
+   "others": 13,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y16_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y16_N0_I0": {
+   "others": 13,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y26_N0_I22->M4K_LEFT_CONTROL_INPUT_X25_Y26_N0_I0": {
+   "others": 11,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y4_N0_I61->M4K_LEFT_CONTROL_INPUT_X25_Y4_N0_I1": {
+   "others": 9,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y18_N0_I36->M4K_LEFT_CONTROL_INPUT_X25_Y18_N0_I1": {
+   "others": 13,
+   "pass": true
+  },
+  "R4_X13_Y28_N0_I9->LOCAL_INTERCONNECT_X13_Y28_N0_I9": {
+   "others": 6,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y15_N0_I61->M4K_LEFT_CONTROL_INPUT_X13_Y15_N0_I1": {
+   "others": 10,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y28_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y28_N0_I0": {
+   "others": 10,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y23_N0_I23->M4K_LEFT_CONTROL_INPUT_X13_Y23_N0_I1": {
+   "others": 14,
+   "pass": true
+  },
+  "R4_X13_Y14_N0_I6->LOCAL_INTERCONNECT_X13_Y14_N0_I6": {
+   "others": 10,
+   "pass": true
+  },
+  "R4_X13_Y20_N0_I9->LOCAL_INTERCONNECT_X13_Y20_N0_I9": {
+   "others": 5,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y10_N0_I61->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I1": {
+   "others": 9,
+   "pass": true
+  },
+  "R4_X23_Y3_N0_I18->LOCAL_INTERCONNECT_X25_Y3_N0_I39": {
+   "others": 7,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X13_Y19_N0_I71->M4K_LEFT_CONTROL_INPUT_X13_Y19_N0_I0": {
+   "others": 12,
+   "pass": true
+  },
+  "R4_X23_Y11_N0_I18->LOCAL_INTERCONNECT_X25_Y11_N0_I39": {
+   "others": 7,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y15_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y15_N0_I0": {
+   "others": 17,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y8_N0_I78->M4K_LEFT_CONTROL_INPUT_X25_Y8_N0_I0": {
+   "others": 12,
+   "pass": true
+  },
+  "LOCAL_INTERCONNECT_X25_Y12_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y12_N0_I0": {
+   "others": 12,
+   "pass": true
+  },
+  "R4_X13_Y18_N0_I32->LOCAL_INTERCONNECT_X13_Y18_N0_I78": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X11_Y22_N0_I5->LOCAL_INTERCONNECT_X13_Y22_N0_I59": {
+   "others": 1,
+   "pass": true
+  },
+  "C4_X24_Y11_N0_I7->LOCAL_INTERCONNECT_X25_Y14_N0_I67": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X22_Y5_N0_I25->LOCAL_INTERCONNECT_X25_Y5_N0_I64": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X22_Y17_N0_I25->LOCAL_INTERCONNECT_X25_Y17_N0_I64": {
+   "others": 2,
+   "pass": true
+  },
+  "C4_X24_Y24_N0_I17->LOCAL_INTERCONNECT_X25_Y26_N0_I78": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X22_Y20_N0_I25->LOCAL_INTERCONNECT_X25_Y20_N0_I64": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X11_Y22_N0_I19->LOCAL_INTERCONNECT_X13_Y22_N0_I17": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X10_Y25_N0_I19->LOCAL_INTERCONNECT_X13_Y25_N0_I52": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X10_Y18_N0_I22->LOCAL_INTERCONNECT_X13_Y18_N0_I19": {
+   "others": 2,
+   "pass": true
+  },
+  "C4_X24_Y28_N0_I2->LOCAL_INTERCONNECT_X25_Y28_N0_I73": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X12_Y5_N0_I8->LOCAL_INTERCONNECT_X13_Y5_N0_I22": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X23_Y21_N0_I15->LOCAL_INTERCONNECT_X25_Y21_N0_I77": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X10_Y25_N0_I14->LOCAL_INTERCONNECT_X13_Y25_N0_I75": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X12_Y21_N0_I8->LOCAL_INTERCONNECT_X13_Y21_N0_I22": {
+   "others": 1,
+   "pass": true
+  },
+  "C4_X24_Y0_N0_I23->LOCAL_INTERCONNECT_X25_Y3_N0_I72": {
+   "others": 3,
+   "pass": true
+  },
+  "C4_X12_Y11_N0_I13->LOCAL_INTERCONNECT_X13_Y12_N0_I17": {
+   "others": 4,
+   "pass": true
+  },
+  "R4_X13_Y16_N0_I9->LOCAL_INTERCONNECT_X13_Y16_N0_I9": {
+   "others": 9,
+   "pass": true
+  },
+  "R4_X13_Y14_N0_I2->LOCAL_INTERCONNECT_X13_Y14_N0_I52": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X23_Y20_N0_I2->LOCAL_INTERCONNECT_X25_Y20_N0_I53": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X22_Y13_N0_I25->LOCAL_INTERCONNECT_X25_Y13_N0_I64": {
+   "others": 4,
+   "pass": true
+  },
+  "C4_X24_Y11_N0_I3->LOCAL_INTERCONNECT_X25_Y13_N0_I56": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X13_Y25_N0_I0->LOCAL_INTERCONNECT_X13_Y25_N0_I48": {
+   "others": 3,
+   "pass": true
+  },
+  "C4_X12_Y16_N0_I16->LOCAL_INTERCONNECT_X13_Y16_N0_I60": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X25_Y26_N0_I16->LOCAL_INTERCONNECT_X25_Y26_N0_I55": {
+   "others": 4,
+   "pass": true
+  },
+  "R4_X10_Y13_N0_I19->LOCAL_INTERCONNECT_X13_Y13_N0_I52": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X10_Y13_N0_I21->LOCAL_INTERCONNECT_X13_Y13_N0_I57": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X24_Y20_N0_I15->LOCAL_INTERCONNECT_X25_Y20_N0_I77": {
+   "others": 4,
+   "pass": true
+  },
+  "R4_X12_Y1_N0_I8->LOCAL_INTERCONNECT_X13_Y1_N0_I22": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X12_Y19_N0_I0->LOCAL_INTERCONNECT_X13_Y19_N0_I48": {
+   "others": 3,
+   "pass": true
+  },
+  "C4_X12_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I75": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X25_Y22_N0_I8->LOCAL_INTERCONNECT_X25_Y22_N0_I64": {
+   "others": 3,
+   "pass": true
+  },
+  "C4_X12_Y7_N0_I14->LOCAL_INTERCONNECT_X13_Y9_N0_I63": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X10_Y21_N0_I21->LOCAL_INTERCONNECT_X13_Y21_N0_I57": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X25_Y25_N0_I21->LOCAL_INTERCONNECT_X25_Y25_N0_I57": {
+   "others": 5,
+   "pass": true
+  },
+  "C4_X12_Y24_N0_I14->LOCAL_INTERCONNECT_X13_Y26_N0_I72": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X9_Y2_N0_I16->LOCAL_INTERCONNECT_X13_Y2_N0_I18": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X10_Y1_N0_I32->LOCAL_INTERCONNECT_X13_Y1_N0_I78": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X22_Y21_N0_I25->LOCAL_INTERCONNECT_X25_Y21_N0_I64": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X11_Y25_N0_I31->LOCAL_INTERCONNECT_X13_Y25_N0_I46": {
+   "others": 3,
+   "pass": true
+  },
+  "C4_X24_Y7_N0_I3->LOCAL_INTERCONNECT_X25_Y10_N0_I56": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X23_Y9_N0_I22->LOCAL_INTERCONNECT_X25_Y9_N0_I57": {
+   "others": 4,
+   "pass": true
+  },
+  "R4_X10_Y5_N0_I32->LOCAL_INTERCONNECT_X13_Y5_N0_I78": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X24_Y28_N0_I15->LOCAL_INTERCONNECT_X25_Y28_N0_I77": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X11_Y8_N0_I32->LOCAL_INTERCONNECT_X13_Y8_N0_I78": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X23_Y13_N0_I22->LOCAL_INTERCONNECT_X25_Y13_N0_I57": {
+   "others": 4,
+   "pass": true
+  },
+  "C4_X24_Y22_N0_I18->LOCAL_INTERCONNECT_X25_Y22_N0_I65": {
+   "others": 2,
+   "pass": true
+  },
+  "C4_X24_Y4_N0_I3->LOCAL_INTERCONNECT_X25_Y5_N0_I59": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X13_Y2_N0_I32->LOCAL_INTERCONNECT_X13_Y2_N0_I78": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X11_Y24_N0_I8->LOCAL_INTERCONNECT_X13_Y24_N0_I64": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X23_Y5_N0_I32->LOCAL_INTERCONNECT_X25_Y5_N0_I47": {
+   "others": 6,
+   "pass": true
+  },
+  "R4_X22_Y25_N0_I25->LOCAL_INTERCONNECT_X25_Y25_N0_I64": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X13_Y14_N0_I0->LOCAL_INTERCONNECT_X13_Y14_N0_I48": {
+   "others": 3,
+   "pass": true
+  },
+  "R4_X11_Y13_N0_I33->LOCAL_INTERCONNECT_X13_Y13_N0_I70": {
+   "others": 1,
+   "pass": true
+  },
+  "C4_X24_Y1_N0_I50->LOCAL_INTERCONNECT_X25_Y4_N0_I22": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X13_Y22_N0_I0->LOCAL_INTERCONNECT_X13_Y22_N0_I48": {
+   "others": 5,
+   "pass": true
+  },
+  "R4_X13_Y24_N0_I9->LOCAL_INTERCONNECT_X13_Y24_N0_I9": {
+   "others": 6,
+   "pass": true
+  },
+  "R4_X24_Y8_N0_I32->LOCAL_INTERCONNECT_X25_Y8_N0_I78": {
+   "others": 1,
+   "pass": true
+  },
+  "C4_X24_Y11_N0_I3->LOCAL_INTERCONNECT_X25_Y12_N0_I56": {
+   "others": 1,
+   "pass": true
+  },
+  "C4_X24_Y0_N0_I19->LOCAL_INTERCONNECT_X25_Y2_N0_I76": {
+   "others": 1,
+   "pass": true
+  },
+  "C4_X24_Y2_N0_I22->LOCAL_INTERCONNECT_X25_Y5_N0_I75": {
+   "others": 2,
+   "pass": true
+  },
+  "C4_X12_Y13_N0_I11->LOCAL_INTERCONNECT_X13_Y16_N0_I76": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X22_Y24_N0_I25->LOCAL_INTERCONNECT_X25_Y24_N0_I64": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X10_Y19_N0_I17->LOCAL_INTERCONNECT_X13_Y19_N0_I38": {
+   "others": 8,
+   "pass": true
+  },
+  "R4_X23_Y17_N0_I2->LOCAL_INTERCONNECT_X25_Y17_N0_I53": {
+   "others": 2,
+   "pass": true
+  },
+  "R4_X13_Y26_N0_I32->LOCAL_INTERCONNECT_X13_Y26_N0_I78": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X10_Y7_N0_I18->LOCAL_INTERCONNECT_X13_Y7_N0_I39": {
+   "others": 7,
+   "pass": true
+  },
+  "R4_X10_Y17_N0_I32->LOCAL_INTERCONNECT_X13_Y17_N0_I78": {
+   "others": 1,
+   "pass": true
+  },
+  "R4_X13_Y26_N0_I0->LOCAL_INTERCONNECT_X13_Y26_N0_I48": {
+   "others": 4,
+   "pass": true
+  },
+  "C4_X13_Y23_N0_I14->LOCAL_INTERCONNECT_X13_Y26_N0_I43": {
+   "others": 7,
+   "pass": true
+  },
+  "R4_X10_Y9_N0_I21->LOCAL_INTERCONNECT_X13_Y9_N0_I57": {
+   "others": 4,
+   "pass": true
+  },
+  "C4_X25_Y28_N0_I11->LOCAL_INTERCONNECT_X25_Y28_N0_I10": {
+   "others": 5,
+   "pass": true
+  },
+  "R4_X9_Y13_N0_I12->LOCAL_INTERCONNECT_X13_Y13_N0_I26": {
+   "others": 1,
+   "pass": true
+  }
+ },
+ "S": {
+  "R4_X13_Y18_N0_I32->LOCAL_INTERCONNECT_X13_Y18_N0_I78": {
+   "foreign cell": [
+    487,
+    2,
+    5
+   ],
+   "kind": "set where u is driven elsewhere",
+   "removed": true,
+   "code cells kept": false
+  },
+  "C4_X13_Y23_N0_I14->LOCAL_INTERCONNECT_X13_Y26_N0_I43": {
+   "foreign cell": [
+    761,
+    38,
+    0
+   ],
+   "kind": "set where u is driven elsewhere",
+   "removed": true,
+   "code cells kept": false
+  },
+  "R4_X11_Y13_N0_I33->LOCAL_INTERCONNECT_X13_Y13_N0_I70": {
+   "foreign cell": [
+    487,
+    2,
+    5
+   ],
+   "kind": "set where u is driven elsewhere",
+   "removed": true,
+   "code cells kept": true
+  },
+  "R4_X13_Y14_N0_I2->LOCAL_INTERCONNECT_X13_Y14_N0_I52": {
+   "foreign cell": [
+    487,
+    2,
+    5
+   ],
+   "kind": "set where u is driven elsewhere",
+   "removed": true,
+   "code cells kept": true
+  },
+  "R4_X13_Y26_N0_I0->LOCAL_INTERCONNECT_X13_Y26_N0_I48": {
+   "foreign cell": [
+    487,
+    2,
+    5
+   ],
+   "kind": "layout/port-like",
+   "removed": true,
+   "code cells kept": true
+  },
+  "R4_X23_Y9_N0_I22->LOCAL_INTERCONNECT_X25_Y9_N0_I57": {
+   "foreign cell": [
+    1154,
+    4,
+    7
+   ],
+   "kind": "set where u is driven elsewhere",
+   "removed": true,
+   "code cells kept": true
+  },
+  "R4_X12_Y5_N0_I8->LOCAL_INTERCONNECT_X13_Y5_N0_I22": {
+   "foreign cell": [
+    480,
+    10,
+    4
+   ],
+   "kind": "set where u is driven elsewhere",
+   "removed": true,
+   "code cells kept": false
+  },
+  "R4_X22_Y17_N0_I25->LOCAL_INTERCONNECT_X25_Y17_N0_I64": {
+   "foreign cell": [
+    1156,
+    3,
+    7
+   ],
+   "kind": "set where u is driven elsewhere",
+   "removed": true,
+   "code cells kept": true
+  },
+  "R4_X22_Y5_N0_I25->LOCAL_INTERCONNECT_X25_Y5_N0_I64": {
+   "foreign cell": [
+    1156,
+    3,
+    7
+   ],
+   "kind": "layout/port-like",
+   "removed": true,
+   "code cells kept": true
+  },
+  "C4_X12_Y13_N0_I11->LOCAL_INTERCONNECT_X13_Y16_N0_I76": {
+   "foreign cell": [
+    487,
+    2,
+    5
+   ],
+   "kind": "set where u is driven elsewhere",
+   "removed": true,
+   "code cells kept": true
+  }
+ }
+}

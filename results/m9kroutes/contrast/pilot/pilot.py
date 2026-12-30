@@ -105,7 +105,9 @@ def select(outp):
         r = json.load(open(f)); _, lay, st, seed = r["design"].split(":")[:4]
         paths = {k: nodes(v) for k, v in r["paths"].items()}
         hops = {f"{a}->{b}" for p in paths.values() for a, b in zip(p, p[1:])}
-        R[st].append({"f": f, "work": w, "job": r["job"] if "job" in r else None, "build": r.get("build"), "design": r["design"], "pins": r["pins"],
+        d_ = r["design"].split(":")
+        bn = r.get("build") or (f"c10_016__{d_[0]}-{d_[1]}-{d_[2]}-{d_[3]}__{r['pins']}" if d_[0] == "rom2" else None)
+        R[st].append({"f": f, "work": w, "job": r["job"] if "job" in r else None, "build": bn, "design": r["design"], "pins": r["pins"],
                       "layout": lay, "seed": seed, "paths": paths, "dests": r.get("dests", {}), "hops": hops})
     rnd = random.Random(1060)
     ci = sorted([d for d, g in G.items() if g["kind"].startswith("M4K")], key=lambda d: -G[d]["builds driving it"])
@@ -116,8 +118,11 @@ def select(outp):
         ci = [d for d in ci if any(h in xh for h in G[d]["remaining hops"])]; ll = []
     plan, chosen = [], []
     def bases_with(site, h):
-        return [b for b in R[site] if h in b["hops"] and os.path.isdir(os.path.join(b["work"], "work", b["build"] or ""))]
-    for grp, lst, want in (("CI", ci, 99 if EXTRA else 12), ("LL", ll, 8)):
+        return [b for b in R[site] if h in b["hops"] and (b["build"] and os.path.isdir(os.path.join(b["work"], "work", b["build"])))]
+    if os.environ.get("ONLY_LL"):                         # (31 Dec) full run of the local-line group after the pilot gate
+        done = set(json.load(open(os.environ["ONLY_LL"])))
+        ci = []; ll = [d for d in ll if d not in done]
+    for grp, lst, want in (("CI", ci, 99 if EXTRA else 12), ("LL", ll, 999 if os.environ.get("ONLY_LL") else 8)):
         n = 0
         for d in lst:
             if n >= want: break
@@ -174,7 +179,7 @@ def select(outp):
             # H: source held, another layout: bases of the site where d is driven by another source and h never used
             lays = {b["layout"] for b in bs}
             oth = [b for b in R[site] if b["layout"] not in lays and dst in {n for p in b["paths"].values() for n in p[1:]} and h not in b["hops"]
-                   and os.path.isdir(os.path.join(b["work"], "work", b["build"] or ""))]
+                   and (b["build"] and os.path.isdir(os.path.join(b["work"], "work", b["build"])))]
             rnd.shuffle(oth); nh = 0
             for b in oth:
                 if nh >= 4: break
