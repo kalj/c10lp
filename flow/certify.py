@@ -481,8 +481,33 @@ class Strict:
             return True
         return r.startswith("rule") and (u.startswith("R4_") or u.startswith("LE_BUFFER_")) and "->" not in u
 
+    _EXACT = None
+
+    @staticmethod
+    def exact_exists() -> set | None:
+        """Exact hops Quartus is shown to have (#77, Kepler's blocking point of 30 Dec): routed in any build record or
+        honoured when forced (out/exists_hops.json.gz), plus every committed existence file and the identical-build
+        evidence. None when the hop list isn't present (then only the (key, position) gate applies)."""
+        if Strict._EXACT is None:
+            import gzip
+            import json
+            p = os.path.join(HERE, "out", "exists_hops.json.gz")
+            if not os.path.exists(p):
+                Strict._EXACT = False
+            else:
+                d = json.load(gzip.open(p, "rt"))
+                Strict._EXACT = (set(d.get("routed", ())) | set(d.get("honoured", ())) | Strict.observed()
+                                 | Strict.validated())
+        return Strict._EXACT or None
+
     def status(self, u: str, v: str, cells=None, tag=None) -> str:
         r = self._status(u, v, cells, tag)
+        # #77 (30 Dec): the existence gate checked (key, position), so a pooled key let through hops Quartus was never
+        # seen to have (31 of them forced and never honoured). In goal D a certified hop must itself be shown to exist.
+        if os.environ.get("C10LP_GOALD") == "1" and not r.startswith("not"):
+            ex_ = Strict.exact_exists()
+            if ex_ is not None and f"{u}->{v}" not in ex_:
+                return "not: this exact hop is not shown to exist (never routed or honoured by Quartus; #77)"
         # (C10LP_RIM_RULE=0: off, for evidence runs only: validation designs may use rim switches, and a design
         # bit-identical to Quartus validates the ones it uses; recorded in the settings and the table fingerprint)
         if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_RIM_RULE") != "0" \
@@ -716,6 +741,7 @@ UNBLOCK = {
     "not: refused by Quartus in a cross-check (hopfix.json)": _H_REFUSED,
     "not: long wire -> R24 / C16, not yet validated (#80: the extra R24 cell's rule is unknown)": _H_LONG,
     "not: not shown to exist at this position (existence gate)": _H_EXIST,
+    "not: this exact hop is not shown to exist (never routed or honoured by Quartus; #77)": _H_EXIST,
     "not: interior code at an irregular position, never seen used there (#72)": _H_EXIST,
     "not: this source kind never drives this wire index here in the corpus (edge numbering)": _H_EXIST,
     "not: next to the LAB grid's hole (class codes don't apply)": _H_HOLE,
