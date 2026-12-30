@@ -88,3 +88,31 @@ so the held-out sweep equals the full one.
   onto a non-baseline cell set in ≥ 50% of a 2,000-build sample) above 1%.
   - First run (`first_run.log`): 38/40 and 0/0. Two moves landed on another cell of the same code, and the
     always-set cell search was too narrow. Both fixed; the real-hop results are identical in the two runs.
+
+## Two-site class rule and the entry candidates (benny, 30 Dec 23:30–23:45)
+
+**Two-site class rule** (Kepler, #74 comment 8236410784), in `corpus_check2.py`: a class with fewer than 3 sites has no
+majority. With 2 sites and 2 different codes it takes the smaller code if it is a subset of the other; otherwise the
+class gets no class code ("two sites").
+- Class sizes: 92 hops are in two-site classes, 5 in one-site classes.
+- Over all classes it changes exactly 2 codes, the I3 → I23 class (dx 1, x mod 8 = 3): X3 and X27 now have the 2 cells
+  (x, 52, 7), (x+1, 52, 7). No two-site class is left without a code.
+- Re-run on the corpus (`corpus2/`): sweep 2,482 pass / 0 flag / 15 too few; dual 2,497 at 0; controls 40/40 and 12/12.
+  - X3: 11 of 11 uses have both cells set; X27: 50 of 50. Both duals are 0.
+
+**`entry_candidates.json.gz`**, written by `entry.py`. Per hop (all 2,767): the final class code (absolute cells), sites
+in the class, corpus uses, sweep and dual verdicts, and "in" or the first reason it is out.
+
+| Verdict | Hops |
+|---|---|
+| **in** | **2,449** |
+| out: in Kepler's findings (checks/74 a3e21da) | 34 |
+| out: fewer than 10 probe uses (code not tested) | 270 |
+| out: fewer than 3 corpus uses | 14 |
+| out: sweep flag | 0 |
+| out: dual k > 0 | 0 |
+
+- **Kepler's findings:** 36 distinct hops in 43 entries (24 uncertified-PIP cell, 7 other-line cell, 12 shape; some
+  hops are in 2–3 sections). The 2 hops of the I3 → I23 class are settled by comment 8236410784 and counted on their
+  verdicts. Both are in.
+- **"Fewer than 3 corpus uses"** is 14, not 15: one of the 15 too-few hops is also in Kepler's list.
