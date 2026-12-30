@@ -121,5 +121,12 @@ jb2 = [dict(b) for b in jb]
 jb2[0] = build("j0", [P[6], P[9]])
 j = D.judge([{"pip": P[6], "bit": real}], jb2)
 check("judge: the bit in 13 of 14 uses and no control: associated, not replicated", j["judged"][0]["verdict"] == "associated", j)
+# 407 of 411 uses (the screen's lead): replicated; 370 of 411: associated
+def many(h, H):
+    bl = [build(f"h{i}", [P[6], P[(i % 5) + 9]], extra=[real] if i < h else []) for i in range(H)]
+    return bl + [build(f"u{i}", [P[(i % 5) + 9], P[i % 5]]) for i in range(8)]
+j1, j2 = D.judge([{"pip": P[6], "bit": real}], many(407, 411)), D.judge([{"pip": P[6], "bit": real}], many(372, 411))
+check("judge: 407 of 411 uses is replicated, 372 of 411 (90.5%) is associated",
+      j1["judged"][0]["verdict"] == "replicated" and j2["judged"][0]["verdict"] == "associated", (j1["counts"], j2["counts"]))
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

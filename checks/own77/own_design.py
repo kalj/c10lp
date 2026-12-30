@@ -50,7 +50,7 @@ Over all builds:
                              candidate (PIP u->v, bit): H = builds with the PIP, h of them with the bit set (raw,
                              whoever owns it); K = builds where nothing drives v, k with the bit set; S = builds
                              where another source drives v, s with the bit set.  With H >= 12, K >= 6 and k = 0:
-                             "replicated" when the bit is set in every use (at most 0.2% of uses without it: the
+                             "replicated" when the bit is set in every use (at most 1% of uses without it: the
                              bits are raw, so a bit of the PIP is always there; both seeded bits of the corpus run
                              had h = H), "associated" when 0.9 <= h / H below that (it travels with something that
                              usually accompanies the PIP: a lead for attribution, never a flaw; the R24 bit of the
@@ -72,7 +72,9 @@ RECALL = 0.3       # the share of the PIP's builds that must show the bit
 MAXFIT = 3         # list a bit only if at most this many coded PIPs fit it
 UNC_MIN = 10       # an uncoded PIP's candidate bits are listed only if it is in this many builds (rare PIPs share everything)
 REP_H, REP_K, REP_SHARE = 12, 6, 0.9      # the judge's thresholds (as lib/farrule.py's replicate(), #74)
-REP_EXC = 0.002    # raw bits: a bit of the PIP is set in EVERY use; this share of uses may lack it (wrong route records)
+REP_EXC = 0.01     # raw bits: a bit of the PIP is set in EVERY use; this share of uses may lack it (wrong route
+                   # records).  0.2% at first; the whole-corpus screen's one real-looking lead had 407 of 411 (1.0%),
+                   # all 15 seeded bits h = H, the R24 "associated" bit 90.6%: the gap between 1% and 9% is wide
 
 
 def opn(p):
