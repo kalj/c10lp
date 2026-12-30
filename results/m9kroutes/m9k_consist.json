@@ -1,0 +1,42 @@
+{
+ "uses>=3": {
+  "kinds": {
+   "in:differs at some site": 834,
+   "in:same at every site": 612,
+   "in:single site": 425,
+   "out:differs at some site": 96,
+   "out:same at every site": 458,
+   "out:single site": 82
+  },
+  "sites": {
+   "in:equal": 12399,
+   "in:other": 275,
+   "in:subset": 205,
+   "in:superset": 1787,
+   "out:equal": 5244,
+   "out:other": 209,
+   "out:subset": 54,
+   "out:superset": 147
+  }
+ },
+ "uses>=10": {
+  "kinds": {
+   "in:differs at some site": 253,
+   "in:same at every site": 495,
+   "in:single site": 318,
+   "out:differs at some site": 59,
+   "out:same at every site": 334,
+   "out:single site": 44
+  },
+  "sites": {
+   "in:equal": 5300,
+   "in:other": 59,
+   "in:subset": 52,
+   "in:superset": 569,
+   "out:equal": 3776,
+   "out:other": 155,
+   "out:subset": 35,
+   "out:superset": 91
+  }
+ }
+}

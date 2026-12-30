@@ -1,0 +1,92 @@
+{
+ "_what": "Controls of the #106 final code measurement (17,248 builds). A: a fake hop of same-site builds where the destination is undriven (left out of its undriven set), must be empty. B: the most-used other source into the same destination with a non-empty code, must differ from a hop with a non-empty code (empty real codes are not measured).",
+ "out": {
+  "control": {
+   "CONTROL:M4K_BUFFER_X25_Y7_N0_I21->LOCAL_INTERCONNECT_X26_Y7_N0_I19": {
+    "uses": 23,
+    "cells": []
+   },
+   "CONTROL:M4K_BUFFER_X13_Y11_N0_I5->LOCAL_INTERCONNECT_X12_Y11_N0_I9": {
+    "uses": 93,
+    "cells": []
+   },
+   "CONTROL:M4K_BUFFER_X25_Y7_N0_I0->R4_X25_Y7_N0_I4": {
+    "uses": 36,
+    "cells": []
+   },
+   "CONTROL:M4K_BUFFER_X13_Y16_N0_I2->R4_X13_Y16_N0_I8": {
+    "uses": 68,
+    "cells": []
+   },
+   "CONTROL:M4K_BUFFER_X25_Y11_N0_I19->R4_X26_Y11_N0_I5": {
+    "uses": 16,
+    "cells": []
+   }
+  },
+  "other_source": {
+   "OTHER:M4K_BUFFER_X13_Y16_N0_I2->R4_X13_Y16_N0_I8": {
+    "other": "M4K_BUFFER_X13_Y16_N0_I31->R4_X13_Y16_N0_I8",
+    "uses": 3,
+    "differs": true
+   },
+   "OTHER:M4K_BUFFER_X25_Y11_N0_I2->R4_X25_Y11_N0_I1": {
+    "other": "M4K_BUFFER_X25_Y11_N0_I31->R4_X25_Y11_N0_I1",
+    "uses": 8,
+    "differs": true
+   }
+  },
+  "control_pass": true
+ },
+ "in": {
+  "control": {
+   "CONTROL:R4_X24_Y2_N0_I0->LOCAL_INTERCONNECT_X25_Y2_N0_I48": {
+    "uses": 14,
+    "undriven": 300,
+    "cells": []
+   },
+   "CONTROL:R4_X13_Y20_N0_I2->LOCAL_INTERCONNECT_X13_Y20_N0_I52": {
+    "uses": 16,
+    "undriven": 300,
+    "cells": []
+   },
+   "CONTROL:C4_X13_Y0_N0_I25->LOCAL_INTERCONNECT_X13_Y1_N0_I9": {
+    "uses": 20,
+    "undriven": 300,
+    "cells": []
+   },
+   "CONTROL:R4_X22_Y13_N0_I33->LOCAL_INTERCONNECT_X25_Y13_N0_I71": {
+    "uses": 12,
+    "undriven": 300,
+    "cells": []
+   },
+   "CONTROL:R4_X14_Y1_N0_I19->LOCAL_INTERCONNECT_X13_Y1_N0_I2": {
+    "uses": 25,
+    "undriven": 300,
+    "cells": []
+   }
+  },
+  "other_source": {
+   "OTHER:R4_X13_Y28_N0_I14->LOCAL_INTERCONNECT_X13_Y28_N0_I43": {
+    "other": "R4_X11_Y28_N0_I30->LOCAL_INTERCONNECT_X13_Y28_N0_I43",
+    "uses": 26,
+    "differs": true
+   },
+   "OTHER:C4_X13_Y10_N0_I10->LOCAL_INTERCONNECT_X13_Y13_N0_I44": {
+    "other": "R4_X12_Y13_N0_I14->LOCAL_INTERCONNECT_X13_Y13_N0_I44",
+    "uses": 23,
+    "differs": true
+   },
+   "OTHER:R4_X22_Y24_N0_I7->LOCAL_INTERCONNECT_X25_Y24_N0_I7": {
+    "other": "R4_X24_Y24_N0_I7->LOCAL_INTERCONNECT_X25_Y24_N0_I7",
+    "uses": 94,
+    "differs": true
+   },
+   "OTHER:R4_X14_Y8_N0_I23->LOCAL_INTERCONNECT_X13_Y8_N0_I6": {
+    "other": "C4_X13_Y8_N0_I16->LOCAL_INTERCONNECT_X13_Y8_N0_I6",
+    "uses": 44,
+    "differs": true
+   }
+  },
+  "control_pass": true
+ }
+}
