@@ -1,0 +1,1690 @@
+{
+ "summary": {
+  "CI": {
+   "forcings honoured": "121/215 (56%)",
+   "hops regular": "2/12",
+   "gate": "FAIL"
+  },
+  "CI (multi-dest lines)": {
+   "forcings honoured": "131/211 (62%)",
+   "hops regular": "10/10",
+   "gate": "PASS"
+  },
+  "LL": {
+   "forcings honoured": "98/115 (85%)",
+   "hops regular": "6/8",
+   "gate": "PASS"
+  }
+ },
+ "hops": {
+  "LOCAL_INTERCONNECT_X13_Y18_N0_I31->M4K_LEFT_CONTROL_INPUT_X13_Y18_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     496,
+     18,
+     2
+    ],
+    [
+     510,
+     234,
+     3
+    ],
+    [
+     513,
+     234,
+     3
+    ]
+   ],
+   "new cells": [
+    [
+     496,
+     18,
+     2
+    ],
+    [
+     510,
+     234,
+     3
+    ],
+    [
+     513,
+     234,
+     3
+    ]
+   ],
+   "removed": {},
+   "regular": false,
+   "forced uses": 4,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 5,
+   "forcings": {
+    "A/partly": 6,
+    "B/not honoured": 4
+   },
+   "honoured": 0,
+   "of": 10
+  },
+  "LOCAL_INTERCONNECT_X25_Y21_N0_I48->M4K_LEFT_CONTROL_INPUT_X25_Y21_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     1165,
+     70,
+     1
+    ],
+    [
+     1166,
+     240,
+     2
+    ],
+    [
+     1174,
+     220,
+     2
+    ]
+   ],
+   "new cells": [
+    [
+     1174,
+     220,
+     2
+    ]
+   ],
+   "removed": {
+    "[1166, 240, 2]": "clear in a forced use (B)",
+    "[1165, 70, 1]": "clear in a forced use (H)"
+   },
+   "regular": true,
+   "forced uses": 16,
+   "u driven elsewhere": 1,
+   "other-source builds": 7,
+   "other sources": 4,
+   "forcings": {
+    "B/honoured": 12,
+    "H/honoured": 4,
+    "A/partly": 7,
+    "A/honoured": 1
+   },
+   "honoured": 17,
+   "of": 24
+  },
+  "LOCAL_INTERCONNECT_X25_Y12_N0_I21->M4K_LEFT_CONTROL_INPUT_X25_Y12_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     1159,
+     86,
+     4
+    ],
+    [
+     1161,
+     86,
+     4
+    ],
+    [
+     1174,
+     93,
+     4
+    ],
+    [
+     1180,
+     93,
+     4
+    ]
+   ],
+   "new cells": [
+    [
+     1174,
+     93,
+     4
+    ],
+    [
+     1180,
+     93,
+     4
+    ]
+   ],
+   "removed": {
+    "[1159, 86, 4]": "clear in a forced use (B)",
+    "[1161, 86, 4]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 12,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
+   "other sources": 2,
+   "forcings": {
+    "B/honoured": 12,
+    "A/partly": 8
+   },
+   "honoured": 12,
+   "of": 20
+  },
+  "LOCAL_INTERCONNECT_X25_Y4_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y4_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1176,
+     8,
+     6
+    ],
+    [
+     1176,
+     253,
+     6
+    ],
+    [
+     1176,
+     254,
+     6
+    ],
+    [
+     1181,
+     8,
+     6
+    ]
+   ],
+   "new cells": [
+    [
+     1176,
+     8,
+     6
+    ],
+    [
+     1176,
+     253,
+     6
+    ],
+    [
+     1176,
+     254,
+     6
+    ],
+    [
+     1181,
+     8,
+     6
+    ]
+   ],
+   "removed": {},
+   "regular": false,
+   "forced uses": 12,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 5,
+   "forcings": {
+    "B/honoured": 12,
+    "A/partly": 6
+   },
+   "honoured": 12,
+   "of": 18
+  },
+  "LOCAL_INTERCONNECT_X13_Y27_N0_I60->M4K_LEFT_CONTROL_INPUT_X13_Y27_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     499,
+     131,
+     0
+    ],
+    [
+     505,
+     135,
+     0
+    ],
+    [
+     783,
+     128,
+     0
+    ]
+   ],
+   "new cells": [
+    [
+     505,
+     135,
+     0
+    ]
+   ],
+   "removed": {
+    "[783, 128, 0]": "clear in a forced use (H)",
+    "[499, 131, 0]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 9,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 3,
+   "forcings": {
+    "H/honoured": 1,
+    "B/honoured": 8,
+    "A/partly": 6,
+    "A/error": 2
+   },
+   "honoured": 9,
+   "of": 17
+  },
+  "LOCAL_INTERCONNECT_X13_Y25_N0_I75->M4K_LEFT_CONTROL_INPUT_X13_Y25_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     499,
+     206,
+     1
+    ],
+    [
+     500,
+     206,
+     1
+    ],
+    [
+     502,
+     248,
+     1
+    ]
+   ],
+   "new cells": [
+    [
+     502,
+     248,
+     1
+    ]
+   ],
+   "removed": {
+    "[499, 206, 1]": "clear in a forced use (B)",
+    "[500, 206, 1]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 9,
+   "u driven elsewhere": 0,
+   "other-source builds": 2,
+   "other sources": 1,
+   "forcings": {
+    "B/honoured": 5,
+    "B/error": 3,
+    "A/error": 6,
+    "A/partly": 2,
+    "H/honoured": 4
+   },
+   "honoured": 9,
+   "of": 20
+  },
+  "LOCAL_INTERCONNECT_X25_Y19_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y19_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1176,
+     51,
+     2
+    ],
+    [
+     1176,
+     253,
+     2
+    ],
+    [
+     1176,
+     254,
+     3
+    ]
+   ],
+   "new cells": [
+    [
+     1176,
+     51,
+     2
+    ],
+    [
+     1176,
+     253,
+     2
+    ],
+    [
+     1176,
+     254,
+     3
+    ]
+   ],
+   "removed": {},
+   "regular": false,
+   "forced uses": 12,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 6,
+   "forcings": {
+    "B/honoured": 12,
+    "A/partly": 6
+   },
+   "honoured": 12,
+   "of": 18
+  },
+  "LOCAL_INTERCONNECT_X25_Y11_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1176,
+     246,
+     5
+    ],
+    [
+     1181,
+     246,
+     5
+    ],
+    [
+     1181,
+     253,
+     5
+    ]
+   ],
+   "new cells": [
+    [
+     1176,
+     246,
+     5
+    ],
+    [
+     1181,
+     246,
+     5
+    ],
+    [
+     1181,
+     253,
+     5
+    ]
+   ],
+   "removed": {},
+   "regular": false,
+   "forced uses": 12,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 6,
+   "forcings": {
+    "B/honoured": 12,
+    "A/partly": 6
+   },
+   "honoured": 12,
+   "of": 18
+  },
+  "C4_X25_Y3_N0_I4->LOCAL_INTERCONNECT_X25_Y4_N0_I6": {
+   "group": "LL",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1449,
+     29,
+     6
+    ],
+    [
+     1451,
+     29,
+     6
+    ],
+    [
+     1458,
+     147,
+     7
+    ]
+   ],
+   "new cells": [
+    [
+     1451,
+     29,
+     6
+    ]
+   ],
+   "removed": {
+    "[1449, 29, 6]": "set without the hop (LL, du driven)",
+    "[1458, 147, 7]": "set without the hop (LL, du driven)"
+   },
+   "regular": true,
+   "forced uses": 2,
+   "u driven elsewhere": 9,
+   "other-source builds": 0,
+   "other sources": 0,
+   "forcings": {
+    "LL/honoured": 9,
+    "H/honoured": 2,
+    "LL/not honoured": 3
+   },
+   "honoured": 11,
+   "of": 14
+  },
+  "LOCAL_INTERCONNECT_X13_Y19_N0_I60->M4K_LEFT_CONTROL_INPUT_X13_Y19_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     499,
+     75,
+     2
+    ],
+    [
+     500,
+     75,
+     2
+    ],
+    [
+     505,
+     79,
+     2
+    ],
+    [
+     783,
+     72,
+     2
+    ]
+   ],
+   "new cells": [
+    [
+     505,
+     79,
+     2
+    ]
+   ],
+   "removed": {
+    "[783, 72, 2]": "clear in a forced use (B)",
+    "[500, 75, 2]": "clear in a forced use (B)",
+    "[499, 75, 2]": "clear in a forced use (H)"
+   },
+   "regular": true,
+   "forced uses": 15,
+   "u driven elsewhere": 3,
+   "other-source builds": 5,
+   "other sources": 3,
+   "forcings": {
+    "B/honoured": 12,
+    "A/partly": 5,
+    "H/honoured": 3,
+    "A/honoured": 3
+   },
+   "honoured": 18,
+   "of": 23
+  },
+  "R4_X26_Y12_N0_I20->LOCAL_INTERCONNECT_X25_Y12_N0_I3": {
+   "group": "LL",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1451,
+     100,
+     4
+    ],
+    [
+     1471,
+     88,
+     4
+    ],
+    [
+     1472,
+     93,
+     4
+    ],
+    [
+     1472,
+     101,
+     4
+    ],
+    [
+     1473,
+     101,
+     4
+    ],
+    [
+     1474,
+     95,
+     4
+    ],
+    [
+     1474,
+     103,
+     4
+    ],
+    [
+     1475,
+     94,
+     4
+    ],
+    [
+     1475,
+     102,
+     4
+    ],
+    [
+     1478,
+     93,
+     4
+    ],
+    [
+     1478,
+     101,
+     4
+    ]
+   ],
+   "new cells": [
+    [
+     1451,
+     100,
+     4
+    ]
+   ],
+   "removed": {
+    "[1474, 95, 4]": "clear in a forced use (H)",
+    "[1471, 88, 4]": "clear in a forced use (H)",
+    "[1472, 101, 4]": "clear in a forced use (H)",
+    "[1478, 101, 4]": "clear in a forced use (H)",
+    "[1475, 94, 4]": "clear in a forced use (H)",
+    "[1478, 93, 4]": "clear in a forced use (H)",
+    "[1472, 93, 4]": "clear in a forced use (H)",
+    "[1475, 102, 4]": "clear in a forced use (H)",
+    "[1473, 101, 4]": "clear in a forced use (H)",
+    "[1474, 103, 4]": "clear in a forced use (H)"
+   },
+   "regular": true,
+   "forced uses": 7,
+   "u driven elsewhere": 4,
+   "other-source builds": 4,
+   "other sources": 1,
+   "forcings": {
+    "LL/not honoured": 4,
+    "LL/honoured": 8,
+    "H/honoured": 3
+   },
+   "honoured": 11,
+   "of": 15
+  },
+  "R4_X13_Y26_N0_I6->LOCAL_INTERCONNECT_X13_Y26_N0_I6": {
+   "group": "LL",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     781,
+     57,
+     0
+    ],
+    [
+     782,
+     60,
+     0
+    ],
+    [
+     783,
+     57,
+     0
+    ]
+   ],
+   "new cells": [
+    [
+     782,
+     60,
+     0
+    ]
+   ],
+   "removed": {
+    "[783, 57, 0]": "clear in a forced use (H)",
+    "[781, 57, 0]": "clear in a forced use (H)"
+   },
+   "regular": true,
+   "forced uses": 4,
+   "u driven elsewhere": 8,
+   "other-source builds": 4,
+   "other sources": 1,
+   "forcings": {
+    "LL/honoured": 12,
+    "H/honoured": 4
+   },
+   "honoured": 16,
+   "of": 16
+  },
+  "LOCAL_INTERCONNECT_X25_Y3_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y3_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1176,
+     188,
+     7
+    ],
+    [
+     1176,
+     253,
+     6
+    ],
+    [
+     1176,
+     254,
+     6
+    ]
+   ],
+   "new cells": [
+    [
+     1176,
+     188,
+     7
+    ],
+    [
+     1176,
+     253,
+     6
+    ],
+    [
+     1176,
+     254,
+     6
+    ]
+   ],
+   "removed": {},
+   "regular": false,
+   "forced uses": 11,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 5,
+   "forcings": {
+    "A/partly": 6,
+    "B/honoured": 11,
+    "B/error": 1
+   },
+   "honoured": 11,
+   "of": 18
+  },
+  "LOCAL_INTERCONNECT_X25_Y16_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y16_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1176,
+     93,
+     3
+    ],
+    [
+     1176,
+     254,
+     3
+    ],
+    [
+     1176,
+     254,
+     4
+    ]
+   ],
+   "new cells": [
+    [
+     1176,
+     93,
+     3
+    ],
+    [
+     1176,
+     254,
+     3
+    ],
+    [
+     1176,
+     254,
+     4
+    ]
+   ],
+   "removed": {},
+   "regular": false,
+   "forced uses": 15,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 5,
+   "forcings": {
+    "B/honoured": 11,
+    "A/partly": 6,
+    "H/honoured": 4
+   },
+   "honoured": 15,
+   "of": 21
+  },
+  "LOCAL_INTERCONNECT_X25_Y26_N0_I22->M4K_LEFT_CONTROL_INPUT_X25_Y26_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1179,
+     38,
+     0
+    ],
+    [
+     1179,
+     253,
+     1
+    ],
+    [
+     1179,
+     254,
+     0
+    ],
+    [
+     1181,
+     38,
+     0
+    ],
+    [
+     1181,
+     253,
+     1
+    ],
+    [
+     1181,
+     254,
+     0
+    ]
+   ],
+   "new cells": [
+    [
+     1179,
+     38,
+     0
+    ],
+    [
+     1179,
+     253,
+     1
+    ],
+    [
+     1179,
+     254,
+     0
+    ],
+    [
+     1181,
+     38,
+     0
+    ],
+    [
+     1181,
+     253,
+     1
+    ],
+    [
+     1181,
+     254,
+     0
+    ]
+   ],
+   "removed": {},
+   "regular": false,
+   "forced uses": 16,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 5,
+   "forcings": {
+    "A/partly": 6,
+    "B/honoured": 8,
+    "H/honoured": 4,
+    "B/not honoured": 4
+   },
+   "honoured": 12,
+   "of": 22
+  },
+  "LOCAL_INTERCONNECT_X25_Y4_N0_I61->M4K_LEFT_CONTROL_INPUT_X25_Y4_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     1165,
+     147,
+     7
+    ],
+    [
+     1167,
+     30,
+     6
+    ],
+    [
+     1168,
+     29,
+     6
+    ],
+    [
+     1172,
+     36,
+     6
+    ]
+   ],
+   "new cells": [
+    [
+     1172,
+     36,
+     6
+    ]
+   ],
+   "removed": {
+    "[1167, 30, 6]": "clear in a forced use (B)",
+    "[1165, 147, 7]": "clear in a forced use (B)",
+    "[1168, 29, 6]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 11,
+   "u driven elsewhere": 1,
+   "other-source builds": 7,
+   "other sources": 5,
+   "forcings": {
+    "B/honoured": 8,
+    "A/partly": 7,
+    "A/honoured": 1,
+    "H/honoured": 3
+   },
+   "honoured": 12,
+   "of": 19
+  },
+  "LOCAL_INTERCONNECT_X25_Y18_N0_I36->M4K_LEFT_CONTROL_INPUT_X25_Y18_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     1163,
+     228,
+     3
+    ],
+    [
+     1172,
+     9,
+     2
+    ],
+    [
+     1180,
+     10,
+     2
+    ]
+   ],
+   "new cells": [
+    [
+     1172,
+     9,
+     2
+    ],
+    [
+     1180,
+     10,
+     2
+    ]
+   ],
+   "removed": {
+    "[1163, 228, 3]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 12,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
+   "other sources": 4,
+   "forcings": {
+    "B/honoured": 12,
+    "A/partly": 8
+   },
+   "honoured": 12,
+   "of": 20
+  },
+  "R4_X13_Y28_N0_I9->LOCAL_INTERCONNECT_X13_Y28_N0_I9": {
+   "group": "LL",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     781,
+     197,
+     0
+    ],
+    [
+     781,
+     201,
+     0
+    ],
+    [
+     782,
+     183,
+     0
+    ],
+    [
+     783,
+     197,
+     0
+    ],
+    [
+     783,
+     201,
+     0
+    ],
+    [
+     783,
+     221,
+     0
+    ],
+    [
+     794,
+     197,
+     0
+    ],
+    [
+     801,
+     198,
+     0
+    ],
+    [
+     804,
+     197,
+     0
+    ],
+    [
+     814,
+     195,
+     0
+    ]
+   ],
+   "new cells": [
+    [
+     782,
+     183,
+     0
+    ]
+   ],
+   "removed": {
+    "[783, 201, 0]": "clear in a forced use (H)",
+    "[781, 201, 0]": "clear in a forced use (H)",
+    "[781, 197, 0]": "clear in a forced use (H)",
+    "[804, 197, 0]": "clear in a forced use (H)",
+    "[794, 197, 0]": "clear in a forced use (H)",
+    "[783, 221, 0]": "clear in a forced use (H)",
+    "[783, 197, 0]": "clear in a forced use (H)",
+    "[814, 195, 0]": "clear in a forced use (H)",
+    "[801, 198, 0]": "clear in a forced use (H)"
+   },
+   "regular": true,
+   "forced uses": 2,
+   "u driven elsewhere": 0,
+   "other-source builds": 10,
+   "other sources": 3,
+   "forcings": {
+    "LL/honoured": 10,
+    "H/honoured": 2
+   },
+   "honoured": 12,
+   "of": 12
+  },
+  "LOCAL_INTERCONNECT_X13_Y15_N0_I61->M4K_LEFT_CONTROL_INPUT_X13_Y15_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     499,
+     45,
+     3
+    ],
+    [
+     500,
+     46,
+     3
+    ],
+    [
+     504,
+     52,
+     3
+    ]
+   ],
+   "new cells": [
+    [
+     504,
+     52,
+     3
+    ]
+   ],
+   "removed": {
+    "[499, 45, 3]": "clear in a forced use (B)",
+    "[500, 46, 3]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 16,
+   "u driven elsewhere": 0,
+   "other-source builds": 8,
+   "other sources": 3,
+   "forcings": {
+    "B/honoured": 12,
+    "A/partly": 8,
+    "H/honoured": 4
+   },
+   "honoured": 16,
+   "of": 24
+  },
+  "LOCAL_INTERCONNECT_X25_Y28_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y28_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1168,
+     166,
+     0
+    ],
+    [
+     1176,
+     178,
+     0
+    ],
+    [
+     1181,
+     178,
+     0
+    ],
+    [
+     1181,
+     253,
+     0
+    ]
+   ],
+   "new cells": [
+    [
+     1176,
+     178,
+     0
+    ],
+    [
+     1181,
+     178,
+     0
+    ],
+    [
+     1181,
+     253,
+     0
+    ]
+   ],
+   "removed": {
+    "[1168, 166, 0]": "clear in a forced use (B)"
+   },
+   "regular": false,
+   "forced uses": 9,
+   "u driven elsewhere": 0,
+   "other-source builds": 4,
+   "other sources": 2,
+   "forcings": {
+    "B/honoured": 9,
+    "A/partly": 4,
+    "B/error": 3,
+    "A/error": 2
+   },
+   "honoured": 9,
+   "of": 18
+  },
+  "LOCAL_INTERCONNECT_X13_Y23_N0_I23->M4K_LEFT_CONTROL_INPUT_X13_Y23_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     493,
+     84,
+     1
+    ],
+    [
+     505,
+     108,
+     1
+    ],
+    [
+     512,
+     108,
+     1
+    ]
+   ],
+   "new cells": [
+    [
+     505,
+     108,
+     1
+    ],
+    [
+     512,
+     108,
+     1
+    ]
+   ],
+   "removed": {
+    "[493, 84, 1]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 8,
+   "u driven elsewhere": 0,
+   "other-source builds": 4,
+   "other sources": 2,
+   "forcings": {
+    "B/honoured": 5,
+    "A/error": 4,
+    "B/error": 3,
+    "H/honoured": 3,
+    "A/partly": 4,
+    "H/error": 1
+   },
+   "honoured": 8,
+   "of": 20
+  },
+  "R4_X13_Y14_N0_I6->LOCAL_INTERCONNECT_X13_Y14_N0_I6": {
+   "group": "LL",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     781,
+     225,
+     4
+    ],
+    [
+     782,
+     228,
+     4
+    ],
+    [
+     783,
+     225,
+     4
+    ]
+   ],
+   "new cells": [],
+   "removed": {
+    "[781, 225, 4]": "clear in a forced use (H)",
+    "[783, 225, 4]": "clear in a forced use (H)",
+    "[782, 228, 4]": "set without the hop (LL, du driven)"
+   },
+   "regular": false,
+   "forced uses": 8,
+   "u driven elsewhere": 8,
+   "other-source builds": 0,
+   "other sources": 0,
+   "forcings": {
+    "LL/not honoured": 4,
+    "LL/honoured": 8,
+    "H/honoured": 4
+   },
+   "honoured": 12,
+   "of": 16
+  },
+  "R4_X13_Y20_N0_I9->LOCAL_INTERCONNECT_X13_Y20_N0_I9": {
+   "group": "LL",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     781,
+     141,
+     2
+    ],
+    [
+     781,
+     145,
+     2
+    ],
+    [
+     782,
+     127,
+     2
+    ],
+    [
+     783,
+     141,
+     2
+    ],
+    [
+     783,
+     145,
+     2
+    ]
+   ],
+   "new cells": [
+    [
+     782,
+     127,
+     2
+    ]
+   ],
+   "removed": {
+    "[783, 145, 2]": "clear in a forced use (H)",
+    "[781, 145, 2]": "clear in a forced use (H)",
+    "[783, 141, 2]": "clear in a forced use (H)",
+    "[781, 141, 2]": "clear in a forced use (H)"
+   },
+   "regular": true,
+   "forced uses": 4,
+   "u driven elsewhere": 0,
+   "other-source builds": 11,
+   "other sources": 3,
+   "forcings": {
+    "H/honoured": 4,
+    "LL/honoured": 11
+   },
+   "honoured": 15,
+   "of": 15
+  },
+  "LOCAL_INTERCONNECT_X13_Y10_N0_I61->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I1": {
+   "group": "CI",
+   "multi-destination line": true,
+   "old cells": [
+    [
+     499,
+     199,
+     5
+    ],
+    [
+     504,
+     205,
+     5
+    ],
+    [
+     818,
+     197,
+     5
+    ]
+   ],
+   "new cells": [
+    [
+     504,
+     205,
+     5
+    ]
+   ],
+   "removed": {
+    "[499, 199, 5]": "clear in a forced use (B)",
+    "[818, 197, 5]": "clear in a forced use (H)"
+   },
+   "regular": true,
+   "forced uses": 16,
+   "u driven elsewhere": 2,
+   "other-source builds": 6,
+   "other sources": 3,
+   "forcings": {
+    "B/honoured": 12,
+    "A/honoured": 2,
+    "A/partly": 6,
+    "H/honoured": 4
+   },
+   "honoured": 18,
+   "of": 24
+  },
+  "R4_X23_Y3_N0_I18->LOCAL_INTERCONNECT_X25_Y3_N0_I39": {
+   "group": "LL",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1443,
+     234,
+     7
+    ],
+    [
+     1471,
+     211,
+     7
+    ],
+    [
+     1472,
+     224,
+     7
+    ],
+    [
+     1474,
+     226,
+     7
+    ],
+    [
+     1478,
+     216,
+     7
+    ],
+    [
+     1478,
+     224,
+     7
+    ]
+   ],
+   "new cells": [
+    [
+     1443,
+     234,
+     7
+    ]
+   ],
+   "removed": {
+    "[1478, 224, 7]": "set without the hop (H, du driven)",
+    "[1472, 224, 7]": "set without the hop (H, du driven)",
+    "[1474, 226, 7]": "set without the hop (H, du driven)",
+    "[1471, 211, 7]": "set without the hop (H, du driven)",
+    "[1478, 216, 7]": "set without the hop (H, du driven)"
+   },
+   "regular": true,
+   "forced uses": 3,
+   "u driven elsewhere": 5,
+   "other-source builds": 5,
+   "other sources": 2,
+   "forcings": {
+    "H/not honoured": 2,
+    "LL/not honoured": 3,
+    "LL/honoured": 8
+   },
+   "honoured": 8,
+   "of": 13
+  },
+  "LOCAL_INTERCONNECT_X13_Y19_N0_I71->M4K_LEFT_CONTROL_INPUT_X13_Y19_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     498,
+     46,
+     2
+    ],
+    [
+     500,
+     45,
+     2
+    ],
+    [
+     508,
+     52,
+     2
+    ]
+   ],
+   "new cells": [
+    [
+     508,
+     52,
+     2
+    ]
+   ],
+   "removed": {
+    "[500, 45, 2]": "clear in a forced use (B)",
+    "[498, 46, 2]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 12,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 4,
+   "forcings": {
+    "B/honoured": 12,
+    "A/partly": 6
+   },
+   "honoured": 12,
+   "of": 18
+  },
+  "R4_X23_Y11_N0_I18->LOCAL_INTERCONNECT_X25_Y11_N0_I39": {
+   "group": "LL",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1443,
+     41,
+     4
+    ],
+    [
+     1471,
+     18,
+     4
+    ],
+    [
+     1472,
+     23,
+     4
+    ],
+    [
+     1472,
+     31,
+     4
+    ],
+    [
+     1474,
+     32,
+     4
+    ],
+    [
+     1474,
+     33,
+     4
+    ],
+    [
+     1475,
+     32,
+     4
+    ],
+    [
+     1478,
+     23,
+     4
+    ],
+    [
+     1478,
+     31,
+     4
+    ]
+   ],
+   "new cells": [],
+   "removed": {
+    "[1474, 33, 4]": "clear in a forced use (H)",
+    "[1475, 32, 4]": "clear in a forced use (H)",
+    "[1478, 23, 4]": "clear in a forced use (H)",
+    "[1472, 31, 4]": "clear in a forced use (H)",
+    "[1472, 23, 4]": "clear in a forced use (H)",
+    "[1478, 31, 4]": "clear in a forced use (H)",
+    "[1474, 32, 4]": "clear in a forced use (H)",
+    "[1471, 18, 4]": "clear in a forced use (H)",
+    "[1443, 41, 4]": "set without the hop (LL, du driven)"
+   },
+   "regular": false,
+   "forced uses": 2,
+   "u driven elsewhere": 12,
+   "other-source builds": 0,
+   "other sources": 0,
+   "forcings": {
+    "H/honoured": 2,
+    "LL/honoured": 11,
+    "H/not honoured": 1
+   },
+   "honoured": 13,
+   "of": 14
+  },
+  "LOCAL_INTERCONNECT_X25_Y15_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y15_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1176,
+     23,
+     3
+    ],
+    [
+     1176,
+     253,
+     3
+    ],
+    [
+     1176,
+     253,
+     4
+    ],
+    [
+     1176,
+     254,
+     4
+    ],
+    [
+     1181,
+     23,
+     3
+    ],
+    [
+     1181,
+     253,
+     4
+    ],
+    [
+     1181,
+     254,
+     4
+    ]
+   ],
+   "new cells": [
+    [
+     1176,
+     23,
+     3
+    ],
+    [
+     1176,
+     253,
+     3
+    ],
+    [
+     1176,
+     253,
+     4
+    ],
+    [
+     1176,
+     254,
+     4
+    ],
+    [
+     1181,
+     23,
+     3
+    ],
+    [
+     1181,
+     253,
+     4
+    ],
+    [
+     1181,
+     254,
+     4
+    ]
+   ],
+   "removed": {},
+   "regular": false,
+   "forced uses": 10,
+   "u driven elsewhere": 0,
+   "other-source builds": 5,
+   "other sources": 5,
+   "forcings": {
+    "B/honoured": 10,
+    "A/partly": 5,
+    "A/error": 1,
+    "B/error": 2
+   },
+   "honoured": 10,
+   "of": 18
+  },
+  "LOCAL_INTERCONNECT_X25_Y8_N0_I78->M4K_LEFT_CONTROL_INPUT_X25_Y8_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1168,
+     17,
+     5
+    ],
+    [
+     1175,
+     37,
+     5
+    ],
+    [
+     1175,
+     253,
+     5
+    ],
+    [
+     1175,
+     254,
+     5
+    ]
+   ],
+   "new cells": [
+    [
+     1175,
+     37,
+     5
+    ],
+    [
+     1175,
+     253,
+     5
+    ],
+    [
+     1175,
+     254,
+     5
+    ]
+   ],
+   "removed": {
+    "[1168, 17, 5]": "clear in a forced use (B)"
+   },
+   "regular": false,
+   "forced uses": 9,
+   "u driven elsewhere": 0,
+   "other-source builds": 4,
+   "other sources": 4,
+   "forcings": {
+    "B/honoured": 8,
+    "A/partly": 4,
+    "B/error": 3,
+    "A/error": 2,
+    "B/not honoured": 1
+   },
+   "honoured": 8,
+   "of": 18
+  },
+  "LOCAL_INTERCONNECT_X25_Y12_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y12_N0_I0": {
+   "group": "CI",
+   "multi-destination line": false,
+   "old cells": [
+    [
+     1167,
+     65,
+     4
+    ],
+    [
+     1176,
+     65,
+     4
+    ],
+    [
+     1176,
+     254,
+     5
+    ]
+   ],
+   "new cells": [
+    [
+     1176,
+     65,
+     4
+    ],
+    [
+     1176,
+     254,
+     5
+    ]
+   ],
+   "removed": {
+    "[1167, 65, 4]": "clear in a forced use (B)"
+   },
+   "regular": true,
+   "forced uses": 12,
+   "u driven elsewhere": 0,
+   "other-source builds": 6,
+   "other sources": 5,
+   "forcings": {
+    "B/honoured": 8,
+    "B/not honoured": 4,
+    "A/partly": 6
+   },
+   "honoured": 8,
+   "of": 18
+  }
+ }
+}
