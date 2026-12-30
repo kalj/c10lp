@@ -26,9 +26,15 @@ base = open("out/lo_quartus_0000.rbf", "rb").read()
 builds = []
 for f in sorted(g for D in DS for g in glob.glob(D + "/*.route.json")):
     d = json.load(open(f)); _, l, s, r = d["design"].split(":")
-    rb = os.path.join(R, d["job"] + ".rbf") if "job" in d else ""
-    if not os.path.exists(rb): rb = os.path.join(R, f"c10_016__rom2-{l}-{s}-{r}__vidor.rbf")
-    if not os.path.exists(rb): continue
+    if "pins" in d:
+        # m9kroutes2.py records: "job" has ':' and ',' replaced, so it is not the build's name; the .rbf is named after
+        # xdev's Job name, which keeps the pin set as is. No fallback to the fixed-pin build: at the pilot's sites that
+        # is another build (same design, pins "vidor")
+        rb = os.path.join(R, f"c10_016__rom2-{l}-{s}-{r}__{d['pins']}.rbf")
+    else:
+        rb = os.path.join(R, d["job"] + ".rbf") if "job" in d else ""
+        if not os.path.exists(rb): rb = os.path.join(R, f"c10_016__rom2-{l}-{s}-{r}__vidor.rbf")
+    if not os.path.exists(rb): print("no .rbf:", rb, file=sys.stderr); continue
     hops, dsts = set(), set()
     for p in d["paths"].values():
         ns = [n[0] for n in p]
