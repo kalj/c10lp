@@ -40,9 +40,9 @@ Far flags to replicate: R4 X0: C4_X3_Y9_N0_I16->R4_X0_Y11_N0_I119. C4 Y1: LE_BUF
 No path: LE_BUFFER_X16_Y5_N0_I27->C4_X16_Y1_N0_I58 (0 of 11 tries routed).
 
 **C4 Y0** (all 52 batches in at 20:02). Batches c4y0_45..49 (X4–X10, near the I/O row) ran again in full at master
-**6cb108a** (, same arguments and seeds), which has the planner fix 987ab0e: the main run's planner put
+**6cb108a** (`run_fix.sh`, same arguments and seeds), which has the planner fix 987ab0e: the main run's planner put
 probe LUTs at LCCOMB_X6_Y0 in the I/O row, Quartus rejected those builds at fit, and their probes were lost.
- takes those five batches from the rerun.
+`agg.py` takes those five batches from the rerun.
 
 - **No predicted code is wrong**: 0 "code cell not set" among 10,299 switches; all 52 seeded wrong codes caught.
 - **Far flags, 489** (8 honoured builds 353, 7 107, 6 29): screening results, not flaws (replication pending). They
