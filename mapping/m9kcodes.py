@@ -25,8 +25,10 @@ def window(v):
 base = open("out/lo_quartus_0000.rbf", "rb").read()
 builds = []
 for f in sorted(g for D in DS for g in glob.glob(D + "/*.route.json")):
-    d = json.load(open(f)); _, l, s, r = d["design"].split(":")
-    if "pins" in d:
+    d = json.load(open(f)); _, l, s, r = d["design"].split(":")[:4]
+    if "build" in d:
+        rb = os.path.join(R, d["build"] + ".rbf")   # m9kroutes2.py records since rom2p: the build's own name
+    elif "pins" in d:
         # m9kroutes2.py records: "job" has ':' and ',' replaced, so it is not the build's name; the .rbf is named after
         # xdev's Job name, which keeps the pin set as is. No fallback to the fixed-pin build: at the pilot's sites that
         # is another build (same design, pins "vidor")
