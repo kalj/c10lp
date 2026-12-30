@@ -1,0 +1,779 @@
+{
+ "_what": "#106 C1 (Kepler's layout_learn.py) on 4,416 Quartus ROM builds with known random contents (zen, 30 Dec): 6 sites x 7 layouts + 9x1024 at all 56 sites, 48 builds per group. Findings only (no per-build bits).",
+ "before_fix": {
+  "tool": "1e45943",
+  "table": "m9kpatch at 6195d92",
+  "counts": {
+   "L1 no cell": 0,
+   "L3 unexplained": 376832,
+   "L4 ambiguous": 0,
+   "L5 not exercised": 0,
+   "T1 table differs": 3584,
+   "T3 table lacks": 0,
+   "groups": 92,
+   "learned logical bits": 801792,
+   "P1 site pairs whose layouts are not a translation": 26
+  },
+  "T1_groups": [
+   "X13_Y18 | 18x512",
+   "X13_Y18 | 1x8192",
+   "X13_Y18 | 2x4096",
+   "X13_Y18 | 36x256",
+   "X13_Y18 | 4x2048",
+   "X13_Y18 | 9x1024",
+   "X13_Y18 | 9x512",
+   "X25_Y18 | 18x512",
+   "X25_Y18 | 1x8192",
+   "X25_Y18 | 2x4096",
+   "X25_Y18 | 36x256",
+   "X25_Y18 | 4x2048",
+   "X25_Y18 | 9x1024",
+   "X25_Y18 | 9x512"
+  ]
+ },
+ "after_fix": {
+  "tool": "f0f0522 --format-index 253,254",
+  "table": "m9kpatch with the byte-1 wrap rule (byte 1 wraps only in planes >= 4)",
+  "counts": {
+   "L1 no cell": 0,
+   "L3 unexplained": 0,
+   "L4 ambiguous": 0,
+   "L5 not exercised": 0,
+   "T1 table differs": 0,
+   "T3 table lacks": 0,
+   "groups": 92,
+   "learned logical bits": 801792,
+   "P1 site pairs whose layouts are not a translation": 26
+  }
+ },
+ "P1": [
+  {
+   "layout": "9x1024",
+   "sites": [
+    "X13_Y1",
+    "X13_Y11"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "9x1024",
+   "sites": [
+    "X13_Y1",
+    "X13_Y18"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "9x1024",
+   "sites": [
+    "X13_Y1",
+    "X25_Y11"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "9x1024",
+   "sites": [
+    "X13_Y1",
+    "X25_Y18"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "18x512",
+   "sites": [
+    "X13_Y10",
+    "X13_Y11"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "18x512",
+   "sites": [
+    "X13_Y10",
+    "X13_Y18"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "18x512",
+   "sites": [
+    "X13_Y10",
+    "X25_Y11"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "18x512",
+   "sites": [
+    "X13_Y10",
+    "X25_Y18"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "1x8192",
+   "sites": [
+    "X13_Y10",
+    "X13_Y11"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "1x8192",
+   "sites": [
+    "X13_Y10",
+    "X13_Y18"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "1x8192",
+   "sites": [
+    "X13_Y10",
+    "X25_Y11"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "1x8192",
+   "sites": [
+    "X13_Y10",
+    "X25_Y18"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "2x4096",
+   "sites": [
+    "X13_Y10",
+    "X13_Y11"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "2x4096",
+   "sites": [
+    "X13_Y10",
+    "X13_Y18"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "2x4096",
+   "sites": [
+    "X13_Y10",
+    "X25_Y11"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "2x4096",
+   "sites": [
+    "X13_Y10",
+    "X25_Y18"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "36x256",
+   "sites": [
+    "X13_Y10",
+    "X13_Y11"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "36x256",
+   "sites": [
+    "X13_Y10",
+    "X13_Y18"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "36x256",
+   "sites": [
+    "X13_Y10",
+    "X25_Y11"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "36x256",
+   "sites": [
+    "X13_Y10",
+    "X25_Y18"
+   ],
+   "logical bits placed differently": 9216,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      35,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "4x2048",
+   "sites": [
+    "X13_Y10",
+    "X13_Y11"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "4x2048",
+   "sites": [
+    "X13_Y10",
+    "X13_Y18"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "4x2048",
+   "sites": [
+    "X13_Y10",
+    "X25_Y11"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "4x2048",
+   "sites": [
+    "X13_Y10",
+    "X25_Y18"
+   ],
+   "logical bits placed differently": 8192,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "9x512",
+   "sites": [
+    "X13_Y10",
+    "X13_Y18"
+   ],
+   "logical bits placed differently": 4608,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      17,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "layout": "9x512",
+   "sites": [
+    "X13_Y10",
+    "X25_Y18"
+   ],
+   "logical bits placed differently": 4608,
+   "first": [
+    [
+     0,
+     0
+    ],
+    [
+     [
+      0,
+      17,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      12,
+      0
+     ]
+    ]
+   ]
+  }
+ ]
+}
