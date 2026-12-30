@@ -276,6 +276,7 @@ Older code, file names and issues use some earlier terms; they are listed in the
 | **flaw** | a PIP that was in the strict table and whose feature bits were shown wrong: by a cross-check against real builds, by a missing near bit, or by a far flag that was replicated. A flag from one probe run alone is no flaw (`docs/goal_d/FLAWS.md`) | faulty code |
 | **held** | withdrawn from the strict table because a probe flagged it or a measurement disagrees; lifts on a clean probe, or for a far flag when the replication fails | held |
 | **deferred** | withdrawn for lack of evidence (the rim rule, decision A); lifts on identical-build evidence, a probe pass or a corpus sweep pass | held (rim deferral) |
+| **table tripwire** | the check after any change to the tables the certifier reads (holds, evidence, codes): rebuild the strict table, the router and chip databases, then rebuild the example designs and compare with their recorded bitstreams; a changed example must be re-verified against Quartus before the change is committed | tripwire |
 | **evidence run** | a validation run with the rim rule off (`C10LP_RIM_RULE=0`), to gather identical-build evidence for deferred PIPs; its certificates are not load certificates | (new) |
 
 ## Repository layout
