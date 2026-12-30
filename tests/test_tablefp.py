@@ -29,6 +29,34 @@ COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_po
            "position_confirmed.json"}   # #102: in the fingerprint when C10LP_GOALD=1 (only certify reads it, in goal D)
 
 
+# Settings the readers consult that need not be in the fingerprint, each with the reason
+NOT_IN_KEY = {
+    "C10LP_DEV_UNCERTIFIED": "certify stops when it is set", "C10LP_FUZZ_TARGET_EDGES": "certify stops when it is set",
+    "C10LP_OWN": "a cache file of its own", "C10LP_OWN_SOLVED": "read with C10LP_OWN only",
+    "C10LP_WALK_INCR": "how the walk is computed, not its result", "C10LP_DB_JOBS": "number of processes",
+    "C10LP_CS_LONG": "solver only", "C10LP_CS_LONG_ONLY": "solver only", "C10LP_FEWPOS": "solver only",
+    "C10LP_FUZZ": "solver only", "C10LP_FUZZ_EXTRA": "solver only", "C10LP_INDEX": "solver only",
+    "C10LP_SIBLING_WINDOW": "solver only", "C10LP_SOLVE_SOURCE": "solver only"}
+SETTING_READERS = READERS + ("lib/stwalk.py", "lib/rim.py", "mapping/classsolve.py", "mapping/muxanalyse.py")
+
+
+def settings_covered() -> bool:
+    """Every C10LP_* setting the readers consult changes tablefp.settings() when set, or is in NOT_IN_KEY (Kepler on
+    #107: a walk made with C10LP_GUARD_ALL=0 was stored under the default's key)."""
+    named = {}
+    for f in SETTING_READERS:
+        for n in re.findall(r"""environ(?:\.get\(|\[)\s*["'](C10LP_[A-Z0-9_]+)["']""", open(os.path.join(HERE, f)).read()):
+            named.setdefault(n, set()).add(f)
+    base = {"C10LP_GOALD": "1"}
+    in_key = {n for n in named if any(tablefp.settings({**base, n: v}) != tablefp.settings(base) for v in ("0", "1"))}
+    missing = sorted(set(named) - in_key - set(NOT_IN_KEY))
+    both = sorted(in_key & set(NOT_IN_KEY))
+    ok = not missing and not both and {"C10LP_GUARD_ALL", "C10LP_KEY_ROWPOOL", "C10LP_RIM_RULE"} <= in_key
+    print(f"{len(named)} settings read by them, {len(in_key)} in the fingerprint; neither there nor exempt: {missing}; "
+          f"exempt but there: {both} -> {'PASS' if ok else 'FAIL'}")
+    return ok
+
+
 def main() -> int:
     tracked = {f.split("/")[-1] for f in subprocess.run(["git", "ls-files", "out/"], cwd=HERE, capture_output=True,
                                                          text=True).stdout.split()}
@@ -42,6 +70,7 @@ def main() -> int:
     missing = sorted(n for n in named if n not in tablefp.TABLES and n not in COVERED and not n.startswith("localfb_oracle"))
     ok = not missing
     print(f"{len(named)} tracked tables named by the readers; not fingerprinted: {missing} -> {'PASS' if ok else 'FAIL'}")
+    ok = settings_covered() and ok
     return 0 if ok else 1
 
 

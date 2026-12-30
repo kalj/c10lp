@@ -68,6 +68,12 @@ def settings(env=None) -> dict:
         # #102: the rim rule off, for evidence runs only (validation designs that may use rim switches; an identical
         # one validates them); listed only when off, so the default fingerprint is unchanged
         s["C10LP_RIM_RULE"] = "0"
+    if env.get("C10LP_GUARD_ALL", "1") != "1":
+        # #72's die-wide guard off (certify._irregular: certifies more switches); listed only when off (Kepler on #107,
+        # 2026-12-30: a walk made with it off was stored under the default's key)
+        s["C10LP_GUARD_ALL"] = "0"
+    if env.get("C10LP_KEY_ROWPOOL") == "1":
+        s["C10LP_KEY_ROWPOOL"] = "1"                             # a solver setting, but the certifier uses the same key_of
     return s
 
 
@@ -93,7 +99,9 @@ CERTIFIER_ONLY = ("assoc_hold.json", "goald_exists.json", "position_confirmed.js
 # hashes only the other keys of these files and leaves the docs/goal_d/existence* files out (the certifier reads their
 # "exists" lists only): the fingerprint of everything that is NOT such a list.  The walk cache compares it to decide
 # whether a table change is a change of these lists alone.  Notes, counts and reasons in the files (keys the certifier
-# doesn't read) are in neither part.  Keep in step with flow/certify.py (tests/test_stwalk_incr.py checks the keys).
+# doesn't read) are in neither part.  That includes the reason text of a hold, which changes the wording of a
+# refusal: the walk's tiles keep only certified or not, so nobody may store refusal reasons there (Kepler, #107).
+# Keep in step with flow/certify.py (tests/test_stwalk_incr.py checks the keys).
 HOP_KEYS = {"assoc_hold.json": (("held", "_held_r3276"), ("held_class_keys",)),
             "mux_outliers.json": (("outliers",), ()),
             "position_confirmed.json": (("confirmed",), ()),
