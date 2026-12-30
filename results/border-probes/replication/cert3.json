@@ -1,0 +1,79 @@
+{
+ "_what": "The 3 certified C4 Y0 switches to the bar (#74, coordinator 30 Dec 22:3x): one batch at 6c98331, tiersample --farspan 4 --hops --pcodes --pcodes-only --far-seeded --keys 1000 --builds 32 --controls 8 --pack 3 --workers 6 --seed 806100; per switch the verdict and counts, no per-build bits.",
+ "C4_X6_Y4_N0_I23->C4_X6_Y0_N0_I46": {
+  "verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "builds": 38,
+  "honoured": 30,
+  "no path": 2,
+  "controls": 8,
+  "controls with the far side measured": 8,
+  "code": [
+   [
+    19,
+    -66
+   ],
+   [
+    22,
+    -66
+   ]
+  ]
+ },
+ "R24_X4_Y3_N0_I0->C4_X27_Y0_N0_I21": {
+  "verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "builds": 40,
+  "honoured": 19,
+  "no path": 0,
+  "controls": 7,
+  "controls with the far side measured": 7,
+  "code": [
+   [
+    1334,
+    -25
+   ],
+   [
+    1337,
+    -25
+   ]
+  ]
+ },
+ "C4_X6_Y4_N0_I23->C4_X6_Y0_N0_I46#seeded": {
+  "verdict": "code cell not set",
+  "far verdict": "far cells not with the hop (refuted)",
+  "builds": 35,
+  "honoured": 26,
+  "no path": 5,
+  "controls": 7,
+  "controls with the far side measured": 7,
+  "code": [
+   [
+    19,
+    -65
+   ],
+   [
+    22,
+    -66
+   ]
+  ]
+ },
+ "R24_X4_Y3_N0_I0->C4_X22_Y0_N0_I23": {
+  "verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "builds": 40,
+  "honoured": 22,
+  "no path": 0,
+  "controls": 6,
+  "controls with the far side measured": 6,
+  "code": [
+   [
+    901,
+    -25
+   ],
+   [
+    904,
+    -25
+   ]
+  ]
+ }
+}

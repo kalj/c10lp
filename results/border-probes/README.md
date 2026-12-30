@@ -102,3 +102,7 @@ for far flags, the flagged cells.
   - The one exception: in that build a context net drove the same local line (R4_X29_Y1_N0_I20 ->
     LOCAL_INTERCONNECT_X28_Y1_N0_I3), and the cell was set.
   - The flagged cells follow the next hop, not the C4 Y0 switch. **The C4 Y0 border predictions stand.**
+
+**The 3 certified switches at the bar** (`replication/cert3.json`, `cert3_run.sh`; one batch, `--builds 32 --controls 8`,
+seed 806100, 22:26–22:45). All 3 are confirmed: C4_X6_Y4_N0_I23->C4_X6_Y0_N0_I46 (30 honoured builds, 8 controls),
+R24_X4_Y3_N0_I0->C4_X22_Y0_N0_I23 (22, 6), R24_X4_Y3_N0_I0->C4_X27_Y0_N0_I21 (19, 7). The seeded wrong code was caught.
