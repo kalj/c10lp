@@ -1,0 +1,74 @@
+{
+ "corpus builds read": 80737,
+ "half-B builds checked": 80737,
+ "hops >= 10 half-A uses": 7244,
+ "tested (class code placed)": 7104,
+ "groups": {
+  "class code = own code": 6753,
+  "own code differs: class code": 348,
+  "no class code (two sites, neither code a subset of the other)": 140,
+  "own code empty: class code": 3
+ },
+ "sweep (all corpus uses)": {
+  "pass": 6826,
+  "flag": 266,
+  "too few": 12
+ },
+ "sweep (held-out uses only)": {
+  "pass": 6826,
+  "flag": 266,
+  "too few": 12
+ },
+ "sweep by group": {
+  "own code differs: class code": {
+   "flag": 247,
+   "too few": 2,
+   "pass": 99
+  },
+  "class code = own code": {
+   "pass": 6724,
+   "flag": 19,
+   "too few": 10
+  },
+  "no class code (two sites, neither code a subset of the other)": {},
+  "own code empty: class code": {
+   "pass": 3
+  }
+ },
+ "dual": {
+  "0": 6860,
+  "(0, 0.1%]": 93,
+  "(0.1%, 1%]": 134,
+  "(1%, 10%]": 15,
+  "no live cell": 2
+ },
+ "dual cells set in the baseline (excepted)": 4,
+ "tests with K >= 10": 7104,
+ "control A (sweep seeds, >= 3 uses)": "44/44 flagged",
+ "control B (dual seeds)": "12/12 > 1%"
+}
+Traceback (most recent call last):
+  File "/home/kalle/claude-c10lp-workdir/c4drv/c4chk.py", line 194, in <module>
+    json.dump({"summary": summary, "tests": res}, open(OUTD + "/corpus_check.json", "w"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/usr/lib/python3.13/json/encoder.py", line 433, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 440, in _iterencode
+    o = _default(o)
+  File "/usr/lib/python3.13/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable

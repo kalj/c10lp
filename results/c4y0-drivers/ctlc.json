@@ -1,0 +1,362 @@
+{
+"R4_X25_Y3_N0_I1->C4_X24_Y0_N0_I4": {
+"removed": [
+1163,
+228,
+7
+],
+"found": [
+[
+1163,
+228,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 25,
+"undriven": 300
+},
+"R4_X25_Y2_N0_I9->C4_X26_Y0_N0_I24": {
+"removed": [
+1492,
+124,
+7
+],
+"found": [
+[
+1492,
+124,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 11,
+"undriven": 300
+},
+"C4_X28_Y2_N0_I16->C4_X28_Y0_N0_I17": {
+"removed": [
+1560,
+143,
+7
+],
+"found": [
+[
+1560,
+143,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+},
+"R4_X27_Y4_N0_I23->C4_X27_Y0_N0_I16": {
+"removed": [
+1525,
+31,
+6
+],
+"found": [
+[
+1525,
+31,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 37,
+"undriven": 300
+},
+"R4_X31_Y4_N0_I24->C4_X30_Y0_N0_I22": {
+"removed": [
+1634,
+28,
+6
+],
+"found": [
+[
+1634,
+28,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 54,
+"undriven": 300
+},
+"R4_X15_Y4_N0_I18->C4_X17_Y0_N0_I1": {
+"removed": [
+929,
+53,
+6
+],
+"found": [
+[
+929,
+53,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 25,
+"undriven": 300
+},
+"R4_X7_Y4_N0_I24->C4_X6_Y0_N0_I22": {
+"removed": [
+283,
+27,
+6
+],
+"found": [
+[
+283,
+27,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 18,
+"undriven": 300
+},
+"R4_X14_Y4_N0_I24->C4_X14_Y0_N0_I22": {
+"removed": [
+822,
+28,
+6
+],
+"found": [
+[
+822,
+28,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 15,
+"undriven": 300
+},
+"R4_X16_Y3_N0_I18->C4_X15_Y0_N0_I1": {
+"removed": [
+857,
+234,
+7
+],
+"found": [
+[
+857,
+234,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+},
+"C4_X9_Y2_N0_I17->C4_X9_Y0_N0_I23": {
+"removed": [
+385,
+138,
+7
+],
+"found": [
+[
+385,
+138,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+},
+"R4_X7_Y2_N0_I3->C4_X9_Y0_N0_I11": {
+"removed": [
+386,
+152,
+7
+],
+"found": [
+[
+386,
+152,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+},
+"R4_X12_Y4_N0_I4->C4_X11_Y0_N0_I12": {
+"removed": [
+455,
+37,
+6
+],
+"found": [
+[
+455,
+37,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 18,
+"undriven": 300
+},
+"R4_X20_Y4_N0_I27->C4_X21_Y0_N0_I29": {
+"removed": [
+1057,
+7,
+6
+],
+"found": [
+[
+1057,
+7,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 11,
+"undriven": 300
+},
+"C4_X26_Y4_N0_I17->C4_X26_Y0_N0_I22": {
+"removed": [
+1492,
+28,
+6
+],
+"found": [
+[
+1492,
+28,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+},
+"R4_X25_Y2_N0_I28->C4_X24_Y0_N0_I33": {
+"removed": [
+1162,
+115,
+7
+],
+"found": [
+[
+1162,
+115,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 59,
+"undriven": 300
+},
+"C4_X1_Y4_N0_I21->C4_X1_Y0_N0_I37": {
+"removed": [
+107,
+249,
+7
+],
+"found": [
+[
+107,
+249,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+},
+"R4_X15_Y4_N0_I1->C4_X14_Y0_N0_I6": {
+"removed": [
+823,
+47,
+6
+],
+"found": [
+[
+823,
+47,
+6
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+},
+"R4_X33_Y2_N0_I33->C4_X32_Y0_N0_I33": {
+"removed": [
+1704,
+114,
+7
+],
+"found": [
+[
+1704,
+114,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 59,
+"undriven": 300
+},
+"C4_X32_Y4_N0_I21->C4_X32_Y0_N0_I39": {
+"removed": [
+1704,
+249,
+7
+],
+"found": [
+[
+1704,
+249,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+},
+"R4_X6_Y2_N0_I26->C4_X6_Y0_N0_I24": {
+"removed": [
+281,
+125,
+7
+],
+"found": [
+[
+281,
+125,
+7
+]
+],
+"caught": true,
+"other cells found": [],
+"uses": 60,
+"undriven": 300
+}
+}
