@@ -93,18 +93,33 @@ print(len(builds), "builds;", len(res), "hops measured;", nowin, "without a wind
 c = collections.Counter((min(v["uses"], 10) >= 3, len(v["cells"])) for v in res.values())
 print("(>=3 uses, code size):", sorted(c.items())[:20])
 json.dump(res, open(os.environ.get("M9KC_OUT", "out/m9kcodes.json"), "w"))
-# control (seeded wrong code, #106): for 5 real hops with >= 10 uses, a fake hop whose builds are as many builds drawn
-# (seed 106) from the builds AT THE SAME SITE that do not use the hop, measured in its window by the same rule; it must
-# come out empty.  Written next to the codes (<M9KC_OUT>_control.json), so the codes file is unchanged.
+# controls (#106, design of 30 Dec 17:15, after the coordinator's point that a same-site fake hop drawn from ANY
+# non-using builds keeps the shared mux bits of the destination when another block output drives it):
+#   A "undriven": for 5 real hops with >= 10 uses (seed 106), a fake hop of as many builds drawn from the same-site
+#     builds where the destination is UNDRIVEN; those builds are left out of its undriven set, so the test is not
+#     trivial. It must come out empty.
+#   B "other source": for the same hops, the code of a different source into the same destination with >= 3 uses at
+#     the same site (a different single source drives it there). It must differ from the real hop's code.
+# Written next to the codes (<M9KC_OUT>_control.json), so the codes file is unchanged.
 import random
-rnd = random.Random(106); ctl = {}
+rnd = random.Random(106); ctl = {}; oth = {}
+by_dst = collections.defaultdict(list)
+for x in res: by_dst[(x.split("->")[1], site_of(x))].append(x)
 for h in rnd.sample(sorted(x for x in res if res[x]["uses"] >= 10), min(5, sum(v["uses"] >= 10 for v in res.values()))):
-    v = h.split("->")[1]; w = window(v); u = set(use[h]); site = bsite[use[h][0]]
-    pool = [i for i in range(len(builds)) if bsite[i] == site and i not in u]
-    if len(pool) < 3: continue
-    idx = rnd.sample(pool, min(res[h]["uses"], len(pool)))
-    und = undriven(v, site_of(h))
+    v = h.split("->")[1]; w = window(v); site = site_of(h)
+    und_all = [i for i, (hh, dd, b) in enumerate(builds) if v not in dd and bsite[i] == site]
+    if len(und_all) < 6: continue
+    idx = rnd.sample(und_all, min(res[h]["uses"], len(und_all) // 2))
+    s_idx = set(idx)
+    und = [i for i in undriven(v, site) if i not in s_idx]
     ctl["CONTROL:" + h] = {"uses": len(idx), "cells": sorted(measure(idx, und, w))}
-ok = all(not c["cells"] for c in ctl.values())
-print("control", "PASS (all empty)" if ok else "FAIL", [len(c["cells"]) for c in ctl.values()])
-json.dump({"control": ctl, "control_pass": ok}, open(os.environ.get("M9KC_OUT", "out/m9kcodes.json").replace(".json", "") + "_control.json", "w"))
+    o = [x for x in by_dst[(v, site)] if x != h and res[x]["uses"] >= 3]
+    if o:
+        x = max(o, key=lambda k: res[k]["uses"])
+        oth["OTHER:" + h] = {"other": x, "uses": res[x]["uses"], "differs": res[x]["cells"] != res[h]["cells"]}
+okA = all(not c["cells"] for c in ctl.values()); okB = all(c["differs"] for c in oth.values())
+ok = okA and okB
+print("control A (undriven fake hop)", "PASS (all empty)" if okA else "FAIL", [len(c["cells"]) for c in ctl.values()],
+      "| control B (other source differs)", "PASS" if okB else "FAIL", f"{sum(c['differs'] for c in oth.values())}/{len(oth)}")
+json.dump({"control": ctl, "other_source": oth, "control_pass": ok},
+          open(os.environ.get("M9KC_OUT", "out/m9kcodes.json").replace(".json", "") + "_control.json", "w"))
