@@ -1,0 +1,1053 @@
+{
+ "_what": "Kepler's check of results/c4y0-li-hops (results 6c60df6), hops with >= 10 uses; reader checks/m9k106/route_codes.py (row space), table export at master 8ba76e4. #74 / #84, 30 Dec.",
+ "uncertified PIP into another destination has a cell": {
+  "C4_X1_Y0_N0_I38->LOCAL_INTERCONNECT_X1_Y1_N0_I0": {
+   "cells": [
+    [
+     99,
+     95,
+     7
+    ],
+    [
+     100,
+     94,
+     7
+    ],
+    [
+     105,
+     179,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      105,
+      179,
+      7
+     ],
+     "LE_BUFFER_X1_Y3_N0_I25->C4_X1_Y0_N0_I38"
+    ]
+   ]
+  },
+  "C4_X1_Y0_N0_I38->LOCAL_INTERCONNECT_X2_Y1_N0_I15": {
+   "cells": [
+    [
+     103,
+     96,
+     7
+    ],
+    [
+     104,
+     97,
+     7
+    ],
+    [
+     105,
+     179,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      105,
+      179,
+      7
+     ],
+     "LE_BUFFER_X1_Y3_N0_I25->C4_X1_Y0_N0_I38"
+    ]
+   ]
+  },
+  "C4_X2_Y0_N0_I3->LOCAL_INTERCONNECT_X3_Y1_N0_I23": {
+   "cells": [
+    [
+     138,
+     52,
+     7
+    ],
+    [
+     139,
+     52,
+     7
+    ],
+    [
+     140,
+     235,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      140,
+      235,
+      7
+     ],
+     "LE_BUFFER_X2_Y3_N0_I0->C4_X2_Y0_N0_I3"
+    ]
+   ]
+  },
+  "C4_X4_Y0_N0_I36->LOCAL_INTERCONNECT_X5_Y1_N0_I15": {
+   "cells": [
+    [
+     208,
+     96,
+     7
+    ],
+    [
+     209,
+     97,
+     7
+    ],
+    [
+     210,
+     179,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      210,
+      179,
+      7
+     ],
+     "LE_BUFFER_X4_Y3_N0_I25->C4_X4_Y0_N0_I36"
+    ]
+   ]
+  },
+  "C4_X6_Y0_N0_I26->LOCAL_INTERCONNECT_X7_Y1_N0_I23": {
+   "cells": [
+    [
+     278,
+     53,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      278,
+      53,
+      7
+     ],
+     "R4_X6_Y1_N0_I14->LOCAL_INTERCONNECT_X7_Y1_N0_I13"
+    ]
+   ]
+  },
+  "C4_X14_Y0_N0_I26->LOCAL_INTERCONNECT_X15_Y1_N0_I23": {
+   "cells": [
+    [
+     820,
+     53,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      820,
+      53,
+      7
+     ],
+     "R4_X14_Y1_N0_I14->LOCAL_INTERCONNECT_X15_Y1_N0_I13"
+    ]
+   ]
+  },
+  "C4_X14_Y0_N0_I35->LOCAL_INTERCONNECT_X15_Y1_N0_I27": {
+   "cells": [
+    [
+     819,
+     36,
+     7
+    ],
+    [
+     821,
+     36,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      821,
+      36,
+      7
+     ],
+     "R24_X3_Y1_N0_I0->R4_X14_Y1_N0_I5"
+    ]
+   ]
+  },
+  "C4_X19_Y0_N0_I5->LOCAL_INTERCONNECT_X19_Y1_N0_I0": {
+   "cells": [
+    [
+     983,
+     94,
+     7
+    ],
+    [
+     987,
+     228,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      987,
+      228,
+      7
+     ],
+     "LE_BUFFER_X20_Y3_N0_I3->C4_X19_Y0_N0_I5"
+    ]
+   ]
+  },
+  "C4_X20_Y0_N0_I20->LOCAL_INTERCONNECT_X20_Y1_N0_I8": {
+   "cells": [
+    [
+     1018,
+     58,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1018,
+      58,
+      7
+     ],
+     "R24_X3_Y1_N0_I0->R4_X20_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X19_Y0_N0_I22->LOCAL_INTERCONNECT_X20_Y1_N0_I32": {
+   "cells": [
+    [
+     988,
+     74,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      988,
+      74,
+      7
+     ],
+     "R24_X3_Y1_N0_I0->R4_X20_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X19_Y0_N0_I24->LOCAL_INTERCONNECT_X20_Y1_N0_I22": {
+   "cells": [
+    [
+     985,
+     57,
+     7
+    ],
+    [
+     986,
+     56,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      985,
+      57,
+      7
+     ],
+     "R24_X3_Y1_N0_I0->R4_X20_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X22_Y0_N0_I26->LOCAL_INTERCONNECT_X23_Y1_N0_I23": {
+   "cells": [
+    [
+     1090,
+     53,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1090,
+      53,
+      7
+     ],
+     "R4_X22_Y1_N0_I14->LOCAL_INTERCONNECT_X23_Y1_N0_I13"
+    ]
+   ]
+  },
+  "C4_X22_Y0_N0_I35->LOCAL_INTERCONNECT_X23_Y1_N0_I27": {
+   "cells": [
+    [
+     1089,
+     36,
+     7
+    ],
+    [
+     1091,
+     36,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1091,
+      36,
+      7
+     ],
+     "R24_X11_Y1_N0_I0->R4_X22_Y1_N0_I5"
+    ]
+   ]
+  },
+  "C4_X27_Y0_N0_I22->LOCAL_INTERCONNECT_X28_Y1_N0_I32": {
+   "cells": [
+    [
+     1526,
+     74,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1526,
+      74,
+      7
+     ],
+     "R24_X11_Y1_N0_I0->R4_X28_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X27_Y0_N0_I24->LOCAL_INTERCONNECT_X28_Y1_N0_I22": {
+   "cells": [
+    [
+     1523,
+     57,
+     7
+    ],
+    [
+     1524,
+     56,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1523,
+      57,
+      7
+     ],
+     "R24_X11_Y1_N0_I0->R4_X28_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X28_Y0_N0_I20->LOCAL_INTERCONNECT_X28_Y1_N0_I8": {
+   "cells": [
+    [
+     1556,
+     58,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1556,
+      58,
+      7
+     ],
+     "R24_X11_Y1_N0_I0->R4_X28_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X29_Y0_N0_I30->LOCAL_INTERCONNECT_X30_Y1_N0_I29": {
+   "cells": [
+    [
+     1597,
+     29,
+     7
+    ],
+    [
+     1598,
+     28,
+     7
+    ],
+    [
+     1599,
+     188,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1599,
+      188,
+      7
+     ],
+     "LE_BUFFER_X30_Y3_N0_I22->C4_X29_Y0_N0_I30"
+    ]
+   ]
+  },
+  "C4_X30_Y0_N0_I35->LOCAL_INTERCONNECT_X31_Y1_N0_I27": {
+   "cells": [
+    [
+     1631,
+     36,
+     7
+    ],
+    [
+     1633,
+     36,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1633,
+      36,
+      7
+     ],
+     "R24_X19_Y1_N0_I0->R4_X30_Y1_N0_I5"
+    ]
+   ]
+  },
+  "C4_X30_Y0_N0_I26->LOCAL_INTERCONNECT_X31_Y1_N0_I23": {
+   "cells": [
+    [
+     1632,
+     53,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1632,
+      53,
+      7
+     ],
+     "R4_X30_Y1_N0_I14->LOCAL_INTERCONNECT_X31_Y1_N0_I13"
+    ]
+   ]
+  },
+  "C4_X35_Y0_N0_I22->LOCAL_INTERCONNECT_X36_Y1_N0_I32": {
+   "cells": [
+    [
+     1800,
+     74,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1800,
+      74,
+      7
+     ],
+     "R24_X19_Y1_N0_I0->R4_X36_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X35_Y0_N0_I24->LOCAL_INTERCONNECT_X36_Y1_N0_I22": {
+   "cells": [
+    [
+     1797,
+     57,
+     7
+    ],
+    [
+     1798,
+     56,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1797,
+      57,
+      7
+     ],
+     "R24_X19_Y1_N0_I0->R4_X36_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X36_Y0_N0_I20->LOCAL_INTERCONNECT_X36_Y1_N0_I8": {
+   "cells": [
+    [
+     1830,
+     58,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1830,
+      58,
+      7
+     ],
+     "R24_X19_Y1_N0_I0->R4_X36_Y1_N0_I23"
+    ]
+   ]
+  },
+  "C4_X38_Y0_N0_I26->LOCAL_INTERCONNECT_X39_Y1_N0_I23": {
+   "cells": [
+    [
+     1902,
+     53,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1902,
+      53,
+      7
+     ],
+     "R4_X38_Y1_N0_I14->LOCAL_INTERCONNECT_X39_Y1_N0_I13"
+    ]
+   ]
+  },
+  "C4_X38_Y0_N0_I35->LOCAL_INTERCONNECT_X39_Y1_N0_I27": {
+   "cells": [
+    [
+     1901,
+     36,
+     7
+    ],
+    [
+     1903,
+     36,
+     7
+    ]
+   ],
+   "foreign": [
+    [
+     [
+      1903,
+      36,
+      7
+     ],
+     "R24_X27_Y1_N0_I0->R4_X38_Y1_N0_I5"
+    ]
+   ]
+  }
+ },
+ "another C4 Y0 -> local line hop into a different line has a cell": {
+  "C4_X1_Y0_N0_I38->LOCAL_INTERCONNECT_X1_Y1_N0_I0": {
+   "cells": [
+    [
+     99,
+     95,
+     7
+    ],
+    [
+     100,
+     94,
+     7
+    ],
+    [
+     105,
+     179,
+     7
+    ]
+   ],
+   "also in": [
+    [
+     [
+      105,
+      179,
+      7
+     ],
+     [
+      "LOCAL_INTERCONNECT_X2_Y1_N0_I15"
+     ]
+    ]
+   ]
+  },
+  "C4_X1_Y0_N0_I38->LOCAL_INTERCONNECT_X2_Y1_N0_I15": {
+   "cells": [
+    [
+     103,
+     96,
+     7
+    ],
+    [
+     104,
+     97,
+     7
+    ],
+    [
+     105,
+     179,
+     7
+    ]
+   ],
+   "also in": [
+    [
+     [
+      105,
+      179,
+      7
+     ],
+     [
+      "LOCAL_INTERCONNECT_X1_Y1_N0_I0"
+     ]
+    ]
+   ]
+  },
+  "C4_X2_Y0_N0_I6->LOCAL_INTERCONNECT_X3_Y1_N0_I30": {
+   "cells": [
+    [
+     141,
+     90,
+     7
+    ]
+   ],
+   "also in": [
+    [
+     [
+      141,
+      90,
+      7
+     ],
+     [
+      "LOCAL_INTERCONNECT_X3_Y1_N0_I17"
+     ]
+    ]
+   ]
+  },
+  "C4_X2_Y0_N0_I32->LOCAL_INTERCONNECT_X3_Y1_N0_I30": {
+   "cells": [
+    [
+     140,
+     90,
+     7
+    ],
+    [
+     141,
+     90,
+     7
+    ]
+   ],
+   "also in": [
+    [
+     [
+      141,
+      90,
+      7
+     ],
+     [
+      "LOCAL_INTERCONNECT_X3_Y1_N0_I17"
+     ]
+    ]
+   ]
+  },
+  "C4_X11_Y0_N0_I46->LOCAL_INTERCONNECT_X12_Y1_N0_I34": {
+   "cells": [
+    [
+     455,
+     59,
+     7
+    ],
+    [
+     456,
+     58,
+     7
+    ]
+   ],
+   "also in": [
+    [
+     [
+      455,
+      59,
+      7
+     ],
+     [
+      "LOCAL_INTERCONNECT_X12_Y1_N0_I6"
+     ]
+    ]
+   ]
+  },
+  "C4_X11_Y0_N0_I32->LOCAL_INTERCONNECT_X12_Y1_N0_I25": {
+   "cells": [
+    [
+     452,
+     44,
+     7
+    ],
+    [
+     454,
+     44,
+     7
+    ]
+   ],
+   "also in": [
+    [
+     [
+      452,
+      44,
+      7
+     ],
+     [
+      "LOCAL_INTERCONNECT_X12_Y1_N0_I10"
+     ]
+    ]
+   ]
+  },
+  "C4_X11_Y0_N0_I21->LOCAL_INTERCONNECT_X12_Y1_N0_I34": {
+   "cells": [
+    [
+     455,
+     59,
+     7
+    ],
+    [
+     456,
+     59,
+     7
+    ]
+   ],
+   "also in": [
+    [
+     [
+      455,
+      59,
+      7
+     ],
+     [
+      "LOCAL_INTERCONNECT_X12_Y1_N0_I6"
+     ]
+    ]
+   ]
+  }
+ },
+ "deviates from its class (source I, destination I, dx, destination x mod 8) by shape": {
+  "C4_X1_Y0_N0_I38->LOCAL_INTERCONNECT_X1_Y1_N0_I0": {
+   "cells": [
+    [
+     99,
+     95,
+     7
+    ],
+    [
+     100,
+     94,
+     7
+    ],
+    [
+     105,
+     179,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "class sites": 4
+  },
+  "C4_X1_Y0_N0_I38->LOCAL_INTERCONNECT_X2_Y1_N0_I15": {
+   "cells": [
+    [
+     103,
+     96,
+     7
+    ],
+    [
+     104,
+     97,
+     7
+    ],
+    [
+     105,
+     179,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "class sites": 3
+  },
+  "C4_X1_Y0_N0_I39->LOCAL_INTERCONNECT_X2_Y1_N0_I15": {
+   "cells": [
+    [
+     102,
+     97,
+     7
+    ],
+    [
+     105,
+     109,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ]
+   ],
+   "class sites": 3
+  },
+  "C4_X1_Y0_N0_I3->LOCAL_INTERCONNECT_X2_Y1_N0_I29": {
+   "cells": [
+    [
+     102,
+     28,
+     7
+    ],
+    [
+     105,
+     165,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ]
+   ],
+   "class sites": 3
+  },
+  "C4_X2_Y0_N0_I36->LOCAL_INTERCONNECT_X2_Y1_N0_I0": {
+   "cells": [
+    [
+     120,
+     110,
+     7
+    ],
+    [
+     129,
+     111,
+     7
+    ],
+    [
+     135,
+     95,
+     7
+    ],
+    [
+     140,
+     109,
+     7
+    ],
+    [
+     142,
+     108,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ]
+   ],
+   "class sites": 3
+  },
+  "C4_X3_Y0_N0_I18->LOCAL_INTERCONNECT_X3_Y1_N0_I11": {
+   "cells": [
+    [
+     170,
+     47,
+     7
+    ],
+    [
+     175,
+     143,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ]
+   ],
+   "class sites": 5
+  },
+  "C4_X26_Y0_N0_I3->LOCAL_INTERCONNECT_X27_Y1_N0_I23": {
+   "cells": [
+    [
+     1488,
+     52,
+     7
+    ],
+    [
+     1489,
+     52,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     183
+    ]
+   ],
+   "class sites": 2
+  },
+  "C4_X3_Y0_N0_I38->LOCAL_INTERCONNECT_X3_Y1_N0_I0": {
+   "cells": [
+    [
+     171,
+     95,
+     7
+    ],
+    [
+     177,
+     108,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ]
+   ],
+   "class sites": 5
+  },
+  "C4_X4_Y0_N0_I36->LOCAL_INTERCONNECT_X5_Y1_N0_I15": {
+   "cells": [
+    [
+     208,
+     96,
+     7
+    ],
+    [
+     209,
+     97,
+     7
+    ],
+    [
+     210,
+     179,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "class sites": 4
+  },
+  "C4_X29_Y0_N0_I30->LOCAL_INTERCONNECT_X30_Y1_N0_I29": {
+   "cells": [
+    [
+     1597,
+     29,
+     7
+    ],
+    [
+     1598,
+     28,
+     7
+    ],
+    [
+     1599,
+     188,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "class sites": 4
+  },
+  "C4_X38_Y0_N0_I0->LOCAL_INTERCONNECT_X38_Y1_N0_I14": {
+   "cells": [
+    [
+     1900,
+     30,
+     7
+    ],
+    [
+     1904,
+     165,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ]
+   ],
+   "class sites": 5
+  },
+  "C4_X19_Y0_N0_I5->LOCAL_INTERCONNECT_X19_Y1_N0_I0": {
+   "cells": [
+    [
+     983,
+     94,
+     7
+    ],
+    [
+     987,
+     228,
+     7
+    ]
+   ],
+   "class shape (frame, row)": [
+    [
+     0,
+     0
+    ]
+   ],
+   "class sites": 4
+  }
+ }
+}
