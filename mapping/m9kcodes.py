@@ -23,7 +23,7 @@ def window(v):
             win[v] = (min(fs) - 2, max(fs) + 2, {c[1] for c in cells} | {c[1] + d for c in cells for d in (-2, -1, 1, 2)})
     return win[v]
 base = open("out/lo_quartus_0000.rbf", "rb").read()
-builds = []
+builds = []; bsite = []
 for f in sorted(g for D in DS for g in glob.glob(D + "/*.route.json")):
     d = json.load(open(f)); _, l, s, r = d["design"].split(":")[:4]
     if "build" in d:
@@ -42,6 +42,7 @@ for f in sorted(g for D in DS for g in glob.glob(D + "/*.route.json")):
         ns = [n[0] for n in p]
         for a, b in zip(ns, ns[1:]): hops.add(f"{a}->{b}"); dsts.add(b)
     builds.append((hops, dsts, open(rb, "rb").read()))
+    bsite.append(s)
 def cellset(rbf, w):
     f0, f1, bytes_ = w; out = set()
     for f in range(f0, f1 + 1):
@@ -68,3 +69,20 @@ print(len(builds), "builds;", len(res), "hops measured;", nowin, "without a wind
 c = collections.Counter((min(v["uses"], 10) >= 3, len(v["cells"])) for v in res.values())
 print("(>=3 uses, code size):", sorted(c.items())[:20])
 json.dump(res, open(os.environ.get("M9KC_OUT", "out/m9kcodes.json"), "w"))
+# control (seeded wrong code, #106): for 5 real hops with >= 10 uses, a fake hop whose builds are as many builds drawn
+# (seed 106) from the builds AT THE SAME SITE that do not use the hop, measured in its window by the same rule; it must
+# come out empty.  Written next to the codes (<M9KC_OUT>_control.json), so the codes file is unchanged.
+import random
+rnd = random.Random(106); ctl = {}
+for h in rnd.sample(sorted(x for x in res if res[x]["uses"] >= 10), min(5, sum(v["uses"] >= 10 for v in res.values()))):
+    v = h.split("->")[1]; w = window(v); u = set(use[h]); site = bsite[use[h][0]]
+    pool = [i for i in range(len(builds)) if bsite[i] == site and i not in u]
+    if len(pool) < 3: continue
+    idx = rnd.sample(pool, min(res[h]["uses"], len(pool)))
+    inter = set.intersection(*(cellset(builds[i][2], w) for i in idx))
+    und = [cellset(b, w) for (hh, dd, b) in builds if v not in dd][:300]
+    if und: inter -= set().union(*und)
+    ctl["CONTROL:" + h] = {"uses": len(idx), "cells": sorted(inter)}
+ok = all(not c["cells"] for c in ctl.values())
+print("control", "PASS (all empty)" if ok else "FAIL", [len(c["cells"]) for c in ctl.values()])
+json.dump({"control": ctl, "control_pass": ok}, open(os.environ.get("M9KC_OUT", "out/m9kcodes.json").replace(".json", "") + "_control.json", "w"))
