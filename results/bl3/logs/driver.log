@@ -1,0 +1,6 @@
+2026-12-30 08:03:55 waiting for bl2
+2026-12-30 08:04:19 stopped by the worker before start: FUZZ_ROUTED loads the full index non-lazily (> 32 GB ulimit); asked the coordinator
+2026-12-30 08:39:21 start rcffuzz: 300 builds, --nets 60 --workers 14 --seed 193000, targets 3054
+2026-12-30 08:46:41 rcffuzz MemAvailable min 41 GB
+2026-12-30 08:46:41 rcffuzz rc=0 after 7 min:   {'builds': 300, 'nets': 6591, 'honoured': 6520}; 300 route records
+2026-12-30 08:46:41 existence rc=0: {'builds with messages': 300, 'honoured probes': 6520, 'rerouted': 71, 'targets': 3054, 'targets never forced or seen': 3021} | hops seen existing 33, refused 0, conflicting 0 -> out/existence.json 

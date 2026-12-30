@@ -1,0 +1,5 @@
+bl3 (BACKLOG item 4) at 6195d92 in c10lp-bl2: rcffuzz 300 builds (--nets 60, seed 193000, ALLSLOTS ROUTED) on unresolved_targets3.json
+rcffuzz rc=0:   {'builds': 300, 'nets': 6591, 'honoured': 6520}
+existence rc=0:
+{'builds with messages': 300, 'honoured probes': 6520, 'rerouted': 71, 'targets': 3054, 'targets never forced or seen': 3021} | hops seen existing 33, refused 0, conflicting 0 -> out/existence.json
+Item 3 (owntie) skipped: input classsolve_accepted_sib.json (c10lp-r3-226) no longer exists.
