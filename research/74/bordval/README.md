@@ -40,6 +40,11 @@ largest k/K per switch.
 - **The sweep is the stronger check here:**
   - The his-home seeds are all non-zero in the dual, but 89 of them sit at ≤ 0.1%, the dual's floor at the edges.
   - The sweep flags all 300 of them.
+- **The pass is not independent of how the group was chosen.** The screen that picked the group (judgefast: every
+  predicted bit set in every use, k = 0) tests nearly the same thing as the sweep and the dual. So the group was bound to
+  pass both, and its 0 flags add little on their own. What this run adds is the controls: they show the gates catch wrong
+  border predictions (572 of 572 real seeds). Evidence independent of the corpus would be identical designs that use
+  these switches, or probes at their positions.
 - **What a pass doesn't show:** whether the code is complete (a bit it lacks). This is the same limit as the release
   sweep.
 - The 4 certified border switches with a prediction all agree with it (`../borders`).
