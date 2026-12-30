@@ -21,7 +21,9 @@ DST = os.path.join(HERE, "docs", "goal_d", "existence_validation.json.gz")
 
 
 def records() -> list[str]:
-    out = subprocess.run(["git", "ls-files", "out/strictval*.json"], cwd=HERE, capture_output=True, text=True).stdout
+    # (records over ~40 MB are committed gzipped, out/strictval*.json.gz: GitHub's 100 MB limit, r3-303 at 97 MB)
+    out = subprocess.run(["git", "ls-files", "out/strictval*.json", "out/strictval*.json.gz"], cwd=HERE,
+                         capture_output=True, text=True).stdout
     return [os.path.join(HERE, p) for p in out.split() if p]
 
 
@@ -37,7 +39,7 @@ def collect() -> tuple[set, int, int]:
     files = records()
     for f in files:
         try:
-            d = json.load(open(f))
+            d = json.load(gzip.open(f, "rt") if f.endswith(".gz") else open(f))
         except (OSError, ValueError):
             sk["records not readable"] += 1
             continue
