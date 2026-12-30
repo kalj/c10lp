@@ -264,6 +264,70 @@ class Strict:
             Strict._VALIDATED = set(json.load(gzip.open(p)).get("exists", [])) if os.path.exists(p) else set()
         return Strict._VALIDATED
 
+    _ASSOC = None
+
+    @staticmethod
+    def assoc_held_set() -> set:
+        """The exact hops held (out/assoc_hold.json "held"), goal D only, loaded once per setting.  A static method
+        since #107 step 2: the walk cache (lib/stwalk.py) diffs this set between two table states."""
+        import json
+        env_ = (os.environ.get("C10LP_GOALD"), os.environ.get("C10LP_RIM_RULE"))
+        if Strict._ASSOC is not None and Strict._ASSOC[0] == env_:
+            return Strict._ASSOC[1]
+        if env_[0] != "1":
+            Strict._ASSOC = (env_, set())
+            return Strict._ASSOC[1]
+        p = os.path.join(HERE, "out", "assoc_hold.json")
+        if not os.path.exists(p):
+            raise SystemExit("out/assoc_hold.json is missing: strict certification refuses to run without it")
+        d = json.load(open(p)) or {}
+        held = set(d.get("held", {}))
+        # #102: a hold made only for lack of evidence (the rim deferral, decision A) lifts once the switch is
+        # validated (used in a design bit-identical to Quartus: the evidence it waited for); holds from a probe's
+        # verdict stay
+        # (Karl, 2026-12-29 evening, #74 / #77: a corpus sweep pass counts as that evidence too, and the single-probe-
+        # pass re-hold of 5300c2f is such a hold)
+        why0_ = d.get("_held_r3276", {})
+        val_ = Strict.validated() | Strict.corpus_swept()
+        held -= {h for h, w in why0_.items() if h in val_ and isinstance(w, str)
+                 and (w.startswith("#102 rim deferral") or "decision A (Karl 2026-12-29)" in w
+                      or "released 28 Dec on ONE probe pass" in w)}
+        if env_[1] == "0":
+            # evidence runs (#102): the holds made for lack of evidence (the rim deferral, decision A) lift with the
+            # rule; holds from a probe's verdict stay (their reason names the probe)
+            held -= {h for h, w in why0_.items() if isinstance(w, str)
+                     and (w.startswith("#102 rim deferral") or "decision A (Karl 2026-12-29)" in w)}
+        Strict._ASSOC = (env_, held)
+        return held
+
+    _MUX = None
+
+    @staticmethod
+    def mux_out_set() -> set:
+        """#60 static rule: codes with a cell outside their mux block (out/mux_outliers.json), goal D only."""
+        import json
+        if os.environ.get("C10LP_GOALD") != "1":
+            return set()
+        if Strict._MUX is None:
+            p = os.path.join(HERE, "out", "mux_outliers.json")
+            if not os.path.exists(p):
+                raise SystemExit("out/mux_outliers.json is missing: strict certification refuses to run without it")
+            Strict._MUX = set((json.load(open(p)) or {}).get("outliers", {}))
+        return Strict._MUX
+
+    @staticmethod
+    def hop_sets() -> dict | None:
+        """#107 step 2: every membership list status() consults BY THE EXACT HOP it is asked about (f"{u}->{v}" in the
+        set, and nothing else of the list), by name.  A change in these lists alone can change the status of the listed
+        hops only, so the walk cache re-walks only the LABs that asked about a changed hop.  Whatever else the
+        certifier reads (class keys, the existence gate by key, codes) is in tablefp.fingerprint(hops=False), and a
+        change there rebuilds everything.  Keep in step with tablefp.HOP_KEYS when a list is added.  Goal D only."""
+        if os.environ.get("C10LP_GOALD") != "1":
+            return None
+        return {"assoc_held": Strict.assoc_held_set(), "mux_out": Strict.mux_out_set(), "observed": Strict.observed(),
+                "validated": Strict.validated(), "exact": Strict.exact_exists(),
+                "position_confirmed": Strict.position_confirmed(), "corpus_swept": Strict.corpus_swept()}
+
     def _irregular(self, status: str, u: str, v: str) -> str:
         """#72 (Karl, 2026-12-20: P1): goal C's rule tier and the class-measurement tier carry codes measured elsewhere; at
         the hole's surroundings (X1-X10 Y13-Y21) and the bottom row they certified 73 switches Quartus refuses.  Goal D
@@ -345,32 +409,15 @@ class Strict:
         # measured directly
         # goal D only (Karl, 2026-12-16: goal C is done and stays as released; a confirmed finding that touches it gets
         # its own issue)
-        self.assoc_held = set((load("assoc_hold.json") or {}).get("held", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
+        self.assoc_held = set(Strict.assoc_held_set())   # a copy (one definition, shared with the walk cache's diff: #107)
         self.assoc_reason = (load("assoc_hold.json") or {}).get("held", {}) if os.environ.get("C10LP_GOALD") == "1" else {}
-        if os.environ.get("C10LP_GOALD") == "1":
-            # #102: a hold made only for lack of evidence (the rim deferral, decision A) lifts once the switch is
-            # validated (used in a design bit-identical to Quartus: the evidence it waited for); holds from a probe's
-            # verdict stay
-            # (Karl, 2026-12-29 evening, #74 / #77: a corpus sweep pass counts as that evidence too, and the single-probe-
-            # pass re-hold of 5300c2f is such a hold)
-            why0_ = (load("assoc_hold.json") or {}).get("_held_r3276", {})
-            val_ = Strict.validated() | Strict.corpus_swept()
-            self.assoc_held -= {h for h, w in why0_.items() if h in val_ and isinstance(w, str)
-                                and (w.startswith("#102 rim deferral") or "decision A (Karl 2026-12-29)" in w
-                                     or "released 28 Dec on ONE probe pass" in w)}
-        if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_RIM_RULE") == "0":
-            # evidence runs (#102): the holds made for lack of evidence (the rim deferral, decision A) lift with the
-            # rule; holds from a probe's verdict stay (their reason names the probe)
-            why_ = (load("assoc_hold.json") or {}).get("_held_r3276", {})
-            self.assoc_held -= {h for h, w in why_.items() if isinstance(w, str)
-                                and (w.startswith("#102 rim deferral") or "decision A (Karl 2026-12-29)" in w)}
         # and whole class keys (a class measured at some rows and applied at others lacked a cell 278 rows away:
         # rd99532, 2026-12-16)
         self.class_held = set((load("assoc_hold.json") or {}).get("held_class_keys", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
         self._held_check = os.environ.get("C10LP_GOALD") == "1"   # checked once the goal-C tables are loaded (#66)
         # #60 static rule (Karl, 2026-12-17): codes with a cell > 3 rows outside their target mux's block (the shape of
         # all three real far-cell failures), from mapping/muxcheck.py; goal D only
-        self.mux_out = set((load("mux_outliers.json") or {}).get("outliers", {})) if os.environ.get("C10LP_GOALD") == "1" else set()
+        self.mux_out = set(Strict.mux_out_set())
         # class codes held out of strict use (out/measured_class_hold.json: e.g. a measurement that disagrees with
         # the switch model, until checked directly)
         for k in load("measured_class_hold.json"):

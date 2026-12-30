@@ -57,7 +57,7 @@ def main() -> int:
     XY = re.compile(r"_X(\d+)_Y(\d+)")
     zero_own = {(f, i + lutpos.PLANE_START[p_]) for f, i, p_ in json.load(open(os.path.join(OUT, "zero_own_bits.json")))}
     hold = set(json.load(open(os.path.join(OUT, "measured_class_hold.json"))))
-    dirs = [os.path.join(OUT, "fuzz_corpus"), os.environ.get("C10LP_CORPUS", os.path.expanduser("~/.cache/c10lp-corpus"))]
+    dirs = [os.path.join(OUT, "fuzz_corpus"), __import__("corpusdir").get()]
     _rc = {}
 
     def route(b):

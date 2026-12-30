@@ -46,7 +46,7 @@ def main() -> int:
         return bx, by
 
     rb = json.load(gzip.open(os.path.join(HERE, "docs", "goal_d", "residue_builds_r1.json.gz")))
-    dirs = [os.path.expanduser("~/.cache/c10lp-corpus"), os.path.join(OUT, "fuzz_corpus")]
+    dirs = [__import__("corpusdir").default(), os.path.join(OUT, "fuzz_corpus")]
     lcache = {}
     per = collections.defaultdict(list)                  # switch -> [far-end residue set per build]
     for name, cells in rb.items():

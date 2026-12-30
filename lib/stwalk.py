@@ -9,6 +9,14 @@ table fingerprint (lib/tablefp.py, with C10LP_STRICT set to the variant) and a h
 flow/, mapping/ and nextpnr/, so a changed table, setting or line of code starts it afresh.  Positions not yet in the
 file are computed (in a process pool for many) and added.
 
+Incremental strict walk (#107 step 2, goal D): the strict file also holds, per LAB, the hops the walk asked the
+certifier about ("q": 64-bit hashes), the fingerprint of everything but the exact-hop membership lists ("rest":
+tablefp.fingerprint(hops=False) + the code hash), and beside it (<file>.sets) the lists themselves
+(certify.Strict.hop_sets()) as they were.  When the key differs but "rest" is the same, only those lists changed: the
+hops that entered or left a list are the only ones whose status can differ, so the LABs that asked about one of them
+are walked again and the rest are kept.  Any other change (a code, a class key, a line of Python) walks everything.
+C10LP_WALK_INCR=0 turns it off (the full walk; the table tripwire uses it once a day as the cross-check).
+
   stwalk.fill(positions, strict, jobs) -> {(x, y): pips}     the walk for these positions
   stwalk.tile(x, y, strict)            -> pips               one position (computed and cached if missing)
 """
@@ -27,6 +35,9 @@ for _d in ("lib", "flow", "mapping", "nextpnr"):
         sys.path.append(os.path.join(HERE, _d))
 
 _mem: dict = {}            # variant -> (key, tiles), this process
+_q: dict = {}              # strict variants: variant -> {(x, y): sorted uint64 array of the hops asked about}
+_restv: dict = {}          # strict variants: variant -> _rest() as it was when this process loaded the cache
+last_incremental = None    # (hops changed, LABs dropped, LABs kept) of this process's last incremental load
 _W = None                  # per worker process: (model, dw, neighbour pairs, Strict or None)
 
 
@@ -55,6 +66,60 @@ def _key(strict: bool) -> str:
     return f"{tablefp.fingerprint(env, certifier=strict)}:{_code_hash()}"
 
 
+def _rest() -> str:
+    """Everything the strict walk depends on except the exact-hop membership lists."""
+    import tablefp
+    return f"{tablefp.fingerprint(dict(os.environ, C10LP_STRICT='1'), hops=False)}:{_code_hash()}"
+
+
+def _hh(hop: str) -> int:
+    return int.from_bytes(hashlib.blake2b(hop.encode(), digest_size=8).digest(), "little")
+
+
+class _Asked:
+    """A certify.Strict that notes every hop tile_pips asks about (tile_pips uses status() only)."""
+
+    def __init__(self, st):
+        self.st, self.q = st, set()
+
+    def status(self, u, v, *a, **k):
+        self.q.add(_hh(f"{u}->{v}"))
+        return self.st.status(u, v, *a, **k)
+
+
+def _hop_sets():
+    import certify
+    return certify.Strict.hop_sets()
+
+
+def _incremental(d: dict, p: str, key: str):
+    """The tiles (and their asked-about hops) of an older strict file that the change of tables cannot have touched,
+    or None when everything must be walked: see the module text."""
+    global last_incremental
+    import numpy as np
+    if os.environ.get("C10LP_WALK_INCR", "1") == "0" or "q" not in d or d.get("rest") != _rest():
+        return None
+    cur = _hop_sets()
+    try:
+        old = pickle.load(open(p + ".sets", "rb"))
+    except Exception:                                    # noqa: BLE001  (no snapshot, or a torn one: walk everything)
+        return None
+    if cur is None or old.get("key") != d.get("key") or set(old["sets"]) != set(cur):
+        return None
+    changed = set()
+    for n in cur:
+        changed |= old["sets"][n] ^ cur[n]
+    ch = np.array(sorted(_hh(h) for h in changed), dtype=np.uint64)
+    tiles, q = {}, {}
+    for xy, t in d["tiles"].items():
+        if xy in d["q"] and not np.isin(d["q"][xy], ch, assume_unique=True).any():
+            tiles[xy], q[xy] = t, d["q"][xy]
+    last_incremental = (len(changed), len(d["tiles"]) - len(tiles), len(tiles))
+    print(f"stwalk: only membership lists changed ({len(changed)} hops): {len(d['tiles']) - len(tiles)} of "
+          f"{len(d['tiles'])} LABs to walk again", file=sys.stderr, flush=True)
+    return tiles, q
+
+
 def _path(strict: bool) -> str:
     return os.path.join(OUT, f"walk_{_variant(strict)}.pkl")
 
@@ -69,17 +134,49 @@ def _load(strict: bool) -> dict:
                 d = pickle.load(open(p, "rb"))
                 if d.get("key") == key:
                     tiles = d["tiles"]
+                    if strict:
+                        _q[v] = {xy: a for xy, a in d.get("q", {}).items() if xy in tiles}
+                elif strict:
+                    inc = _incremental(d, p, key)
+                    if inc:
+                        tiles, _q[v] = inc
             except Exception:                            # noqa: BLE001  (a torn or old file: start afresh)
                 tiles = {}
+        if strict:
+            # taken now, with the key: a file edited while the walk runs must not be recorded as what it was built from
+            _restv[v] = _rest()
+            _q.setdefault(v, {})
+            _q[v] = {xy: a for xy, a in _q[v].items() if xy in tiles}
         _mem[v] = (key, tiles)
     return _mem[v][1]
 
 
 def _save(strict: bool) -> None:
-    key, tiles = _mem[_variant(strict)]
+    v = _variant(strict)
+    key, tiles = _mem[v]
     p = _path(strict)
     tmp = f"{p}.{os.getpid()}.tmp"
-    pickle.dump({"key": key, "tiles": tiles}, open(tmp, "wb"))
+    d = {"key": key, "tiles": tiles}
+    if strict:
+        sets = _hop_sets()
+        if sets is not None and _key(True) != key:
+            # the tables or the code changed while this process walked: its result is still saved under the key it
+            # started from (as before #107), but without what an incremental walk would build on
+            print("stwalk: tables or code changed during the walk: saved without the incremental record",
+                  file=sys.stderr, flush=True)
+            sets = None
+        if sets is not None:
+            # the lists first, under the key they belong to: a walk file whose .sets carries another key is never
+            # used incrementally (a crash between the two writes costs a full walk, nothing else)
+            try:
+                have = pickle.load(open(p + ".sets", "rb")).get("key") == key
+            except Exception:                            # noqa: BLE001
+                have = False
+            if not have:
+                pickle.dump({"key": key, "sets": sets}, open(tmp + "s", "wb"), protocol=pickle.HIGHEST_PROTOCOL)
+                os.replace(tmp + "s", p + ".sets")
+            d.update(q={xy: a for xy, a in _q.get(v, {}).items() if xy in tiles}, rest=_restv[v])
+    pickle.dump(d, open(tmp, "wb"))
     os.replace(tmp, p)                                   # atomic: a parallel reader sees the old or the new file
 
 
@@ -96,8 +193,12 @@ def _compute(xy, strict: bool):
             import certify
             st = certify.Strict(m)
         _W = (m, json.load(open(os.path.join(OUT, "limux_dw.json"))), router.seen_neighbour_pairs(), st)
-    r = A.tile_pips(*_W[:3], *xy, st=_W[3])
+    asked = _Asked(_W[3]) if strict else None
+    r = A.tile_pips(*_W[:3], *xy, st=asked)
     _W[0].clear_cache()                                  # review P2: per tile (the model caches every miss)
+    if strict:
+        import numpy as np
+        return xy, r, np.array(sorted(asked.q), dtype=np.uint64)
     return xy, r
 
 
@@ -121,8 +222,10 @@ def fill(positions, strict: bool, jobs: int = 6) -> dict:
                 got = pool.map(fn, miss, chunksize=4)
         else:
             got = [fn(xy) for xy in miss]
-        for xy, r in got:
+        for xy, r, *a in got:
             tiles[xy] = r
+            if strict:
+                _q[_variant(True)][xy] = a[0]
         _save(strict)
         _dirty.discard(strict)
     return {tuple(p): tiles[tuple(p)] for p in positions}
@@ -143,6 +246,9 @@ def tile(x: int, y: int, strict: bool = False):
         if not _dirty:
             import atexit
             atexit.register(_save_dirty)
-        tiles[(x, y)] = _compute((x, y), strict)[1]
+        got = _compute((x, y), strict)
+        tiles[(x, y)] = got[1]
+        if strict:
+            _q[_variant(True)][(x, y)] = got[2]
         _dirty.add(strict)
     return tiles[(x, y)]

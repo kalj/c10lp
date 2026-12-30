@@ -88,9 +88,29 @@ CERTIFIER_ONLY = ("assoc_hold.json", "goald_exists.json", "position_confirmed.js
                   "exists_hops.json.gz", "mux_outliers.json", "superseded_goald.json")
 
 
-def fingerprint(env=None, certifier: bool = True) -> str:
+# #107 step 2: the membership lists the certifier consults by the exact hop only (certify.Strict.hop_sets()), as
+# file -> (the keys holding those lists, the other keys the certifier reads from the file).  fingerprint(hops=False)
+# hashes only the other keys of these files and leaves the docs/goal_d/existence* files out (the certifier reads their
+# "exists" lists only): the fingerprint of everything that is NOT such a list.  The walk cache compares it to decide
+# whether a table change is a change of these lists alone.  Notes, counts and reasons in the files (keys the certifier
+# doesn't read) are in neither part.  Keep in step with flow/certify.py (tests/test_stwalk_incr.py checks the keys).
+HOP_KEYS = {"assoc_hold.json": (("held", "_held_r3276"), ("held_class_keys",)),
+            "mux_outliers.json": (("outliers",), ()),
+            "position_confirmed.json": (("confirmed",), ()),
+            "corpus_swept.json": (("swept",), ()),
+            "exists_hops.json.gz": (("routed", "honoured"), ())}
+
+
+def _other_keys(path: str, keys) -> bytes:
+    import gzip
+    d = json.load(gzip.open(path, "rt") if path.endswith(".gz") else open(path))
+    return json.dumps({k: d.get(k) for k in keys}, sort_keys=True).encode()
+
+
+def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
     """certifier=False (#107): leave out what only the certifier reads (CERTIFIER_ONLY, the docs/goal_d evidence,
-    flow/certify.py, lib/rim.py), for caches of results that don't consult it (the 'all' walk)."""
+    flow/certify.py, lib/rim.py), for caches of results that don't consult it (the 'all' walk).
+    hops=False (#107 step 2): leave out the exact-hop membership lists (HOP_KEYS above)."""
     h = hashlib.sha256()
     names = list(TABLES) + sorted(os.path.basename(f) for f in glob.glob(os.path.join(OUT, "localfb_oracle*.json")))
     if goald(env):
@@ -120,6 +140,9 @@ def fingerprint(env=None, certifier: bool = True) -> str:
                          f"C10LP_ALLOW_MISSING_TABLES=1 to fingerprint without them)")
     for f in names:
         p = os.path.join(OUT, f)
+        if not hops and f in HOP_KEYS and os.path.exists(p):
+            h.update(f.encode() + _other_keys(p, HOP_KEYS[f][1]))
+            continue
         h.update(f.encode() + (open(p, "rb").read() if os.path.exists(p) else b"-"))
     # the code that turns the tables into the strict table (benny, r3-296: the same tables and settings gave a
     # 488,935 and a 578,629 database at two commits, since certify.py decides what the holds and the rim rule refuse)
@@ -128,7 +151,7 @@ def fingerprint(env=None, certifier: bool = True) -> str:
             h.update(f.encode() + open(os.path.join(HERE, f), "rb").read())
         # the committed evidence the certifier reads (Strict.validated / observed, and through them the exact-hop gate):
         # without it a change of evidence alone left the fingerprint, and so the walk cache, unchanged (30 Dec, #107)
-        for f in sorted(glob.glob(os.path.join(HERE, "docs", "goal_d", "existence*.json*"))):
+        for f in sorted(glob.glob(os.path.join(HERE, "docs", "goal_d", "existence*.json*")) if hops else ()):
             h.update(os.path.relpath(f, HERE).encode() + open(f, "rb").read())
     r = subprocess.run(["git", "ls-files", "--", "data/*.json"], cwd=HERE, capture_output=True, text=True)
     for f in sorted(r.stdout.split()):

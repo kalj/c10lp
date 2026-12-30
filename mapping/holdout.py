@@ -75,7 +75,7 @@ def main() -> int:
     import json as _j
     import re as _re
     _XY = _re.compile(r"_X(\d+)_Y(\d+)_")
-    dirs = [os.path.join(OUT, "fuzz_corpus"), os.environ.get("C10LP_CORPUS", os.path.expanduser("~/.cache/c10lp-corpus"))]
+    dirs = [os.path.join(OUT, "fuzz_corpus"), __import__("corpusdir").get()]
 
     def long_near(name, v):
         """An R24 or C16 hop into a located node within one LAB of v (their codes aren't solved: a cell they own can't be
