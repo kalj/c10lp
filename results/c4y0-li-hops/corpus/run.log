@@ -1,0 +1,44 @@
+{
+ "corpus builds read": 161911,
+ "probe builds (measurement)": 38881,
+ "hops >= 10 probe uses": 2497,
+ "tested (class code placed)": 2497,
+ "groups": {
+  "own code empty: class code": 3,
+  "class code = own code": 2482,
+  "own code differs: class code": 12
+ },
+ "sweep (all corpus uses)": {
+  "pass": 2480,
+  "too few": 15,
+  "flag": 2
+ },
+ "sweep (held-out uses only)": {
+  "pass": 2480,
+  "too few": 15,
+  "flag": 2
+ },
+ "sweep by group": {
+  "class code = own code": {
+   "pass": 2467,
+   "too few": 14,
+   "flag": 1
+  },
+  "own code differs: class code": {
+   "pass": 10,
+   "flag": 1,
+   "too few": 1
+  },
+  "own code empty: class code": {
+   "pass": 3
+  }
+ },
+ "dual": {
+  "0": 2495,
+  "(0, 0.1%]": 2
+ },
+ "dual cells set in the baseline (excepted)": 0,
+ "tests with K >= 10": 2497,
+ "control A (sweep seeds, >= 3 uses)": "40/40 flagged",
+ "control B (dual seeds)": "12/12 > 1%"
+}

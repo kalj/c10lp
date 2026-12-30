@@ -1,4 +1,4 @@
-# m9k-contrast (#106): oversized input codes. Step 1, offline (benny, 2026-12-30 23:20–23:35)
+# m9k-contrast (#106): oversized input codes. Step 1, offline (benny, 2026-12-30 ~23:00–23:12)
 
 The 17,248 measurement builds only (`index.pkl`, as `../input_diag/`). The m9k-holdout builds are not used, so they stay
 held out for the input side. Script `contrast1.py`; output `step1.json.gz`.

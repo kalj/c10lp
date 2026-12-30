@@ -107,7 +107,7 @@ for far flags, the flagged cells.
 seed 806100, 22:26–22:45). All 3 are confirmed: C4_X6_Y4_N0_I23->C4_X6_Y0_N0_I46 (30 honoured builds, 8 controls),
 R24_X4_Y3_N0_I0->C4_X22_Y0_N0_I23 (22, 6), R24_X4_Y3_N0_I0->C4_X27_Y0_N0_I21 (19, 7). The seeded wrong code was caught.
 
-## The 185 far-flag candidates at the bar not covered by the next-hop test (benny, 30 Dec 23:40)
+## The 185 far-flag candidates at the bar not covered by the next-hop test (benny, 30 Dec ~22:55)
 
 Kepler's amendment on #74: a replicated far flag is a flaw candidate until shown to stay with the switch under a different
 next hop. `replication/farcand/` checks the 185 at-bar far flags not in the next-hop test, **in existing builds only**

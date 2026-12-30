@@ -55,3 +55,36 @@ the 40 switches. For C4_X40_Y0_N0_I25->LOCAL_INTERCONNECT_X40_Y1_N0_I2 the flagg
 The 12 non-equal sites at mod 8 are mostly at the edges: X1–X5 (8), X19, X27, X30, X38.
 
 Local only: the builds and the per-build bits stay on benny. These files hold codes, counts and node names.
+
+## Sweep + dual on the main corpus (entry candidate; #84, benny 30 Dec 23:05–23:20; no table touched)
+
+`corpus/corpus_check.py` runs over the 161,911 corpus builds (c10lp/out/fuzz_corpus) for the 2,497 hops with ≥ 10 uses.
+Each hop gets its **class code**: the majority code of its (source I, destination I, dx, destination column mod 8),
+placed at the hop's column.
+- 2,482 hops: the class code is the hop's own code.
+- 12: own code differs from the class code.
+- 3: own code empty.
+
+**Held out: all of it.** None of the 38,881 probe builds the codes were measured from is in the corpus (by build name),
+so the held-out sweep equals the full one.
+
+| | pass | flag | too few (< 3 uses) |
+|---|---|---|---|
+| sweep (every code cell set in every use) | **2,480** | 2 | 15 |
+
+| dual: max k/K over builds where the destination is undriven | 0 | (0, 0.1%] | > 0.1% |
+|---|---|---|---|
+| hops (all with K ≥ 10; no code cell set in the baseline) | 2,495 | 2 | **0** |
+
+- **The 2 flags are one class**, I3 → I23, dx 1, column mod 8 = 3: C4_X2_Y0_N0_I3->LOCAL_INTERCONNECT_X3_Y1_N0_I23 and
+  C4_X26_Y0_N0_I3->LOCAL_INTERCONNECT_X27_Y1_N0_I23.
+  - The class code has 3 cells: (x, 52, 7), (x+1, 52, 7), (x+2, 235, 7). The 3-cell code is set in full in 0 of 11 corpus
+    uses (X3) and 10 of 50 (X27).
+  - The third cell is the extra one: X27's own measured code is the 2 cells (1488, 52, 7), (1489, 52, 7).
+  - These 2 dual results above 0 are the same two hops, on the third cell (k = 110 and 115 of ~160k).
+  - So this class's majority code carries an extra cell; it is one of the 6 codes with 3+ cells.
+- **Too few: 15 hops**, mostly at the edges (X2, X3, X5, X6, X8, X9, X17, X20, X27, X37, X40); the corpus rarely routes them.
+- **Controls:** (a) 40/40 seeded sweep codes (one cell moved one frame) flagged; (b) 12/12 seeded dual codes (one cell moved
+  onto a non-baseline cell set in ≥ 50% of a 2,000-build sample) above 1%.
+  - First run (`first_run.log`): 38/40 and 0/0. Two moves landed on another cell of the same code, and the
+    always-set cell search was too narrow. Both fixed; the real-hop results are identical in the two runs.
