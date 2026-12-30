@@ -1,0 +1,146 @@
+== 2-cell codes: composition (kind, class counts) -> hops
+   1177 ('R4->LOCAL_INTERCONNECT', (('mixed', 1), ('source', 1)))
+   810 ('R4->LOCAL_INTERCONNECT', (('mixed', 2),))
+   462 ('C4->LOCAL_INTERCONNECT', (('mixed', 1), ('source', 1)))
+   408 ('C4->LOCAL_INTERCONNECT', (('mixed', 2),))
+   264 ('R4->LOCAL_INTERCONNECT', (('source', 2),))
+   88 ('C4->LOCAL_INTERCONNECT', (('source', 2),))
+   84 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('shared', 1), ('source', 1)))
+   55 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('source', 2),))
+   42 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 1), ('source', 1)))
+   36 ('R4->LOCAL_INTERCONNECT', (('shared', 1), ('source', 1)))
+   34 ('R4->LOCAL_INTERCONNECT', (('no other source', 2),))
+   28 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 1), ('shared', 1)))
+   22 ('C4->LOCAL_INTERCONNECT', (('shared', 1), ('source', 1)))
+   19 ('C4->LOCAL_INTERCONNECT', (('no other source', 2),))
+== 3+-cell codes: composition (kind, class counts) -> hops
+   65 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 1), ('shared', 1), ('source', 1)))
+   39 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 1), ('source', 2)))
+   36 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('shared', 1), ('source', 2)))
+   35 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('source', 3),))
+   25 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 2), ('shared', 1)))
+   23 ('R4->LOCAL_INTERCONNECT', (('mixed', 2), ('source', 1)))
+   23 ('R4->LOCAL_INTERCONNECT', (('mixed', 1), ('source', 2)))
+   19 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 2), ('source', 2)))
+   19 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 1), ('source', 3)))
+   15 ('R4->LOCAL_INTERCONNECT', (('no other source', 3),))
+   13 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 1), ('shared', 1), ('source', 2)))
+   12 ('C4->LOCAL_INTERCONNECT', (('no other source', 3),))
+   12 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 2), ('source', 1)))
+   11 ('R4->LOCAL_INTERCONNECT', (('source', 3),))
+== 1-cell codes: composition (kind, class counts) -> hops
+   742 ('R4->LOCAL_INTERCONNECT', (('mixed', 1),))
+   732 ('R4->LOCAL_INTERCONNECT', (('source', 1),))
+   349 ('C4->LOCAL_INTERCONNECT', (('mixed', 1),))
+   233 ('C4->LOCAL_INTERCONNECT', (('source', 1),))
+   46 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('source', 1),))
+   27 ('R4->LOCAL_INTERCONNECT', (('no other source', 1),))
+   12 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('mixed', 1),))
+   6 ('C4->LOCAL_INTERCONNECT', (('no other source', 1),))
+   4 ('C4->LOCAL_INTERCONNECT', (('shared', 1),))
+   3 ('R4->LOCAL_INTERCONNECT', (('shared', 1),))
+== 3+ codes, cells by class / next-hop / location
+   480 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'source', 'LAB column')
+   314 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'mixed', 'block column')
+   235 ('R4->LOCAL_INTERCONNECT', 'source', 'LAB column')
+   191 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'source', 'block column')
+   179 ('R4->LOCAL_INTERCONNECT', 'mixed', 'LAB column')
+   163 ('R4->LOCAL_INTERCONNECT', 'source', 'block column')
+   114 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'mixed', 'LAB column')
+   104 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'shared, next undetermined', 'block column')
+   101 ('R4->LOCAL_INTERCONNECT', 'mixed', 'block column')
+   91 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'shared, next undetermined', 'LAB column')
+   82 ('C4->LOCAL_INTERCONNECT', 'source', 'LAB column')
+   43 ('C4->LOCAL_INTERCONNECT', 'no other source', 'LAB column')
+   41 ('C4->LOCAL_INTERCONNECT', 'mixed', 'LAB column')
+   34 ('R4->LOCAL_INTERCONNECT', 'no other source', 'LAB column')
+   21 ('R4->LOCAL_INTERCONNECT', 'shared, next undetermined', 'block column')
+   19 ('C4->LOCAL_INTERCONNECT', 'source', 'block column')
+   18 ('R4->LOCAL_INTERCONNECT', 'shared, next undetermined', 'LAB column')
+   15 ('R4->LOCAL_INTERCONNECT', 'no other source', 'block column')
+   10 ('C4->LOCAL_INTERCONNECT', 'shared, next undetermined', 'block column')
+   10 ('C4->LOCAL_INTERCONNECT', 'shared, next undetermined', 'LAB column')
+   9 ('C4->LOCAL_INTERCONNECT', 'no other source', 'block column')
+   7 ('C4->LOCAL_INTERCONNECT', 'mixed', 'block column')
+   1 ('R4->LOCAL_INTERCONNECT', 'shared, not next-hop dependent', 'LAB column')
+== 2-cell codes, cells by class / location
+   2095 ('R4->LOCAL_INTERCONNECT', 'mixed', 'block column')
+   1209 ('R4->LOCAL_INTERCONNECT', 'source', 'block column')
+   1090 ('C4->LOCAL_INTERCONNECT', 'mixed', 'block column')
+   703 ('R4->LOCAL_INTERCONNECT', 'mixed', 'LAB column')
+   532 ('R4->LOCAL_INTERCONNECT', 'source', 'LAB column')
+   453 ('C4->LOCAL_INTERCONNECT', 'source', 'block column')
+   207 ('C4->LOCAL_INTERCONNECT', 'source', 'LAB column')
+   189 ('C4->LOCAL_INTERCONNECT', 'mixed', 'LAB column')
+   142 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'source', 'LAB column')
+   94 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'source', 'block column')
+   69 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'mixed', 'block column')
+   64 ('R4->LOCAL_INTERCONNECT', 'no other source', 'LAB column')
+   56 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'shared', 'block column')
+   56 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'shared', 'LAB column')
+   36 ('C4->LOCAL_INTERCONNECT', 'no other source', 'LAB column')
+   32 ('R4->LOCAL_INTERCONNECT', 'shared', 'LAB column')
+== 2-cell: composition
+   2303 ('R4->LOCAL_INTERCONNECT', (('own', 2),))
+   983 ('C4->LOCAL_INTERCONNECT', (('own', 2),))
+   112 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('own', 2),))
+   112 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('layout/port', 1), ('own', 1)))
+   18 ('R4->LOCAL_INTERCONNECT', (('layout/port', 1), ('own', 1)))
+   17 ('C4->LOCAL_INTERCONNECT', (('layout/port', 1), ('own', 1)))
+   2 ('R4->LOCAL_INTERCONNECT', (('own', 1), ('prev', 1)))
+   1 ('C4->LOCAL_INTERCONNECT', (('own', 1), ('prev', 1)))
+   1 ('C4->LOCAL_INTERCONNECT', (('layout/port', 2),))
+   1 ('R4->LOCAL_INTERCONNECT', (('layout/port', 2),))
+   2-cell: cells left as 'own' (4 = 4+): [(('C4->LOCAL_INTERCONNECT', 0), 1), (('C4->LOCAL_INTERCONNECT', 1), 18), (('C4->LOCAL_INTERCONNECT', 2), 983), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 1), 112), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 2), 112), (('R4->LOCAL_INTERCONNECT', 0), 1), (('R4->LOCAL_INTERCONNECT', 1), 20), (('R4->LOCAL_INTERCONNECT', 2), 2303)]
+    [(('C4->LOCAL_INTERCONNECT', 'prev measurable'), 220), (('C4->LOCAL_INTERCONNECT', 'prev not measurable'), 782), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'prev measurable'), 107), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'prev not measurable'), 117), (('R4->LOCAL_INTERCONNECT', 'prev measurable'), 1635), (('R4->LOCAL_INTERCONNECT', 'prev not measurable'), 689)]
+== 3+: composition
+   126 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('layout/port', 1), ('own', 2)))
+   96 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('own', 3),))
+   83 ('R4->LOCAL_INTERCONNECT', (('own', 3),))
+   57 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('own', 4),))
+   40 ('C4->LOCAL_INTERCONNECT', (('own', 3),))
+   26 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('layout/port', 1), ('own', 3)))
+   26 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('own', 5),))
+   22 ('R4->LOCAL_INTERCONNECT', (('own', 4),))
+   18 ('R4->LOCAL_INTERCONNECT', (('own', 5),))
+   12 ('C4->LOCAL_INTERCONNECT', (('own', 4),))
+   12 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('layout/port', 2), ('own', 2)))
+   10 ('R4->LOCAL_INTERCONNECT', (('own', 6),))
+   3+: cells left as 'own' (4 = 4+): [(('C4->LOCAL_INTERCONNECT', 1), 2), (('C4->LOCAL_INTERCONNECT', 2), 4), (('C4->LOCAL_INTERCONNECT', 3), 41), (('C4->LOCAL_INTERCONNECT', 4), 15), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 1), 7), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 2), 138), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 3), 122), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 4), 98), (('R4->LOCAL_INTERCONNECT', 1), 9), (('R4->LOCAL_INTERCONNECT', 2), 7), (('R4->LOCAL_INTERCONNECT', 3), 83), (('R4->LOCAL_INTERCONNECT', 4), 68)]
+    [(('C4->LOCAL_INTERCONNECT', 'prev measurable'), 2), (('C4->LOCAL_INTERCONNECT', 'prev not measurable'), 60), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'prev measurable'), 162), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'prev not measurable'), 203), (('R4->LOCAL_INTERCONNECT', 'prev measurable'), 143), (('R4->LOCAL_INTERCONNECT', 'prev not measurable'), 24)]
+== 1-cell: composition
+   1500 ('R4->LOCAL_INTERCONNECT', (('own', 1),))
+   590 ('C4->LOCAL_INTERCONNECT', (('own', 1),))
+   58 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', (('own', 1),))
+   4 ('R4->LOCAL_INTERCONNECT', (('layout/port', 1),))
+   2 ('C4->LOCAL_INTERCONNECT', (('layout/port', 1),))
+   1-cell: cells left as 'own' (4 = 4+): [(('C4->LOCAL_INTERCONNECT', 0), 2), (('C4->LOCAL_INTERCONNECT', 1), 590), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 1), 58), (('R4->LOCAL_INTERCONNECT', 0), 4), (('R4->LOCAL_INTERCONNECT', 1), 1500)]
+    [(('C4->LOCAL_INTERCONNECT', 'prev measurable'), 112), (('C4->LOCAL_INTERCONNECT', 'prev not measurable'), 480), (('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'prev not measurable'), 58), (('R4->LOCAL_INTERCONNECT', 'prev measurable'), 1101), (('R4->LOCAL_INTERCONNECT', 'prev not measurable'), 403)]
+3+ codes: residual size after layout/port and companion cells (4 = 4+):
+   ('C4->LOCAL_INTERCONNECT', 1) 3
+   ('C4->LOCAL_INTERCONNECT', 2) 10
+   ('C4->LOCAL_INTERCONNECT', 3) 38
+   ('C4->LOCAL_INTERCONNECT', 4) 11
+   ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 1) 7
+   ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 2) 138
+   ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 3) 122
+   ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 4) 98
+   ('R4->LOCAL_INTERCONNECT', 1) 15
+   ('R4->LOCAL_INTERCONNECT', 2) 22
+   ('R4->LOCAL_INTERCONNECT', 3) 77
+   ('R4->LOCAL_INTERCONNECT', 4) 53
+companion kinds explaining a cell (code kind, companion kind):
+   101 ('R4->LOCAL_INTERCONNECT', 'LE_BUFFER->R4')
+   31 ('R4->LOCAL_INTERCONNECT', 'LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT')
+   22 ('C4->LOCAL_INTERCONNECT', 'LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT')
+   8 ('R4->LOCAL_INTERCONNECT', 'R4->R4')
+   7 ('R4->LOCAL_INTERCONNECT', 'R4->LOCAL_INTERCONNECT')
+   2 ('C4->LOCAL_INTERCONNECT', 'LE_BUFFER->R4')
+   1 ('R4->LOCAL_INTERCONNECT', 'LE_BUFFER->LOCAL_INTERCONNECT')
+3+ codes with no companion hop at all: 168 of 594
+1 ('C4->LOCAL_INTERCONNECT', 'code outside the window (H5)', 'one source at the site')
+67 ('C4->LOCAL_INTERCONNECT', 'code outside the window (H5)', 'other sources exist')
+19 ('LOCAL_INTERCONNECT->M4K_LEFT_CONTROL_INPUT', 'code outside the window (H5)', 'other sources exist')
+1 ('R4->LOCAL_INTERCONNECT', 'code outside the window (H5)', 'one source at the site')
+129 ('R4->LOCAL_INTERCONNECT', 'code outside the window (H5)', 'other sources exist')
+every-use cells: 2656 undriven-rate buckets: Counter({'<50%': 888, '>=95%': 655, '<95%': 523, '0': 460, '<5%': 130})
