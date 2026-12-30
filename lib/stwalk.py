@@ -49,7 +49,8 @@ def _variant(strict: bool) -> str:
 def _key(strict: bool) -> str:
     import tablefp
     env = dict(os.environ, C10LP_STRICT="1" if strict else "0")
-    return f"{tablefp.fingerprint(env)}:{_code_hash()}"
+    # the 'all' walk doesn't consult the certifier (tile_pips with st=None), so holds and evidence don't key it (#107)
+    return f"{tablefp.fingerprint(env, certifier=strict)}:{_code_hash()}"
 
 
 def _path(strict: bool) -> str:

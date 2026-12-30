@@ -81,7 +81,16 @@ def goald(env=None) -> bool:
     return settings(env)["C10LP_GOALD"] == "1"
 
 
-def fingerprint(env=None) -> str:
+# Files only the certifier reads (flow/certify.py): no input of the switch model or of the walk without a certifier
+# (stwalk 'all' variant). Checked 30 Dec (#107): none of them is opened by lib/switchmodel.py, lib/router.py or
+# nextpnr/c10lp_arch_gen.py.
+CERTIFIER_ONLY = ("assoc_hold.json", "goald_exists.json", "position_confirmed.json", "corpus_swept.json",
+                  "exists_hops.json.gz", "mux_outliers.json", "superseded_goald.json")
+
+
+def fingerprint(env=None, certifier: bool = True) -> str:
+    """certifier=False (#107): leave out what only the certifier reads (CERTIFIER_ONLY, the docs/goal_d evidence,
+    flow/certify.py, lib/rim.py), for caches of results that don't consult it (the 'all' walk)."""
     h = hashlib.sha256()
     names = list(TABLES) + sorted(os.path.basename(f) for f in glob.glob(os.path.join(OUT, "localfb_oracle*.json")))
     if goald(env):
@@ -101,6 +110,8 @@ def fingerprint(env=None) -> str:
         names.append("hopsolve.json")
     if settings(env).get("C10LP_CARRY") != "0":
         names.append("carry_links.json")                         # F1 (#98): the carry links' evidence list
+    if not certifier:
+        names = [f for f in names if f not in CERTIFIER_ONLY]
     missing = [f for f in names if not os.path.exists(os.path.join(OUT, f))]
     if missing and os.environ.get("C10LP_ALLOW_MISSING_TABLES") != "1":
         # Kepler on #95 (2026-12-28): benny lacked three tables and the fingerprint hashed them as '-', silently, so a
@@ -112,7 +123,7 @@ def fingerprint(env=None) -> str:
         h.update(f.encode() + (open(p, "rb").read() if os.path.exists(p) else b"-"))
     # the code that turns the tables into the strict table (benny, r3-296: the same tables and settings gave a
     # 488,935 and a 578,629 database at two commits, since certify.py decides what the holds and the rim rule refuse)
-    if goald(env):
+    if goald(env) and certifier:
         for f in ("flow/certify.py", "lib/rim.py"):
             h.update(f.encode() + open(os.path.join(HERE, f), "rb").read())
         # the committed evidence the certifier reads (Strict.validated / observed, and through them the exact-hop gate):
