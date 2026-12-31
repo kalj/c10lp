@@ -1,0 +1,5 @@
+round 0: routed with seed 1
+settings: {"C10LP_ENTRY74": "1", "C10LP_GOALD": "1", "C10LP_M9K_GENERAL": "1", "C10LP_PREFER": "/home/kalle/claude-c10lp-workdir/ev2-run/prefer1.json", "C10LP_REGIONS": "33,17,40,20", "C10LP_ROM_SKIP": "0", "C10LP_STRICT": "1", "C10LP_STRICTPLACE": "1", "NPNR_PAR": "2"}
+STRICT: certified by construction
+decode: 553 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 363, 'routing': 893, 'other': 19, 'cleared (explained)': 63}
+decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)

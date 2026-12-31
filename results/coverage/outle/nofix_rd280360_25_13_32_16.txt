@@ -1,0 +1,3 @@
+placer seed 1: box (25, 13, 32, 16) outside the connectivity table's box [4, 8, 9, 14]
+nextpnr-himbaechel: /home/kalle/claude-c10lp-workdir/nextpnr-f1/common/kernel/deterministic_rng.h:57: int nextpnr_himbaechel::DeterministicRNG::rng(int): Assertion `n > 0' failed.
+FAILED: nextpnr place / route, assemble

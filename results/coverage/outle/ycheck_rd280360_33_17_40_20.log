@@ -1,0 +1,4 @@
+fit rc 0; RCF errors 0 []; branches honoured 186 / 186
+core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)
+periphery bytes differing: 0
+whole file: identical to Quartus's except the RCF-mode bit and the checksums it changes
