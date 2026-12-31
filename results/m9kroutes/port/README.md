@@ -133,3 +133,12 @@ Per measurement build: uncoded hops at the block (output hops and hops into the 
   - (-13,-29) is **clear in 25,872/25,872 used blocks and set at 1,422,960/1,422,960 unused site-builds**.
   - No other cell in frames -16..-12 behaves so.
   - (-14,-34), (-13,-34) and (-13,-30) are set everywhere.
+
+## Step 5 with output entry v4 (`port5d.py`, `step5d.json`)
+
+Same rules as step 5c, outputs from `../out_entry/entry_candidates_v4.json.gz`.
+
+**48 of 56 sites are ready for both 9x512 and 9x1024** (19 before the contrast). Missing:
+- X13_Y1 q7; X13_Y9 q3.
+- X25_Y4 q7; X25_Y8 q7.
+- X25_Y12 q6 q8; X25_Y16 q6 q7 q8; X25_Y20 q6 q8; X25_Y28 q8.

@@ -1,0 +1,1075 @@
+{
+ "_what": "m9kport step 5, third version (31 Dec, Tycho item 3): site readiness for 9x512 and 9x1024 with \"in\" codes only.\naddress port k: a line l whose physical-port code (bank, rows, l) is \"in\" in portpool.json AND a hop wire -> LI_<site>_Il\n  with verdict \"in\" in the input entry v3 (in_entry_v3.json.gz);\nclock: the reader's clock source (m9k-read, per build: BUF / I0 / I1).  BUF counts as ready (no routed switch into the\n  block); listed too: whether an \"in\" route LI -> control input exists (with an \"in\" hop into that LI);\noutput q_a[k]: its buffer (step4b) has an \"in\" hop in the output entry v4 (out_entry_v4.json.gz) whose target is a LAB local line, or an\n  R4/C4 wire with a certified onward switch (table 20dfaa0) into some wire;\nbest sites: ready for both layouts, then the most alternatives on the scarcest item;\ngap: per missing item, the thin hops (input entry or output entry) that would supply it with 10 + 10 uses, the uses\n  missing per side; greedy: which thin hops make the most site-layouts ready, and the builds that takes (per site, the\n  largest number of uses missing over the hops it needs, as all of a site's hops can be forced into one design).\n  port5c.py OUT.json",
+ "summary": {
+  "9x1024: missing": 8,
+  "9x1024: ready": 48,
+  "9x512: missing": 8,
+  "9x512: ready": 48,
+  "missing items by kind": {
+   "q": 24
+  },
+  "site-layouts fixable by thin hops": "0 of 16",
+  "builds to fix them (sum over site-layouts of max uses missing; one forced design per build)": 0
+ },
+ "sites": {
+  "X13_Y1": {
+   "9x512": {
+    "missing": [
+     "q7"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [
+     "q7"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y2": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y3": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y4": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     64
+    ]
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     64
+    ]
+   }
+  },
+  "X13_Y5": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y6": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y7": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y8": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y9": {
+   "9x512": {
+    "missing": [
+     "q3"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [
+     "q3"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y10": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y11": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y12": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y13": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y14": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y15": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y16": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y17": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y18": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y19": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     48
+    ]
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     48
+    ]
+   }
+  },
+  "X13_Y20": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y21": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     61
+    ]
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     61
+    ]
+   }
+  },
+  "X13_Y22": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y23": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y24": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y25": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y26": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y27": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X13_Y28": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y1": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y2": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y3": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y4": {
+   "9x512": {
+    "missing": [
+     "q7"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [
+     "q7"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y5": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y6": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y7": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y8": {
+   "9x512": {
+    "missing": [
+     "q7"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [
+     "q7"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y9": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y10": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     55,
+     57
+    ]
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     55,
+     57
+    ]
+   }
+  },
+  "X25_Y11": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y12": {
+   "9x512": {
+    "missing": [
+     "q6",
+     "q8"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [
+     "q6",
+     "q8"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y13": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y14": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y15": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y16": {
+   "9x512": {
+    "missing": [
+     "q6",
+     "q7",
+     "q8"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [
+     "q6",
+     "q7",
+     "q8"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y17": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y18": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     55
+    ]
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     55
+    ]
+   }
+  },
+  "X25_Y19": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y20": {
+   "9x512": {
+    "missing": [
+     "q6",
+     "q8"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [
+     "q6",
+     "q8"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y21": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y22": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     55
+    ]
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": [
+     55
+    ]
+   }
+  },
+  "X25_Y23": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y24": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y25": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y26": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y27": {
+   "9x512": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  },
+  "X25_Y28": {
+   "9x512": {
+    "missing": [
+     "q8"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   },
+   "9x1024": {
+    "missing": [
+     "q8"
+    ],
+    "clock": [
+     "BUF"
+    ],
+    "LI -> control input routes with in codes (lines)": []
+   }
+  }
+ },
+ "best sites": [
+  {
+   "site": "X13_Y2",
+   "fewest alternatives on any item": 1
+  },
+  {
+   "site": "X13_Y3",
+   "fewest alternatives on any item": 1
+  },
+  {
+   "site": "X13_Y4",
+   "fewest alternatives on any item": 1
+  }
+ ],
+ "gap": {
+  "X13_Y1 9x512": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X13_Y1 9x1024": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X13_Y9 9x512": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X13_Y9 9x1024": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y4 9x512": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y4 9x1024": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y8 9x512": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y8 9x1024": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y12 9x512": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y12 9x1024": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y16 9x512": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y16 9x1024": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y20 9x512": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y20 9x1024": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y28 9x512": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  },
+  "X25_Y28 9x1024": {
+   "fixable by thin hops": false,
+   "per item (cheapest)": [],
+   "uses missing (max over items)": null
+  }
+ },
+ "thin hops by site-layouts they fix": []
+}

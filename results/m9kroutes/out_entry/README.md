@@ -125,3 +125,46 @@ Changes from the second entry:
 **q8 over R4_X22_I18 (plan, not run):**
 - The survivor [-27,-2] is the code of I4->R4_X21_I17, which is routed in all 142 uses.
 - Plan: forced 9x512 builds at the 7 sites with q8 over R4_X22_I18 and q4 elsewhere, 10 measurement + 10 holdout per site (140) + 14 controls = 154 builds.
+
+## Output contrast and fourth entry (`contrast/`, `entry_candidates_v4.json.gz`; Tycho 31 Dec)
+
+**Builds** (`contrast/outc.py`). Per missing output (step 5c: 37 sites, 9x512 / 9x1024), the 2 best candidate hops from its buffer: 90 hops. Forced fits (`rcfforce` via `m9kc-run/pilot.py run`) on measurement bases with the hop routed:
+- **P:** every companion (other outputs of the block routed in ≥ 90% of the hop's uses, else ≥ 50%) moved to another target; the hop stays.
+- **Qu:** the hop moved, the new route avoiding its destination.
+- **Qo:** the hop moved to a random other target.
+
+Bases alternate between a measure side and a test side (separate builds).
+
+**Pilot** (3 sites, 522 builds): 522/522 honoured. **Full run:** 7,048 builds in 30 min, **7,048/7,048 honoured**; no bitstreams kept in git.
+
+**Verdicts** (`contrast/outca.py` counts, `contrast/outcv.py` verdicts). Per cell and side:
+
+| Verdict | Meaning |
+|---|---|
+| companion | clear in some build with the hop |
+| follows the destination | set with the hop AND in every ≥ 3 builds with the destination driven by another source, ≥ 2 distinct sources on that side |
+| code cell | always with the hop, 0 in ≥ 3 builds with the destination undriven |
+| shared? | always with the hop, but also set with the destination undriven |
+| undecided | too few builds |
+
+- Both sides must agree.
+- Hop verdicts:
+  - "two-cell code": every candidate is a companion or follows the destination, and both code cells are set in every build with the hop.
+  - "third cell": a candidate is a code cell.
+- Control: the hops' own code cells: 62 code cell, 114 undecided, 4 disagree, **0 companion / follows the destination**.
+
+**Cells (candidates):** 341 companion, 291 follows the destination, 32 code cell, 482 shared?, 128 disagree, 29 undecided.
+
+**Hops (90):**
+
+| Verdict | Total | By destination |
+|---|---|---|
+| two-cell code | **50** | LI 44, C4 4, R4 2 |
+| third cell | 20 | all R4 |
+| shared cell (not separated) | 8 | |
+| undecided | 12 | |
+
+**Fourth entry:** v3, plus the two-cell hops with ≥ 10 contrast builds with the hop on each side that meet the first entry's conditions (holdout sweep, dual 0, no untested claim, equal codes).
+- **42 admitted → 1,655 "in"**.
+- Not admitted: 8 with < 10 contrast builds on a side.
+- Field "contrast (31 Dec)" on every tested hop; "admitted by" on the admitted ones.
