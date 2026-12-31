@@ -161,6 +161,19 @@ def main() -> int:
             os.remove(placed)
         rcp = run(base + ["--seed", str(seeds), "--no-route", "--write", placed], log + ".place", env)
         if rcp != 0 or not os.path.exists(placed):
+            # #115: the diagnosis run (the last seed) may not legalise a placement that other seeds found (tight
+            # pin-fed LAB sets, as above): a placement failure of this round, widened the same way; the round limit
+            # stays the stop (b3 / b6 / b10 of the UART benchmark ended here)
+            mp = re.search(r"Unable to find legal placement for cell '([^']+)'", open(log + ".place").read())
+            own = mp and (mp.group(1)[2:] if mp.group(1).startswith("r_") else mp.group(1))
+            if own and own in regions and not widened.get(own):
+                x0, y0, x1, y1 = map(int, region.split(","))
+                add = [[x, y] for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
+                regions[own] = regions[own] + [l for l in add if l not in regions[own] and len(l) == 2]
+                widened[own] = True
+                print(f"round {rnd}: net {net} fails; the place-only run can't place {own}: its LAB set widened to the "
+                      f"region {region}", flush=True)
+                continue
             print(f"round {rnd}: the place-only run failed (exit {rcp}):\n{open(log + '.place').read()[-400:]}")
             return 1
         mod = next(iter(json.load(open(placed))["modules"].values()))
