@@ -1,0 +1,7 @@
+147 LEs (101 registered) -> out/npnr_ref40b_comb.json
+round 0: net n81 fails, no pin-fed end to narrow: next region 5,6,7,7
+round 1: no route and no net named (congestion): next region 3,4,9,9
+round 2: net n81 fails, no pin-fed end to narrow: next region 2,3,10,10
+round 3: net n81 fails and no pin-fed end has another LAB to go to ({'le70': 'X4Y4/LE15_LUT', 'le22': 'X5Y4/LE2_LUT'})
+FAILED: nextpnr place / route, assemble
+wall 23.71 s, max RSS 207708 KB

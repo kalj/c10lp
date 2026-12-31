@@ -1,0 +1,392 @@
+{
+ "cp20_comb": {
+  "LEs": 75,
+  "registered": 51,
+  "routed in round": 0,
+  "how": "routed with seed 4",
+  "rounds run": 1,
+  "certified": true,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": true,
+  "decompile": "EQUIVALENT (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)",
+  "source check": "SOURCE EQUIVALENT to the synthesized netlist (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)",
+  "unroutable arcs (router1, all seeds and rounds)": 0,
+  "of them from LE13 / LE15": 0,
+  "unroutable arcs by source LE": {},
+  "nextpnr runs": {
+   "router1: gave up at the arc cap (congestion)": 3,
+   "router1: ok": 1
+  },
+  "wall s": 49.28
+ },
+ "cp20_reg": {
+  "LEs": 75,
+  "registered": 71,
+  "routed in round": 0,
+  "how": "routed with seed 3",
+  "rounds run": 1,
+  "certified": true,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": true,
+  "decompile": "EQUIVALENT (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)",
+  "source check": "SOURCE EQUIVALENT to the synthesized netlist (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)",
+  "unroutable arcs (router1, all seeds and rounds)": 0,
+  "of them from LE13 / LE15": 0,
+  "unroutable arcs by source LE": {},
+  "nextpnr runs": {
+   "router1: gave up at the arc cap (congestion)": 3,
+   "router1: ok": 1
+  },
+  "wall s": 57.72
+ },
+ "cp40_comb": {
+  "LEs": 151,
+  "registered": 101,
+  "routed in round": 10,
+  "how": "routed with router2, seed 1",
+  "rounds run": 11,
+  "certified": true,
+  "refused": true,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": "ERROR: Called with -verify and proof did fail!",
+  "source check": "NOTE: synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation",
+  "unroutable arcs (router1, all seeds and rounds)": 0,
+  "of them from LE13 / LE15": 0,
+  "unroutable arcs by source LE": {},
+  "nextpnr runs": {
+   "router1: gave up at the arc cap (congestion)": 20,
+   "router1: placement failed": 200,
+   "router2: ok": 4,
+   "router2: placement failed": 40
+  },
+  "wall s": 936.31
+ },
+ "cp40_reg": {
+  "LEs": 151,
+  "registered": 141,
+  "routed in round": 10,
+  "how": "routed with router2, seed 1",
+  "rounds run": 11,
+  "certified": true,
+  "refused": true,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": "ERROR: Called with -verify and proof did fail!",
+  "source check": "NOTE: synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation",
+  "unroutable arcs (router1, all seeds and rounds)": 0,
+  "of them from LE13 / LE15": 0,
+  "unroutable arcs by source LE": {},
+  "nextpnr runs": {
+   "router1: gave up at the arc cap (congestion)": 20,
+   "router1: placement failed": 200,
+   "router2: ok": 4,
+   "router2: placement failed": 40
+  },
+  "wall s": 648.19
+ },
+ "ref40_comb": {
+  "LEs": 147,
+  "registered": 101,
+  "routed in round": null,
+  "how": null,
+  "rounds run": 12,
+  "certified": false,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": null,
+  "source check": null,
+  "unroutable arcs (router1, all seeds and rounds)": 39,
+  "of them from LE13 / LE15": 39,
+  "unroutable arcs by source LE": {
+   "LE15": 25,
+   "LE13": 14
+  },
+  "nextpnr runs": {
+   "place-only: ok": 2,
+   "router1: gave up at the arc cap (congestion)": 1,
+   "router1: placement failed": 200,
+   "router1: route failed (net named)": 39,
+   "router2: error: Failed to route arc 0.0 of net 'n24', from X5Y6/LE15_F to X6Y6/LE4_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n66', from X5Y6/LE13_F to X5Y5/LE11_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n66', from X5Y6/LE13_F to X6Y5/LE11_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n66', from X5Y6/LE13_F to X6Y6/LE0_L1.": 2,
+   "router2: error: Failed to route arc 0.0 of net 'n66', from X5Y6/LE13_F to X6Y6/LE14_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n66', from X5Y6/LE13_F to X6Y6/LE9_L1.": 2,
+   "router2: placement failed": 40
+  },
+  "wall s": 20.52
+ },
+ "ref40_reg": {
+  "LEs": 147,
+  "registered": 141,
+  "routed in round": null,
+  "how": null,
+  "rounds run": 12,
+  "certified": false,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": null,
+  "source check": null,
+  "unroutable arcs (router1, all seeds and rounds)": 30,
+  "of them from LE13 / LE15": 30,
+  "unroutable arcs by source LE": {
+   "LE13": 22,
+   "LE15": 8
+  },
+  "nextpnr runs": {
+   "place-only: ok": 2,
+   "router1: gave up at the arc cap (congestion)": 10,
+   "router1: placement failed": 200,
+   "router1: route failed (net named)": 30,
+   "router2: error: Failed to route arc 0.0 of net 'n27', from X5Y6/LE15_Q to X6Y7/LE8_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n27', from X5Y6/LE15_Q to X7Y6/LE2_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n27', from X5Y6/LE15_Q to X7Y6/LE3_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n39', from X5Y6/LE13_Q to X4Y6/LE1_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n39', from X5Y6/LE13_Q to X7Y6/LE3_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n39', from X5Y6/LE13_Q to X7Y6/LE8_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n39', from X5Y6/LE13_Q to X7Y6/LE9_L1.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n60', from X5Y8/LE13_Q to X6Y6/LE11_L1.": 1,
+   "router2: placement failed": 40
+  },
+  "wall s": 32.66
+ },
+ "cp40b_comb": {
+  "LEs": 152,
+  "registered": 101,
+  "routed in round": 0,
+  "how": "routed with router2, seed 1",
+  "rounds run": 1,
+  "certified": true,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": true,
+  "decompile": "EQUIVALENT (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)",
+  "source check": "NOTE: synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation",
+  "unroutable arcs (router1, all seeds and rounds)": 0,
+  "of them from LE13 / LE15": 0,
+  "unroutable arcs by source LE": {},
+  "nextpnr runs": {
+   "router1: gave up at the arc cap (congestion)": 20,
+   "router2: ok": 4
+  },
+  "wall s": 279.19
+ },
+ "cp40b_reg": {
+  "LEs": 151,
+  "registered": 141,
+  "routed in round": 0,
+  "how": "routed with router2, seed 1",
+  "rounds run": 1,
+  "certified": true,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": true,
+  "decompile": "EQUIVALENT (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)",
+  "source check": "NOTE: synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation",
+  "unroutable arcs (router1, all seeds and rounds)": 0,
+  "of them from LE13 / LE15": 0,
+  "unroutable arcs by source LE": {},
+  "nextpnr runs": {
+   "router1: gave up at the arc cap (congestion)": 20,
+   "router2: ok": 4
+  },
+  "wall s": 338.77
+ },
+ "ref40b_comb": {
+  "LEs": 147,
+  "registered": 101,
+  "routed in round": null,
+  "how": null,
+  "rounds run": 4,
+  "certified": false,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": null,
+  "source check": null,
+  "unroutable arcs (router1, all seeds and rounds)": 56,
+  "of them from LE13 / LE15": 56,
+  "unroutable arcs by source LE": {
+   "LE15": 38,
+   "LE13": 18
+  },
+  "nextpnr runs": {
+   "place-only: ok": 3,
+   "router1: gave up at the arc cap (congestion)": 4,
+   "router1: placement failed": 20,
+   "router1: route failed (net named)": 56,
+   "router2: error: Failed to route arc 0.0 of net 'n69', from X4Y4/LE13_F to X5Y4/LE7_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n69', from X4Y5/LE13_F to X5Y5/LE6_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n69', from X5Y6/LE13_F to X5Y5/LE11_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n81', from X4Y4/LE15_F to X3Y5/LE7_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n81', from X4Y4/LE15_F to X5Y4/LE10_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n81', from X4Y5/LE15_F to X5Y5/LE12_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n81', from X4Y5/LE15_F to X5Y6/LE1_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n81', from X4Y5/LE15_F to X5Y6/LE3_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n81', from X5Y6/LE15_F to X5Y5/LE9_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n81', from X5Y6/LE15_F to X6Y5/LE12_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n81', from X5Y6/LE15_F to X6Y7/LE4_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n97', from X4Y5/LE13_F to X3Y6/LE0_L0.": 1,
+   "router2: placement failed": 4
+  },
+  "wall s": 23.71
+ },
+ "ref40b_reg": {
+  "LEs": 147,
+  "registered": 141,
+  "routed in round": null,
+  "how": null,
+  "rounds run": 4,
+  "certified": false,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": null,
+  "source check": null,
+  "unroutable arcs (router1, all seeds and rounds)": 47,
+  "of them from LE13 / LE15": 47,
+  "unroutable arcs by source LE": {
+   "LE15": 25,
+   "LE13": 22
+  },
+  "nextpnr runs": {
+   "place-only: ok": 3,
+   "router1: gave up at the arc cap (congestion)": 13,
+   "router1: placement failed": 20,
+   "router1: route failed (net named)": 47,
+   "router2: error: Failed to route arc 0.0 of net 'n229', from X4Y4/LE13_Q to X5Y3/LE7_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n229', from X4Y5/LE13_Q to X5Y4/LE5_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n229', from X4Y5/LE13_Q to X7Y5/LE0_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n229', from X5Y6/LE13_Q to X6Y5/LE3_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n229', from X5Y6/LE13_Q to X7Y6/LE0_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n229', from X5Y6/LE13_Q to X7Y6/LE4_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n241', from X4Y4/LE15_Q to X5Y3/LE2_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n241', from X4Y4/LE15_Q to X5Y5/LE2_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n241', from X4Y5/LE15_Q to X3Y5/LE3_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n241', from X5Y6/LE15_Q to X4Y6/LE4_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n257', from X4Y5/LE13_Q to X3Y5/LE14_L0.": 1,
+   "router2: error: Failed to route arc 0.0 of net 'n257', from X5Y6/LE13_Q to X4Y6/LE0_L0.": 1,
+   "router2: placement failed": 4
+  },
+  "wall s": 47.34
+ },
+ "uart_cp_b0": {
+  "LEs": 232,
+  "registered": 102,
+  "routed in round": 1,
+  "how": "routed with router2, seed 1",
+  "rounds run": 2,
+  "certified": true,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": true,
+  "decompile": "EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)",
+  "source check": "NOTE: synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation",
+  "unroutable arcs (router1, all seeds and rounds)": 0,
+  "of them from LE13 / LE15": 0,
+  "unroutable arcs by source LE": {},
+  "nextpnr runs": {
+   "router1: gave up at the arc cap (congestion)": 19,
+   "router1: placement failed": 21,
+   "router2: ok": 3,
+   "router2: placement failed": 4,
+   "router2: routed, failed nextpnr's 100 MHz timing check": 1
+  },
+  "wall s": 316.58
+ },
+ "uart_cp_b7": {
+  "LEs": 232,
+  "registered": 102,
+  "routed in round": null,
+  "how": null,
+  "rounds run": 1,
+  "certified": false,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": null,
+  "source check": null,
+  "unroutable arcs (router1, all seeds and rounds)": 0,
+  "of them from LE13 / LE15": 0,
+  "unroutable arcs by source LE": {},
+  "nextpnr runs": {
+   "router1: gave up at the arc cap (congestion)": 20,
+   "router2: routed, failed nextpnr's 100 MHz timing check": 4
+  },
+  "wall s": 16.03
+ },
+ "uart_loop_b3d": {
+  "LEs": 220,
+  "registered": 102,
+  "routed in round": null,
+  "how": null,
+  "rounds run": 2,
+  "certified": false,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": null,
+  "source check": null,
+  "unroutable arcs (router1, all seeds and rounds)": 3,
+  "of them from LE13 / LE15": 2,
+  "unroutable arcs by source LE": {
+   "LE15": 2,
+   "LE0": 1
+  },
+  "nextpnr runs": {
+   "place-only: placement failed": 1,
+   "router1: placement failed": 37,
+   "router1: route failed (net named)": 3,
+   "router2: error: Failed to route arc 0.0 of net 'n193', from X35Y28/LE0_Q to X35Y27/LE13_L0.": 1,
+   "router2: placement failed": 7
+  },
+  "wall s": null
+ },
+ "uart_loop_b6d": {
+  "LEs": 220,
+  "registered": 102,
+  "routed in round": null,
+  "how": null,
+  "rounds run": 3,
+  "certified": false,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": null,
+  "source check": null,
+  "unroutable arcs (router1, all seeds and rounds)": 1,
+  "of them from LE13 / LE15": 1,
+  "unroutable arcs by source LE": {
+   "LE15": 1
+  },
+  "nextpnr runs": {
+   "place-only: placement failed": 1,
+   "router1: gave up at the arc cap (congestion)": 1,
+   "router1: placement failed": 58,
+   "router1: route failed (net named)": 1,
+   "router2: placement failed": 12
+  },
+  "wall s": null
+ },
+ "uart_loop_b10d": {
+  "LEs": 220,
+  "registered": 102,
+  "routed in round": null,
+  "how": null,
+  "rounds run": 1,
+  "certified": false,
+  "refused": false,
+  "identical to Quartus (RCF bit only)": false,
+  "decompile": null,
+  "source check": null,
+  "unroutable arcs (router1, all seeds and rounds)": 8,
+  "of them from LE13 / LE15": 1,
+  "unroutable arcs by source LE": {
+   "LE3": 2,
+   "LE9": 2,
+   "LE13": 1,
+   "LE6": 1,
+   "LE7": 1,
+   "LE0": 1
+  },
+  "nextpnr runs": {
+   "place-only: placement failed": 1,
+   "router1: placement failed": 12,
+   "router1: route failed (net named)": 8,
+   "router2: error: Failed to route arc 0.0 of net 'n321', from X4Y14/LE9_Q to X3Y14/LE4_L0.": 1,
+   "router2: placement failed": 3
+  },
+  "wall s": null
+ }
+}

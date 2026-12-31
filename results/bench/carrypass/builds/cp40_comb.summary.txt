@@ -1,0 +1,19 @@
+151 LEs (101 registered) -> out/npnr_cp40_comb.json
+round 0: no legal placement for le13: its LAB set widened to the region 4,5,8,8
+round 1: no legal placement for le19: its LAB set widened to the region 4,5,8,8
+round 2: no legal placement for le18: its LAB set widened to the region 4,5,8,8
+round 3: no legal placement for le17: its LAB set widened to the region 4,5,8,8
+round 4: no legal placement for le16: its LAB set widened to the region 4,5,8,8
+round 5: no legal placement for le15: its LAB set widened to the region 4,5,8,8
+round 6: no legal placement for le14: its LAB set widened to the region 4,5,8,8
+round 7: no legal placement for le12: its LAB set widened to the region 4,5,8,8
+round 8: no legal placement for le11: its LAB set widened to the region 4,5,8,8
+round 9: no legal placement for le10: its LAB set widened to the region 4,5,8,8
+round 10: routed with router2, seed 1
+settings: {"C10LP_DBG_TOP": "cp40_comb", "C10LP_GOALD": "1", "C10LP_M9K_GENERAL": "1", "C10LP_R1_MAXARCS": "600", "C10LP_ROM_SKIP": "0", "C10LP_STRICT": "1"}
+STRICT: certified by construction
+decode: 1108 switches decoded, 0 ambiguous destinations; cells: {'routing': 1671, 'lut mask': 1190, 'other': 19, 'cleared (explained)': 60}
+decompile: ERROR: Called with -verify and proof did fail!
+decompile: NOTE: synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation
+STRICT: REFUSED (decompiled netlist not proven equivalent); the file is /home/kalle/claude-c10lp-workdir/c10lp-bench/out/ypnr_cp40_comb.rbf.refused, not to be loaded
+wall 936.31 s, max RSS 4525776 KB

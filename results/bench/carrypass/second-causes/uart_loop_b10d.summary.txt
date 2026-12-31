@@ -1,0 +1,3 @@
+round 0: the place-only run failed (exit 125):
+ERROR: Unable to find legal placement for cell 'le3' of type 'LUT4' after 13449 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+FAILED: nextpnr place / route, assemble

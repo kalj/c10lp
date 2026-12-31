@@ -1,0 +1,13 @@
+75 LEs (71 registered) -> out/npnr_cp20_reg.json
+round 0: routed with seed 3
+settings: {"C10LP_DBG_TOP": "cp20_reg", "C10LP_GOALD": "1", "C10LP_M9K_GENERAL": "1", "C10LP_R1_MAXARCS": "600", "C10LP_ROM_SKIP": "0", "C10LP_STRICT": "1"}
+STRICT: certified by construction
+decode: 483 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 590, 'routing': 726, 'other': 17, 'cleared (explained)': 58}
+decompile: EQUIVALENT (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)
+decompile: SOURCE EQUIVALENT to the synthesized netlist (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)
+timing: PASS
+fit rc 0; RCF errors 0 []; branches honoured 199 / 199
+core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)
+gate: PASS; periphery bytes differing from the board-tested files: 0
+-> /home/kalle/claude-c10lp-workdir/c10lp-bench/out/ypnr_cp20_reg.rbf: all checks PASS, safe to load (SRAM)
+wall 57.72 s, max RSS 1021492 KB

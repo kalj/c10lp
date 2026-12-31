@@ -1,0 +1,329 @@
+{
+ "builds": 161911,
+ "areas": {
+  "corner X1-X3 Y1-Y4": {
+   "LABs with any exit used": 12,
+   "by kind": {
+    "C4": {
+     "distinct switches used": 741,
+     "certified": 448,
+     "builds using them (sum)": 192796,
+     "per LAB: distinct used": 61.8,
+     "per LAB: certified": 37.3,
+     "per LAB: uses": 16066
+    },
+    "R4": {
+     "distinct switches used": 802,
+     "certified": 273,
+     "builds using them (sum)": 351640,
+     "per LAB: distinct used": 66.8,
+     "per LAB: certified": 22.8,
+     "per LAB: uses": 29303
+    },
+    "local line": {
+     "distinct switches used": 319,
+     "certified": 276,
+     "builds using them (sum)": 39923,
+     "per LAB: distinct used": 26.6,
+     "per LAB: certified": 23.0,
+     "per LAB: uses": 3327
+    }
+   }
+  },
+  "interior X4-X12 Y5-Y12": {
+   "LABs with any exit used": 72,
+   "by kind": {
+    "C4": {
+     "distinct switches used": 5957,
+     "certified": 5278,
+     "builds using them (sum)": 824880,
+     "per LAB: distinct used": 82.7,
+     "per LAB: certified": 73.3,
+     "per LAB: uses": 11457
+    },
+    "R4": {
+     "distinct switches used": 6706,
+     "certified": 3912,
+     "builds using them (sum)": 911652,
+     "per LAB: distinct used": 93.1,
+     "per LAB: certified": 54.3,
+     "per LAB: uses": 12662
+    },
+    "local line": {
+     "distinct switches used": 2787,
+     "certified": 2394,
+     "builds using them (sum)": 101739,
+     "per LAB: distinct used": 38.7,
+     "per LAB: certified": 33.2,
+     "per LAB: uses": 1413
+    }
+   }
+  },
+  "row Y20 X1-X12": {
+   "LABs with any exit used": 12,
+   "by kind": {
+    "C4": {
+     "distinct switches used": 1093,
+     "certified": 472,
+     "builds using them (sum)": 356354,
+     "per LAB: distinct used": 91.1,
+     "per LAB: certified": 39.3,
+     "per LAB: uses": 29696
+    },
+    "R4": {
+     "distinct switches used": 1179,
+     "certified": 486,
+     "builds using them (sum)": 734725,
+     "per LAB: distinct used": 98.2,
+     "per LAB: certified": 40.5,
+     "per LAB: uses": 61227
+    },
+    "local line": {
+     "distinct switches used": 599,
+     "certified": 334,
+     "builds using them (sum)": 212234,
+     "per LAB: distinct used": 49.9,
+     "per LAB: certified": 27.8,
+     "per LAB: uses": 17686
+    }
+   }
+  }
+ },
+ "named source LEs": {
+  "X1Y4/LE6": {
+   "C4": {
+    "distinct used": 5,
+    "certified": 2,
+    "uses": 1373
+   },
+   "R4": {
+    "distinct used": 3,
+    "certified": 0,
+    "uses": 2113
+   },
+   "local line": {
+    "distinct used": 1,
+    "certified": 1,
+    "uses": 46
+   }
+  },
+  "X2Y20/LE0": {
+   "C4": {
+    "distinct used": 5,
+    "certified": 1,
+    "uses": 1104
+   },
+   "R4": {
+    "distinct used": 6,
+    "certified": 0,
+    "uses": 4524
+   },
+   "local line": {
+    "distinct used": 4,
+    "certified": 1,
+    "uses": 733
+   }
+  },
+  "X2Y3/LE14": {
+   "C4": {
+    "distinct used": 2,
+    "certified": 1,
+    "uses": 366
+   },
+   "R4": {
+    "distinct used": 1,
+    "certified": 1,
+    "uses": 8
+   },
+   "local line": {
+    "distinct used": 3,
+    "certified": 3,
+    "uses": 72
+   }
+  },
+  "X2Y3/LE6": {
+   "C4": {
+    "distinct used": 6,
+    "certified": 1,
+    "uses": 1059
+   },
+   "R4": {
+    "distinct used": 4,
+    "certified": 0,
+    "uses": 1280
+   },
+   "local line": {
+    "distinct used": 2,
+    "certified": 2,
+    "uses": 36
+   }
+  },
+  "X3Y20/LE0": {
+   "C4": {
+    "distinct used": 5,
+    "certified": 1,
+    "uses": 1969
+   },
+   "R4": {
+    "distinct used": 6,
+    "certified": 1,
+    "uses": 4545
+   },
+   "local line": {
+    "distinct used": 4,
+    "certified": 1,
+    "uses": 1282
+   }
+  },
+  "X3Y20/LE4": {
+   "C4": {
+    "distinct used": 6,
+    "certified": 1,
+    "uses": 2494
+   },
+   "R4": {
+    "distinct used": 6,
+    "certified": 0,
+    "uses": 4425
+   },
+   "local line": {
+    "distinct used": 4,
+    "certified": 2,
+    "uses": 792
+   }
+  },
+  "X3Y3/LE3": {
+   "C4": {
+    "distinct used": 6,
+    "certified": 3,
+    "uses": 636
+   },
+   "R4": {
+    "distinct used": 6,
+    "certified": 2,
+    "uses": 1169
+   },
+   "local line": {
+    "distinct used": 2,
+    "certified": 2,
+    "uses": 46
+   }
+  },
+  "X4Y20/LE0": {
+   "C4": {
+    "distinct used": 5,
+    "certified": 1,
+    "uses": 1324
+   },
+   "R4": {
+    "distinct used": 6,
+    "certified": 1,
+    "uses": 3897
+   },
+   "local line": {
+    "distinct used": 4,
+    "certified": 0,
+    "uses": 1374
+   }
+  },
+  "X4Y20/LE7": {
+   "C4": {
+    "distinct used": 5,
+    "certified": 1,
+    "uses": 1698
+   },
+   "R4": {
+    "distinct used": 7,
+    "certified": 4,
+    "uses": 5578
+   },
+   "local line": {
+    "distinct used": 4,
+    "certified": 2,
+    "uses": 1535
+   }
+  },
+  "X4Y6/LE15": {
+   "R4": {
+    "distinct used": 1,
+    "certified": 0,
+    "uses": 1
+   }
+  },
+  "X4Y8/LE13": {
+   "R4": {
+    "distinct used": 1,
+    "certified": 0,
+    "uses": 2
+   },
+   "local line": {
+    "distinct used": 1,
+    "certified": 1,
+    "uses": 1
+   }
+  },
+  "X5Y20/LE0": {
+   "C4": {
+    "distinct used": 5,
+    "certified": 1,
+    "uses": 1488
+   },
+   "R4": {
+    "distinct used": 6,
+    "certified": 1,
+    "uses": 4539
+   },
+   "local line": {
+    "distinct used": 4,
+    "certified": 1,
+    "uses": 1713
+   }
+  },
+  "X6Y20/LE0": {
+   "C4": {
+    "distinct used": 5,
+    "certified": 1,
+    "uses": 1570
+   },
+   "R4": {
+    "distinct used": 6,
+    "certified": 1,
+    "uses": 5013
+   },
+   "local line": {
+    "distinct used": 4,
+    "certified": 1,
+    "uses": 1994
+   }
+  },
+  "X6Y8/LE15": {
+   "C4": {
+    "distinct used": 2,
+    "certified": 0,
+    "uses": 3
+   },
+   "R4": {
+    "distinct used": 1,
+    "certified": 0,
+    "uses": 2
+   }
+  },
+  "X7Y20/LE0": {
+   "C4": {
+    "distinct used": 5,
+    "certified": 1,
+    "uses": 1689
+   },
+   "R4": {
+    "distinct used": 6,
+    "certified": 1,
+    "uses": 3408
+   },
+   "local line": {
+    "distinct used": 4,
+    "certified": 1,
+    "uses": 1647
+   }
+  }
+ }
+}

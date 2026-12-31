@@ -1,0 +1,15 @@
+147 LEs (101 registered) -> out/npnr_ref40_comb.json
+round 0: no legal placement for le15: its LAB set widened to the region 4,5,8,8
+round 1: no legal placement for le19: its LAB set widened to the region 4,5,8,8
+round 2: no legal placement for le13: its LAB set widened to the region 4,5,8,8
+round 3: no legal placement for le18: its LAB set widened to the region 4,5,8,8
+round 4: no legal placement for le11: its LAB set widened to the region 4,5,8,8
+round 5: no legal placement for le17: its LAB set widened to the region 4,5,8,8
+round 6: no legal placement for le16: its LAB set widened to the region 4,5,8,8
+round 7: no legal placement for le14: its LAB set widened to the region 4,5,8,8
+round 8: no legal placement for le12: its LAB set widened to the region 4,5,8,8
+round 9: no legal placement for le10: its LAB set widened to the region 4,5,8,8
+round 10: net n24 fails; le5 leaves X6Y6 (3 LABs left)
+round 11: net n66 fails; le19 leaves X7Y5 (19 LABs left)
+FAILED: nextpnr place / route, assemble
+wall 20.52 s, max RSS 208052 KB

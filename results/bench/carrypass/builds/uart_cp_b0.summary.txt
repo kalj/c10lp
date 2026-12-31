@@ -1,0 +1,14 @@
+232 LEs (102 registered) -> out/npnr_uart_cp_b0.json
+round 0: no legal placement for le2: its LAB set widened to the region 4,5,8,8
+round 1: routed with router2, seed 1
+settings: {"C10LP_DBG_TOP": "uart_cp_b0", "C10LP_GOALD": "1", "C10LP_M9K_GENERAL": "1", "C10LP_R1_MAXARCS": "600", "C10LP_ROM_SKIP": "0", "C10LP_STRICT": "1"}
+STRICT: certified by construction
+decode: 1772 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 1353, 'routing': 2646, 'other': 17, 'cleared (explained)': 63}
+decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)
+decompile: NOTE: synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation
+timing: PASS
+fit rc 0; RCF errors 0 []; branches honoured 673 / 673
+core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)
+gate: PASS; periphery bytes differing from the board-tested files: 0
+-> /home/kalle/claude-c10lp-workdir/c10lp-bench/out/ypnr_uart_cp_b0.rbf: all checks PASS, safe to load (SRAM)
+wall 316.58 s, max RSS 4097236 KB

@@ -1,0 +1,4 @@
+round 0: no legal placement for le0: its LAB set widened to the region 35,25,40,28
+round 1: the place-only run failed (exit 125):
+ERROR: Unable to find legal placement for cell 'le2' of type 'LUT4' after 13449 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+FAILED: nextpnr place / route, assemble
