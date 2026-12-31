@@ -58,9 +58,9 @@ After subtracting each build's measured port codes, unnamed bits per block go fr
 - **Tested and rejected:** the data-out side, q_a[k] -> its first node M4K_BUFFER (`port4b.py`). Each q index uses one fixed buffer node, and the 79 (layout, q, buffer) keys carry no cells.
 - The likeliest rest is cells of routed hops in the block routing frames that have no code yet (m9k-read step 2 found nearly all unnamed bits following routing). Address bits tied to a constant and unused data ports remain to be checked.
 
-## Step 5: site readiness for 9x512 and 9x1024 (, , )
+## Step 5: site readiness for 9x512 and 9x1024 (`inhold.py`, `port5.py`, `step5.json`)
 
-**Input-side codes on the holdout first** (, ). The m9k-holdout builds were never used for an input-side measurement; they are now used up for this too.
+**Input-side codes on the holdout first** (`inhold.py`, `inhold.json.gz`). The m9k-holdout builds were never used for an input-side measurement; they are now used up for this too.
 - Codes: m9k-contrast step 1, replaced by the contrast result where a 3+ cell code became regular. Only 1–2 cell codes are tested.
 - Sweep on holdout uses; dual over holdout builds of **all sites** with the destination undriven.
 
