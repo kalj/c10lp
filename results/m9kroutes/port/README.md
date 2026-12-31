@@ -1,0 +1,61 @@
+# m9kport (#106): the address ports' own cells, line -> PORTAADDR[k] — benny, 31 Dec
+
+A port is not a route node, so the last hop of every address net (local line -> PORTAADDR[k]) was never subtracted. The old model is c10lp `mapping/m9kaddr.py` + `out/m9k_addr.json` (9x512 corpus): a port picks a line with two cells, a group cell and an enable cell of its bank. Offsets here are m9k-read's (frame - F[X], unrolled - row origin); the model's frames are these + 14.
+
+## Step 1: subtract the old model (`port1.py`, `step1.json`)
+
+Unnamed bits per block drop from 42.0 to 36.8: 9x512 35.3 -> 21.8, 18x512 47.6 -> 34.0, the other layouts barely move. The old model knows only part of the (port, line) pairs seen. Its ports are 9x512's; other layouts number their ports differently.
+
+## Step 2: measure the codes (`port2b.py` on raw bits, `rawreg.py`; `step2_raw.json.gz`)
+
+Two first attempts are kept for the record:
+- `port2.py` / `step2.json`: contrast subtraction removes the enable cells that lines share, so every code came out empty.
+- `port2b.py` on m9k-read's unnamed bits: 16 apparent disagreements with the model on 9x512. **The model was right.** The missing cells (port 0's group frames -15..-12, (260,-27), (260,-30)) are SET in every use. They never reached the unnamed list because they lie outside the reader's block region or are named by it.
+
+**The measurement:**
+- Input: raw bits beyond the baseline (lo_quartus_0000), region frames -16..-4 and 254..263, rows -40..0, from all 17,248 measurement builds.
+- **Physical port = (bank, row pair).** Each row pair carries one port in bank A's frames (group -15..-11, enable -5) and one in bank B's (group 256..260, enable 261).
+- **The logical PORTAADDR[k] maps to physical ports per layout.** For example, 1x8192 uses 13 physical ports: its logical 5–12 are 9x512's 1–8; logical 0–4 are further ports, with bank A at rows -16..-7. Per layout in `summary["physical ports (row pairs) per layout"]`.
+- Code per (layout, logical port, line) = AND over uses, restricted to the physical port's bank frames and rows.
+
+**Results:**
+- 1,774 (layout, logical port, line) with ≥ 3 uses.
+- **450 (physical port, line) pairs, each with one code in every layout (450/450).**
+- **Against the old model: 179 pairs agree in every layout, 0 disagree.** 51 pairs on the model's ports are not in it, and 220 are on ports the model doesn't have.
+- **Code sizes:** 1,354 have two cells (group + enable). 420 have **one cell**: lines 39, 41, 42, 44, 46, 48, 55, 57, 60, 61, 64, 67, 69, 75 and 77, a third line group that has no enable cell. To decode it, the group cell must be set AND the bank's enable cells in the port's rows must be clear. 220 pairs have one code inside another for exactly this reason.
+- **Site independence:** 831 have one code at every site with ≥ 5 uses; 712 have no such site. For 231, some sites' small samples carry extra cells, mostly frames 254/255; the global code is present at every site.
+
+## Step 3: holdout (`rawh.py`, `port3.py`, `step3.json.gz`)
+
+The 8,624 m9k-holdout builds were not used by any input-side measurement. **They are now used up for the address ports as well.**
+
+| Check | Result |
+|---|---|
+| Sweep | **1,760 pass, 0 flag**, 14 too few |
+| Dual: per cell k/K over holdout builds from **all sites** whose layout leaves the physical port unused | **0 for all 1,774**, K ≥ 1,232 |
+| Decode: builds where the same physical port takes another line; this code read there (two-cell: both set; one-cell: cell set and bank enables clear) | **0 for all 1,774** |
+| Decode own: the rule holds in its own uses | 1,760/1,760 |
+| Control: seeded one-frame moves | 20/20 flagged |
+
+The first run of step 3 (`step3_v1_rowkey.json.gz`) keyed ports by rows only. It found 150 "wrong" decodes, all from the two ports that share a row pair (1x8192's logical 0 in bank A and logical 7 in bank B at rows -16/-15). Fixed by the (bank, rows) key.
+
+## Step 4: what still has no name (`port4.py`, `step4.json.gz`)
+
+After subtracting each build's measured port codes, unnamed bits per block go from **42.0 to 26.3**:
+
+| Layout | before | after |
+|---|---|---|
+| 1x8192 | 32.5 | 12.6 |
+| 2x4096 | 32.9 | 14.0 |
+| 4x2048 | 33.5 | 15.9 |
+| 9x512 | 35.3 | 20.2 |
+| 9x1024 | 38.1 | 21.8 |
+| 18x512 | 47.6 | 32.4 |
+| 36x256 | 74.4 | 67.0 |
+
+- Everything left is in the block routing frames 256–285, and it grows with data width.
+- Almost no offset is set in ≥ 50% of a layout's builds (2 in 18x512, 1 in 36x256), so what is left follows the build, not the layout. The list by offset with its rate per layout is in `step4.json.gz`.
+- **Tested and rejected:** the data-out side, q_a[k] -> its first node M4K_BUFFER (`port4b.py`). Each q index uses one fixed buffer node, and the 79 (layout, q, buffer) keys carry no cells.
+- The likeliest rest is cells of routed hops in the block routing frames that have no code yet (m9k-read step 2 found nearly all unnamed bits following routing). Address bits tied to a constant and unused data ports remain to be checked.
+
+## Step 5 (site readiness for 9x512 / 9x1024): not done yet.
