@@ -442,13 +442,15 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         if p.returncode == 0:
             return True, how, p
     # registers that synthesis removed (a constant, or a copy of another): what each is, by a simulation, as further points to prove
-    try:
-        gone = eqproof.pairs_by_simulation(load, "K", removed=True, timeout=limit)
-    except (subprocess.SubprocessError, KeyError, StopIteration):
-        gone = []
-    if gone:
+    def without_gone(quiet, ways):
+        """(how, run) of a proof with those points, or None"""
+        nonlocal late
+        try:
+            gone = eqproof.pairs_by_simulation(load, "K", removed=True, quiet=quiet, timeout=compare if quiet else limit)
+        except (subprocess.SubprocessError, KeyError, StopIteration):
+            return None
         more = "cd gate; " + "".join(f"add -wire {a} 1; connect -set {a} {b}; " if b else f"rename {a} unread_{i}; " for i, (a, b) in enumerate(gone)) + "cd ..; "
-        for how, cmd in (joint, two):
+        for how, cmd in ways if gone else ():
             try:
                 p = eqproof.run(load + more, cmd, timeout=limit)
             except subprocess.TimeoutExpired:
@@ -456,12 +458,18 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
                 continue
             if p.returncode == 0:
                 n = sum(1 for _, b in gone if b)
-                return True, how + (f"; {n} registers that synthesis removed, proven constant or equal to another" if n else ""), p
+                return how + (f"; {n} registers that synthesis removed, proven constant or equal to another" if n else ""), p
+        return None
+    if done := without_gone(False, (joint, two)):
+        return True, *done
     p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
             f"sat -verify -tempinduct-baseonly -prove trigger 0 -set-init-zero -maxsteps {cycles} miter", compare)
     slow = p.returncode is None                          # no answer in time: only the pairing by simulation is tried after it
     if p.returncode:
         return False, Reason("different", "it differs from the source within the first cycles, or can't be compared"), p
+    # a design that random inputs hold in its reset (SERV's board program, #96): what those registers are after many cycles of quiet inputs
+    if done := without_gone(True, (joint, two)):
+        return True, *done
     for how, cmd in () if slow else (ten, miter):
         p = run(cmd)
         late |= p.returncode is None

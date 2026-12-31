@@ -75,14 +75,16 @@ def _feeds(cell: dict, k: int, width: int) -> list:
     return out
 
 
-def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool = False, **kw) -> list:
+def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool = False, quiet: bool = False, **kw) -> list:
     """[(net of gold, net of gate)]: registers with the same values in a simulation of both modules with the same pseudo-random
     inputs, where that trace belongs to one register on each side.  The first simulation starts from power-up; the next ones start the
     registers paired so far at 1, or at random values, the same on both sides, so that the high bits of a counter move too.  Only a hint
     for the proof (Kepler, #108): a wrong pair is a compared point that fails.
     removed: only the registers of gold without a net of that name in gate, which synthesis removed (SERV, #96): [(net of gold, "1'0", "1'1" or
     a net of gate)], the constant it stays at from power-up on, or a register it is always equal to; and (net of both, None): no output of
-    gold depends on it, so synthesis may have put anything there: no point to compare.  Never a port."""
+    gold depends on it, so synthesis may have put anything there: no point to compare.  Never a port.
+    quiet: that simulation with 20,000 cycles of all inputs at 0 after the random ones: random inputs can hold a design in its reset for good
+    (SERV's board program: 16,384 cycles without all four pins high)."""
     with tempfile.TemporaryDirectory() as td:
         f, w, vcd = (os.path.join(td, x) for x in ("loaded.json", "sim.v", "sim.vcd"))
         subprocess.run(["yosys", "-q", "-p", f"{load.rstrip().rstrip(';')}; write_json {f}"], check=True, capture_output=True, **kw)
@@ -91,7 +93,7 @@ def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool =
         ins = [(n, len(p["bits"])) for n, p in mods["gold"]["ports"].items() if p["direction"] == "input" and n != clock]
         # a 31-bit shift register feeds the inputs, each from taps of its own.  In 16 phases of 20 cycles (100 in the first simulation)
         # every input is mostly 0 or mostly 1 (7 cycles of 8), input i by bit i % 4 of the phase: a counter with a clear also gets to count
-        pin = lambda k: f"(&{{s[{(7 * k + 3) % 31}], s[{(11 * k + 5) % 31}], s[{(5 * k + 1) % 31}]}}) ^ p[{k % 4}]"  # noqa: E731
+        pin = lambda k: f"!q & ((&{{s[{(7 * k + 3) % 31}], s[{(11 * k + 5) % 31}], s[{(5 * k + 1) % 31}]}}) ^ p[{k % 4}])"  # noqa: E731
         con = "".join(f", .{n}({{{', '.join(pin(i + k) for k in range(width))}}})" for i, (n, width) in enumerate(ins))
         bit_of, names = {}, {}                           # (module, net) -> its register's output bit; the other way round, all nets
         for m in ("gold", "gate"):
@@ -107,15 +109,15 @@ def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool =
                     old = net.setdefault("attributes", {}).get("init", "x" * len(net["bits"])).rjust(len(net["bits"]), "0")
                     net["attributes"]["init"] = "".join(v if b == bit else o for b, o in zip(reversed(net["bits"]), old))
 
-        def simulate(phase):
+        def simulate(phase, quiet=0):
             """{(module, register's bit): its values, as (time, value) changes}"""
             json.dump(design, open(f, "w"))
-            open(w, "w").write(f"module simtop(input clk); reg [30:0] s; initial s = 31'h2ACE1357; reg [6:0] c; initial c = 0; reg [3:0] p; initial p = 0;\n"
+            open(w, "w").write(f"module simtop(input clk); reg [30:0] s; initial s = 31'h2ACE1357; reg [6:0] c; initial c = 0; reg [3:0] p; initial p = 0; reg q; initial q = 0;\n"
                                "always @(negedge clk) begin s <= {s[23:0], s[30:24] ^ s[27:21]}; "
-                               f"if (c == {phase - 1}) begin c <= 0; p <= p + 1; end else c <= c + 1; end\n"
+                               f"if (c == {phase - 1}) begin c <= 0; p <= p + 1; if (&p & {int(bool(quiet))}) q <= 1; end else c <= c + 1; end\n"
                                + "".join(f"  {m} u_{m} (.{clock}(clk){con});\n" for m in ("gold", "gate")) + "endmodule\n")
             subprocess.run(["yosys", "-q", "-p", f"read_json {f}; read_verilog {w}; hierarchy -top simtop; proc; "
-                            f"sim -clock clk -n {16 * phase} -zinit -vcd {vcd} simtop"], check=True, capture_output=True, **kw)
+                            f"sim -clock clk -n {16 * phase + quiet} -zinit -vcd {vcd} simtop"], check=True, capture_output=True, **kw)
             ids, scope, trace, t = {}, [], {}, 0
             for ln in open(vcd):
                 x = ln.split()
@@ -138,7 +140,7 @@ def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool =
             return trace
         pairs, idle, rnd = {}, 0, random.Random(1)
         if removed:
-            trace = simulate(100)
+            trace = simulate(100, 20_000 if quiet else 0)
             same = {}
             for (m, bit), tr in trace.items():
                 if m == "gate":
@@ -188,7 +190,8 @@ def late_difference(load: str, clock: str, cycles: int = 100_000, **kw) -> tuple
     """Do the outputs of gold and gate differ within `cycles` cycles of simulation from power-up, with the same pseudo-random inputs?
     (True, when), (False, how far it got: all cycles, or as many as the timeout allows), or (None, why it has no answer).  For a source check without a proof (#113, Kepler): a difference
     that needs a counter to reach 200 is beyond the bounded search.  The inputs' level changes every 512 cycles (as in
-    pairs_by_simulation), and how often they leave it too: 1 cycle in 8, in 64, in 1024, or never, so a counter with a clear gets far."""
+    pairs_by_simulation), and how often they leave it too: 1 cycle in 8, in 64, in 1024, or never, so a counter with a clear gets far.
+    After 65,536 cycles all inputs stay at 0: a design that needs many cycles without a reset (SERV's board program) then runs."""
     with tempfile.TemporaryDirectory() as td:
         f, w = os.path.join(td, "loaded.json"), os.path.join(td, "late.v")
         try:
@@ -198,7 +201,7 @@ def late_difference(load: str, clock: str, cycles: int = 100_000, **kw) -> tuple
             outs = [(n, len(p["bits"])) for n, p in ports.items() if p["direction"] == "output"]
             tap = lambda k, j: f"s[{((2 * j + 3) * k + 7 * j + j * j) % 63}]"  # noqa: E731
             some = lambda k, n: "&{" + ", ".join(tap(k, j) for j in range(n)) + "}"  # noqa: E731
-            pin = lambda k: (f"((c[14:13] == 0 ? {some(k, 3)} : c[14:13] == 1 ? {some(k, 6)} : c[14:13] == 2 ? {some(k, 10)} : 1'b0) "  # noqa: E731
+            pin = lambda k: (f"!c[16] & ((c[14:13] == 0 ? {some(k, 3)} : c[14:13] == 1 ? {some(k, 6)} : c[14:13] == 2 ? {some(k, 10)} : 1'b0) "  # noqa: E731
                              f"^ c[{9 + k % 4}])")
             con = "".join(f", .{n}({{{', '.join(pin(i + k) for k in range(width))}}})" for i, (n, width) in enumerate(ins))
             wires = "".join(f"wire [{width - 1}:0] {m}_{n}; " for m in ("gold", "gate") for n, width in outs)

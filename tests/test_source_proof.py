@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory() as td:
 
     def exchanged(*a, **k):
         r = real(*a, **k)
-        (gone if k.get("removed") else got).extend(r)
+        ([] if k.get("quiet") else gone if k.get("removed") else got).extend(r)
         return [(g, r[(i + 1) % len(r)][1]) for i, (g, _) in enumerate(r)]
     eqproof.pairs_by_simulation = exchanged
     r = S.prove_source(v, "t", net, limit=10)
@@ -168,5 +168,21 @@ with tempfile.TemporaryDirectory() as td:
         r = S.prove_source(v, "t", j)
         ok &= r[0] is want
         print(f"{'ok:  ' if r[0] is want else 'FAIL:'} {what}: {r[0]} ({r[1][:120]})")
+# SERV's program for the board (#96): random inputs hold the design in its reset, where every register looks constant; the copy that synthesis
+# removed shows only in the run with quiet inputs
+with tempfile.TemporaryDirectory() as td:
+    v, j = os.path.join(td, "t.v"), os.path.join(td, "t.json")
+    head = ("module t(input wire K, input wire A, input wire B, output reg Q); initial Q = 0; reg [12:0] t = 0; wire r = !t[12]; reg [4:0] n = 0; reg x = 0; "
+            "always @(posedge K) begin if (A & B) t <= 0; else if (r) t <= t + 1; if (r) n <= 0; else n <= n + 1; if (r) x <= 0; else x <= n[4] ^ n[1]; end ")
+    src = "reg y = 0; always @(posedge K) begin if (r) y <= 0; else y <= n[4] ^ n[1]; Q <= A ? x : y & B; end"
+    for what, net, want in (("a copy that shows only after a long reset: proven", "always @(posedge K) Q <= A ? x : x & B;", True),
+                            ("... taken for the constant it is during the reset: not", "always @(posedge K) Q <= A ? x : 1'b0;", False)):
+        open(v, "w").write(head + src + " endmodule\n")
+        open(v + ".n", "w").write(head + net + " endmodule\n")
+        subprocess.run(["yosys", "-q", "-p", f"read_verilog {v}.n; proc; write_json {j}"], check=True, capture_output=True)
+        r = S.prove_source(v, "t", j)
+        good = r[0] is want if want else r[0] is not True
+        ok &= good
+        print(f"{'ok:  ' if good else 'FAIL:'} {what}: {r[0]} ({r[1][:150]})")
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
