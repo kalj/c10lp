@@ -112,7 +112,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
         # #106, in development (C10LP_RAM106=1): a RAM's configuration and its 28 input pins' codes (out/m9kram_ports.json)
         import m9kblock as MB
         site, table = f"X{sx}_Y{sy}", json.load(open(os.path.join(OUT, "m9kram_ports.json")))
-        on, off = MB.block_cells(site, (9, 512), [0] * 512, "BUF", "dual old")
+        on, off = MB.block_cells(site, (18, 512), [0] * 512, "BUF", "dual old")
         code = {MB.cell(site, tuple(o)) for o in table["write enable"]}
         at = {pin: re.match(r"LOCAL_INTERCONNECT_X\d+_Y\d+_N0_I(\d+)$", path[-1])[1] for _x, _y, pin, path in rom_addr}
         if sorted(at) != sorted(table["ports"]) or len(set(at.values())) != len(at):

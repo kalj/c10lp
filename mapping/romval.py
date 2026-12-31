@@ -9,7 +9,9 @@ Design i sits at the (SEED0 + i)-th ready site (out/m9k_strict.json), so consecu
 contents, address source (counter, counter with a pin, shift register), and a readout in which every data bit is read and has a
 place of its own, so that any swapped or missing bit changes the function (a rotation by 3 or 6 would leave bits unread: Quartus
 drops those and packs the others onto other pins, so its build can't be compared).  A certified design that differs although Quartus
-followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared"."""
+followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared".
+RV_RAM=1 (with C10LP_RAM106=1, in development): a 512x9 RAM instead, at the positions of out/m9kram_strict.json: random contents, write address,
+read address, data and write enable, with reads of the word being written."""
 import collections
 import concurrent.futures as cf
 import json
@@ -22,7 +24,8 @@ import time
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "out")
-RES = os.environ.get("RV_RES", os.path.join(OUT, "romval.json"))
+RAM = os.environ.get("RV_RAM") == "1"
+RES = os.environ.get("RV_RES", os.path.join(OUT, "ramval.json" if RAM else "romval.json"))
 
 
 def partial(rnd: random.Random) -> tuple:
@@ -45,6 +48,38 @@ def source(top: str, rnd: random.Random, words: int = 512, addr: str = "a") -> s
     a <= {step};
     q <= mem[{addr}];
     s <= {{s[{8 - rot}:0], s[8:{9 - rot}]}} {mix};
+    Q <= s[{t1}] {rnd.choice(['&', '|', '^'])} {rnd.choice(['', '~'])}s[{t2}];
+  end
+endmodule
+"""
+
+
+def ram_source(top: str, rnd: random.Random) -> str:
+    """A RAM whose 28 inputs are 28 different signals, the readout as in source().  With `near` the read address follows the write address, so
+    that words are read while and soon after they are written."""
+    wa = rnd.choice(["wa + 1", "wa + {8'd0, A}", "{wa[7:0], ~(wa[8] ^ wa[4])}"])
+    near = rnd.random() < 0.5
+    ra = "wa" if near else rnd.choice(["ra + 1", "ra + {8'd0, B}", "{ra[7:0], ~(ra[8] ^ ra[4] ^ B)}"])
+    d = rnd.choice(["{d[7:0], ~(d[8] ^ d[4] ^ B)}", "{d[7:0], d[8] ^ s[3] ^ C}", "d + {8'd0, C}"])
+    we = rnd.choice(["C", "C ^ D", "~we", "d[2]"])
+    rot, t1, t2 = rnd.choice([1, 2, 4, 5, 7, 8]), *rnd.sample(range(9), 2)
+    return f"""module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
+  reg [8:0] mem [0:511];
+  initial $readmemh("out/{top}.hex", mem);
+  reg [8:0] wa = {"1" if near else "0"};
+  reg [8:0] ra = 0;
+  reg [8:0] d = 0;
+  reg we = 0;
+  reg [8:0] q;
+  reg [8:0] s = 0;
+  always @(posedge K) begin
+    wa <= {wa};
+    ra <= {ra};
+    d <= {d};
+    we <= {we};
+    if (we) mem[wa] <= d;
+    q <= mem[ra];
+    s <= {{s[{8 - rot}:0], s[8:{9 - rot}]}} {rnd.choice(["^ q", "+ q"])};
     Q <= s[{t1}] {rnd.choice(['&', '|', '^'])} {rnd.choice(['', '~'])}s[{t2}];
   end
 endmodule
@@ -86,7 +121,7 @@ def one(site: str, seed: int) -> dict:
     size, addr = partial(rnd) if os.environ.get("RV_PARTIAL") == "1" else (512, "a")
     words = [rnd.randrange(512) for _ in range(size)]
     open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words) + "\n")
-    open(os.path.join(OUT, f"{top}.v"), "w").write(source(top, rnd, size, addr))
+    open(os.path.join(OUT, f"{top}.v"), "w").write(ram_source(top, rnd) if RAM else source(top, rnd, size, addr))
     rec = {"site": site, "certified": False, "identical": None, **({"words": size, "address": addr} if addr != "a" else {})}
     env = dict(os.environ, C10LP_ROM_SITE=site, C10LP_ROM_TRIES="1", C10LP_REGIONS=box(site), C10LP_OUT_REGION="4,5,8,8", NPNR_PAR="2",
                C10LP_SEEDS="4", C10LP_ROUNDS="4")
@@ -126,7 +161,9 @@ def main() -> int:
     import tablefp
     if not tablefp.rom_on():
         raise SystemExit("romval: set C10LP_GOALD=1 and C10LP_ENTRY106=1")
-    ready = [s for s, x in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x["ready"]]
+    if RAM and (not tablefp.ram_on() or os.environ.get("RV_PARTIAL") == "1"):
+        raise SystemExit("romval: RV_RAM=1 needs C10LP_RAM106=1, and no RV_PARTIAL")
+    ready = [s for s, x in json.load(open(os.path.join(OUT, "m9kram_strict.json" if RAM else "m9k_strict.json")))["sites"].items() if x["ready"]]
     got = json.load(open(RES)) if os.path.exists(RES) else {}
     with cf.ThreadPoolExecutor(jobs) as ex:
         todo = {ex.submit(one, ready[s % len(ready)], s): s for s in range(s0, s0 + n) if f"rv{s}" not in got}
