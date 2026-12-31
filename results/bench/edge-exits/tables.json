@@ -1,0 +1,206 @@
+{
+ "corner": [
+  {
+   "reason": "not priced: the switch model has no cells",
+   "switches": 646,
+   "share": 0.786,
+   "median builds per switch": 21.0
+  },
+  {
+   "reason": "not measured; solver: no class key",
+   "switches": 89,
+   "share": 0.108,
+   "median builds per switch": 11
+  },
+  {
+   "reason": "not measured; solver: several candidate codes (halves disagree)",
+   "switches": 29,
+   "share": 0.035,
+   "median builds per switch": 1099
+  },
+  {
+   "reason": "hold",
+   "switches": 26,
+   "share": 0.032,
+   "median builds per switch": 360.0
+  },
+  {
+   "reason": "not measured; solver: class code accepted",
+   "switches": 19,
+   "share": 0.023,
+   "median builds per switch": 197
+  },
+  {
+   "reason": "failed a check (code outside its mux block (mux_outliers.json)",
+   "switches": 5,
+   "share": 0.006,
+   "median builds per switch": 4
+  },
+  {
+   "reason": "not measured; solver: fewer than 6 specimens",
+   "switches": 4,
+   "share": 0.005,
+   "median builds per switch": 1.0
+  },
+  {
+   "reason": "not measured; solver: class failed a check (contradicted by a corpus use)",
+   "switches": 2,
+   "share": 0.002,
+   "median builds per switch": 1063.0
+  },
+  {
+   "reason": "failed a check (cells differ from the driver measurement)",
+   "switches": 1,
+   "share": 0.001,
+   "median builds per switch": 1573
+  },
+  {
+   "reason": "edge numbering guard",
+   "switches": 1,
+   "share": 0.001,
+   "median builds per switch": 1
+  }
+ ],
+ "row Y20": [
+  {
+   "reason": "not priced: the switch model has no cells",
+   "switches": 945,
+   "share": 0.719,
+   "median builds per switch": 169
+  },
+  {
+   "reason": "hole rule: class codes don't apply next to the hole",
+   "switches": 325,
+   "share": 0.247,
+   "median builds per switch": 222
+  },
+  {
+   "reason": "not measured; solver: class code accepted",
+   "switches": 15,
+   "share": 0.011,
+   "median builds per switch": 15
+  },
+  {
+   "reason": "hold",
+   "switches": 11,
+   "share": 0.008,
+   "median builds per switch": 353
+  },
+  {
+   "reason": "not measured; solver: several candidate codes (halves disagree)",
+   "switches": 8,
+   "share": 0.006,
+   "median builds per switch": 153.5
+  },
+  {
+   "reason": "not measured; solver: class failed a check (contradicted by a corpus use)",
+   "switches": 3,
+   "share": 0.002,
+   "median builds per switch": 198
+  },
+  {
+   "reason": "certify passes; not in the strict table",
+   "switches": 2,
+   "share": 0.002,
+   "median builds per switch": 140.5
+  },
+  {
+   "reason": "edge numbering guard",
+   "switches": 2,
+   "share": 0.002,
+   "median builds per switch": 2.0
+  },
+  {
+   "reason": "not measured; solver: fewer than 6 specimens",
+   "switches": 2,
+   "share": 0.002,
+   "median builds per switch": 1.5
+  },
+  {
+   "reason": "failed a check (cells differ from the class measurement)",
+   "switches": 1,
+   "share": 0.001,
+   "median builds per switch": 8
+  }
+ ],
+ "interior (control)": [
+  {
+   "reason": "not priced: the switch model has no cells",
+   "switches": 1599,
+   "share": 0.749,
+   "median builds per switch": 21
+  },
+  {
+   "reason": "not measured; solver: class code accepted",
+   "switches": 178,
+   "share": 0.083,
+   "median builds per switch": 7.5
+  },
+  {
+   "reason": "certify passes; not in the strict table",
+   "switches": 97,
+   "share": 0.045,
+   "median builds per switch": 10
+  },
+  {
+   "reason": "not measured; solver: several candidate codes (halves disagree)",
+   "switches": 95,
+   "share": 0.044,
+   "median builds per switch": 243
+  },
+  {
+   "reason": "not measured; solver: fewer than 3 positions (class rule)",
+   "switches": 50,
+   "share": 0.023,
+   "median builds per switch": 10.5
+  },
+  {
+   "reason": "not measured; solver: no candidate code (empty)",
+   "switches": 45,
+   "share": 0.021,
+   "median builds per switch": 18
+  },
+  {
+   "reason": "not measured; solver: fewer than 6 specimens",
+   "switches": 34,
+   "share": 0.016,
+   "median builds per switch": 2.0
+  },
+  {
+   "reason": "hold",
+   "switches": 14,
+   "share": 0.007,
+   "median builds per switch": 2.0
+  },
+  {
+   "reason": "not measured; solver: class failed a check (contradicted by a corpus use)",
+   "switches": 11,
+   "share": 0.005,
+   "median builds per switch": 11
+  },
+  {
+   "reason": "failed a check (cells differ from the class measurement)",
+   "switches": 6,
+   "share": 0.003,
+   "median builds per switch": 3.5
+  },
+  {
+   "reason": "refusal (Quartus)",
+   "switches": 5,
+   "share": 0.002,
+   "median builds per switch": 25
+  },
+  {
+   "reason": "edge numbering guard",
+   "switches": 1,
+   "share": 0.0,
+   "median builds per switch": 1
+  },
+  {
+   "reason": "failed a check (code outside its mux block (mux_outliers.json)",
+   "switches": 1,
+   "share": 0.0,
+   "median builds per switch": 39
+  }
+ ]
+}

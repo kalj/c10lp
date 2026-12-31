@@ -1,0 +1,5 @@
+round 0: no legal placement for le0: its LAB set widened to the region 35,25,40,28
+round 1: net n279 fails; the place-only run can't place le2: its LAB set widened to the region 35,25,40,28
+round 2: net n190 fails and no pin-fed end has another LAB to go to ({'r_le86': 'X37Y28/LE2_FF', 'le121': 'X36Y28/LE11_LUT', 'le104': 'X36Y27/LE14_LUT'})
+FAILED: nextpnr place / route, assemble
+wall 9.01 s, max RSS 341848 KB

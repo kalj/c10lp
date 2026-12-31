@@ -1,0 +1,7 @@
+220 LEs (102 registered) -> out/npnr_uart_loop_b6.json
+round 0: no legal placement for le3: its LAB set widened to the region 10,14,17,19
+round 1: no legal placement for le2: its LAB set widened to the region 10,14,17,19
+round 2: net n188 fails; the place-only run can't place le0: its LAB set widened to the region 10,14,17,19
+round 3: net n299 fails and no pin-fed end has another LAB to go to ({'le177': 'X12Y17/LE13_LUT', 'le148': 'X11Y17/LE1_LUT'})
+FAILED: nextpnr place / route, assemble
+wall 19.29 s, max RSS 210308 KB

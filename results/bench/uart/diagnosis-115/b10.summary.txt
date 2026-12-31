@@ -1,0 +1,6 @@
+220 LEs (102 registered) -> out/npnr_uart_loop_b10.json
+round 0: net n243 fails; the place-only run can't place le3: its LAB set widened to the region 3,12,12,22
+round 1: net n168 fails; the place-only run can't place le0: its LAB set widened to the region 3,12,12,22
+round 2: net n129 fails and no pin-fed end has another LAB to go to ({'le69': 'X4Y14/LE7_LUT', 'le68': 'X3Y14/LE8_LUT', 'le67': 'X3Y14/LE9_LUT', 'le66': 'X4Y14/LE8_LUT', 'le65': 'X4Y14/LE2_LUT', 'le64': 'X4Y14/LE3_LUT', 'le63': 'X4Y14/LE4_LUT', 'le62': 'X4Y14/LE10_LUT', 'le61': 'X4Y14/LE9_LUT', 'le108': 'X5Y14/LE10_LUT'})
+FAILED: nextpnr place / route, assemble
+wall 36.94 s, max RSS 210748 KB
