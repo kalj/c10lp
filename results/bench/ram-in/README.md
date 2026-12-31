@@ -33,7 +33,7 @@ This replaces the X13-only result of 1b9de11, which is kept below for the record
      - C4_X12_Y9 I11 -> LI_X13_Y9 I71
      - C4_X24_Y8 I13 -> LI_X25_Y10 I55
      - R4_X23_Y10 I19 -> LI_X25_Y10 I17
-   - The 4th flag of the intermediate pass, R4_X22_Y11 I31 -> LI_X25_Y11 I45, passes with the 40 trial builds' extra uses.
+   - The 4th flag of the intermediate pass, R4_X22_Y11 I31 -> LI_X25_Y11 I45, is not tested here: with a 4th measurement use its code shrank to one cell (one-cell codes stay out).
 3. **Pooled test:**
 
 | verdict | X13 | X25 |
