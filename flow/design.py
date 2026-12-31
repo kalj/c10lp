@@ -20,6 +20,7 @@ openFPGALoader -c usb-blaster out/ypnr_TOP.rbf).
 """
 from __future__ import annotations
 
+import collections
 import json
 import os
 import re
@@ -40,6 +41,15 @@ REGIONS = os.environ.get("C10LP_REGIONS", REGIONS)
 # #114: the device starts every register at 0; one that starts at 1 is stored inverted (its inverters go into the LUTs around it),
 # before synth_intel's own step, which would keep the 1
 ONLY_INIT0 = "dfflegalize -cell $_DFFE_PN0P_ 0"
+# #96: a LAB has two clock enables, so a register file with one enable per word needs a LAB for every two words.  In a design
+# with many enables of a few registers each, those become logic, mostly in the LUT next to the register, which was unused
+FEW, MANY = 4, 16
+
+
+def small_enables(cells):
+    """how many clock enables serve at most FEW registers"""
+    n = collections.Counter(str(c["connections"]["ena"]) for c in cells if c["type"] == "dffeas" and c["connections"].get("ena", ["1"]) not in (["1"], ["0"], []))
+    return sum(1 for v in n.values() if v <= FEW)
 
 
 def run(cmd, what, env=None, fail=True):
@@ -101,11 +111,14 @@ def main() -> int:
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
         syn = f"{syn}; dffunmap -ce-only"
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
-    if any(c["type"] == "dffeas" and c["parameters"].get("power_up") == "high"
-           for c in json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()):
+    cells = json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
+    high = any(c["type"] == "dffeas" and c["parameters"].get("power_up") == "high" for c in cells)
+    small = small_enables(cells)
+    if high or small >= MANY:
         # only then: the step changes the order of the cells, and with it the placement of every design
-        run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {ONLY_INIT0}; {base} -run map_ffs:; write_json out/{top}.json"],
-            "Yosys (registers that start at 1, stored inverted)")
+        step = (ONLY_INIT0 if high else ONLY_INIT0 + "1") + (f" -mince {FEW + 1}" if small >= MANY else "")
+        run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {step}; {base} -run map_ffs:; write_json out/{top}.json"],
+            "Yosys (" + "; ".join(["registers that start at 1, stored inverted"] * high + [f"{small} clock enables of at most {FEW} registers, as logic"] * (small >= MANY)) + ")")
     if not hard and not is_rom:
         # #93 (Kepler): what a memory / multiply costs as logic, from the netlist (a quick pre-pass, ~0.02 s; catches
         # inferred memories a look at the source would miss): sizes, and the LEs the synthesised design uses
