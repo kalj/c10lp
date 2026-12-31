@@ -19,6 +19,7 @@ git clone -q "$HERE" "$W/c10lp"
 git clone -q "$NSRC" "$W/nextpnr"
 git -C "$W/nextpnr" checkout -q "$PIN"
 git -C "$W/nextpnr" apply "$W/c10lp/nextpnr/route-caps.patch"
+git -C "$W/nextpnr" apply "$W/c10lp/nextpnr/placer-region.patch"
 ln -s "$W/c10lp/nextpnr/uarch" "$W/nextpnr/himbaechel/uarch/c10lp"
 sed -i 's/^\(\s*set(HIMBAECHEL_UARCHES .*\))/\1 c10lp)/' "$W/nextpnr/himbaechel/CMakeLists.txt"
 grep -q "c10lp)" "$W/nextpnr/himbaechel/CMakeLists.txt" || { echo "STOP: could not add c10lp to HIMBAECHEL_UARCHES"; exit 2; }
