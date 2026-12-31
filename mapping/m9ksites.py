@@ -56,10 +56,11 @@ def reach(switches, m9):
     return spread(fw, [u for u in fw if u.startswith("LE_BUFFER_")]), spread(bw, lab)
 
 
-def labs_reached(fw, starts, limit=70, close=4) -> list | None:
+def labs_reached(fw, starts, limit=70, close=4, few=6) -> list | None:
     """None if a signal on these wires can be read in more than `limit` LABs, else the nearest of those LABs [[x, y], ...]: all
-    within as few wires as give at least `close` of them."""
-    seen, level, labs, near = set(starts), list(starts), set(), None
+    within as few wires as give at least `close` of them.  The same for a signal with a bottleneck: at most `few` new long wires
+    in the third step (q4 at X25_Y21: 1, at X13_Y25: 5; no design with a reader further away was routed there, 7 or more elsewhere)."""
+    seen, level, labs, near, step = set(starts), list(starts), set(), None, 0
     while level:
         up = []
         for w in level:
@@ -72,10 +73,13 @@ def labs_reached(fw, starts, limit=70, close=4) -> list | None:
                 if n not in seen:
                     seen.add(n)
                     up.append(n)
-        if len(labs) > limit:
-            return None
+        step += 1
         if near is None and len(labs) >= close:
             near = sorted(map(list, labs))
+        if step == 3 and near and sum(not w.startswith("LOCAL_") for w in up) <= few:
+            return near
+        if len(labs) > limit:
+            return None
         level = up
     return near or sorted(map(list, labs))
 
