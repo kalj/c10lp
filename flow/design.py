@@ -26,6 +26,8 @@ import re
 import subprocess
 import sys
 
+import eqproof
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 OUT = os.path.join(HERE, "out")
 REGIONS = "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10"
@@ -110,8 +112,7 @@ def main() -> int:
                              f"read_json out/{top}_ena.json; {sims}; {prep}; rename {top} gold; design -stash gold; "
                              f"read_json out/{top}.json; {sims}; {prep}; rename {top} gate; design -stash gate; "
                              f"design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; "
-                             f"equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 10; "
-                             f"equiv_induct -seq 10; equiv_status -assert"], cwd=HERE, capture_output=True, text=True)
+                             + eqproof.commands(10)], cwd=HERE, capture_output=True, text=True)
         if pr.returncode:
             print(pr.stdout[-800:] + pr.stderr[-800:])
             raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")

@@ -11,6 +11,8 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "flow"))
+import eqproof  # noqa: E402
 CASES = os.path.join(HERE, "tests", "f1", "arith_cases.v")
 TOPS = ["t_cnt", "t_add", "t_sub", "t_lt", "t_slt", "t_addk", "t_down", "t_updown", "t_addsub"]
 Y = lambda s: subprocess.run(["yosys", "-q", "-p", s], cwd=HERE, capture_output=True, text=True)
@@ -32,7 +34,7 @@ def prove(top: str, net: str, model: str) -> bool:
           f"read_verilog {net}; read_verilog {model}; hierarchy -top {top}; proc; flatten; rename {top} gate; "
           f"design -stash gate; "
           f"design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; "
-          f"equiv_make gold gate eq; hierarchy -top eq; equiv_simple -seq 5; equiv_induct -seq 5; equiv_status -assert")
+          + eqproof.commands(5))
     return r.returncode == 0
 
 

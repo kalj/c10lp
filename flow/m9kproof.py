@@ -9,7 +9,9 @@ it is cut out of both sides:
 Why that is enough: the block is synchronous, its output after a clock edge depends only on contents and on clock and
 address before it.  With equal contents, and equal outputs up to a step, equal clocks and addresses at that step (proven
 for every value of the free inputs) give equal outputs after it.  The first outputs, before any clock edge, are free,
-so nothing is assumed about them beyond both sides being the same block."""
+so nothing is assumed about them beyond both sides being the same block.  "Up to a step" includes the first steps from
+power-up, all registers 0: flow/eqproof.py.
+This is for a ROM.  In a RAM a data bit unread on one port can be read on another, so comparing only the read bits would be wrong."""
 from __future__ import annotations
 
 import copy
@@ -19,6 +21,8 @@ import os
 import re
 import subprocess
 import tempfile
+
+import eqproof
 
 ROM = "C10LP_M9K_ROM"
 PINS = {"PORT_R_CLK": 1, "PORT_R_ADDR": 9, "PORT_R_RD_DATA": 9}
@@ -75,7 +79,7 @@ def cut(mod: dict, order: list[str]) -> dict:
 
 
 PROVE = ("equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq {k}; equiv_induct -seq {k}; "
-         "equiv_status -assert")
+         "equiv_status -assert")                         # the induction step; its base case is eqproof.base(k)
 
 
 def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
@@ -88,12 +92,19 @@ def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
             f = os.path.join(td, "pair.json")
             json.dump({"modules": {"gold": cut(gold, [g for g, _ in way]), "gate": cut(gate, [t for _, t in way])}}, open(f, "w"))
             for k in (2, 10):
-                cmd = (f"read_json {f}; {load} hierarchy; proc; flatten; opt_clean; " + PROVE.format(k=k))
+                start = f"read_json {f}; {load} hierarchy; proc; flatten; opt_clean; "
+                cmd = start + PROVE.format(k=k)
                 p = subprocess.run(["yosys", "-p", cmd], capture_output=True, text=True)
                 m = re.findall(r"Of those cells (\d+) are proven and (\d+) are unproven", p.stdout)
                 if not m or (p.returncode != 0) != (int(m[-1][1]) > 0):
                     raise RuntimeError("m9kproof: Yosys did not finish the proof: " + (p.stderr.strip() or p.stdout[-300:])[-300:])
-                if p.returncode == 0:
-                    return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}"
                 last = f"{m[-1][1]} points unproven"
+                if p.returncode == 0:
+                    b = subprocess.run(["yosys", "-p", start + eqproof.base(k)], capture_output=True, text=True)
+                    if b.returncode == 0:
+                        return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}"
+                    if "proof did fail" not in b.stderr + b.stdout:
+                        raise RuntimeError("m9kproof: Yosys did not finish the base case: " + (b.stderr.strip() or b.stdout[-300:])[-300:])
+                    last = f"the two sides differ within {k} cycles of power-up"
+                    break
     return False, last
