@@ -5,7 +5,17 @@
   address pins             each pin's port code (out/m9k_strict.json, two cells): exactly one line per pin
   clock                    the global clock's cell for the block, and the row clock select of its region (the decoder's rule)
 Only a 512x9 ROM with all nine address pins connected is accepted; whatever doesn't fit is a problem, and a problem means no
-certificate.  The switches into and out of the block (entry_switches) are decoded like any other switch."""
+certificate.
+
+What this rests on (Kepler's review, #106, 31 Dec):
+  - The decompiler writes the clock as K.  That is right only because of the check here: the block's clock select, its global clock
+    cell, and a decoded row clock.  A decoded row clock has one meaning, the design's global clock: the rule knows that one select
+    code and requires its cleared cells; the bits of any other select fit no rule and are unknown to the decoder.
+  - Cells of the block that lie outside its band and never vary in Quartus's ROM builds can't be listed here.  The decoder's global
+    rule covers them: every bit that differs from the empty design has to be explained.  The same rule covers unused blocks.
+  - The proof takes the block as the library cell C10LP_M9K_ROM on both sides (same contents, address, clock).  That the hardware
+    block behaves as that cell (one clock of latency, no output register) is shown by Quartus's identical builds, not by the proof.
+A missing table (out/m9k_strict.json, out/entry106_codes.json) is an error, never an empty one.  The switches into and out of the block (entry_switches) are decoded like any other switch."""
 from __future__ import annotations
 
 import json

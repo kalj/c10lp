@@ -38,6 +38,12 @@ check("an output wire that reaches no LAB: that bit is missing",
       missing(f=fabric - {"R4_X14_Y6_N0_I4->LOCAL_INTERCONNECT_X15_Y6_N0_I4"}) == ["q4"])
 check("... a block's own line doesn't count as a LAB",
       missing(f=fabric - {"R4_X14_Y6_N0_I4->LOCAL_INTERCONNECT_X15_Y6_N0_I4"} | {"R4_X14_Y6_N0_I4->LOCAL_INTERCONNECT_X25_Y6_N0_I4"}) == ["q4"])
+near = lambda f, e=entry: M.build(e, ports, bufs, f)[S]["near"]  # noqa: E731
+check("a bit read in one LAB only: that LAB", near(fabric)[7] == [[15, 6]], near(fabric))
+far = fabric - {"R4_X14_Y6_N0_I7->LOCAL_INTERCONNECT_X15_Y6_N0_I7"} | {"R4_X14_Y6_N0_I7->C4_X2_Y6_N0_I0", "C4_X2_Y6_N0_I0->LOCAL_INTERCONNECT_X2_Y9_N0_I0"}
+check("... through more wires too (X13_Y14's q7)", near(far)[7] == [[2, 9]], near(far))
+many = fabric | {f"R4_X14_Y6_N0_I7->LOCAL_INTERCONNECT_X{x}_Y6_N0_I7" for x in range(14, 24)}
+check("a bit read in many LABs: no list", 7 not in near(many) and 6 in near(many), near(many))
 check("an address wire no LE output reaches: missing", missing(f=fabric - {"LE_BUFFER_X10_Y6_N0_I2->R4_X12_Y6_N0_I2"}) == ["address"])
 p = copy.deepcopy(ports)
 p["p3"]["logical codes"] = ["9x512,3,2"]

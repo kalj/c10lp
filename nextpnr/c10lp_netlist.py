@@ -68,8 +68,8 @@ def _certified_out_starts(ssp: str, lib_out: dict) -> set:
 
 def strict_rom_site(design: dict, roms: dict):
     """#106: (site, {pass-through LUT: LABs}) for a strict design's ROM: the C10LP_ROM_SKIP-th ready site from D5
-    (C10LP_ROM_SITE=X<x>_Y<y>: that one).  A data bit whose certified ways out all end on lines of a neighbouring LAB (q7 and q8 at
-    most sites) can only be read there: it gets a pass-through LUT in that LAB, and its readers go anywhere."""
+    (C10LP_ROM_SITE=X<x>_Y<y>: that one).  A data bit that can only be read in a few LABs ("near": q7 and q8 at most sites have
+    one way out) gets a pass-through LUT there, and its readers go anywhere."""
     if not roms:
         return None, {}
     if len(roms) > 1:
@@ -84,13 +84,13 @@ def strict_rom_site(design: dict, roms: dict):
     (rom,) = roms.values()
     for k, q in enumerate(rom["data"]):
         readers = [(d, p) for d in design.values() for p, n in d["inputs"].items() if n == q]
-        ways = [re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_", v) for v in sites[site]["outputs"][str(k)][1]]
-        if readers and all(ways):
+        near = sites[site]["near"].get(str(k))
+        if readers and near:
             for d, p in readers:
                 d["inputs"][p] = f"romexit_{k}"
             design[f"rx{k}"] = dict(mask=0xAAAA, inputs={"DATAA": q}, net=f"romexit_{k}", registered=False, q=None, src=f"romexit_{k}")
-            exits[f"rx{k}"] = sorted({(int(m[1]), int(m[2])) for m in ways})
-    return site, {i: [list(xy) for xy in v] for i, v in exits.items()}
+            exits[f"rx{k}"] = near
+    return site, exits
 
 
 def main() -> int:

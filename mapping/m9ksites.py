@@ -56,6 +56,25 @@ def reach(switches, m9):
     return spread(fw, [u for u in fw if u.startswith("LE_BUFFER_")]), spread(bw, lab)
 
 
+def labs_reached(fw, starts, limit=8) -> list | None:
+    """The LABs [[x, y], ...] a signal on these wires can be read in, None if more than `limit`."""
+    seen, todo, labs = set(starts), list(starts), set()
+    while todo:
+        w = todo.pop()
+        m = re.match(r"LOCAL_INTERCONNECT_(X\d+_)Y", w)
+        if m:
+            if m[1] not in BLOCK_COLS:
+                labs.add(tuple(map(int, re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_", w).groups())))
+                if len(labs) > limit:
+                    return None
+            continue
+        for n in fw.get(w, ()):
+            if n not in seen:
+                seen.add(n)
+                todo.append(n)
+    return sorted(map(list, labs))
+
+
 def match(want: dict) -> dict | None:
     """A different line for every address bit, or None."""
     at = {}
@@ -93,13 +112,18 @@ def build(entry, ports, bufs, switches) -> dict:
     buf = {int(k.split(",")[1]): int(k.split(",")[2]) for k in bufs if k.split(",")[0] == LAYOUT}
     if sorted(port) != list(range(NA)) or sorted(buf) != list(range(ND)) or any(b != k for k, b in buf.items()):
         raise SystemExit(f"m9ksites: ports {sorted(port)}, buffers {buf}: not one port code for every address bit and buffer k for data bit k")
+    fw = collections.defaultdict(list)
+    for h in switches:
+        if "->" in h and h not in entry:
+            fw[h.split("->")[0]].append(h.split("->")[1])
     sites = {}
     for s in sorted(set(lines) | set(outs), key=lambda s: tuple(map(int, re.findall(r"\d+", s)))):
         p = {k: {ln: c for ln, c in sorted(port[k].items()) if ln in lines[s]} for k in range(NA)}
         q = {b: [buf[b], outs[s].get(buf[b], [])] for b in range(ND)}
         used = sorted({ln for c in p.values() for ln in c})
         missing = [f"q{b}" for b in q if not q[b][1]] + ([] if match(p) else ["address"]) + (["clock"] if s in OTHER_CLOCK else [])
-        sites[s] = {"ready": not missing, "missing": missing, "lines": {ln: lines[s][ln] for ln in used}, "ports": p, "outputs": q}
+        near = {b: labs_reached(fw, q[b][1]) for b in q if q[b][1]}
+        sites[s] = {"near": {b: n for b, n in near.items() if n}, "ready": not missing, "missing": missing, "lines": {ln: lines[s][ln] for ln in used}, "ports": p, "outputs": q}
     return sites
 
 

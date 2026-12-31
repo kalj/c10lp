@@ -71,6 +71,11 @@ quiet = [k for k, (b, c) in F.items() if not D.decode(b, set(), c, ports)["probl
 check(f"{len(F)} faulty blocks are each a problem", not quiet, quiet)
 z = D.decode(write({B.cell(site, (260, -20))}, (), good), {B.cell(site, (260, -20))}, rc, ports)
 check("the same bit is accepted as part of a decoded switch", not z["problems"], z["problems"])
+edges = {f"frame {f:+d}": D.decode(write({B.cell(site, (f, -20))}, (), good), set(), rc, ports)["problems"] for f in (-16, -15, 283, 284)}
+check("a stray bit in the band's first and last two frames is a problem", all(edges.values()), [k for k, v in edges.items() if not v])
+on2, off2 = B.block_cells("X25_Y15", (9, 512), [0] * 512, "BUF")
+z = D.decode(write(on2, off2, good), set(), rc | {(21, 15)}, ports)
+check("a second block switched on with nothing attached is a problem", any("X25_Y15" in t for t in z["problems"]), z["problems"][:3])
 z = D.decode(base, set(), rc, ports)
 check("the empty design has no block", not z["blocks"] and not z["problems"] and not z["set"])
 print("PASS" if ok else "FAIL")
