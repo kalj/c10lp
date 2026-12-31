@@ -16,6 +16,7 @@ and the regions start again.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -65,9 +66,20 @@ def fmax(text: str) -> float | None:
     return min(last.values()) if last else None
 
 
+def binary() -> str:
+    """The first 16 digits of the nextpnr binary's sha256: `make strict-db` copies build/ over build-strict/, so a patched binary put only
+    in the latter was silently replaced (31 Dec: runs described as patched weren't, and a placer hang came back)."""
+    try:
+        with open(NPNR, "rb") as f:
+            return hashlib.file_digest(f, "sha256").hexdigest()[:16]
+    except OSError:
+        return "?"
+
+
 def main() -> int:
     """route(); if it finds nothing that meets the target, the fastest complete route it saw (#96: the UART in three small boxes)."""
     slow = {}
+    print(f"nextpnr binary: {binary()}", flush=True)
     rc = route(slow)
     if rc and slow.get("mhz", 0) >= SLOW_OK > 0:
         print(f"round {slow['round']}: routed with {slow['how']}, slower than the target: {slow['mhz']:.0f} MHz by nextpnr's estimate", flush=True)

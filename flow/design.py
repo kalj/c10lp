@@ -216,7 +216,7 @@ def main() -> int:
                   "nextpnr place / route, assemble", env, fail=last)
         if out is not None:
             break
-    print("\n".join(ln for ln in out.splitlines() if ln.startswith(("round", "  bundle")) or "LEs from" in ln))
+    print("\n".join(ln for ln in out.splitlines() if ln.startswith(("round", "  bundle", "nextpnr binary")) or "LEs from" in ln))
     rbf = os.path.join(OUT, f"ypnr_{top}.rbf")
     # the tables this build used: tablefp's fingerprint of the inputs (issue #16: the earlier hash covered every tracked
     # out/*.json, outputs such as out/regress.json too, so it changed on every regression run)
