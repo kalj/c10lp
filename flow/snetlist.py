@@ -540,11 +540,19 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
                   else Reason("failed", "proof attempted and failed, memory contents equal")), p
 
 
-def source_refused(answer, why: str) -> bool:
-    """Is the design refused on prove_source()'s answer?  Different: yes.  A proof that was tried and failed: yes too (Karl,
-    2026-12-31, #113), it may hide a late difference.  Out of time: a note, if the first cycles and a long simulation were
-    compared; if not even they finished, refused (Kepler, #113).  By .kind, never by the text; without one: refused."""
-    return answer is not True and getattr(why, "kind", None) != "timeout"
+def prove_source_patiently(src: str, top: str, limit: int = 60, prove=prove_source):
+    """prove_source(), repeated once with ten times the limit if it ran out of time, so that a busy machine doesn't decide (#113)"""
+    first = prove(src, top, limit=limit)
+    if first[0] is not None or getattr(first[1], "kind", None) not in ("timeout", "not compared"):
+        return first
+    print(f"source proof out of time ({limit} s a step): once more with {10 * limit} s a step", flush=True)
+    return prove(src, top, limit=10 * limit)
+
+
+def source_refused(answer, _why: str = "") -> bool:
+    """Is the design refused on prove_source()'s answer?  Everything but a proof: different, tried and failed (it may hide a late
+    difference), and out of time too (#113): the verdict must not depend on how fast or busy the machine is."""
+    return answer is not True
 
 
 def main() -> int:
@@ -567,7 +575,7 @@ def main() -> int:
     print(f"EQUIVALENT (Yosys: {how})" if ok else "NOT PROVEN EQUIVALENT")
     if not ok:
         print("\n".join((p.stdout + p.stderr).strip().splitlines()[-8:]))
-    sok, show, sp = prove_source(v, top)
+    sok, show, sp = prove_source_patiently(v, top)
     if sok is False:
         print("\n".join((sp.stdout + sp.stderr).strip().splitlines()[-4:]))
         print(f"NOT PROVEN: the synthesized netlist: {show} (a register that an asynchronous control sets needs a starting value of 1)")
@@ -575,7 +583,7 @@ def main() -> int:
     if source_refused(sok, show):
         print(f"NOT PROVEN: the synthesized netlist against the source: {show}")
         return 1
-    print(f"SOURCE EQUIVALENT to the synthesized netlist (Yosys: {show})" if sok else f"NOTE: synthesis against the source undecided: {show}")
+    print(f"SOURCE EQUIVALENT to the synthesized netlist (Yosys: {show})")
     # problems (an untraced source became 1'b1) make the proof meaningless: not proven (review T3)
     if problems:
         print(f"NOT PROVEN: {len(problems)} decompile problems")

@@ -86,20 +86,29 @@ with tempfile.TemporaryDirectory() as td:
     r = S.prove_source(v, "t", net, limit=10)
     eqproof.pairs_by_simulation = real
     check(f"{len(got)} pairs exchanged, and what {len(gone)} registers without a namesake are: undecided, not proven", len(got) == 5 and len(gone) == 4 and r[0] is None, (got, gone, r[:2]))
-    check("... and refused, if the proof was tried and failed rather than out of time",
-          S.source_refused(*r[:2]) is (r[1].kind != "timeout"), r[:2])
-    check("refused: different, proof failed; not refused: proven, out of time",
+    check("... and refused",
+          S.source_refused(*r[:2]), r[:2])
+    check("refused: different, proof failed; out of time; not refused: proven",
           [S.source_refused(*x) for x in ((False, S.Reason("different", "x")), (None, S.Reason("failed", "x")), (None, S.Reason("not compared", "x")),
-                                          (True, "by name"), (None, S.Reason("timeout", "x")))] == [True, True, True, False, False])
+                                          (True, "by name"), (None, S.Reason("timeout", "x")))] == [True, True, True, False, True])
     check("... and refused without a kind, whatever the text says", S.source_refused(None, "no proof in time (60 s a step)"))
+    # out of time: once more with ten times the limit, and only then (#113)
+    for what, answers, want in (("proven the first time", [(True, "x", None)], [60]), ("failed", [(None, S.Reason("failed", "x"), None)], [60]),
+                                ("different", [(False, S.Reason("different", "x"), None)], [60]),
+                                ("out of time, then proven", [(None, S.Reason("timeout", "x"), None), (True, "x", None)], [60, 600]),
+                                ("nothing compared, then failed", [(None, S.Reason("not compared", "x"), None), (None, S.Reason("failed", "x"), None)], [60, 600]),
+                                ("out of time twice", [(None, S.Reason("timeout", "x"), None)] * 2, [60, 600])):
+        asked, left = [], list(answers)
+        got = S.prove_source_patiently("v", "t", prove=lambda _v, _t, limit: (asked.append(limit), left.pop(0))[1])
+        check(f"{what}: asked with {want} s", asked == want and not left and got is answers[-1], (asked, got))
     # Kepler (#113): every step out of time, so nothing was compared: refused, also for the right netlist
     r = S.prove_source(v, "t", net, limit=0.01)
     check("nothing finishes in time: not compared, refused", r[0] is None and r[1].kind == "not compared" and S.source_refused(*r[:2]), (r[:2], r[1].kind))
-    # the proofs out of time, both comparisons finished: a note; the simulation cut short: refused
+    # the proofs out of time, both comparisons finished: refused as well (#113); the simulation cut short: refused
     real_run = eqproof.run
     eqproof.run = lambda load, cmd, **k: real_run(load, cmd, **k) if "-maxsteps 20" in cmd else (_ for _ in ()).throw(subprocess.TimeoutExpired("yosys", 1))
     r = S.prove_source(v, "t", net, limit=60)
-    check("only the proofs out of time: a note", r[0] is None and r[1].kind == "timeout" and not S.source_refused(*r[:2]), (r[:2], getattr(r[1], "kind", None)))
+    check("only the proofs out of time: refused", r[0] is None and r[1].kind == "timeout" and S.source_refused(*r[:2]), (r[:2], getattr(r[1], "kind", None)))
     real_late = eqproof.late_difference
     for cut in ((False, "99999 cycles"), (None, "no long simulation: x")):
         eqproof.late_difference = lambda *a, **k: cut
