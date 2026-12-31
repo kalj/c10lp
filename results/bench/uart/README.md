@@ -121,7 +121,7 @@ All 3 named failing nets of the first build (n293, n188, n299) are LE13 / LE15 c
 | LE6 | local line | 2,100 | 2,065 | 144,402 |
 
 - **Certified share:** 32-41% of the exits Quartus used from LE13 / LE15 are certified, against 64-98% for LE6.
-- **Evidence:** the corpus has about 20-30 times fewer uses from these positions (about 20 builds per distinct switch, against about 250 for LE6). So 6,857 seen-but-uncertified exits have thin evidence.
+- **Evidence:** the corpus has 18-29 times fewer uses from these positions than from LE6 (17-25 builds per distinct switch, against about 190 for LE6). So the 6,957 seen-but-uncertified exits (LE13 3,238, LE15 3,719) have thin evidence.
 - Per buffer index: `debug/exits.json`.
 
 **Not done:** Quartus's own unconstrained build of this design, to see which switches its LE13 / LE15 sums use. Our flow's Quartus runs keep our placement, and an unconstrained build with route back-annotation would need a new project setup. The corpus counts above answer the question in aggregate.
