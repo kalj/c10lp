@@ -10,6 +10,7 @@ contents, address source (counter, counter with a pin, shift register), and a re
 place of its own, so that any swapped or missing bit changes the function (a rotation by 3 or 6 would leave bits unread: Quartus
 drops those and packs the others onto other pins, so its build can't be compared).  A certified design that differs although Quartus
 followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared"."""
+import collections
 import concurrent.futures as cf
 import json
 import os
@@ -56,6 +57,30 @@ def box(site: str) -> str:
     return f"{clip(x - 8, y - 4, x + 8, y + 4)};{clip(1, 1, x + 8, y + 6)}"
 
 
+def contents_control(top: str, site: str, words: int, rnd: random.Random) -> list:
+    """Criterion A8 of #106: one contents bit of our file changed (its checksums corrected), three times; [did the comparison with Quartus's
+    build report exactly that cell?].  A comparison that is blind to the contents would call wrong ROMs identical."""
+    sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+    import lutpatch
+    import m9kpatch
+    import rbfgeom
+    import ycheck
+    q = open(os.path.join(OUT, f"quartus_{top}_forced.rbf"), "rb").read()
+    mine = open(os.path.join(OUT, f"ypnr_{top}.rbf"), "rb").read()
+    g, seen = rbfgeom.infer(q), []
+    for _ in range(3):
+        # an address input that isn't connected reads 1: a ROM of fewer words is at the top of the block
+        f, by, b = m9kpatch.cell(site, 512 - words + rnd.randrange(words), rnd.randrange(9))
+        x, o = bytearray(mine), g.preamble + f * g.frame + by
+        x[o] ^= 1 << b
+        lutpatch.patch_crc(x, g)
+        w = m9kpatch.header_weight(f, by, b)
+        lutpatch.set_header_sum(x, (lutpatch.header_sum(mine) + (w if x[o] >> b & 1 else -w)) % (1 << 32))
+        seen.append(bool(ycheck.whole_file(bytes(x), q)) and set(ycheck.E.core_diff(bytes(x), q)) - {ycheck.RCF_MODE_BIT} == {(f, by, b)}
+                    and not ycheck.whole_file(mine, q))
+    return seen
+
+
 def one(site: str, seed: int) -> dict:
     top, rnd, t0 = f"rv{seed}", random.Random(seed), time.time()
     size, addr = partial(rnd) if os.environ.get("RV_PARTIAL") == "1" else (512, "a")
@@ -74,6 +99,9 @@ def one(site: str, seed: int) -> dict:
             return -1, "time-out"
     rc, o = run("flow/design.py", f"out/{top}.v", top, "--strict", "--no-check")
     rec["seconds"] = round(time.time() - t0)
+    said = re.search(r"SOURCE EQUIVALENT[^\n]*|NOTE: synthesis against the source[^\n]*|NOT PROVEN: the synthesized[^\n]*", o)
+    rec["source"] = "none" if not said else "proven, contents compared" if "memory contents compared" in said[0] else \
+        "proven" if said[0].startswith("SOURCE") else said[0][:200]
     rec["certified"] = rc == 0 and "STRICT: certified by construction" in o and "EQUIVALENT (" in o and "REFUSED" not in o
     if not rec["certified"]:
         why = [ln for ln in o.splitlines() if "REFUSED" in ln or "Error" in ln or "error" in ln or "not measured" in ln or "fails" in ln]
@@ -84,6 +112,8 @@ def one(site: str, seed: int) -> dict:
     rec["honoured"] = h and [int(h[1]), int(h[2])]
     if h and d and h[1] == h[2]:                         # no comparison isn't a difference: "identical" stays None
         rec["identical"] = "whole file: identical to Quartus's except the RCF-mode bit" in o
+    if rec["identical"]:
+        rec["contents_control"] = contents_control(top, site, size, rnd)
     if not rec["identical"]:
         rec["why"] = d[0][:300] if d else o[-300:]
     return rec
@@ -108,7 +138,11 @@ def main() -> int:
     print(f"{len(got)} designs, {len(cert)} certified, {sum(r['identical'] is True for r in cert)} identical, "
           f"{sum(r['identical'] is None for r in cert)} not compared, {len(false)} false certificates {false}; "
           f"sites with an identical design: {len({r['site'] for r in cert if r['identical']})} of {len(ready)}")
-    return 1 if false else 0
+    blind = [k for k, r in got.items() if not all(r.get("contents_control", [True]))]
+    src = collections.Counter(r.get("source", "not stored") for r in cert)
+    print(f"source check of the certified: {dict(src)}; a changed contents bit reported: "
+          f"{sum(sum(r.get('contents_control', [])) for r in cert)} of {sum(len(r.get('contents_control', [])) for r in cert)}")
+    return 1 if false or blind else 0
 
 
 if __name__ == "__main__":
