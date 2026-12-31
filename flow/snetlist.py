@@ -318,6 +318,8 @@ def _methods(eqproof) -> list:
     # bounds completeness, not soundness), and depth 10 took ~4.8 s where depth 2 proved the same design in ~0.2 s
     return [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2",
              eqproof.commands(2)),
+            ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 1 then 2",
+             eqproof.commands(1, 2)),
             ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
              eqproof.commands(10)),
             ("miter of the outputs, SAT with temporal induction from all-zero registers",
@@ -411,7 +413,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         except subprocess.TimeoutExpired:
             return subprocess.CompletedProcess([], None, "", f"stopped after {limit} s\n")
     compare = 5 * limit                                  # for the two comparisons a certificate without a proof rests on
-    two, ten, miter = _methods(eqproof)
+    two, both, ten, miter = _methods(eqproof)
     simulated = 100_000                                  # cycles of the long simulation
     late = False                                         # did a step run out of time?
     p = run(two[1])
@@ -423,7 +425,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     slow = p.returncode is None                          # no answer in time: only the pairing by simulation is tried after it
     if p.returncode:
         return False, Reason("different", "it differs from the source within the first cycles, or can't be compared"), p
-    for how, cmd in () if slow else (ten, miter):
+    for how, cmd in () if slow else (both, ten, miter):
         p = run(cmd)
         late |= p.returncode is None
         if p.returncode == 0:
@@ -436,7 +438,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     if pairs:
         for side, mod in enumerate(("gold", "gate")):
             load += f"cd {mod}; " + "".join(f"rename {p[side]} pair_{i}; " for i, p in enumerate(pairs)) + "cd ..; "
-        for how, cmd in (two, ten):
+        for how, cmd in (two, both, ten):
             p = run(cmd)
             late |= p.returncode is None
             if p.returncode == 0:

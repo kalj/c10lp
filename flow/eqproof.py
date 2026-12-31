@@ -177,10 +177,15 @@ def late_difference(load: str, clock: str, cycles: int = 100_000, **kw) -> tuple
         return None, "no long simulation: " + " ".join(said[-200:].split())
 
 
-def commands(depth: int) -> str:
-    """The proof, after the two modules are loaded; Yosys exits with an error unless both halves hold."""
-    return (f"design -save loaded; {_MAKE}equiv_simple -seq {depth}; equiv_induct -seq {depth}; equiv_status -assert; "
-            f"design -load loaded; {base(depth)}")
+def commands(*depths: int) -> str:
+    """The proof, after the two modules are loaded; Yosys exits with an error unless both halves hold.
+
+    Several depths: one after the other on the same points.  equiv_induct assumes earlier agreement only of the points not proven yet, so a
+    point behind one that equiv_simple has proven can stay open at one depth and be proven at another (SERV, #96: p1 at 1, dlo at 2).  Each
+    step says: if all points agreed in the last DEPTH cycles, this one agrees now.  So all of them together, which equiv_status demands, give
+    the induction for the largest depth, and the base case covers that one."""
+    steps = " ".join(f"equiv_simple -seq {d}; equiv_induct -seq {d};" for d in depths)
+    return f"design -save loaded; {_MAKE}{steps} equiv_status -assert; design -load loaded; {base(max(depths))}"
 
 
 def base(depth: int) -> str:
