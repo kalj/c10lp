@@ -12,3 +12,4 @@
 - Run 2, control: three contents bits of each of our files changed, one at a time, with the checksums corrected. The comparison reported exactly
   that cell in 222 of 222.
 - Run 1, not certified: 6 without a route (router1 still at its old limit), 1 refused by the decoder. Its source check wasn't stored.
+- Run 2 used nextpnr without `placer-region.patch` (binary e6480e310879e6a0); see the correction in `../r10/README.md`.

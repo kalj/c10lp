@@ -1,6 +1,8 @@
 # ROM validation on the released tables (#106, Tycho, 31 Dec)
 
-research/106-small f434c81: master 4bb6da5 (edge switches in) + the M9K entry, `placer-region.patch`, router1 limit 600.
+research/106-small f434c81: master 4bb6da5 (edge switches in) + the M9K entry, router1 limit 600.
+**Correction, 31 Dec 15:10:** this note said the run used `placer-region.patch`. It didn't: `make strict-db` had copied the unpatched nextpnr
+(binary e6480e310879e6a0) over the patched one at 12:28, before the run. The certificates don't depend on it; a refusal may.
 `mapping/romval.py 185 360000 --jobs 5`: 185 fresh random designs, 5 at each of the 37 usable sites.
 
 - **178 certified, 178 identical to Quartus's build, 0 different.** All 37 sites have an identical design.
