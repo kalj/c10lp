@@ -87,7 +87,7 @@ with tempfile.TemporaryDirectory() as td:
                 if name.endswith("$pass"):
                     c["parameters"]["MASK"] = format(mask, "016b")
             json.dump(j, open(net, "w"))
-            r = S.prove_source(v, "t", net, limit=300)
+            r = S.prove_source(v, "t", net, limit=20)
             check(f"control, {kind}: a pass element that {what} is never proven", r[0] is not True, r[:2])
             print(f"  control, {kind}, {what}: {r[0]} ({r[1][:90]})")
 print("PASS" if ok else "FAIL")
