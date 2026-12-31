@@ -47,7 +47,7 @@ Result:
 
 **Result:**
 - **279 clean, 17 flagged**; the flagged cells are listed per hop with their rates.
-- 6 of the flagged hops repeat across their class (e.g. R4_X22 I17 -> LI_X25 I15 at 3 sites: relative [-26,-39]).
+- 7 of the flagged hops repeat across their class (e.g. R4_X22 I17 -> LI_X25 I15 at 3 sites: relative [-26,-39]).
 - Control (2-cell codes into the same lines, one cell hidden): **581/583** flagged.
   - One miss has 3 uses.
   - The other (X13_Y27 LI I53 -> control input I0, 19 uses) most likely has the hidden cell removed as explained by another routed switch that shares it.
