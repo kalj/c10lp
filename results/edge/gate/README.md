@@ -76,3 +76,27 @@ dual, the one (e) below stays (e).
 7 of the 9 are (a) under the rule as written, 8 under the amended dual.
 
 No decoded builds or netlists: only switch names, table code bits and counts.
+
+## Notes added after Kepler's review (#74, comment 8248647532)
+**Completeness check of the class-(b) one-cell codes (condition 3):** `complete/`. 9,515 switches (Kepler's 6,722 + 2,793 C4->LI): 0 hits, 0 too few, 249 near misses on 164 switches. Controls 30/30.
+
+**2,931 vs 2,697 certified identical designs:**
+
+| Run | Commit | Result files (`*-run/res_*.json`) | Certified identical |
+|---|---|---|---|
+| ev1 | cf46e53 (research/106-outputs, entry regenerated there) | res_b1_low (137), res_b1_mid (77), res_fc_rebuild (0), res_t_low (10), res_t_mid (10) | 234 |
+| ev2 | 04ac351 | res_b1_low 250, res_b1_mid 245, res_b2_low 250, res_b2_mid 245, res_b3_top 149, res_rd_rd 1, res_t_low 10, res_t_mid 10 | 1,160 |
+| ev3 | 04ac351 | res_p_r1 20, res_p_r21 20, res_p_top 20, res_m_r21 200, res_m2_r21 200, res_m_top 199 | 659 |
+| ev4 | 0aa0f1a | res_p_A..D 20 each, res_m_A 200, res_m_B 198, res_m_C 200, res_m_D 200 | 878 |
+
+- 2,931 = ev1 + ev2 + ev3 + ev4 (27 files), the count class (a) uses here.
+- 2,697 = ev2 + ev3 + ev4: the runs since the restart, at 04ac351 / 0aa0f1a.
+- ev1 ran an older build of the entry: 25,669 switches, sorted-name sha 38de7bda41db3111, files entry74_codes 1e221df2d4f77d06 / keys e0e47c13f5b92751.
+  - 271 class-(a) switches rest on ev1 designs alone.
+  - All 271 have the same code in ev1's entry as at 0aa0f1a (checked against c10lp-ev1/out/entry74_keys.json).
+  - Without ev1, class (a) would be 7,053 (rule as written) and those 271 would be (b).
+
+**How 0aa0f1a's code files were checked against 04ac351's:**
+- `git diff --quiet 04ac351 0aa0f1a -- out/entry74_keys.json out/entry74_codes.json` exits 0 (no difference).
+- The git blobs are identical: keys 3bfa8fc9dea4, codes a05032226528 at both commits.
+- The sorted-name sha256 of "heldout" is d5b317beecbe1382 at both.
