@@ -86,8 +86,8 @@ def read(path: str, top: str):
             luts[name] = dict(mask=mask, inputs=ins, out=conn["S"],
                               arith=dict(cin=None if start or ci in (None, "1'b0", "1'b1") else ci,
                                          cout=conn.get("CO"), start=start))
-        elif c["type"] == "C10LP_M9K_ROM":
-            continue                                       # M8: an M9K ROM (yosys/c10lp_m9k.txt), read by roms()
+        elif c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM"):
+            continue                                       # M8: an M9K ROM (yosys/c10lp_m9k.txt), read by roms(); a RAM (#106), by rams()
         elif c["type"] == "C10LP_MUL18":
             continue                                       # M10: an embedded multiplier (c10lp_mul_map.v), muls()
         else:
@@ -224,6 +224,23 @@ def roms(path: str, top: str) -> dict:
         con = c["connections"]
         out[name] = dict(init=words, addr=[bitname(b) for b in con["PORT_R_ADDR"]],
                          clk=bitname(con["PORT_R_CLK"][0]), data=[bitname(b) for b in con["PORT_R_RD_DATA"]])
+    return out
+
+
+def rams(path: str, top: str) -> dict:
+    """#106: the netlist's M9K RAMs (one write port, one read port): {name: {"init": 512 words of 9 bits (x = 0), "clk": net, "pins": {"A0".."A8"
+    the write address, "B0".."B8" the read address, "D0".."D8" the data, "WE"}: nets or 1'b0 / 1'b1, "data": [9 nets]}}.  One clock, or stop."""
+    out = {}
+    for name, c in json.load(open(path))["modules"][top]["cells"].items():
+        if c["type"] != "C10LP_M9K_RAM":
+            continue
+        con, bits = c["connections"], [int(b) for b in reversed(c["parameters"]["INIT"].replace("x", "0"))]
+        clocks = {bitname(con[p][0]) for p in ("CLK_C", "PORT_R_CLK", "PORT_W_CLK")}
+        if len(clocks) != 1:
+            raise SystemExit(f"{name}: a RAM with more than one clock ({', '.join(sorted(clocks))}) isn't supported")
+        pins = {f"{p}{k}": bitname(b) for p, port in (("A", "PORT_W_ADDR"), ("B", "PORT_R_ADDR"), ("D", "PORT_W_WR_DATA")) for k, b in enumerate(con[port])}
+        out[name] = dict(init=[sum(bits[9 * w + k] << k for k in range(9)) for w in range(512)], clk=clocks.pop(),
+                         pins={**pins, "WE": bitname(con["PORT_W_WR_EN"][0])}, data=[bitname(b) for b in con["PORT_R_RD_DATA"]])
     return out
 
 

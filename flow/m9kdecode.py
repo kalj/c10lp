@@ -41,6 +41,11 @@ def enabled() -> bool:
 def entry_switches() -> dict:
     """{(source, destination): cells} of the M9K entry."""
     d = json.load(open(os.path.join(OUT, "entry106_codes.json")))
+    if ram_on():                                         # a switch in both must have one code
+        more = json.load(open(os.path.join(OUT, "entry106ram_codes.json")))
+        if bad := [h for h in more if h in d and not h.startswith("_") and sorted(map(tuple, d[h])) != sorted(map(tuple, more[h]))]:
+            raise SystemExit(f"entry106ram: another code than entry106 for {bad[:3]}")
+        d = {**more, **d}
     return {tuple(h.split("->")): frozenset(tuple(c) for c in cells) for h, cells in d.items() if not h.startswith("_")}
 
 
@@ -112,7 +117,7 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None, proven: 
 
 def ram_on() -> bool:
     """C10LP_RAM106=1: RAMs in M9K blocks (#106, in development; needs Karl's decision before it is ever a default)"""
-    return enabled() and os.environ.get("C10LP_RAM106") == "1"
+    return tablefp.ram_on()
 
 
 def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: dict | None = None) -> None:

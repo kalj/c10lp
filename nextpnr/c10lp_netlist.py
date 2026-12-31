@@ -106,6 +106,38 @@ def strict_rom_site(design: dict, roms: dict):
     return site, exits, steer
 
 
+def strict_ram_site(design: dict, rams: dict):
+    """#106, in development (C10LP_RAM106=1): strict_rom_site() for a RAM (out/m9kram_strict.json, same fields, "pins" for its 28 inputs).
+    A pin that only a few LEs can drive gets a pass-through LUT in one of them, unless it has the same driver as another such pin."""
+    if len(rams) != 1:
+        raise SystemExit("one block memory per design")
+    table = json.load(open(os.path.join(HERE, "out", "m9kram_strict.json")))["sites"]
+    pos = lambda s: tuple(map(int, re.match(r"X(\d+)_Y(\d+)$", s).groups()))  # noqa: E731
+    ready = sorted((s for s, x in table.items() if x["ready"]), key=lambda s: (abs(pos(s)[0] - 6) + abs(pos(s)[1] - 6), s))
+    want, skip = os.environ.get("C10LP_ROM_SITE"), int(os.environ.get("C10LP_ROM_SKIP", "0"))
+    if want and want not in ready or skip >= len(ready):
+        raise SystemExit(f"not a ready M9K site for a RAM: {want or skip} ({' '.join(ready)})")
+    site, exits, steer = want or ready[skip], {}, {}
+    (ram,), here = rams.values(), table[want or ready[skip]]
+    for k, q in enumerate(ram["data"]):
+        readers = [(d, p) for d in design.values() for p, n in d["inputs"].items() if n == q]
+        if readers and here["near"].get(str(k)):
+            for d, p in readers:
+                d["inputs"][p] = f"ramexit_{k}"
+            design[f"rx{k}"] = dict(mask=0xAAAA, inputs={"DATAA": q}, net=f"ramexit_{k}", registered=False, q=None, src=f"ramexit_{k}")
+            exits[f"rx{k}"] = here["near"][str(k)]
+    for pin, a in ram["pins"].items():
+        if a.startswith("1'b"):
+            raise SystemExit(f"RAM pin {pin} is constant: not supported")
+        if a in ram["data"] or a not in {d["q"] if d["registered"] else d["net"] for d in design.values()} or here["from"].get(pin):
+            # from the block itself, from a pin of the chip, or where only a few LEs reach: through a LUT
+            design[f"ri{pin}"] = dict(mask=0xAAAA, inputs={"DATAA": a}, net=f"ramentry_{pin}", registered=False, q=None, src=f"ramentry_{pin}")
+            ram["pins"][pin], exits[f"ri{pin}"] = f"ramentry_{pin}", here["from"].get(pin) or here["drive"]
+        elif here["drive"]:
+            steer |= {i: here["drive"] for i, d in design.items() if (d["q"] if d["registered"] else d["net"]) == a}
+    return site, exits, steer
+
+
 def main() -> int:
     args = sys.argv[1:]
     io = "--io" in args
@@ -126,7 +158,10 @@ def main() -> int:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
     design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
     roms = ynet.roms(path, top)
-    rom_site, rom_exits, rom_steer = strict_rom_site(design, roms) if strict_rom() else (None, {}, {})
+    rams = ynet.rams(path, top)
+    if rams and (roms or not (strict_rom() and tablefp.ram_on())):
+        raise SystemExit("a RAM in a memory block: C10LP_RAM106=1 in strict mode only, and no ROM beside it (#106, in development)")
+    rom_site, rom_exits, rom_steer = strict_ram_site(design, rams) if rams else strict_rom_site(design, roms) if strict_rom() else (None, {}, {})
     chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
     if carry:
         by_src = {d["src"]: i for i, d in design.items()}
@@ -263,6 +298,13 @@ def main() -> int:
         cells[f"rom_{name}"] = dict(type="M9K_ROM", parameters={}, attributes={},
                                     port_directions={k: "output" if k.startswith("Q") else "input" for k in conn},
                                     connections=conn)
+    for name, r in rams.items():
+        if r["clk"] != clk:
+            raise SystemExit(f"{name}: the RAM's clock must be the design's clock")
+        conn = {"CLK": [bit(clk)], **{pin if pin == "WE" else f"{pin[0]}[{pin[1]}]": [bit(a)] for pin, a in r["pins"].items()},
+                **{f"Q[{k}]": [bit(q)] for k, q in enumerate(r["data"]) if q in used}}
+        cells[f"ram_{name}"] = dict(type="M9K_RAM", parameters={}, attributes={}, connections=conn,
+                                    port_directions={k: "output" if k.startswith("Q") else "input" for k in conn})
     # M10: embedded multipliers (yosys/c10lp_mul_map.v): a DSP_MUL cell at the multiplier site nearest the output
     # region; the operand shape the tables were learnt on: 8-bit unsigned operands (bits 8..17 constant 0, left
     # unrouted as Quartus does), product bits 0..3
@@ -453,7 +495,7 @@ def main() -> int:
                     if i in regions:
                         regions[i] = [l for l in regions[i] if tuple(l[:2]) != (lx, ly)] or regions[i]
                 regions["_avoid"] = {"labs": [[lx, ly]], "cells": [i for i in av if i not in regions]}
-        if roms and strict_rom():
+        if (roms or rams) and strict_rom():
             # #106: the site was chosen before packing (strict_rom_site), the pass-through LUTs of its data bits go where
             # their lines are
             regions.update(rom_exits)
@@ -461,9 +503,9 @@ def main() -> int:
                 fit = [e for e in les if i not in regions or [e[0], e[1]] in [list(x[:2]) for x in regions[i]]]
                 if fit and i not in chain_pos and i not in pinned:
                     regions[i] = fit
-            (rname, r), = roms.items() if len(roms) == 1 else (_ for _ in ()).throw(SystemExit("one ROM per design"))
-            cells[f"rom_{rname}"]["attributes"]["BEL"] = rom_site.replace("_", "") + "/ROM"
-            print(f"ROM {rname} at M9K {rom_site} (strict), {len(rom_exits)} pass-through LUTs", flush=True)
+            kind, ((rname, r),) = ("ram", rams.items()) if rams else ("rom", roms.items() if len(roms) == 1 else (_ for _ in ()).throw(SystemExit("one ROM per design")))
+            cells[f"{kind}_{rname}"]["attributes"]["BEL"] = f"{rom_site.replace('_', '')}/{kind.upper()}"
+            print(f"{kind.upper()} {rname} at M9K {rom_site} (strict), {len(rom_exits)} pass-through LUTs", flush=True)
         elif roms:
             # M8: the ROM's site, from the M9K path library (m9kpaths.json): its address routes start at LE buffers
             # of certain LABs and its data routes end at lines of others, so the cells driving the address must sit
@@ -637,7 +679,7 @@ def main() -> int:
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},
                "ports": {}, "cells": cells, "netnames": netnames}}}, open(out, "w"), indent=1)
     json.dump({"design": design, "phys": phys_of, "out_net": out_net, "clock": clk, "ports": ports, "dirs": dirs,
-               "clocks": sorted(clocks), "io": io, "roms": roms, "muls": muls}, open(out.replace(".json", "_side.json"), "w"),
+               "clocks": sorted(clocks), "io": io, "roms": roms, "muls": muls, **({"rams": rams} if rams else {})}, open(out.replace(".json", "_side.json"), "w"),
               indent=1)
     print(f"{len(design)} LEs ({sum(d['registered'] for d in design.values())} registered) -> {out}")
     return 0

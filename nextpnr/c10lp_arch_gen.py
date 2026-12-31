@@ -667,6 +667,28 @@ def main() -> int:
                         pw[v].add((sx, sy))
                     pips[(sx, sy)].add((f"Q{k}", w))
         print(f"  M9K, strict: {len(msites)} ROM sites, certified switches only", flush=True)
+        if tablefp.ram_on():
+            # #106, in development (C10LP_RAM106=1): the same blocks as 512x9 RAMs, a second bel in the site's tile (a design has one block):
+            # write address A, read address B, data D, write enable WE, from the block's own lines; outputs as the ROM's
+            rsites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].items() if x_["ready"] and s_ in msites}
+            for site, ms in rsites.items():
+                sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
+                t = tiles[(sx, sy)]
+                bel = t.create_bel("RAM", "M9K_RAM", z=1)
+                t.add_bel_pin(bel, "CLK", "M9K_CLK", PinType.INPUT)
+                for ln, us in ms["lines"].items():
+                    if ln not in msites[site]["lines"]:
+                        t.create_wire(f"ML{ln}", "M9K_LINE")
+                    for u in us:
+                        pw[u].add((sx, sy))
+                        pips[(sx, sy)].add((f"PW_{u}", f"ML{ln}"))
+                for pin, lns in ms["pins"].items():
+                    t.create_wire(f"RAM_{pin}", "M9K_ADDR")
+                    t.add_bel_pin(bel, pin if pin == "WE" else f"{pin[0]}[{pin[1]}]", f"RAM_{pin}", PinType.INPUT)
+                    pips[(sx, sy)] |= {(f"ML{ln}", f"RAM_{pin}") for ln in lns}
+                for k in range(9):
+                    t.add_bel_pin(bel, f"Q[{k}]", f"Q{k}", PinType.OUTPUT)
+            print(f"  M9K, strict: {len(rsites)} RAM sites", flush=True)
     # M10: embedded multipliers (columns X18 / X34, a site per row): operand pins A0..17 / B0..17 from the column's
     # own lines DL<l> through the port mux (dsp_port.json), learnt taps from R4 / C4 (dsp_taps.json) and output
     # selects Q0..3 -> R4 / C4 (dsp_drv.json), over PW_ wires joined to those nodes, as the M9K's general access

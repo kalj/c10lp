@@ -67,6 +67,21 @@ def unsupported_rom(src: str, top: str) -> str | None:
     return f"address bits {one} are constant and not 0" if one else None
 
 
+def unsupported_ram(src: str, top: str) -> str | None:
+    """#106, in development (C10LP_RAM106=1): why the design's one memory can't be a RAM block (None: it can).  Every input pin must be a signal."""
+    pre = os.path.join(OUT, f"{top}_ram.json")
+    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {src}; hierarchy -top {top}; proc; opt; memory -nomap; "
+                        f"memory_libmap -lib yosys/c10lp_m9kram.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
+    if p.returncode:
+        return "Yosys can't map its memories to blocks"
+    blocks = [c for c in json.load(open(pre))["modules"][top]["cells"].values() if c["type"] == "C10LP_M9K_RAM"]
+    if len(blocks) != 1:
+        return f"{len(blocks)} memory blocks needed, one per design is supported" if blocks else "no memory of it fits a RAM block"
+    con = blocks[0]["connections"]
+    tied = [f"{p}[{k}]" for p in ("PORT_R_ADDR", "PORT_W_ADDR", "PORT_W_WR_DATA", "PORT_W_WR_EN") for k, b in enumerate(con[p]) if isinstance(b, str)]
+    return f"constant pins: {', '.join(tied)}" if tied else None
+
+
 def small_enables(cells):
     """how many clock enables serve at most FEW registers"""
     n = collections.Counter(str(c["connections"]["ena"]) for c in cells if c["type"] == "dffeas" and c["connections"].get("ena", ["1"]) not in (["1"], ["0"], []))
@@ -147,6 +162,12 @@ def main() -> int:
         # enable reaches a LAB's control mux strictly in very few LABs (one in the measured area for pin B): all 39
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
         syn = f"{syn}; dffunmap -ce-only"
+    if not hard and not is_rom and tablefp.ram_on():
+        why = unsupported_ram(src, top)
+        print(f"NOTE: {'the memory goes to a RAM block (in development)' if why is None else f'no RAM block: {why}'}")
+        if why is None:
+            rom = "read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "")
+            mem = f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9kram.txt; opt; "
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
     cells = json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
     high = any(c["type"] == "dffeas" and c["parameters"].get("power_up") == "high" for c in cells)
