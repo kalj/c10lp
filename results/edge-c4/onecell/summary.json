@@ -1,0 +1,45 @@
+{
+ "r0": {
+  "one-cell codes": 2821,
+  "extra cells set in every use": {
+   "nothing else set in every use": 2480,
+   "max < 1% undriven": 134,
+   "a cell at 1-60% undriven": 128,
+   "only cells at 0 undriven": 79
+  },
+  "'in' one-cell share": {
+   "C4->C4 n/a": "355/1746",
+   "R4->C4 n/a": "2034/4292"
+  }
+ },
+ "r15_20": {
+  "one-cell codes": 4047,
+  "extra cells set in every use": {
+   "nothing else set in every use": 3903,
+   "a cell at 1-60% undriven": 80,
+   "only cells at 0 undriven": 20,
+   "max < 1% undriven": 44
+  },
+  "'in' one-cell share": {
+   "C4->C4 no model code": "1207/1940",
+   "C4->C4 model has a code": "58/2788",
+   "R4->C4 no model code": "2217/3059",
+   "R4->C4 model has a code": "230/3192"
+  }
+ },
+ "r1": {
+  "one-cell codes": 1207,
+  "extra cells set in every use": {
+   "nothing else set in every use": 1114,
+   "only cells at 0 undriven": 33,
+   "a cell at 1-60% undriven": 35,
+   "max < 1% undriven": 25
+  },
+  "'in' one-cell share": {
+   "C4->C4 no model code": "271/956",
+   "C4->C4 model has a code": "0/2",
+   "R4->C4 no model code": "758/1565",
+   "R4->C4 model has a code": "1/1"
+  }
+ }
+}
