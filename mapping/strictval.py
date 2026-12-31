@@ -210,6 +210,8 @@ def _one(seed: int, regions: list) -> dict:
         return run_design(f"rd{seed}", DC.design3(seed), regions)
     if os.environ.get("SV_GEN") == "4":                  # F1 (#98): arithmetic (designcheck.design4; with C10LP_CARRY=1)
         return run_design(f"rd{seed}", DC.design4(seed), regions)
+    if os.environ.get("SV_GEN") == "5":                  # #100: sums read by logic, as in real designs (designcheck.design5)
+        return run_design(f"rd{seed}", DC.design5(seed), regions)
     if os.environ.get("SV_GEN") == "2":                  # the broader generator (issue #3)
         return run_design(f"rd{seed}", DC.design2(seed, mx), regions)
     return run_design(f"rd{seed}", DC.design(seed, mx, os.environ.get("SV_ENA") == "1"), regions)
