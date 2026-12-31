@@ -522,7 +522,9 @@ def design5(seed: int) -> str:
         r, s_, m = f"r{b}", f"s{b}", w - 1
         p, q = rnd.sample(pins, 2)
         const = f"{w}'d{rnd.randint(1, 2 ** min(w, 24) - 1)}"
-        lines += [f"  reg [{m}:0] {r} = 0;", f"  reg o{b} = 0;"]
+        # #114: four in ten start at a random value: their registers that start at 1 are stored inverted
+        start = f"{w}'d{rnd.randint(1, 2 ** min(w, 24) - 1)}" if rnd.random() < 0.4 else "0"
+        lines += [f"  reg [{m}:0] {r} = {start};", f"  reg o{b} = {rnd.choice('001')};"]
         if kind == "timer":
             lines += [f"  reg t{b} = 0;", f"  wire z{b} = {r} == 0;",
                       f"  always @(posedge K) begin {r} <= z{b} ? {const} : {r} - 1'b1; t{b} <= t{b} ^ z{b}; o{b} <= t{b} ^ ({r}[{m}] & {p}); end"]

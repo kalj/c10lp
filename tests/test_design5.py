@@ -10,6 +10,7 @@ import tempfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(HERE)
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+import design  # noqa: E402
 import designcheck as DC  # noqa: E402
 import ynet  # noqa: E402
 
@@ -19,7 +20,7 @@ def sums(src, top, td):
     open(v, "w").write(src)
     sy = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
     subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_alu_bb.v; read_verilog {v}; {sy} -run begin:map_ffram; alumacc; "
-                    f"techmap -map yosys/c10lp_alu_map.v; {sy} -run map_ffram:; write_json {net}"], check=True, capture_output=True)
+                    f"techmap -map yosys/c10lp_alu_map.v; {sy} -run map_ffram:map_ffs; {design.ONLY_INIT0}; {sy} -run map_ffs:; write_json {net}"], check=True, capture_output=True)
     luts, regs, ports, _ = ynet.read(net, top)
     read = {x for L in luts.values() for x in L["inputs"].values()}
     ch = ynet.chains(luts, regs, ports)[0]
