@@ -8,7 +8,8 @@ didn't see.  From benny's candidate files (results/c4y0-li-hops, results/c4y0-dr
 
 A hop is taken only if its verdict is "in", it has >= 10 measuring uses and >= 10 held-out uses with every cell set in
 all of them (Kepler, #74 comment 8237927009), it isn't named in a findings file (every hop in it stays out), a dual of 0, the sweep says pass, and the model has no code for it (the entry adds, it never overrides).  Anything
-else stops the build of the entry or is counted as left out.  The certifier has a tier of its own for them
+else stops the build of the entry or is counted as left out.  A hop whose model code the measurement confirms
+is in the keys file only, and only if a measurement at its position was all it lacked.  The certifier has a tier of its own for them
 (keys file: "heldout"; "measured in the corpus, held out"), with every other gate in force."""
 import collections
 import gzip
@@ -32,6 +33,21 @@ def edge_switch(h: str) -> bool:
     return any((m := _C4.match(e)) and int(m[1]) in (0, 1, 15, 20, 26, 27, 28) for e in ends)
 
 
+# a hop the model has a code for, refused only for want of a measurement at its own position: this is one
+WANTS_MEASUREMENT = ("not measured", "not: next to the LAB grid's hole (class codes don't apply)")
+HAS_CODE = "the model has a code already"
+
+
+def confirms(h: str, e: dict, model, status) -> str | None:
+    """A hop with a model code that passed every other rule (HAS_CODE): None if the measurement equals the model's code
+    and is all that was missing, else why it isn't taken.  Holds and refusals of any other kind stay in force."""
+    u, v = h.split("->")
+    if sorted(map(tuple, model.bits(u, v))) != sorted(map(tuple, e["class code"])):
+        return "the model's code differs"
+    st = status(u, v)
+    return None if st in WANTS_MEASUREMENT else "certified already" if not st.startswith("not") else "stays: " + st[:60]
+
+
 def why_not(h: str, e: dict, model) -> str | None:
     """None if the hop is taken, else the reason it isn't."""
     if e.get("verdict") != "in":
@@ -45,23 +61,26 @@ def why_not(h: str, e: dict, model) -> str | None:
     measured, held = e.get("probe uses", e.get("half-A uses", 0)), e.get("corpus uses", e.get("half-B uses", 0))
     if measured < 10 or held < 10:
         return "thin: fewer than 10 uses"
-    if e.get("far cells"):
-        return "far cells"
+    far = [v for k, v in e.items() if k.startswith("far cells")]
+    if not far or any(far):                              # one list, or one per half of the corpus
+        return "far cells" if any(far) else "no far-cell search"
     if e.get("uses with all cells set") != held or e.get("sweep") != "pass":
         return "sweep"
     if e.get("dual max k/K") != 0:
         return "dual"
     u, v = h.split("->")
     if model.bits(u, v):
-        return "the model has a code already"
+        return HAS_CODE
     return None
 
 
 def main() -> int:
     os.environ["C10LP_GOALD"], os.environ["C10LP_ENTRY74"] = "1", "0"
+    import certify as C
     import switchmodel as S
     m, take, left = S.Model(), {}, collections.Counter()
-    a, stay_out = sys.argv[1:], set()
+    strict = C.Strict(m)
+    a, stay_out, confirmed = sys.argv[1:], set(), set()
     while "--leave-out" in a:
         i = a.index("--leave-out")
         n0 = len(stay_out)
@@ -75,18 +94,22 @@ def main() -> int:
     for p in a:
         for h, e in json.load(gzip.open(p, "rt") if p.endswith(".gz") else open(p))["hops"].items():
             r = "named in a findings file" if h in stay_out and e.get("verdict") == "in" else why_not(h, e, m)
+            has = r == HAS_CODE
+            if has:
+                r = confirms(h, e, m, strict.status)
             if r:
                 left[r] += 1
             elif h in take and take[h]["cells"] != sorted(map(list, e["class code"])):
                 raise SystemExit(f"entryedge: two codes for {h}")
             else:
                 take[h] = {"cells": sorted(map(list, e["class code"])), "held-out uses": e.get("corpus uses", e.get("half-B uses"))}
+                confirmed |= {h} if has else set()
     if not take:
         raise SystemExit("entryedge: no hop taken")
     about = "edge C4 entry (#74, C10LP_ENTRY74, off by default): mapping/entryedge.py"
-    json.dump({"_about": about, **{h: t["cells"] for h, t in sorted(take.items())}}, open(os.path.join(OUT, "entry74_codes.json"), "w"), indent=0)
+    json.dump({"_about": about, **{h: t["cells"] for h, t in sorted(take.items()) if h not in confirmed}}, open(os.path.join(OUT, "entry74_codes.json"), "w"), indent=0)
     json.dump({"_about": about, "keys": {}, "heldout": dict(sorted(take.items()))}, open(os.path.join(OUT, "entry74_keys.json"), "w"), indent=0)
-    print(f"{len(take)} hops taken; left out: {dict(left.most_common())}")
+    print(f"{len(take)} hops taken, {len(confirmed)} of them with the model's own code confirmed; left out: {dict(left.most_common())}")
     return 0
 
 
