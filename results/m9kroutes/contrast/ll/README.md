@@ -19,7 +19,7 @@ After the pilot gate (LL PASS), all 102 remaining local-line destinations with a
 | clear in a forced use of the hop (B/H) | 33 |
 | clear in a forced use and an H3 layout/port cell | 2 |
 | H3 layout/port cell, with forced uses present | 10 |
-| H3 layout/port cell only (no forced use of the hop honoured) | 30 |
+| H3 layout/port cell only (no forced use of the hop honoured): **marked weaker** (`evidence` field, Tycho 31 Dec) | 30 |
 
 - The 27 not regular: 17 have no honoured forced use of the hop at all. All 27 have 1–5 other-source builds, mostly too few for H3. More builds would be needed; this method doesn't separate them now.
 

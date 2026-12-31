@@ -52,7 +52,8 @@
     "LL/honoured": 12
    },
    "honoured": 16,
-   "of": 16
+   "of": 16,
+   "evidence": "forced use + H3"
   },
   "R4_X11_Y22_N0_I5->LOCAL_INTERCONNECT_X13_Y22_N0_I59": {
    "group": "LL",
@@ -151,7 +152,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use + H3"
   },
   "R4_X24_Y4_N0_I21->LOCAL_INTERCONNECT_X25_Y4_N0_I56": {
    "group": "LL",
@@ -197,7 +199,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X22_Y5_N0_I25->LOCAL_INTERCONNECT_X25_Y5_N0_I64": {
    "group": "LL",
@@ -250,7 +253,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X10_Y6_N0_I19->LOCAL_INTERCONNECT_X13_Y6_N0_I53": {
    "group": "LL",
@@ -296,7 +300,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X12_Y21_N0_I0->LOCAL_INTERCONNECT_X13_Y21_N0_I65": {
    "group": "LL",
@@ -409,7 +414,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "C4_X24_Y24_N0_I17->LOCAL_INTERCONNECT_X25_Y26_N0_I78": {
    "group": "LL",
@@ -508,7 +514,8 @@
     "H/honoured": 3
    },
    "honoured": 10,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use"
   },
   "R4_X11_Y22_N0_I19->LOCAL_INTERCONNECT_X13_Y22_N0_I17": {
    "group": "LL",
@@ -564,7 +571,8 @@
     "H/honoured": 1
    },
    "honoured": 9,
-   "of": 10
+   "of": 10,
+   "evidence": "forced use"
   },
   "R4_X10_Y25_N0_I19->LOCAL_INTERCONNECT_X13_Y25_N0_I52": {
    "group": "LL",
@@ -625,7 +633,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use"
   },
   "R4_X10_Y18_N0_I22->LOCAL_INTERCONNECT_X13_Y18_N0_I19": {
    "group": "LL",
@@ -686,7 +695,8 @@
     "H/honoured": 2
    },
    "honoured": 9,
-   "of": 9
+   "of": 9,
+   "evidence": "forced use"
   },
   "C4_X24_Y28_N0_I2->LOCAL_INTERCONNECT_X25_Y28_N0_I73": {
    "group": "LL",
@@ -784,7 +794,8 @@
     "H/error": 1
    },
    "honoured": 13,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use + H3"
   },
   "C4_X12_Y15_N0_I19->LOCAL_INTERCONNECT_X13_Y15_N0_I68": {
    "group": "LL",
@@ -881,7 +892,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X10_Y25_N0_I14->LOCAL_INTERCONNECT_X13_Y25_N0_I75": {
    "group": "LL",
@@ -928,7 +940,8 @@
     "LL/error": 3
    },
    "honoured": 9,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X12_Y21_N0_I8->LOCAL_INTERCONNECT_X13_Y21_N0_I22": {
    "group": "LL",
@@ -981,7 +994,8 @@
     "LL/error": 1
    },
    "honoured": 11,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X24_Y0_N0_I23->LOCAL_INTERCONNECT_X25_Y3_N0_I72": {
    "group": "LL",
@@ -1137,7 +1151,8 @@
     "H/honoured": 2
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use"
   },
   "C4_X12_Y16_N0_I16->LOCAL_INTERCONNECT_X13_Y17_N0_I60": {
    "group": "LL",
@@ -1183,7 +1198,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X13_Y16_N0_I9->LOCAL_INTERCONNECT_X13_Y16_N0_I9": {
    "group": "LL",
@@ -1227,7 +1243,8 @@
     "LL/not honoured": 4
    },
    "honoured": 9,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use"
   },
   "R4_X13_Y14_N0_I2->LOCAL_INTERCONNECT_X13_Y14_N0_I52": {
    "group": "LL",
@@ -1270,7 +1287,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X23_Y20_N0_I2->LOCAL_INTERCONNECT_X25_Y20_N0_I53": {
    "group": "LL",
@@ -1322,7 +1340,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X22_Y13_N0_I25->LOCAL_INTERCONNECT_X25_Y13_N0_I64": {
    "group": "LL",
@@ -1375,7 +1394,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X11_Y25_N0_I5->LOCAL_INTERCONNECT_X13_Y25_N0_I59": {
    "group": "LL",
@@ -1468,7 +1488,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use + H3"
   },
   "R4_X13_Y25_N0_I0->LOCAL_INTERCONNECT_X13_Y25_N0_I48": {
    "group": "LL",
@@ -1512,7 +1533,8 @@
     "LL/honoured": 10
    },
    "honoured": 14,
-   "of": 16
+   "of": 16,
+   "evidence": "forced use"
   },
   "C4_X12_Y16_N0_I16->LOCAL_INTERCONNECT_X13_Y16_N0_I60": {
    "group": "LL",
@@ -1559,7 +1581,8 @@
     "LL/error": 1
    },
    "honoured": 11,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X25_Y26_N0_I16->LOCAL_INTERCONNECT_X25_Y26_N0_I55": {
    "group": "LL",
@@ -1606,7 +1629,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use"
   },
   "R4_X10_Y13_N0_I19->LOCAL_INTERCONNECT_X13_Y13_N0_I52": {
    "group": "LL",
@@ -1667,7 +1691,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X10_Y13_N0_I21->LOCAL_INTERCONNECT_X13_Y13_N0_I57": {
    "group": "LL",
@@ -1709,7 +1734,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X13_Y20_N0_I32->LOCAL_INTERCONNECT_X13_Y20_N0_I78": {
    "group": "LL",
@@ -1751,7 +1777,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X24_Y6_N0_I2->LOCAL_INTERCONNECT_X25_Y8_N0_I53": {
    "group": "LL",
@@ -1797,7 +1824,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X24_Y20_N0_I15->LOCAL_INTERCONNECT_X25_Y20_N0_I77": {
    "group": "LL",
@@ -1844,7 +1872,8 @@
     "LL/honoured": 12
    },
    "honoured": 15,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use"
   },
   "R4_X12_Y1_N0_I8->LOCAL_INTERCONNECT_X13_Y1_N0_I22": {
    "group": "LL",
@@ -1939,7 +1968,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X12_Y19_N0_I0->LOCAL_INTERCONNECT_X13_Y19_N0_I48": {
    "group": "LL",
@@ -1982,7 +2012,8 @@
     "H/honoured": 4
    },
    "honoured": 16,
-   "of": 16
+   "of": 16,
+   "evidence": "forced use"
   },
   "C4_X12_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I75": {
    "group": "LL",
@@ -2029,7 +2060,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X25_Y22_N0_I8->LOCAL_INTERCONNECT_X25_Y22_N0_I64": {
    "group": "LL",
@@ -2076,7 +2108,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "C4_X12_Y7_N0_I14->LOCAL_INTERCONNECT_X13_Y9_N0_I63": {
    "group": "LL",
@@ -2123,7 +2156,8 @@
     "H/error": 1
    },
    "honoured": 12,
-   "of": 13
+   "of": 13,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X10_Y21_N0_I21->LOCAL_INTERCONNECT_X13_Y21_N0_I57": {
    "group": "LL",
@@ -2185,7 +2219,8 @@
     "LL/honoured": 8
    },
    "honoured": 10,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X25_Y25_N0_I21->LOCAL_INTERCONNECT_X25_Y25_N0_I57": {
    "group": "LL",
@@ -2231,7 +2266,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X12_Y24_N0_I14->LOCAL_INTERCONNECT_X13_Y26_N0_I72": {
    "group": "LL",
@@ -2435,7 +2471,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X9_Y2_N0_I16->LOCAL_INTERCONNECT_X13_Y2_N0_I18": {
    "group": "LL",
@@ -2600,7 +2637,8 @@
     "LL/honoured": 12
    },
    "honoured": 15,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use"
   },
   "R4_X11_Y25_N0_I31->LOCAL_INTERCONNECT_X13_Y25_N0_I46": {
    "group": "LL",
@@ -2656,7 +2694,8 @@
     "H/honoured": 1
    },
    "honoured": 12,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use"
   },
   "C4_X24_Y7_N0_I3->LOCAL_INTERCONNECT_X25_Y10_N0_I56": {
    "group": "LL",
@@ -2703,7 +2742,8 @@
     "LL/error": 1
    },
    "honoured": 10,
-   "of": 11
+   "of": 11,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X12_Y1_N0_I49->LOCAL_INTERCONNECT_X13_Y4_N0_I76": {
    "group": "LL",
@@ -2801,7 +2841,8 @@
     "H/honoured": 3
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use"
   },
   "R4_X10_Y5_N0_I32->LOCAL_INTERCONNECT_X13_Y5_N0_I78": {
    "group": "LL",
@@ -2847,7 +2888,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X24_Y28_N0_I15->LOCAL_INTERCONNECT_X25_Y28_N0_I77": {
    "group": "LL",
@@ -2894,7 +2936,8 @@
     "LL/honoured": 12
    },
    "honoured": 15,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use"
   },
   "C4_X24_Y14_N0_I23->LOCAL_INTERCONNECT_X25_Y14_N0_I78": {
    "group": "LL",
@@ -2941,7 +2984,8 @@
     "LL/error": 1
    },
    "honoured": 11,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X11_Y8_N0_I32->LOCAL_INTERCONNECT_X13_Y8_N0_I78": {
    "group": "LL",
@@ -2988,7 +3032,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use + H3"
   },
   "R4_X23_Y13_N0_I22->LOCAL_INTERCONNECT_X25_Y13_N0_I57": {
    "group": "LL",
@@ -3037,7 +3082,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "C4_X24_Y22_N0_I18->LOCAL_INTERCONNECT_X25_Y22_N0_I65": {
    "group": "LL",
@@ -3084,7 +3130,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use"
   },
   "C4_X24_Y4_N0_I3->LOCAL_INTERCONNECT_X25_Y5_N0_I59": {
    "group": "LL",
@@ -3190,7 +3237,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X13_Y2_N0_I32->LOCAL_INTERCONNECT_X13_Y2_N0_I78": {
    "group": "LL",
@@ -3232,7 +3280,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X24_Y18_N0_I4->LOCAL_INTERCONNECT_X25_Y19_N0_I51": {
    "group": "LL",
@@ -3328,7 +3377,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X24_Y9_N0_I2->LOCAL_INTERCONNECT_X25_Y12_N0_I53": {
    "group": "LL",
@@ -3380,7 +3430,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X23_Y5_N0_I32->LOCAL_INTERCONNECT_X25_Y5_N0_I47": {
    "group": "LL",
@@ -3436,7 +3487,8 @@
     "H/honoured": 2
    },
    "honoured": 10,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X22_Y25_N0_I25->LOCAL_INTERCONNECT_X25_Y25_N0_I64": {
    "group": "LL",
@@ -3507,7 +3559,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X13_Y6_N0_I32->LOCAL_INTERCONNECT_X13_Y6_N0_I78": {
    "group": "LL",
@@ -3553,7 +3606,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X11_Y17_N0_I5->LOCAL_INTERCONNECT_X13_Y17_N0_I59": {
    "group": "LL",
@@ -3715,7 +3769,8 @@
     "H/honoured": 3
    },
    "honoured": 15,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use + H3"
   },
   "R4_X11_Y13_N0_I33->LOCAL_INTERCONNECT_X13_Y13_N0_I70": {
    "group": "LL",
@@ -3782,7 +3837,8 @@
     "H/honoured": 3
    },
    "honoured": 15,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use"
   },
   "C4_X24_Y1_N0_I50->LOCAL_INTERCONNECT_X25_Y4_N0_I22": {
    "group": "LL",
@@ -4035,7 +4091,8 @@
     "H/honoured": 2
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use + H3"
   },
   "R4_X24_Y8_N0_I32->LOCAL_INTERCONNECT_X25_Y8_N0_I78": {
    "group": "LL",
@@ -4142,7 +4199,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use + H3"
   },
   "R4_X10_Y22_N0_I19->LOCAL_INTERCONNECT_X13_Y22_N0_I53": {
    "group": "LL",
@@ -4236,7 +4294,8 @@
     "LL/honoured": 3
    },
    "honoured": 5,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "C4_X24_Y2_N0_I22->LOCAL_INTERCONNECT_X25_Y5_N0_I75": {
    "group": "LL",
@@ -4282,7 +4341,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X12_Y13_N0_I11->LOCAL_INTERCONNECT_X13_Y16_N0_I76": {
    "group": "LL",
@@ -4329,7 +4389,8 @@
     "H/honoured": 4
    },
    "honoured": 16,
-   "of": 16
+   "of": 16,
+   "evidence": "forced use + H3"
   },
   "R4_X22_Y24_N0_I25->LOCAL_INTERCONNECT_X25_Y24_N0_I64": {
    "group": "LL",
@@ -4433,7 +4494,8 @@
     "H/honoured": 1
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "forced use"
   },
   "R4_X23_Y17_N0_I2->LOCAL_INTERCONNECT_X25_Y17_N0_I53": {
    "group": "LL",
@@ -4480,7 +4542,8 @@
     "H/honoured": 2
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use + H3"
   },
   "R4_X13_Y26_N0_I32->LOCAL_INTERCONNECT_X13_Y26_N0_I78": {
    "group": "LL",
@@ -4522,7 +4585,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X10_Y7_N0_I18->LOCAL_INTERCONNECT_X13_Y7_N0_I39": {
    "group": "LL",
@@ -4577,7 +4641,8 @@
     "H/error": 1
    },
    "honoured": 10,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use"
   },
   "R4_X10_Y17_N0_I32->LOCAL_INTERCONNECT_X13_Y17_N0_I78": {
    "group": "LL",
@@ -4624,7 +4689,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use + H3"
   },
   "R4_X23_Y3_N0_I26->LOCAL_INTERCONNECT_X25_Y3_N0_I23": {
    "group": "LL",
@@ -4722,7 +4788,8 @@
     "LL/honoured": 12
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "C4_X13_Y23_N0_I14->LOCAL_INTERCONNECT_X13_Y26_N0_I43": {
    "group": "LL",
@@ -4805,7 +4872,8 @@
     "H/honoured": 1
    },
    "honoured": 13,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use"
   },
   "R4_X13_Y22_N0_I32->LOCAL_INTERCONNECT_X13_Y22_N0_I78": {
    "group": "LL",
@@ -4851,7 +4919,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X10_Y9_N0_I21->LOCAL_INTERCONNECT_X13_Y9_N0_I57": {
    "group": "LL",
@@ -4912,7 +4981,8 @@
     "LL/honoured": 8
    },
    "honoured": 8,
-   "of": 12
+   "of": 12,
+   "evidence": "forced use + H3"
   },
   "C4_X12_Y0_N0_I41->LOCAL_INTERCONNECT_X13_Y1_N0_I75": {
    "group": "LL",
@@ -4958,7 +5028,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X25_Y28_N0_I11->LOCAL_INTERCONNECT_X25_Y28_N0_I10": {
    "group": "LL",
@@ -5005,7 +5076,8 @@
     "H/honoured": 3
    },
    "honoured": 14,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "R4_X13_Y2_N0_I22->LOCAL_INTERCONNECT_X13_Y2_N0_I58": {
    "group": "LL",
@@ -5051,7 +5123,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X22_Y24_N0_I30->LOCAL_INTERCONNECT_X25_Y24_N0_I74": {
    "group": "LL",
@@ -5097,7 +5170,8 @@
     "LL/honoured": 12
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "C4_X24_Y0_N0_I21->LOCAL_INTERCONNECT_X25_Y1_N0_I59": {
    "group": "LL",
@@ -5213,7 +5287,8 @@
     "LL/error": 2
    },
    "honoured": 10,
-   "of": 12
+   "of": 12,
+   "evidence": "weaker: H3 only (no honoured forced use of the hop)"
   },
   "R4_X9_Y13_N0_I12->LOCAL_INTERCONNECT_X13_Y13_N0_I26": {
    "group": "LL",

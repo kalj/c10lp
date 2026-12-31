@@ -110,7 +110,8 @@
     "A/honoured": 1
    },
    "honoured": 17,
-   "of": 24
+   "of": 24,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X25_Y12_N0_I21->M4K_LEFT_CONTROL_INPUT_X25_Y12_N0_I1": {
    "group": "CI",
@@ -163,7 +164,8 @@
     "A/partly": 8
    },
    "honoured": 12,
-   "of": 20
+   "of": 20,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X25_Y4_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y4_N0_I0": {
    "group": "CI",
@@ -268,7 +270,8 @@
     "A/error": 2
    },
    "honoured": 9,
-   "of": 17
+   "of": 17,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X13_Y25_N0_I75->M4K_LEFT_CONTROL_INPUT_X13_Y25_N0_I1": {
    "group": "CI",
@@ -314,7 +317,8 @@
     "H/honoured": 4
    },
    "honoured": 9,
-   "of": 20
+   "of": 20,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X25_Y19_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y19_N0_I0": {
    "group": "CI",
@@ -462,7 +466,8 @@
     "LL/not honoured": 3
    },
    "honoured": 11,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use + H3"
   },
   "LOCAL_INTERCONNECT_X13_Y19_N0_I60->M4K_LEFT_CONTROL_INPUT_X13_Y19_N0_I1": {
    "group": "CI",
@@ -513,7 +518,8 @@
     "A/honoured": 3
    },
    "honoured": 18,
-   "of": 23
+   "of": 23,
+   "evidence": "forced use"
   },
   "R4_X26_Y12_N0_I20->LOCAL_INTERCONNECT_X25_Y12_N0_I3": {
    "group": "LL",
@@ -605,7 +611,8 @@
     "H/honoured": 3
    },
    "honoured": 11,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use"
   },
   "R4_X13_Y26_N0_I6->LOCAL_INTERCONNECT_X13_Y26_N0_I6": {
    "group": "LL",
@@ -648,7 +655,8 @@
     "H/honoured": 4
    },
    "honoured": 16,
-   "of": 16
+   "of": 16,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X25_Y3_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y3_N0_I0": {
    "group": "CI",
@@ -883,7 +891,8 @@
     "H/honoured": 3
    },
    "honoured": 12,
-   "of": 19
+   "of": 19,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X25_Y18_N0_I36->M4K_LEFT_CONTROL_INPUT_X25_Y18_N0_I1": {
    "group": "CI",
@@ -930,7 +939,8 @@
     "A/partly": 8
    },
    "honoured": 12,
-   "of": 20
+   "of": 20,
+   "evidence": "forced use"
   },
   "R4_X13_Y28_N0_I9->LOCAL_INTERCONNECT_X13_Y28_N0_I9": {
    "group": "LL",
@@ -1015,7 +1025,8 @@
     "H/honoured": 2
    },
    "honoured": 12,
-   "of": 12
+   "of": 12,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X13_Y15_N0_I61->M4K_LEFT_CONTROL_INPUT_X13_Y15_N0_I1": {
    "group": "CI",
@@ -1059,7 +1070,8 @@
     "H/honoured": 4
    },
    "honoured": 16,
-   "of": 24
+   "of": 24,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X25_Y28_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y28_N0_I0": {
    "group": "CI",
@@ -1169,7 +1181,8 @@
     "H/error": 1
    },
    "honoured": 8,
-   "of": 20
+   "of": 20,
+   "evidence": "forced use"
   },
   "R4_X13_Y14_N0_I6->LOCAL_INTERCONNECT_X13_Y14_N0_I6": {
    "group": "LL",
@@ -1213,7 +1226,8 @@
     "H/honoured": 4
    },
    "honoured": 12,
-   "of": 16
+   "of": 16,
+   "evidence": "forced use"
   },
   "R4_X13_Y20_N0_I9->LOCAL_INTERCONNECT_X13_Y20_N0_I9": {
    "group": "LL",
@@ -1268,7 +1282,8 @@
     "LL/honoured": 11
    },
    "honoured": 15,
-   "of": 15
+   "of": 15,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X13_Y10_N0_I61->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I1": {
    "group": "CI",
@@ -1313,7 +1328,8 @@
     "H/honoured": 4
    },
    "honoured": 18,
-   "of": 24
+   "of": 24,
+   "evidence": "forced use"
   },
   "R4_X23_Y3_N0_I18->LOCAL_INTERCONNECT_X25_Y3_N0_I39": {
    "group": "LL",
@@ -1375,7 +1391,8 @@
     "LL/honoured": 8
    },
    "honoured": 8,
-   "of": 13
+   "of": 13,
+   "evidence": "forced use + H3"
   },
   "LOCAL_INTERCONNECT_X13_Y19_N0_I71->M4K_LEFT_CONTROL_INPUT_X13_Y19_N0_I0": {
    "group": "CI",
@@ -1418,7 +1435,8 @@
     "A/partly": 6
    },
    "honoured": 12,
-   "of": 18
+   "of": 18,
+   "evidence": "forced use"
   },
   "R4_X23_Y11_N0_I18->LOCAL_INTERCONNECT_X25_Y11_N0_I39": {
    "group": "LL",
@@ -1498,7 +1516,8 @@
     "H/not honoured": 1
    },
    "honoured": 13,
-   "of": 14
+   "of": 14,
+   "evidence": "forced use"
   },
   "LOCAL_INTERCONNECT_X25_Y15_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y15_N0_I0": {
    "group": "CI",
@@ -1698,7 +1717,8 @@
     "A/partly": 6
    },
    "honoured": 8,
-   "of": 18
+   "of": 18,
+   "evidence": "forced use"
   }
  }
 }
