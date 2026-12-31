@@ -80,7 +80,7 @@ else:
     check(f"flag off: none of the {len(d)} is certified", not bad, bad[:2])
     os.environ["C10LP_ENTRY106"] = "1"
     on = C.Strict(S.Model())
-    bad = [h for h in d if on.status(*h.split("->")) != "measured in the corpus, held out (goal D)"]
+    bad = [h for h in d if not on.status(*h.split("->")).startswith("measured in the corpus, held out; ")]
     check("flag on: all are, in the entry's own tier", not bad, bad[:2])
     by = collections.defaultdict(set)
     for h, c in d.items():

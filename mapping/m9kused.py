@@ -3,7 +3,9 @@
 """#106 (Kepler's review, criterion 6): how many of the M9K entry's switches and of the address pins' port codes at the usable sites
 have been used in a certified design identical to Quartus's build.  The rest stands on the gate (rules, sweep, dual) alone.
 
-  m9kused.py RECORDS.json [...] [--out FILE]      (romval.py's records; needs the designs' files in out/)
+  m9kused.py RECORDS.json [...] [--out FILE] [--table]      (romval.py's records; needs the designs' files in out/)
+  --table: write out/entry106_seen.json: the sites with an identical design (the only ones where a ROM is certified, criterion 2), and
+  the switches and port codes used in one (the certificate says when a design uses others)
 
 A design counts only if its two files, ours and Quartus's, compare identical again here, and its decoded switches belong to our file."""
 import collections
@@ -31,6 +33,7 @@ def main() -> int:
     entry, near = m9kdecode.entry_switches(), {}
     for h in entry:                                      # the site a switch belongs to: the M9K node's
         near[h] = next((f"X{x}_Y{y}" for n in h for x, y in [n.split("_X")[1].split("_N")[0].split("_Y")] if x in ("13", "25")), None)
+    seen_sites = set()
     sw, pc, left = collections.Counter(), collections.Counter(), []
     for t in sorted(tops):
         try:
@@ -45,6 +48,7 @@ def main() -> int:
         sw.update(h for h in d["result"]["switches"] if h in entry)
         for s in ready:
             if m9kblock.read(mine, s)["used"]:
+                seen_sites.add(s)
                 pc.update(x for x, c in codes.items() if x[0] == s and all(m9kblock.is_set(mine, y) for y in c))
     usable = {h for h in entry if near[h] in ready}
     res = {"designs": len(tops) - len(left), "left out": left,
@@ -55,6 +59,14 @@ def main() -> int:
     print("\n".join(f"{k}: {v if not isinstance(v, list) else len(v)}" for k, v in res.items() if k != "port codes used per site"))
     n = sorted(res["port codes used per site"].values())
     print(f"port codes used per site: {n[0]} to {n[-1]}, median {n[len(n) // 2]}")
+    if "--table" in a:
+        ports = {}
+        for s, k, ln in sorted(pc):
+            ports.setdefault(s, {}).setdefault(str(k), []).append(ln)
+        json.dump({"_about": f"#106: what {res['designs']} certified ROM designs identical to Quartus's build have used (mapping/m9kused.py): sites, "
+                             "switches into and out of the block, address port codes (site: pin: lines)",
+                   "sites": sorted(seen_sites), "ports": ports, "seen": sorted(map("->".join, sw))}, open(os.path.join(OUT, "entry106_seen.json"), "w"), indent=0)
+        print(f"out/entry106_seen.json: {len(seen_sites)} sites")
     if dest:
         json.dump(res, open(dest, "w"), indent=1)
     return 0

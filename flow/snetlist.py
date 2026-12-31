@@ -423,6 +423,8 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
                 return True, how, q
         if why.kind == "failed":
             return None, why, p
+    # Kepler, #106: what the note of a design with a ROM says that the general one doesn't
+    known = "memory contents compared, addresses not proven in time; " if rom else ""
     simulated = 100_000                                  # cycles of the long simulation
     late = False                                         # did a step run out of time?
     p = run(two[1])
@@ -460,7 +462,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     if (slow or late) and (slow or found is not False or far != f"{simulated} cycles"):
         return None, Reason("not compared", "the source could not be compared in time: " + (f"the first {cycles} cycles weren't searched in {compare} s; "
                                                                                              if slow else "") + seen), p
-    return None, (Reason("timeout", f"no proof in time ({limit} s a step); " + seen) if late
+    return None, (Reason("timeout", f"no proof in time ({limit} s a step); " + known + seen) if late
                   else Reason("failed", "proof attempted and failed; " + seen)), p
 
 

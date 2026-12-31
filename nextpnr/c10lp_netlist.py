@@ -76,7 +76,10 @@ def strict_rom_site(design: dict, roms: dict):
         return None, {}, {}
     if len(roms) > 1:
         raise SystemExit("one ROM per design")
-    sites = {s: x for s, x in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x["ready"]}
+    proven = json.load(open(os.path.join(HERE, "out", "entry106_seen.json")))["sites"]           # the decoder refuses the others
+    if os.environ.get("C10LP_ROM_SITE_NEW") == "1":      # to collect the first evidence at a site
+        proven = None
+    sites = {s: x for s, x in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x["ready"] and (proven is None or s in proven)}
     pos = lambda s: tuple(map(int, re.match(r"X(\d+)_Y(\d+)$", s).groups()))  # noqa: E731
     ready = sorted(sites, key=lambda s: (abs(pos(s)[0] - 6) + abs(pos(s)[1] - 6), s))
     want, skip = os.environ.get("C10LP_ROM_SITE"), int(os.environ.get("C10LP_ROM_SKIP", "0"))

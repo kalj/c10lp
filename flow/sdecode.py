@@ -566,7 +566,9 @@ def main() -> int:
         import hashlib
         import pickle
         pickle.dump({"sha256": hashlib.sha256(data).hexdigest(), "result": r}, open(a[a.index("--save") + 1], "wb"))
-    print(f"{len(r['switches'])} switches decoded, {len(r['ambiguous'])} ambiguous destinations; cells: {dict(r['cells'])}")
+    print(f"{len(r['switches'])} switches decoded, {len(r['ambiguous'])} ambiguous destinations; cells: {dict(r['cells'])}"
+          + "".join(f"; M9K {s}: {sum(x is not None for x in b['address'].values())} address pins connected, "
+                    f"{len(b['new ports'])} by a port code not yet used in an identical design" for s, b in r["m9k"].items()))
     if r["unknown"]:
         print("  unknown cells (routing area, explained by nothing):", r["unknown"][:12])
     if "--top" in a:

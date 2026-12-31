@@ -43,6 +43,11 @@ def entry_switches() -> dict:
     return {tuple(h.split("->")): frozenset(tuple(c) for c in cells) for h, cells in d.items() if not h.startswith("_")}
 
 
+def evidence() -> dict:
+    """out/entry106_seen.json: the sites, switches and port codes used in a design identical to Quartus's build (mapping/m9kused.py)."""
+    return json.load(open(os.path.join(OUT, "entry106_seen.json")))
+
+
 def port_codes() -> dict:
     """{site: {address bit: {line: cells}}}"""
     d = json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"]
@@ -56,16 +61,19 @@ def clock_cell(site: str) -> tuple:
     return (m9kblock.m9kpatch.F[x] + f, *m9kblock._positions(y)[u])
 
 
-def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None) -> dict:
+def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None, proven: dict | None = None) -> dict:
     """{"blocks": {site: {"words", "address": {bit: line, None if unconnected}}}, "set": cells, "clear": cells, "problems": [texts]}.
     explained: the cells of the decoded switches; rowclocks: {(region, row)} of the decoded row clock selects."""
     ports = port_codes() if ports is None else ports
+    proven = evidence() if proven is None else proven
     out = {"blocks": {}, "set": set(), "clear": set(), "problems": []}
     for site in SITES:
         r = m9kblock.read(rbf, site)
         if not r["used"]:
             continue
         bad, addr, mine = [], {}, set()
+        if site not in proven["sites"]:                  # criterion 2 of #106: by the evidence, not by "routes exist"
+            bad.append("no certified ROM identical to Quartus's build at this position yet")
         for k in range(9):
             hit = [ln for ln, c in ports.get(site, {}).get(k, {}).items() if all(m9kblock.is_set(rbf, x) for x in c)]
             if len(hit) == 1:
@@ -88,7 +96,8 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None) -> dict:
         x, y = m9kblock._site(site)
         if r["clock"] != "BUF" or not m9kblock.is_set(rbf, clk) or (REGION[x], y) not in rowclocks:
             bad.append("the block isn't clocked from the global clock")
-        out["blocks"][site] = {"words": r["words"], "address": addr}
+        new = [k for k, ln in addr.items() if ln is not None and ln not in proven["ports"].get(site, {}).get(str(k), [])]
+        out["blocks"][site] = {"words": r["words"], "address": addr, "new ports": new}
         out["problems"] += [f"M9K {site}: {b}" for b in bad]
         if r["layout"] == (18, 512) and r["clock"]:
             on, off = m9kblock.block_cells(site, (18, 512), r["words"], r["clock"])
