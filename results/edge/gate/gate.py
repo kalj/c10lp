@@ -52,7 +52,7 @@ BASE = ((ZERO[POS] >> PLANE) & 1).astype(bool)
 def work(names):
     n = 0
     drv = np.zeros(len(DI), np.int32); sdrv = np.zeros(len(PAIRS), np.int32); nset = np.zeros(len(BITS), np.int32)
-    drv2 = np.zeros(len(DI), np.int32); sdrv2 = np.zeros(len(PAIRS), np.int32)   # strict: wire touched (ends or starts a hop)
+    drv2 = np.zeros(len(DI), np.int32); sdrv2 = np.zeros(len(PAIRS), np.int32)   # amended (Tycho 31 Dec): no hop ends there and no routed path starts there
     sw = np.zeros((len(KEYS), 4), np.int32); clr = np.zeros((len(KEYS), MAXB), np.int32)
     for nm in names:
         try:
@@ -61,10 +61,11 @@ def work(names):
         except (OSError, ValueError):
             continue
         n += 1
-        hops = set()
+        hops = set(); starts = set()
         for pth in rj.get("paths", {}).values():
             ns = [x[0] for x in pth if isinstance(x, list) and x and isinstance(x[0], str)]
             hops |= {f"{a}->{b}" for a, b in zip(ns, ns[1:])}
+            starts |= {ns[0]} if ns else set()
         raw = ((rbf[POS] >> PLANE) & 1).astype(np.int8)          # sweep: raw bit
         sb = ((rbf[POS] & ~ZERO[POS]) >> PLANE) & 1               # dual: beyond the baseline
         nset += sb
@@ -75,7 +76,7 @@ def work(names):
             drv[j] += 1
             for i in BYDEST[d_]:
                 sdrv[i] += sb[PB[i]]
-        for d_ in {h.partition("->")[2] for h in hops} | {h.partition("->")[0] for h in hops}:
+        for d_ in {h.partition("->")[2] for h in hops} | starts:
             j = DI.get(d_)
             if j is None:
                 continue

@@ -1,0 +1,147 @@
+{
+ "classes, rule as written": {
+  "a": 7324,
+  "b": 22145,
+  "e": 1
+ },
+ "classes, amended dual": {
+  "a": 7325,
+  "b": 22145
+ },
+ "class changes (rule -> amended)": {
+  "e -> a": 1
+ },
+ "switches that change": [
+  "IO_DATAIN_X3_Y0_N1_I0->C4_X3_Y1_N0_I20"
+ ],
+ "K drop per switch (max over code bits of K - K amended)": {
+  "switches with a drop": 3,
+  "zero": 29467,
+  "median of nonzero": 2539,
+  "max": 21347,
+  "> 1,000": 3,
+  "> 10,000": 1
+ },
+ "dual controls, amended": "12 of 12 failed (k/K 0.490-1.000)",
+ "dual controls": [
+  {
+   "seed": "C4_X10_Y0_N0_I26->LOCAL_INTERCONNECT_X10_Y1_N0_I9#dual",
+   "k/K rule": 0.5375601475711675,
+   "k/K amended": 0.5375601475711675
+  },
+  {
+   "seed": "C4_X10_Y0_N0_I26->LOCAL_INTERCONNECT_X11_Y1_N0_I22#dual",
+   "k/K rule": 0.49452869117576964,
+   "k/K amended": 0.49452869117576964
+  },
+  {
+   "seed": "C4_X10_Y20_N0_I12->C4_X10_Y16_N0_I12#dual",
+   "k/K rule": 0.48987418131678734,
+   "k/K amended": 0.48987418131678734
+  },
+  {
+   "seed": "C4_X10_Y24_N0_I12->C4_X10_Y20_N0_I12#dual",
+   "k/K rule": 0.4920767126435131,
+   "k/K amended": 0.4920767126435131
+  },
+  {
+   "seed": "C4_X19_Y24_N0_I12->C4_X19_Y20_N0_I12#dual",
+   "k/K rule": 0.6260904719349759,
+   "k/K amended": 0.6260904719349759
+  },
+  {
+   "seed": "C4_X3_Y1_N0_I36->R4_X4_Y1_N0_I1#dual",
+   "k/K rule": 0.4937807386820343,
+   "k/K amended": 0.4937807386820343
+  },
+  {
+   "seed": "C4_X4_Y1_N0_I43->LOCAL_INTERCONNECT_X5_Y1_N0_I26#dual",
+   "k/K rule": 1.0,
+   "k/K amended": 1.0
+  },
+  {
+   "seed": "C4_X8_Y20_N0_I30->LOCAL_INTERCONNECT_X8_Y23_N0_I2#dual",
+   "k/K rule": 0.5103513513513513,
+   "k/K amended": 0.5103513513513513
+  },
+  {
+   "seed": "C4_X8_Y20_N0_I30->LOCAL_INTERCONNECT_X9_Y22_N0_I15#dual",
+   "k/K rule": 0.49188375224714254,
+   "k/K amended": 0.49188375224714254
+  },
+  {
+   "seed": "C4_X8_Y4_N0_I18->C4_X8_Y1_N0_I54#dual",
+   "k/K rule": 0.4960297358639518,
+   "k/K amended": 0.4960297358639518
+  },
+  {
+   "seed": "R4_X8_Y4_N0_I1->C4_X10_Y0_N0_I6#dual",
+   "k/K rule": 0.4974821312540611,
+   "k/K amended": 0.4974821312540611
+  },
+  {
+   "seed": "R4_X8_Y4_N0_I1->C4_X8_Y0_N0_I7#dual",
+   "k/K rule": 1.0,
+   "k/K amended": 1.0
+  }
+ ],
+ "(e) in certified identical ev1-ev4 designs": 428,
+ "certified identical ev1-ev4 designs": 2931,
+ "result files": 27,
+ "opened 9": {
+  "C4_X5_Y0_N0_I35->LOCAL_INTERCONNECT_X6_Y0_N0_I20": {
+   "class rule": "a",
+   "class amended": "a",
+   "ev1-ev4 designs": 316,
+   "corpus uses": 23
+  },
+  "C4_X6_Y0_N0_I34->LOCAL_INTERCONNECT_X6_Y0_N0_I9": {
+   "class rule": "a",
+   "class amended": "a",
+   "ev1-ev4 designs": 21,
+   "corpus uses": 42
+  },
+  "C4_X6_Y0_N0_I36->LOCAL_INTERCONNECT_X6_Y0_N0_I0": {
+   "class rule": "a",
+   "class amended": "a",
+   "ev1-ev4 designs": 67,
+   "corpus uses": 38
+  },
+  "C4_X6_Y0_N0_I40->LOCAL_INTERCONNECT_X6_Y0_N0_I1": {
+   "class rule": "b",
+   "class amended": "b",
+   "ev1-ev4 designs": 0,
+   "corpus uses": 166
+  },
+  "IO_DATAIN_X1_Y0_N0_I1->C4_X1_Y1_N0_I37": {
+   "class rule": "a",
+   "class amended": "a",
+   "ev1-ev4 designs": 270,
+   "corpus uses": 17328
+  },
+  "IO_DATAIN_X3_Y0_N1_I0->C4_X3_Y1_N0_I20": {
+   "class rule": "e",
+   "class amended": "a",
+   "ev1-ev4 designs": 428,
+   "corpus uses": 52381
+  },
+  "IO_DATAIN_X3_Y0_N2_I0->C4_X4_Y1_N0_I11": {
+   "class rule": "a",
+   "class amended": "a",
+   "ev1-ev4 designs": 561,
+   "corpus uses": 6031
+  },
+  "IO_DATAIN_X3_Y0_N2_I1->C4_X4_Y1_N0_I35": {
+   "class rule": "a",
+   "class amended": "a",
+   "ev1-ev4 designs": 390,
+   "corpus uses": 16413
+  },
+  "R24_X27_Y5_N0_I0->C4_X35_Y1_N0_I52": {
+   "class rule": "a",
+   "class amended": "a",
+   "ev1-ev4 designs": 14,
+   "corpus uses": 898
+  }
+ }
+}

@@ -1,0 +1,6 @@
+builds: untouched 88183 hop into it 52381 path starts at it 21347
+nets through the wire (group, net): [((1, 'D~input#0'), 46415), ((1, 'D~input#1'), 46413), ((1, 'D~input#2'), 46412), ((1, 'D~input#3'), 46408), ((1, 'D~input#4'), 46405), ((1, 'D~input#5'), 46402), ((1, 'D~input#6'), 46400), ((1, 'D~input#7'), 46388)]
+node before the wire / path start (group, node): [((1, 'IO_DATAIN_X3_Y0_N1_I0'), 4361820), ((2, 'C4_X3_Y1_N0_I20'), 2132751)]
+bits set in every G1 build and in no G0 build: [(177, 12, 7)]
+   (177, 12, 7) G2 set in 21347 of 21347
+relaxed (>= 99% of G1, <= 1% of G0): [((177, 12, 7), 52381, 0, 21347)]
