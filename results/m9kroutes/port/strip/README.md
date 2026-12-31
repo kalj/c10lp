@@ -24,3 +24,24 @@
 **Mixed cells left of −16:**
 - The largest rates in used blocks are about 0.28. Each is set at all 56 sites in used blocks and nearly never in unused ones.
 - These are routes in the LAB column to the left; the tool lists them with rates.
+
+## The global clock's way into the block (`clkidx.py`, `clkidx.json`)
+
+**Method**
+- For each global-clock (BUF) build: the index k of the block's own hop LAB_CLK_I{k} -> BLK_CLK_BUF_{site}_I{k}, from the route record.
+- Compared with the set cells of frames −40..−12.
+
+**Result:** one cell per index, **(−24, −29−k)**.
+
+| Index | Cell | Set with this index | Other BUF indices | I0/I1 builds | Unused blocks |
+|---|---|---|---|---|---|
+| I0 | (−24,−29) | 33/33 | 0/1,764 | 0 | 0 |
+| I1 | (−24,−30) | 4/4 | 0 | 0 | 0 |
+| I2 | (−24,−31) | 30/30 | 0 | 0 | 0 |
+| I3 | (−24,−32) | 3/3 | 0 | 0 | 0 |
+| I4 | (−24,−33) | 57/57 | 0 | 0 | 0 |
+| I5 | (−24,−34) | 1,670/1,670 | 0/127 | 0/15,451 | 0/34,496 |
+
+**Where the index is not I5**
+- X13_Y28 uses I4 (26) or I2 (6); X25_Y1 uses I2 (22) or I4 (25), from a LAB_CLK in another column. Neither site ever uses I5 in these builds.
+- The 48 builds elsewhere without (−24,−34) all use another index (I0 33, I4 6, I1 4, I3 3, I2 2).
