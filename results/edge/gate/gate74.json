@@ -1,0 +1,518 @@
+{
+ "summary": {
+  "builds": 161911,
+  "switches": 29470,
+  "classes": {
+   "a": 7324,
+   "b": 22145,
+   "e": 1
+  },
+  "ev1-ev4 designs' sources": 27,
+  "switches used in ev1-ev4 (of the list)": 7325,
+  "controls": {
+   "sweep": "30 of 30 failed",
+   "dual": "12 of 12 failed"
+  },
+  "(e) that pass the strict dual and the sweep": 1,
+  "dual > 0 (rule) below 1%": 2
+ },
+ "per group": {
+  "C4->C4 row 0": {
+   "a": 1,
+   "b": 3
+  },
+  "C4->C4 row 1": {
+   "a": 30,
+   "b": 126
+  },
+  "C4->C4 row 11": {
+   "a": 12,
+   "b": 115
+  },
+  "C4->C4 row 12": {
+   "a": 60,
+   "b": 99
+  },
+  "C4->C4 row 13": {
+   "a": 6,
+   "b": 1
+  },
+  "C4->C4 row 14": {
+   "a": 2
+  },
+  "C4->C4 row 15": {
+   "a": 111,
+   "b": 283
+  },
+  "C4->C4 row 16": {
+   "a": 17,
+   "b": 32
+  },
+  "C4->C4 row 17": {
+   "a": 53,
+   "b": 79
+  },
+  "C4->C4 row 18": {
+   "a": 60,
+   "b": 74
+  },
+  "C4->C4 row 19": {
+   "a": 12,
+   "b": 22
+  },
+  "C4->C4 row 2": {
+   "a": 98,
+   "b": 510
+  },
+  "C4->C4 row 20": {
+   "a": 76,
+   "b": 529
+  },
+  "C4->C4 row 21": {
+   "a": 10,
+   "b": 3
+  },
+  "C4->C4 row 22": {
+   "a": 21,
+   "b": 29
+  },
+  "C4->C4 row 23": {
+   "a": 191,
+   "b": 216
+  },
+  "C4->C4 row 24": {
+   "a": 110,
+   "b": 238
+  },
+  "C4->C4 row 25": {
+   "a": 4,
+   "b": 59
+  },
+  "C4->C4 row 26": {
+   "a": 1
+  },
+  "C4->C4 row 27": {
+   "a": 1,
+   "b": 1
+  },
+  "C4->C4 row 28": {
+   "b": 2
+  },
+  "C4->C4 row 3": {
+   "a": 85,
+   "b": 532
+  },
+  "C4->C4 row 4": {
+   "a": 206,
+   "b": 424
+  },
+  "C4->C4 row 5": {
+   "a": 153,
+   "b": 174
+  },
+  "C4->LI row 0": {
+   "a": 473,
+   "b": 1871
+  },
+  "C4->LI row 1": {
+   "a": 847,
+   "b": 1766
+  },
+  "C4->LI row 15": {
+   "a": 200,
+   "b": 919
+  },
+  "C4->LI row 20": {
+   "a": 640,
+   "b": 1405
+  },
+  "C4->LI row 26": {
+   "a": 149,
+   "b": 199
+  },
+  "C4->LI row 27": {
+   "a": 132,
+   "b": 373
+  },
+  "C4->LI row 28": {
+   "a": 35,
+   "b": 150
+  },
+  "C4->R4 row 1": {
+   "a": 265,
+   "b": 188
+  },
+  "C4->R4 row 15": {
+   "a": 308,
+   "b": 443
+  },
+  "C4->R4 row 20": {
+   "a": 326,
+   "b": 779
+  },
+  "C4->R4 row 26": {
+   "a": 213,
+   "b": 131
+  },
+  "C4->R4 row 27": {
+   "a": 248,
+   "b": 150
+  },
+  "C4->R4 row 28": {
+   "a": 110,
+   "b": 152
+  },
+  "IO_DATAIN->C4 row 1": {
+   "a": 3,
+   "e": 1
+  },
+  "LE_BUFFER->C4 row 1": {
+   "b": 58
+  },
+  "LE_BUFFER->C4 row 15": {
+   "a": 49,
+   "b": 570
+  },
+  "LE_BUFFER->C4 row 20": {
+   "a": 22,
+   "b": 245
+  },
+  "LE_BUFFER->C4 row 26": {
+   "a": 6,
+   "b": 4
+  },
+  "LE_BUFFER->C4 row 27": {
+   "a": 1,
+   "b": 11
+  },
+  "LE_BUFFER->C4 row 28": {
+   "a": 13,
+   "b": 51
+  },
+  "R24->C4 row 1": {
+   "a": 1
+  },
+  "R4->C4 row 0": {
+   "a": 425,
+   "b": 3457
+  },
+  "R4->C4 row 1": {
+   "a": 458,
+   "b": 1020
+  },
+  "R4->C4 row 15": {
+   "a": 277,
+   "b": 1372
+  },
+  "R4->C4 row 20": {
+   "a": 402,
+   "b": 1247
+  },
+  "R4->C4 row 26": {
+   "a": 105,
+   "b": 262
+  },
+  "R4->C4 row 27": {
+   "a": 158,
+   "b": 711
+  },
+  "R4->C4 row 28": {
+   "a": 138,
+   "b": 1060
+  }
+ },
+ "controls": {
+  "sweep": [
+   {
+    "seed": "C4_X10_Y4_N0_I18->C4_X10_Y0_N0_I26#sweep",
+    "uses": 23349,
+    "uses with a code bit clear": 23349,
+    "failed": true
+   },
+   {
+    "seed": "C4_X14_Y20_N0_I18->C4_X14_Y17_N0_I18#sweep",
+    "uses": 13725,
+    "uses with a code bit clear": 13718,
+    "failed": true
+   },
+   {
+    "seed": "C4_X14_Y4_N0_I18->C4_X14_Y1_N0_I54#sweep",
+    "uses": 16149,
+    "uses with a code bit clear": 16146,
+    "failed": true
+   },
+   {
+    "seed": "C4_X16_Y0_N0_I27->LOCAL_INTERCONNECT_X17_Y1_N0_I34#sweep",
+    "uses": 12352,
+    "uses with a code bit clear": 12352,
+    "failed": true
+   },
+   {
+    "seed": "C4_X16_Y4_N0_I18->C4_X16_Y0_N0_I27#sweep",
+    "uses": 17742,
+    "uses with a code bit clear": 17742,
+    "failed": true
+   },
+   {
+    "seed": "C4_X1_Y1_N0_I21->LOCAL_INTERCONNECT_X1_Y3_N0_I6#sweep",
+    "uses": 14883,
+    "uses with a code bit clear": 14883,
+    "failed": true
+   },
+   {
+    "seed": "C4_X1_Y20_N0_I33->LOCAL_INTERCONNECT_X2_Y20_N0_I26#sweep",
+    "uses": 12262,
+    "uses with a code bit clear": 12262,
+    "failed": true
+   },
+   {
+    "seed": "C4_X2_Y1_N0_I2->LOCAL_INTERCONNECT_X3_Y2_N0_I37#sweep",
+    "uses": 18107,
+    "uses with a code bit clear": 18107,
+    "failed": true
+   },
+   {
+    "seed": "C4_X2_Y1_N0_I34->R4_X3_Y1_N0_I7#sweep",
+    "uses": 14993,
+    "uses with a code bit clear": 14993,
+    "failed": true
+   },
+   {
+    "seed": "C4_X2_Y1_N0_I38->LOCAL_INTERCONNECT_X3_Y1_N0_I16#sweep",
+    "uses": 13678,
+    "uses with a code bit clear": 13678,
+    "failed": true
+   },
+   {
+    "seed": "C4_X32_Y4_N0_I18->C4_X32_Y0_N0_I27#sweep",
+    "uses": 13129,
+    "uses with a code bit clear": 13129,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I20->R4_X4_Y1_N0_I5#sweep",
+    "uses": 36173,
+    "uses with a code bit clear": 36173,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I20->R4_X4_Y2_N0_I16#sweep",
+    "uses": 27888,
+    "uses with a code bit clear": 27888,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I20->R4_X4_Y4_N0_I5#sweep",
+    "uses": 41646,
+    "uses with a code bit clear": 38083,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I36->R4_X4_Y2_N0_I14#sweep",
+    "uses": 14653,
+    "uses with a code bit clear": 14653,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I36->R4_X4_Y4_N0_I13#sweep",
+    "uses": 18148,
+    "uses with a code bit clear": 18148,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I40->C4_X3_Y5_N0_I10#sweep",
+    "uses": 19417,
+    "uses with a code bit clear": 19417,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I40->LOCAL_INTERCONNECT_X3_Y2_N0_I1#sweep",
+    "uses": 20347,
+    "uses with a code bit clear": 20347,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I40->R4_X4_Y2_N0_I4#sweep",
+    "uses": 26902,
+    "uses with a code bit clear": 26902,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y20_N0_I10->C4_X3_Y24_N0_I5#sweep",
+    "uses": 15295,
+    "uses with a code bit clear": 15295,
+    "failed": true
+   },
+   {
+    "seed": "C4_X4_Y1_N0_I19->LOCAL_INTERCONNECT_X5_Y1_N0_I16#sweep",
+    "uses": 13896,
+    "uses with a code bit clear": 13896,
+    "failed": true
+   },
+   {
+    "seed": "C4_X4_Y1_N0_I35->LOCAL_INTERCONNECT_X5_Y1_N0_I32#sweep",
+    "uses": 15672,
+    "uses with a code bit clear": 15672,
+    "failed": true
+   },
+   {
+    "seed": "C4_X4_Y1_N0_I35->R4_X5_Y1_N0_I10#sweep",
+    "uses": 12535,
+    "uses with a code bit clear": 12535,
+    "failed": true
+   },
+   {
+    "seed": "C4_X4_Y1_N0_I43->C4_X4_Y5_N0_I10#sweep",
+    "uses": 29166,
+    "uses with a code bit clear": 29166,
+    "failed": true
+   },
+   {
+    "seed": "C4_X8_Y0_N0_I27->LOCAL_INTERCONNECT_X8_Y1_N0_I9#sweep",
+    "uses": 13140,
+    "uses with a code bit clear": 13140,
+    "failed": true
+   },
+   {
+    "seed": "C4_X8_Y0_N0_I27->LOCAL_INTERCONNECT_X9_Y1_N0_I34#sweep",
+    "uses": 16104,
+    "uses with a code bit clear": 16104,
+    "failed": true
+   },
+   {
+    "seed": "C4_X8_Y20_N0_I30->LOCAL_INTERCONNECT_X8_Y20_N0_I9#sweep",
+    "uses": 19857,
+    "uses with a code bit clear": 19449,
+    "failed": true
+   },
+   {
+    "seed": "C4_X8_Y20_N0_I30->LOCAL_INTERCONNECT_X9_Y23_N0_I17#sweep",
+    "uses": 13535,
+    "uses with a code bit clear": 13535,
+    "failed": true
+   },
+   {
+    "seed": "C4_X8_Y4_N0_I18->C4_X8_Y0_N0_I27#sweep",
+    "uses": 22291,
+    "uses with a code bit clear": 22291,
+    "failed": true
+   },
+   {
+    "seed": "IO_DATAIN_X1_Y0_N0_I1->C4_X1_Y1_N0_I37#sweep",
+    "uses": 17328,
+    "uses with a code bit clear": 16320,
+    "failed": true
+   }
+  ],
+  "dual": [
+   {
+    "seed": "C4_X10_Y0_N0_I26->LOCAL_INTERCONNECT_X10_Y1_N0_I9#dual",
+    "uses": 11282,
+    "max k/K": 0.5375601475711675,
+    "max k/K strict": 0.5375601475711675,
+    "failed": true
+   },
+   {
+    "seed": "C4_X10_Y0_N0_I26->LOCAL_INTERCONNECT_X11_Y1_N0_I22#dual",
+    "uses": 12671,
+    "max k/K": 0.49452869117576964,
+    "max k/K strict": 0.49452869117576964,
+    "failed": true
+   },
+   {
+    "seed": "C4_X10_Y20_N0_I12->C4_X10_Y16_N0_I12#dual",
+    "uses": 12093,
+    "max k/K": 0.48987418131678734,
+    "max k/K strict": 0.48987418131678734,
+    "failed": true
+   },
+   {
+    "seed": "C4_X10_Y24_N0_I12->C4_X10_Y20_N0_I12#dual",
+    "uses": 11892,
+    "max k/K": 0.4920767126435131,
+    "max k/K strict": 0.4920767126435131,
+    "failed": true
+   },
+   {
+    "seed": "C4_X19_Y24_N0_I12->C4_X19_Y20_N0_I12#dual",
+    "uses": 10541,
+    "max k/K": 0.6260904719349759,
+    "max k/K strict": 0.6260904719349759,
+    "failed": true
+   },
+   {
+    "seed": "C4_X3_Y1_N0_I36->R4_X4_Y1_N0_I1#dual",
+    "uses": 12477,
+    "max k/K": 0.4937807386820343,
+    "max k/K strict": 0.4937807386820343,
+    "failed": true
+   },
+   {
+    "seed": "C4_X4_Y1_N0_I43->LOCAL_INTERCONNECT_X5_Y1_N0_I26#dual",
+    "uses": 11992,
+    "max k/K": 1.0,
+    "max k/K strict": 1.0,
+    "failed": true
+   },
+   {
+    "seed": "C4_X8_Y20_N0_I30->LOCAL_INTERCONNECT_X8_Y23_N0_I2#dual",
+    "uses": 12949,
+    "max k/K": 0.5103513513513513,
+    "max k/K strict": 0.5103513513513513,
+    "failed": true
+   },
+   {
+    "seed": "C4_X8_Y20_N0_I30->LOCAL_INTERCONNECT_X9_Y22_N0_I15#dual",
+    "uses": 10448,
+    "max k/K": 0.49188375224714254,
+    "max k/K strict": 0.49188375224714254,
+    "failed": true
+   },
+   {
+    "seed": "C4_X8_Y4_N0_I18->C4_X8_Y1_N0_I54#dual",
+    "uses": 9387,
+    "max k/K": 0.4960297358639518,
+    "max k/K strict": 0.4960297358639518,
+    "failed": true
+   },
+   {
+    "seed": "R4_X8_Y4_N0_I1->C4_X10_Y0_N0_I6#dual",
+    "uses": 13389,
+    "max k/K": 0.4974821312540611,
+    "max k/K strict": 0.4974821312540611,
+    "failed": true
+   },
+   {
+    "seed": "R4_X8_Y4_N0_I1->C4_X8_Y0_N0_I7#dual",
+    "uses": 12946,
+    "max k/K": 1.0,
+    "max k/K strict": 1.0,
+    "failed": true
+   }
+  ]
+ },
+ "fails": {
+  "IO_DATAIN_X3_Y0_N1_I0->C4_X3_Y1_N0_I20": {
+   "uses": 52381,
+   "uses with a code bit clear": 0,
+   "max k/K": 0.19489637542225874,
+   "max k/K strict": 0.0,
+   "in ev1-ev4": true,
+   "bits": [
+    {
+     "bit": [
+      177,
+      12,
+      7
+     ],
+     "baseline": false,
+     "k": 21347,
+     "K": 109530,
+     "k strict": 0,
+     "K strict": 88183,
+     "clear in uses": 0
+    }
+   ]
+  }
+ }
+}
