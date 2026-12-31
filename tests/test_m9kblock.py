@@ -44,6 +44,22 @@ def block(site, layout, words, clock="I1"):
 
 bad = [s for x in (13, 25) for y in range(1, 29) if (r := M.read(base, s := f"X{x}_Y{y}"))["used"] or r["problems"]]
 check("the empty design: 56 unused blocks, no problem", not bad, bad[:3])
+# against cells measured earlier and by another tool (out/m9k_fixed.json, m9kclk.py), not this module's own table: the first
+# version of the band ended two frames short of one of them
+import basegen  # noqa: E402
+import json  # noqa: E402
+import routegraph as G  # noqa: E402
+import routemap as R  # noqa: E402
+fixed, bad = json.load(open(os.path.join(HERE, "out", "m9k_fixed.json")))["rom512x9"], []
+for s in (f"X{x}_Y{y}" for x in (13, 25) for y in range(1, 29)):
+    x, y = M._site(s)
+    row = next(l0 for (_x, y_), _f, l0 in basegen.labs() if y_ == y)
+    on, off = M.block_cells(s, (9, 512), [0] * 512, "BUF")
+    for f, r, v in fixed:
+        c = G.cell_of(R._col_frame(x + 1) - 300 + f, row + r)
+        if c not in (on if v else off):
+            bad.append((s, f, r, v))
+check(f"block_cells() writes the {len(fixed)} cells measured by m9kclk.py, at all 56 sites", fixed and not bad, bad[:3])
 rnd, bad, n = random.Random(106), [], 0
 for site in ("X13_Y10", "X13_Y11", "X25_Y18", "X25_Y1", "X13_Y28"):
     for lay in [*M.WIDTH, M.X36]:
