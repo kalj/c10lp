@@ -345,13 +345,13 @@ def prove_roms(top: str, path: str):
     address proven equal (flow/m9kproof.py).  Same models and register pairing as above."""
     import tempfile
     import m9kproof
-    models = ("read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
+    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
               "read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
     mods = []
     with tempfile.TemporaryDirectory() as td:
         for name, read in ((top, f"read_json out/{top}.json"), ("decoded", f"read_verilog {path}")):
             f = os.path.join(td, name + ".json")
-            p = subprocess.run(["yosys", "-q", "-p", f"{models}{read}; hierarchy -top {name}; proc; flatten; opt_clean; splitnets; "
+            p = subprocess.run(["yosys", "-q", "-p", f"{read}; {models}hierarchy -top {name}; proc; flatten; opt_clean; splitnets; "
                                 f"write_json {f}"], capture_output=True, text=True)
             if p.returncode:
                 return False, "M9K proof", p
