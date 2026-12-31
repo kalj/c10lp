@@ -8,7 +8,8 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-env0 = {k: v for k, v in os.environ.items() if k not in ("C10LP_GOALD", "C10LP_DEV_UNCERTIFIED")}
+env0 = {k: v for k, v in os.environ.items() if k not in ("C10LP_GOALD", "C10LP_DEV_UNCERTIFIED",
+                                                      "MAKEFLAGS", "MAKELEVEL", "MFLAGS")}   # else "Leaving directory" comes last under make test
 
 
 def dry(*args):
