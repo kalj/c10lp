@@ -3804,3 +3804,14 @@ re-ordering; 4) reliability soak + 300 more silicon LEs; 5) 10CL016 routing pilo
   test added: 0 of 74. No false certificate can come of it (every switch is checked after routing); 652 routed designs of the ordinary flow
   had none. **It was not the reason why three ROM sites never routed**, as first thought: the same 111 designs with the fix gave no more
   certified ones. Behind it: q4 at X25_Y21 and X13_Y25 has a bottleneck (1 and 5 new long wires in the third step, 7 or more elsewhere).
+- 2026-12-31 07:05 **Edge entry validated** (#74; benny, results 72fe61b): 1,171 fresh designs, 1,160 certified, **1,160 bit-identical, 0 false
+  certificates**; none of the 11 others was refused for a switch. They use 4,888 of the entry's 29,461 switches; by group the least used are
+  C4->LI in row 20 (18 of 2,045) and LE_BUFFER->C4 in row 1 (0 of 58). Two of the five "opened" switches meant to be held were used in
+  three designs (identical, not counted): the hold wasn't enforced. Off by default until Karl decides.
+- 2026-12-31 07:05 **Why nothing was ever built at X25-40, rows 13-20** (benny, results d0fd149): the output LE may sit only where a path of the D5 pin
+  library starts, these boxes hold no start, and the empty set made nextpnr assert. Now the starts nearest the box are used. Where
+  the box has a start nothing changes.
+- 2026-12-31 07:05 **ROM sites X25_Y21 and X13_Y25 build** (#106, research/106-cert): a data bit with a bottleneck (at most 6 new long wires in the
+  third step) gets a pass-through LUT, as q8 has. With X25_Y25: 15 of 18 designs certified, 15 identical; of the nine that round 4 also had, 7
+  instead of 1. 36 of 37 sites have now built a ROM; X13_Y16, with the fewest wires to its address lines, hasn't. The placer fix again gave
+  the same count (15 of 16 compared, the same one failing).

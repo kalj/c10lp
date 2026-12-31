@@ -402,6 +402,18 @@ def main() -> int:
             if os.environ.get("C10LP_STRICT") == "1":
                 good = _certified_out_starts(ssp, lib_out)
                 cand = sorted(set(cand) & good) or cand
+            if not cand:
+                # no output start inside the region (X25-40 of rows 13-20 have none: the D5 library's paths don't start
+                # there), and an empty set of places made nextpnr assert (DeterministicRNG::rng, n > 0) on every seed: the
+                # starts nearest the region instead (certified ones first), so the output LE sits just outside it
+                allst = sorted({(int(m_[1]), int(m_[2]), int(m_[3]) // 2) for b in lib_out
+                                if (m_ := re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)$", b))})
+                if os.environ.get("C10LP_STRICT") == "1":
+                    allst = sorted(set(allst) & good) or allst
+                dist = lambda s_: max(ox0 - s_[0], s_[0] - ox1, 0) + max(oy0 - s_[1], s_[1] - oy1, 0)
+                near = min(map(dist, allst))
+                cand = [s_ for s_ in allst if dist(s_) == near]
+                print(f"output LE: no start of the pin path library in the region; the {len(cand)} nearest ({near} LABs away)")
             oi_ = next(i for i, d in design.items() if d["net"] == out_net or (d["registered"] and d["q"] == out_net))
             regions[oi_] = [list(c) for c in cand]
             if oi_ in chain_pos:
