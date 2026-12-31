@@ -92,10 +92,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
     if not rom_at:
         return {}, (), None
     import basegen as B
-    import lutpatch
     import m9kaddr as MA
-    import m9kpatch
-    import rbfgeom
     import routegraph as G
     import routemap as R
     (sx, sy), rname = next(iter(rom_at.items()))
@@ -110,6 +107,22 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
             raise SystemExit(f"M9K X{sx}Y{sy}: no cell at ({f}, {r})")
         cells_v[c] = v
     fixed = json.load(open(os.path.join(OUT, "m9k_fixed.json")))
+    if all(os.environ.get(k) == "1" for k in ("C10LP_STRICT", "C10LP_GOALD", "C10LP_ENTRY106")):
+        # #106, strict mode: the switches come from the model like any other; here only the block's own cells: its
+        # configuration (lib/m9kblock.py: 512x9, global clock) and each address pin's port code (out/m9k_strict.json)
+        import m9kblock as MB
+        site = f"X{sx}_Y{sy}"
+        on, off = MB.block_cells(site, (9, 512), [0] * 512, "BUF")
+        cells_v.update({c: 1 for c in on} | {c: 0 for c in off})
+        ports = json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"][site]["ports"]
+        for _x, _y, j, path in rom_addr:
+            code = ports[str(j)].get(path[-1].rsplit("_I", 1)[1])
+            if code is None:
+                raise SystemExit(f"M9K {site}: address bit {j} from {path[-1]}: no port code")
+            cells_v.update({MB.cell(site, tuple(o)): 1 for o in code})
+        for f, r, v in fixed["clk_global"]:
+            put(f, r, v)
+        return cells_v, [(sx, sy, f"\tdest = ( {rname}, CLK0 );")], m9k_contents(sx, sy, sd)
     for f, r, v in fixed["rom512x9"] + fixed["clk_global"]:
         put(f, r, v)
     taps = json.load(open(os.path.join(OUT, "m9k_taps.json")))["taps"]
@@ -141,6 +154,14 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
             if c is None:                                # review T5: a None cell was stored
                 raise SystemExit(f"M9K output {path[0]}: no cell at ({f}, {r})")
             cells_v[c] = 1
+    return cells_v, [(sx, sy, f"\tdest = ( {rname}, CLK0 );")], m9k_contents(sx, sy, sd)
+
+
+def m9k_contents(sx: int, sy: int, sd: dict):
+    """The function that writes the ROM's contents (data bits read only) into the finished bytes."""
+    import lutpatch
+    import m9kpatch
+    import rbfgeom
     (rom,) = sd["roms"].values()
     used = {q for q in rom["data"]} & {v for d in sd["design"].values() for v in d["inputs"].values()}
     rbits = [k for k, q in enumerate(rom["data"]) if q in used]
@@ -164,7 +185,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
         lutpatch.patch_crc(buf, rbfgeom.infer(data))
         lutpatch.set_header_sum(buf, hs % (1 << 32))
         return bytes(buf)
-    return cells_v, [(sx, sy, f"\tdest = ( {rname}, CLK0 );")], post
+    return post
 
 
 def dsp_cells(dsp_at: dict, dsp_in: list, dsp_out: list) -> dict:

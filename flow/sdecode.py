@@ -306,6 +306,13 @@ class Decoder:
         import lutpos
         import routegraph as G
         self.sw, self.byfirst = _normalised()
+        import m9kdecode
+        self.m9k = m9kdecode.enabled()                   # #106, off by default: ROMs in M9K blocks
+        if self.m9k:
+            for k, c in m9kdecode.entry_switches().items():
+                self.sw[k] = c = frozenset(_cell(*x) for x in c)
+                for cell in c:
+                    self.byfirst[cell].append(k)
         self.zero = open(os.path.join(OUT, "lo_quartus_0000.rbf"), "rb").read()
         self.anc = {(x, y): (f0, l0) for (x, y), f0, l0 in B.labs()}
         self.lutcells = set()
@@ -385,9 +392,17 @@ class Decoder:
         d5sel = {tuple(c) for ln in lines for c in d5["select"].get(ln, [])}
         cat = collections.Counter()
         unknown = []
+        rom = {"blocks": {}, "set": (), "clear": (), "problems": []}
+        if self.m9k:
+            import m9kdecode
+            rom = m9kdecode.decode(rbf, explained, {k[1:] for (k, _d) in chosen if isinstance(k, tuple) and k[0] == "rowclock"})
+            unknown += [("M9K", t) for t in rom["problems"]]
         for c in s:
             if c in explained:
                 cat["routing"] += 1
+                continue
+            if c in rom["set"]:
+                cat["M9K block"] += 1
                 continue
             if c in self.lutcells:
                 cat["lut mask"] += 1
@@ -409,7 +424,7 @@ class Decoder:
         # clock's cleared select and the spine cell, the other alternative of a decoded second-path select
         clr_exp = self.expected_clears(chosen)
         for c in self.cleared(rbf):
-            if c not in clr_exp:
+            if c not in clr_exp and c not in rom["clear"]:
                 unknown.append(c)
                 cat["unknown (cleared)"] += 1
             else:
@@ -424,7 +439,7 @@ class Decoder:
         if bad:
             cat["periphery bytes not as the reference"] = len(bad)
             unknown += [("periphery", o) for o in bad[:20]]
-        return {"switches": chosen, "ambiguous": amb, "cells": cat, "unknown": sorted(unknown, key=str)}
+        return {"switches": chosen, "ambiguous": amb, "cells": cat, "unknown": sorted(unknown, key=str), "m9k": rom["blocks"]}
 
     def clock_set(self) -> set:
         if not hasattr(self, "_ck1"):

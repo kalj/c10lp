@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Read an M9K block back from a bitstream, every bit accounted for (F2 criterion 3, #106; Kepler's A2).
 
-The block at (X, Y) is the band of its own row (70 plane-unrolled positions, lib/lutpos.py) in the frames F[X] - 11 up
+The block at (X, Y) is the band of its own row (70 plane-unrolled positions, lib/lutpos.py) in the frames F[X] - 16 up
 to the LAB column X+1 (the frame checksum bytes 253 / 254 left out).  Raw bits are read, not a difference to the empty
-design: an unused block has 26 bits SET, the same 26 at all 56 sites, and a used one clears some of them, so subtracting
+design: an unused block has 30 bits SET, the same 30 at all 56 sites, and a used one clears some of them, so subtracting
 the empty design would hide configuration.  A bit is
   contents  a cell of the 256 x 36 array (lib/m9kpatch.py), given as (word, bit) in the layout of the width code;
   config    a cell with a measured value for this layout (EMPTY, USED_*, WIDTH, X36_*): set or clear, it must have it;
@@ -18,7 +18,9 @@ I1, or the block's own clock buffer.  It belongs to the clock PIP (PORT_A.CLK.<s
 caller that has the route compares the two.
 
 Measured on 148 Quartus ROM builds (7 layouts at X13_Y4, X13_Y10, X25_Y12, X25_Y20) and the empty design at all 56 sites,
-2026-12-30.  Offsets: (frame - F[X], plane-unrolled byte position - ROW[Y]'s)."""
+2026-12-30.  Frames F[X] - 16 to - 12 added 2026-12-31: they hold cells of the address ports and (-13, -29), set in an unused
+block at all 56 sites and clear in 1,500 of 1,500 ROM builds of every layout (the first version, from F[X] - 11, missed it).
+Offsets: (frame - F[X], plane-unrolled byte position - ROW[Y]'s)."""
 from __future__ import annotations
 
 import lutpos
@@ -29,8 +31,9 @@ END = {13: 802, 25: 1470}                              # the first frame of the 
 EMPTY = frozenset({
     (-11, -32), (-11, -30), (-11, -29), (-10, -30), (-9, -31), (-8, -31), (-8, -30), (-8, -29), (-7, -30), (-3, -64),
     (-3, -60), (-3, -58), (-3, -55), (-3, -54), (-3, -7), (-3, -5), (-3, -2), (-3, -1), (-2, -64), (-1, -65), (-1, -64),
-    (-1, -61), (-1, -55), (-1, -8), (-1, -2), (-1, 1)})
-USED_SET = frozenset({(-2, -52), (-2, 0)})
+    (-1, -61), (-1, -55), (-1, -8), (-1, -2), (-1, 1), (-14, -34), (-13, -34), (-13, -30), (-13, -29)})
+USED_SET, USED_CLEAR = frozenset({(-2, -52), (-2, 0)}), frozenset({(-13, -29)})
+FIRST = -16                                            # the band's first frame, from F[X]
 CLK_CELLS = ((-11, -32), (-10, -32))
 CLOCK = {"BUF": frozenset({(-11, -32)}), "I0": frozenset(), "I1": frozenset({(-10, -32)})}     # both set: not a source
 X36_CLEAR, X36_SET = frozenset({(-11, -30), (-3, -64), (-2, -64)}), frozenset({(-3, -51)})
@@ -43,7 +46,7 @@ def config(layout: tuple[int, int] | None, clock: str | None = None) -> frozense
     """The offsets set in a block's configuration: unused (None) or a ROM of the layout with its clock from `clock`."""
     if layout is None:
         return EMPTY
-    s = (EMPTY - set(CLK_CELLS)) | CLOCK[clock] | USED_SET
+    s = (EMPTY - set(CLK_CELLS) - USED_CLEAR) | CLOCK[clock] | USED_SET
     return (s - X36_CLEAR) | X36_SET if layout == X36 else s | {NOT_X36, WIDTH[layout]}
 
 
@@ -82,14 +85,14 @@ def read(rbf: bytes, site: str, owned=frozenset()) -> dict:
     """{"used", "layout": (w, d) or None, "clock": "BUF" / "I0" / "I1" or None, "words", "unknown": [cells], "owned": n, "problems": [texts]}"""
     x, y = _site(site)
     f0, pos = m9kpatch.F[x], _positions(y)
-    at = {(f - f0, u): (f, b, p) for f in range(f0 - 11, END[x]) for u, (b, p) in pos.items()}
+    at = {(f - f0, u): (f, b, p) for f in range(f0 + FIRST, END[x]) for u, (b, p) in pos.items()}
     on = {o for o, c in at.items() if is_set(rbf, c)}
     back = {c: o for o, c in at.items()}
     array = {back[m9kpatch.cell(site, a, b, X36)] for a in range(256) for b in range(36)}
     own = {back[c] for c in owned if c in back}
     problems = []
     codes = [lay for lay, o in WIDTH.items() if o in on]
-    used = bool(on & USED_SET) or bool(codes) or on & set(CLK_CELLS) != CLOCK["BUF"] or bool(on & array)
+    used = bool(on & USED_SET) or not USED_CLEAR <= on or bool(codes) or on & set(CLK_CELLS) != CLOCK["BUF"] or bool(on & array)
     layout = clock = None
     if used:
         if len(codes) > 1:
