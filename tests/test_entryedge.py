@@ -77,11 +77,11 @@ else:
     os.environ["C10LP_ENTRY74"] = "1"
     on = C.Strict(S.Model())
     r = {h: on.status(*h.split("->")) for h in some}
-    bad = [(h, t) for h, t in r.items() if t != "measured in the corpus, held out (goal D)"]
+    bad = [(h, t) for h, t in r.items() if not t.startswith("measured in the corpus, held out; ")]
     check("flag on: all of them certified, in the entry's own tier", not bad, bad[:2])
     conf = [x for x in on.heldout if x not in d]
     bad = [x for x in conf if not off.status(*x.split("->")).startswith("not")]
-    bad += [x for x in conf if on.status(*x.split("->")) != "measured in the corpus, held out (goal D)"]
+    bad += [x for x in conf if not on.status(*x.split("->")).startswith("measured in the corpus, held out; ")]
     check(f"{len(conf)} confirmed model codes: refused with the flag off, certified with it on", not bad, bad[:2])
     h = some[0]
     u, v = h.split("->")

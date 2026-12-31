@@ -62,6 +62,8 @@ def settings(env=None) -> dict:
             s["C10LP_ENTRY56"] = "1"
         if env.get("C10LP_ENTRY74") == "1":                          # #74's edge C4 entry: likewise
             s["C10LP_ENTRY74"] = "1"
+        if env.get("C10LP_ENTRY74_SEEN") == "1":                     # only its switches used in an identical design (Kepler)
+            s["C10LP_ENTRY74_SEEN"] = "1"
         if env.get("C10LP_ENTRY106") == "1":                         # #106's M9K outputs: likewise
             s["C10LP_ENTRY106"] = "1"
     if env.get("C10LP_CARRY", "1") == "0":
@@ -139,7 +141,7 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
         if settings(env).get("C10LP_ENTRY56") == "1":              # #56 entry: off by default (needs Karl's OK to change)
             names += ["entry56_codes.json", "entry56_keys.json"]
         if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: off by default (needs Karl's OK to change)
-            names += ["entry74_codes.json", "entry74_keys.json"]
+            names += ["entry74_codes.json", "entry74_keys.json", "entry74_seen.json", "entry74_base.json"]
         if settings(env).get("C10LP_ENTRY106") == "1":             # #106 M9K outputs: off by default (needs Karl's OK to change)
             names += ["entry106_codes.json", "entry106_keys.json", "m9k_strict.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":

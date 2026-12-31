@@ -865,7 +865,33 @@ def entries() -> list:
     missing = [f"out/{nm}_{w}.json" for nm in on for w in ("codes", "keys") if not os.path.exists(os.path.join(OUT, f"{nm}_{w}.json"))]
     if missing:
         raise SystemExit(f"entry switched on but its files are missing: {', '.join(missing)}")
+    for nm in on:
+        guard_entry(nm)
     return on
+
+
+@functools.lru_cache(maxsize=None)
+def guard_entry(nm: str, out: str | None = None) -> None:
+    """#74 (Kepler's release condition): an entry with a record out/<name>_base.json is used only as it was reviewed: its two files
+    byte for byte ("files"), and every switch the review held ("held") is held in out/assoc_hold.json.  Else SystemExit."""
+    import hashlib
+    out = out or OUT
+    p = os.path.join(out, f"{nm}_base.json")
+    if not os.path.exists(p):
+        if nm == "entry74":                              # reviewed with its record: never without it
+            raise SystemExit(f"{nm}: out/{nm}_base.json is missing")
+        return
+    base = json.load(open(p))
+    if nm == "entry74" and not (base.get("files") and base.get("held")):
+        raise SystemExit(f"{nm}: out/{nm}_base.json names no files or no held switches")
+    for f, want in base.get("files", {}).items():
+        if hashlib.sha256(open(os.path.join(out, f), "rb").read()).hexdigest() != want:
+            raise SystemExit(f"{nm}: out/{f} isn't the reviewed file")
+    if base.get("held"):
+        h = json.load(open(os.path.join(out, "assoc_hold.json")))["held"]
+        free = [x for x in base["held"] if x not in h]
+        if free:
+            raise SystemExit(f"{nm}: held in the review but not in out/assoc_hold.json: {', '.join(free)}")
 
 
 def check(jobs_file: str):
