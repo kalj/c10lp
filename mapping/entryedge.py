@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#74 / #84, the edge C4 entry (C10LP_ENTRY74, off by default; needs Karl's decision): switches out of and into the
+"""#74 / #84, the edge C4 entry (C10LP_ENTRY74, on by default since 2026-12-31, Karl): switches out of and into the
 C4 wires that are cut short at the die's edges and the hole (start rows 0, 1, 15, 20, 26 to 28), each measured at its own position from the corpus and passed by sweep + dual on builds the measurement
 didn't see.  From benny's candidate files (results/c4y0-li-hops, results/c4y0-drivers/width_key, results/edge-c4: entry_candidates.json.gz):
 
@@ -126,6 +126,7 @@ def off_block(codes: dict) -> dict:
 def main() -> int:
     os.environ["C10LP_GOALD"], os.environ["C10LP_ENTRY74"] = "1", "0"
     import certify as C
+    import entrybase
     import switchmodel as S
     m, take, left = S.Model(), {}, collections.Counter()
     strict = C.Strict(m)
@@ -171,6 +172,7 @@ def main() -> int:
     about = "edge C4 entry (#74, C10LP_ENTRY74, off by default): mapping/entryedge.py"
     json.dump({"_about": about, **{h: t["cells"] for h, t in sorted(take.items()) if h not in confirmed}}, open(os.path.join(OUT, "entry74_codes.json"), "w"), indent=0)
     json.dump({"_about": about, "keys": {}, "heldout": dict(sorted(take.items()))}, open(os.path.join(OUT, "entry74_keys.json"), "w"), indent=0)
+    entrybase.write("entry74", released, take)
     print(f"{len(take)} hops taken, {len(confirmed)} of them with the model's own code confirmed; left out: {dict(left.most_common())}")
     return 0
 

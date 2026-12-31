@@ -47,6 +47,16 @@ def run(cmd, what, env=None, fail=True):
     return out if not r.returncode else None
 
 
+def decode_refusal(c) -> str:
+    """Why the independent decode refuses a file.  A decoder that stopped before reading the file (a switch cache built with other
+    settings or tables, a crash) says nothing about the file, and mustn't look like a finding: benny's #74 pilot, 31 Dec, had 47
+    designs refused as "decode incomplete" because the cache was built without the run's C10LP_PREFER."""
+    if " switches decoded, " in c.stdout:
+        return "decode incomplete (unknown cells or ambiguous destinations)"
+    err = [ln.strip() for ln in c.stderr.splitlines() if ln.strip()]
+    return "the decoder did not run, nothing is known about the file: " + (err[-1][:300] if err else f"no message, exit code {c.returncode}")
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 2:
@@ -235,7 +245,7 @@ def main() -> int:
         if "certified by construction" not in r.stdout:
             why.append("not certified")
         elif c.returncode:
-            why.append("decode incomplete (unknown cells or ambiguous destinations)")
+            why.append(decode_refusal(c))
         elif e.returncode or "EQUIVALENT (" not in e.stdout:
             why.append("decompiled netlist not proven equivalent")
         # issue #47: a registered LE whose combinational output also leaves the LE (to another LUT or the output pin):
@@ -278,8 +288,10 @@ def main() -> int:
         # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
         # validation, not what makes it safe
         from_src = "SOURCE EQUIVALENT" in e.stdout         # Kepler, #108: the two are not the same claim
+        und = re.search(r"NOTE: synthesis against the source undecided: (.*)", e.stdout)       # and why it is undecided (#113)
         print(f"-> {rbf}: certified by construction and independently checked (decode, proof) "
-              + ("against the source" if from_src else "against the synthesized netlist only: its equivalence to the source is undecided")
+              + ("against the source" if from_src else "against the synthesized netlist only: its equivalence to the source is undecided"
+                 + (f" ({und[1]})" if und else ""))
               + "; not cross-checked with Quartus (validation only)")
         return 0
     if "--no-check" in sys.argv:

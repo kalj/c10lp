@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#74's edge C4 entry (mapping/entryedge.py, C10LP_ENTRY74, off by default).
+"""#74's edge C4 entry (mapping/entryedge.py, C10LP_ENTRY74, on by default in goal D since 2026-12-31).
   1. the entry's rules on synthetic candidates: one good hop is taken; each single fault keeps it out;
   2. with the flag off nothing of the entry is in force, and the fingerprint has no trace of it;
   3. with it on: the entry's hops are certified in their own tier; one with a changed cell, too few uses, or missing from
@@ -13,7 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
 os.environ["C10LP_GOALD"] = "1"
-os.environ.pop("C10LP_ENTRY74", None)
+os.environ.pop("C10LP_ENTRY74", None)                    # the default; the comparisons with the entry off set it to 0
 import certify as C  # noqa: E402
 import entryedge as E  # noqa: E402
 import switchmodel as S  # noqa: E402
@@ -65,7 +65,9 @@ check("a model code confirmed at its position is taken; a differing one, a held 
       got[0] is None and all(got[1:]), got)
 
 p = os.path.join(HERE, "out", "entry74_codes.json")
-check("the flag is off by default", "entry74" not in S.entries() and "C10LP_ENTRY74" not in tablefp.settings())
+check("on by default, in the certifier and in the fingerprint", "entry74" in S.entries() and tablefp.settings().get("C10LP_ENTRY74") == "1")
+os.environ["C10LP_ENTRY74"] = "0"
+check("=0 turns it off in both", "entry74" not in S.entries() and tablefp.settings().get("C10LP_ENTRY74") == "0")
 if not os.path.exists(p):
     print("skipped: out/entry74_*.json not here (the entry isn't released)")
 else:
@@ -77,11 +79,19 @@ else:
     os.environ["C10LP_ENTRY74"] = "1"
     on = C.Strict(S.Model())
     r = {h: on.status(*h.split("->")) for h in some}
-    bad = [(h, t) for h, t in r.items() if t != "measured in the corpus, held out (goal D)"]
-    check("flag on: all of them certified, in the entry's own tier", not bad, bad[:2])
+    r.update({x: on.status(*x.split("->")) for x in on.heldout})
+    own = [h for h, t in r.items() if t.startswith("measured in the corpus, held out; ")]
+    other = [(h, t) for h, t in r.items() if t == "measured for its class"]          # earlier evidence, checked first
+    check(f"flag on: all {len(r)} certified, {len(own)} in the entry's own tier, {len(other)} by their class's measurement",
+          len(own) + len(other) == len(r) and len(other) < 20, [x for x in r.items() if x[1].startswith("not")][:2])
+    os.environ["C10LP_ENTRY74_SEEN"] = "1"
+    only = C.Strict(S.Model())
+    del os.environ["C10LP_ENTRY74_SEEN"]
+    got = {x for x in on.heldout if not only.status(*x.split("->")).startswith("not")}
+    check(f"C10LP_ENTRY74_SEEN=1: exactly the {len(on.edge_seen)} used switches", got == on.edge_seen, sorted(got ^ on.edge_seen)[:2])
     conf = [x for x in on.heldout if x not in d]
     bad = [x for x in conf if not off.status(*x.split("->")).startswith("not")]
-    bad += [x for x in conf if on.status(*x.split("->")) != "measured in the corpus, held out (goal D)"]
+    bad += [x for x in conf if on.status(*x.split("->")).startswith("not")]
     check(f"{len(conf)} confirmed model codes: refused with the flag off, certified with it on", not bad, bad[:2])
     h = some[0]
     u, v = h.split("->")

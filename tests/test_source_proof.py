@@ -86,5 +86,24 @@ with tempfile.TemporaryDirectory() as td:
     r = S.prove_source(v, "t", net, limit=10)
     eqproof.pairs_by_simulation = real
     check(f"{len(got)} pairs exchanged: undecided, not proven", len(got) == 5 and r[0] is None, (got, r[:2]))
+    # Kepler's pairs (#113): a netlist that differs only when a counter reaches 200, beyond the bounded search
+    def netlist(body, out):
+        open(out + ".v", "w").write(f"module t(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q); initial Q = 0; {body} endmodule\n")
+        subprocess.run(["yosys", "-q", "-p", f"read_verilog {out}.v; synth_intel -family cyclone10lp -nodsp -nobram -top t; write_json {out}"], check=True, capture_output=True)
+    count = "reg [9:0] {r} = 0; always @(posedge K) begin if ({clr}) {r} <= 0; else {r} <= {r} + 1; Q <= {r}[3] ^ C{late}; end"
+    for what, reg, clr in (("the same register names", "n", "1'b0"), ("the register renamed", "m", "1'b0"), ("a clear in the way", "n", "A")):
+        netlist(count.format(r="n", clr=clr, late=""), net)
+        netlist(count.format(r=reg, clr=clr, late=f" ^ ({reg} == 200)"), bad)
+        r = S.prove_source(net + ".v", "t", bad, limit=20)
+        check(f"different only when a counter reaches 200, {what}: different", r[0] is False and "random inputs" in r[1], r[:2])
+        r = S.prove_source(net + ".v", "t", net, limit=20)
+        check(f"... and the right netlist, {what}: proven", r[0] is True, r[:2])
+    load = f"read_verilog {net}.v; proc; rename t gold; read_verilog {net}.v; proc; rename t gate; "
+    r = eqproof.late_difference(load, "K", 3000)
+    check("the long simulation finds nothing between equal circuits, and says how far it got", r == (False, "3000 cycles"), r)
+    r = eqproof.late_difference(load, "K", 10**7, timeout=5)
+    check("... also when its time runs out", r[0] is False and 100 < int(r[1].split()[0]) < 10**7, r)
+    r = eqproof.late_difference(load + "bogus; ", "K", 100)
+    check("... and a run that fails is no answer", r[0] is None, r)
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

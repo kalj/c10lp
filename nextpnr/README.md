@@ -9,6 +9,7 @@ routes our assembler can write. `npnr2asm.py` turns nextpnr's result into our ro
 git clone https://github.com/YosysHQ/nextpnr.git ../nextpnr          # next to c10lp
 git -C ../nextpnr checkout c54af70                                   # the pinned version (reproducible builds, C7)
 git -C ../nextpnr apply "$PWD/nextpnr/route-caps.patch"              # iteration caps: no wall-clock limit decides a route
+git -C ../nextpnr apply "$PWD/nextpnr/placer-region.patch"           # a swapped cell stays in its region (#106)
 ln -s "$PWD/nextpnr/uarch" ../nextpnr/himbaechel/uarch/c10lp
 # add c10lp to the uarch list in ../nextpnr/himbaechel/CMakeLists.txt:
 #   set(HIMBAECHEL_UARCHES example gowin xilinx ng-ultra gatemate c10lp)

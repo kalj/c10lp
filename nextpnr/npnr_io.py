@@ -30,9 +30,10 @@ NPNR = os.environ.get("NEXTPNR_BIN", os.path.join(HERE, "..", "nextpnr", "build"
 # Deterministic stops (C7): both routers give up after a fixed amount of work (nextpnr/route-caps.patch), not after a
 # wall-clock time, so a result never depends on the machine's load.  Successful routes need at most 139 router2
 # iterations and 321 router1 arc routes (~360 routes of 2026-12-09); a router1 attempt that churns ran to tens of
-# thousands (rd410: 36,000 in 60 s).
+# thousands (rd410: 36,000 in 60 s).  Router1's cap was 5000 until 2026-12-31: at a ROM's address inputs an arc takes 0.3 s, so the
+# 900 s safety timeout always came first and the design never got a second seed (#106: 8 of 12 such ROMs certify with 600).
 R2_MAX_ITER = int(os.environ.get("C10LP_R2_MAXITER", "1000"))
-R1_MAX_ARCS = int(os.environ.get("C10LP_R1_MAXARCS", "5000"))
+R1_MAX_ARCS = int(os.environ.get("C10LP_R1_MAXARCS", "600"))
 CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]
 
 

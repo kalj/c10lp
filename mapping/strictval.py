@@ -222,7 +222,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
     open(v, "w").write(src)
     # SV_GRID: every box is "big" (8 x 6 = 48 LABs), so pick's cap of 2 big boxes made --regions K a no-op: the D2
     # batches tried 2 boxes per design (2026-12-26); there, up to K boxes
-    regions = pick(regions, used_pins(src), K, big=K if os.environ.get("SV_GRID") else 2,
+    regions = pick(regions, used_pins(src), K, big=K if os.environ.get("SV_GRID") or os.environ.get("SV_BOXES") else 2,
                    nreg=len(re.findall(r"always @", src)))
     # #87 (Kepler on #80): SV_PIN_LES=FILE (a JSON list of [x, y, N]): design rd<s> pins one LE to entry s % len
     # (C10LP_PIN_LE, c10lp_netlist.py) and is tried only in the 8 x 6 box around it, so a plane-boundary LE's cells are
@@ -365,7 +365,21 @@ def main() -> int:
     K = k
     rs_ = "regionscore_goald.json" if os.environ.get("C10LP_GOALD") == "1" else "regionscore.json"   # goal D: its own
     regions = json.load(open(os.path.join(OUT, rs_)))
-    if os.environ.get("SV_GRID"):
+    if os.environ.get("SV_BOXES"):
+        # #74: exactly these boxes ("x0,y0,x1,y1;..."), whatever their score or number of LABs (SV_GRID starts at row 1 and
+        # leaves out boxes less than half full, so it can't reach X1-8 of row 20, next to the hole)
+        if os.environ.get("SV_GRID") or os.environ.get("SV_REGIONS"):
+            raise SystemExit("SV_BOXES: not together with SV_GRID or SV_REGIONS")
+        import basegen as _B
+        labs_ = {(x_, y_) for (x_, y_), _f, _l in _B.labs()}
+        regions = []
+        for b in os.environ["SV_BOXES"].split(";"):
+            x0_, y0_, x1_, y1_ = map(int, b.split(","))
+            if not any(x0_ <= x_ <= x1_ and y0_ <= y_ <= y1_ for x_, y_ in labs_):
+                raise SystemExit(f"SV_BOXES: no LAB in {b}")
+            regions.append({"box": f"{x0_},{y0_},{x1_},{y1_}", "pins": "ABCD"})
+        print(f"SV_BOXES: {len(regions)} boxes", flush=True)
+    elif os.environ.get("SV_GRID"):
         # #53: boxes of W x H LABs tiling the whole die (every box with LABs in it), in a fixed spread order; pair with
         # C10LP_OUT_REGION (the output LE's box, e.g. the whole die) so the logic can sit far from the output pin
         import basegen as _B

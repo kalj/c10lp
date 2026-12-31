@@ -9,7 +9,7 @@ with exactly the differing core cells declared; flow/ycheck.py has already shown
 with our routing forced except the RCF-mode bit.  Control: the all-zero design before and after (D5 must read low).
 D1..D4 must read back as driven.
 
-  locktest.py
+  locktest.py [--gate-only]     (--gate-only: the offline checks, no board)
 """
 from __future__ import annotations
 
@@ -70,10 +70,12 @@ def main() -> int:
         fname = f"ypnr_{TOP}.rbf"
         ours = open(os.path.join(OUT, fname), "rb").read()
         cells = sorted(E.core_diff(ref, ours))
-        errs = gate.check(ref, ours, [], extra_cells=cells)
+        errs = gate.check(ref, ours, [], extra_cells=cells, header_ref=gate.xcheck_ref(ours, TOP))   # #70
         if errs:
             raise SystemExit(f"STOP: gate refuses {fname}: {errs}")
         print(f"{fname}: {len(cells)} core cells differ from Quartus's build of the same netlist, gate PASS")
+    if "--gate-only" in sys.argv:
+        return 0
     bench = hwtest.Bench("/dev/ttyACM0")
     bench.cmd("I")
 
