@@ -1,0 +1,21 @@
+== Yosys
+73 LEs (51 registered) -> out/npnr_add20_comb.json
+round 0: net n24 fails; le5 leaves X4Y6 (3 LABs left)
+round 1: net n24 fails; le5 leaves X6Y6 (2 LABs left)
+round 2: net n24 fails; le5 leaves X6Y7 (1 LABs left)
+round 3: no legal placement for le5: its LAB set widened to the region 4,5,8,8
+round 4: net n24 fails; le5 leaves X6Y7 (19 LABs left)
+round 5: net n12 fails; le1 leaves X6Y6 (3 LABs left)
+round 6: net n12 fails; le1 leaves X7Y6 (2 LABs left)
+round 7: net n12 fails; le1 leaves X6Y7 (1 LABs left)
+round 8: net n12 fails, no pin-fed end to narrow: next region 5,6,7,7
+round 9: routed with router2, seed 1
+settings: {"C10LP_DBG_TOP": "add20_comb", "C10LP_GOALD": "1", "C10LP_M9K_GENERAL": "1", "C10LP_R1_MAXARCS": "600", "C10LP_ROM_SKIP": "0", "C10LP_STRICT": "1"}
+STRICT: certified by construction
+decode: 579 switches decoded, 0 ambiguous destinations; cells: {'routing': 895, 'lut mask': 582, 'other': 18, 'cleared (explained)': 60}
+decompile: EQUIVALENT (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)
+decompile: SOURCE EQUIVALENT to the synthesized netlist (Yosys: miter of the outputs, SAT with temporal induction from all-zero registers)
+fit rc 0; RCF errors 0 []; branches honoured 179 / 179
+core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)
+-> /home/kalle/claude-c10lp-workdir/c10lp-bench/out/ypnr_add20_comb.rbf: all checks PASS, safe to load (SRAM)
+wall 78.23 s

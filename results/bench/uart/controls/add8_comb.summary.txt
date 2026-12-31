@@ -1,0 +1,12 @@
+== Yosys
+29 LEs (21 registered) -> out/npnr_add8_comb.json
+round 0: routed with seed 1
+settings: {"C10LP_GOALD": "1", "C10LP_M9K_GENERAL": "1", "C10LP_R1_MAXARCS": "600", "C10LP_ROM_SKIP": "0", "C10LP_STRICT": "1"}
+STRICT: certified by construction
+decode: 204 switches decoded, 0 ambiguous destinations; cells: {'lut mask': 230, 'routing': 299, 'other': 20, 'cleared (explained)': 58}
+decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)
+decompile: SOURCE EQUIVALENT to the synthesized netlist (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven)
+fit rc 0; RCF errors 0 []; branches honoured 75 / 75
+core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)
+-> /home/kalle/claude-c10lp-workdir/c10lp-bench/out/ypnr_add8_comb.rbf: all checks PASS, safe to load (SRAM)
+18.31 s

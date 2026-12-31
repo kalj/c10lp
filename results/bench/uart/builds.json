@@ -1,0 +1,229 @@
+[
+ {
+  "build": "b0",
+  "where": "default regions (design.py)",
+  "box": "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10",
+  "labs": null,
+  "fill": null,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": false,
+  "identical": null,
+  "source check": null,
+  "rounds": [
+   "round 0: net n293 fails, no pin-fed end to narrow: next region 5,6,7,7",
+   "round 1: no route and no net named (congestion): next region 3,4,9,9",
+   "round 2: net n188 fails, no pin-fed end to narrow: next region 2,3,10,10",
+   "round 3: net n299 fails and no pin-fed end has another LAB to go to ({'le177': 'X2Y5/LE13_LUT', 'le148': 'X3Y5/LE9_LUT'})"
+  ],
+  "reason": "routing: round 3: net n299 fails and no pin-fed end has another LAB to go to",
+  "seconds": 20.0
+ },
+ {
+  "build": "b1",
+  "where": "interior",
+  "box": "5,6,10,9",
+  "labs": 24,
+  "fill": 0.573,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": true,
+  "identical": true,
+  "source check": "synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation",
+  "rounds": [
+   "round 0: no legal placement for le2: its LAB set widened to the region 5,6,10,9",
+   "round 1: no legal placement for le0: its LAB set widened to the region 5,6,10,9",
+   "round 2: routed with router2, seed 1"
+  ],
+  "seconds": 230.5,
+  "LABs used": 21,
+  "decompiled netlist": "EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)"
+ },
+ {
+  "build": "b2",
+  "where": "bottom edge row",
+  "box": "26,1,33,3",
+  "labs": 24,
+  "fill": 0.573,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": false,
+  "identical": null,
+  "source check": null,
+  "rounds": [
+   "round 0: no legal placement for le3: its LAB set widened to the region 26,1,33,3",
+   "round 1: no legal placement for le2: its LAB set widened to the region 26,1,33,3",
+   "round 2: no seed routes and nextpnr names no net:"
+  ],
+  "reason": "routing: congestion, no net named",
+  "seconds": 26.23
+ },
+ {
+  "build": "b3",
+  "where": "top edge row, right corner",
+  "box": "35,25,40,28",
+  "labs": 24,
+  "fill": 0.573,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": false,
+  "identical": null,
+  "source check": null,
+  "rounds": [
+   "round 0: no legal placement for le0: its LAB set widened to the region 35,25,40,28",
+   "round 1: the place-only run failed (exit 125):"
+  ],
+  "reason": "placement: no legal place for a pin-fed LE in the box",
+  "seconds": 3.86
+ },
+ {
+  "build": "b4",
+  "where": "next to the hole (above)",
+  "box": "2,20,9,22",
+  "labs": 24,
+  "fill": 0.573,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": false,
+  "identical": null,
+  "source check": null,
+  "rounds": [
+   "round 0: net n90 fails; le2 leaves X4Y20 (3 LABs left)",
+   "round 1: net n17 fails; le3 leaves X5Y20 (3 LABs left)",
+   "round 2: net n243 fails and no pin-fed end has another LAB to go to ({'le196': 'X3Y20/LE4_LUT', 'le194': 'X2Y21/LE14_LUT', 'le182': 'X4Y21/LE14_LUT', 'le181': '"
+  ],
+  "reason": "routing: round 2: net n243 fails and no pin-fed end has another LAB to go to",
+  "seconds": 131.09
+ },
+ {
+  "build": "b5",
+  "where": "interior",
+  "box": "26,11,33,15",
+  "labs": 40,
+  "fill": 0.344,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": true,
+  "identical": true,
+  "source check": "synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation",
+  "rounds": [
+   "round 0: no legal placement for le2: its LAB set widened to the region 26,11,33,15",
+   "round 1: routed with router2, seed 2"
+  ],
+  "seconds": 231.26,
+  "LABs used": 23,
+  "decompiled netlist": "EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)"
+ },
+ {
+  "build": "b6",
+  "where": "next to the hole (right), across M9K X13",
+  "box": "10,14,17,19",
+  "labs": 42,
+  "fill": 0.327,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": false,
+  "identical": null,
+  "source check": null,
+  "rounds": [
+   "round 0: no legal placement for le3: its LAB set widened to the region 10,14,17,19",
+   "round 1: no legal placement for le2: its LAB set widened to the region 10,14,17,19",
+   "round 2: the place-only run failed (exit 125):"
+  ],
+  "reason": "placement: no legal place for a pin-fed LE in the box",
+  "seconds": 5.76
+ },
+ {
+  "build": "b7",
+  "where": "top edge row, left corner",
+  "box": "1,24,8,28",
+  "labs": 40,
+  "fill": 0.344,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": false,
+  "identical": null,
+  "source check": null,
+  "rounds": [
+   "round 0: net n293 fails and no pin-fed end has another LAB to go to ({'le179': 'X1Y27/LE15_LUT', 'le146': 'X2Y28/LE5_LUT'})"
+  ],
+  "reason": "routing: round 0: net n293 fails and no pin-fed end has another LAB to go to",
+  "seconds": 9.81
+ },
+ {
+  "build": "b8",
+  "where": "interior, across M9K X25",
+  "box": "19,8,29,15",
+  "labs": 80,
+  "fill": 0.172,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": true,
+  "identical": true,
+  "source check": "synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation",
+  "rounds": [
+   "round 0: no legal placement for le0: its LAB set widened to the region 19,8,29,15",
+   "round 1: no legal placement for le2: its LAB set widened to the region 19,8,29,15",
+   "round 2: routed with router2, seed 3"
+  ],
+  "seconds": 231.2,
+  "LABs used": 25,
+  "decompiled netlist": "EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)"
+ },
+ {
+  "build": "b9",
+  "where": "bottom edge row, left corner",
+  "box": "1,1,10,8",
+  "labs": 80,
+  "fill": 0.172,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": false,
+  "identical": null,
+  "source check": null,
+  "rounds": [
+   "round 0: net n260 fails and no pin-fed end has another LAB to go to ({'r_pt0': 'X2Y3/LE8_FF', 'r_le193': 'X2Y3/LE0_FF', 'r_le192': 'X2Y3/LE1_FF', 'r_le191': 'X2"
+  ],
+  "reason": "routing: round 0: net n260 fails and no pin-fed end has another LAB to go to",
+  "seconds": 340.42
+ },
+ {
+  "build": "b10",
+  "where": "around the hole",
+  "box": "3,12,12,22",
+  "labs": 75,
+  "fill": 0.183,
+  "LEs": [
+   "220",
+   "102"
+  ],
+  "certified": false,
+  "identical": null,
+  "source check": null,
+  "rounds": [
+   "round 0: the place-only run failed (exit 125):"
+  ],
+  "reason": "placement: no legal place for a pin-fed LE in the box",
+  "seconds": 9.84
+ }
+]

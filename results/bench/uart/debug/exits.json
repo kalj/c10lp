@@ -1,0 +1,139 @@
+{
+ "builds": 161911,
+ "I26 (LE13)": {
+  "C4": {
+   "distinct switches used": 1093,
+   "certified (in the strict table)": 539,
+   "builds using them (sum)": 19787
+  },
+  "R4": {
+   "distinct switches used": 1082,
+   "certified (in the strict table)": 35,
+   "builds using them (sum)": 21930
+  },
+  "local line": {
+   "distinct switches used": 404,
+   "certified (in the strict table)": 317,
+   "builds using them (sum)": 38165
+  }
+ },
+ "I27 (LE13)": {
+  "C4": {
+   "distinct switches used": 1004,
+   "certified (in the strict table)": 368,
+   "builds using them (sum)": 16459
+  },
+  "R4": {
+   "distinct switches used": 1221,
+   "certified (in the strict table)": 912,
+   "builds using them (sum)": 25346
+  },
+  "local line": {
+   "distinct switches used": 665,
+   "certified (in the strict table)": 60,
+   "builds using them (sum)": 14925
+  }
+ },
+ "I30 (LE15)": {
+  "C4": {
+   "distinct switches used": 901,
+   "certified (in the strict table)": 413,
+   "builds using them (sum)": 6962
+  },
+  "R4": {
+   "distinct switches used": 1078,
+   "certified (in the strict table)": 42,
+   "builds using them (sum)": 14531
+  },
+  "local line": {
+   "distinct switches used": 1088,
+   "certified (in the strict table)": 276,
+   "builds using them (sum)": 31833
+  }
+ },
+ "I31 (LE15)": {
+  "C4": {
+   "distinct switches used": 624,
+   "certified (in the strict table)": 192,
+   "builds using them (sum)": 6066
+  },
+  "R4": {
+   "distinct switches used": 1250,
+   "certified (in the strict table)": 461,
+   "builds using them (sum)": 23993
+  },
+  "local line": {
+   "distinct switches used": 189,
+   "certified (in the strict table)": 27,
+   "builds using them (sum)": 1377
+  }
+ },
+ "I0 (LE0)": {
+  "C4": {
+   "distinct switches used": 1843,
+   "certified (in the strict table)": 1577,
+   "builds using them (sum)": 510451
+  },
+  "R4": {
+   "distinct switches used": 2701,
+   "certified (in the strict table)": 926,
+   "builds using them (sum)": 775920
+  },
+  "local line": {
+   "distinct switches used": 818,
+   "certified (in the strict table)": 795,
+   "builds using them (sum)": 57140
+  }
+ },
+ "I1 (LE0)": {
+  "C4": {
+   "distinct switches used": 2768,
+   "certified (in the strict table)": 2408,
+   "builds using them (sum)": 581150
+  },
+  "R4": {
+   "distinct switches used": 2577,
+   "certified (in the strict table)": 270,
+   "builds using them (sum)": 450865
+  },
+  "local line": {
+   "distinct switches used": 2571,
+   "certified (in the strict table)": 1738,
+   "builds using them (sum)": 117447
+  }
+ },
+ "I12 (LE6)": {
+  "C4": {
+   "distinct switches used": 2701,
+   "certified (in the strict table)": 1749,
+   "builds using them (sum)": 497118
+  },
+  "R4": {
+   "distinct switches used": 2779,
+   "certified (in the strict table)": 2638,
+   "builds using them (sum)": 926511
+  },
+  "local line": {
+   "distinct switches used": 1277,
+   "certified (in the strict table)": 1266,
+   "builds using them (sum)": 91751
+  }
+ },
+ "I13 (LE6)": {
+  "C4": {
+   "distinct switches used": 2763,
+   "certified (in the strict table)": 2518,
+   "builds using them (sum)": 544098
+  },
+  "R4": {
+   "distinct switches used": 2552,
+   "certified (in the strict table)": 765,
+   "builds using them (sum)": 382883
+  },
+  "local line": {
+   "distinct switches used": 823,
+   "certified (in the strict table)": 799,
+   "builds using them (sum)": 52651
+  }
+ }
+}

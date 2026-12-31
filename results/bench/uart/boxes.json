@@ -1,0 +1,72 @@
+[
+ {
+  "build": "b1",
+  "where": "interior",
+  "box": "5,6,10,9",
+  "labs": 24,
+  "fill": 0.573
+ },
+ {
+  "build": "b2",
+  "where": "bottom edge row",
+  "box": "26,1,33,3",
+  "labs": 24,
+  "fill": 0.573
+ },
+ {
+  "build": "b3",
+  "where": "top edge row, right corner",
+  "box": "35,25,40,28",
+  "labs": 24,
+  "fill": 0.573
+ },
+ {
+  "build": "b4",
+  "where": "next to the hole (above)",
+  "box": "2,20,9,22",
+  "labs": 24,
+  "fill": 0.573
+ },
+ {
+  "build": "b5",
+  "where": "interior",
+  "box": "26,11,33,15",
+  "labs": 40,
+  "fill": 0.344
+ },
+ {
+  "build": "b6",
+  "where": "next to the hole (right), across M9K X13",
+  "box": "10,14,17,19",
+  "labs": 42,
+  "fill": 0.327
+ },
+ {
+  "build": "b7",
+  "where": "top edge row, left corner",
+  "box": "1,24,8,28",
+  "labs": 40,
+  "fill": 0.344
+ },
+ {
+  "build": "b8",
+  "where": "interior, across M9K X25",
+  "box": "19,8,29,15",
+  "labs": 80,
+  "fill": 0.172
+ },
+ {
+  "build": "b9",
+  "where": "bottom edge row, left corner",
+  "box": "1,1,10,8",
+  "labs": 80,
+  "fill": 0.172
+ },
+ {
+  "build": "b10",
+  "where": "around the hole",
+  "box": "3,12,12,22",
+  "labs": 75,
+  "fill": 0.183
+ }
+]
