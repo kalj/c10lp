@@ -33,18 +33,22 @@ class NoCode:
 
 
 H = "M4K_BUFFER_X13_Y10_N0_I0->LOCAL_INTERCONNECT_X12_Y10_N0_I3"
-good = {"verdict": "in", "class code": [[484, 211, 5], [486, 211, 5]], "half-A uses": 10, "half-B uses": 10, "sweep": "pass",
-        "uses with all cells set": 10, "dual max k/K": 0.0, "far cells (half B)": [], "far cells (half B, per site)": [[1, 2, 3]],
-        "existence": {"measurement builds routing it": 10, "holdout builds routing it": 10},
-        "pooled far test": {"pooled": True, "class sites": 7, "surviving cells (relative)": []}}
+T = "third cell (measurement-only selection, holdout retest)"
+U = "uses (measurement, holdout) in these builds"
+pool = {"pooled": True, "sites": 7, "codes equal": True, "surviving cells": [], T: []}
+good = {"verdict": "in", "class code": [[484, 211, 5], [486, 211, 5]], U: [10, 10], "sweep": "pass",
+        "uses with all cells set": 10, "dual max k/K": 0.0, "far cells (half B, per site)": [[1, 2, 3]],
+        "existence": {"witness (measurement)": "a", "witness (holdout)": "b"}, "pooled far test v2": pool}
 check("a good candidate is taken (a neighbour's cell at its own site doesn't count once pooled)", E.why_not(H, good, NoCode) is None)
-F = {"verdict": {"verdict": "out"}, "9 uses": {"half-A uses": 9}, "9 held out": {"half-B uses": 9, "uses with all cells set": 9},
+F = {"verdict": {"verdict": "out"}, "9 uses": {U: [9, 10]}, "9 held out": {U: [10, 9], "uses with all cells set": 9},
      "a use without a cell": {"uses with all cells set": 9}, "sweep": {"sweep": "flag"}, "dual": {"dual max k/K": 1e-4},
-     "not routed in the holdout": {"existence": {"measurement builds routing it": 10}},
-     "a surviving cell": {"pooled far test": {"pooled": True, "class sites": 7, "surviving cells (relative)": [[1, 2]]}},
-     "2 sites": {"pooled far test": {"pooled": True, "class sites": 2, "surviving cells (relative)": []}},
-     "not pooled, far cell at the site": {"pooled far test": {"pooled": False}},
-     "no far search at all": {"pooled far test": {}, "far cells (half B, per site)": None}}
+     "not routed in the holdout": {"existence": {"witness (measurement)": "a"}},
+     "a surviving cell": {"pooled far test v2": {**pool, "surviving cells": [[1, 2]]}},
+     "a third cell": {"pooled far test v2": {**pool, T: [[1, 2]]}},
+     "2 sites": {"pooled far test v2": {**pool, "sites": 2}}, "not pooled": {"pooled far test v2": {**pool, "pooled": False}},
+     "codes differ between sites": {"pooled far test v2": {**pool, "codes equal": False}},
+     "no third-cell search": {"pooled far test v2": {k: v for k, v in pool.items() if k != T}},
+     "no far search at all": {"pooled far test v2": None}}
 quiet = [k for k, f in F.items() if E.why_not(H, {**copy.deepcopy(good), **f}, NoCode) is None]
 quiet += [h for h in ("LE_BUFFER_X13_Y10_N0_I0->R4_X12_Y10_N0_I3", H.replace("X13_Y10_N0_I0", "X14_Y10_N0_I0")) if E.why_not(h, good, NoCode) is None]
 check(f"{len(F) + 2} faults each keep it out", not quiet, quiet)
