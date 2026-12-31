@@ -24,10 +24,12 @@ def case(what, speeds, want, before=300.0, floor=60.0, size=0, runs=None):
     with tempfile.TemporaryDirectory() as td:
         N.OUT, N.SLOW_OK, used, tried = td, floor, [], []
 
-        def run(cmd, log, env, timeout=900):
+        def run(cmd, log, env, timeout=900, caps=None):
             opt = lambda k: cmd[cmd.index(k) + 1]  # noqa: E731
             key = (opt("--router") if "--router" in cmd else "place", int(opt("--seed")))
             tried.append(key)
+            if size > 600 and key[0] == "router1" and (caps or [""])[-1] != "600":
+                raise SystemExit("FAIL: router1 without its short cap on a large design")
             mhz = speeds.get(key)
             line = lambda v: f"Info: Max frequency for clock 'n2': {v:.2f} MHz ({'PASS' if v >= 100 else 'FAIL'} at 100.00 MHz)\n"  # noqa: E731
             open(log, "w").write(line(before) + (line(mhz) if mhz else "ERROR: no route\n"))
