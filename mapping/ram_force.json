@@ -1,0 +1,1045 @@
+{
+"_about": "#106 RAM, step B: switches to force into the block's lines at X13 / X25, rows Y9, Y10, Y11 (each at all three rows). source: [wire kind, column offset, row offset, index] from the block's position; group: which pins can use the line",
+"force": [
+{
+"column": 13,
+"group": "WE group",
+"line": 54,
+"source": [
+"R4",
+0,
+0,
+20
+],
+"uses": 192,
+"rows_seen": 27
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 54,
+"source": [
+"R4",
+-2,
+0,
+20
+],
+"uses": 133,
+"rows_seen": 26
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 25,
+"source": [
+"R4",
+0,
+0,
+28
+],
+"uses": 146,
+"rows_seen": 27
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 25,
+"source": [
+"R4",
+-4,
+0,
+11
+],
+"uses": 142,
+"rows_seen": 23
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 58,
+"source": [
+"R4",
+0,
+0,
+22
+],
+"uses": 185,
+"rows_seen": 27
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 58,
+"source": [
+"R4",
+-2,
+0,
+22
+],
+"uses": 102,
+"rows_seen": 23
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 20,
+"source": [
+"R4",
+0,
+0,
+23
+],
+"uses": 138,
+"rows_seen": 23
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 20,
+"source": [
+"R4",
+-2,
+0,
+23
+],
+"uses": 130,
+"rows_seen": 25
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 16,
+"source": [
+"R4",
+-4,
+0,
+1
+],
+"uses": 153,
+"rows_seen": 23
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 16,
+"source": [
+"R4",
+0,
+0,
+18
+],
+"uses": 112,
+"rows_seen": 23
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 22,
+"source": [
+"R4",
+0,
+0,
+25
+],
+"uses": 152,
+"rows_seen": 28
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 22,
+"source": [
+"R4",
+-4,
+0,
+9
+],
+"uses": 110,
+"rows_seen": 22
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 26,
+"source": [
+"R4",
+-4,
+0,
+12
+],
+"uses": 127,
+"rows_seen": 20
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 26,
+"source": [
+"R4",
+-1,
+0,
+29
+],
+"uses": 108,
+"rows_seen": 27
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 29,
+"source": [
+"R4",
+-4,
+0,
+15
+],
+"uses": 193,
+"rows_seen": 22
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 29,
+"source": [
+"R4",
+-2,
+0,
+32
+],
+"uses": 34,
+"rows_seen": 15
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 62,
+"source": [
+"R4",
+0,
+0,
+24
+],
+"uses": 147,
+"rows_seen": 24
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 62,
+"source": [
+"R4",
+-1,
+0,
+24
+],
+"uses": 58,
+"rows_seen": 17
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 66,
+"source": [
+"R4",
+0,
+0,
+26
+],
+"uses": 142,
+"rows_seen": 26
+},
+{
+"column": 13,
+"group": "WE group",
+"line": 66,
+"source": [
+"C4",
+-1,
+-1,
+19
+],
+"uses": 55,
+"rows_seen": 17
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 19,
+"source": [
+"R4",
+0,
+0,
+22
+],
+"uses": 110,
+"rows_seen": 23
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 19,
+"source": [
+"R4",
+-4,
+0,
+4
+],
+"uses": 106,
+"rows_seen": 20
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 28,
+"source": [
+"R4",
+0,
+0,
+31
+],
+"uses": 93,
+"rows_seen": 24
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 28,
+"source": [
+"R4",
+-4,
+0,
+14
+],
+"uses": 90,
+"rows_seen": 19
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 52,
+"source": [
+"R4",
+0,
+0,
+19
+],
+"uses": 103,
+"rows_seen": 22
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 52,
+"source": [
+"R4",
+-2,
+0,
+2
+],
+"uses": 78,
+"rows_seen": 25
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 17,
+"source": [
+"R4",
+-4,
+0,
+2
+],
+"uses": 120,
+"rows_seen": 22
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 17,
+"source": [
+"R4",
+0,
+0,
+19
+],
+"uses": 54,
+"rows_seen": 21
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 15,
+"source": [
+"R4",
+-4,
+0,
+0
+],
+"uses": 119,
+"rows_seen": 23
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 15,
+"source": [
+"R4",
+0,
+0,
+17
+],
+"uses": 54,
+"rows_seen": 19
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 23,
+"source": [
+"R4",
+0,
+0,
+26
+],
+"uses": 88,
+"rows_seen": 22
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 23,
+"source": [
+"R4",
+-4,
+0,
+9
+],
+"uses": 80,
+"rows_seen": 20
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 70,
+"source": [
+"R4",
+0,
+0,
+28
+],
+"uses": 102,
+"rows_seen": 24
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 70,
+"source": [
+"R4",
+-2,
+0,
+33
+],
+"uses": 62,
+"rows_seen": 19
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 27,
+"source": [
+"R4",
+-4,
+0,
+13
+],
+"uses": 87,
+"rows_seen": 20
+},
+{
+"column": 13,
+"group": "A0 group",
+"line": 27,
+"source": [
+"R4",
+-3,
+0,
+13
+],
+"uses": 76,
+"rows_seen": 21
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 54,
+"source": [
+"R4",
+0,
+0,
+20
+],
+"uses": 138,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 54,
+"source": [
+"C4",
+-1,
+0,
+14
+],
+"uses": 138,
+"rows_seen": 20
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 66,
+"source": [
+"C4",
+-1,
+0,
+19
+],
+"uses": 160,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 66,
+"source": [
+"C4",
+-1,
+-3,
+7
+],
+"uses": 96,
+"rows_seen": 18
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 58,
+"source": [
+"C4",
+-1,
+-1,
+15
+],
+"uses": 116,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 58,
+"source": [
+"R4",
+0,
+0,
+22
+],
+"uses": 111,
+"rows_seen": 16
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 16,
+"source": [
+"C4",
+-1,
+0,
+12
+],
+"uses": 128,
+"rows_seen": 21
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 16,
+"source": [
+"C4",
+-1,
+-1,
+12
+],
+"uses": 81,
+"rows_seen": 17
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 76,
+"source": [
+"C4",
+-1,
+-3,
+11
+],
+"uses": 126,
+"rows_seen": 24
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 76,
+"source": [
+"C4",
+-1,
+0,
+22
+],
+"uses": 79,
+"rows_seen": 19
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 74,
+"source": [
+"R4",
+-1,
+0,
+30
+],
+"uses": 104,
+"rows_seen": 26
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 74,
+"source": [
+"C4",
+-1,
+-2,
+10
+],
+"uses": 91,
+"rows_seen": 20
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 20,
+"source": [
+"R4",
+-2,
+0,
+23
+],
+"uses": 111,
+"rows_seen": 25
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 20,
+"source": [
+"R4",
+-1,
+0,
+23
+],
+"uses": 83,
+"rows_seen": 20
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 25,
+"source": [
+"R4",
+-1,
+0,
+28
+],
+"uses": 93,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 25,
+"source": [
+"C4",
+-1,
+-1,
+20
+],
+"uses": 89,
+"rows_seen": 19
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 62,
+"source": [
+"R4",
+0,
+0,
+24
+],
+"uses": 90,
+"rows_seen": 21
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 62,
+"source": [
+"C4",
+-1,
+0,
+17
+],
+"uses": 82,
+"rows_seen": 19
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 18,
+"source": [
+"R4",
+-2,
+0,
+4
+],
+"uses": 102,
+"rows_seen": 25
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 18,
+"source": [
+"R4",
+-4,
+0,
+4
+],
+"uses": 70,
+"rows_seen": 21
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 26,
+"source": [
+"C4",
+-1,
+-2,
+9
+],
+"uses": 82,
+"rows_seen": 21
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 26,
+"source": [
+"R4",
+0,
+0,
+29
+],
+"uses": 73,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 83,
+"source": [
+"R4",
+0,
+0,
+28
+],
+"uses": 66,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "WE group",
+"line": 83,
+"source": [
+"R4",
+-2,
+0,
+11
+],
+"uses": 62,
+"rows_seen": 18
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 28,
+"source": [
+"C4",
+-1,
+-3,
+11
+],
+"uses": 109,
+"rows_seen": 21
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 28,
+"source": [
+"C4",
+-1,
+-2,
+11
+],
+"uses": 72,
+"rows_seen": 18
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 70,
+"source": [
+"C4",
+-1,
+0,
+20
+],
+"uses": 108,
+"rows_seen": 20
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 70,
+"source": [
+"C4",
+-1,
+-1,
+20
+],
+"uses": 62,
+"rows_seen": 17
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 19,
+"source": [
+"R4",
+0,
+0,
+22
+],
+"uses": 87,
+"rows_seen": 16
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 19,
+"source": [
+"C4",
+-1,
+-1,
+8
+],
+"uses": 80,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 27,
+"source": [
+"R4",
+0,
+0,
+30
+],
+"uses": 85,
+"rows_seen": 23
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 27,
+"source": [
+"R4",
+-3,
+0,
+13
+],
+"uses": 75,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 72,
+"source": [
+"R4",
+-1,
+0,
+29
+],
+"uses": 87,
+"rows_seen": 18
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 72,
+"source": [
+"R4",
+-2,
+0,
+12
+],
+"uses": 72,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 50,
+"source": [
+"C4",
+-1,
+0,
+12
+],
+"uses": 77,
+"rows_seen": 19
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 50,
+"source": [
+"R4",
+0,
+0,
+18
+],
+"uses": 68,
+"rows_seen": 19
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 17,
+"source": [
+"R4",
+0,
+0,
+20
+],
+"uses": 89,
+"rows_seen": 19
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 17,
+"source": [
+"C4",
+-1,
+-1,
+13
+],
+"uses": 50,
+"rows_seen": 12
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 52,
+"source": [
+"R4",
+0,
+0,
+19
+],
+"uses": 65,
+"rows_seen": 22
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 52,
+"source": [
+"R4",
+-1,
+0,
+19
+],
+"uses": 63,
+"rows_seen": 23
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 23,
+"source": [
+"R4",
+-1,
+0,
+26
+],
+"uses": 55,
+"rows_seen": 13
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 23,
+"source": [
+"R4",
+-2,
+0,
+26
+],
+"uses": 54,
+"rows_seen": 21
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 24,
+"source": [
+"R4",
+0,
+0,
+27
+],
+"uses": 54,
+"rows_seen": 18
+},
+{
+"column": 25,
+"group": "A0 group",
+"line": 24,
+"source": [
+"R4",
+-2,
+0,
+11
+],
+"uses": 47,
+"rows_seen": 16
+}
+]
+}
