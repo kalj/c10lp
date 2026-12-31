@@ -56,28 +56,33 @@ def reach(switches, m9):
     return spread(fw, [u for u in fw if u.startswith("LE_BUFFER_")]), spread(bw, lab)
 
 
-def labs_reached(fw, starts, limit=8) -> list | None:
-    """The LABs [[x, y], ...] a signal on these wires can be read in, None if more than `limit`."""
-    seen, todo, labs = set(starts), list(starts), set()
-    while todo:
-        w = todo.pop()
-        m = re.match(r"LOCAL_INTERCONNECT_(X\d+_)Y", w)
-        if m:
-            if m[1] not in BLOCK_COLS:
-                labs.add(tuple(map(int, re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_", w).groups())))
-                if len(labs) > limit:
-                    return None
-            continue
-        for n in fw.get(w, ()):
-            if n not in seen:
-                seen.add(n)
-                todo.append(n)
-    return sorted(map(list, labs))
+def labs_reached(fw, starts, limit=70, close=4) -> list | None:
+    """None if a signal on these wires can be read in more than `limit` LABs, else the nearest of those LABs [[x, y], ...]: all
+    within as few wires as give at least `close` of them."""
+    seen, level, labs, near = set(starts), list(starts), set(), None
+    while level:
+        up = []
+        for w in level:
+            m = re.match(r"LOCAL_INTERCONNECT_(X\d+_)Y", w)
+            if m:
+                if m[1] not in BLOCK_COLS:
+                    labs.add(tuple(map(int, re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_", w).groups())))
+                continue
+            for n in fw.get(w, ()):
+                if n not in seen:
+                    seen.add(n)
+                    up.append(n)
+        if len(labs) > limit:
+            return None
+        if near is None and len(labs) >= close:
+            near = sorted(map(list, labs))
+        level = up
+    return near or sorted(map(list, labs))
 
 
-def les_reaching(bw, wires, limit=16) -> list | None:
+def les_reaching(bw, wires, limit=16, most=40) -> list | None:
     """The LEs [[x, y, LE], ...] whose output reaches one of these wires through at most one other wire, None if they sit in more
-    than `limit` LABs or are more than 40 (no need to steer the placer), or there are none."""
+    than `limit` LABs or are more than `most` (no need to steer the placer), or there are none."""
     les, level = set(), set(wires)
     for _ in range(2):
         up = {u for w in level for u in bw.get(w, ())}
@@ -86,7 +91,7 @@ def les_reaching(bw, wires, limit=16) -> list | None:
             if m and int(m[3]) // 2 not in (13, 15):     # LE13 / LE15: carry chains only (nextpnr/region_row.py)
                 les.add((int(m[1]), int(m[2]), int(m[3]) // 2))
         level = {u for u in up if not u.startswith("LE_BUFFER_")}
-    return sorted(map(list, les)) if les and len({e[:2] for e in les}) <= limit and len(les) <= 40 else None
+    return sorted(map(list, les)) if les and len({e[:2] for e in les}) <= limit and len(les) <= most else None
 
 
 def match(want: dict) -> dict | None:
@@ -139,7 +144,8 @@ def build(entry, ports, bufs, switches) -> dict:
         missing = [f"q{b}" for b in q if not q[b][1]] + ([] if match(p) else ["address"]) + (["clock"] if s in OTHER_CLOCK else [])
         near = {b: labs_reached(fw, q[b][1]) for b in q if q[b][1]}
         from_ = {k: les_reaching(bw, [u for ln in c for u in lines[s][ln]]) for k, c in p.items()}
-        sites[s] = {"near": {b: n for b, n in near.items() if n}, "from": {k: n for k, n in from_.items() if n}, "ready": not missing, "missing": missing, "lines": {ln: lines[s][ln] for ln in used}, "ports": p, "outputs": q}
+        drive = les_reaching(bw, [u for k, c in p.items() if k not in from_ or not from_[k] for ln in c for u in lines[s][ln]], 999, 99999)
+        sites[s] = {"drive": drive or [], "near": {b: n for b, n in near.items() if n}, "from": {k: n for k, n in from_.items() if n}, "ready": not missing, "missing": missing, "lines": {ln: lines[s][ln] for ln in used}, "ports": p, "outputs": q}
     return sites
 
 

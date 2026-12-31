@@ -42,13 +42,16 @@ near = lambda f, e=entry: M.build(e, ports, bufs, f)[S]["near"]  # noqa: E731
 check("a bit read in one LAB only: that LAB", near(fabric)[7] == [[15, 6]], near(fabric))
 far = fabric - {"R4_X14_Y6_N0_I7->LOCAL_INTERCONNECT_X15_Y6_N0_I7"} | {"R4_X14_Y6_N0_I7->C4_X2_Y6_N0_I0", "C4_X2_Y6_N0_I0->LOCAL_INTERCONNECT_X2_Y9_N0_I0"}
 check("... through more wires too (X13_Y14's q7)", near(far)[7] == [[2, 9]], near(far))
-many = fabric | {f"R4_X14_Y6_N0_I7->LOCAL_INTERCONNECT_X{x}_Y6_N0_I7" for x in range(14, 24)}
+many = fabric | {f"R4_X14_Y6_N0_I7->LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I7" for x in range(14, 24) for y in range(1, 9)}
 check("a bit read in many LABs: no list", 7 not in near(many) and 6 in near(many), near(many))
+two = far | {f"C4_X2_Y6_N0_I0->LOCAL_INTERCONNECT_X2_Y{y}_N0_I0" for y in (7, 8, 10)} | {"C4_X2_Y6_N0_I0->C4_X2_Y10_N0_I0", "C4_X2_Y10_N0_I0->LOCAL_INTERCONNECT_X2_Y13_N0_I0"}
+check("a bit read in a few LABs: the nearest ones", near(two)[7] == [[2, y] for y in (7, 8, 9, 10)], near(two)[7])
 src_ = lambda f: M.build(entry, ports, bufs, f)[S]["from"]  # noqa: E731
 check("an address bit one LE can drive: that LE", src_(fabric)[4] == [[10, 6, 2]], src_(fabric))
 via = fabric | {"R4_X8_Y6_N0_I0->R4_X12_Y6_N0_I4", "LE_BUFFER_X7_Y6_N0_I9->R4_X8_Y6_N0_I0", "LE_BUFFER_X7_Y6_N0_I27->R4_X8_Y6_N0_I0"}
 check("... and one through another wire, but not LE13", src_(via)[4] == [[7, 6, 4], [10, 6, 2]], src_(via)[4])
 wide = fabric | {f"LE_BUFFER_X{x}_Y6_N0_I9->R4_X12_Y6_N0_I4" for x in range(14, 34)}
+check("... but the LEs that can drive it are listed", len(M.build(entry, ports, bufs, wide)[S]["drive"]) == 21, M.build(entry, ports, bufs, wide)[S]["drive"])
 check("an address bit driven from many LABs: no list", 4 not in src_(wide), src_(wide).get(4))
 check("an address wire no LE output reaches: missing", missing(f=fabric - {"LE_BUFFER_X10_Y6_N0_I2->R4_X12_Y6_N0_I2"}) == ["address"])
 p = copy.deepcopy(ports)

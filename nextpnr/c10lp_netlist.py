@@ -70,9 +70,10 @@ def strict_rom_site(design: dict, roms: dict):
     """#106: (site, {pass-through LUT: LABs}) for a strict design's ROM: the C10LP_ROM_SKIP-th ready site from D5
     (C10LP_ROM_SITE=X<x>_Y<y>: that one).  A data bit that can only be read in a few LABs ("near": q7 and q8 at most sites have
     one way out) gets a pass-through LUT there, and its readers go anywhere.  An address bit that only a few LEs can drive ("from": bit 0, whose port
-    pin has 1 to 6 lines) gets one in such an LE; roms' address net is changed to its output."""
+    pin has 1 to 6 lines) gets one in such an LE; roms' address net is changed to its output.  The LE
+    that drives another address bit is placed where its output reaches the port's lines ("drive"), returned third."""
     if not roms:
-        return None, {}
+        return None, {}, {}
     if len(roms) > 1:
         raise SystemExit("one ROM per design")
     sites = {s: x for s, x in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x["ready"]}
@@ -81,7 +82,7 @@ def strict_rom_site(design: dict, roms: dict):
     want, skip = os.environ.get("C10LP_ROM_SITE"), int(os.environ.get("C10LP_ROM_SKIP", "0"))
     if want and want not in ready or skip >= len(ready):
         raise SystemExit(f"not a ready M9K site: {want or skip} ({' '.join(ready)})")
-    site, exits = want or ready[skip], {}
+    site, exits, steer = want or ready[skip], {}, {}
     (rom,) = roms.values()
     for k, q in enumerate(rom["data"]):
         readers = [(d, p) for d in design.values() for p, n in d["inputs"].items() if n == q]
@@ -96,7 +97,9 @@ def strict_rom_site(design: dict, roms: dict):
         if les and not a.startswith("1'b"):
             design[f"ra{k}"] = dict(mask=0xAAAA, inputs={"DATAA": a}, net=f"romentry_{k}", registered=False, q=None, src=f"romentry_{k}")
             rom["addr"][k], exits[f"ra{k}"] = f"romentry_{k}", les
-    return site, exits
+        elif sites[site]["drive"]:
+            steer |= {i: sites[site]["drive"] for i, d in design.items() if (d["q"] if d["registered"] else d["net"]) == a}
+    return site, exits, steer
 
 
 def main() -> int:
@@ -119,7 +122,7 @@ def main() -> int:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
     design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
     roms = ynet.roms(path, top)
-    rom_site, rom_exits = strict_rom_site(design, roms) if strict_rom() else (None, {})
+    rom_site, rom_exits, rom_steer = strict_rom_site(design, roms) if strict_rom() else (None, {}, {})
     chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
     if carry:
         by_src = {d["src"]: i for i, d in design.items()}
@@ -421,6 +424,10 @@ def main() -> int:
             # #106: the site was chosen before packing (strict_rom_site), the pass-through LUTs of its data bits go where
             # their lines are
             regions.update(rom_exits)
+            for i, les in rom_steer.items():             # a pin-fed or pinned LE keeps the places it has, those that fit
+                fit = [e for e in les if i not in regions or [e[0], e[1]] in [list(x[:2]) for x in regions[i]]]
+                if fit and i not in chain_pos and i not in pinned:
+                    regions[i] = fit
             (rname, r), = roms.items() if len(roms) == 1 else (_ for _ in ()).throw(SystemExit("one ROM per design"))
             cells[f"rom_{rname}"]["attributes"]["BEL"] = rom_site.replace("_", "") + "/ROM"
             print(f"ROM {rname} at M9K {rom_site} (strict), {len(rom_exits)} pass-through LUTs", flush=True)
