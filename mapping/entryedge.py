@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#74 / #84, the edge C4 entry (C10LP_ENTRY74, off by default; needs Karl's decision): switches out of and into the
+"""#74 / #84, the edge C4 entry (C10LP_ENTRY74, on by default since 2026-12-31, Karl): switches out of and into the
 C4 wires that are cut short at the die's edges and the hole (start rows 0, 1, 15, 20, 26 to 28), each measured at its own position from the corpus and passed by sweep + dual on builds the measurement
 didn't see.  From benny's candidate files (results/c4y0-li-hops, results/c4y0-drivers/width_key, results/edge-c4: entry_candidates.json.gz):
 

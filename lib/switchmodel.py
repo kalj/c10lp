@@ -852,13 +852,13 @@ class Model:
 
 def entries() -> list:
     """The model entries in force (goal D only): #71's line-mux inputs (C10LP_ENTRY71, on by default since 2026-12-23)
-    #78's driver-mux inputs (C10LP_ENTRY78, on by default since 2026-12-26) and #56's and
-    #74's edge C4 entry and #106's M9K outputs (C10LP_ENTRY56, C10LP_ENTRY74, C10LP_ENTRY106, off by default);
+    #78's driver-mux inputs (C10LP_ENTRY78, on by default since 2026-12-26), #74's edge C4 entry
+    (C10LP_ENTRY74, on by default since 2026-12-31), #56's and #106's M9K outputs (C10LP_ENTRY56, C10LP_ENTRY106, off by default);
     each is out/<name>_codes.json + _keys.json."""
     if os.environ.get("C10LP_GOALD") != "1":
         return []
     on = [nm for nm, env, d in (("entry71", "C10LP_ENTRY71", "1"), ("entry78", "C10LP_ENTRY78", "1"),
-                                ("entry56", "C10LP_ENTRY56", "0"), ("entry74", "C10LP_ENTRY74", "0"),
+                                ("entry56", "C10LP_ENTRY56", "0"), ("entry74", "C10LP_ENTRY74", "1"),
                                 ("entry106", "C10LP_ENTRY106", "0"))
           if (os.environ.get(env) or d) == "1"]             # (empty = the default, as tablefp.settings reads it)
     # an entry switched on must have its files (2026-12-27): read as empty, a flag-on run silently tested nothing

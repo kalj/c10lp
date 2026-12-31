@@ -69,12 +69,12 @@ for _h in _lc:
             (_mm[1], int(_mm[4]), int(_mm[2]), int(_mm[3]), _mm[5], int(_mm[8])))
 _LC_IDX = {t: {i for e in _LC_BY_V.values() for a, ai, _x, _y, b, bi in e for tt, i in ((a, ai), (b, bi)) if tt == t}
            for t in ("R24", "C16")}
-# #74 edge C4 entry (C10LP_ENTRY74, off by default; strict walk and strict databases only): C4 wires at the die's edges
+# #74 edge C4 entry (C10LP_ENTRY74, on by default in goal D since 2026-12-31; strict walk and strict databases only): C4 wires at the die's edges
 # and at the hole are cut short and numbered differently (row 0: 48 indices instead of 24, driven from rows 2 to 4; row 1:
 # 54; rows 15 and 20: 36; rows 26 to 28: 12).  The class-level enumeration below doesn't fit them, so exactly the entry's
 # switches are added, each in one LAB tile that both its wires pass, and nodes for its wires only
 _E74 = []
-if os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY74") == "1":
+if os.environ.get("C10LP_GOALD") == "1" and (os.environ.get("C10LP_ENTRY74") or "1") == "1":
     for _h in json.load(open(os.path.join(OUT, "entry74_codes.json"))):
         if not _h.startswith("_"):
             _E74.append(tuple(_h.split("->")))

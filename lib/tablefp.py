@@ -60,8 +60,7 @@ def settings(env=None) -> dict:
         # #56 entry (goal D only): off by default; listed only when on, so no existing fingerprint changes (as #78 was)
         if env.get("C10LP_ENTRY56") == "1":
             s["C10LP_ENTRY56"] = "1"
-        if env.get("C10LP_ENTRY74") == "1":                          # #74's edge C4 entry: likewise
-            s["C10LP_ENTRY74"] = "1"
+        s["C10LP_ENTRY74"] = env.get("C10LP_ENTRY74", "1") or "1"       # #74's edge C4 entry: on by default since 2026-12-31 (Karl), =0 turns it off
         if env.get("C10LP_ENTRY74_SEEN") == "1":                     # only its switches used in an identical design (Kepler)
             s["C10LP_ENTRY74_SEEN"] = "1"
         if env.get("C10LP_ENTRY106") == "1":                         # #106's M9K outputs: likewise
@@ -140,7 +139,7 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
             names += ["entry78_codes.json", "entry78_keys.json"]
         if settings(env).get("C10LP_ENTRY56") == "1":              # #56 entry: off by default (needs Karl's OK to change)
             names += ["entry56_codes.json", "entry56_keys.json"]
-        if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: off by default (needs Karl's OK to change)
+        if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: on by default in goal D since 2026-12-31 (Karl); =0 turns it off
             names += ["entry74_codes.json", "entry74_keys.json", "entry74_seen.json", "entry74_base.json"]
         if settings(env).get("C10LP_ENTRY106") == "1":             # #106 M9K outputs: off by default (needs Karl's OK to change)
             names += ["entry106_codes.json", "entry106_keys.json", "m9k_strict.json"]

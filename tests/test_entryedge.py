@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#74's edge C4 entry (mapping/entryedge.py, C10LP_ENTRY74, off by default).
+"""#74's edge C4 entry (mapping/entryedge.py, C10LP_ENTRY74, on by default in goal D since 2026-12-31).
   1. the entry's rules on synthetic candidates: one good hop is taken; each single fault keeps it out;
   2. with the flag off nothing of the entry is in force, and the fingerprint has no trace of it;
   3. with it on: the entry's hops are certified in their own tier; one with a changed cell, too few uses, or missing from
@@ -13,7 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
 os.environ["C10LP_GOALD"] = "1"
-os.environ.pop("C10LP_ENTRY74", None)
+os.environ.pop("C10LP_ENTRY74", None)                    # the default; the comparisons with the entry off set it to 0
 import certify as C  # noqa: E402
 import entryedge as E  # noqa: E402
 import switchmodel as S  # noqa: E402
@@ -65,7 +65,9 @@ check("a model code confirmed at its position is taken; a differing one, a held 
       got[0] is None and all(got[1:]), got)
 
 p = os.path.join(HERE, "out", "entry74_codes.json")
-check("the flag is off by default", "entry74" not in S.entries() and "C10LP_ENTRY74" not in tablefp.settings())
+check("on by default, in the certifier and in the fingerprint", "entry74" in S.entries() and tablefp.settings().get("C10LP_ENTRY74") == "1")
+os.environ["C10LP_ENTRY74"] = "0"
+check("=0 turns it off in both", "entry74" not in S.entries() and tablefp.settings().get("C10LP_ENTRY74") == "0")
 if not os.path.exists(p):
     print("skipped: out/entry74_*.json not here (the entry isn't released)")
 else:
