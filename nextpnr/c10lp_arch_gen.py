@@ -626,6 +626,46 @@ def main() -> int:
                 pips[(sx, sy)] |= set(zip(chain, chain[1:]))
             n_m9k += 1
         print(f"  M9K: {n_m9k} ROM sites with library routes", flush=True)
+    # #106, strict mode with the M9K entry on (C10LP_ENTRY106=1, off by default): a 512x9 ROM at the sites where every pin has
+    # a certified way in or out, and nothing but those switches (out/m9k_strict.json, mapping/m9ksites.py); all 9 data
+    # bits.  No library paths: each switch joins a wire the fabric already has
+    if STRICT and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY106") == "1":
+        msites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x_["ready"]}
+        for site, ms in msites.items():
+            sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
+            t = ch.create_tile_type(f"M9K_X{sx}Y{sy}")
+            tiles[(sx, sy)], tnames[(sx, sy)] = t, f"M9K_X{sx}Y{sy}"
+            t.create_wire("GCLK", "GCLK")
+            t.create_wire("M9K_CLK", "M9K_CLK")
+            bel = t.create_bel("ROM", "M9K_ROM", z=0)
+            t.add_bel_pin(bel, "CLK", "M9K_CLK", PinType.INPUT)
+            pips[(sx, sy)].add(("GCLK", "M9K_CLK"))
+            for ln, us in ms["lines"].items():
+                t.create_wire(f"ML{ln}", "M9K_LINE")
+                for u in us:
+                    pw[u].add((sx, sy))
+                    pips[(sx, sy)].add((f"PW_{u}", f"ML{ln}"))
+            for j, lns in ms["ports"].items():
+                t.create_wire(f"A{j}", "M9K_ADDR")
+                t.add_bel_pin(bel, f"A[{j}]", f"A{j}", PinType.INPUT)
+                pips[(sx, sy)] |= {(f"ML{ln}", f"A{j}") for ln in lns}
+            for k, (_buf, vs) in ms["outputs"].items():
+                t.create_wire(f"Q{k}", "M9K_DATA")
+                t.add_bel_pin(bel, f"Q[{k}]", f"Q{k}", PinType.OUTPUT)
+                for v in vs:
+                    mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", v)
+                    if mm:
+                        lx, ly, kl = map(int, mm.groups())
+                        if (lx, ly) not in labs:
+                            continue
+                        w = f"IL_{lx}_{ly}_{kl}"
+                        if ((sx, sy), w) not in il[(lx, ly, kl)]:
+                            il[(lx, ly, kl)].append(((sx, sy), w))
+                    else:
+                        w = f"PW_{v}"
+                        pw[v].add((sx, sy))
+                    pips[(sx, sy)].add((f"Q{k}", w))
+        print(f"  M9K, strict: {len(msites)} ROM sites, certified switches only", flush=True)
     # M10: embedded multipliers (columns X18 / X34, a site per row): operand pins A0..17 / B0..17 from the column's
     # own lines DL<l> through the port mux (dsp_port.json), learnt taps from R4 / C4 (dsp_taps.json) and output
     # selects Q0..3 -> R4 / C4 (dsp_drv.json), over PW_ wires joined to those nodes, as the M9K's general access

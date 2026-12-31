@@ -88,8 +88,8 @@ def build(entry, ports, bufs, switches) -> dict:
                 if ly == LAYOUT:
                     port[int(k)][int(ln)] = c["code"]
     buf = {int(k.split(",")[1]): int(k.split(",")[2]) for k in bufs if k.split(",")[0] == LAYOUT}
-    if sorted(port) != list(range(NA)) or sorted(buf) != list(range(ND)) or len(set(buf.values())) != ND:
-        raise SystemExit(f"m9ksites: ports {sorted(port)}, buffers {buf}: not one for every bit")
+    if sorted(port) != list(range(NA)) or sorted(buf) != list(range(ND)) or any(b != k for k, b in buf.items()):
+        raise SystemExit(f"m9ksites: ports {sorted(port)}, buffers {buf}: not one port code for every address bit and buffer k for data bit k")
     sites = {}
     for s in sorted(set(lines) | set(outs), key=lambda s: tuple(map(int, re.findall(r"\d+", s)))):
         p = {k: {ln: c for ln, c in sorted(port[k].items()) if ln in lines[s]} for k in range(NA)}

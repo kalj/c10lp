@@ -35,6 +35,11 @@ RADIUS = 6                                                # LABs (Manhattan) aro
 
 
 
+def strict_rom() -> bool:
+    """#106: ROMs in strict mode, with the M9K entry on (off by default)."""
+    return all(os.environ.get(k) == "1" for k in ("C10LP_STRICT", "C10LP_GOALD", "C10LP_ENTRY106"))
+
+
 def _certified_out_starts(ssp: str, lib_out: dict) -> set:
     """The output-path starts (x, y, LE/2) whose whole pin path is certified (every hop in ssp, the active mode's
     decoder cache). #88: loading the 41 MB table cost ~0.8 s per strict build; the answer is cached next to it, keyed by
@@ -195,7 +200,7 @@ def main() -> int:
             conn[f"A[{j}]"] = [bit(a)]
         for k, q in enumerate(r["data"]):
             if q in used:
-                if k > 3:
+                if k > 3 and not strict_rom():
                     raise SystemExit(f"{name}: data bit {k} read; the M9K routes cover bits 0..3")
                 conn[f"Q[{k}]"] = [bit(q)]
         cells[f"rom_{name}"] = dict(type="M9K_ROM", parameters={}, attributes={},
@@ -378,7 +383,23 @@ def main() -> int:
                     if i in regions:
                         regions[i] = [l for l in regions[i] if tuple(l[:2]) != (lx, ly)] or regions[i]
                 regions["_avoid"] = {"labs": [[lx, ly]], "cells": [i for i in av if i not in regions]}
-        if roms:
+        if roms and strict_rom():
+            # #106: the strict database has the ready sites only, with certified switches in and out: the C10LP_ROM_SKIP-th
+            # nearest the output pin's region (C10LP_ROM_SITE=X<x>_Y<y>: that one)
+            (rname, r), = roms.items() if len(roms) == 1 else (_ for _ in ()).throw(SystemExit("one ROM per design"))
+            ready = [s_ for s_, x_ in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x_["ready"]]
+            pos = lambda s_: tuple(map(int, re.match(r"X(\d+)_Y(\d+)$", s_).groups()))  # noqa: E731
+            ready.sort(key=lambda s_: (abs(pos(s_)[0] - (ox0 + ox1) / 2) + abs(pos(s_)[1] - (oy0 + oy1) / 2), s_))
+            want = os.environ.get("C10LP_ROM_SITE")
+            if want and want not in ready:
+                raise SystemExit(f"C10LP_ROM_SITE={want}: not a ready M9K site ({' '.join(ready)})")
+            k_ = int(os.environ.get("C10LP_ROM_SKIP", "0"))
+            if not want and k_ >= len(ready):
+                raise SystemExit(f"only {len(ready)} ready M9K sites")
+            sx, sy = pos(want or ready[k_])
+            cells[f"rom_{rname}"]["attributes"]["BEL"] = f"X{sx}Y{sy}/ROM"
+            print(f"ROM {rname} at M9K X{sx}_Y{sy} (strict)", flush=True)
+        elif roms:
             # M8: the ROM's site, from the M9K path library (m9kpaths.json): its address routes start at LE buffers
             # of certain LABs and its data routes end at lines of others, so the cells driving the address must sit
             # in the former (and, pin-fed, where the pin paths reach), the LUTs reading the data in the latter (the
