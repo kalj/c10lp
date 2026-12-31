@@ -72,7 +72,7 @@ the file and `decompile: EQUIVALENT`. The bitstream is `out/ypnr_<TOP>.rbf`.
 
 **Your design.** One Verilog module with these port names:
 
-- `K`: the 48 MHz clock (the Vidor's iCLK); registers are clocked on `K`;
+- `K`: the 48 MHz clock (the Vidor's iCLK); registers are clocked on `K`'s rising edge and start at 0 (any other clock or a starting value of 1 is refused);
 - `A`, `B`, `C`, `D`: inputs from header pins D1, D2, D3, D4;
 - `Q`: the output, header pin D5.
 

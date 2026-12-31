@@ -37,6 +37,8 @@ def read(path: str, top: str):
     for name, c in m["cells"].items():
         conn = {k: bitname(v[0]) for k, v in c["connections"].items() if v}
         if c["type"] == "cyclone10lp_lcell_comb":
+            if c["parameters"].get("sum_lutc_input", "datac") != "datac":
+                raise SystemExit(f"{name}: a LUT cell in arithmetic mode (sum_lutc_input) not supported")
             mask = c["parameters"]["lut_mask"]
             mask = int(mask, 2) if set(mask) <= {"0", "1"} else int(mask, 16)
             ins = {PORT[k]: v for k, v in conn.items() if k in PORT}
@@ -52,7 +54,11 @@ def read(path: str, top: str):
         elif c["type"] == "$not":
             luts[name] = dict(mask=0x5555, inputs={"DATAA": conn["A"]}, out=conn["Y"])
         elif c["type"] == "dffeas":
-            for tie, want in (("prn", "1'b1"), ("aload", "1'b0")):
+            if c["parameters"].get("power_up", "low") not in ("low", "dontcare"):
+                # the device clears every register at configuration; the value was dropped silently, and the design certified (#108)
+                raise SystemExit(f"{name}: a register that starts at 1 (power_up {c['parameters']['power_up']}): the device starts "
+                                 "every register at 0; use a reset, or store the inverse")
+            for tie, want in (("prn", "1'b1"), ("aload", "1'b0"), ("sload", "1'b0")):
                 if conn.get(tie, want) != want:
                     raise SystemExit(f"{name}: {tie} = {conn[tie]} not supported yet")
             regs[name] = dict(d=conn["d"], q=conn["q"], clk=conn["clk"])

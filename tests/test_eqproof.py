@@ -66,5 +66,19 @@ for extra, how in (("", "registers as $dff"), ("techmap; opt_clean;", "gate-leve
                       clocked(*pair, extra) == (False, True, True))
 check("one_clock: a latch or a register without a clock is refused", all(E.one_clock({"m": {"ports": {}, "cells": {"c": {
     "type": t, "parameters": {}, "connections": {"D": [2], "Q": [3], "E": [4]}}}}}) for t in ("$dlatch", "$_DLATCH_P_", "$ff", "$_FF_", "$sr")))
+
+# starting values (#108): the registers' model keeps a power_up "high", so a circuit that starts at 0 instead isn't equivalent
+def starts(gold: str, gate: str) -> bool:
+    ff = "dffeas #(.power_up(\"{}\")) r (.d(q & A), .clk(K), .clrn(1'b1), .prn(1'b1), .ena(1'b1), .asdata(1'b0), .aload(1'b0), .sclr(1'b0), .sload(1'b0), .q(q));"
+    with tempfile.NamedTemporaryFile("w", suffix=".v") as f:
+        f.write("".join(f"module {n}(input K, input A, output Q); wire q; {ff.format(v)} assign Q = q; endmodule\n" for n, v in (("gold", gold), ("gate", gate))))
+        f.flush()
+        both = "".join(f"hierarchy -top {n}; proc; flatten; opt_clean -purge; design -stash {n}; design -load src; " for n in ("gold", "gate"))
+        return E.run(f"read_verilog {f.name} {os.path.join(HERE, 'data', 'dffeas_equiv.v')}; design -save src; {both}design -reset; "
+                     "design -copy-from gold gold; design -copy-from gate gate; ", E.commands(2)).returncode == 0
+
+
+check("registers that start at 1 on both sides, or at 0 on both: pass", starts("high", "high") and starts("low", "low") and starts("low", "dontcare"))
+check("a register that starts at 1 on one side only: refused", not starts("high", "low") and not starts("low", "high"))
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
