@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 OUT = os.path.join(HERE, "out")
@@ -53,7 +54,31 @@ def run(cmd, log, env, timeout=900):
                              f"would depend on the machine's speed; stopping")
 
 
+# A route that misses the 100 MHz target is complete and correct, only slower.  The target is there to keep nets short; the clock is
+# 48 MHz, and Quartus's timing check (ycheck.py --timing) judges against that.  nextpnr's delays are nominal, so with a margin:
+SLOW_OK = float(os.environ.get("C10LP_SLOW_OK", "60"))   # MHz, nextpnr's own estimate; 0: only routes that meet the target
+
+
+def fmax(text: str) -> float | None:
+    """The estimate of the slowest clock after routing, from nextpnr's log (the last one it prints for each clock)."""
+    last = {m[1]: float(m[2]) for m in re.finditer(r"Max frequency for clock\s+'([^']+)':\s+([\d.]+) MHz", text)}
+    return min(last.values()) if last else None
+
+
 def main() -> int:
+    """route(); if it finds nothing that meets the target, the fastest complete route it saw (#96: the UART in three small boxes)."""
+    slow = {}
+    rc = route(slow)
+    if rc and slow.get("mhz", 0) >= SLOW_OK > 0:
+        print(f"round {slow['round']}: routed with {slow['how']}, slower than the target: {slow['mhz']:.0f} MHz by nextpnr's estimate", flush=True)
+        os.replace(slow["file"], slow["routed"])
+        return subprocess.run([sys.executable, os.path.join(HERE, "nextpnr", "npnr2asm.py"), slow["routed"], *slow["args"]]).returncode
+    if slow.get("file") and os.path.exists(slow["file"]):
+        os.remove(slow["file"])
+    return rc
+
+
+def route(slow: dict) -> int:
     args = sys.argv[1:]
     opt = lambda k, d: args[args.index(k) + 1] if k in args else d
     netlist, side, top = [a for i, a in enumerate(args) if not a.startswith("--") and
@@ -70,8 +95,27 @@ def main() -> int:
     env = dict(os.environ, C10LP_REGION=region, C10LP_CELL_REGIONS=work)
     # a real timing target (the default 12 MHz makes detours free: cnt_sclr's routes wandered from X6 to X30, through
     # many rarely used hops); timing-driven placement and routing then keep nets short
+    lock = threading.Lock()
     base = [NPNR, "--device", "10CL016", "--json", netlist, "--pre-place", os.path.join(HERE, "nextpnr", "region_row.py"),
             "--freq", opt("--freq", "100")]
+
+    def routes(seed: int, router: str, out: str, lg: str) -> int:
+        """One nextpnr run; 0 if it routed and met the target.  A complete route that only misses the target: 1, remembered if it is
+        the fastest so far."""
+        rc = run(base + ["--seed", str(seed), "--router", router, "--timing-allow-fail", "--write", out], lg, env)
+        if rc or "FAIL at" not in (text := open(lg).read()):
+            return rc
+        got = {m[1]: m[2] for m in re.finditer(r"Max frequency for clock\s+'([^']+)':\s+[\d.]+ MHz \((PASS|FAIL)", text)}
+        if "FAIL" not in got.values():
+            return 0                                     # only the estimate before routing missed it
+        with lock:
+            rank = (mhz := fmax(text) or 0, -rnd, router != "router2", -seed)      # equal speeds: not by which run ended first
+            if rank <= slow.get("rank", (0,)):
+                os.remove(out)
+            else:
+                os.replace(out, f"{routed}.slow")
+                slow.update(rank=rank, mhz=mhz, round=rnd, how=f"{router}, seed {seed}", file=f"{routed}.slow", routed=routed, args=[side, top])
+        return 1
     for rnd in range(rounds):
         json.dump(regions, open(work, "w"))
         net = None
@@ -85,8 +129,7 @@ def main() -> int:
         for b0 in range(1, seeds + 1, par):
             batch = list(range(b0, min(b0 + par, seeds + 1)))
             with cf.ThreadPoolExecutor(len(batch)) as ex:
-                rcs = list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", os.environ.get("C10LP_ROUTER", "router1"), "--write",
-                                                         f"{routed}.s{sd}"], f"{log}.s{sd}", env), batch))
+                rcs = list(ex.map(lambda sd: routes(sd, os.environ.get("C10LP_ROUTER", "router1"), f"{routed}.s{sd}", f"{log}.s{sd}"), batch))
             ok = [sd for sd, rc in zip(batch, rcs) if rc == 0]
             for sd in batch:
                 if not ok or sd != ok[0]:
@@ -121,8 +164,7 @@ def main() -> int:
         for b0 in range(0, len(r2), par):
             batch = r2[b0:b0 + par]
             with cf.ThreadPoolExecutor(len(batch)) as ex:
-                rcs += list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", "router2", "--write",
-                                                          f"{routed}.r{sd}"], f"{log}.r{sd}", env), batch))
+                rcs += list(ex.map(lambda sd: routes(sd, "router2", f"{routed}.r{sd}", f"{log}.r{sd}"), batch))
         ok = [sd for sd, rc in zip(r2, rcs) if rc == 0]
         for x in r2:
             if not ok or x != ok[0]:
