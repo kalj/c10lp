@@ -34,3 +34,20 @@ Result:
 - **426 in**, 12 thin, 11 out (a logical code failed step 3), 1 not poolable.
 - **No surviving cell** anywhere.
 - Hidden-cell control 338/338 (2-cell codes).
+
+## One-cell input codes (`onecell_in.py`, `onecell_in.json.gz`; Tycho, Kepler checks/m9k106 e713f44)
+
+296 one-cell codes R4/C4 -> LOCAL_INTERCONNECT at X13/X25 whose line has measured 2-cell codes, none containing the cell. Same method and format as `edgec4/onecell.py` (dca6a9c).
+
+**Method:**
+- Per hop, on the measurement builds: the AND over all uses of the raw bits beyond the baseline, frames code ±10, all bytes, without the undriven subtraction.
+- Cells explained by another routed switch are removed per build. "Explained" means a cell of any measured code (table 20dfaa0 any status, output codes, input step-1/contrast codes) of another hop routed in that build.
+- Each remaining cell's rate in ≤ 300 same-site measurement builds with the destination undriven. Lost-cell candidates are set in 100% of uses and ≤ 60% undriven.
+- Retest on the m9k-holdout: in all ≥ 3 holdout uses, holdout undriven ≤ 60%.
+
+**Result:**
+- **279 clean, 17 flagged**; the flagged cells are listed per hop with their rates.
+- 6 of the flagged hops repeat across their class (e.g. R4_X22 I17 -> LI_X25 I15 at 3 sites: relative [-26,-39]).
+- Control (2-cell codes into the same lines, one cell hidden): **581/583** flagged.
+  - One miss has 3 uses.
+  - The other (X13_Y27 LI I53 -> control input I0, 19 uses) most likely has the hidden cell removed as explained by another routed switch that shares it.

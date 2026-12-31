@@ -116,3 +116,20 @@ Per measurement build: uncoded hops at the block (output hops and hops into the 
 - The remaining bits are spread over 1,081 offsets, none in more than 30% of the clean builds. They are mostly in frames 264–284 (bank B side, above the port codes).
 - They are 2–5 times more frequent with the BUF clock than with I0/I1 at X13 (e.g. [284,-5] 60–68% vs 12–15%).
 - To give the uncoded hops ≥ 10 uses: 8,700 hops, 7,668 under 10, 64,630 uses missing. Not practical as a target.
+
+## Hypothesis 3 and the reader band (31 Dec)
+
+**Hypothesis 3** (`uncoded3.py`, `followk.py`): hops into the local lines of the LABs next to the block, and their link to the width-dependent bits.
+- The count doesn't follow. Uncoded ones correlate negatively with the unnamed bits (18x512 -0.36, 36x256 -0.59).
+- Per data bit (9x512), builds grouped by the first target of q_a[k]'s net:
+  - **0 cells follow the data bit**; 351 follow the destination.
+  - Groups whose first target is the next LAB's local line carry no unnamed cell.
+  - Groups whose first target is an R4 in the block column carry 2-cell pairs that change with the R4.
+- So the bits are onward switches of R4 wires starting in the block column. No extra block configuration is needed (accepted by Tycho).
+
+**Reader band** (`lowband.py`, `lowband.json`; Tycho's m9kblock fix: the block starts at F[X]-16, not -11):
+- The unnamed-bit counts above (uncoded, hypotheses 2 and 3, followk) used m9k-read's list, which starts at -11. The port search (rawreg) covered -16..-4.
+- On all 25,872 builds at all 56 sites:
+  - (-13,-29) is **clear in 25,872/25,872 used blocks and set at 1,422,960/1,422,960 unused site-builds**.
+  - No other cell in frames -16..-12 behaves so.
+  - (-14,-34), (-13,-34) and (-13,-30) are set everywhere.
