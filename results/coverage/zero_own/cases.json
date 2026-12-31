@@ -1,0 +1,227 @@
+[
+ {
+  "design": "rd406811",
+  "worktree": "c10lp-fill4",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig769",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    398,
+    223,
+    5
+   ],
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd406859",
+  "worktree": "c10lp-fill4",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig769",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd406931",
+  "worktree": "c10lp-fill4",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig770",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    390,
+    225,
+    5
+   ],
+   [
+    398,
+    223,
+    5
+   ],
+   [
+    399,
+    223,
+    5
+   ],
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd406979",
+  "worktree": "c10lp-fill4",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig770",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    397,
+    223,
+    5
+   ],
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd407459",
+  "worktree": "c10lp-fill4",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig775",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd506387",
+  "worktree": "c10lp-r3-196",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig864",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd506483",
+  "worktree": "c10lp-r3-196",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig865",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd506627",
+  "worktree": "c10lp-r3-196",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig867",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    398,
+    223,
+    5
+   ],
+   [
+    399,
+    223,
+    5
+   ],
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd506651",
+  "worktree": "c10lp-r3-196",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig867",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    398,
+    223,
+    5
+   ],
+   [
+    398,
+    224,
+    5
+   ],
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ },
+ {
+  "design": "rd506795",
+  "worktree": "c10lp-r3-196",
+  "commit": "819f6ad",
+  "batch": "goald_fillbig868",
+  "region": "9,7,16,12",
+  "tables": "65f862128687817a",
+  "required cells (want 0, set)": [
+   [
+    398,
+    223,
+    5
+   ],
+   [
+    399,
+    223,
+    5
+   ],
+   [
+    400,
+    222,
+    5
+   ]
+  ],
+  "unknown cells": [],
+  "design LEs at X10Y10": "LE0 (and LE1) hold design LUTs (see the build's routed netlist)"
+ }
+]
