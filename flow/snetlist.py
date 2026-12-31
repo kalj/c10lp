@@ -366,6 +366,18 @@ def prove_roms(top: str, path: str):
     return ok, how, subprocess.CompletedProcess([], 0 if ok else 1, how, "")
 
 
+class Reason(str):
+    """Why prove_source() answers as it does: the text for the reader, and .kind, which the decision rests on:
+    "proven", "different", "failed" (a proof was tried and failed), "timeout" (no proof in time, but the first cycles and a
+    long simulation were compared) or "not compared" (one of those two didn't finish either)."""
+    kind = "not compared"
+
+    def __new__(cls, kind, text):
+        r = super().__new__(cls, text)
+        r.kind = kind
+        return r
+
+
 def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cycles: int = 20):
     """Is Yosys's synthesized netlist (net, default out/TOP.json) equivalent to the Verilog source, read without synthesis?  prove()
     starts from that netlist, and so does Quartus's build in the cross-check, so neither sees what synthesis itself changes
@@ -375,7 +387,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
              clocks differ, or Yosys can't read it;
       None   undecided, and why: "no proof in time" (a step ran into `limit`), or "proof attempted and failed": synthesis can drop the names
              that pair the registers, but a difference that shows later than the simulation got looks the same (Kepler, #113).
-             The second refuses the design, the first is a note: source_refused().
+             Which of them refuse the design: source_refused().
     Source registers without a starting value count as 0, what the device gives them."""
     import eqproof
     models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
@@ -386,22 +398,24 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
             f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; "
             f"splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
 
-    def run(cmd):
+    def run(cmd, limit=limit):
         try:
             return eqproof.run(load, cmd, timeout=limit)
         except subprocess.TimeoutExpired:
             return subprocess.CompletedProcess([], None, "", f"stopped after {limit} s\n")
+    compare = 5 * limit                                  # for the two comparisons a certificate without a proof rests on
     two, ten, miter = _methods(eqproof)
+    simulated = 100_000                                  # cycles of the long simulation
     late = False                                         # did a step run out of time?
     p = run(two[1])
     late |= p.returncode is None
     if p.returncode == 0:
         return True, two[0], p
     p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
-            f"sat -verify -tempinduct-baseonly -prove trigger 0 -set-init-zero -maxsteps {cycles} miter")
+            f"sat -verify -tempinduct-baseonly -prove trigger 0 -set-init-zero -maxsteps {cycles} miter", compare)
     slow = p.returncode is None                          # no answer in time: only the pairing by simulation is tried after it
     if p.returncode:
-        return False, "it differs from the source within the first cycles, or can't be compared", p
+        return False, Reason("different", "it differs from the source within the first cycles, or can't be compared"), p
     for how, cmd in () if slow else (ten, miter):
         p = run(cmd)
         late |= p.returncode is None
@@ -420,17 +434,23 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
             late |= p.returncode is None
             if p.returncode == 0:
                 return True, how.replace("registers paired by name", "registers paired by simulation"), p
-    found, far = eqproof.late_difference(load, "K", timeout=limit)
+    found, far = eqproof.late_difference(load, "K", simulated, timeout=compare)
     if found:
-        return False, f"it differs from the source at {far} of a simulation with random inputs", p
+        return False, Reason("different", f"it differs from the source at {far} of a simulation with random inputs"), p
     seen = f"no difference in {far} of simulation" if found is False else far
-    return None, (f"no proof in time ({limit} s a step); " if slow or late else "proof attempted and failed; ") + seen, p
+    # Kepler, #113: out of time is a note only if something was compared: the first cycles, and the whole long simulation
+    if (slow or late) and (slow or found is not False or far != f"{simulated} cycles"):
+        return None, Reason("not compared", "the source could not be compared in time: " + (f"the first {cycles} cycles weren't searched in {compare} s; "
+                                                                                             if slow else "") + seen), p
+    return None, (Reason("timeout", f"no proof in time ({limit} s a step); " + seen) if late
+                  else Reason("failed", "proof attempted and failed; " + seen)), p
 
 
 def source_refused(answer, why: str) -> bool:
     """Is the design refused on prove_source()'s answer?  Different: yes.  A proof that was tried and failed: yes too (Karl,
-    2026-12-31, #113), it may hide a late difference.  Out of time: no, that stays a note."""
-    return answer is False or (answer is None and not why.startswith("no proof in time"))
+    2026-12-31, #113), it may hide a late difference.  Out of time: a note, if the first cycles and a long simulation were
+    compared; if not even they finished, refused (Kepler, #113).  By .kind, never by the text; without one: refused."""
+    return answer is not True and getattr(why, "kind", None) != "timeout"
 
 
 def main() -> int:
