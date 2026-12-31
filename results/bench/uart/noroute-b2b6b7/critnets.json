@@ -1,0 +1,1010 @@
+[
+{
+"box": "b7",
+"seed": "1",
+"MHz": 79.76,
+"net": "n65",
+"ns": 4.35,
+"from": [
+1,
+27
+],
+"to": [
+2,
+27
+],
+"LAB distance": 1,
+"wires used": 15,
+"certified shortest": 6
+},
+{
+"box": "b7",
+"seed": "1",
+"MHz": 79.76,
+"net": "n53",
+"ns": 1.26,
+"from": [
+2,
+27
+],
+"to": [
+2,
+26
+],
+"LAB distance": 1,
+"wires used": 5,
+"certified shortest": 2
+},
+{
+"box": "b7",
+"seed": "1",
+"MHz": 79.76,
+"net": "n18",
+"ns": 6.34,
+"from": [
+2,
+26
+],
+"to": [
+2,
+25
+],
+"LAB distance": 1,
+"wires used": 20,
+"certified shortest": 5
+},
+{
+"box": "b7",
+"seed": "1",
+"MHz": 79.76,
+"net": "n16",
+"ns": 0.1,
+"from": [
+2,
+25
+],
+"to": [
+2,
+25
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b7",
+"seed": "4",
+"MHz": 60.82,
+"net": "n86",
+"ns": 7.27,
+"from": [
+5,
+27
+],
+"to": [
+4,
+27
+],
+"LAB distance": 1,
+"wires used": 23,
+"certified shortest": 6
+},
+{
+"box": "b7",
+"seed": "4",
+"MHz": 60.82,
+"net": "n83",
+"ns": 3.64,
+"from": [
+4,
+27
+],
+"to": [
+4,
+25
+],
+"LAB distance": 2,
+"wires used": 12,
+"certified shortest": 2
+},
+{
+"box": "b7",
+"seed": "4",
+"MHz": 60.82,
+"net": "n82",
+"ns": 1.11,
+"from": [
+4,
+25
+],
+"to": [
+5,
+26
+],
+"LAB distance": 2,
+"wires used": 5,
+"certified shortest": 2
+},
+{
+"box": "b7",
+"seed": "4",
+"MHz": 60.82,
+"net": "n84",
+"ns": 3.84,
+"from": [
+5,
+26
+],
+"to": [
+3,
+27
+],
+"LAB distance": 3,
+"wires used": 13,
+"certified shortest": 8
+},
+{
+"box": "b7",
+"seed": "4",
+"MHz": 60.82,
+"net": "n245",
+"ns": 0.1,
+"from": [
+3,
+27
+],
+"to": [
+3,
+27
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b7",
+"seed": "3",
+"MHz": 86.04,
+"net": "n69",
+"ns": 1.26,
+"from": [
+2,
+26
+],
+"to": [
+2,
+27
+],
+"LAB distance": 1,
+"wires used": 5,
+"certified shortest": 2
+},
+{
+"box": "b7",
+"seed": "3",
+"MHz": 86.04,
+"net": "n66",
+"ns": 2.38,
+"from": [
+2,
+27
+],
+"to": [
+1,
+27
+],
+"LAB distance": 1,
+"wires used": 8,
+"certified shortest": 5
+},
+{
+"box": "b7",
+"seed": "3",
+"MHz": 86.04,
+"net": "n53",
+"ns": 1.42,
+"from": [
+1,
+27
+],
+"to": [
+1,
+26
+],
+"LAB distance": 1,
+"wires used": 5,
+"certified shortest": 2
+},
+{
+"box": "b7",
+"seed": "3",
+"MHz": 86.04,
+"net": "n18",
+"ns": 5.98,
+"from": [
+1,
+26
+],
+"to": [
+2,
+27
+],
+"LAB distance": 2,
+"wires used": 19,
+"certified shortest": 2
+},
+{
+"box": "b7",
+"seed": "3",
+"MHz": 86.04,
+"net": "n317",
+"ns": 0.1,
+"from": [
+2,
+27
+],
+"to": [
+2,
+27
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b7",
+"seed": "2",
+"MHz": 84.56,
+"net": "n68",
+"ns": 1.06,
+"from": [
+2,
+25
+],
+"to": [
+2,
+25
+],
+"LAB distance": 0,
+"wires used": 4,
+"certified shortest": 1
+},
+{
+"box": "b7",
+"seed": "2",
+"MHz": 84.56,
+"net": "n66",
+"ns": 0.85,
+"from": [
+2,
+25
+],
+"to": [
+2,
+25
+],
+"LAB distance": 0,
+"wires used": 3,
+"certified shortest": null
+},
+{
+"box": "b7",
+"seed": "2",
+"MHz": 84.56,
+"net": "n53",
+"ns": 1.42,
+"from": [
+2,
+25
+],
+"to": [
+1,
+26
+],
+"LAB distance": 2,
+"wires used": 5,
+"certified shortest": 2
+},
+{
+"box": "b7",
+"seed": "2",
+"MHz": 84.56,
+"net": "n18",
+"ns": 7.91,
+"from": [
+1,
+26
+],
+"to": [
+1,
+27
+],
+"LAB distance": 1,
+"wires used": 25,
+"certified shortest": 2
+},
+{
+"box": "b7",
+"seed": "2",
+"MHz": 84.56,
+"net": "n316",
+"ns": 0.1,
+"from": [
+1,
+27
+],
+"to": [
+1,
+27
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b2",
+"seed": "1",
+"MHz": 51.86,
+"net": "n98",
+"ns": 10.41,
+"from": [
+30,
+1
+],
+"to": [
+30,
+2
+],
+"LAB distance": 1,
+"wires used": 34,
+"certified shortest": 2
+},
+{
+"box": "b2",
+"seed": "1",
+"MHz": 51.86,
+"net": "n90",
+"ns": 1.05,
+"from": [
+30,
+2
+],
+"to": [
+29,
+2
+],
+"LAB distance": 1,
+"wires used": 5,
+"certified shortest": 2
+},
+{
+"box": "b2",
+"seed": "1",
+"MHz": 51.86,
+"net": "n81",
+"ns": 1.72,
+"from": [
+29,
+2
+],
+"to": [
+28,
+1
+],
+"LAB distance": 2,
+"wires used": 6,
+"certified shortest": 3
+},
+{
+"box": "b2",
+"seed": "1",
+"MHz": 51.86,
+"net": "n78",
+"ns": 5.52,
+"from": [
+28,
+1
+],
+"to": [
+28,
+2
+],
+"LAB distance": 1,
+"wires used": 17,
+"certified shortest": 2
+},
+{
+"box": "b2",
+"seed": "1",
+"MHz": 51.86,
+"net": "n225",
+"ns": 0.1,
+"from": [
+28,
+2
+],
+"to": [
+28,
+2
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b2",
+"seed": "2",
+"MHz": 65.07,
+"net": "n88",
+"ns": 9.04,
+"from": [
+28,
+2
+],
+"to": [
+27,
+2
+],
+"LAB distance": 1,
+"wires used": 29,
+"certified shortest": 4
+},
+{
+"box": "b2",
+"seed": "2",
+"MHz": 65.07,
+"net": "n85",
+"ns": 5.74,
+"from": [
+27,
+2
+],
+"to": [
+28,
+3
+],
+"LAB distance": 2,
+"wires used": 18,
+"certified shortest": 2
+},
+{
+"box": "b2",
+"seed": "2",
+"MHz": 65.07,
+"net": "n227",
+"ns": 0.1,
+"from": [
+28,
+3
+],
+"to": [
+28,
+3
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b2",
+"seed": "3",
+"MHz": 50.33,
+"net": "n94",
+"ns": 4.08,
+"from": [
+28,
+1
+],
+"to": [
+28,
+2
+],
+"LAB distance": 1,
+"wires used": 14,
+"certified shortest": 2
+},
+{
+"box": "b2",
+"seed": "3",
+"MHz": 50.33,
+"net": "n91",
+"ns": 0.54,
+"from": [
+28,
+2
+],
+"to": [
+28,
+2
+],
+"LAB distance": 0,
+"wires used": 3,
+"certified shortest": null
+},
+{
+"box": "b2",
+"seed": "3",
+"MHz": 50.33,
+"net": "n81",
+"ns": 4.36,
+"from": [
+28,
+2
+],
+"to": [
+29,
+1
+],
+"LAB distance": 2,
+"wires used": 14,
+"certified shortest": 6
+},
+{
+"box": "b2",
+"seed": "3",
+"MHz": 50.33,
+"net": "n100",
+"ns": 10.32,
+"from": [
+29,
+1
+],
+"to": [
+29,
+2
+],
+"LAB distance": 1,
+"wires used": 32,
+"certified shortest": 8
+},
+{
+"box": "b2",
+"seed": "3",
+"MHz": 50.33,
+"net": "n262",
+"ns": 0.1,
+"from": [
+29,
+2
+],
+"to": [
+29,
+2
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b2",
+"seed": "4",
+"MHz": 46.79,
+"net": "n50",
+"ns": 0.9,
+"from": [
+29,
+3
+],
+"to": [
+29,
+3
+],
+"LAB distance": 0,
+"wires used": 4,
+"certified shortest": 1
+},
+{
+"box": "b2",
+"seed": "4",
+"MHz": 46.79,
+"net": "n21",
+"ns": 9.58,
+"from": [
+29,
+3
+],
+"to": [
+29,
+2
+],
+"LAB distance": 1,
+"wires used": 31,
+"certified shortest": 5
+},
+{
+"box": "b2",
+"seed": "4",
+"MHz": 46.79,
+"net": "n22",
+"ns": 10.32,
+"from": [
+29,
+2
+],
+"to": [
+29,
+3
+],
+"LAB distance": 1,
+"wires used": 32,
+"certified shortest": 2
+},
+{
+"box": "b2",
+"seed": "4",
+"MHz": 46.79,
+"net": "n373",
+"ns": 0.1,
+"from": [
+29,
+3
+],
+"to": [
+29,
+3
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b6",
+"seed": "1",
+"MHz": 61.66,
+"net": "n111",
+"ns": 4.72,
+"from": [
+10,
+16
+],
+"to": [
+10,
+17
+],
+"LAB distance": 1,
+"wires used": 15,
+"certified shortest": 2
+},
+{
+"box": "b6",
+"seed": "1",
+"MHz": 61.66,
+"net": "n101",
+"ns": 0.68,
+"from": [
+10,
+17
+],
+"to": [
+10,
+17
+],
+"LAB distance": 0,
+"wires used": 3,
+"certified shortest": null
+},
+{
+"box": "b6",
+"seed": "1",
+"MHz": 61.66,
+"net": "n80",
+"ns": 1.11,
+"from": [
+10,
+17
+],
+"to": [
+11,
+16
+],
+"LAB distance": 2,
+"wires used": 5,
+"certified shortest": 2
+},
+{
+"box": "b6",
+"seed": "1",
+"MHz": 61.66,
+"net": "n100",
+"ns": 9.12,
+"from": [
+11,
+16
+],
+"to": [
+10,
+16
+],
+"LAB distance": 1,
+"wires used": 28,
+"certified shortest": 1
+},
+{
+"box": "b6",
+"seed": "1",
+"MHz": 61.66,
+"net": "n252",
+"ns": 0.1,
+"from": [
+10,
+16
+],
+"to": [
+10,
+16
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b6",
+"seed": "2",
+"MHz": 69.57,
+"net": "n113",
+"ns": 7.12,
+"from": [
+11,
+17
+],
+"to": [
+11,
+18
+],
+"LAB distance": 1,
+"wires used": 23,
+"certified shortest": 2
+},
+{
+"box": "b6",
+"seed": "2",
+"MHz": 69.57,
+"net": "n101",
+"ns": 0.84,
+"from": [
+11,
+18
+],
+"to": [
+11,
+18
+],
+"LAB distance": 0,
+"wires used": 3,
+"certified shortest": null
+},
+{
+"box": "b6",
+"seed": "2",
+"MHz": 69.57,
+"net": "n80",
+"ns": 0.75,
+"from": [
+11,
+18
+],
+"to": [
+12,
+18
+],
+"LAB distance": 1,
+"wires used": 4,
+"certified shortest": 1
+},
+{
+"box": "b6",
+"seed": "2",
+"MHz": 69.57,
+"net": "n183",
+"ns": 5.08,
+"from": [
+12,
+18
+],
+"to": [
+11,
+18
+],
+"LAB distance": 1,
+"wires used": 17,
+"certified shortest": 5
+},
+{
+"box": "b6",
+"seed": "2",
+"MHz": 69.57,
+"net": "n237",
+"ns": 0.1,
+"from": [
+11,
+18
+],
+"to": [
+11,
+18
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b6",
+"seed": "3",
+"MHz": 82.2,
+"net": "n106",
+"ns": 1.05,
+"from": [
+11,
+17
+],
+"to": [
+11,
+17
+],
+"LAB distance": 0,
+"wires used": 4,
+"certified shortest": 1
+},
+{
+"box": "b6",
+"seed": "3",
+"MHz": 82.2,
+"net": "n103",
+"ns": 2.82,
+"from": [
+11,
+17
+],
+"to": [
+12,
+17
+],
+"LAB distance": 1,
+"wires used": 10,
+"certified shortest": 1
+},
+{
+"box": "b6",
+"seed": "3",
+"MHz": 82.2,
+"net": "n80",
+"ns": 4.07,
+"from": [
+12,
+17
+],
+"to": [
+10,
+17
+],
+"LAB distance": 2,
+"wires used": 13,
+"certified shortest": 6
+},
+{
+"box": "b6",
+"seed": "3",
+"MHz": 82.2,
+"net": "n78",
+"ns": 3.64,
+"from": [
+10,
+17
+],
+"to": [
+10,
+15
+],
+"LAB distance": 2,
+"wires used": 12,
+"certified shortest": 9
+},
+{
+"box": "b6",
+"seed": "3",
+"MHz": 82.2,
+"net": "n219",
+"ns": 0.1,
+"from": [
+10,
+15
+],
+"to": [
+10,
+15
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+},
+{
+"box": "b6",
+"seed": "4",
+"MHz": 44.33,
+"net": "n104",
+"ns": 8.27,
+"from": [
+11,
+18
+],
+"to": [
+10,
+18
+],
+"LAB distance": 1,
+"wires used": 26,
+"certified shortest": 9
+},
+{
+"box": "b6",
+"seed": "4",
+"MHz": 44.33,
+"net": "n103",
+"ns": 0.84,
+"from": [
+10,
+18
+],
+"to": [
+10,
+18
+],
+"LAB distance": 0,
+"wires used": 3,
+"certified shortest": null
+},
+{
+"box": "b6",
+"seed": "4",
+"MHz": 44.33,
+"net": "n80",
+"ns": 7.36,
+"from": [
+10,
+18
+],
+"to": [
+10,
+16
+],
+"LAB distance": 2,
+"wires used": 24,
+"certified shortest": 2
+},
+{
+"box": "b6",
+"seed": "4",
+"MHz": 44.33,
+"net": "n78",
+"ns": 5.5,
+"from": [
+10,
+16
+],
+"to": [
+10,
+18
+],
+"LAB distance": 2,
+"wires used": 18,
+"certified shortest": 2
+},
+{
+"box": "b6",
+"seed": "4",
+"MHz": 44.33,
+"net": "n224",
+"ns": 0.1,
+"from": [
+10,
+18
+],
+"to": [
+10,
+18
+],
+"LAB distance": 0,
+"wires used": 1,
+"certified shortest": null
+}
+]
