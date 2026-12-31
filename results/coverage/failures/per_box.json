@@ -1,0 +1,135 @@
+{
+ "boxes": {
+  "1,1,8,4": {
+   "output starts": 11,
+   "certified": 128,
+   "timeout": 4
+  },
+  "1,1,8,5": {
+   "output starts": 14,
+   "certified": 10
+  },
+  "9,1,16,4": {
+   "output starts": 17,
+   "certified": 134,
+   "placement (no legal placement)": 1
+  },
+  "9,1,16,5": {
+   "output starts": 22,
+   "certified": 10
+  },
+  "17,1,24,4": {
+   "output starts": 5,
+   "certified": 135
+  },
+  "25,1,32,4": {
+   "output starts": 2,
+   "certified": 128,
+   "placement (no legal placement)": 3
+  },
+  "33,1,40,4": {
+   "output starts": 1,
+   "certified": 135
+  },
+  "1,13,8,16": {
+   "output starts": 11,
+   "certified": 154,
+   "placement (no legal placement)": 44
+  },
+  "9,13,16,16": {
+   "output starts": 14,
+   "certified": 96,
+   "timeout": 1,
+   "refused by the independent check": 1
+  },
+  "17,13,24,16": {
+   "output starts": 3,
+   "certified": 68
+  },
+  "25,13,32,16": {
+   "output starts": 0,
+   "certified": 0,
+   "no output-path start in the box (nextpnr fails, inferred)": 67
+  },
+  "33,13,40,16": {
+   "output starts": 0,
+   "certified": 0,
+   "no output-path start in the box (nextpnr fails, inferred)": 133
+  },
+  "9,17,16,20": {
+   "output starts": 5,
+   "certified": 200,
+   "timeout": 2
+  },
+  "17,17,24,20": {
+   "output starts": 3,
+   "certified": 69
+  },
+  "25,17,32,20": {
+   "output starts": 0,
+   "certified": 0,
+   "no output-path start in the box (nextpnr fails, inferred)": 68
+  },
+  "33,17,40,20": {
+   "output starts": 0,
+   "certified": 0,
+   "no output-path start in the box (nextpnr fails, inferred)": 133
+  },
+  "9,21,16,24": {
+   "output starts": 2,
+   "certified": 213
+  },
+  "17,21,24,24": {
+   "output starts": 2,
+   "certified": 207,
+   "placement (no legal placement)": 3
+  },
+  "1,25,8,28": {
+   "output starts": 1,
+   "certified": 145,
+   "placement (no legal placement)": 3
+  },
+  "9,25,16,28": {
+   "output starts": 1,
+   "certified": 71,
+   "placement (no legal placement)": 6
+  },
+  "17,25,24,28": {
+   "output starts": 2,
+   "certified": 75,
+   "placement (no legal placement)": 3
+  },
+  "25,25,32,28": {
+   "output starts": 1,
+   "certified": 77
+  },
+  "33,25,40,28": {
+   "output starts": 0,
+   "certified": 0,
+   "no output-path start in the box (nextpnr fails, inferred)": 74
+  }
+ },
+ "uncertified": [
+  "ev1 rd270298",
+  "ev1 rd270307",
+  "ev2 rd280360",
+  "ev2 rd280369",
+  "ev2 rd280378",
+  "ev2 rd280441",
+  "ev2 rd280459",
+  "ev2 rd280819",
+  "ev2 rd280828",
+  "ev2 rd280837",
+  "ev2 rd280927",
+  "ev2 rd281008",
+  "ev2 rd281087",
+  "ev3 rd300587"
+ ],
+ "last_try_logs": [
+  [
+   "placement (no legal placement)",
+   "Unable to find legal placement for cell 'X' of type 'LUT4",
+   14
+  ]
+ ]
+}

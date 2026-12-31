@@ -1,0 +1,32 @@
+2026-12-31 07:09:34 ev3 start at 04ac351; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-ev3; prefer 4726 switches
+2026-12-31 07:12:10 sdecode: 602614 strict switches (602102 LAB pips, 512 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-ev
+2026-12-31 07:12:11 entrybase: entry74: 29475 switches to check (with those it opens), entry and table as recorded
+2026-12-31 07:14:35 walk_crosscheck: walk cross-check: 963 LABs, 2528869 PIPs; cache as stored or full in 1 s, fresh walk 143 s; 0 LABs differ  -> PASS
+2026-12-31 07:15:11 strict-db: chipdb 83bc63e0f3d00f97, tables 8da32a4856b3ca0b, .fp 8da32a4856b3ca0b
+2026-12-31 07:18:30 batch p: streams [r21 8,4 21,21 9,24 20 300000 7 r1 8,5 1,1 1,16 20 300020 7 top 8,4 25,25 - 20 300040 7] (label grid gridY gridX n seed jobs), timeout 3600 s; PGIDs 2975176 2975177 2975178
+2026-12-31 07:22:06 batch p done in 216 s, MemAvailable min 33 GB
+2026-12-31 07:22:06 batch p r21: 20 fresh designs: 20 certified (100%, C2); decompiled and proven equivalent 20/20 (C5); Quartus cross-check bit-identical 20/20; false certificates 0 (C4)
+2026-12-31 07:22:06 batch p r1: 20 fresh designs: 20 certified (100%, C2); decompiled and proven equivalent 20/20 (C5); Quartus cross-check bit-identical 20/20; false certificates 0 (C4)
+2026-12-31 07:22:06 batch p top: 20 fresh designs: 20 certified (100%, C2); decompiled and proven equivalent 20/20 (C5); Quartus cross-check bit-identical 20/20; false certificates 0 (C4)
+2026-12-31 07:22:06 report p: {'designs': 60, 'certified': 60, 'identical': 60}; per stream (certified identical designs, uses per group): {"p_r1": {"ok": 20}, "p_r21": {"ok": 20, "C4->LI row 20": 95, "R4->C4 row 20": 106}, "p_top": {"ok": 20, "R4->C4 row 20": 5, "R4->C4 row 28": 1}}
+2026-12-31 07:22:06 report p: C4->LI row 20: 2045 switches; distinct used before (ev2) 18, after 88 (+70); uses in ev3 95
+2026-12-31 07:22:06 report p: LE_BUFFER->C4 row 1: 58 switches; distinct used before (ev2) 0, after 0 (+0); uses in ev3 0
+2026-12-31 07:22:06 report p: R4->C4 row 20: 1649 switches; distinct used before (ev2) 109, after 152 (+43); uses in ev3 111
+2026-12-31 07:22:06 report p: R4->C4 row 28: 1198 switches; distinct used before (ev2) 97, after 98 (+1); uses in ev3 1
+2026-12-31 07:22:06 report p: held switches used: {"C4_X6_Y0_N0_I34->LOCAL_INTERCONNECT_X6_Y0_N0_I7": ["rd300045"], "C4_X6_Y0_N0_I34->LOCAL_INTERCONNECT_X6_Y0_N0_I8": ["rd300050", "rd300057"]}
+2026-12-31 07:22:06 pilot: LE_BUFFER->C4 row 1 uses in stream r1: 5
+2026-12-31 07:22:06 batch m: streams [r21 8,4 21,21 9,24 200 300100 7 r1 8,5 1,1 1,16 200 300300 7 top 8,4 25,25 - 200 300500 7] (label grid gridY gridX n seed jobs), timeout 14400 s; PGIDs 3043589 3043590 3043591
+2026-12-31 07:22:53 m2 r21: 200 designs from 300700, PGID 3048848
+2026-12-31 07:48:27 m2 r21 done: 200 fresh designs: 200 certified (100%, C2); decompiled and proven equivalent 200/200 (C5); Quartus cross-check bit-identical 200/200; false certificates 0 (C4)
+2026-12-31 07:48:49 batch m done in 1603 s, MemAvailable min 29 GB
+2026-12-31 07:48:49 batch m r21: 200 fresh designs: 200 certified (100%, C2); decompiled and proven equivalent 200/200 (C5); Quartus cross-check bit-identical 200/200; false certificates 0 (C4)
+2026-12-31 07:48:49 batch m r1: 
+2026-12-31 07:48:49 batch m top: 200 fresh designs: 199 certified (99%, C2); decompiled and proven equivalent 199/199 (C5); Quartus cross-check bit-identical 199/199; false certificates 0 (C4)
+2026-12-31 07:48:49 report m: {'designs': 660, 'certified': 659, 'identical': 659}; per stream (certified identical designs, uses per group): {"m2_r21": {"ok": 200, "R4->C4 row 20": 859, "C4->LI row 20": 794}, "m_r21": {"ok": 200, "R4->C4 row 20": 901, "C4->LI row 20": 820}, "m_top": {"ok": 199, "R4->C4 row 28": 93, "R4->C4 row 20": 56}, "p_r1": {"ok": 20}, "p_r21": {"ok": 20, "C4->LI row 20": 95, "R4->C4 row 20": 106}, "p_top": {"ok": 20, "R4->C4 row 20": 5, "R4->C4 row 28": 1}}
+2026-12-31 07:48:49 report m: C4->LI row 20: 2045 switches; distinct used before (ev2) 18, after 234 (+216); uses in ev3 1709
+2026-12-31 07:48:49 report m: LE_BUFFER->C4 row 1: 58 switches; distinct used before (ev2) 0, after 0 (+0); uses in ev3 0
+2026-12-31 07:48:49 report m: R4->C4 row 20: 1649 switches; distinct used before (ev2) 109, after 243 (+134); uses in ev3 1927
+2026-12-31 07:48:49 report m: R4->C4 row 28: 1198 switches; distinct used before (ev2) 97, after 135 (+38); uses in ev3 94
+2026-12-31 07:48:49 report m: held switches used: {"C4_X6_Y0_N0_I34->LOCAL_INTERCONNECT_X6_Y0_N0_I7": ["rd300505", "rd300522", "rd300537", "rd300542", "rd300545", "rd300550", "rd300575", "rd300577", "rd300610", "rd300617", "rd300618", "rd300635", "rd300650", "rd300655", "rd300672", "rd300690", "rd300695", "rd300045"], "C4_X6_Y0_N0_I34->LOCAL_INTERCONNECT_X6_Y0_N0_I8": ["rd300507", "rd300560", "rd300592", "rd300602", "rd300605", "rd300620", "rd300627", "rd300645", "rd300647", "rd300675", "rd300682", "rd300050", "rd300057"]}
+2026-12-31 07:48:49 all batches done
+2026-12-31 07:48:49 driver finished
