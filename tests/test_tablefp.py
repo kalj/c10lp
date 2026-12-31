@@ -45,7 +45,8 @@ def settings_covered() -> bool:
     #107: a walk made with C10LP_GUARD_ALL=0 was stored under the default's key)."""
     named = {}
     for f in SETTING_READERS:
-        for n in re.findall(r"""environ(?:\.get\(|\[)\s*["'](C10LP_[A-Z0-9_]+)["']""", open(os.path.join(HERE, f)).read()):
+        # any quoted name, not only a direct environ read: the entries' flags sit in a tuple (switchmodel.entries())
+        for n in re.findall(r"""["'](C10LP_[A-Z0-9_]+)["']""", open(os.path.join(HERE, f)).read()):
             named.setdefault(n, set()).add(f)
     base = {"C10LP_GOALD": "1"}
     in_key = {n for n in named if any(tablefp.settings({**base, n: v}) != tablefp.settings(base) for v in ("0", "1"))}

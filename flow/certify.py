@@ -390,9 +390,12 @@ class Strict:
                 self.csol.setdefault(k_, e_)
                 if self.exists is not None:
                     self.exists.setdefault(k_, set()).update(tuple(p_) for p_ in e_.get("die_positions_routed", ()))
+        self.heldout = {}
         for _nm in S.entries():
             # #71 / #78 entries: the entered mux keys, with the positions where Quartus is seen to use them
             _ek = load(f"{_nm}_keys.json").get("keys", {}) if load(f"{_nm}_keys.json") else {}
+            # an entry of switches measured at their own position in the corpus and checked on builds held out (#74)
+            self.heldout.update((load(f"{_nm}_keys.json") or {}).get("heldout", {}))
             for k_, e_ in _ek.items():
                 self.csol.setdefault(k_, e_)
                 if self.exists is not None:
@@ -670,6 +673,14 @@ class Strict:
             if model and d_.get("builds", 0) >= 4 and sorted(map(tuple, model)) == sorted(map(tuple, d_["cells"])):
                 return "measured directly (goal D)"
             return "not: the direct measurement differs from the model's cells"
+        # #74 edge C4 entry (Kepler, 2026-12-31: a tier of its own, not "measured directly", which means forced builds):
+        # the code measured at this position from ordinary Quartus builds, every cell set in all of >= 10 uses and never
+        # set with the destination undriven, in the half of the corpus the measurement didn't see
+        if f"{u}->{v}" in self.heldout:
+            d_ = self.heldout[f"{u}->{v}"]
+            if d_.get("held-out uses", 0) >= 10 and sorted(map(tuple, cells)) == sorted(map(tuple, d_["cells"])):
+                return "measured in the corpus, held out (goal D)"
+            return "not: the held-out corpus measurement differs from the model's cells"
         # #55 (Kepler's three conditions, Karl's planning 2026-12-18; goal D only): a guarded r4r4 switch may certify
         # through an accepted class code, with every gate below; without one it stays refused (tests/test_r4r4guard.py)
         if (self.csol or self.csol_pool) and (not guarded or os.environ.get("C10LP_GOALD") == "1") and pu and pv:
@@ -798,6 +809,7 @@ UNBLOCK = {
     "not: code outside its mux block (mux_outliers.json, #60)": _H_HELD,
     "not: the class solution differs from these cells": _H_HELD,
     "not: the direct measurement differs from the model's cells": _H_HELD,
+    "not: the held-out corpus measurement differs from the model's cells": _H_HELD,
 }
 UNBLOCK_PREFIX = (("not: cells differ from", _H_HELD), ("not: held (", _H_HELD))
 

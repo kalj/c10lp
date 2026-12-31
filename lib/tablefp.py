@@ -60,6 +60,8 @@ def settings(env=None) -> dict:
         # #56 entry (goal D only): off by default; listed only when on, so no existing fingerprint changes (as #78 was)
         if env.get("C10LP_ENTRY56") == "1":
             s["C10LP_ENTRY56"] = "1"
+        if env.get("C10LP_ENTRY74") == "1":                          # #74's edge C4 entry: likewise
+            s["C10LP_ENTRY74"] = "1"
     if env.get("C10LP_CARRY", "1") == "0":
         s["C10LP_CARRY"] = "0"                                   # F1 (#98): carry chains on by default since 2026-12-30 (Karl); listed only when off
     if env.get("C10LP_CARRY_LONG") == "1":
@@ -134,6 +136,8 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
             names += ["entry78_codes.json", "entry78_keys.json"]
         if settings(env).get("C10LP_ENTRY56") == "1":              # #56 entry: off by default (needs Karl's OK to change)
             names += ["entry56_codes.json", "entry56_keys.json"]
+        if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: off by default (needs Karl's OK to change)
+            names += ["entry74_codes.json", "entry74_keys.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
     if settings(env).get("C10LP_CARRY") != "0":

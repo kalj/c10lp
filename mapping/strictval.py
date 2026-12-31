@@ -349,6 +349,9 @@ def main() -> int:
         if os.environ.get("SV_GRID_X"):                 # only boxes overlapping these columns ("x0,x1"), e.g. a boundary
             gx0, gx1 = map(int, os.environ["SV_GRID_X"].split(","))
             regions = [r for r in regions if int(r["box"].split(",")[0]) <= gx1 and int(r["box"].split(",")[2]) >= gx0]
+        if os.environ.get("SV_GRID_Y"):                 # only boxes starting in these rows ("y0,y1"), e.g. the bottom ones
+            gy0, gy1 = map(int, os.environ["SV_GRID_Y"].split(","))
+            regions = [r for r in regions if gy0 <= int(r["box"].split(",")[1]) <= gy1]
         if os.environ.get("SV_RIM") == "x":
             # only the boxes touching the left or right edge (r3-300: the top / bottom interior boxes gave little)
             regions = [r for r in regions if int(r["box"].split(",")[0]) <= 2 or int(r["box"].split(",")[2]) >= 37]
