@@ -627,7 +627,7 @@ def main() -> int:
                 pips[(sx, sy)] |= set(zip(chain, chain[1:]))
             n_m9k += 1
         print(f"  M9K: {n_m9k} ROM sites with library routes", flush=True)
-    # #106, strict mode with the M9K entry on (C10LP_ENTRY106=1, off by default): a 512x9 ROM at the sites where every pin has
+    # #106, strict mode with the M9K entry on (C10LP_ENTRY106, on by default): a 512x9 ROM at the sites where every pin has
     # a certified way in or out, and nothing but those switches (out/m9k_strict.json, mapping/m9ksites.py); all 9 data
     # bits.  No library paths: each switch joins a wire the fabric already has
     if STRICT and tablefp.rom_on():

@@ -41,7 +41,7 @@ DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10L
                "C10LP_PREFER": "", "C10LP_GOALD_LONG": "1", "C10LP_ENTRY71": "1"}   # (#59: on by default in goal D since 2026-12-18, Karl; #71 entry since 2026-12-23, Karl)
 
 
-ROM_DEFAULT = "0"          # #106: ROMs in the M9K blocks, off by default; turning it on is Karl's decision
+ROM_DEFAULT = "1"          # #106: ROMs in the M9K blocks, on by default in goal D since 2026-12-31 (Karl); C10LP_ENTRY106=0 turns them off
 
 
 def rom_on(env: dict | None = None) -> bool:

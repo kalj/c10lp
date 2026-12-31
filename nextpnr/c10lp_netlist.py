@@ -37,7 +37,7 @@ RADIUS = 6                                                # LABs (Manhattan) aro
 
 
 def strict_rom() -> bool:
-    """#106: ROMs in strict mode, with the M9K entry on (off by default)."""
+    """#106: ROMs in strict mode, with the M9K entry on (the default)."""
     return os.environ.get("C10LP_STRICT") == "1" and tablefp.rom_on()
 
 

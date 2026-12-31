@@ -307,7 +307,7 @@ class Decoder:
         import routegraph as G
         self.sw, self.byfirst = _normalised()
         import m9kdecode
-        self.m9k = m9kdecode.enabled()                   # #106, off by default: ROMs in M9K blocks
+        self.m9k = m9kdecode.enabled()                   # #106, on by default: ROMs in M9K blocks
         if self.m9k:
             for k, c in m9kdecode.entry_switches().items():
                 self.sw[k] = c = frozenset(_cell(*x) for x in c)

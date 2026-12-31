@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#106, the M9K entry (C10LP_ENTRY106, off by default; needs Karl's decision): the switches next to a block RAM, measured on
+"""#106, the M9K entry (C10LP_ENTRY106, on by default since 2026-12-31, Karl): the switches next to a block RAM, measured on
 ROM builds and checked on builds the measurement didn't see.  Outputs: M4K_BUFFER -> R4 / C4 / local line.  Inputs: R4 / C4 ->
 the block's own local lines, and local line -> clock / control input.  From benny's candidate files (results/m9kroutes/
 out_entry and in_entry, entry_candidates_v3.json.gz):
@@ -94,7 +94,7 @@ def main() -> int:
             take[h] = {"cells": sorted(map(list, e["class code"])), "held-out uses": e["uses (measurement, holdout) in these builds"][1]}
     if not take:
         raise SystemExit("entrym9k: no hop taken")
-    about = "M9K entry (#106, C10LP_ENTRY106, off by default): mapping/entrym9k.py"
+    about = "M9K entry (#106, C10LP_ENTRY106, on by default since 2026-12-31): mapping/entrym9k.py"
     json.dump({"_about": about, **{h: t["cells"] for h, t in sorted(take.items())}}, open(os.path.join(OUT, "entry106_codes.json"), "w"), indent=0)
     json.dump({"_about": about, "keys": {}, "heldout": dict(sorted(take.items()))}, open(os.path.join(OUT, "entry106_keys.json"), "w"), indent=0)
     with gzip.GzipFile(os.path.join(HERE, "docs", "goal_d", "existence_m9kout.json.gz"), "wb", mtime=0) as f:
