@@ -7,7 +7,11 @@ placement and routing. A new row is added when something changes; old rows stay.
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-31 | UART loopback with a pattern check | 224 | 866 | seven boxes over the chip | 4 of 7 certified, all identical; b4, b9, b10 refused (the left edge and row Y20) | 66–88 MHz | pass, all 4 | b3b30ee |
 | 2026-12-31 | **SERV**, bit-serial RISC-V, 8 registers in flip-flops, 16-word program in logic | 975 | 3,864 | X17–39, Y3–15 | **certified, identical, proven from the Verilog source** | 58 MHz | pass | 021b2ca |
-| 2026-12-31 | **SERV with a program for the board** (`mkserv.py --board`) | 1,042 | not counted | X17–39, Y3–15 | certified, identical; bitstream proven against the netlist, the netlist not yet against the source (out of time). **On the board: 28 of 28 words right** (`hwtests/servtest.py`: two loads, one reset) | 62 MHz | pass | 0eee17a |
+| 2026-12-31 | **SERV with a program for the board** (`mkserv.py --board`) | 1,042 | 4,133 | X17–39, Y3–15 | certified, identical, proven from the Verilog source (4062e7f). **On the board: 28 of 28 words right** (`hwtests/servtest.py`: two loads, one reset) | 62 MHz | pass | 0eee17a |
+| 2026-12-31 | SERV, other areas | 975 | 3,864 | X17–39, Y14–26 | certified, identical, proven from the Verilog source | 76 MHz | pass | 4062e7f |
+| 2026-12-31 | SERV, other areas | 975 | 3,864 | X3–25, Y3–15 | certified, identical, proven from the Verilog source | 43 MHz | fail | 4062e7f |
+| 2026-12-31 | SERV, other areas | 975 | 3,864 | X28–50, Y3–15 | certified, identical, proven from the Verilog source | 42 MHz | fail | 4062e7f |
+| 2026-12-31 | SERV, other areas | 975 | 3,864 | X3–25, Y14–26 | refused: one net can't be routed |  |  | 4062e7f |
 
 Counted as `npnr_io.connections()` does: every input of a cell that isn't a constant.
 

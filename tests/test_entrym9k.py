@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#106's M9K output entry (mapping/entrym9k.py, C10LP_ENTRY106, off by default).
+"""#106's M9K output entry (mapping/entrym9k.py, C10LP_ENTRY106, on by default).
   1. the rules on a synthetic candidate: the good one is taken, each single fault keeps it out;
   2. (with out/entry106_*.json only) flag off: none is certified; flag on: all are, in the entry's own tier; no code is
      shared between two entry switches, and none shares a cell with a certified switch into another wire."""

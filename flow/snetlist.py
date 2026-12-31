@@ -359,7 +359,6 @@ def prove(top: str, path: str):
 def prove_roms(top: str, path: str):
     """prove() for a design with M9K ROMs (#106): the blocks are cut out of both sides, contents compared here, clock and
     address proven equal (flow/m9kproof.py).  Same models and register pairing as above."""
-    import tempfile
     import m9kproof
     models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
               "read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; ")

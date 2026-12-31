@@ -25,8 +25,9 @@ cross-check is optional validation.
 | | |
 |---|---|
 | **Placement** | anywhere on the die |
-| **Logic, I/O** | LUT logic, registers on the 48 MHz clock (enable, asynchronous and synchronous clear); inputs D1..D4, output D5; a ROM or a multiply is built as logic |
-| **Not yet** | block memory and the embedded multipliers as hard blocks, carry chains (goal F) |
+| **Logic, I/O** | LUT logic, registers on the 48 MHz clock (enable, asynchronous and synchronous clear); inputs D1..D4, output D5; arithmetic on carry chains |
+| **Block memory** | one ROM of up to 512 words x 9 bits (`$readmemh`, synchronous read) in a memory block, at one of 37 checked positions (`C10LP_ENTRY106=0` turns this off); any other memory, and a multiply, is built as logic |
+| **Not yet** | RAM and larger ROMs in memory blocks, the embedded multipliers, a PLL (goal F) |
 
 Not every design certifies: only the PIPs certified so far are used, so a design whose routing needs others is
 refused (the share that certifies, by design size, is on [#48](https://github.com/kalj/c10lp/issues/48)). The old
@@ -103,8 +104,8 @@ board-tested examples against Quartus (needs Quartus); `flow/clonetest.sh` repea
 
 - **Board and pins.** Only the Vidor's 10CL016, and only header pins D1..D5 and the 48 MHz clock: every MKR header pin
   is shared with the SAMD21, and other FPGA pins (HDMI, SDRAM, flash, NINA) aren't supported (see "Hazards").
-- **Strict mode** covers logic, registers, clock and I/O; block memory, multipliers and carry chains are refused
-  (arithmetic is built from LUT logic instead). Larger designs certify less often, since they need more of the
+- **Strict mode** covers logic, registers, carry chains, one ROM block, clock and I/O; other memories and
+  multipliers are built from logic instead. Larger designs certify less often, since they need more of the
   switches not yet certified.
 - **One clock domain**, no PLL in the flow (the PLL is mapped, not yet used).
 - **No timing analysis without Quartus.** The chip database's delays are nominal; a fast design should be checked

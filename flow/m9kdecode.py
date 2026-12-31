@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """#106 (F2): the M9K blocks of a bitstream, for the independent decoder (flow/sdecode.py), with the M9K entry on
-(C10LP_ENTRY106=1 with C10LP_GOALD=1; off by default).  From the bits alone, for each of the 56 sites whose block is used:
+(C10LP_ENTRY106 with C10LP_GOALD=1; on by default since 2026-12-31).  From the bits alone, for each of the 56 sites whose block is used:
   configuration, contents  lib/m9kblock.py: every named cell at its value, every other set cell of the block's band explained
   address pins             each pin's port code (out/m9k_strict.json, two cells): exactly one line per pin, or none of its codes'
                            cells set: the pin is unconnected and reads 1 (a ROM of fewer than 512 words; Quartus's builds of such

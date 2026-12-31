@@ -37,7 +37,7 @@ RADIUS = 6                                                # LABs (Manhattan) aro
 
 
 def strict_rom() -> bool:
-    """#106: ROMs in strict mode, with the M9K entry on (off by default)."""
+    """#106: ROMs in strict mode, with the M9K entry on (the default)."""
     return os.environ.get("C10LP_STRICT") == "1" and tablefp.rom_on()
 
 
@@ -371,6 +371,7 @@ def main() -> int:
         # cells with the same pins share their nearest LABs: enough for the group (16 LEs a LAB) and three more (the
         # LAB control rule may keep some apart, e.g. enabled and free-running registers), so a counter with a pin
         # enable stays in a few LABs instead of spreading over every reachable one
+        whole = {i: ok for (_p, ok), insts in groups.items() for i in insts}             # every LAB each of them can use
         cx_, cy_ = ((px0 + px1) / 2, (py0 + py1) / 2) if pin_box else (out_x, out_y)
         for (_p, ok), insts in groups.items():
             near = sorted(ok, key=lambda l: (abs(l[0] - cx_) + abs(l[1] - cy_), l))[:-(-len(insts) // 16) + 3]
@@ -594,7 +595,7 @@ def main() -> int:
             # longer than a LAB starts k / 16 LABs above member k), intersected, becomes the start's; single-LE
             # entries (the output LE) were already moved to the start above
             for root in sorted({r for r, _k, _l in chain_pos.values()}):
-                allow = None
+                allow = every = None                     # every: from all the LABs a member can use, not the nearest ones only
                 for m, (r, k, ln) in chain_pos.items():
                     if r != root or m not in regions:
                         continue
@@ -606,6 +607,8 @@ def main() -> int:
                     dy = k // 16 if ln > 16 else 0
                     labs_m = {(e[0], e[1] + dy) for e in ent}
                     allow = labs_m if allow is None else allow & labs_m
+                    labs_m = {(x_, y_ + dy) for x_, y_ in whole.get(m, [(e[0], e[1]) for e in ent])}
+                    every = labs_m if every is None else every & labs_m
                     if m != root:
                         del regions[m]
                 if allow is None:
@@ -616,6 +619,9 @@ def main() -> int:
                         raise SystemExit(f"carry chain from {root}: no output-LE candidate in its pin-fed members' LABs")
                     regions[root] = keep
                 else:
+                    if not allow:
+                        # the parts of a chain in different LABs kept the LABs nearest the centre each, and those don't meet
+                        allow = set(sorted(every, key=lambda l: (abs(l[0] - cx_) + abs(l[1] - cy_), l))[:4])
                     if not allow:
                         raise SystemExit(f"carry chain from {root}: its pin-fed members share no reachable LAB")
                     regions[root] = [list(l) for l in sorted(allow)]
