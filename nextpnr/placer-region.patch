@@ -1,0 +1,15 @@
+diff --git a/common/place/placer1.cc b/common/place/placer1.cc
+index ea19f9c..62ff71c 100644
+--- a/common/place/placer1.cc
++++ b/common/place/placer1.cc
+@@ -492,6 +492,10 @@ class SAPlacer
+         if (other_cell != nullptr && !ctx->isValidBelForCellType(other_cell->type, oldBel)) {
+             return false;
+         }
++        // the displaced cell must stay in its region too (the caller checks only the cell being moved)
++        if (other_cell != nullptr && !other_cell->testRegion(oldBel)) {
++            return false;
++        }
+ 
+         int net_delta_score = 0;
+         if (cfg.netShareWeight > 0)
