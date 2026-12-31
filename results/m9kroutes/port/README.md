@@ -85,3 +85,34 @@ After subtracting each build's measured port codes, unnamed bits per block go fr
 **Limits:**
 - "Reachable" here means the block's last hop. The hop into each local line also needs its own source reachable over certified fabric codes; that is not checked.
 - The clock only counts the control-input route.
+
+## Step 5 with "in" codes only (`port5c.py`, `step5c.json`)
+
+What counts for each item:
+- **Address pin:** an "in" port code (`../in_entry/port_codes.json.gz`) AND an "in" input hop into that line (`../in_entry/entry_candidates_v3.json.gz`).
+- **Clock:** the reader's clock source. BUF is seen at all 56 sites; LI -> control-input routes with "in" codes are listed.
+- **Output:** an "in" hop in `../out_entry/entry_candidates_v3.json.gz` into a local line, or into an R4/C4 wire with a certified onward switch.
+
+**Result: 19 of 56 sites are ready for both 9x512 and 9x1024.**
+- Every address pin and the clock is ready at all 56 sites. Only outputs are missing (9x512, sites): q8 27, q7 12, q3 7, q6 7.
+- The 19 sites: X13_Y6, Y8, Y10, Y12, Y14, Y16, Y20, Y22, Y24, Y26, Y28; X25_Y2, Y6, Y10, Y11, Y14, Y18, Y22, Y26.
+- Best for a first ROM: X13_Y6, X13_Y8, X13_Y10. All have only one "in" alternative on their scarcest item.
+- Gap: thin hops alone would make only 6 of 74 missing site-layouts ready (22 builds).
+
+**What-ifs** (not applied; for the coordinator's decision):
+
+| Assumption | Ready sites |
+|---|---|
+| A: the hops whose undriven-0 third cells all pass the holdout retest (134 outputs, 4 inputs) count as 3-cell codes | 20 |
+| B: also, candidates set in undriven builds are not taken as code cells (the third-cell rule needs undriven 0 as well) | **38** |
+
+Under B: 241 more outputs and 46 more inputs become "in".
+
+## Unnamed bits vs uncoded hops (`uncoded.py`, `uncoded.json.gz`; Tycho)
+
+Per measurement build: uncoded hops at the block (output hops and hops into the block's lines/control inputs without any code) vs unnamed bits after the port codes.
+- 2.31 uncoded hops and 26.3 unnamed bits per build.
+- Builds with **0 uncoded hops (5,122) still have 22.5 unnamed bits**. So uncoded hops explain only about 4 of the 26.
+- The remaining bits are spread over 1,081 offsets, none in more than 30% of the clean builds. They are mostly in frames 264–284 (bank B side, above the port codes).
+- They are 2–5 times more frequent with the BUF clock than with I0/I1 at X13 (e.g. [284,-5] 60–68% vs 12–15%).
+- To give the uncoded hops ≥ 10 uses: 8,700 hops, 7,668 under 10, 64,630 uses missing. Not practical as a target.

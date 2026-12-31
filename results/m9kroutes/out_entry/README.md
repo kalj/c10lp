@@ -75,3 +75,53 @@ Output codes repeat by class, so a cell of the hop sits at the same relative pos
 | out: per-site far cells, class too small to pool | 112 |
 | out: fewer than 3 holdout uses | 49 |
 | out: no tested code | 3,193 |
+
+## Third entry: pooled far test v3 (`pool3.py`, `entry_candidates_v3.json.gz`; Kepler #106 8239712615, Tycho 31 Dec)
+
+Changes from the second entry:
+1. **n−1 rule.** A candidate is a cell in the AND of a site's uses at ≥ max(2, n−1) of the n sites of the class, not all n.
+   - v2 also required "at least 3". That made a cell missing at one site of a 3-site class unfindable, and the all-but-one control was lost in exactly the 41 three-site classes. Hence 2.
+2. **Rates per candidate**, listed under "always set (n-1 rule) with rates":
+   - rate in builds at the class's sites with the destination undriven;
+   - rate with the destination driven by another source.
+   - A survivor has undriven rate 0. Its reading is "follows the destination (companion)" or "follows this hop (a third code cell?)".
+3. **Claims.** A code cell that is also in the measured code of a hop into a different destination is tested against **all** measured codes (table 20dfaa0 any status, output codes, input step-1/contrast codes), on the claimant's uses with this hop's destination undriven.
+   - supported → out; no evidence → held (out).
+   - Result: 5 contradicted, 89 claims with no evidence (20 hops held).
+4. **Third cell, measurement-only selection with holdout retest** (Tycho):
+   - Selection: a candidate from the measurement builds alone (AND at ≥ n−1 sites), set in 0 measurement builds with the destination driven by another source.
+   - Such a hop is out as a 2-cell code.
+   - Retest on the holdout: the cell is in all holdout uses, and 0 with another source and 0 undriven.
+5. **Classes whose codes differ between sites** → out.
+
+**Controls:** at every class size, a hidden cell comes back. Both controls 608/608:
+- hidden at all sites;
+- hidden at all sites but one.
+
+**Verdicts:**
+
+| Verdict | Hops |
+|---|---|
+| **in** | **1,613** |
+| thin | 521 |
+| out: third cell | 1,071 |
+| out: surviving cells | 607 |
+| out: class too small to pool | 146 |
+| out: fewer than 3 holdout uses | 49 |
+| out: held claim | 20 |
+
+**Third cells** (the selection rule taken literally: set in all uses, 0 with another source):
+- 563 of the 1,071 hops have only candidates that are set in undriven builds, so they cannot be cells of the hop's own code.
+- Of the 508 hops with an undriven-0 candidate (measurement), all candidates pass the holdout retest for 188 and some fail for 320.
+- By destination kind (pass / some fail): LI 169 / 275, R4 8 / 38, C4 11 / 7.
+- The retest discriminates. Failing cells: 413 set undriven, 84 set with another source, 69 both, 67 not in all holdout uses, 31 combinations.
+- Example, q8 at X25 y mod 4 = 0, I8 -> LI_X26_I18: two cells, [285,-39] and [295,-39], selected on measurement alone at all 7 sites. Holdout: 39/39 uses, 0/20 with another source, 0/768 undriven: **pass**. It is a 3- or 4-cell code.
+
+**Kepler's 8 classes with a cell beside the code:**
+- 3 classes: nothing near the code at ≥ n−1 sites once all uses (measurement + holdout) are ANDed. The cell is missing in some uses, so it is not a code cell.
+- The other 5: the near cells are set in 2–37% of undriven builds, so they are shared with other muxes.
+- 3 of the 8 classes are out anyway on third cells.
+
+**q8 over R4_X22_I18 (plan, not run):**
+- The survivor [-27,-2] is the code of I4->R4_X21_I17, which is routed in all 142 uses.
+- Plan: forced 9x512 builds at the 7 sites with q8 over R4_X22_I18 and q4 elsewhere, 10 measurement + 10 holdout per site (140) + 14 controls = 154 builds.
