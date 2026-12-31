@@ -287,6 +287,21 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
 
 
 
+def _methods(eqproof) -> list:
+    """[(name, commands)] of the ways to prove modules gold and gate equal, tried in turn."""
+    # 1) registers paired by name, the pairing proven (induction depth 10: depth 2 left true points unproven, rd9645; depth 5 in a 25-LE design, rd39251);
+    # 2) else a miter of the outputs, SAT with temporal induction from all-zero registers (both power up 0)
+    # #88: depth 2 first, depth 10 only if something is left unproven: a point proven at any depth is proven (the depth
+    # bounds completeness, not soundness), and depth 10 took ~4.8 s where depth 2 proved the same design in ~0.2 s
+    return [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2",
+             eqproof.commands(2)),
+            ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
+             eqproof.commands(10)),
+            ("miter of the outputs, SAT with temporal induction from all-zero registers",
+             "miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
+             "sat -verify -tempinduct -prove trigger 0 -set-init-zero -maxsteps 40 miter")]
+
+
 def prove(top: str, path: str):
     """Is the decompiled netlist at `path` (module `decoded`) equivalent to Yosys's synthesized netlist out/TOP.json?
     (ok, how, the last Yosys run).  The standing assumption of every stage: both sides power up with all registers 0
@@ -300,23 +315,50 @@ def prove(top: str, path: str):
     load = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; hierarchy -top {top}; proc; "
             f"flatten; opt_clean; splitnets; rename {top} gold; "
             f"read_verilog {path}; rename decoded gate; proc; opt_clean; ")
-    # 1) registers paired by name, the pairing proven (induction depth 10: depth 2 left true points unproven, rd9645; depth 5 in a 25-LE design, rd39251);
-    # 2) else a miter of the outputs, SAT with temporal induction from all-zero registers (both power up 0)
-    # #88: depth 2 first, depth 10 only if something is left unproven: a point proven at any depth is proven (the depth
-    # bounds completeness, not soundness), and depth 10 took ~4.8 s where depth 2 proved the same design in ~0.2 s
-    tries = [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2",
-              eqproof.commands(2)),
-             ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
-              eqproof.commands(10)),
-             ("miter of the outputs, SAT with temporal induction from all-zero registers",
-              "miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
-              "sat -verify -tempinduct -prove trigger 0 -set-init-zero -maxsteps 40 miter")]
-    for how, cmd in tries:
+    for how, cmd in _methods(eqproof):
         p = eqproof.run(load, cmd)
         ok = p.returncode == 0
         if ok:
             break
     return ok, how, p
+
+
+def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cycles: int = 20):
+    """Is Yosys's synthesized netlist (net, default out/TOP.json) equivalent to the Verilog source, read without synthesis?  prove()
+    starts from that netlist, and so does Quartus's build in the cross-check, so neither sees what synthesis itself changes
+    (Kepler, #108).  -> (answer, how or why, the last Yosys run):
+      True   proven;
+      False  different: an input sequence of at most `cycles` cycles from power-up shows it, or the clocks differ, or Yosys can't read it;
+      None   undecided: no difference in `cycles` cycles, and no proof (synthesis can drop the names that pair the registers).
+    Source registers without a starting value count as 0, what the device gives them."""
+    import eqproof
+    models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
+              "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
+    load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
+            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; flatten; opt_clean; "
+            f"splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
+
+    def run(cmd):
+        try:
+            return eqproof.run(load, cmd, timeout=limit)
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess([], None, "", f"stopped after {limit} s\n")
+    two, ten, miter = _methods(eqproof)
+    p = run(two[1])
+    if p.returncode == 0:
+        return True, two[0], p
+    p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
+            f"sat -verify -tempinduct-baseonly -prove trigger 0 -set-init-zero -maxsteps {cycles} miter")
+    if p.returncode is None:
+        return None, f"not checked: no answer within {limit} s", p
+    if p.returncode:
+        return False, "it differs from the source within the first cycles, or can't be compared", p
+    for how, cmd in (ten, miter):
+        p = run(cmd)
+        if p.returncode == 0:
+            return True, how, p
+    return None, f"no difference in the first {cycles} cycles, but no proof", p
+
 
 def main() -> int:
     a = sys.argv[1:]
@@ -338,6 +380,12 @@ def main() -> int:
     print(f"EQUIVALENT (Yosys: {how})" if ok else "NOT PROVEN EQUIVALENT")
     if not ok:
         print("\n".join((p.stdout + p.stderr).strip().splitlines()[-8:]))
+    sok, show, sp = prove_source(v, top)
+    if sok is False:
+        print("\n".join((sp.stdout + sp.stderr).strip().splitlines()[-4:]))
+        print(f"NOT PROVEN: the synthesized netlist: {show} (a register that an asynchronous control sets needs a starting value of 1)")
+        return 1
+    print(f"SOURCE EQUIVALENT to the synthesized netlist (Yosys: {show})" if sok else f"NOTE: synthesis against the source undecided: {show}")
     # problems (an untraced source became 1'b1) make the proof meaningless: not proven (review T3)
     if problems:
         print(f"NOT PROVEN: {len(problems)} decompile problems")

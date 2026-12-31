@@ -36,6 +36,10 @@ CLOCKS = {
 STARTS = {
     "a register starting at 1": ("reg r = 1; always @(posedge K) begin r <= r & A; Q <= r; end", "starts at 1"),
     "one bit of three starting at 1": ("reg [2:0] r = 3'b100; always @(posedge K) begin r <= {r[1:0], r[2]}; Q <= r[0] & A; end", "starts at 1"),
+    "K read by a register's logic": ("always @(posedge K) Q <= A ^ K;", "also used as data"),
+    "K and a register on the output": ("reg r; always @(posedge K) r <= A; always @* Q = r & K;", "also used as data"),
+    "a constant output": ("always @* Q = 1'b1;", "isn't driven by a LUT or a register"),
+    "an output wired to an input": ("always @* Q = A;", "isn't driven by a LUT or a register"),
     "registers starting at 0 (control)": ("reg r = 0; always @(posedge K) begin r <= r | A; Q <= r; end", None),
     "registers without a starting value (control)": ("reg r; always @(posedge K) begin r <= r | A; Q <= r; end", None),
 }

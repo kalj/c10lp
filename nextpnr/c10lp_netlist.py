@@ -99,10 +99,18 @@ def main() -> int:
         # one global clock is all the flow supports: refuse rather than put every register on one of them (issue #14)
         raise SystemExit(f"{len(clocks)} clock nets ({', '.join(sorted(clocks))}): only one clock is supported")
     clk = sorted(clocks)[0] if clocks else None
-    if io and clk and (dirs.get("K") != "input" or ports["K"][0] != clk):
+    if clk and (dirs.get("K") != "input" or ports["K"][0] != clk):
         # the global clock is driven from the board's clock pin, K.  Any other clock (a data pin, a LUT, the falling edge) was
         # silently replaced by it, and the equivalence proof doesn't see clocks: a wrong circuit was certified (#108, 2026-12-31)
         raise SystemExit(f"the registers' clock ({clk}) isn't the rising edge of input K: only that clock is supported")
+    if clk:
+        # a register that samples its own clock, or a LUT that reads it, is a race; the proof steps registers once per cycle and
+        # takes K as any input, so it can't judge that (Kepler, #108)
+        data = {v for l in luts.values() for v in l["inputs"].values()} | {v for r in regs.values() for k, v in r.items() if k not in ("clk", "q")}
+        if clk in data or any(clk in ports[p] for p, d in dirs.items() if d == "output"):
+            raise SystemExit("the clock K is also used as data (read by logic, a register's input or control, or an output): not supported")
+    if out_net not in {d[k] for d in design.values() for k in ("net", "q") if d.get(k)}:
+        raise SystemExit("the output isn't driven by a LUT or a register (a constant, an input or nothing): not supported")
     bits = {}
     bit = lambda n: bits.setdefault(n, len(bits) + 2)        # yosys uses 0/1 for constants
     cells, phys_of, pinned = {}, {}, set()

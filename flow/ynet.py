@@ -26,6 +26,8 @@ PORT = {"dataa": "DATAA", "datab": "DATAB", "datac": "DATAC", "datad": "DATAD"}
 def bitname(b):
     if b in ("0", "1"):
         return f"1'b{b}"
+    if not isinstance(b, int):
+        raise SystemExit(f"a connection to {b!r}: not a net, 0 or 1 (an undefined value in the source?)")
     return f"n{b}"
 
 

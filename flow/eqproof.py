@@ -51,7 +51,8 @@ def run(load: str, cmd: str, **kw) -> subprocess.CompletedProcess:
         p = subprocess.run(["yosys", "-q", "-p", f"{load.rstrip().rstrip(';')}; write_json {f}; {cmd}"], capture_output=True, text=True, **kw)
         if p.returncode == 0:
             mods = json.load(open(f))["modules"]
-            bad = one_clock({n: mods[n] for n in ("gold", "gate")})
+            left = sorted({c["type"] for n in ("gold", "gate") for c in mods[n]["cells"].values() if not c["type"].startswith("$")})
+            bad = f"not flat, cells of type {', '.join(left)}" if left else one_clock({n: mods[n] for n in ("gold", "gate")})
             if bad:
                 return subprocess.CompletedProcess(p.args, 1, p.stdout, p.stderr + f"clock: {bad}\n")
         return p

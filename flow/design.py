@@ -226,7 +226,7 @@ def main() -> int:
                                    capture_output=True, text=True)
             print("decode: " + (c.stdout.strip().splitlines() or ["(failed)"])[0])
             e = subprocess.run([sys.executable, "flow/snetlist.py", src, top, "--decoded", dec_], cwd=HERE, capture_output=True, text=True)
-            print("decompile: " + (e.stdout.strip().splitlines() or ["(failed)"])[-1])
+            print("\n".join("decompile: " + ln for ln in (e.stdout.strip().splitlines() or ["(failed)"])[-2 if "SOURCE EQ" in e.stdout or "against the source" in e.stdout else -1:]))
         # strict mode fails closed (external review 2026-12-11, T3 / T5): no certificate, an incomplete decode, no
         # proof, or a hop the assembler didn't model (other than D5's block-input mux, which the D5 bundle writes)
         why = []
