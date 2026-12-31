@@ -23,6 +23,9 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "out")
 LAYOUT, NA, ND = "9x512", 9, 9
+# where Quartus's global clock never comes in through the cell the assembler and the decoder know (benny, 0 of 32 and 0 of 47
+# builds; results/m9kroutes/port/strip)
+OTHER_CLOCK = ("X13_Y28", "X25_Y1")
 _N = re.compile(r"(\w+?)_(X\d+_Y\d+)_N0_I(\d+)$")
 BLOCK_COLS = ("X13_", "X25_")
 
@@ -95,7 +98,7 @@ def build(entry, ports, bufs, switches) -> dict:
         p = {k: {ln: c for ln, c in sorted(port[k].items()) if ln in lines[s]} for k in range(NA)}
         q = {b: [buf[b], outs[s].get(buf[b], [])] for b in range(ND)}
         used = sorted({ln for c in p.values() for ln in c})
-        missing = [f"q{b}" for b in q if not q[b][1]] + ([] if match(p) else ["address"])
+        missing = [f"q{b}" for b in q if not q[b][1]] + ([] if match(p) else ["address"]) + (["clock"] if s in OTHER_CLOCK else [])
         sites[s] = {"ready": not missing, "missing": missing, "lines": {ln: lines[s][ln] for ln in used}, "ports": p, "outputs": q}
     return sites
 

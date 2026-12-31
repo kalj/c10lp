@@ -66,6 +66,33 @@ def _certified_out_starts(ssp: str, lib_out: dict) -> set:
     os.replace(tmp, cp)
     return good
 
+def strict_rom_site(design: dict, roms: dict):
+    """#106: (site, {pass-through LUT: LABs}) for a strict design's ROM: the C10LP_ROM_SKIP-th ready site from D5
+    (C10LP_ROM_SITE=X<x>_Y<y>: that one).  A data bit whose certified ways out all end on lines of a neighbouring LAB (q7 and q8 at
+    most sites) can only be read there: it gets a pass-through LUT in that LAB, and its readers go anywhere."""
+    if not roms:
+        return None, {}
+    if len(roms) > 1:
+        raise SystemExit("one ROM per design")
+    sites = {s: x for s, x in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x["ready"]}
+    pos = lambda s: tuple(map(int, re.match(r"X(\d+)_Y(\d+)$", s).groups()))  # noqa: E731
+    ready = sorted(sites, key=lambda s: (abs(pos(s)[0] - 6) + abs(pos(s)[1] - 6), s))
+    want, skip = os.environ.get("C10LP_ROM_SITE"), int(os.environ.get("C10LP_ROM_SKIP", "0"))
+    if want and want not in ready or skip >= len(ready):
+        raise SystemExit(f"not a ready M9K site: {want or skip} ({' '.join(ready)})")
+    site, exits = want or ready[skip], {}
+    (rom,) = roms.values()
+    for k, q in enumerate(rom["data"]):
+        readers = [(d, p) for d in design.values() for p, n in d["inputs"].items() if n == q]
+        ways = [re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_", v) for v in sites[site]["outputs"][str(k)][1]]
+        if readers and all(ways):
+            for d, p in readers:
+                d["inputs"][p] = f"romexit_{k}"
+            design[f"rx{k}"] = dict(mask=0xAAAA, inputs={"DATAA": q}, net=f"romexit_{k}", registered=False, q=None, src=f"romexit_{k}")
+            exits[f"rx{k}"] = sorted({(int(m[1]), int(m[2])) for m in ways})
+    return site, {i: [list(xy) for xy in v] for i, v in exits.items()}
+
+
 def main() -> int:
     args = sys.argv[1:]
     io = "--io" in args
@@ -85,6 +112,7 @@ def main() -> int:
     if carry:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
     design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
+    rom_site, rom_exits = strict_rom_site(design, ynet.roms(path, top)) if strict_rom() else (None, {})
     chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
     if carry:
         by_src = {d["src"]: i for i, d in design.items()}
@@ -384,21 +412,12 @@ def main() -> int:
                         regions[i] = [l for l in regions[i] if tuple(l[:2]) != (lx, ly)] or regions[i]
                 regions["_avoid"] = {"labs": [[lx, ly]], "cells": [i for i in av if i not in regions]}
         if roms and strict_rom():
-            # #106: the strict database has the ready sites only, with certified switches in and out: the C10LP_ROM_SKIP-th
-            # nearest the output pin's region (C10LP_ROM_SITE=X<x>_Y<y>: that one)
+            # #106: the site was chosen before packing (strict_rom_site), the pass-through LUTs of its data bits go where
+            # their lines are
+            regions.update(rom_exits)
             (rname, r), = roms.items() if len(roms) == 1 else (_ for _ in ()).throw(SystemExit("one ROM per design"))
-            ready = [s_ for s_, x_ in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x_["ready"]]
-            pos = lambda s_: tuple(map(int, re.match(r"X(\d+)_Y(\d+)$", s_).groups()))  # noqa: E731
-            ready.sort(key=lambda s_: (abs(pos(s_)[0] - (ox0 + ox1) / 2) + abs(pos(s_)[1] - (oy0 + oy1) / 2), s_))
-            want = os.environ.get("C10LP_ROM_SITE")
-            if want and want not in ready:
-                raise SystemExit(f"C10LP_ROM_SITE={want}: not a ready M9K site ({' '.join(ready)})")
-            k_ = int(os.environ.get("C10LP_ROM_SKIP", "0"))
-            if not want and k_ >= len(ready):
-                raise SystemExit(f"only {len(ready)} ready M9K sites")
-            sx, sy = pos(want or ready[k_])
-            cells[f"rom_{rname}"]["attributes"]["BEL"] = f"X{sx}Y{sy}/ROM"
-            print(f"ROM {rname} at M9K X{sx}_Y{sy} (strict)", flush=True)
+            cells[f"rom_{rname}"]["attributes"]["BEL"] = rom_site.replace("_", "") + "/ROM"
+            print(f"ROM {rname} at M9K {rom_site} (strict), {len(rom_exits)} pass-through LUTs", flush=True)
         elif roms:
             # M8: the ROM's site, from the M9K path library (m9kpaths.json): its address routes start at LE buffers
             # of certain LABs and its data routes end at lines of others, so the cells driving the address must sit

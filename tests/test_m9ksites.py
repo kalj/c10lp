@@ -47,6 +47,10 @@ p["x"] = {"verdict": "in", "code": [[9, -1]], "logical codes": ["9x512,3,5"]}
 p["y"] = {"verdict": "thin", "code": [[9, -1], [9, -2]], "logical codes": ["9x512,3,6"]}
 check("one-cell port codes and those not 'in' aren't offered", list(M.build(entry, p, bufs, fabric)[S]["ports"][3]) == [3])
 
+S = "X13_Y28"
+move = lambda hs: {h.replace("X13_Y6", S) for h in hs}  # noqa: E731
+check("a site whose clock comes in another way: missing", missing(e=move(entry)) == ["clock"], missing(e=move(entry)))
+
 f = os.path.join(HERE, "out", "m9k_strict.json")
 e = os.path.join(HERE, "out", "entry106_codes.json")
 if os.path.exists(f) and os.path.exists(e):
