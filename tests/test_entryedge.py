@@ -93,5 +93,15 @@ else:
     C.Strict._EXACT = C.Strict.exact_exists() - {h2}
     check("a hop not shown to exist is refused", "#77" in on.status(*h2.split("->")))
     C.Strict._EXACT = None
+# the mux block (rd270156's false certificate, 31 Dec): the real mux, C4_X17_Y0_I27
+I27 = {"C4_X17_Y2_I18": [(927, 125, 7), (929, 125, 7)], "R4_X15_Y2_I26": [(930, 124, 7)], "R4_X16_Y2_I26": [(927, 124, 7), (929, 125, 7)],
+       "R4_X17_Y2_I25": [(927, 125, 7), (928, 125, 7)]}
+stray = {**I27, "C4_X17_Y1_I54": [(923, 85, 7), (930, 125, 7)]}
+check("rd270156's code is refused, and only it", E.off_block(stray) == {"C4_X17_Y1_I54": "a cell outside the mux block"}, E.off_block(stray))
+check("... with its real cell alone it fits", E.off_block({**I27, "C4_X17_Y1_I54": [(930, 125, 7)]}) == {})
+two = {**stray, "R4_X17_Y2_I25": [(927, 125, 7), (940, 20, 7)]}
+check("two stray codes: the whole mux is refused", set(E.off_block(two)) == set(two), E.off_block(two))
+check("fewer than two other inputs: refused", len(E.off_block(dict(list(I27.items())[:2]))) == 2)
+check("a block across a plane boundary fits", E.off_block({"a": [(787, 252, 7), (788, 2, 6)], "b": [(787, 252, 7)], "c": [(789, 2, 6)]}) == {})
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

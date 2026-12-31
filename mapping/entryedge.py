@@ -84,6 +84,26 @@ def why_not(h: str, e: dict, model) -> str | None:
     return None
 
 
+def off_block(codes: dict) -> dict:
+    """{source: reason} for the inputs of one mux ({source: [(frame, bit, plane)]}) whose code can't be trusted by position.
+    All inputs of an R4 / C4 / local-line mux sit in one block, 4 frames by 2 rows (every such mux of the released table does).
+    A cell elsewhere belongs to a neighbour that was there in every use: C4_X17_Y1_I54 -> C4_X17_Y0_I27, 30 uses, sweep and
+    dual clean, was a false certificate (rd270156, 31 Dec).  With fewer than two other inputs there's no block to compare with."""
+    import lutpos as LP
+    pos = {u: {(f, i + LP.PLANE_START[p]) for f, i, p in c} for u, c in codes.items() if c}
+    box = lambda cs: tuple(g(x[k] for x in cs) for k in (0, 1) for g in (min, max))  # noqa: E731
+    fits = lambda b: b[1] - b[0] <= 3 and b[3] - b[2] <= 1  # noqa: E731
+    if len(pos) < 3:
+        return dict.fromkeys(pos, "too few inputs to know the mux block")
+    if fits(box(set().union(*pos.values()))):
+        return {}
+    rest = {u: set().union(*(c for w, c in pos.items() if w != u)) for u in pos}
+    bad = {u for u in pos if fits(box(rest[u]))}
+    if len(bad) != 1:                                    # not one stray code: none of them is trusted
+        bad = set(pos)
+    return dict.fromkeys(bad, "a cell outside the mux block")
+
+
 def main() -> int:
     os.environ["C10LP_GOALD"], os.environ["C10LP_ENTRY74"] = "1", "0"
     import certify as C
@@ -121,6 +141,18 @@ def main() -> int:
             else:
                 take[h] = {"cells": sorted(map(list, e["class code"])), "held-out uses": e.get("corpus uses", e.get("half-B uses"))}
                 confirmed |= {h} if has else set()
+    released, mux = json.load(open(os.path.join(OUT, "strict_switches_goald.json"))), collections.defaultdict(dict)
+    into = {h.split("->")[1] for h in take}
+    for h in released:
+        if "->" in h and h.split("->")[1] in into:
+            mux[h.split("->")[1]][h.split("->")[0]] = m.bits(*h.split("->"))
+    for h, t in take.items():
+        mux[h.split("->")[1]][h.split("->")[0]] = t["cells"]
+    for v, codes in mux.items():
+        for u, r in off_block(codes).items():
+            if take.pop(f"{u}->{v}", None):
+                confirmed.discard(f"{u}->{v}")
+                left[r] += 1
     if not take:
         raise SystemExit("entryedge: no hop taken")
     about = "edge C4 entry (#74, C10LP_ENTRY74, off by default): mapping/entryedge.py"
