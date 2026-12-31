@@ -32,9 +32,9 @@ def one(job):
             if ok:                                       # and the synthesis against the source, where that is still there
                 v = next((f for f in (os.path.join("out", f"{top}.v"), os.path.join(HERE, "examples", f"{top}.v")) if os.path.exists(f)), None)
                 if v:
-                    s, _h, p = S.prove_source(v, top)
+                    s, why, p = S.prove_source(v, top)
                     how += {True: "; source proven", None: "; source undecided", False: "; SOURCE DIFFERS"}[s]
-                    ok = s is not False
+                    ok = not S.source_refused(s, why)
             os.chdir(HERE)
         return top, bool(ok), how, "" if ok else (p.stderr.strip() or p.stdout.strip())[-300:]
     except Exception as e:                               # a build that can't be read is reported, not skipped

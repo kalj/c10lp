@@ -86,6 +86,12 @@ with tempfile.TemporaryDirectory() as td:
     r = S.prove_source(v, "t", net, limit=10)
     eqproof.pairs_by_simulation = real
     check(f"{len(got)} pairs exchanged: undecided, not proven", len(got) == 5 and r[0] is None, (got, r[:2]))
+    check("... and refused, if the proof was tried and failed rather than out of time",
+          S.source_refused(*r[:2]) is r[1].startswith("proof attempted and failed"), r[:2])
+    check("refused: different, proof failed; not refused: proven, out of time",
+          [S.source_refused(*x) for x in ((False, "it differs"), (None, "proof attempted and failed; no difference in 9 cycles of simulation"),
+                                          (True, "by name"), (None, "no proof in time (60 s a step); no difference in 9 cycles of simulation"))]
+          == [True, True, False, False])
     # Kepler's pairs (#113): a netlist that differs only when a counter reaches 200, beyond the bounded search
     def netlist(body, out):
         open(out + ".v", "w").write(f"module t(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q); initial Q = 0; {body} endmodule\n")
@@ -103,6 +109,16 @@ with tempfile.TemporaryDirectory() as td:
     check("the long simulation finds nothing between equal circuits, and says how far it got", r == (False, "3000 cycles"), r)
     r = eqproof.late_difference(load, "K", 10**7, timeout=5)
     check("... also when its time runs out", r[0] is False and 100 < int(r[1].split()[0]) < 10**7, r)
+    real_run = subprocess.run
+
+    def cut(cmd, **k):                                   # the output of a stopped run ends inside a number
+        if cmd[1] == "-p" and "sim -clock" in cmd[2]:
+            raise subprocess.TimeoutExpired(cmd, 1, output=b"Simulating cycle 1200.\nSimulating cycle 1201.\nSimulating cycle 12")
+        return real_run(cmd, **k)
+    eqproof.subprocess.run = cut
+    r = eqproof.late_difference(load, "K", 10**7, timeout=5)
+    eqproof.subprocess.run = real_run
+    check("... and a number cut off at the end isn't taken for the last cycle", r == (False, "600 cycles"), r)
     r = eqproof.late_difference(load + "bogus; ", "K", 100)
     check("... and a run that fails is no answer", r[0] is None, r)
 print("PASS" if ok else "FAIL")

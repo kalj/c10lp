@@ -164,7 +164,7 @@ def late_difference(load: str, clock: str, cycles: int = 100_000, **kw) -> tuple
                                 f"sim -clock clk -n {cycles} -zinit -assert simtop"], capture_output=True, text=True, **kw)
         except subprocess.TimeoutExpired as e:           # stops at the first difference, so none up to the last cycle it names
             said = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else e.stdout or ""
-            at = re.findall(r"Simulating cycle (\d+)", said)
+            at = re.findall(r"Simulating cycle (\d+)\D", said)  # \D: the last line may be cut off inside the number
             return (False, f"{int(at[-1]) // 2} cycles") if at and int(at[-1]) > 1 else (None, "the long simulation ran out of time")
         except (subprocess.CalledProcessError, KeyError) as e:
             return None, f"no long simulation ({type(e).__name__})"
