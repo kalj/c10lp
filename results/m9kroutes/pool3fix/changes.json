@@ -1,0 +1,476 @@
+{
+ "in": {
+  "C4_X13_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y11_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X13_Y10_N0_I19->LOCAL_INTERCONNECT_X13_Y12_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X13_Y14_N0_I13->LOCAL_INTERCONNECT_X13_Y15_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X13_Y14_N0_I19->LOCAL_INTERCONNECT_X13_Y16_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X13_Y2_N0_I13->LOCAL_INTERCONNECT_X13_Y3_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "C4_X13_Y2_N0_I19->LOCAL_INTERCONNECT_X13_Y4_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X13_Y6_N0_I13->LOCAL_INTERCONNECT_X13_Y7_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X13_Y6_N0_I19->LOCAL_INTERCONNECT_X13_Y8_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y10_N0_I7->LOCAL_INTERCONNECT_X25_Y12_N0_I10": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y17_N0_I0->LOCAL_INTERCONNECT_X25_Y20_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y18_N0_I7->LOCAL_INTERCONNECT_X25_Y20_N0_I10": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y21_N0_I0->LOCAL_INTERCONNECT_X25_Y24_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y22_N0_I7->LOCAL_INTERCONNECT_X25_Y24_N0_I10": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y25_N0_I0->LOCAL_INTERCONNECT_X25_Y28_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y25_N0_I8->LOCAL_INTERCONNECT_X25_Y26_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y26_N0_I7->LOCAL_INTERCONNECT_X25_Y28_N0_I10": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y2_N0_I7->LOCAL_INTERCONNECT_X25_Y4_N0_I10": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y5_N0_I8->LOCAL_INTERCONNECT_X25_Y6_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "C4_X25_Y9_N0_I8->LOCAL_INTERCONNECT_X25_Y10_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "LOCAL_INTERCONNECT_X13_Y12_N0_I55->M4K_LEFT_CONTROL_INPUT_X13_Y12_N0_I1": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "LOCAL_INTERCONNECT_X13_Y16_N0_I55->M4K_LEFT_CONTROL_INPUT_X13_Y16_N0_I1": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: held: a claim by another hop's code is untested"
+  },
+  "LOCAL_INTERCONNECT_X13_Y20_N0_I55->M4K_LEFT_CONTROL_INPUT_X13_Y20_N0_I1": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "LOCAL_INTERCONNECT_X13_Y24_N0_I55->M4K_LEFT_CONTROL_INPUT_X13_Y24_N0_I1": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "LOCAL_INTERCONNECT_X13_Y28_N0_I55->M4K_LEFT_CONTROL_INPUT_X13_Y28_N0_I1": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "LOCAL_INTERCONNECT_X13_Y4_N0_I55->M4K_LEFT_CONTROL_INPUT_X13_Y4_N0_I1": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "LOCAL_INTERCONNECT_X13_Y8_N0_I55->M4K_LEFT_CONTROL_INPUT_X13_Y8_N0_I1": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X10_Y14_N0_I17->LOCAL_INTERCONNECT_X13_Y14_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X10_Y18_N0_I17->LOCAL_INTERCONNECT_X13_Y18_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X10_Y22_N0_I17->LOCAL_INTERCONNECT_X13_Y22_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X10_Y2_N0_I17->LOCAL_INTERCONNECT_X13_Y2_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X11_Y10_N0_I9->LOCAL_INTERCONNECT_X13_Y10_N0_I9": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X11_Y14_N0_I9->LOCAL_INTERCONNECT_X13_Y14_N0_I9": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X11_Y17_N0_I5->LOCAL_INTERCONNECT_X13_Y17_N0_I5": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X11_Y18_N0_I9->LOCAL_INTERCONNECT_X13_Y18_N0_I9": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X11_Y21_N0_I5->LOCAL_INTERCONNECT_X13_Y21_N0_I5": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X11_Y22_N0_I9->LOCAL_INTERCONNECT_X13_Y22_N0_I9": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X11_Y25_N0_I5->LOCAL_INTERCONNECT_X13_Y25_N0_I5": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X11_Y2_N0_I9->LOCAL_INTERCONNECT_X13_Y2_N0_I9": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "R4_X11_Y6_N0_I9->LOCAL_INTERCONNECT_X13_Y6_N0_I9": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X22_Y14_N0_I19->LOCAL_INTERCONNECT_X25_Y14_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: codes differ between the sites of the class"
+  },
+  "R4_X22_Y18_N0_I19->LOCAL_INTERCONNECT_X25_Y18_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: codes differ between the sites of the class"
+  },
+  "R4_X22_Y22_N0_I19->LOCAL_INTERCONNECT_X25_Y22_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: codes differ between the sites of the class"
+  },
+  "R4_X22_Y26_N0_I19->LOCAL_INTERCONNECT_X25_Y26_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: codes differ between the sites of the class"
+  },
+  "R4_X22_Y6_N0_I19->LOCAL_INTERCONNECT_X25_Y6_N0_I42": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: codes differ between the sites of the class"
+  },
+  "R4_X24_Y12_N0_I0->LOCAL_INTERCONNECT_X25_Y12_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X24_Y16_N0_I0->LOCAL_INTERCONNECT_X25_Y16_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X24_Y20_N0_I0->LOCAL_INTERCONNECT_X25_Y20_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X24_Y24_N0_I0->LOCAL_INTERCONNECT_X25_Y24_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X24_Y28_N0_I0->LOCAL_INTERCONNECT_X25_Y28_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X24_Y4_N0_I0->LOCAL_INTERCONNECT_X25_Y4_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X24_Y8_N0_I0->LOCAL_INTERCONNECT_X25_Y8_N0_I38": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X25_Y16_N0_I18->LOCAL_INTERCONNECT_X25_Y16_N0_I40": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X25_Y24_N0_I18->LOCAL_INTERCONNECT_X25_Y24_N0_I40": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X25_Y28_N0_I18->LOCAL_INTERCONNECT_X25_Y28_N0_I40": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "R4_X25_Y4_N0_I18->LOCAL_INTERCONNECT_X25_Y4_N0_I40": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  }
+ },
+ "in other fields changed only": 59,
+ "out": {
+  "M4K_BUFFER_X13_Y11_N0_I17->LOCAL_INTERCONNECT_X14_Y11_N0_I31": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X13_Y13_N0_I26->R4_X13_Y13_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X13_Y15_N0_I17->LOCAL_INTERCONNECT_X14_Y15_N0_I31": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X13_Y17_N0_I26->R4_X13_Y17_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X13_Y19_N0_I17->LOCAL_INTERCONNECT_X14_Y19_N0_I31": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X13_Y1_N0_I26->R4_X13_Y1_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X13_Y21_N0_I26->R4_X13_Y21_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X13_Y23_N0_I17->LOCAL_INTERCONNECT_X14_Y23_N0_I31": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X13_Y25_N0_I26->R4_X13_Y25_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X13_Y27_N0_I17->LOCAL_INTERCONNECT_X14_Y27_N0_I31": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X13_Y3_N0_I17->LOCAL_INTERCONNECT_X14_Y3_N0_I31": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X13_Y5_N0_I26->R4_X13_Y5_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X13_Y7_N0_I17->LOCAL_INTERCONNECT_X14_Y7_N0_I31": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X13_Y9_N0_I26->R4_X13_Y9_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y10_N0_I16->R4_X25_Y10_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y11_N0_I27->LOCAL_INTERCONNECT_X24_Y11_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y12_N0_I0->R4_X25_Y12_N0_I0": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: held: a claim by another hop's code is untested"
+  },
+  "M4K_BUFFER_X25_Y12_N0_I32->R4_X25_Y12_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X25_Y12_N0_I6->R4_X25_Y12_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y13_N0_I26->LOCAL_INTERCONNECT_X24_Y13_N0_I12": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y13_N0_I27->LOCAL_INTERCONNECT_X24_Y13_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y14_N0_I16->R4_X25_Y14_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y15_N0_I27->LOCAL_INTERCONNECT_X24_Y15_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y16_N0_I0->R4_X25_Y16_N0_I0": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y16_N0_I32->R4_X25_Y16_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X25_Y16_N0_I6->R4_X25_Y16_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y17_N0_I26->LOCAL_INTERCONNECT_X24_Y17_N0_I12": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y17_N0_I27->LOCAL_INTERCONNECT_X24_Y17_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y18_N0_I16->R4_X25_Y18_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y19_N0_I27->LOCAL_INTERCONNECT_X24_Y19_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y1_N0_I27->LOCAL_INTERCONNECT_X24_Y1_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y20_N0_I0->R4_X25_Y20_N0_I0": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y20_N0_I32->R4_X25_Y20_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X25_Y20_N0_I6->R4_X25_Y20_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y21_N0_I26->LOCAL_INTERCONNECT_X24_Y21_N0_I12": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y21_N0_I27->LOCAL_INTERCONNECT_X24_Y21_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y22_N0_I16->R4_X25_Y22_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y23_N0_I27->LOCAL_INTERCONNECT_X24_Y23_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y24_N0_I0->R4_X25_Y24_N0_I0": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y24_N0_I32->R4_X25_Y24_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y24_N0_I6->R4_X25_Y24_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y25_N0_I26->LOCAL_INTERCONNECT_X24_Y25_N0_I12": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y25_N0_I27->LOCAL_INTERCONNECT_X24_Y25_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y26_N0_I16->R4_X25_Y26_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y27_N0_I27->LOCAL_INTERCONNECT_X24_Y27_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y28_N0_I0->R4_X25_Y28_N0_I0": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y28_N0_I32->R4_X25_Y28_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y28_N0_I6->R4_X25_Y28_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y2_N0_I16->R4_X25_Y2_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y3_N0_I27->LOCAL_INTERCONNECT_X24_Y3_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y4_N0_I0->R4_X25_Y4_N0_I0": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y4_N0_I32->R4_X25_Y4_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X25_Y4_N0_I6->R4_X25_Y4_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y5_N0_I26->LOCAL_INTERCONNECT_X24_Y5_N0_I12": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y5_N0_I27->LOCAL_INTERCONNECT_X24_Y5_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y6_N0_I16->R4_X25_Y6_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y7_N0_I27->LOCAL_INTERCONNECT_X24_Y7_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y8_N0_I0->R4_X25_Y8_N0_I0": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y8_N0_I32->R4_X25_Y8_N0_I14": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "thin: "
+  },
+  "M4K_BUFFER_X25_Y8_N0_I6->R4_X25_Y8_N0_I6": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "in: "
+  },
+  "M4K_BUFFER_X25_Y9_N0_I26->LOCAL_INTERCONNECT_X24_Y9_N0_I12": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  },
+  "M4K_BUFFER_X25_Y9_N0_I27->LOCAL_INTERCONNECT_X24_Y9_N0_I4": {
+   "v3": "out: third cell (out as a 2-cell code)",
+   "fixed": "out: surviving cells (pooled, n-1 rule)"
+  }
+ },
+ "out other fields changed only": 547
+}

@@ -1,0 +1,8 @@
+178c178
+<                 for rc in candA[k]: ownB[h][rc] += bit(absc(s, rc))
+---
+>                 for rc in candA[k]: ownB[h][rc] += int(bit(absc(s, rc)))
+185c185
+<         for rc in candA[k]: RA[(k, side, role)][rc] += bit(absc(s, rc))
+---
+>         for rc in candA[k]: RA[(k, side, role)][rc] += int(bit(absc(s, rc)))
