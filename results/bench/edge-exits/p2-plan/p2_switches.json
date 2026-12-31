@@ -1,0 +1,2186 @@
+{
+ "LE_BUFFER_X10_Y20_N0_I1->C4_X9_Y16_N0_I12": {
+  "key": "LE_BUFFER|1|1|4|C4|12|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 561,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 34,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I11->C4_X9_Y16_N0_I16": {
+  "key": "LE_BUFFER|11|1|4|C4|16|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 560,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 32,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I13->C4_X9_Y16_N0_I16": {
+  "key": "LE_BUFFER|13|1|4|C4|16|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 476,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 23,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I15->C4_X9_Y16_N0_I17": {
+  "key": "LE_BUFFER|15|1|4|C4|17|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 344,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I16->C4_X9_Y16_N0_I18": {
+  "key": "LE_BUFFER|16|1|4|C4|18|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 903,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 52,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I18->C4_X9_Y16_N0_I18": {
+  "key": "LE_BUFFER|18|1|4|C4|18|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 337,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 18,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I18->C4_X9_Y16_N0_I19": {
+  "key": "LE_BUFFER|18|1|4|C4|19|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 276,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 16,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I20->C4_X9_Y16_N0_I18": {
+  "key": "LE_BUFFER|20|1|4|C4|18|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 468,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 19,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I19": {
+  "key": "LE_BUFFER|22|1|4|C4|19|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 187,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-142",
+   "verdict": "confirmed",
+   "controls": 0
+  }
+ },
+ "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I20": {
+  "key": "LE_BUFFER|22|1|4|C4|20|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 345,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I20": {
+  "key": "LE_BUFFER|24|1|4|C4|20|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 411,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 22,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I21": {
+  "key": "LE_BUFFER|24|1|4|C4|21|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 387,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 22,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I26->C4_X9_Y16_N0_I21": {
+  "key": "LE_BUFFER|26|1|4|C4|21|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 251,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I26->C4_X9_Y16_N0_I22": {
+  "key": "LE_BUFFER|26|1|4|C4|22|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 104,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 5,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I28->C4_X9_Y16_N0_I21": {
+  "key": "LE_BUFFER|28|1|4|C4|21|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 296,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I5->C4_X9_Y16_N0_I13": {
+  "key": "LE_BUFFER|5|1|4|C4|13|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 406,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I7->C4_X9_Y16_N0_I14": {
+  "key": "LE_BUFFER|7|1|4|C4|14|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 217,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X10_Y20_N0_I9->C4_X9_Y16_N0_I15": {
+  "key": "LE_BUFFER|9|1|4|C4|15|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 1157,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 56,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 248,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 208,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I1->R4_X1_Y20_N0_I1": {
+  "key": "LE_BUFFER|1|0|0|R4|1|X1y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1957,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 98,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I11->C4_X0_Y21_N0_I4": {
+  "key": "LE_BUFFER|11|1|-1|C4|4|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 374,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 29,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I11->C4_X0_Y21_N0_I5": {
+  "key": "LE_BUFFER|11|1|-1|C4|5|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 334,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 21,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I11->R4_X1_Y20_N0_I16": {
+  "key": "LE_BUFFER|11|0|0|R4|16|X1y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 522,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 25,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I13->C4_X0_Y21_N0_I4": {
+  "key": "LE_BUFFER|13|1|-1|C4|4|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 240,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I13->C4_X0_Y21_N0_I5": {
+  "key": "LE_BUFFER|13|1|-1|C4|5|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 231,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I15->C4_X0_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 186,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I16->C4_X0_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 587,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 30,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I18->C4_X0_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 380,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 20,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I20->C4_X0_Y21_N0_I7": {
+  "key": "LE_BUFFER|20|1|-1|C4|7|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 498,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 29,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I22->C4_X0_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 706,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 45,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I24->C4_X0_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 387,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 17,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I3->R4_X1_Y20_N0_I1": {
+  "key": "LE_BUFFER|3|0|0|R4|1|X1y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1483,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 70,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I5->C4_X0_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 216,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I5->C4_X0_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 196,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I6->C4_X1_Y21_N0_I2": {
+  "key": "LE_BUFFER|6|0|-1|C4|2|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 556,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 24,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I7->C4_X0_Y21_N0_I2": {
+  "key": "LE_BUFFER|7|1|-1|C4|2|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 214,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I7->C4_X0_Y21_N0_I3": {
+  "key": "LE_BUFFER|7|1|-1|C4|3|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 262,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 14,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I9->C4_X0_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 276,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 20,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I9->C4_X0_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|N0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 226,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X1_Y20_N0_I9->R4_X1_Y20_N0_I16": {
+  "key": "LE_BUFFER|9|0|0|R4|16|X1y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 520,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 24,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 216,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 186,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I11->R4_X2_Y20_N0_I3": {
+  "key": "LE_BUFFER|11|0|0|R4|3|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 316,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I13->R4_X2_Y20_N0_I3": {
+  "key": "LE_BUFFER|13|0|0|R4|3|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 519,
+  "solver specimens": 40,
+  "solver negatives": 600,
+  "held-out uses": 23,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I13->R4_X2_Y20_N0_I5": {
+  "key": "LE_BUFFER|13|0|0|R4|5|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 467,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 29,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 113,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I15->R4_X2_Y20_N0_I7": {
+  "key": "LE_BUFFER|15|0|0|R4|7|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 519,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 32,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I16->C4_X1_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 103,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I16->R4_X2_Y20_N0_I6": {
+  "key": "LE_BUFFER|16|0|0|R4|6|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 313,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 17,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I18->C4_X1_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 136,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I18->R4_X2_Y20_N0_I12": {
+  "key": "LE_BUFFER|18|0|0|R4|12|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1560,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 81,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 238,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 14,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I22->R4_X2_Y20_N0_I14": {
+  "key": "LE_BUFFER|22|0|0|R4|14|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 392,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 19,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I24->C4_X1_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 119,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I26->R4_X2_Y20_N0_I13": {
+  "key": "LE_BUFFER|26|0|0|R4|13|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 60,
+  "solver specimens": 40,
+  "solver negatives": 1650,
+  "held-out uses": 3,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I28->R4_X2_Y20_N0_I13": {
+  "key": "LE_BUFFER|28|0|0|R4|13|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 123,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I3->R4_X2_Y20_N0_I2": {
+  "key": "LE_BUFFER|3|0|0|R4|2|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 412,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 23,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 182,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 5,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 255,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-143",
+   "verdict": "confirmed",
+   "controls": 2
+  }
+ },
+ "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I0": {
+  "key": "LE_BUFFER|5|0|0|R4|0|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 916,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 52,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4": {
+  "key": "LE_BUFFER|5|0|0|R4|4|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 966,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 43,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I2": {
+  "key": "LE_BUFFER|7|1|-1|C4|2|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 214,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I3": {
+  "key": "LE_BUFFER|7|1|-1|C4|3|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 175,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I7->R4_X2_Y20_N0_I4": {
+  "key": "LE_BUFFER|7|0|0|R4|4|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 382,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 20,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 212,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|X1y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 91,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 6,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X2_Y20_N0_I9->R4_X2_Y20_N0_I16": {
+  "key": "LE_BUFFER|9|0|0|R4|16|X2y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 549,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 35,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 153,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-142",
+   "verdict": "confirmed",
+   "controls": 1
+  }
+ },
+ "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 177,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 170,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 14,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I16->C4_X2_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 338,
+  "solver specimens": 40,
+  "solver negatives": 600,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I18->C4_X2_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 168,
+  "solver specimens": 40,
+  "solver negatives": 600,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-143",
+   "verdict": "confirmed",
+   "controls": 1
+  }
+ },
+ "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 291,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 18,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 157,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 210,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 201,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 6,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I2": {
+  "key": "LE_BUFFER|7|1|-1|C4|2|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 209,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3": {
+  "key": "LE_BUFFER|7|1|-1|C4|3|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 347,
+  "solver specimens": 40,
+  "solver negatives": 600,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 209,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 14,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|X2y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 128,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 5,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 111,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 147,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I13->R4_X4_Y20_N0_I5": {
+  "key": "LE_BUFFER|13|0|0|R4|5|x4y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 609,
+  "solver specimens": 40,
+  "solver negatives": 650,
+  "held-out uses": 30,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 171,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 6,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I16->C4_X3_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 158,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I18->C4_X3_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 555,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 26,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7": {
+  "key": "LE_BUFFER|20|1|-1|C4|7|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 322,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 17,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I22->C4_X3_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 387,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I24->C4_X3_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 362,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 19,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I26->C4_X3_Y21_N0_I10": {
+  "key": "LE_BUFFER|26|1|-1|C4|10|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 25,
+  "solver specimens": 22,
+  "solver negatives": 1760,
+  "held-out uses": 3,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I28->R4_X4_Y20_N0_I11": {
+  "key": "LE_BUFFER|28|0|0|R4|11|x4y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 709,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 34,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 116,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 163,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 6,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I5->R4_X4_Y20_N0_I3": {
+  "key": "LE_BUFFER|5|0|0|R4|3|x4y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 788,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 39,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 357,
+  "solver specimens": 40,
+  "solver negatives": 750,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|x3y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 143,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X4_Y20_N0_I9->R4_X4_Y20_N0_I4": {
+  "key": "LE_BUFFER|9|0|0|R4|4|x4y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 438,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 20,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 110,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 179,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I1->R4_X5_Y20_N0_I1": {
+  "key": "LE_BUFFER|1|0|0|R4|1|x5y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1339,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 61,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-143",
+   "verdict": "confirmed",
+   "controls": 2
+  }
+ },
+ "LE_BUFFER_X5_Y20_N0_I11->R4_X5_Y20_N0_I16": {
+  "key": "LE_BUFFER|11|0|0|R4|16|x5y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 200,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 6,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I4": {
+  "key": "LE_BUFFER|13|1|-1|C4|4|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 152,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I5": {
+  "key": "LE_BUFFER|13|1|-1|C4|5|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 370,
+  "solver specimens": 40,
+  "solver negatives": 700,
+  "held-out uses": 19,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I15->C4_X4_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 154,
+  "solver specimens": 40,
+  "solver negatives": 600,
+  "held-out uses": 5,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 138,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I18->C4_X4_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 167,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 249,
+  "solver specimens": 40,
+  "solver negatives": 700,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I24->C4_X4_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 171,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 6,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I26->C4_X4_Y21_N0_I10": {
+  "key": "LE_BUFFER|26|1|-1|C4|10|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 25,
+  "solver specimens": 21,
+  "solver negatives": 1355,
+  "held-out uses": 3,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I3->C4_X4_Y21_N0_I1": {
+  "key": "LE_BUFFER|3|1|-1|C4|1|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 418,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 29,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I3->R4_X5_Y20_N0_I1": {
+  "key": "LE_BUFFER|3|0|0|R4|1|x5y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 632,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 33,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-143",
+   "verdict": "confirmed",
+   "controls": 1
+  }
+ },
+ "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 248,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 161,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I2": {
+  "key": "LE_BUFFER|7|1|-1|C4|2|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 365,
+  "solver specimens": 40,
+  "solver negatives": 1050,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I3": {
+  "key": "LE_BUFFER|7|1|-1|C4|3|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 192,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 203,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|x4y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 151,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 5,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X5_Y20_N0_I9->R4_X5_Y20_N0_I16": {
+  "key": "LE_BUFFER|9|0|0|R4|16|x5y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 409,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 18,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 156,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-142",
+   "verdict": "confirmed",
+   "controls": 2
+  }
+ },
+ "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 162,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3": {
+  "key": "LE_BUFFER|10|0|-1|C4|3|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 401,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 17,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I11->R4_X6_Y20_N0_I3": {
+  "key": "LE_BUFFER|11|0|0|R4|3|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 477,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 31,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I3": {
+  "key": "LE_BUFFER|13|0|0|R4|3|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 631,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 34,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I5": {
+  "key": "LE_BUFFER|13|0|0|R4|5|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 829,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 43,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I15->C4_X5_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 261,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7": {
+  "key": "LE_BUFFER|15|0|0|R4|7|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 551,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 29,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I16->C4_X5_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 211,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I16->R4_X6_Y20_N0_I6": {
+  "key": "LE_BUFFER|16|0|0|R4|6|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 327,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 21,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I18->C4_X5_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 209,
+  "solver specimens": 40,
+  "solver negatives": 700,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I18->R4_X6_Y20_N0_I12": {
+  "key": "LE_BUFFER|18|0|0|R4|12|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 698,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 27,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I22->C4_X5_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 219,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14": {
+  "key": "LE_BUFFER|22|0|0|R4|14|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 710,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 23,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I24->C4_X5_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 258,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 17,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I26->C4_X5_Y21_N0_I10": {
+  "key": "LE_BUFFER|26|1|-1|C4|10|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 179,
+  "solver specimens": 40,
+  "solver negatives": 1250,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I26->R4_X6_Y20_N0_I13": {
+  "key": "LE_BUFFER|26|0|0|R4|13|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 90,
+  "solver specimens": 40,
+  "solver negatives": 1500,
+  "held-out uses": 4,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I28->R4_X6_Y20_N0_I13": {
+  "key": "LE_BUFFER|28|0|0|R4|13|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 287,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I3->R4_X6_Y20_N0_I2": {
+  "key": "LE_BUFFER|3|0|0|R4|2|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 885,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 40,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I30->R4_X6_Y20_N0_I15": {
+  "key": "LE_BUFFER|30|0|0|R4|15|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 125,
+  "solver specimens": 40,
+  "solver negatives": 1100,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 297,
+  "solver specimens": 40,
+  "solver negatives": 700,
+  "held-out uses": 17,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 218,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I0": {
+  "key": "LE_BUFFER|5|0|0|R4|0|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 946,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 39,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4": {
+  "key": "LE_BUFFER|5|0|0|R4|4|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1259,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 56,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I2": {
+  "key": "LE_BUFFER|7|1|-1|C4|2|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 230,
+  "solver specimens": 40,
+  "solver negatives": 650,
+  "held-out uses": 5,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I3": {
+  "key": "LE_BUFFER|7|1|-1|C4|3|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 171,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I7->R4_X6_Y20_N0_I4": {
+  "key": "LE_BUFFER|7|0|0|R4|4|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 355,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 17,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 223,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 14,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|x5y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 145,
+  "solver specimens": 40,
+  "solver negatives": 650,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X6_Y20_N0_I9->R4_X6_Y20_N0_I16": {
+  "key": "LE_BUFFER|9|0|0|R4|16|x6y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1015,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 44,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 136,
+  "solver specimens": 40,
+  "solver negatives": 700,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 407,
+  "solver specimens": 40,
+  "solver negatives": 750,
+  "held-out uses": 23,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4": {
+  "key": "LE_BUFFER|13|1|-1|C4|4|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 184,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I5": {
+  "key": "LE_BUFFER|13|1|-1|C4|5|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 262,
+  "solver specimens": 40,
+  "solver negatives": 650,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-143",
+   "verdict": "confirmed",
+   "controls": 1
+  }
+ },
+ "LE_BUFFER_X7_Y20_N0_I15->C4_X6_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 292,
+  "solver specimens": 40,
+  "solver negatives": 700,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I16->C4_X6_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 233,
+  "solver specimens": 40,
+  "solver negatives": 500,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I18->C4_X6_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 236,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I22->C4_X6_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 218,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I24->C4_X6_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 236,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I25->C4_X7_Y21_N0_I10": {
+  "key": "LE_BUFFER|25|0|-1|C4|10|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 357,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 20,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I26->C4_X6_Y21_N0_I10": {
+  "key": "LE_BUFFER|26|1|-1|C4|10|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 90,
+  "solver specimens": 40,
+  "solver negatives": 2100,
+  "held-out uses": 4,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I30->C4_X6_Y21_N0_I11": {
+  "key": "LE_BUFFER|30|1|-1|C4|11|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 49,
+  "solver specimens": 40,
+  "solver negatives": 2250,
+  "held-out uses": 4,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 218,
+  "solver specimens": 40,
+  "solver negatives": 700,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 399,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 14,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I2": {
+  "key": "LE_BUFFER|7|1|-1|C4|2|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 220,
+  "solver specimens": 40,
+  "solver negatives": 1150,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-142",
+   "verdict": "confirmed",
+   "controls": 1
+  }
+ },
+ "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3": {
+  "key": "LE_BUFFER|7|1|-1|C4|3|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 291,
+  "solver specimens": 40,
+  "solver negatives": 700,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 195,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|x6y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 181,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 122,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 169,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 3,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I11->C4_X7_Y21_N0_I4": {
+  "key": "LE_BUFFER|11|1|-1|C4|4|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 320,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 16,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I4": {
+  "key": "LE_BUFFER|13|1|-1|C4|4|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 174,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I5": {
+  "key": "LE_BUFFER|13|1|-1|C4|5|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 197,
+  "solver specimens": 40,
+  "solver negatives": 800,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I13->R4_X8_Y20_N0_I5": {
+  "key": "LE_BUFFER|13|0|0|R4|5|x0y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 824,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 36,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I15->C4_X7_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 445,
+  "solver specimens": 40,
+  "solver negatives": 800,
+  "held-out uses": 20,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I16->C4_X7_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 186,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I18->C4_X7_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 203,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I22->C4_X7_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 236,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I24->C4_X7_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 244,
+  "solver specimens": 40,
+  "solver negatives": 750,
+  "held-out uses": 12,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I26->C4_X7_Y21_N0_I10": {
+  "key": "LE_BUFFER|26|1|-1|C4|10|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 19,
+  "solver specimens": 16,
+  "solver negatives": 2630,
+  "held-out uses": 3,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-142",
+   "verdict": "not measured",
+   "controls": 0
+  }
+ },
+ "LE_BUFFER_X8_Y20_N0_I28->R4_X8_Y20_N0_I11": {
+  "key": "LE_BUFFER|28|0|0|R4|11|x0y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1448,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 65,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I3->C4_X7_Y21_N0_I2": {
+  "key": "LE_BUFFER|3|1|-1|C4|2|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 378,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 21,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 235,
+  "solver specimens": 40,
+  "solver negatives": 600,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 481,
+  "solver specimens": 40,
+  "solver negatives": 800,
+  "held-out uses": 26,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I5->R4_X8_Y20_N0_I3": {
+  "key": "LE_BUFFER|5|0|0|R4|3|x0y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1424,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 70,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I2": {
+  "key": "LE_BUFFER|7|1|-1|C4|2|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 160,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3": {
+  "key": "LE_BUFFER|7|1|-1|C4|3|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 164,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 422,
+  "solver specimens": 40,
+  "solver negatives": 850,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|x7y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 164,
+  "solver specimens": 40,
+  "solver negatives": 450,
+  "held-out uses": 10,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X8_Y20_N0_I9->R4_X8_Y20_N0_I4": {
+  "key": "LE_BUFFER|9|0|0|R4|4|x0y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1105,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 60,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0": {
+  "key": "LE_BUFFER|1|1|-1|C4|0|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 172,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I1": {
+  "key": "LE_BUFFER|1|1|-1|C4|1|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 239,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 7,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I1->R4_X9_Y20_N0_I1": {
+  "key": "LE_BUFFER|1|0|0|R4|1|x1y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1675,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 95,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I11->C4_X8_Y21_N0_I4": {
+  "key": "LE_BUFFER|11|1|-1|C4|4|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 329,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I11->R4_X9_Y20_N0_I16": {
+  "key": "LE_BUFFER|11|0|0|R4|16|x1y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 501,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 29,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I4": {
+  "key": "LE_BUFFER|13|1|-1|C4|4|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 255,
+  "solver specimens": 40,
+  "solver negatives": 600,
+  "held-out uses": 18,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I5": {
+  "key": "LE_BUFFER|13|1|-1|C4|5|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 287,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 16,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I15->C4_X8_Y21_N0_I5": {
+  "key": "LE_BUFFER|15|1|-1|C4|5|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 224,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6": {
+  "key": "LE_BUFFER|16|1|-1|C4|6|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 215,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 8,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I17->C4_X9_Y16_N0_I18": {
+  "key": "LE_BUFFER|17|0|4|C4|18|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 630,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 27,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I18->C4_X8_Y21_N0_I7": {
+  "key": "LE_BUFFER|18|1|-1|C4|7|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 179,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I21->C4_X9_Y16_N0_I19": {
+  "key": "LE_BUFFER|21|0|4|C4|19|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 426,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 19,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I22->C4_X8_Y21_N0_I8": {
+  "key": "LE_BUFFER|22|1|-1|C4|8|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 243,
+  "solver specimens": 40,
+  "solver negatives": 650,
+  "held-out uses": 11,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I24->C4_X8_Y21_N0_I9": {
+  "key": "LE_BUFFER|24|1|-1|C4|9|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 329,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 14,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I25->C4_X9_Y16_N0_I21": {
+  "key": "LE_BUFFER|25|0|4|C4|21|N9y0+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 620,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 33,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I26->C4_X8_Y21_N0_I10": {
+  "key": "LE_BUFFER|26|1|-1|C4|10|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 117,
+  "solver specimens": 40,
+  "solver negatives": 1050,
+  "held-out uses": 4,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10": {
+  "key": "LE_BUFFER|28|1|-1|C4|10|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 222,
+  "solver specimens": 40,
+  "solver negatives": 300,
+  "held-out uses": 5,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I3->R4_X9_Y20_N0_I1": {
+  "key": "LE_BUFFER|3|0|0|R4|1|x1y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 1347,
+  "solver specimens": 40,
+  "solver negatives": 200,
+  "held-out uses": 65,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I1": {
+  "key": "LE_BUFFER|5|1|-1|C4|1|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 286,
+  "solver specimens": 40,
+  "solver negatives": 350,
+  "held-out uses": 15,
+  "die positions": 1,
+  "16 Dec direct sample": {
+   "run": "r3-142",
+   "verdict": "confirmed",
+   "controls": 2
+  }
+ },
+ "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2": {
+  "key": "LE_BUFFER|5|1|-1|C4|2|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 271,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I2": {
+  "key": "LE_BUFFER|7|1|-1|C4|2|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 271,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 6,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I3": {
+  "key": "LE_BUFFER|7|1|-1|C4|3|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 172,
+  "solver specimens": 40,
+  "solver negatives": 550,
+  "held-out uses": 9,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I3": {
+  "key": "LE_BUFFER|9|1|-1|C4|3|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 225,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I4": {
+  "key": "LE_BUFFER|9|1|-1|C4|4|x0y1+hole",
+  "kind": "C4",
+  "uses (corpus builds)": 219,
+  "solver specimens": 40,
+  "solver negatives": 400,
+  "held-out uses": 13,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ },
+ "LE_BUFFER_X9_Y20_N0_I9->R4_X9_Y20_N0_I16": {
+  "key": "LE_BUFFER|9|0|0|R4|16|x1y0+hole",
+  "kind": "R4",
+  "uses (corpus builds)": 594,
+  "solver specimens": 40,
+  "solver negatives": 250,
+  "held-out uses": 25,
+  "die positions": 1,
+  "16 Dec direct sample": null
+ }
+}
