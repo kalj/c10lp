@@ -82,7 +82,7 @@ def main() -> int:
     for (port, line), c in code.items():
         ports[port][line] = c
     shared = frozenset.intersection(*(frozenset(v) for v in most.values()))
-    whole = lambda c: len(c - shared) > 1  # noqa: E731    # a row cell and a group cell, whatever the lines share
+    whole = lambda c: len(c - shared) == 2  # noqa: E731    # a row cell and a group cell, whatever the lines share; more: too few uses to tell
     for r in recs:
         if r[2] % 2:
             for port, line in r[4].items():
