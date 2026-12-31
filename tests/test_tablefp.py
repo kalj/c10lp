@@ -26,6 +26,8 @@ COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_po
            "exists_hops.json.gz",        # #77: exact hops routed or honoured (existence per hop, 30 Dec)
            "corpus_swept.json",          # #102 / #77: corpus sweep passes (Karl 2026-12-29)
            "carry_links.json",          # F1 (#98): in the fingerprint unless C10LP_CARRY=0 (the only setting arch_gen reads it in)
+           "entry74_codes.json", "entry74_keys.json", "entry74_seen.json",     # #74: in the fingerprint when C10LP_ENTRY74=1
+           "m9k_strict.json",           # #106: in the fingerprint when C10LP_ENTRY106=1 (nothing reads it otherwise)
            "position_confirmed.json"}   # #102: in the fingerprint when C10LP_GOALD=1 (only certify reads it, in goal D)
 
 

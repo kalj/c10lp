@@ -77,11 +77,19 @@ else:
     os.environ["C10LP_ENTRY74"] = "1"
     on = C.Strict(S.Model())
     r = {h: on.status(*h.split("->")) for h in some}
-    bad = [(h, t) for h, t in r.items() if not t.startswith("measured in the corpus, held out; ")]
-    check("flag on: all of them certified, in the entry's own tier", not bad, bad[:2])
+    r.update({x: on.status(*x.split("->")) for x in on.heldout})
+    own = [h for h, t in r.items() if t.startswith("measured in the corpus, held out; ")]
+    other = [(h, t) for h, t in r.items() if t == "measured for its class"]          # earlier evidence, checked first
+    check(f"flag on: all {len(r)} certified, {len(own)} in the entry's own tier, {len(other)} by their class's measurement",
+          len(own) + len(other) == len(r) and len(other) < 20, [x for x in r.items() if x[1].startswith("not")][:2])
+    os.environ["C10LP_ENTRY74_SEEN"] = "1"
+    only = C.Strict(S.Model())
+    del os.environ["C10LP_ENTRY74_SEEN"]
+    got = {x for x in on.heldout if not only.status(*x.split("->")).startswith("not")}
+    check(f"C10LP_ENTRY74_SEEN=1: exactly the {len(on.edge_seen)} used switches", got == on.edge_seen, sorted(got ^ on.edge_seen)[:2])
     conf = [x for x in on.heldout if x not in d]
     bad = [x for x in conf if not off.status(*x.split("->")).startswith("not")]
-    bad += [x for x in conf if not on.status(*x.split("->")).startswith("measured in the corpus, held out; ")]
+    bad += [x for x in conf if on.status(*x.split("->")).startswith("not")]
     check(f"{len(conf)} confirmed model codes: refused with the flag off, certified with it on", not bad, bad[:2])
     h = some[0]
     u, v = h.split("->")

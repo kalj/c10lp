@@ -577,6 +577,8 @@ class Strict:
 
     def _status(self, u: str, v: str, cells=None, tag=None) -> str:
         """"rule", "measured here", "measured for its class", or a reason it isn't (starting with "not")."""
+        if self.edge_only_seen and f"{u}->{v}" in self.edge and f"{u}->{v}" not in self.edge_seen:
+            return "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)"        # whatever other evidence it has
         import muxanalyse as MA
         if cells is None:
             cells = self.m.bits(u, v)
@@ -688,8 +690,6 @@ class Strict:
                     return "measured in the corpus, held out (goal D)"
                 if f"{u}->{v}" in self.edge_seen:
                     return "measured in the corpus, held out; used in an identical design (goal D)"
-                if self.edge_only_seen:
-                    return "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)"
                 return ("measured in the corpus, held out; sweep, dual, rate, block, companion; not yet used in an identical "
                         "design (goal D)")
             return "not: the held-out corpus measurement differs from the model's cells"
