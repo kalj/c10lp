@@ -63,6 +63,11 @@ def main() -> int:
             if os.path.exists(p[:-4] + ".rcfroutes.json"):
                 recs.append((mode, site, seed, cells(open(p, "rb").read(), site), uses(p)))
     always = {m: frozenset.intersection(*(r[3] for r in recs if r[0] == m)) for m in {r[0] for r in recs}}
+    # cells set in most builds of a mode belong to something they share (the write enable's control input): a line with few uses would pick
+    # them up by chance.  Left out of the addresses' and data's codes; the write enable's own codes keep them
+    count = {m: collections.Counter(c for r in recs if r[0] == m for c in r[3]) for m in always}
+    most = {m: {c for c, n in count[m].items() if n > 0.8 * sum(r[0] == m for r in recs)} for m in always}
+    print("cells set in most builds of a mode, not all:", {m: sorted(most[m] - always[m]) for m in most})
     by = collections.defaultdict(list)
     for r in recs:
         for port, line in r[4].items():
@@ -71,11 +76,13 @@ def main() -> int:
     code = {}
     for k, rs in by.items():
         if len(rs) >= 8 and len({r[1] for r in rs}) >= 3:
-            code[k] = frozenset.intersection(*(r[3] - always[r[0]] for r in rs))
+            code[k] = frozenset.intersection(*(r[3] - (always if k[0] == "WE" else most)[r[0]] for r in rs))
     tab, ctl = collections.defaultdict(collections.Counter), collections.Counter()
-    ports = collections.defaultdict(dict)
+    ports, odd = collections.defaultdict(dict), collections.Counter()
     for (port, line), c in code.items():
         ports[port][line] = c
+    shared = frozenset.intersection(*(frozenset(v) for v in most.values()))
+    whole = lambda c: len(c - shared) > 1  # noqa: E731    # a row cell and a group cell, whatever the lines share
     for r in recs:
         if r[2] % 2:
             for port, line in r[4].items():
@@ -84,9 +91,14 @@ def main() -> int:
                 if not c:
                     tab[kind]["no code"] += 1
                     continue
-                other = [x for x, y in ports[port].items() if x != line and y and y <= r[3]]
+                if not whole(c):                          # left out, as in the ROM: one cell is part of other lines' codes too
+                    tab[kind]["one cell"] += 1
+                    continue
+                other = [x for x, y in ports[port].items() if x != line and whole(y) and y <= r[3]]
+                if other or not c <= r[3]:
+                    odd[port, line, tuple(sorted(c)), "wrong" if not c <= r[3] else "with " + ",".join(sorted(other))] += 1
                 tab[kind]["wrong" if not c <= r[3] else "double" if other else "right"] += 1
-                far = [y for x, y in sorted(ports[port].items()) if x != line and y]
+                far = [y for x, y in sorted(ports[port].items()) if x != line and whole(y)]
                 if far:
                     ctl["passes" if far[r[2] % len(far)] <= r[3] else "fails"] += 1
     print(len(recs), "builds;", len(code), "of", len({k for r in recs for k in r[4].items()}), "port / line pairs with a code")
@@ -95,6 +107,8 @@ def main() -> int:
     print("  control, a wrong line's code:", dict(ctl))
     print("  cells per code:", {k: sorted(collections.Counter(len(c) for (p, _l), c in code.items() if (p[0] if p != 'WE' else p) == k).items())
                                 for k in sorted(tab)})
+    for k, n in odd.most_common(12):
+        print("   ", n, *k)
     rom = collections.defaultdict(dict)
     for x in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].values():
         for pin, ls in x["ports"].items():
