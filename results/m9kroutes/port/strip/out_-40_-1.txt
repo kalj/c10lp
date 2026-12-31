@@ -1,0 +1,4 @@
+blocks: {'used': 17248, 'unused': 34496}; frames -40..-1: fixed 25, config 15 (with per-group ones), mixed 316; MISSED by the known list: []
+  config {'cell': [-13, -29], 'used': 0.0, 'unused': 1.0, 'sites used': 0, 'sites unused': 56}
+  config {'cell': [-2, -52], 'used': 1.0, 'unused': 0.0, 'sites used': 56, 'sites unused': 0}
+  config {'cell': [-2, 0], 'used': 1.0, 'unused': 0.0, 'sites used': 56, 'sites unused': 0}
