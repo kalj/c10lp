@@ -1,0 +1,12 @@
+# 4062e7f reruns: designs still refused in the netlist step; none says 'no output-LE candidate' any more.
+# per design: batch, seed, region of the first try, the netlist step's message (flow/design.py --strict on the saved source)
+
+m5 520172 [33,7,36,9]: carry chain from le2: its pin-fed members share no reachable LAB
+m5 520324 [25,10,28,12]: carry chain from le1: its pin-fed members share no reachable LAB
+m5 520355 [37,22,40,24]: carry chain from le2: its pin-fed members share no reachable LAB
+m5 520406 [17,25,20,27]: carry chain from le2: its pin-fed members share no reachable LAB
+m5 520486 [25,7,28,9]: carry chain from le2: its pin-fed members share no reachable LAB
+m5 520544 [9,25,12,27]: carry chain from le1: its pin-fed members share no reachable LAB
+m5 520549 [29,7,32,9]: carry chain from le1: its pin-fed members share no reachable LAB
+m5 520581 [29,22,32,24]: carry chain from le2: its pin-fed members share no reachable LAB
+g4b2 530359 [37,16,40,18]: carry chain from le71: its pin-fed members share no reachable LAB

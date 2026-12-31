@@ -1,0 +1,89 @@
+# 4062e7f reruns (each with its batch's settings): refused designs of more than 600 connections; all stop at placement.
+# per design: batch, seed, connections (npnr_io.connections), cells in the netlist given to nextpnr, LUT / FF / ALU counts, regions tried,
+# summary: each region is 4 x 3 LABs = 192 LEs; 9 of the 14 have more LUT4 than that (196-216), the other 5 have 178-190
+# then the last lines of the nextpnr log of the last region tried (out/sv/res_rr10_<batch>_<seed>/npnr_rd<seed>.log)
+
+m5 520026: connections 620, cells 326 {'LUT4': 216, 'DFF': 104, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['17,19,20,21', '21,19,24,21', '25,19,28,21', '29,19,32,21', '33,19,36,21', '37,19,40,21']
+    Info:     at initial placer iter 3, wirelen = 395
+    Info: Running main analytical placer, max placement attempts per cell = 13284.
+    ERROR: Unable to find legal placement for cell 'le0' of type 'LUT4' after 13285 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520048: connections 635, cells 286 {'LUT4': 185, 'DFF': 95, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['1,13,4,15', '5,13,8,15', '9,13,12,15', '13,13,16,15', '17,13,20,15', '21,13,24,15']
+    Info:     at initial placer iter 3, wirelen = 287
+    Info: Running main analytical placer, max placement attempts per cell = 10224.
+    ERROR: Unable to find legal placement for cell 'le127' of type 'LUT4' after 10225 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520095: connections 627, cells 301 {'LUT4': 196, 'DFF': 99, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['29,4,32,6', '33,4,36,6', '37,4,40,6', '1,7,4,9', '5,7,8,9', '9,7,12,9']
+    Info:     at initial placer iter 3, wirelen = 272
+    Info: Running main analytical placer, max placement attempts per cell = 11325.
+    ERROR: Unable to find legal placement for cell 'le31' of type 'LUT4' after 11326 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520113: connections 707, cells 322 {'LUT4': 208, 'DFF': 108, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['29,16,32,18', '33,16,36,18', '37,16,40,18', '1,19,4,21', '5,19,8,21', '9,19,12,21']
+    Info:     at initial placer iter 3, wirelen = 284
+    Info: Running main analytical placer, max placement attempts per cell = 12960.
+    ERROR: Unable to find legal placement for cell 'le32' of type 'LUT4' after 12961 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520128: connections 647, cells 311 {'LUT4': 202, 'DFF': 103, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['17,22,20,24', '21,22,24,24', '25,22,28,24', '29,22,32,24', '33,22,36,24', '37,22,40,24']
+    Info:     at initial placer iter 3, wirelen = 467
+    Info: Running main analytical placer, max placement attempts per cell = 12090.
+    ERROR: Unable to find legal placement for cell 'le20' of type 'LUT4' after 12091 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520146: connections 618, cells 309 {'LUT4': 206, 'DFF': 97, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['9,7,12,9', '13,7,16,9', '17,7,20,9', '21,7,24,9', '25,7,28,9', '29,7,32,9']
+    Info:     at initial placer iter 3, wirelen = 270
+    Info: Running main analytical placer, max placement attempts per cell = 11935.
+    ERROR: Unable to find legal placement for cell 'le57' of type 'LUT4' after 11936 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520185: connections 610, cells 335 {'LUT4': 214, 'DFF': 115, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['5,10,8,12', '9,10,12,12', '13,10,16,12', '17,10,20,12', '21,10,24,12', '25,10,28,12']
+    Info:     at initial placer iter 3, wirelen = 340
+    Info: Running main analytical placer, max placement attempts per cell = 14028.
+    ERROR: Unable to find legal placement for cell 'pt33' of type 'LUT4' after 14029 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520445: connections 613, cells 278 {'LUT4': 201, 'DFF': 71, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['13,1,16,3', '17,1,20,3', '21,1,24,3', '25,1,28,3', '29,1,32,3', '33,1,36,3']
+    Info:     at initial placer iter 3, wirelen = 248
+    Info: Running main analytical placer, max placement attempts per cell = 10000.
+    ERROR: Unable to find legal placement for cell 'le150' of type 'LUT4' after 10001 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520466: connections 613, cells 266 {'LUT4': 187, 'DFF': 73, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['17,19,20,21', '21,19,24,21', '25,19,28,21', '29,19,32,21', '33,19,36,21', '37,19,40,21']
+    Info:     at initial placer iter 3, wirelen = 382
+    Info: Running main analytical placer, max placement attempts per cell = 10000.
+    ERROR: Unable to find legal placement for all cells, design is probably at utilisation limit.
+    0 warnings, 1 error
+
+m5 520515: connections 608, cells 292 {'LUT4': 190, 'DFF': 96, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['21,16,24,18', '25,16,28,18', '29,16,32,18', '33,16,36,18', '37,16,40,18', '1,19,4,21']
+    Info:     at initial placer iter 3, wirelen = 249
+    Info: Running main analytical placer, max placement attempts per cell = 10658.
+    ERROR: Unable to find legal placement for cell 'le93' of type 'LUT4' after 10659 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+m5 520552: connections 620, cells 304 {'LUT4': 199, 'DFF': 99, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['33,13,36,15', '37,13,40,15', '9,16,12,18', '13,16,16,18', '17,16,20,18', '21,16,24,18']
+    Info:     at initial placer iter 3, wirelen = 351
+    Info: Running main analytical placer, max placement attempts per cell = 11552.
+    ERROR: Unable to find legal placement for cell 'le30' of type 'LUT4' after 11553 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+c0 520026: connections 612, cells 318 {'LUT4': 208, 'DFF': 104, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['17,19,20,21', '21,19,24,21', '25,19,28,21', '29,19,32,21', '33,19,36,21', '37,19,40,21']
+    Info:     at initial placer iter 3, wirelen = 367
+    Info: Running main analytical placer, max placement attempts per cell = 12640.
+    ERROR: Unable to find legal placement for cell 'le75' of type 'LUT4' after 12641 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+c0 520048: connections 628, cells 279 {'LUT4': 178, 'DFF': 95, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['1,13,4,15', '5,13,8,15', '9,13,12,15', '13,13,16,15', '17,13,20,15', '21,13,24,15']
+    Info:     at initial placer iter 3, wirelen = 269
+    Info: Running main analytical placer, max placement attempts per cell = 10000.
+    ERROR: Unable to find legal placement for cell 'le3' of type 'LUT4' after 10001 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
+c0 520095: connections 619, cells 293 {'LUT4': 188, 'DFF': 99, 'IBUF': 4, 'GCLK_DRV': 1, 'OBUF': 1}, regions tried ['29,4,32,6', '33,4,36,6', '37,4,40,6', '1,7,4,9', '5,7,8,9', '9,7,12,9']
+    Info:     at initial placer iter 3, wirelen = 249
+    Info: Running main analytical placer, max placement attempts per cell = 10731.
+    ERROR: Unable to find legal placement for cell 'le26' of type 'LUT4' after 10732 attempts, check constraints and utilisation. Use `--placer-heap-cell-placement-timeout` to change the number of attempts.
+    0 warnings, 1 error
+
