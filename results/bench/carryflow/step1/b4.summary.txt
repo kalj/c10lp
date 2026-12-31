@@ -1,0 +1,7 @@
+== Yosys
+== Yosys (registers that start at 1, stored inverted)
+carry chains: 4 LE(s) only pass the carry on, where a sum has few certified ways out (LE13 / LE15, #100)
+225 LEs (102 registered) -> out/npnr_uart_orig_b4.json
+round 0: net n74 fails and no pin-fed end has another LAB to go to ({'r_le184': 'X3Y20/LE0_FF', 'le23': 'X2Y21/LE6_LUT', 'le192': 'X2Y21/LE4_LUT'})
+FAILED: nextpnr place / route, assemble
+wall 20.08 s, max RSS 211720 KB

@@ -1,0 +1,8 @@
+== Yosys
+== Yosys (registers that start at 1, stored inverted)
+carry chains: 4 LE(s) only pass the carry on, where a sum has few certified ways out (LE13 / LE15, #100)
+225 LEs (102 registered) -> out/npnr_uart_orig_b3.json
+round 0: no legal placement for le2: its LAB set widened to the region 35,25,40,28
+round 1: the place-only run failed (exit 125):
+FAILED: nextpnr place / route, assemble
+wall 7.54 s, max RSS 210504 KB

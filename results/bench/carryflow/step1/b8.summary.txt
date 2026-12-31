@@ -1,0 +1,15 @@
+== Yosys
+== Yosys (registers that start at 1, stored inverted)
+carry chains: 4 LE(s) only pass the carry on, where a sum has few certified ways out (LE13 / LE15, #100)
+225 LEs (102 registered) -> out/npnr_uart_orig_b8.json
+round 0: no legal placement for le37: its LAB set widened to the region 19,8,29,15
+round 1: no legal placement for le2: its LAB set widened to the region 19,8,29,15
+round 2: routed with router2, seed 3
+settings: {"C10LP_GOALD": "1", "C10LP_M9K_GENERAL": "1", "C10LP_REGIONS": "19,8,29,15", "C10LP_ROM_SKIP": "0", "C10LP_STRICT": "1"}
+STRICT: certified by construction
+decompile: EQUIVALENT (Yosys: equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2)
+decompile: NOTE: synthesis against the source undecided: no proof in time (60 s a step); no difference in 100000 cycles of simulation
+fit rc 0; RCF errors 0 []; branches honoured 676 / 676
+core bits differing 1 | ours 1: [(47, 197, 4)] | Quartus 1: []  ((47,197,4) is the RCF-mode bit)
+-> /home/kalle/claude-c10lp-workdir/c10lp-cf/out/ypnr_uart_orig_b8.rbf: all checks PASS, safe to load (SRAM)
+wall 230.17 s, max RSS 3587948 KB
