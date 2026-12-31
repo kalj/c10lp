@@ -4,7 +4,7 @@
 C4 wires that are cut short at the die's edges and the hole (start rows 0, 1, 15, 20, 26 to 28), each measured at its own position from the corpus and passed by sweep + dual on builds the measurement
 didn't see.  From benny's candidate files (results/c4y0-li-hops, results/c4y0-drivers/width_key, results/edge-c4: entry_candidates.json.gz):
 
-  entryedge.py CANDIDATES.json[.gz] [...] [--leave-out FINDINGS.json ...]   -> out/entry74_codes.json, out/entry74_keys.json
+  entryedge.py CANDIDATES.json[.gz] [...] [--leave-out FINDINGS.json ...] [--one-cell SCAN.json.gz ...]   -> out/entry74_codes.json, out/entry74_keys.json
 
 A hop is taken only if its verdict is "in", it has >= 10 measuring uses and >= 10 held-out uses with every cell set in
 all of them (Kepler, #74 comment 8237927009), it isn't named in a findings file (every hop in it stays out), a dual of 0, the sweep says pass, and the model has no code for it (the entry adds, it never overrides).  Anything
@@ -46,6 +46,16 @@ def confirms(h: str, e: dict, model, status) -> str | None:
         return "the model's code differs"
     st = status(u, v)
     return None if st in WANTS_MEASUREMENT else "certified already" if not st.startswith("not") else "stays: " + st[:60]
+
+
+def one_cell(h: str, e: dict, scan: dict) -> str | None:
+    """A one-cell code into a C4 from an R4 or C4 is taken only if a scan without the undriven subtraction found no other
+    cell set in every use (Kepler, #74 comment 8239173943: the subtraction would remove a cell shared with another mux)."""
+    if len(e.get("class code") or ()) != 1 or not h.startswith(("R4_", "C4_")) or "->C4_" not in h:
+        return None
+    if h not in scan:
+        return "one cell: not scanned for a lost one"
+    return "one cell: another is set in every use" if scan[h]["set in every use"] else None
 
 
 def why_not(h: str, e: dict, model) -> str | None:
@@ -91,10 +101,17 @@ def main() -> int:
         if len(stay_out) == n0:
             raise SystemExit(f"entryedge: no hop found in {a[i + 1]}")
         del a[i:i + 2]
+    scan = {}
+    while "--one-cell" in a:
+        i = a.index("--one-cell")
+        scan.update(json.load(gzip.open(a[i + 1], "rt"))["hops"])
+        del a[i:i + 2]
     for p in a:
         for h, e in json.load(gzip.open(p, "rt") if p.endswith(".gz") else open(p))["hops"].items():
             r = "named in a findings file" if h in stay_out and e.get("verdict") == "in" else why_not(h, e, m)
             has = r == HAS_CODE
+            if r is None:
+                r = one_cell(h, e, scan)
             if has:
                 r = confirms(h, e, m, strict.status)
             if r:

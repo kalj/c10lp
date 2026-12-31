@@ -53,6 +53,10 @@ quiet += ["no far search"] if E.why_not(H, none, NoCode) is None else []
 check(f"{len(faults) + 4} faults each keep it out", not quiet, quiet)
 check("a hop the model has a code for is left alone", E.why_not(H, good, HasCode) is not None)
 
+one = {**good, "class code": [[420, 208, 7]]}
+got = [E.one_cell(H, good, {}), E.one_cell(H, one, {H: {"set in every use": []}}), E.one_cell(H, one, {}),
+       E.one_cell(H, one, {H: {"set in every use": [[1, 2, 3]]}})]
+check("a one-cell code needs a clean scan for a lost cell", got[:2] == [None, None] and all(got[2:]), got)
 same = type("M", (), {"bits": staticmethod(lambda u, v: [tuple(c) for c in good["class code"]])})
 want = E.WANTS_MEASUREMENT[1]
 got = [E.confirms(H, good, same, lambda u, v: want), E.confirms(H, good, HasCode, lambda u, v: want),
