@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Falsification check (31 Dec, Tycho): is any uncertified PIP whose model code the corpus contradicts (row 0 review
 item3.json, edge rows 15/20 unc_r15_20.json) used in a certified design that is bit-identical to Quartus (any
-strictval_*.json on benny with certified, identical and no false certificate; "switches")?  One hit falsifies the
+strictval_*.json on benny with certified, identical and no false certificate; "switches")?  (31 Dec, Tycho) a switch counts
+as used only if its destination wire also has an onward switch in that design (a decoded pair of cells can carry two names).  One hit falsifies the
 contradiction for that PIP.  Also counts the owners (certified PIPs) the same way, for comparison.   strictcheck.py OUT.json"""
 import json, glob, sys, collections
 W = "/home/kalle/claude-c10lp-workdir"
@@ -25,7 +26,8 @@ for f in fs:
         sig = (k, v.get("commit"), v.get("region"))
         if sig in seen: continue
         seen.add(sig); nd += 1
-        for p in want & set(v["switches"]): hits[p].add(f"{f.replace(W + '/', '')}:{k}")
+        srcs = {k_.split("->")[0] for k_ in v["switches"]}
+        for p in {q for q in want & set(v["switches"]) if q.split("->")[1] in srcs}: hits[p].add(f"{f.replace(W + '/', '')}:{k}")
 res = {}
 for s, d in P.items():
     c = collections.Counter()

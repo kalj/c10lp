@@ -26,10 +26,13 @@ The shared cell's state by which wire of the pair is driven, over the whole corp
 - Along the row, no pair (I, I+20) or (I, I+22) in any column has one wire that is never driven without the other (≥ 20 builds). In total: +20 has 773 pairs driven together somewhere and 96 never; +22 has 465 and 87.
 - The certified owners are `LE_BUFFER_X5_Y4_N0_I31->C4_X5_Y0_N0_I23` and `LE_BUFFER_X7_Y4_N0_I30->C4_X6_Y0_N0_I22`, "measured for its class", with 0 uses in the corpus.
   - The candidate hops have the cell set in every use: 2,693/2,693 and 28/28.
-- **Correction (Tycho, 31 Dec): both certified codes are right.**
-  - They are used in certified designs that are bit-identical to Quartus: 271 and 2 distinct designs in benny's strictval files (Tycho counts 265 and 2).
-  - **So the cell is shared by two switches into different wires.** For X5 these are LE_BUFFER_X5_Y4 I31 -> C4_X5_Y0 I23 and C4_X5_Y4 I23 -> C4_X5_Y0 I45 (likewise at X6, I22 / I42). This is a new kind of fact: a cell is not always owned by one destination.
-  - The candidates stay out.
+- **Second correction (Tycho, 31 Dec, later): the certified LE_BUFFER -> I23 / I22 codes are NOT right. One switch has two names.**
+  - The model gives LE_BUFFER_X5_Y4 I31 -> C4_X5_Y0 I23 and -> I45 the same two cells; likewise LE_BUFFER_X7_Y4 I30 -> C4_X6_Y0 I22 and -> I42.
+  - "Used in 265 identical designs" came from decoded files, where one pair of cells is read as both names. In every such design only I45 / I42 leads onward, so the cells belong to LE_BUFFER -> I45 / I42, and I23 / I22 are ghosts.
+  - A third case: LE_BUFFER_X7_Y5 I30 -> C4_X6_Y1 I23 (real destination I59).
+  - Tycho has put all 3 on hold and is fixing the evidence rule.
+  - The 3 row-0 candidates these blocked (C4_X5_Y4 I23 -> I45, R4_X6_Y4 I31 -> I42, R4_X7_Y4 I14 -> I42) can come back if they pass the other checks. This entry still lists them as out; they are re-evaluated with the next entry run.
+  - My first reading ("the class-measured LE_BUFFER code is suspect") was right. The intermediate note ("a cell shared by two switches") is withdrawn.
 - My table above tested the owner's **destination** (I23 / I22 driven by any source), not the owner PIP itself. "0 of 465" was driven by other sources and says nothing against the LE_BUFFER code. An owner must be tested through its own uses.
 
 ## 3. (a) Uncertified table PIPs claiming a cell (`review3.py`, `item3.json.gz`)
@@ -38,9 +41,17 @@ Kepler's 279 + 21 hops give 500 (hop, cell, PIP) claims by 221 uncertified PIPs.
 - **493 claims: the cell is CLEAR in every such use**, so P's model code is contradicted at that cell. Use counts per claim are in the file; 385 claims have ≥ 100 uses.
 - 7 claims: no use of P with d undriven (no evidence).
 - By PIP: **218 contradicted, 3 no evidence, 0 supported.** The list per PIP with counts is in `"(a) per uncertified PIP"`.
-- **Falsification check** (`strictcheck.py`, `strictcheck.json`): no contradicted PIP is used in any certified, bit-identical design.
-  - Coverage: 0 of 218 (row 0) and 0 of 299 (rows 15/20) PIPs, over 33,510 distinct such designs from 5,990 strictval files.
-  - Positive control: the two LE_BUFFER owners above are found (271 and 2).
+- **Falsification check** (`strictcheck.py`, `strictcheck.json`; rerun with Tycho's onward rule: a listed switch counts as used only if its destination wire also has an onward switch in that design). No contradicted PIP is used in any certified, bit-identical design.
+  - Coverage: 0 of 218 (row 0) and 0 of 299 (rows 15/20), over 33,510 distinct such designs from 5,990 strictval files.
+  - The rule on the two-name switches:
+
+| Switch | listed in designs | with an onward switch |
+|---|---|---|
+| LE_BUFFER_X5_Y4 I31 -> C4_X5_Y0 I23 | 271 | **0** |
+| LE_BUFFER_X5_Y4 I31 -> C4_X5_Y0 I45 | 291 | 291 |
+| LE_BUFFER_X7_Y4 I30 -> C4_X6_Y0 I22 | 2 | **0** |
+| LE_BUFFER_X7_Y4 I30 -> C4_X6_Y0 I42 | 2 | 2 |
+
 - These are candidates for a correction of the model (to Kepler via Tycho). Until that is agreed, the 300 hops stay out with reason "held: an uncertified table PIP claims a class-code cell".
 
 ## 3. (b) Cells shared with an "in" local-line candidate (79 hops, 93 claims)

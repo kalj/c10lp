@@ -1,5 +1,5 @@
 {
- "_what": "Falsification check (31 Dec, Tycho): is any uncertified PIP whose model code the corpus contradicts (row 0 review\nitem3.json, edge rows 15/20 unc_r15_20.json) used in a certified design that is bit-identical to Quartus (any\nstrictval_*.json on benny with certified, identical and no false certificate; \"switches\")?  One hit falsifies the\ncontradiction for that PIP.  Also counts the owners (certified PIPs) the same way, for comparison.   strictcheck.py OUT.json",
+ "_what": "Falsification check (31 Dec, Tycho): is any uncertified PIP whose model code the corpus contradicts (row 0 review\nitem3.json, edge rows 15/20 unc_r15_20.json) used in a certified design that is bit-identical to Quartus (any\nstrictval_*.json on benny with certified, identical and no false certificate; \"switches\")?  (31 Dec, Tycho) a switch counts\nas used only if its destination wire also has an onward switch in that design (a decoded pair of cells can carry two names).  One hit falsifies the\ncontradiction for that PIP.  Also counts the owners (certified PIPs) the same way, for comparison.   strictcheck.py OUT.json",
  "strictval files": 5990,
  "distinct certified identical designs": 33510,
  "summary": {
