@@ -21,7 +21,12 @@ ROUTED = set(json.load(gzip.open(W + "/c10lp-m9kh/out/exists_hops.json.gz", "rt"
 codes = {}
 for f in glob.glob(D + f"/codes/codes_{TAG}_X*.json"): codes.update(json.load(open(f)))
 T = json.load(open(D + f"/chk3_{TAG}/corpus_check.json"))["tests"]
-EMPTIED = {h for h in json.load(open(D + f"/chk_{TAG}/corpus_check.json"))["tests"] if ":" not in h and h not in T}   # tested before, class code emptied by ownership in chk3
+_pre = D + f"/chk_{TAG}/corpus_check.json"
+EMPTIED = {h for h in json.load(open(_pre))["tests"] if ":" not in h and h not in T} if os.path.exists(_pre) else set()   # rows run only with edgechk3: see its summary groups
+MODEL = {}
+for _l in gzip.open(W + "/m9k-run/codes/table_20dfaa0.jsonl.gz", "rt"):
+    _r = json.loads(_l)
+    if _r["bits"]: MODEL[_r["pip"]] = (sorted(map(tuple, _r["bits"])), _r["status"])   # tested before, class code emptied by ownership in chk3
 FB = json.load(open(D + f"/farB_{TAG}.json"))["hops"]
 I3 = json.load(open(D + f"/unc_{TAG}.json"))["(a) per hop"]
 X = W + "/c10lp-brepl/out/"
@@ -40,6 +45,9 @@ for h in sorted(codes):
     if h in I3: e["uncertified PIP claims"] = I3[h]["claims"]
     g = t["group"] if t else None
     e["in the routed list"] = h in ROUTED
+    mo = MODEL.get(h)
+    e["model code"] = {"cells": mo[0], "status": mo[1]} if mo else None
+    e["vs model"] = "none" if not mo else "equal" if t and sorted(map(tuple, t["cells"])) == mo[0] else "differs" if t else "no class code"
     sup = [c for c in I3.get(h, {}).get("claims", []) if c["verdict"].startswith("P's claim supported")]
     if h in REF: r = "Quartus refused this hop"
     elif h not in ROUTED: r = "not in the routed list itself"
@@ -61,6 +69,7 @@ for h in sorted(codes):
     out[h] = e; why[(h.split("_X")[0] + "->" + h.split("->")[1].split("_X")[0], r or "in")] += 1
 cnt = {f"{k[0]}: {k[1]}": n for k, n in sorted(why.items())}
 nm = sum(1 for e in out.values() if e["verdict"] == "in" and e.get("near misses (half B, <= 1% of undriven)"))
-json.dump({"_what": __doc__, "counts": cnt, "'in' hops with half-B near misses": nm, "hops": out}, gzip.open(sys.argv[1], "wt"), indent=0)
+vm = collections.Counter((e["verdict"], e["vs model"]) for e in out.values()); print("vs model:", dict(vm))
+json.dump({"_what": __doc__, "counts": cnt, "'in' hops with half-B near misses": nm, "vs model (verdict, comparison)": {f"{a} / {b}": n for (a, b), n in sorted(vm.items())}, "hops": out}, gzip.open(sys.argv[1], "wt"), indent=0)
 for k, n in sorted(why.items()): print(n, k)
 print("in with near misses:", nm, "| in:", sum(e["verdict"] == "in" for e in out.values()), "| thin:", sum(e["verdict"] == "thin" for e in out.values()))
