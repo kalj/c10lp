@@ -139,8 +139,10 @@ def main() -> int:
             print(pr.stdout[-800:] + pr.stderr[-800:])
             raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")
         print("enables as logic: netlist proven equivalent to the normal synthesis (Yosys equiv, registers by name)")
+    n_pass = 0
     if "--strict" in sys.argv and os.environ.get("C10LP_CARRY", "1") != "0" and os.environ.get("C10LP_CARRY_PASS", "1") != "0":
         import ynet as _yp
+        plain = open(os.path.join(OUT, f"{top}.json")).read()
         n_pass = _yp.pass_carry(os.path.join(OUT, f"{top}.json"), top)
         if n_pass:
             print(f"carry chains: {n_pass} LE(s) only pass the carry on, where a sum has few certified ways out (LE13 / LE15, #100)")
@@ -165,11 +167,18 @@ def main() -> int:
             # (NEXTPNR_DIR as the Makefile's: a worktree with other tables, e.g. an entry switched on, builds and uses its
             # own build-strict; with the shared one a flag-on strict-db replaced the default database under every
             # checkout on the machine, 2026-12-28)
-        print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
-                   "--out-le", "auto"] + (["--out-region", os.environ.get("C10LP_OUT_REGION", REGIONS.split(";")[0])]
+        cmd = ([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
+                "--out-le", "auto"] + (["--out-region", os.environ.get("C10LP_OUT_REGION", REGIONS.split(";")[0])]
                                     if "C10LP_REGIONS" in os.environ or "C10LP_OUT_REGION" in os.environ else [])
-                   + (["--pin-region", REGIONS.split(";")[0]] if "C10LP_OUT_REGION" in os.environ else []),
-                  "netlist", env).strip().splitlines()[0 if is_rom else -1])
+                   + (["--pin-region", REGIONS.split(";")[0]] if "C10LP_OUT_REGION" in os.environ else []))
+        nl = run(cmd, "netlist", env, fail=not n_pass)
+        if nl is None:
+            # #100: a counter whose top bit is the output: with the pass elements that bit may sit where no way to the pin starts
+            open(os.path.join(OUT, f"{top}.json"), "w").write(plain)
+            n_pass = _yp.pass_carry(os.path.join(OUT, f"{top}.json"), top, skip_output=True)
+            print(f"carry chains: the one with the output keeps its LE13 / LE15; {n_pass} LE(s) only pass the carry on in the others")
+            nl = run(cmd, "netlist", env)
+        print(nl.strip().splitlines()[0 if is_rom else -1])
         if strict and os.environ.get("C10LP_STRICTPLACE") == "1":
             # connectivity-aware LE assignment (nextpnr/strictplace.py) into the regions file nextpnr reads; several
             # placer seeds, each with one quick router2 attempt (the remaining conflicts are shared R4 / C4 wires the

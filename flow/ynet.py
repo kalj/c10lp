@@ -131,13 +131,16 @@ def chains(luts: dict, regs: dict, ports: dict) -> tuple[list, set]:
 PASS_LES = (13, 15)                                        # LEs whose output buffers have few certified exits (#100)
 
 
-def pass_carry(path: str, top: str, max_len: int = 48) -> int:
+def pass_carry(path: str, top: str, max_len: int = 48, skip_output: bool = False) -> int:
     """#100: long carry chains skip LE13 / LE15, whose sums rarely route over certified switches: an element that only
     passes the carry on (carry-out = carry-in for any a, b; its sum read by nothing) is put there, in Yosys's netlist
     itself, so the source check, the decompile proof and Quartus's build all see it.  Chains of up to 13 LEs stay as they
     are (c10lp_netlist.py keeps them off the two LEs), and so does one that would grow past max_len, the longest chain
-    validated.  Rewrites the file; -> the number of elements added."""
-    luts, regs, ports, _dirs = read(path, top)
+    validated.  skip_output: nor the chain with a member that drives an output pin (few LEs reach the pin, and the shifted
+    member may miss them all).  Rewrites the file; -> the number of elements added."""
+    luts, regs, ports, dirs = read(path, top)
+    pins = {b for p, bits in ports.items() if dirs[p] == "output" for b in bits}
+    pins |= {r["d"] for r in regs.values() if r["q"] in pins}
     if not any(L.get("arith") for L in luts.values()):
         return 0
     net = json.load(open(path))
@@ -151,7 +154,7 @@ def pass_carry(path: str, top: str, max_len: int = 48) -> int:
     for ch in chains(luts, regs, ports)[0]:
         n = len(ch) + (luts[ch[-1]]["arith"]["cout"] in read_by)      # a carry-out read by logic takes one more LE (pack())
         slots = [s for s in range(2 * n + 2) if s % 16 not in PASS_LES][:n]
-        if slots[-1] + 1 > max_len:
+        if slots[-1] + 1 > max_len or (skip_output and pins & {luts[c]["out"] for c in ch}):
             continue
         for i, s in enumerate(slots[:-1]):
             if slots[i + 1] == s + 1:

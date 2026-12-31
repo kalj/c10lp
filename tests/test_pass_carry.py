@@ -66,6 +66,17 @@ with tempfile.TemporaryDirectory() as td:
             if n in (14, 20, 28):
                 r = S.prove_source(v, "t", net, limit=60)
                 check(f"{kind} {n}: equal to the source", r[0] is True, r[:2])
+    # the chain that drives the output pin can be left alone, the others not
+    v = os.path.join(td, "o.v")
+    open(v, "w").write(HEAD.replace("output reg Q); initial Q = 0;", "output wire Q);") + "reg [19:0] r = 0, s = 0; reg o = 0; always @(posedge K) begin "
+                       "s <= s + A; o <= ^s; r <= r + o; end assign Q = r[19]; endmodule\n")
+    for skip, want in ((False, 4), (True, 2)):
+        net = os.path.join(td, "o.json")
+        sy = "synth_intel -family cyclone10lp -nodsp -nobram -top t"
+        subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_alu_bb.v; read_verilog {v}; {sy} -run begin:map_ffram; alumacc; "
+                        f"techmap -map yosys/c10lp_alu_map.v; {sy} -run map_ffram:; write_json {net}"], check=True, capture_output=True)
+        n = ynet.pass_carry(net, "t", skip_output=skip)
+        check(f"two 20-bit chains, one with the output, skip_output={skip}: {want} elements", n == want, n)
     for kind in BODY:
         for what, mask in (("blocks the carry", 0xF000), ("always carries", 0xF0FF)):
             v, net = synth(kind, 14)

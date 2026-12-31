@@ -515,6 +515,11 @@ def design5(seed: int) -> str:
     pins = ["A", "B", "C", "D"]
     lines = [f"// random design {seed}, generator 5 (mapping/designcheck.py design5: unregistered sums)",
              f"module rd{seed}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);", "  initial Q = 0;"]
+    if rnd.random() < 0.15:                              # a blinker: the output is a register of the chain itself
+        w = rnd.randint(*map(int, os.environ.get("SV_W5", "8,36").split(",")))
+        lines[1] = lines[1].replace("output reg Q", "output wire Q")
+        lines[2:] = [f"  reg [{w - 1}:0] r = 0;", f"  always @(posedge K) if (A) r <= r + {rnd.choice(['1', '{B, 1' + chr(39) + 'b1}', '3'])};", f"  assign Q = r[{w - 1}];", "endmodule"]
+        return "\n".join(lines) + "\n"
     obs = []
     for b in range(rnd.randint(1, 2)):
         w = rnd.randint(*map(int, os.environ.get("SV_W5", "8,36").split(",")))
