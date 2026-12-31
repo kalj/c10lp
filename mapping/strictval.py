@@ -117,6 +117,33 @@ def used_switches(top: str) -> dict | None:
         out[f"{u}->{v}"] = {"status": _ST.status(u, v), "class key": ck, "solved key": "|".join(map(str, dk)) if dk else None}
     return out
 
+
+_RCF = re.compile(r"\s*(?:(label|branch_point) = )?(?:Label_)?(\w+):X(\d+)Y(\d+)S(\d+)I(\d+)\b")
+
+
+def rcf_switches(text: str) -> set:
+    """The switches of a routing constraint file: each signal's wires in order (labelled, or bare on the way to an
+    output pin), a branch point naming the wire a new branch starts from."""
+    out, at = set(), None
+    for ln in text.splitlines():
+        if ln.lstrip().startswith(("signal_name", "dest")):          # a branch ends at its destination
+            at = None
+        m = _RCF.match(ln)
+        if m:
+            n = f"{m[2]}_X{m[3]}_Y{m[4]}_N{m[5]}_I{m[6]}"
+            if m[1] != "branch_point" and at:
+                out.add(f"{at}->{n}")
+            at = n
+    return out
+
+
+def routed_switches(top: str) -> list | None:
+    """The switches the router used, from the design's own route: the .rcf forced on Quartus in the cross-check, whose
+    honoured branches are the evidence (Kepler, #74 comment 8239410722: a decoded file can name a switch nobody used)."""
+    fs = [f for f in (os.path.join(batch_dir(), f"ypnr_{top}.rcf"), os.path.join(OUT, f"ypnr_{top}.rcf")) if os.path.exists(f)]
+    return sorted(rcf_switches(open(fs[0]).read())) if fs else None
+
+
 def used_pins(src: str) -> set:
     """The input pins (A..D) a design reads, outside its module header."""
     body = src.split(");", 1)[1] if ");" in src else src
@@ -269,6 +296,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
                                      capture_output=True, text=True).stdout.split("\n")
             rec["dirty"] = [ln[3:] for ln in changed if ln.strip()]
             rec["switches"] = used_switches(top)            # issue #5: which switches / class keys the design used
+            rec["routed switches"] = routed_switches(top)   # ... and the router's own list (Kepler, #74)
             rec["longest_chain"] = longest_chain(top)      # F1 (#98, #74): the longest carry chain, in cells
             break
     else:
