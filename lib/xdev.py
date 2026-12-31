@@ -197,6 +197,9 @@ class Job:
         if self.design.startswith("rom2:"):
             _, wd, site, spec = self.design.split(":")
             return f"{self.dev}__rom2-{wd}-{site}-{spec}__{self.pins}"
+        if self.design.startswith("ramp:"):
+            _, mode, site, seed = self.design.split(":")
+            return f"{self.dev}__ramp-{mode}-{site}-s{seed}__{self.pins}"
         if self.design.startswith("rom2p:"):
             _, wd, site, spec, seed = self.design.split(":")
             return f"{self.dev}__rom2p-{wd}-{site}-{spec}-s{seed}__{self.pins}"
@@ -764,6 +767,34 @@ endmodule
   assign Q = ^q;
 endmodule
 """
+    if job.design.startswith("ramp:"):
+        # ramp:MODE:SITE:SEED (#106, RAM): a 9x512 block with its read address a, write address w, data d and write enable we in 28 registers,
+        # one shift register from pin A, placed from SEED around the site (qsf()); the same logic and places in every MODE, so only the
+        # block's mode and its write inputs differ.  rom | spold, spnew (single port, address a, read during write: old / new data) |
+        # sdpold, sdpany (simple dual port: writes at w, reads at a; old data / don't care).  The clock B is on the global pin E2.
+        mode = job.design.split(":")[1]
+        extra, ports = {
+            "rom": ('.operation_mode("ROM")', ".address_a(a), .q_a(q)"),
+            "spold": ('.operation_mode("SINGLE_PORT"), .read_during_write_mode_port_a("OLD_DATA")', ".address_a(a), .q_a(q), .wren_a(we), .data_a(d)"),
+            "spnew": ('.operation_mode("SINGLE_PORT"), .read_during_write_mode_port_a("NEW_DATA_NO_NBE_READ")',
+                      ".address_a(a), .q_a(q), .wren_a(we), .data_a(d)"),
+            "sdpold": ('.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA")', ""),
+            "sdpany": ('.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("DONT_CARE")', "")}[mode]
+        if mode.startswith("sdp"):
+            extra += ', .width_b(9), .widthad_b(9), .numwords_b(512), .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0")'
+            ports = ".address_a(w), .wren_a(we), .data_a(d), .address_b(a), .q_b(q)"
+        return f"""module fuzz_top(input wire A, B, C, D, output wire Q);
+  (* keep *) reg [8:0] a = 0;
+  (* keep *) reg [8:0] w = 0;
+  (* keep *) reg [8:0] d = 0;
+  (* keep *) reg we = 0;
+  always @(posedge B) {{we, d, w, a}} <= {{d, w, a, A}};
+  wire [8:0] q;
+  altsyncram #({extra}, .width_a(9), .widthad_a(9), .numwords_a(512), .lpm_type("altsyncram"), .ram_block_type("M9K"),
+    .outdata_reg_a("UNREGISTERED"), .init_file("rom.mif"), .intended_device_family("{fam}")) u (.clock0(B), {ports});
+  assign Q = ^q ^ we;
+endmodule
+"""
     if job.design.startswith("rom2p:"):
         # rom2p:WxD:SITE:SPEC:SEED (#106 F2 phase 2): rom2 with its address counter a[i] and an enable LUT "en" (A ->
         # counter enable) placed in LABs drawn from SEED around the site (qsf()), so the block's address and control
@@ -1154,7 +1185,7 @@ def qsf(job: Job) -> str:
         pins = dict(pins, A=job.design.split(":")[1])
     if job.design.startswith(("pll:", "pllc:", "pll5:", "pllcnt:", "plllock:")):    # input clock on a dedicated clock pin (CLK1 = PIN_E2, the Vidor's 48 MHz)
         pins = dict(pins, B="PIN_E2")
-    if job.design.startswith("romxk:"):            # romx: with the clock B on the Vidor's 48 MHz pin (a global)
+    if job.design.startswith(("romxk:", "ramp:")):            # romx: with the clock B on the Vidor's 48 MHz pin (a global)
         pins = dict(pins, B="PIN_E2")
     if job.design.startswith(("demo:", "gsel:")):  # extra input K = the Vidor's 48 MHz clock pin
         pins = dict(pins, K="PIN_E2")
@@ -1324,6 +1355,17 @@ def qsf(job: Job) -> str:
         _, _wd, site, _spec = job.design.split(":")
         L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
+    elif job.design.startswith("ramp:"):               # every register in a slot of a real LAB within +-6 columns / +-8 rows of the site
+        import random as _random
+        _, _mode, site, seed = job.design.split(":")
+        sx, sy = (int(v) for v in site[1:].split("_Y"))
+        near = sorted(xy for xy in _real_labs() if abs(xy[0] - sx) <= 6 and abs(xy[1] - sy) <= 8)
+        slots = _random.Random(f"ramp:{site}:{seed}").sample([(x, y, n) for x, y in near for n in range(16)], 28)
+        L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
+        for r, (x, y, n) in zip([f"{v}[{i}]" for v in "awd" for i in range(9)] + ["we"], slots):
+            L.append(f'set_location_assignment FF_X{x}_Y{y}_N{2 * n + 1} -to "{r}"')
+        L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
+        L = [x for x in L if "WEAK_PULL_UP_RESISTOR ON -to B" not in x]                     # E2 has no weak pull-up
     elif job.design.startswith("rom2p:"):
         # rom2p (#106 F2 phase 2): the M9K at SITE; each counter bit a[i] in a register slot of a real LAB
         # (basegen.labs()) drawn from SEED within +-6 columns / +-8 rows of the site, and the enable LUT "en" likewise
@@ -1496,6 +1538,8 @@ def extra_files(job) -> dict[str, str]:
         return {"rom.mif": rom_mif(rom_words(spec, w, d), w)}
     if job.design.startswith("ram:"):
         return {"rom.mif": rom_mif(rom_words(job.design.split(":")[2]))}
+    if job.design.startswith("ramp:"):
+        return {"rom.mif": rom_mif(rom_words("r7"))}
     if job.design.startswith("rr:"):
         return {"rom.mif": rom_mif(rom_words("zero"))}
     if job.design.startswith("demo:"):
