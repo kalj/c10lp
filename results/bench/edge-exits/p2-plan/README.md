@@ -99,3 +99,26 @@ C10LP_GOALD=1 C10LP_FUZZ_VARY=1 C10LP_FUZZ=<run>/builds \
 - a validation batch whose boxes include row Y20, X1-10 (e.g. SV_BOXES 1,17,10,23), so designs use these pips;
 - 0 false certificates required; designs must be identical.
 - Expected gain: row Y20's certified share of pips from 75% to about 92% (`../README.md`).
+
+# Results (31 Dec, master f17d157, worktree c10lp-p2; measurement only, reject_manual.json unchanged)
+
+**Method checks** (`run/method.sh`, `run/method_sets.json`; 52 builds, 9 min):
+- Positives: 10 untagged accepted keys used in today's identical designs, away from the hole. **10 / 10 confirmed**, with 7-8 honoured builds and 2-7 usable controls each; far side refuted for all.
+- Negatives: 10 of the 214 with one code cell moved one row. **9 / 9 measured came back "code cell not set".** The 10th (LE_BUFFER_X4_Y20_I26 -> C4_X3_Y21_I10) had no planned path.
+
+**The 214** (`run/run214.sh`: 520 builds, 33 min, 8 workers, peak 2.9 GB; then `run/rerun.sh`: the 39 inconclusive with `--builds 12`, 118 builds, 11 min):
+
+| Result | Keys | Detail |
+|---|---|---|
+| **confirmed** | **184** | 175 in the first pass, 9 in the rerun; both code cells set in every honoured build, no unexplained window cell, far side refuted |
+| withdrawn | **0** | no "code cell not set", no "possible extra cell", no far cell lacking from the code |
+| inconclusive, stays held | 30 | 18: near side confirmed, but fewer than 2 usable controls for the far side; 12: no planned path (10 of them start at LE buffer I26 or I30, the LE13 / LE15 outputs) |
+
+- **Confirmed keys:** honoured builds min 4, median 8. Usable controls min 2, **median 3** (2: 72 keys, 3: 75, 4: 22, 5: 12, 6: 3). That is below the 8 planned: near the hole the planner finds few other targets for the same source, and controls that route into v are rejected.
+  - The #78 far-side minimum is 2. Tycho, 31 Dec: the 6-control bar of 29 Dec was for re-testing flagged keys, not for unflagged ones.
+- **Error bound:** tiersample's 95% upper bound is 2.09% over the first pass's 175 measured. Over all 184 measured, with 0 wrong, the Clopper-Pearson bound is 1.98%.
+- **Files:**
+  - `p2_results.json`: per key, the result, near / far verdict, honoured builds and usable controls (and the rerun's, where there was one).
+  - `confirmed.json`: the 184 switches.
+- **No code cells** are in these files, and no bitstreams were pushed.
+- Lifting the hold is Karl's decision. Next (Tycho): a research branch with exactly these 184 keys out of the #51 hold, its tables compared with master's, and a validation batch over row Y20.

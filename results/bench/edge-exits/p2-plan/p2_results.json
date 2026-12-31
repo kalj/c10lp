@@ -1,0 +1,2171 @@
+{
+ "LE_BUFFER_X10_Y20_N0_I1->C4_X9_Y16_N0_I12": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I11->C4_X9_Y16_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 13,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I13->C4_X9_Y16_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 13,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I15->C4_X9_Y16_N0_I17": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I16->C4_X9_Y16_N0_I18": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I18->C4_X9_Y16_N0_I18": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I18->C4_X9_Y16_N0_I19": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I20->C4_X9_Y16_N0_I18": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 5,
+  "builds": 10,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I19": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 12,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I20": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 12,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I20": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I21": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 10,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I26->C4_X9_Y16_N0_I21": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X10_Y20_N0_I26->C4_X9_Y16_N0_I22": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X10_Y20_N0_I28->C4_X9_Y16_N0_I21": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 13,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I5->C4_X9_Y16_N0_I13": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 14,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I7->C4_X9_Y16_N0_I14": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 13,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X10_Y20_N0_I9->C4_X9_Y16_N0_I15": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I1->R4_X1_Y20_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I11->C4_X0_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 11,
+   "usable controls": 2
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X1_Y20_N0_I11->C4_X0_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I11->R4_X1_Y20_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I13->C4_X0_Y21_N0_I4": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 7,
+  "builds": 8,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 11,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X1_Y20_N0_I13->C4_X0_Y21_N0_I5": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X1_Y20_N0_I15->C4_X0_Y21_N0_I5": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X1_Y20_N0_I16->C4_X0_Y21_N0_I6": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 11,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X1_Y20_N0_I18->C4_X0_Y21_N0_I7": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 8,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 11,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X1_Y20_N0_I20->C4_X0_Y21_N0_I7": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 11,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X1_Y20_N0_I22->C4_X0_Y21_N0_I8": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 11,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X1_Y20_N0_I24->C4_X0_Y21_N0_I9": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X1_Y20_N0_I3->R4_X1_Y20_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I5->C4_X0_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I5->C4_X0_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I6->C4_X1_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I7->C4_X0_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I7->C4_X0_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 8,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I9->C4_X0_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I9->C4_X0_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X1_Y20_N0_I9->R4_X1_Y20_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I11->R4_X2_Y20_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I13->R4_X2_Y20_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I13->R4_X2_Y20_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I15->R4_X2_Y20_N0_I7": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I16->C4_X1_Y21_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I16->R4_X2_Y20_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I18->C4_X1_Y21_N0_I7": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I18->R4_X2_Y20_N0_I12": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I22->R4_X2_Y20_N0_I14": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I24->C4_X1_Y21_N0_I9": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 6,
+  "builds": 8,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X2_Y20_N0_I26->R4_X2_Y20_N0_I13": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X2_Y20_N0_I28->R4_X2_Y20_N0_I13": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I3->R4_X2_Y20_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 13,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 13,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 13,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 12,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I7->R4_X2_Y20_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 5,
+  "builds": 12,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X2_Y20_N0_I9->R4_X2_Y20_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I16->C4_X2_Y21_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I18->C4_X2_Y21_N0_I7": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 9,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 12,
+   "usable controls": 2
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I13->R4_X4_Y20_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I16->C4_X3_Y21_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I18->C4_X3_Y21_N0_I7": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 11,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I22->C4_X3_Y21_N0_I8": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X4_Y20_N0_I24->C4_X3_Y21_N0_I9": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I26->C4_X3_Y21_N0_I10": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X4_Y20_N0_I28->R4_X4_Y20_N0_I11": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I5->R4_X4_Y20_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 12,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X4_Y20_N0_I9->R4_X4_Y20_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 5,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I1->R4_X5_Y20_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 4,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I11->R4_X5_Y20_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 5,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 12,
+   "usable controls": 2
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I15->C4_X4_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I18->C4_X4_Y21_N0_I7": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I24->C4_X4_Y21_N0_I9": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I26->C4_X4_Y21_N0_I10": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X5_Y20_N0_I3->C4_X4_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I3->R4_X5_Y20_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 12,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X5_Y20_N0_I9->R4_X5_Y20_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 14,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I11->R4_X6_Y20_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I15->C4_X5_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I16->C4_X5_Y21_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I16->R4_X6_Y20_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I18->C4_X5_Y21_N0_I7": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I18->R4_X6_Y20_N0_I12": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I22->C4_X5_Y21_N0_I8": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 6,
+  "builds": 11,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 12,
+   "usable controls": 2
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X6_Y20_N0_I24->C4_X5_Y21_N0_I9": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I26->C4_X5_Y21_N0_I10": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X6_Y20_N0_I26->R4_X6_Y20_N0_I13": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X6_Y20_N0_I28->R4_X6_Y20_N0_I13": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I3->R4_X6_Y20_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 13,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I30->R4_X6_Y20_N0_I15": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 13,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 13,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 12,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 12,
+  "usable controls": 5,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I7->R4_X6_Y20_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X6_Y20_N0_I9->R4_X6_Y20_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 12,
+   "usable controls": 3
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I15->C4_X6_Y21_N0_I5": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X7_Y20_N0_I16->C4_X6_Y21_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I18->C4_X6_Y21_N0_I7": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 11,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X7_Y20_N0_I22->C4_X6_Y21_N0_I8": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 11,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X7_Y20_N0_I24->C4_X6_Y21_N0_I9": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 11,
+   "usable controls": 2
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X7_Y20_N0_I25->C4_X7_Y21_N0_I10": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 14,
+  "usable controls": 6,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I26->C4_X6_Y21_N0_I10": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X7_Y20_N0_I30->C4_X6_Y21_N0_I11": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 9,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 9,
+   "usable controls": 2
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I11->C4_X7_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 10,
+   "usable controls": 3
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I13->R4_X8_Y20_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I15->C4_X7_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I16->C4_X7_Y21_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I18->C4_X7_Y21_N0_I7": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 10,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X8_Y20_N0_I22->C4_X7_Y21_N0_I8": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I24->C4_X7_Y21_N0_I9": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I26->C4_X7_Y21_N0_I10": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X8_Y20_N0_I28->R4_X8_Y20_N0_I11": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I3->C4_X7_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I5->R4_X8_Y20_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X8_Y20_N0_I9->R4_X8_Y20_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I1->R4_X9_Y20_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I11->C4_X8_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I11->R4_X9_Y20_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 11,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "confirmed",
+   "near verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "honoured builds": 12,
+   "usable controls": 2
+  },
+  "confirmed in": "rerun"
+ },
+ "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I15->C4_X8_Y21_N0_I5": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I17->C4_X9_Y16_N0_I18": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 13,
+  "usable controls": 6,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I18->C4_X8_Y21_N0_I7": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "far side not measured",
+  "far verdict": "far side not measured (fewer than 2 controls)",
+  "honoured builds": 8,
+  "builds": 9,
+  "usable controls": 1,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "far side not measured",
+   "far verdict": "far side not measured (fewer than 2 controls)",
+   "honoured builds": 12,
+   "usable controls": 1
+  }
+ },
+ "LE_BUFFER_X9_Y20_N0_I21->C4_X9_Y16_N0_I19": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 14,
+  "usable controls": 6,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I22->C4_X8_Y21_N0_I8": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I24->C4_X8_Y21_N0_I9": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I25->C4_X9_Y16_N0_I21": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 14,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I26->C4_X8_Y21_N0_I10": {
+  "result": "inconclusive (stays held)",
+  "near verdict": "not measured",
+  "far verdict": null,
+  "honoured builds": 0,
+  "builds": 0,
+  "usable controls": 0,
+  "rerun (--builds 12)": {
+   "result": "inconclusive",
+   "near verdict": "not measured",
+   "far verdict": null,
+   "honoured builds": 0,
+   "usable controls": 0
+  }
+ },
+ "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I3->R4_X9_Y20_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 12,
+  "usable controls": 4,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I1": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I2": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 7,
+  "builds": 10,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I3": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 6,
+  "builds": 9,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I4": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 10,
+  "usable controls": 2,
+  "confirmed in": "first pass"
+ },
+ "LE_BUFFER_X9_Y20_N0_I9->R4_X9_Y20_N0_I16": {
+  "result": "confirmed",
+  "near verdict": "confirmed",
+  "far verdict": "far cells not with the hop (refuted)",
+  "honoured builds": 8,
+  "builds": 11,
+  "usable controls": 3,
+  "confirmed in": "first pass"
+ }
+}
