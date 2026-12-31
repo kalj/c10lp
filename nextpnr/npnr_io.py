@@ -63,12 +63,12 @@ CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX
 R2_SEEDS = 4                                              # router2 seeds per round, independent of NPNR_PAR (#10)
 
 
-def run(cmd, log, env, timeout=900):
+def run(cmd, log, env, timeout=900, caps=None):
     """One nextpnr run.  The timeout is only a safety net (the caps stop a run within seconds); if it ever fires the
     result depended on the clock, so it is reported loudly."""
     with open(log, "w") as f:
         try:
-            return subprocess.run(cmd + CAPS, stdout=f, stderr=subprocess.STDOUT, timeout=timeout, env=env).returncode
+            return subprocess.run(cmd + (caps or CAPS), stdout=f, stderr=subprocess.STDOUT, timeout=timeout, env=env).returncode
         except subprocess.TimeoutExpired:
             # a result that depends on the machine's speed is not used (issue #10: it returned 124 like a failed seed,
             # and the warning went to stderr, which design.py doesn't show)
@@ -136,10 +136,10 @@ def route(slow: dict) -> int:
     base = [NPNR, "--device", "10CL016", "--json", netlist, "--pre-place", os.path.join(HERE, "nextpnr", "region_row.py"),
             "--freq", opt("--freq", "100")]
 
-    def routes(seed: int, router: str, out: str, lg: str) -> int:
+    def routes(seed: int, router: str, out: str, lg: str, caps=None) -> int:
         """One nextpnr run; 0 if it routed and met the target.  A complete route that only misses the target: 1, remembered if it is
         the fastest so far."""
-        rc = run(base + ["--seed", str(seed), "--router", router, "--timing-allow-fail", "--write", out], lg, env)
+        rc = run(base + ["--seed", str(seed), "--router", router, "--timing-allow-fail", "--write", out], lg, env, **({"caps": caps} if caps else {}))
         if rc or "FAIL at" not in (text := open(lg).read()):
             return rc
         got = {m[1]: m[2] for m in re.finditer(r"Max frequency for clock\s+'([^']+)':\s+[\d.]+ MHz \((PASS|FAIL)", text)}
@@ -196,13 +196,21 @@ def route(slow: dict) -> int:
         # time limit with 1-3 arcs left (4 of 7 unroutable in the 60-design M6 measurement)
         # a fixed number of seeds (issue #10: it was NPNR_PAR, so the output could depend on a parallelism setting),
         # run NPNR_PAR at a time; the lowest seed that routes wins
-        r2 = [] if large and first == "router2" else list(range(1, R2_SEEDS + 1))       # a large design had router2 on every seed
+        # a large design had router2 on every seed: here it gets router1 on a few, which also names a net that has no way at all (the
+        # UART's boxes b4 / b10), so that the steps below can move its cells
+        second = "router1" if large and first == "router2" else "router2"
+        # that router1 is there for the name: with the floor as its cap, for near the die's edge each route takes long (b4: 900 s with the full cap)
+        short = CAPS[:-1] + [str(R1_MAX_ARCS)] if second == "router1" else None
+        r2 = [] if large and slow.get("mhz", 0) >= SLOW_OK > 0 else list(range(1, R2_SEEDS + 1))
         rcs = []
         for b0 in range(0, len(r2), par):
             batch = r2[b0:b0 + par]
             with cf.ThreadPoolExecutor(len(batch)) as ex:
-                rcs += list(ex.map(lambda sd: routes(sd, "router2", f"{routed}.r{sd}", f"{log}.r{sd}"), batch))
+                rcs += list(ex.map(lambda sd: routes(sd, second, f"{routed}.r{sd}", f"{log}.r{sd}", short), batch))
         ok = [sd for sd, rc in zip(r2, rcs) if rc == 0]
+        for x in r2 if second == "router1" and not ok else []:
+            mm = re.search(r"Failed to find a route for arc \d+ of net (\S+)\.", open(f"{log}.r{x}").read())
+            net = mm.group(1) if mm else net
         for x in r2:
             if not ok or x != ok[0]:
                 for f in (f"{routed}.r{x}", f"{log}.r{x}"):
@@ -211,7 +219,7 @@ def route(slow: dict) -> int:
         if ok:
             os.replace(f"{routed}.r{ok[0]}", routed)
             os.replace(f"{log}.r{ok[0]}", log)
-            print(f"round {rnd}: routed with router2, seed {ok[0]}", flush=True)
+            print(f"round {rnd}: routed with {second}, seed {ok[0]}", flush=True)
             return subprocess.run([sys.executable, os.path.join(HERE, "nextpnr", "npnr2asm.py"), routed, side,
                                    top]).returncode
         if large and slow.get("mhz", 0) >= SLOW_OK > 0:

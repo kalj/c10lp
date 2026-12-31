@@ -78,6 +78,12 @@ def starts(gold: str, gate: str) -> bool:
                      "design -copy-from gold gold; design -copy-from gate gate; ", E.commands(2)).returncode == 0
 
 
+# SERV's case (#96): the induction over all points at once, without the simple step before it
+P = "reg p0 = 0, p1 = 0, x = 0; always @(posedge K) begin p0 <= A; p1 <= p0; x <= (x ^ p1) | a[2]; end"
+at_once = E.commands(1, joint=True)
+check("all at once: equal circuits pass", passes("a[0] & A", "~(~A | ~a[0])", at_once) and passes("x ^ p1", "(x & ~p1) | (~x & p1)", at_once, P))
+check("all at once: wrong ones are refused", not passes("a[0]", "1'b1", at_once) and not passes("x ^ p1", "x ^ p0", at_once, P)
+      and not passes("1'b0", "n == 14", at_once) and not passes("1'b0", "n == 0", at_once))
 check("registers that start at 1 on both sides, or at 0 on both: pass", starts("high", "high") and starts("low", "low") and starts("low", "dontcare"))
 check("a register that starts at 1 on one side only: refused", not starts("high", "low") and not starts("low", "high"))
 print("PASS" if ok else "FAIL")

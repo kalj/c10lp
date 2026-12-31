@@ -39,6 +39,13 @@ def _cell(f: int, b: int, p: int) -> tuple:
         raise SystemExit(f"cell ({f}, {b}, {p}) can't be normalised: refusing")
     return c
 
+def source_index(net: dict, i: int) -> tuple:
+    """(the source's index of a net's bit i, a width: over 1 if the name carries an index).  A vector needn't start at 0: SERV's `reg [4:2]
+    o_cnt` (#96) was named o_cnt[0] here and o_cnt[2] in Yosys, and one register without its partner leaves all behind it unproven."""
+    w, first = len(net["bits"]), net.get("offset", 0)
+    return first + (w - 1 - i if net.get("upto") else i), max(w, 2) if first else w
+
+
 def reg_names_yosys(top: str) -> dict:
     """(x, y, slot n) -> the register's net in Yosys's synthesized netlist (out/TOP.json), as name[index]: nextpnr's
     net nB is Yosys's bit B (c10lp_netlist.py), and the DFF at a bel drives its Q net."""
@@ -58,7 +65,7 @@ def reg_names_yosys(top: str) -> dict:
     for nm, net in ym["netnames"].items():
         for i, b in enumerate(net["bits"]):
             if isinstance(b, int) and (b not in yname or rank(nm) < rank(yname[b][0])):
-                yname[b] = (nm, i, len(net["bits"]))
+                yname[b] = (nm, *source_index(net, i))
     out = {}
     for _c, cell in mod["cells"].items():
         m = re.match(r"X(\d+)Y(\d+)/LE(\d+)_FF$", cell.get("attributes", {}).get("NEXTPNR_BEL", ""))
@@ -315,6 +322,8 @@ def _methods(eqproof) -> list:
     # bounds completeness, not soundness), and depth 10 took ~4.8 s where depth 2 proved the same design in ~0.2 s
     return [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2",
              eqproof.commands(2)),
+            ("equiv_make / equiv_induct, registers paired by name and the pairing proven, all at once",
+             eqproof.commands(1, joint=True)),
             ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
              eqproof.commands(10)),
             ("miter of the outputs, SAT with temporal induction from all-zero registers",
@@ -410,14 +419,14 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
             return subprocess.CompletedProcess([], None, "", f"stopped after {limit} s\n")
     whole_load = lambda: load  # noqa: E731               # `load` grows below (the register pairs)
     compare = 5 * limit                                  # for the two comparisons a certificate without a proof rests on
-    two, ten, miter = _methods(eqproof)
+    two, joint, ten, miter = _methods(eqproof)
     if rom:
         # Kepler, #106 1a: contents compared exactly, the rest proven with the arrays cut out.  Contents that don't match: refused; a
         # proof tried and failed: refused, unless the whole designs are proven equal below
         answer, why, p = _source_roms(models, src, top, net or f"out/{top}.json", limit, run)
         if answer is not None:
             return answer, why, p
-        for how, cmd in (two, ten) if why.kind == "failed" else ():
+        for how, cmd in (two, joint, ten) if why.kind == "failed" else ():
             q = run(cmd)
             if q.returncode == 0:
                 return True, how, q
@@ -427,10 +436,27 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     known = "memory contents compared, addresses not proven in time; " if rom else ""
     simulated = 100_000                                  # cycles of the long simulation
     late = False                                         # did a step run out of time?
-    p = run(two[1])
-    late |= p.returncode is None
-    if p.returncode == 0:
-        return True, two[0], p
+    for how, cmd in (two, joint):                        # the quick ones first; the searches below can take minutes on a large design
+        p = run(cmd)
+        late |= p.returncode is None
+        if p.returncode == 0:
+            return True, how, p
+    # registers that synthesis removed (a constant, or a copy of another): what each is, by a simulation, as further points to prove
+    try:
+        gone = eqproof.pairs_by_simulation(load, "K", removed=True, timeout=limit)
+    except (subprocess.SubprocessError, KeyError, StopIteration):
+        gone = []
+    if gone:
+        more = "cd gate; " + "".join(f"add -wire {a} 1; connect -set {a} {b}; " if b else f"rename {a} unread_{i}; " for i, (a, b) in enumerate(gone)) + "cd ..; "
+        for how, cmd in (joint, two):
+            try:
+                p = eqproof.run(load + more, cmd, timeout=limit)
+            except subprocess.TimeoutExpired:
+                late = True
+                continue
+            if p.returncode == 0:
+                n = sum(1 for _, b in gone if b)
+                return True, how + (f"; {n} registers that synthesis removed, proven constant or equal to another" if n else ""), p
     p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
             f"sat -verify -tempinduct-baseonly -prove trigger 0 -set-init-zero -maxsteps {cycles} miter", compare)
     slow = p.returncode is None                          # no answer in time: only the pairing by simulation is tried after it
@@ -449,7 +475,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     if pairs:
         for side, mod in enumerate(("gold", "gate")):
             load += f"cd {mod}; " + "".join(f"rename {p[side]} pair_{i}; " for i, p in enumerate(pairs)) + "cd ..; "
-        for how, cmd in (two, ten):
+        for how, cmd in (two, joint, ten):
             p = run(cmd)
             late |= p.returncode is None
             if p.returncode == 0:
@@ -477,8 +503,8 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
         try:
             for load, last in srcrom.loads(models, src, top, net, td, limit):
                 ways += 1
-                two, ten, miter = _methods(eqproof)
-                for how, cmd in (two, ten, miter) if last else (two,):
+                two, joint, ten, miter = _methods(eqproof)
+                for how, cmd in (two, joint, ten, miter) if last else (two, joint):
                     p = run(cmd, load=load)
                     late |= p.returncode is None
                     if p.returncode == 0:
@@ -491,7 +517,7 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
                     pairs = []
                 for side, mod in enumerate(("gold", "gate")) if pairs else ():
                     load += f"cd {mod}; " + "".join(f"rename {q[side]} pair_{i}; " for i, q in enumerate(pairs)) + "cd ..; "
-                for how, cmd in (two, ten) if pairs else ():
+                for how, cmd in (two, joint, ten) if pairs else ():
                     p = run(cmd, load=load)
                     late |= p.returncode is None
                     if p.returncode == 0:
