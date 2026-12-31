@@ -170,11 +170,13 @@ def m9k_contents(sx: int, sy: int, sd: dict):
     def post(data: bytes) -> bytes:
         buf = bytearray(data)
         hs = lutpatch.header_sum(data)
-        # unconnected (constant) address bits read 1: logical word w sits at w | those bits (Quartus does the same)
+        # unconnected (constant) address bits read 1, whatever the constant: the words with the constants' values in those bits,
+        # the only ones the design can address, sit at w | those bits (Quartus does the same)
         ones = sum(1 << j for j, a_ in enumerate(rom["addr"]) if a_.startswith("1'b"))
+        value = sum(1 << j for j, a_ in enumerate(rom["addr"]) if a_ == "1'b1")
         for w, val in enumerate(rom["init"]):
-            if w & ones:
-                continue                                 # only the words the design can address
+            if w & ones != value:
+                continue
             for b in rbits:
                 if val >> b & 1:
                     f, p, pl = m9kpatch.cell(site, w | ones, b)

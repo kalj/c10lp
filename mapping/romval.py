@@ -5,7 +5,7 @@ certify, decode from the bits, prove equivalent), then Quartus's build of the sa
 
   C10LP_GOALD=1 C10LP_ENTRY106=1 romval.py N SEED0 [--jobs J]   -> $RV_RES (default out/romval.json), one record per design
 
-Design i sits at the (SEED0 + i)-th ready site (out/m9k_strict.json), so consecutive seeds cover them all.  Random per design:
+Design i sits at the (SEED0 + i)-th ready site (out/m9k_strict.json), so consecutive seeds cover them all.  Random per design (RV_PARTIAL=1: with fewer address pins connected, partial()):
 contents, address source (counter, counter with a pin, shift register), and a readout in which every data bit is read and has a
 place of its own, so that any swapped or missing bit changes the function (a rotation by 3 or 6 would leave bits unread: Quartus
 drops those and packs the others onto other pins, so its build can't be compared).  A certified design that differs although Quartus
@@ -24,19 +24,32 @@ OUT = os.path.join(HERE, "out")
 RES = os.environ.get("RV_RES", os.path.join(OUT, "romval.json"))
 
 
-def source(top: str, rnd: random.Random) -> str:
+def partial(rnd: random.Random) -> tuple:
+    """RV_PARTIAL=1: (words, address expression) of a ROM that leaves address pins unconnected: 16 to 256 words, or 512 words
+    with one to five address bits tied to 0 or 1."""
+    n = rnd.randrange(4, 9)
+    if rnd.random() < 0.5:
+        return 1 << n, f"a[{n - 1}:0]"
+    tied, k, bits = set(rnd.sample(range(9), 9 - n)), 0, []
+    for i in range(9):
+        bits.append(f"1'b{rnd.randrange(2)}" if i in tied else f"a[{k}]")
+        k += i not in tied
+    return 512, "{" + ", ".join(reversed(bits)) + "}"
+
+
+def source(top: str, rnd: random.Random, words: int = 512, addr: str = "a") -> str:
     step = rnd.choice(["a + 1", "a + {8'd0, A}", "{a[7:0], ~(a[8] ^ a[4])}", "{a[7:0], ~(a[8] ^ a[4] ^ B)}"])
     rot, t1, t2 = rnd.choice([1, 2, 4, 5, 7, 8]), *rnd.sample(range(9), 2)
     mix = rnd.choice(["^ q", "^ (q & {9{~C}})", "+ q"])
     return f"""module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
-  reg [8:0] mem [0:511];
+  reg [8:0] mem [0:{words - 1}];
   initial $readmemh("out/{top}.hex", mem);
   reg [8:0] a = 0;
   reg [8:0] q;
   reg [8:0] s = 0;
   always @(posedge K) begin
     a <= {step};
-    q <= mem[a];
+    q <= mem[{addr}];
     s <= {{s[{8 - rot}:0], s[8:{9 - rot}]}} {mix};
     Q <= s[{t1}] {rnd.choice(['&', '|', '^'])} {rnd.choice(['', '~'])}s[{t2}];
   end
@@ -52,10 +65,11 @@ def box(site: str) -> str:
 
 def one(site: str, seed: int) -> dict:
     top, rnd, t0 = f"rv{seed}", random.Random(seed), time.time()
-    words = [rnd.randrange(512) for _ in range(512)]
+    size, addr = partial(rnd) if os.environ.get("RV_PARTIAL") == "1" else (512, "a")
+    words = [rnd.randrange(512) for _ in range(size)]
     open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words) + "\n")
-    open(os.path.join(OUT, f"{top}.v"), "w").write(source(top, rnd))
-    rec = {"site": site, "certified": False, "identical": None}
+    open(os.path.join(OUT, f"{top}.v"), "w").write(source(top, rnd, size, addr))
+    rec = {"site": site, "certified": False, "identical": None, **({"words": size, "address": addr} if addr != "a" else {})}
     env = dict(os.environ, C10LP_ROM_SITE=site, C10LP_ROM_TRIES="1", C10LP_REGIONS=box(site), C10LP_OUT_REGION="4,5,8,8", NPNR_PAR="2",
                C10LP_SEEDS="4", C10LP_ROUNDS="4")
 

@@ -2,9 +2,11 @@
 """#106 (F2): the M9K blocks of a bitstream, for the independent decoder (flow/sdecode.py), with the M9K entry on
 (C10LP_ENTRY106=1 with C10LP_GOALD=1; off by default).  From the bits alone, for each of the 56 sites whose block is used:
   configuration, contents  lib/m9kblock.py: every named cell at its value, every other set cell of the block's band explained
-  address pins             each pin's port code (out/m9k_strict.json, two cells): exactly one line per pin
+  address pins             each pin's port code (out/m9k_strict.json, two cells): exactly one line per pin, or none of its codes'
+                           cells set: the pin is unconnected and reads 1 (a ROM of fewer than 512 words; Quartus's builds of such
+                           ROMs hold word w at w | those bits, and examples/rom.v read right on the board, 16 of 16)
   clock                    the global clock's cell for the block, and the row clock select of its region (the decoder's rule)
-Only a 512x9 ROM with all nine address pins connected is accepted; whatever doesn't fit is a problem, and a problem means no
+Only a 512x9 ROM is accepted; whatever doesn't fit is a problem, and a problem means no
 certificate.
 
 What this rests on (Kepler's review, #106, 31 Dec):
@@ -54,7 +56,7 @@ def clock_cell(site: str) -> tuple:
 
 
 def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None) -> dict:
-    """{"blocks": {site: {"words", "address": {bit: line}}}, "set": cells, "clear": cells, "problems": [texts]}.
+    """{"blocks": {site: {"words", "address": {bit: line, None if unconnected}}}, "set": cells, "clear": cells, "problems": [texts]}.
     explained: the cells of the decoded switches; rowclocks: {(region, row)} of the decoded row clock selects."""
     ports = port_codes() if ports is None else ports
     out = {"blocks": {}, "set": set(), "clear": set(), "problems": []}
@@ -68,9 +70,12 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None) -> dict:
             if len(hit) == 1:
                 addr[k] = hit[0]
                 mine |= ports[site][k][hit[0]]
+            elif not hit and k in ports.get(site, {}) and not any(m9kblock.is_set(rbf, x) for c in ports[site][k].values() for x in c):
+                addr[k] = None                           # unconnected.  A cell of a code not in the table is a bit without a name: a problem
             else:
                 bad.append(f"address pin {k}: {'no line' if not hit else f'lines {hit}'} decoded")
-        if len(set(addr.values())) != len(addr):
+        used = [ln for ln in addr.values() if ln is not None]
+        if len(set(used)) != len(used):
             bad.append("two address pins on one line")
         clk = clock_cell(site)
         r = m9kblock.read(rbf, site, owned=mine | set(explained))

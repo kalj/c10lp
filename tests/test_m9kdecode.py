@@ -62,13 +62,16 @@ check(f"each of {len(cells)} cells flipped is noticed (configuration, ports, clo
 quiet = [c for c in cells if c not in array and not D.decode(write((), {c}, good) if B.is_set(good, c) else write({c}, (), good), set(), rc, ports)["problems"]]
 check("... and every one outside the contents is a problem", not quiet, quiet[:3])
 F = {"no row clock": (good, set()), "the row clock of the other region": (good, {(13, 14)}),
-     "a second line on a pin": (write(ports[site][3][33], (), good), rc), "a pin without a line": (write((), ports[site][3][13], good), rc),
+     "a second line on a pin": (write(ports[site][3][33], (), good), rc), "a pin with half a code": (write((), {min(ports[site][3][13])}, good), rc), "... the other half": (write((), {max(ports[site][3][13])}, good), rc),
      "18x512 with a high bit": (write(rom((18, 512), w=[1 << 12] + [0] * 511)[0] | P | {D.clock_cell(site)}, off), rc),
      "4x2048": (write(rom((4, 2048), w=[1] * 2048)[0] | P | {D.clock_cell(site)}, off), rc),
      "a local clock": (write(rom(clock="I1")[0] | P | {D.clock_cell(site)}, rom(clock="I1")[1]), rc),
      "a stray bit in the band": (write({B.cell(site, (260, -20))}, (), good), rc)}
 quiet = [k for k, (b, c) in F.items() if not D.decode(b, set(), c, ports)["problems"]]
 check(f"{len(F)} faulty blocks are each a problem", not quiet, quiet)
+z = D.decode(write((), ports[site][3][13] | ports[site][8][18], good), set(), rc, ports)
+check("two pins without any cell of their codes: unconnected, no problem", not z["problems"] and z["blocks"][site] == {
+    "words": words, "address": {k: None if k in (3, 8) else 10 + k for k in range(9)}}, z["problems"])
 z = D.decode(write({B.cell(site, (260, -20))}, (), good), {B.cell(site, (260, -20))}, rc, ports)
 check("the same bit is accepted as part of a decoded switch", not z["problems"], z["problems"])
 edges = {f"frame {f:+d}": D.decode(write({B.cell(site, (f, -20))}, (), good), set(), rc, ports)["problems"] for f in (-16, -15, 283, 284)}

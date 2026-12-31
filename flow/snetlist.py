@@ -239,6 +239,9 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         nm = "rom_" + site[1:].replace("_Y", "_")
         pins = []
         for k in range(9):
+            if k in b["address"] and b["address"][k] is None:
+                pins.append("1'b1")                      # unconnected (flow/m9kdecode.py): reads 1
+                continue
             s_ = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['address'].get(k)}")
             pins.append(s_ or "1'b1")
             if s_ is None:
