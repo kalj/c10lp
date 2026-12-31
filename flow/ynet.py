@@ -296,7 +296,10 @@ def pack(luts: dict, regs: dict, carry: bool = False, ports: dict | None = None)
         inst = f"pt{k}"
         # (the net name as a Verilog identifier: a register fed by a constant gave "1'b1_pt0", which Quartus rejects in
         # the cross-check's netlist, rd45093)
-        design[inst] = dict(mask=0xAAAA, inputs={"DATAA": r["d"]}, net="pt_" + re.sub(r"\W", "_", f"{r['d']}_{k}"),
+        # a register fed by a constant (rst <= 1): the LUT is all ones or all zeros and reads nothing; an input tied to a
+        # constant isn't measured (certify.py refuses it)
+        const = {"1'b1": 0xFFFF, "1'b0": 0x0000}.get(r["d"])
+        design[inst] = dict(mask=0xAAAA if const is None else const, inputs={"DATAA": r["d"]} if const is None else {}, net="pt_" + re.sub(r"\W", "_", f"{r['d']}_{k}"),
                             registered=True, q=r["q"],
                             src=rn)
         for ctl in ("ena", "clrn", "sclr"):
