@@ -27,3 +27,19 @@ A first run with only the LE_BUFFER hops (`osel.sh`, tags `<t>o`) changed 184 in
 | **Total** | **7,848** | **202** | **3,202** | **1,983** |
 
 These hops are not part of ev2's entry; they go into the next one. They still need the companion scan and rate test like the others.
+
+## The 1,983 newly-in hops: companion scan and rate test (Tycho 31 Dec)
+1,680 of the 1,983 are already in master's released table with exactly this code. 303 are new codes.
+
+**Companion scan** (`new_hops_companions.json.gz`; 161,911 builds; verdict2):
+
+| Hop verdict | Count |
+|---|---|
+| own by variation | 1,908 |
+| own | 75 |
+| companion's | **0** |
+| undecided | **0** |
+
+The 75 own hops each have one onward companion; the cell is clear in at least 10 builds with the companion but not the hop. Control, run alone (`new_hops_companions_control.json.gz`): rd270156's hop is companion's, (923,85,7) set in 2,091 of 2,091 builds with the onward switch.
+
+**Rate test** (`new_hops_ratetest_judge.log`; the released codes from master 0519121 and ev2's 29,461 entry hops as the other drivers): all 1,983 used ≥ 10 times and as coded; every cell "0 or 1"; **0 mixed**.
