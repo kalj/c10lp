@@ -58,11 +58,11 @@ def one_cell(h: str, e: dict, scan: dict) -> str | None:
     return "one cell: another is set in every use" if scan[h]["set in every use"] else None
 
 
-def why_not(h: str, e: dict, model) -> str | None:
-    """None if the hop is taken, else the reason it isn't."""
+def why_not(h: str, e: dict, model, kind=edge_switch) -> str | None:
+    """None if the hop is taken, else the reason it isn't (kind: which switches the entry is for)."""
     if e.get("verdict") != "in":
         return "verdict: " + str(e.get("reason", "out"))[:60]
-    if not edge_switch(h):
+    if not kind(h):
         return "not an edge C4 switch"
     c = e.get("class code")
     if not c or any(len(x) != 3 for x in c) or len({tuple(x) for x in c}) != len(c):
