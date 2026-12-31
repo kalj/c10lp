@@ -120,7 +120,7 @@ def main() -> int:
         print("enables as logic: netlist proven equivalent to the normal synthesis (Yosys equiv, registers by name)")
     # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
-    tries = [(g, k) for g in (("1", "0") if hard else ("1",)) for k in range(6)] if is_rom else [("1", 0)]
+    tries = [(g, k) for g in (("1", "0") if hard else ("1",)) for k in range(int(os.environ.get("C10LP_ROM_TRIES", "6")))] if is_rom else [("1", 0)]
     out = None
     strict = "--strict" in sys.argv
     # the chip database must have been built from the current tables and with the current goal-D flag (issue #15)
