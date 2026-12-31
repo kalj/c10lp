@@ -35,3 +35,43 @@ On these builds the far test is weak.
 - Each hop therefore lists "far cells with a known code of another hop" and "far cells with no known code".
 
 **Verdicts apply the rule as given:** any far cell puts the hop out. If only far cells with no known code counted, **656** of the 2,930 would come back (in or thin).
+
+## Second entry: far test pooled over the class (`pooled.py`, `entry_candidates_pooled.json.gz`; Tycho, 31 Dec)
+
+Output codes repeat by class, so a cell of the hop sits at the same relative position at every site of its class. Companions from other placements differ between sites.
+
+**Method:**
+- Class key: (source I, destination kind, dx, dy, destination I, column, y mod 4).
+- Relative cell: (frame - F[x], plane-unrolled byte - row origin).
+- Per tested hop: AND over ALL its uses (measurement and holdout, 25,872 builds), whole frame range, baseline removed, minus its code.
+- Per class with ≥ 3 sites (and ≥ 10 uses at the other sites for each hop): the intersection over the sites. Then each surviving cell's rate in builds at the class's sites with that site's destination undriven; a cell survives only at 0.
+- A survivor that is a cell of a known code of another hop (table 20dfaa0 or the output codes) is listed as a "tied companion" with that hop. It still puts the hop out.
+- Classes too small to pool (121) keep the per-site far test.
+
+**Classes:** 608 pooled.
+
+| Sites in class | no surviving cell | survivors |
+|---|---|---|
+| 3 | 30 | 11 |
+| 4 | 21 | 6 |
+| 5 | 28 | 11 |
+| 6 | 61 | 12 |
+| 7 | 322 | 106 |
+
+**Control:** one code cell per class is hidden (left in the AND); it must come back as a survivor. **608/608** came back.
+
+**Survivors:**
+- 926 hops in the 146 classes with survivors, 1–5+ cells each (1: 501, 2: 205, 3: 88, 4: 63, 5+: 69).
+- All survivors are tied companions for 559 hops, some for 257, none for 110.
+- The tied codes are mostly local-line hops (M4K_BUFFER -> LI, R4 -> LI, C4 -> LI): the output net's next hop, tied to the class.
+
+**Verdicts** (same fields; "far cells (half B)" now holds the pooled survivors; the per-site list stays as "far cells (half B, per site)"):
+
+| Verdict | Hops |
+|---|---|
+| **in** | **2,113** |
+| thin | 832 |
+| out: surviving cells (pooled) | 921 |
+| out: per-site far cells, class too small to pool | 112 |
+| out: fewer than 3 holdout uses | 49 |
+| out: no tested code | 3,193 |
