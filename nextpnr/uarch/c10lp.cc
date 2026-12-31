@@ -3,6 +3,9 @@
 // from c10lp's validated models (c10lp/nextpnr/c10lp_arch_gen.py); this file packs and checks placement.  Based on the
 // nextpnr example uarch (Copyright (C) 2023 gatecat, ISC licence).
 
+#include <algorithm>
+#include <cstdlib>
+
 #include "himbaechel_api.h"
 #include "log.h"
 #include "nextpnr.h"
@@ -39,6 +42,8 @@ struct C10lpImpl : HimbaechelAPI
     {
         h.init(ctx);
         HimbaechelAPI::init(ctx);
+        if (const char *e = getenv("C10LP_LAB_INPUTS"))
+            lab_inputs = atoi(e);
         id_en = ctx->id("EN");
         id_clrn = ctx->id("CLRN");
         id_sclr = ctx->id("SCLR");
@@ -117,8 +122,42 @@ struct C10lpImpl : HimbaechelAPI
         log_info("Constrained %d LUT-register pairs.\n", lutffs);
     }
 
+    // #115: the signals a LAB takes in from outside arrive on its 38 local lines, each reached by few wires; a LAB that needs too many
+    // places well and can't be routed.  The limit applies once a LAB holds a LUT outside a carry chain: a chain can't be split.
+    int lab_inputs = 0; // 0: no limit
+    bool lab_inputs_fit(BelId bel) const
+    {
+        Loc l = ctx->getBelLocation(bel);
+        const NetInfo *seen[64];
+        int n = 0;
+        bool plain = false;
+        for (int z = 0; z < 32; z += 2) {
+            BelId b = ctx->getBelByLocation(Loc(l.x, l.y, z));
+            const CellInfo *c = b == BelId() ? nullptr : ctx->getBoundBelCell(b);
+            if (!c || c->type != id_LUT4)
+                continue;
+            plain |= !c->ports.count(id_CIN) && !c->ports.count(id_COUT);
+            for (auto &p : c->ports) {
+                const NetInfo *net = p.second.net;
+                if (p.second.type != PORT_IN || !net || p.first == id_CIN || !net->driver.cell)
+                    continue;
+                BelId d = net->driver.cell->bel;
+                if (d != BelId()) {
+                    Loc dl = ctx->getBelLocation(d);
+                    if (dl.x == l.x && dl.y == l.y)
+                        continue;
+                }
+                if (std::find(seen, seen + n, net) == seen + n)
+                    seen[n++] = net;
+            }
+        }
+        return !plain || n <= lab_inputs;
+    }
+
     bool isBelLocationValid(BelId bel, bool explain_invalid) const override
     {
+        if (lab_inputs && (ctx->getBelType(bel) == id_LUT4 || ctx->getBelType(bel) == id_DFF) && !lab_inputs_fit(bel))
+            return false;
         // a register shares its LE with the LUT that drives it, and no LUT drives a register in another LE
         if (ctx->getBelType(bel) != id_DFF)
             return true;

@@ -41,11 +41,20 @@ R1_MAX_ARCS = int(os.environ.get("C10LP_R1_MAXARCS", "600"))
 R1_ARCS_EACH = 3
 
 
+def connections(netlist: dict) -> int:
+    """the input bits that aren't constants"""
+    return sum(1 for m in netlist.get("modules", {}).values() for c in m.get("cells", {}).values() for p, bits in c.get("connections", {}).items()
+               if c["port_directions"].get(p) == "input" for b in bits if not isinstance(b, str))
+
+
 def r1_cap(netlist: dict) -> int:
-    """router1's cap for a design: three routes per connection (an input bit that isn't a constant), at least R1_MAX_ARCS."""
-    n = sum(1 for m in netlist.get("modules", {}).values() for c in m.get("cells", {}).values() for p, bits in c.get("connections", {}).items()
-            if c["port_directions"].get(p) == "input" for b in bits if not isinstance(b, str))
-    return max(R1_MAX_ARCS, R1_ARCS_EACH * n)
+    """router1's cap for a design: three routes per connection, at least R1_MAX_ARCS."""
+    return max(R1_MAX_ARCS, R1_ARCS_EACH * connections(netlist))
+
+
+# In a design of more connections than this router2 gets the seeds and router1 none: on SERV (3,800) router1 had 2,000 left after 11,000
+# routes, router2 finished each of five placements within 40 iterations (#96); the UART's boxes were all routed by router2 too.
+LARGE = 600
 
 
 CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]      # route() sets router1's for the design
@@ -114,7 +123,10 @@ def route(slow: dict) -> int:
     probed, widened = {}, {}
     regions_path = netlist.replace(".json", "_regions.json")
     regions = json.load(open(regions_path))
-    CAPS[-1] = str(r1_cap(json.load(open(netlist))))
+    size = json.load(open(netlist))
+    CAPS[-1] = str(r1_cap(size))
+    large = connections(size) > LARGE
+    first = os.environ.get("C10LP_ROUTER", "router2" if large else "router1")
     work = os.path.join(OUT, f"npnr_{top}_io_regions.json")
     routed, log = os.path.join(OUT, f"npnr_{top}_routed.json"), os.path.join(OUT, f"npnr_{top}.log")
     env = dict(os.environ, C10LP_REGION=region, C10LP_CELL_REGIONS=work)
@@ -154,7 +166,7 @@ def route(slow: dict) -> int:
         for b0 in range(1, seeds + 1, par):
             batch = list(range(b0, min(b0 + par, seeds + 1)))
             with cf.ThreadPoolExecutor(len(batch)) as ex:
-                rcs = list(ex.map(lambda sd: routes(sd, os.environ.get("C10LP_ROUTER", "router1"), f"{routed}.s{sd}", f"{log}.s{sd}"), batch))
+                rcs = list(ex.map(lambda sd: routes(sd, first, f"{routed}.s{sd}", f"{log}.s{sd}"), batch))
             ok = [sd for sd, rc in zip(batch, rcs) if rc == 0]
             for sd in batch:
                 if not ok or sd != ok[0]:
@@ -184,7 +196,7 @@ def route(slow: dict) -> int:
         # time limit with 1-3 arcs left (4 of 7 unroutable in the 60-design M6 measurement)
         # a fixed number of seeds (issue #10: it was NPNR_PAR, so the output could depend on a parallelism setting),
         # run NPNR_PAR at a time; the lowest seed that routes wins
-        r2 = list(range(1, R2_SEEDS + 1))
+        r2 = [] if large and first == "router2" else list(range(1, R2_SEEDS + 1))       # a large design had router2 on every seed
         rcs = []
         for b0 in range(0, len(r2), par):
             batch = r2[b0:b0 + par]
@@ -202,6 +214,8 @@ def route(slow: dict) -> int:
             print(f"round {rnd}: routed with router2, seed {ok[0]}", flush=True)
             return subprocess.run([sys.executable, os.path.join(HERE, "nextpnr", "npnr2asm.py"), routed, side,
                                    top]).returncode
+        if large and slow.get("mhz", 0) >= SLOW_OK > 0:
+            return 1                                     # a complete route: more rounds would cost minutes each, for speed only
         if net is None:
             # a placement that can't be legalised (tight pin-fed LAB sets under the LAB control rule: rd451 / rd457 /
             # rd459): widen that cell's set by the whole current region and try again

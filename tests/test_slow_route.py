@@ -17,15 +17,17 @@ spec.loader.exec_module(N)
 ok = True
 
 
-def case(what, speeds, want, before=300.0, floor=60.0):
-    """speeds: {(router, seed): MHz, None if it doesn't route}; want: the run used, or None"""
+def case(what, speeds, want, before=300.0, floor=60.0, size=0, runs=None):
+    """speeds: {(router, seed): MHz, None if it doesn't route}; want: the run used, or None; size: the design's connections;
+    runs: the routers tried"""
     global ok
     with tempfile.TemporaryDirectory() as td:
-        N.OUT, N.SLOW_OK, used = td, floor, []
+        N.OUT, N.SLOW_OK, used, tried = td, floor, [], []
 
         def run(cmd, log, env, timeout=900):
             opt = lambda k: cmd[cmd.index(k) + 1]  # noqa: E731
             key = (opt("--router") if "--router" in cmd else "place", int(opt("--seed")))
+            tried.append(key)
             mhz = speeds.get(key)
             line = lambda v: f"Info: Max frequency for clock 'n2': {v:.2f} MHz ({'PASS' if v >= 100 else 'FAIL'} at 100.00 MHz)\n"  # noqa: E731
             open(log, "w").write(line(before) + (line(mhz) if mhz else "ERROR: no route\n"))
@@ -38,11 +40,12 @@ def case(what, speeds, want, before=300.0, floor=60.0):
             return types.SimpleNamespace(returncode=0)
         N.run, N.subprocess = run, types.SimpleNamespace(run=done)
         net = os.path.join(td, "x.json")
-        json.dump({}, open(net, "w"))
+        json.dump({"modules": {"x": {"cells": {"c": {"port_directions": {"A": "input"}, "connections": {"A": list(range(2, 2 + size))}}}}}}, open(net, "w"))
         json.dump({}, open(net.replace(".json", "_regions.json"), "w"))
-        sys.argv = ["npnr_io.py", net, net, "x", "--region", "1,1,2,2", "--seeds", "2", "--rounds", "1"]
+        sys.argv = ["npnr_io.py", net, net, "x", "--region", "1,1,2,2", "--seeds", "2", "--rounds", "2" if size else "1"]
         rc = N.main()
         good = used == ([want] if want else []) and (rc == 0) == bool(want) and not [f for f in os.listdir(td) if f.endswith(".slow")]
+        good &= runs is None or sorted(tried) == sorted(runs)
         ok &= good
         print(f"{'ok:  ' if good else 'FAIL:'} {what}: {used}")
 
@@ -56,5 +59,9 @@ case("equal speeds: the first in order", {(R2, 3): 86, (R2, 2): 86, (R2, 4): 86}
 case("all too slow", {(R1, 1): 47, (R2, 2): 59}, None)
 case("switched off", {(R1, 1): 95}, None, floor=0.0)
 case("nothing routes", {}, None)
+case("large: router2 on the seeds, a slow route ends it after the round", {(R2, 1): 70, (R1, 1): 200}, (R2, 1), size=601, runs=[(R2, 1), (R2, 2)])
+case("large: one that meets the target", {(R2, 2): 120}, (R2, 2), size=601, runs=[(R2, 1), (R2, 2)])
+case("large: too slow doesn't end it", {(R2, 1): 40}, None, size=601)
+case("600 connections: router1 first, as before", {(R1, 1): 120, (R2, 1): 150}, (R1, 1), size=600, runs=[(R1, 1), (R1, 2)])
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
