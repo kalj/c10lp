@@ -390,9 +390,17 @@ class Strict:
                 self.csol.setdefault(k_, e_)
                 if self.exists is not None:
                     self.exists.setdefault(k_, set()).update(tuple(p_) for p_ in e_.get("die_positions_routed", ()))
+        self.heldout = {}
+        # #74 (Kepler): the edge entry's switches already used in an identical design; C10LP_ENTRY74_SEEN=1 certifies only those
+        self.edge, self.edge_seen = frozenset(), frozenset()
+        self.edge_only_seen = os.environ.get("C10LP_ENTRY74_SEEN") == "1"
+        if "entry74" in S.entries():
+            self.edge, self.edge_seen = frozenset(load("entry74_keys.json")["heldout"]), frozenset(load("entry74_seen.json")["seen"])
         for _nm in S.entries():
             # #71 / #78 entries: the entered mux keys, with the positions where Quartus is seen to use them
             _ek = load(f"{_nm}_keys.json").get("keys", {}) if load(f"{_nm}_keys.json") else {}
+            # an entry of switches measured at their own position in the corpus and checked on builds held out (#74)
+            self.heldout.update((load(f"{_nm}_keys.json") or {}).get("heldout", {}))
             for k_, e_ in _ek.items():
                 self.csol.setdefault(k_, e_)
                 if self.exists is not None:
@@ -569,6 +577,8 @@ class Strict:
 
     def _status(self, u: str, v: str, cells=None, tag=None) -> str:
         """"rule", "measured here", "measured for its class", or a reason it isn't (starting with "not")."""
+        if self.edge_only_seen and f"{u}->{v}" in self.edge and f"{u}->{v}" not in self.edge_seen:
+            return "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)"        # whatever other evidence it has
         import muxanalyse as MA
         if cells is None:
             cells = self.m.bits(u, v)
@@ -670,6 +680,19 @@ class Strict:
             if model and d_.get("builds", 0) >= 4 and sorted(map(tuple, model)) == sorted(map(tuple, d_["cells"])):
                 return "measured directly (goal D)"
             return "not: the direct measurement differs from the model's cells"
+        # #74 edge C4 entry (Kepler, 2026-12-31: a tier of its own, not "measured directly", which means forced builds):
+        # the code measured at this position from ordinary Quartus builds, every cell set in all of >= 10 uses and never
+        # set with the destination undriven, in the half of the corpus the measurement didn't see
+        if f"{u}->{v}" in self.heldout:
+            d_ = self.heldout[f"{u}->{v}"]
+            if d_.get("held-out uses", 0) >= 10 and sorted(map(tuple, cells)) == sorted(map(tuple, d_["cells"])):
+                if f"{u}->{v}" not in self.edge:         # #106's M9K entry
+                    return "measured in the corpus, held out (goal D)"
+                if f"{u}->{v}" in self.edge_seen:
+                    return "measured in the corpus, held out; used in an identical design (goal D)"
+                return ("measured in the corpus, held out; sweep, dual, rate, block, companion; not yet used in an identical "
+                        "design (goal D)")
+            return "not: the held-out corpus measurement differs from the model's cells"
         # #55 (Kepler's three conditions, Karl's planning 2026-12-18; goal D only): a guarded r4r4 switch may certify
         # through an accepted class code, with every gate below; without one it stays refused (tests/test_r4r4guard.py)
         if (self.csol or self.csol_pool) and (not guarded or os.environ.get("C10LP_GOALD") == "1") and pu and pv:
@@ -784,6 +807,7 @@ _H_RIM = ("at the die's rim, deferred (#102): evidence at this position (a valid
 UNBLOCK = {
     "not: rim deferral: a class-carried code at the rim without validation evidence (#102)": _H_RIM,
     "not measured": _H_NOCODE,
+    "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)": "certified without C10LP_ENTRY74_SEEN=1, which allows only the edge switches used in a design identical to Quartus's",
     "not priced": _H_NOCODE,
     "not: Quartus refuses it in forced routes and never routes it (d1_excluded.json, #54)": _H_REFUSED,
     "not: refused by Quartus in a cross-check (hopfix.json)": _H_REFUSED,
@@ -798,6 +822,7 @@ UNBLOCK = {
     "not: code outside its mux block (mux_outliers.json, #60)": _H_HELD,
     "not: the class solution differs from these cells": _H_HELD,
     "not: the direct measurement differs from the model's cells": _H_HELD,
+    "not: the held-out corpus measurement differs from the model's cells": _H_HELD,
 }
 UNBLOCK_PREFIX = (("not: cells differ from", _H_HELD), ("not: held (", _H_HELD))
 

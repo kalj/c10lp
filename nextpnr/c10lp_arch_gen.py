@@ -69,6 +69,52 @@ for _h in _lc:
             (_mm[1], int(_mm[4]), int(_mm[2]), int(_mm[3]), _mm[5], int(_mm[8])))
 _LC_IDX = {t: {i for e in _LC_BY_V.values() for a, ai, _x, _y, b, bi in e for tt, i in ((a, ai), (b, bi)) if tt == t}
            for t in ("R24", "C16")}
+# #74 edge C4 entry (C10LP_ENTRY74, on by default in goal D since 2026-12-31; strict walk and strict databases only): C4 wires at the die's edges
+# and at the hole are cut short and numbered differently (row 0: 48 indices instead of 24, driven from rows 2 to 4; row 1:
+# 54; rows 15 and 20: 36; rows 26 to 28: 12).  The class-level enumeration below doesn't fit them, so exactly the entry's
+# switches are added, each in one LAB tile that both its wires pass, and nodes for its wires only
+_E74 = []
+if os.environ.get("C10LP_GOALD") == "1" and (os.environ.get("C10LP_ENTRY74") or "1") == "1":
+    for _h in json.load(open(os.path.join(OUT, "entry74_codes.json"))):
+        if not _h.startswith("_"):
+            _E74.append(tuple(_h.split("->")))
+
+
+def edge_wires() -> set:
+    """(start column, start row, index) of the C4 wires the entry has a switch for and the mid-die rule lacks."""
+    w = {(int(m[1]), int(m[2]), int(m[3])) for h in _E74 for m in [re.match(r"C4_X(\d+)_Y(\d+)_N0_I(\d+)$", n) for n in h] if m}
+    return {(x, y, i) for x, y, i in w if not 2 <= y <= 25 or i not in C4_IDX}
+
+
+def edge_tiles(labs) -> dict:
+    """{LAB: [(u, v, u's tile wire, v's tile wire)]}: each entry switch in the first LAB tile that both wires pass (a
+    local line only in its own LAB, a buffer only in the LAB it belongs to); a switch with no such tile is reported."""
+    def at(n):
+        t, x, y, i = re.match(r"(\w+?)_X(\d+)_Y(\d+)_N0_I(\d+)$", n).groups()
+        x, y, i = int(x), int(y), int(i)
+        if t == "LOCAL_INTERCONNECT":
+            return {(x, y): f"LINE{i}"}
+        if t == "LE_BUFFER":
+            return {(x, y): f"BUF{i}"}
+        if t == "R4":
+            return {(x + k, y): f"R4_{i}_{k}" for k in (K_LEFT if i in R4_LEFT else K_RIGHT)} if i < 34 else {}
+        if t == "C4":
+            return {(x + a, y + r): f"C4_{i}_{a}_{r}" for a in C4_A for r in C4_R}
+        return {}
+    out, lost = collections.defaultdict(list), collections.Counter()
+    for u, v in _E74:
+        a, b = at(u), at(v)
+        both = sorted(set(a) & set(b) & set(labs))
+        if both:
+            out[both[0]].append((u, v, a[both[0]], b[both[0]]))
+        else:
+            lost[u.split("_X")[0] + (" with an edge index" if not a else " with no common LAB")] += 1
+    if lost:
+        print(f"  edge C4 entry: switches with no LAB tile on both wires, left out: {dict(lost)}", flush=True)
+    return out
+
+
+_EDGE = None
 R24_IDX = sorted({int(k.split("|")[i]) for k in _lw for i, t in ((1, 0), (3, 2)) if k.split("|")[t] == "R24"} | _LC_IDX["R24"])
 C16_IDX = sorted({int(k.split("|")[i]) for k in _lw for i, t in ((1, 0), (3, 2)) if k.split("|")[t] == "C16"} | _LC_IDX["C16"])
 R24_K = range(0, 25)
@@ -274,6 +320,11 @@ def tile_pips(m, dw, seen_nb, x, y, st=None):
             un, vn = f"{ut}_X{ux}_Y{uy}_N0_I{ui}", f"{vt}_X{x}_Y{y}_N0_I{vi}"
             if su and sv and not st.status(un, vn).startswith("not"):
                 pips.append((su, sv))
+    if st is not None and _E74:
+        global _EDGE
+        if _EDGE is None:
+            _EDGE = edge_tiles({(a, b) for a in range(X) for b in range(Y) if lab_at(a, b)})
+        pips += [(su, sv) for u, v, su, sv in _EDGE.get((x, y), ()) if keep(u, v)]
     pips.append(("GCLK", "CLK"))
     return sorted(set(pips))
 
@@ -575,6 +626,46 @@ def main() -> int:
                 pips[(sx, sy)] |= set(zip(chain, chain[1:]))
             n_m9k += 1
         print(f"  M9K: {n_m9k} ROM sites with library routes", flush=True)
+    # #106, strict mode with the M9K entry on (C10LP_ENTRY106=1, off by default): a 512x9 ROM at the sites where every pin has
+    # a certified way in or out, and nothing but those switches (out/m9k_strict.json, mapping/m9ksites.py); all 9 data
+    # bits.  No library paths: each switch joins a wire the fabric already has
+    if STRICT and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY106") == "1":
+        msites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x_["ready"]}
+        for site, ms in msites.items():
+            sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
+            t = ch.create_tile_type(f"M9K_X{sx}Y{sy}")
+            tiles[(sx, sy)], tnames[(sx, sy)] = t, f"M9K_X{sx}Y{sy}"
+            t.create_wire("GCLK", "GCLK")
+            t.create_wire("M9K_CLK", "M9K_CLK")
+            bel = t.create_bel("ROM", "M9K_ROM", z=0)
+            t.add_bel_pin(bel, "CLK", "M9K_CLK", PinType.INPUT)
+            pips[(sx, sy)].add(("GCLK", "M9K_CLK"))
+            for ln, us in ms["lines"].items():
+                t.create_wire(f"ML{ln}", "M9K_LINE")
+                for u in us:
+                    pw[u].add((sx, sy))
+                    pips[(sx, sy)].add((f"PW_{u}", f"ML{ln}"))
+            for j, lns in ms["ports"].items():
+                t.create_wire(f"A{j}", "M9K_ADDR")
+                t.add_bel_pin(bel, f"A[{j}]", f"A{j}", PinType.INPUT)
+                pips[(sx, sy)] |= {(f"ML{ln}", f"A{j}") for ln in lns}
+            for k, (_buf, vs) in ms["outputs"].items():
+                t.create_wire(f"Q{k}", "M9K_DATA")
+                t.add_bel_pin(bel, f"Q[{k}]", f"Q{k}", PinType.OUTPUT)
+                for v in vs:
+                    mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", v)
+                    if mm:
+                        lx, ly, kl = map(int, mm.groups())
+                        if (lx, ly) not in labs:
+                            continue
+                        w = f"IL_{lx}_{ly}_{kl}"
+                        if ((sx, sy), w) not in il[(lx, ly, kl)]:
+                            il[(lx, ly, kl)].append(((sx, sy), w))
+                    else:
+                        w = f"PW_{v}"
+                        pw[v].add((sx, sy))
+                    pips[(sx, sy)].add((f"Q{k}", w))
+        print(f"  M9K, strict: {len(msites)} ROM sites, certified switches only", flush=True)
     # M10: embedded multipliers (columns X18 / X34, a site per row): operand pins A0..17 / B0..17 from the column's
     # own lines DL<l> through the port mux (dsp_port.json), learnt taps from R4 / C4 (dsp_taps.json) and output
     # selects Q0..3 -> R4 / C4 (dsp_drv.json), over PW_ wires joined to those nodes, as the M9K's general access
@@ -658,10 +749,16 @@ def main() -> int:
                 near |= {(pn[1] + dx, pn[2] + dy) for dx in range(-4, 5) for dy in range(-5, 6)}
     if STRICT:
         near = set(labs)
+    edge_c4, edge_at = edge_wires() if STRICT else set(), collections.defaultdict(set)
+    for cx, cy, w in edge_c4:
+        edge_at[(cx, cy)].add(w)
     for x, y in sorted(near & labs):
         c = klass(x, y)
         tt = ch.create_tile_type(f"LAB_{c[0]}_{c[1]}_X{x}Y{y}")
         make_lab_wires(tt)
+        for w, a, r in sorted((w, x - cx, y - cy) for cx, cy, w in edge_c4
+                              if w not in C4_IDX and x - cx in C4_A and y - cy in C4_R):
+            tt.create_wire(f"C4_{w}_{a}_{r}", "C4")      # #74 edge C4 entry: indices the mid-die rows don't have
         pips = list(pipcache[(x, y)]) if (x, y) in pipcache else tile_pips(m, dw, seen_nb, x, y)
         pips += [(f"LINE{k}", w) for k in CTL_LINES[2] for w in ("ENA", "SCLR")] + [(f"LINE{k}", "ACLR")
                                                                                    for k in CTL_LINES[0]]
@@ -696,9 +793,8 @@ def main() -> int:
             # are per tile type and learnt mid-die (one starting at row 0 was refused by Quartus from X8Y4; onto those
             # starting at row 1 the corpus drives indices 48/49 from row 5, not the mid-die 0..25, and Quartus refused
             # 7 of our row-1 hops)
-            if not 2 <= y <= 25:
-                continue
-            for w in C4_IDX:
+            # (#74's edge C4 entry, strict databases only: its own measured switches, in tiles of their own)
+            for w in sorted(set(C4_IDX if 2 <= y <= 25 else ()) | edge_at.get((cx, y), set())):
                 members = [NodeWire(cx + a, y + r, f"C4_{w}_{a}_{r}") for a in C4_A for r in C4_R
                            if (cx + a, y + r) in labs]
                 members += pw_extra.pop(f"C4_X{cx}_Y{y}_N0_I{w}", []) if len(members) > 1 else []

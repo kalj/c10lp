@@ -35,6 +35,11 @@ RADIUS = 6                                                # LABs (Manhattan) aro
 
 
 
+def strict_rom() -> bool:
+    """#106: ROMs in strict mode, with the M9K entry on (off by default)."""
+    return all(os.environ.get(k) == "1" for k in ("C10LP_STRICT", "C10LP_GOALD", "C10LP_ENTRY106"))
+
+
 def _certified_out_starts(ssp: str, lib_out: dict) -> set:
     """The output-path starts (x, y, LE/2) whose whole pin path is certified (every hop in ssp, the active mode's
     decoder cache). #88: loading the 41 MB table cost ~0.8 s per strict build; the answer is cached next to it, keyed by
@@ -61,6 +66,42 @@ def _certified_out_starts(ssp: str, lib_out: dict) -> set:
     os.replace(tmp, cp)
     return good
 
+def strict_rom_site(design: dict, roms: dict):
+    """#106: (site, {pass-through LUT: LABs}) for a strict design's ROM: the C10LP_ROM_SKIP-th ready site from D5
+    (C10LP_ROM_SITE=X<x>_Y<y>: that one).  A data bit that can only be read in a few LABs ("near": q7 and q8 at most sites have
+    one way out) gets a pass-through LUT there, and its readers go anywhere.  An address bit that only a few LEs can drive ("from": bit 0, whose port
+    pin has 1 to 6 lines) gets one in such an LE; roms' address net is changed to its output.  The LE
+    that drives another address bit is placed where its output reaches the port's lines ("drive"), returned third."""
+    if not roms:
+        return None, {}, {}
+    if len(roms) > 1:
+        raise SystemExit("one ROM per design")
+    sites = {s: x for s, x in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x["ready"]}
+    pos = lambda s: tuple(map(int, re.match(r"X(\d+)_Y(\d+)$", s).groups()))  # noqa: E731
+    ready = sorted(sites, key=lambda s: (abs(pos(s)[0] - 6) + abs(pos(s)[1] - 6), s))
+    want, skip = os.environ.get("C10LP_ROM_SITE"), int(os.environ.get("C10LP_ROM_SKIP", "0"))
+    if want and want not in ready or skip >= len(ready):
+        raise SystemExit(f"not a ready M9K site: {want or skip} ({' '.join(ready)})")
+    site, exits, steer = want or ready[skip], {}, {}
+    (rom,) = roms.values()
+    for k, q in enumerate(rom["data"]):
+        readers = [(d, p) for d in design.values() for p, n in d["inputs"].items() if n == q]
+        near = sites[site]["near"].get(str(k))
+        if readers and near:
+            for d, p in readers:
+                d["inputs"][p] = f"romexit_{k}"
+            design[f"rx{k}"] = dict(mask=0xAAAA, inputs={"DATAA": q}, net=f"romexit_{k}", registered=False, q=None, src=f"romexit_{k}")
+            exits[f"rx{k}"] = near
+    for k, a in enumerate(rom["addr"]):
+        les = sites[site]["from"].get(str(k))
+        if les and not a.startswith("1'b"):
+            design[f"ra{k}"] = dict(mask=0xAAAA, inputs={"DATAA": a}, net=f"romentry_{k}", registered=False, q=None, src=f"romentry_{k}")
+            rom["addr"][k], exits[f"ra{k}"] = f"romentry_{k}", les
+        elif sites[site]["drive"]:
+            steer |= {i: sites[site]["drive"] for i, d in design.items() if (d["q"] if d["registered"] else d["net"]) == a}
+    return site, exits, steer
+
+
 def main() -> int:
     args = sys.argv[1:]
     io = "--io" in args
@@ -80,6 +121,8 @@ def main() -> int:
     if carry:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
     design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
+    roms = ynet.roms(path, top)
+    rom_site, rom_exits, rom_steer = strict_rom_site(design, roms) if strict_rom() else (None, {}, {})
     chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
     if carry:
         by_src = {d["src"]: i for i, d in design.items()}
@@ -191,7 +234,6 @@ def main() -> int:
                 cells[f"r_{inst}"]["attributes"]["BEL"] = bel.replace("_LUT", "_FF")
     # M8: M9K ROMs (yosys/c10lp_m9k.txt): a M9K_ROM cell; its contents go to the assembler through the side file.
     # Data bits 0..3 only (M4K_BUFFER 0..3, the routes the corpus has)
-    roms = ynet.roms(path, top)
     used = {v for d in design.values() for v in d["inputs"].values()} | {out_net}
     for name, r in sorted(roms.items()):
         conn = {"CLK": [bit(r["clk"])]}
@@ -207,7 +249,7 @@ def main() -> int:
             conn[f"A[{j}]"] = [bit(a)]
         for k, q in enumerate(r["data"]):
             if q in used:
-                if k > 3:
+                if k > 3 and not strict_rom():
                     raise SystemExit(f"{name}: data bit {k} read; the M9K routes cover bits 0..3")
                 conn[f"Q[{k}]"] = [bit(q)]
         cells[f"rom_{name}"] = dict(type="M9K_ROM", parameters={}, attributes={},
@@ -402,7 +444,18 @@ def main() -> int:
                     if i in regions:
                         regions[i] = [l for l in regions[i] if tuple(l[:2]) != (lx, ly)] or regions[i]
                 regions["_avoid"] = {"labs": [[lx, ly]], "cells": [i for i in av if i not in regions]}
-        if roms:
+        if roms and strict_rom():
+            # #106: the site was chosen before packing (strict_rom_site), the pass-through LUTs of its data bits go where
+            # their lines are
+            regions.update(rom_exits)
+            for i, les in rom_steer.items():             # a pin-fed or pinned LE keeps the places it has, those that fit
+                fit = [e for e in les if i not in regions or [e[0], e[1]] in [list(x[:2]) for x in regions[i]]]
+                if fit and i not in chain_pos and i not in pinned:
+                    regions[i] = fit
+            (rname, r), = roms.items() if len(roms) == 1 else (_ for _ in ()).throw(SystemExit("one ROM per design"))
+            cells[f"rom_{rname}"]["attributes"]["BEL"] = rom_site.replace("_", "") + "/ROM"
+            print(f"ROM {rname} at M9K {rom_site} (strict), {len(rom_exits)} pass-through LUTs", flush=True)
+        elif roms:
             # M8: the ROM's site, from the M9K path library (m9kpaths.json): its address routes start at LE buffers
             # of certain LABs and its data routes end at lines of others, so the cells driving the address must sit
             # in the former (and, pin-fed, where the pin paths reach), the LUTs reading the data in the latter (the

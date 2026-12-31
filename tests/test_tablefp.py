@@ -26,6 +26,8 @@ COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_po
            "exists_hops.json.gz",        # #77: exact hops routed or honoured (existence per hop, 30 Dec)
            "corpus_swept.json",          # #102 / #77: corpus sweep passes (Karl 2026-12-29)
            "carry_links.json",          # F1 (#98): in the fingerprint unless C10LP_CARRY=0 (the only setting arch_gen reads it in)
+           "entry74_codes.json", "entry74_keys.json", "entry74_seen.json",     # #74: likewise (C10LP_ENTRY74, default in goal D since 2026-12-31)
+           "m9k_strict.json",           # #106: in the fingerprint when C10LP_ENTRY106=1 (nothing reads it otherwise)
            "position_confirmed.json"}   # #102: in the fingerprint when C10LP_GOALD=1 (only certify reads it, in goal D)
 
 
@@ -45,7 +47,8 @@ def settings_covered() -> bool:
     #107: a walk made with C10LP_GUARD_ALL=0 was stored under the default's key)."""
     named = {}
     for f in SETTING_READERS:
-        for n in re.findall(r"""environ(?:\.get\(|\[)\s*["'](C10LP_[A-Z0-9_]+)["']""", open(os.path.join(HERE, f)).read()):
+        # any quoted name, not only a direct environ read: the entries' flags sit in a tuple (switchmodel.entries())
+        for n in re.findall(r"""["'](C10LP_[A-Z0-9_]+)["']""", open(os.path.join(HERE, f)).read()):
             named.setdefault(n, set()).add(f)
     base = {"C10LP_GOALD": "1"}
     in_key = {n for n in named if any(tablefp.settings({**base, n: v}) != tablefp.settings(base) for v in ("0", "1"))}

@@ -71,7 +71,9 @@ def main() -> int:
     # build doesn't use them: a ROM and a multiply synthesise into LUT logic (synth_intel -nodsp -nobram), which strict
     # mode certifies like any logic; the hard-block mapping stays in the developer flow (DEV_UNCERTIFIED=1)
     hard = "--strict" not in sys.argv
-    is_rom = "$readmem" in open(src).read() and hard
+    # #106 (in development, off by default): with the M9K entry on (C10LP_ENTRY106=1) a strict build uses an M9K for a ROM
+    rom_ok = hard or (os.environ.get("C10LP_ENTRY106") == "1" and os.environ.get("C10LP_GOALD") == "1")
+    is_rom = "$readmem" in open(src).read() and rom_ok
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
     # a multiply ("*") goes to an embedded multiplier (yosys/c10lp_mul_map.v, M10)
@@ -93,7 +95,7 @@ def main() -> int:
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
         syn = f"{syn} -run :map_ffs; dffunmap -ce-only; {syn} -run map_ffs:"
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; write_json out/{top}.json"], "Yosys")
-    if not hard:
+    if not hard and not is_rom:
         # #93 (Kepler): what a memory / multiply costs as logic, from the netlist (a quick pre-pass, ~0.02 s; catches
         # inferred memories a look at the source would miss): sizes, and the LEs the synthesised design uses
         pre = os.path.join(OUT, f"{top}_pre.json")
@@ -128,7 +130,7 @@ def main() -> int:
         print("enables as logic: netlist proven equivalent to the normal synthesis (Yosys equiv, registers by name)")
     # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
-    tries = [(g, k) for g in ("1", "0") for k in range(6)] if is_rom else [("1", 0)]
+    tries = [(g, k) for g in (("1", "0") if hard else ("1",)) for k in range(int(os.environ.get("C10LP_ROM_TRIES", "6")))] if is_rom else [("1", 0)]
     out = None
     strict = "--strict" in sys.argv
     # the chip database must have been built from the current tables and with the current goal-D flag (issue #15)

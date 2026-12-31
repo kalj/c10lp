@@ -117,6 +117,33 @@ def used_switches(top: str) -> dict | None:
         out[f"{u}->{v}"] = {"status": _ST.status(u, v), "class key": ck, "solved key": "|".join(map(str, dk)) if dk else None}
     return out
 
+
+_RCF = re.compile(r"\s*(?:(label|branch_point) = )?(?:Label_)?(\w+):X(\d+)Y(\d+)S(\d+)I(\d+)\b")
+
+
+def rcf_switches(text: str) -> set:
+    """The switches of a routing constraint file: each signal's wires in order (labelled, or bare on the way to an
+    output pin), a branch point naming the wire a new branch starts from."""
+    out, at = set(), None
+    for ln in text.splitlines():
+        if ln.lstrip().startswith(("signal_name", "dest")):          # a branch ends at its destination
+            at = None
+        m = _RCF.match(ln)
+        if m:
+            n = f"{m[2]}_X{m[3]}_Y{m[4]}_N{m[5]}_I{m[6]}"
+            if m[1] != "branch_point" and at:
+                out.add(f"{at}->{n}")
+            at = n
+    return out
+
+
+def routed_switches(top: str) -> list | None:
+    """The switches the router used, from the design's own route: the .rcf forced on Quartus in the cross-check, whose
+    honoured branches are the evidence (Kepler, #74 comment 8239410722: a decoded file can name a switch nobody used)."""
+    fs = [f for f in (os.path.join(batch_dir(), f"ypnr_{top}.rcf"), os.path.join(OUT, f"ypnr_{top}.rcf")) if os.path.exists(f)]
+    return sorted(rcf_switches(open(fs[0]).read())) if fs else None
+
+
 def used_pins(src: str) -> set:
     """The input pins (A..D) a design reads, outside its module header."""
     body = src.split(");", 1)[1] if ");" in src else src
@@ -195,7 +222,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
     open(v, "w").write(src)
     # SV_GRID: every box is "big" (8 x 6 = 48 LABs), so pick's cap of 2 big boxes made --regions K a no-op: the D2
     # batches tried 2 boxes per design (2026-12-26); there, up to K boxes
-    regions = pick(regions, used_pins(src), K, big=K if os.environ.get("SV_GRID") else 2,
+    regions = pick(regions, used_pins(src), K, big=K if os.environ.get("SV_GRID") or os.environ.get("SV_BOXES") else 2,
                    nreg=len(re.findall(r"always @", src)))
     # #87 (Kepler on #80): SV_PIN_LES=FILE (a JSON list of [x, y, N]): design rd<s> pins one LE to entry s % len
     # (C10LP_PIN_LE, c10lp_netlist.py) and is tried only in the 8 x 6 box around it, so a plane-boundary LE's cells are
@@ -270,6 +297,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
                                      capture_output=True, text=True).stdout.split("\n")
             rec["dirty"] = [ln[3:] for ln in changed if ln.strip()]
             rec["switches"] = used_switches(top)            # issue #5: which switches / class keys the design used
+            rec["routed switches"] = routed_switches(top)   # ... and the router's own list (Kepler, #74)
             rec["longest_chain"] = longest_chain(top)      # F1 (#98, #74): the longest carry chain, in cells
             break
     else:
@@ -337,7 +365,21 @@ def main() -> int:
     K = k
     rs_ = "regionscore_goald.json" if os.environ.get("C10LP_GOALD") == "1" else "regionscore.json"   # goal D: its own
     regions = json.load(open(os.path.join(OUT, rs_)))
-    if os.environ.get("SV_GRID"):
+    if os.environ.get("SV_BOXES"):
+        # #74: exactly these boxes ("x0,y0,x1,y1;..."), whatever their score or number of LABs (SV_GRID starts at row 1 and
+        # leaves out boxes less than half full, so it can't reach X1-8 of row 20, next to the hole)
+        if os.environ.get("SV_GRID") or os.environ.get("SV_REGIONS"):
+            raise SystemExit("SV_BOXES: not together with SV_GRID or SV_REGIONS")
+        import basegen as _B
+        labs_ = {(x_, y_) for (x_, y_), _f, _l in _B.labs()}
+        regions = []
+        for b in os.environ["SV_BOXES"].split(";"):
+            x0_, y0_, x1_, y1_ = map(int, b.split(","))
+            if not any(x0_ <= x_ <= x1_ and y0_ <= y_ <= y1_ for x_, y_ in labs_):
+                raise SystemExit(f"SV_BOXES: no LAB in {b}")
+            regions.append({"box": f"{x0_},{y0_},{x1_},{y1_}", "pins": "ABCD"})
+        print(f"SV_BOXES: {len(regions)} boxes", flush=True)
+    elif os.environ.get("SV_GRID"):
         # #53: boxes of W x H LABs tiling the whole die (every box with LABs in it), in a fixed spread order; pair with
         # C10LP_OUT_REGION (the output LE's box, e.g. the whole die) so the logic can sit far from the output pin
         import basegen as _B
@@ -350,6 +392,9 @@ def main() -> int:
         if os.environ.get("SV_GRID_X"):                 # only boxes overlapping these columns ("x0,x1"), e.g. a boundary
             gx0, gx1 = map(int, os.environ["SV_GRID_X"].split(","))
             regions = [r for r in regions if int(r["box"].split(",")[0]) <= gx1 and int(r["box"].split(",")[2]) >= gx0]
+        if os.environ.get("SV_GRID_Y"):                 # only boxes starting in these rows ("y0,y1"), e.g. the bottom ones
+            gy0, gy1 = map(int, os.environ["SV_GRID_Y"].split(","))
+            regions = [r for r in regions if gy0 <= int(r["box"].split(",")[1]) <= gy1]
         if os.environ.get("SV_RIM") == "x":
             # only the boxes touching the left or right edge (r3-300: the top / bottom interior boxes gave little)
             regions = [r for r in regions if int(r["box"].split(",")[0]) <= 2 or int(r["box"].split(",")[2]) >= 37]

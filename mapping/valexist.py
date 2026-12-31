@@ -75,7 +75,12 @@ def collect() -> tuple[set, int, int]:
                 continue
             ndes += 1
             hs = [h for h in hs if isinstance(h, str) and h.count("->") == 1]
-            sw |= leads_on(hs)
+            hs = leads_on(hs)
+            if e.get("routed switches"):                  # records since 2026-12-31 carry the route forced on Quartus
+                got = hs & set(e["routed switches"])
+                sk["switches decoded but not in the design's own route (left out)"] += len(hs) - len(got)
+                hs = got
+            sw |= hs
     SKIPPED.update(sk)
     return sw, len(files), ndes
 

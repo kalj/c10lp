@@ -47,7 +47,7 @@ def main() -> int:
 
     # the keys certify.py reads from the membership files are the declared ones
     src = open(os.path.join(HERE, "flow", "certify.py")).read()
-    held_keys = set(re.findall(r'\.get\("(_?held[a-z_0-9]*)"', src))
+    held_keys = set(re.findall(r'\.get\("(_?held(?:_[a-z_0-9]*)?)"', src))
     want = set(tablefp.HOP_KEYS["assoc_hold.json"][0]) | set(tablefp.HOP_KEYS["assoc_hold.json"][1])
     named = all(f'"{k}"' in src for ks in tablefp.HOP_KEYS.values() for k in ks[0] + ks[1])
     keys_ok = held_keys == want and named and set(St.hop_sets()) == {

@@ -31,7 +31,7 @@ def one(job):
             ok, how, p = S.prove(top, os.path.join("out", f"decoded_{top}.v"))
             if ok:                                       # and the synthesis against the source, where that is still there
                 v = next((f for f in (os.path.join("out", f"{top}.v"), os.path.join(HERE, "examples", f"{top}.v")) if os.path.exists(f)), None)
-                if v and "C10LP_M9K_ROM" not in open(os.path.join("out", f"{top}.json")).read():
+                if v:
                     s, _h, p = S.prove_source(v, top)
                     how += {True: "; source proven", None: "; source undecided", False: "; SOURCE DIFFERS"}[s]
                     ok = s is not False

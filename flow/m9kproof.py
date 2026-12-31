@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """#106 (F2): equivalence of two netlists with M9K ROMs (cell C10LP_M9K_ROM).  Yosys has no SAT model for the block, so
 it is cut out of both sides:
-  - contents: compared here, all 512 words of 9 bits, exactly (an x bit in the source is read as 0, as the flow
-    writes it);
+  - contents: compared here, all 512 words, exactly, in the data bits that are read (an x bit in the source is read as
+    0, as the flow writes it); both sides must read the same bits.  A data bit that nothing reads can't change anything;
   - outputs: one free input per ROM bit, the same for both sides;
   - clock and address: outputs of both sides, to be proven equal like the design's own outputs.
 Why that is enough: the block is synchronous, its output after a clock edge depends only on contents and on clock and
@@ -35,14 +35,29 @@ def _init(cell: dict) -> str:
     return v.replace("x", "0").replace("z", "0").rjust(4608, "0")
 
 
+def _read_bits(mod: dict, name: str) -> tuple:
+    """The data bits of ROM cell `name` that a port or any cell's connection (its own inputs included) also names."""
+    used = {b for p in mod["ports"].values() for b in p["bits"]}
+    for n, c in mod["cells"].items():
+        for pin, bits in c["connections"].items():
+            if n != name or pin != "PORT_R_RD_DATA":
+                used |= set(bits)
+    q = mod["cells"][name]["connections"]["PORT_R_RD_DATA"]
+    if len(set(q)) != 9 or any(isinstance(b, str) for b in q):
+        raise ValueError(f"m9kproof: {name}: data pins tied together or to a constant")
+    return tuple(k for k, b in enumerate(q) if b in used)
+
+
 def roms(mod: dict) -> dict:
-    """{cell name: contents}, every ROM cell checked: exactly the known pins, all at full width."""
+    """{cell name: (data bits read, contents with every other bit 0)}, every ROM cell checked: exactly the known pins,
+    all at full width."""
     out = {}
     for n, c in mod["cells"].items():
         if c["type"] == ROM:
             if {p: len(b) for p, b in c["connections"].items()} != PINS or set(c["parameters"]) != {"INIT"}:
                 raise ValueError(f"m9kproof: {n}: not the ROM cell's pins and parameters")
-            out[n] = _init(c)
+            rd, v = _read_bits(mod, n), _init(c)          # v: bit 4607 first; word w bit k = v[4607 - (9 * w + k)]
+            out[n] = rd, "".join(x if (4607 - i) % 9 in rd else "0" for i, x in enumerate(v))
     return out
 
 

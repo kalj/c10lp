@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""#106 (F2): the M9K blocks of a bitstream, for the independent decoder (flow/sdecode.py), with the M9K entry on
+(C10LP_ENTRY106=1 with C10LP_GOALD=1; off by default).  From the bits alone, for each of the 56 sites whose block is used:
+  configuration, contents  lib/m9kblock.py: every named cell at its value, every other set cell of the block's band explained
+  address pins             each pin's port code (out/m9k_strict.json, two cells): exactly one line per pin
+  clock                    the global clock's cell for the block, and the row clock select of its region (the decoder's rule)
+Only a 512x9 ROM with all nine address pins connected is accepted; whatever doesn't fit is a problem, and a problem means no
+certificate.
+
+What this rests on (Kepler's review, #106, 31 Dec):
+  - The decompiler writes the clock as K.  That is right only because of the check here: the block's clock select, its global clock
+    cell, and a decoded row clock.  A decoded row clock has one meaning, the design's global clock: the rule knows that one select
+    code and requires its cleared cells; the bits of any other select fit no rule and are unknown to the decoder.
+  - Cells of the block that lie outside its band and never vary in Quartus's ROM builds can't be listed here.  The decoder's global
+    rule covers them: every bit that differs from the empty design has to be explained.  The same rule covers unused blocks.
+  - The proof takes the block as the library cell C10LP_M9K_ROM on both sides (same contents, address, clock).  That the hardware
+    block behaves as that cell (one clock of latency, no output register) is shown by Quartus's identical builds, not by the proof.
+A missing table (out/m9k_strict.json, out/entry106_codes.json) is an error, never an empty one.  The switches into and out of the block (entry_switches) are decoded like any other switch."""
+from __future__ import annotations
+
+import json
+import os
+
+import m9kblock
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(HERE, "out")
+SITES = [f"X{x}_Y{y}" for x in (13, 25) for y in range(1, 29)]
+CLOCK_CELL = (-24, -34)                                # LAB_CLK I5 -> BLK_CLK_BUF I5 (out/m9k_fixed.json clk_global)
+REGION = {13: 13, 25: 21}                              # the row clock region of each M9K column
+
+
+def enabled() -> bool:
+    return os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY106") == "1"
+
+
+def entry_switches() -> dict:
+    """{(source, destination): cells} of the M9K entry."""
+    d = json.load(open(os.path.join(OUT, "entry106_codes.json")))
+    return {tuple(h.split("->")): frozenset(tuple(c) for c in cells) for h, cells in d.items() if not h.startswith("_")}
+
+
+def port_codes() -> dict:
+    """{site: {address bit: {line: cells}}}"""
+    d = json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"]
+    return {s: {int(k): {int(ln): frozenset(m9kblock.cell(s, tuple(o)) for o in code) for ln, code in lines.items()}
+                for k, lines in x["ports"].items()} for s, x in d.items()}
+
+
+def clock_cell(site: str) -> tuple:
+    x, y = m9kblock._site(site)
+    f, u = CLOCK_CELL
+    return (m9kblock.m9kpatch.F[x] + f, *m9kblock._positions(y)[u])
+
+
+def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None) -> dict:
+    """{"blocks": {site: {"words", "address": {bit: line}}}, "set": cells, "clear": cells, "problems": [texts]}.
+    explained: the cells of the decoded switches; rowclocks: {(region, row)} of the decoded row clock selects."""
+    ports = port_codes() if ports is None else ports
+    out = {"blocks": {}, "set": set(), "clear": set(), "problems": []}
+    for site in SITES:
+        r = m9kblock.read(rbf, site)
+        if not r["used"]:
+            continue
+        bad, addr, mine = [], {}, set()
+        for k in range(9):
+            hit = [ln for ln, c in ports.get(site, {}).get(k, {}).items() if all(m9kblock.is_set(rbf, x) for x in c)]
+            if len(hit) == 1:
+                addr[k] = hit[0]
+                mine |= ports[site][k][hit[0]]
+            else:
+                bad.append(f"address pin {k}: {'no line' if not hit else f'lines {hit}'} decoded")
+        if len(set(addr.values())) != len(addr):
+            bad.append("two address pins on one line")
+        clk = clock_cell(site)
+        r = m9kblock.read(rbf, site, owned=mine | set(explained))
+        bad += r["problems"]
+        if r["layout"] != (18, 512) or any(w >> 9 for w in r["words"]):
+            bad.append(f"layout {r['layout']}: not a 512x9 ROM")
+        x, y = m9kblock._site(site)
+        if r["clock"] != "BUF" or not m9kblock.is_set(rbf, clk) or (REGION[x], y) not in rowclocks:
+            bad.append("the block isn't clocked from the global clock")
+        out["blocks"][site] = {"words": r["words"], "address": addr}
+        out["problems"] += [f"M9K {site}: {b}" for b in bad]
+        if r["layout"] == (18, 512) and r["clock"]:
+            on, off = m9kblock.block_cells(site, (18, 512), r["words"], r["clock"])
+            out["set"] |= on | mine | {clk}
+            out["clear"] |= off
+    return out
