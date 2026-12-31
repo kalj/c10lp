@@ -69,7 +69,8 @@ def _certified_out_starts(ssp: str, lib_out: dict) -> set:
 def strict_rom_site(design: dict, roms: dict):
     """#106: (site, {pass-through LUT: LABs}) for a strict design's ROM: the C10LP_ROM_SKIP-th ready site from D5
     (C10LP_ROM_SITE=X<x>_Y<y>: that one).  A data bit that can only be read in a few LABs ("near": q7 and q8 at most sites have
-    one way out) gets a pass-through LUT there, and its readers go anywhere."""
+    one way out) gets a pass-through LUT there, and its readers go anywhere.  An address bit that only a few LEs can drive ("from": bit 0, whose port
+    pin has 1 to 6 lines) gets one in such an LE; roms' address net is changed to its output."""
     if not roms:
         return None, {}
     if len(roms) > 1:
@@ -90,6 +91,11 @@ def strict_rom_site(design: dict, roms: dict):
                 d["inputs"][p] = f"romexit_{k}"
             design[f"rx{k}"] = dict(mask=0xAAAA, inputs={"DATAA": q}, net=f"romexit_{k}", registered=False, q=None, src=f"romexit_{k}")
             exits[f"rx{k}"] = near
+    for k, a in enumerate(rom["addr"]):
+        les = sites[site]["from"].get(str(k))
+        if les and not a.startswith("1'b"):
+            design[f"ra{k}"] = dict(mask=0xAAAA, inputs={"DATAA": a}, net=f"romentry_{k}", registered=False, q=None, src=f"romentry_{k}")
+            rom["addr"][k], exits[f"ra{k}"] = f"romentry_{k}", les
     return site, exits
 
 
@@ -112,7 +118,8 @@ def main() -> int:
     if carry:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
     design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
-    rom_site, rom_exits = strict_rom_site(design, ynet.roms(path, top)) if strict_rom() else (None, {})
+    roms = ynet.roms(path, top)
+    rom_site, rom_exits = strict_rom_site(design, roms) if strict_rom() else (None, {})
     chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
     if carry:
         by_src = {d["src"]: i for i, d in design.items()}
@@ -212,7 +219,6 @@ def main() -> int:
                 cells[f"r_{inst}"]["attributes"]["BEL"] = bel.replace("_LUT", "_FF")
     # M8: M9K ROMs (yosys/c10lp_m9k.txt): a M9K_ROM cell; its contents go to the assembler through the side file.
     # Data bits 0..3 only (M4K_BUFFER 0..3, the routes the corpus has)
-    roms = ynet.roms(path, top)
     used = {v for d in design.values() for v in d["inputs"].values()} | {out_net}
     for name, r in sorted(roms.items()):
         conn = {"CLK": [bit(r["clk"])]}

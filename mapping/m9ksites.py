@@ -75,6 +75,20 @@ def labs_reached(fw, starts, limit=8) -> list | None:
     return sorted(map(list, labs))
 
 
+def les_reaching(bw, wires, limit=16) -> list | None:
+    """The LEs [[x, y, LE], ...] whose output reaches one of these wires through at most one other wire, None if they sit in more
+    than `limit` LABs or are more than 40 (no need to steer the placer), or there are none."""
+    les, level = set(), set(wires)
+    for _ in range(2):
+        up = {u for w in level for u in bw.get(w, ())}
+        for u in up:
+            m = re.match(r"LE_BUFFER_X(\d+)_Y(\d+)_N0_I(\d+)$", u)
+            if m and int(m[3]) // 2 not in (13, 15):     # LE13 / LE15: carry chains only (nextpnr/region_row.py)
+                les.add((int(m[1]), int(m[2]), int(m[3]) // 2))
+        level = {u for u in up if not u.startswith("LE_BUFFER_")}
+    return sorted(map(list, les)) if les and len({e[:2] for e in les}) <= limit and len(les) <= 40 else None
+
+
 def match(want: dict) -> dict | None:
     """A different line for every address bit, or None."""
     at = {}
@@ -112,10 +126,11 @@ def build(entry, ports, bufs, switches) -> dict:
     buf = {int(k.split(",")[1]): int(k.split(",")[2]) for k in bufs if k.split(",")[0] == LAYOUT}
     if sorted(port) != list(range(NA)) or sorted(buf) != list(range(ND)) or any(b != k for k, b in buf.items()):
         raise SystemExit(f"m9ksites: ports {sorted(port)}, buffers {buf}: not one port code for every address bit and buffer k for data bit k")
-    fw = collections.defaultdict(list)
+    fw, bw = collections.defaultdict(list), collections.defaultdict(list)
     for h in switches:
         if "->" in h and h not in entry:
             fw[h.split("->")[0]].append(h.split("->")[1])
+            bw[h.split("->")[1]].append(h.split("->")[0])
     sites = {}
     for s in sorted(set(lines) | set(outs), key=lambda s: tuple(map(int, re.findall(r"\d+", s)))):
         p = {k: {ln: c for ln, c in sorted(port[k].items()) if ln in lines[s]} for k in range(NA)}
@@ -123,7 +138,8 @@ def build(entry, ports, bufs, switches) -> dict:
         used = sorted({ln for c in p.values() for ln in c})
         missing = [f"q{b}" for b in q if not q[b][1]] + ([] if match(p) else ["address"]) + (["clock"] if s in OTHER_CLOCK else [])
         near = {b: labs_reached(fw, q[b][1]) for b in q if q[b][1]}
-        sites[s] = {"near": {b: n for b, n in near.items() if n}, "ready": not missing, "missing": missing, "lines": {ln: lines[s][ln] for ln in used}, "ports": p, "outputs": q}
+        from_ = {k: les_reaching(bw, [u for ln in c for u in lines[s][ln]]) for k, c in p.items()}
+        sites[s] = {"near": {b: n for b, n in near.items() if n}, "from": {k: n for k, n in from_.items() if n}, "ready": not missing, "missing": missing, "lines": {ln: lines[s][ln] for ln in used}, "ports": p, "outputs": q}
     return sites
 
 
