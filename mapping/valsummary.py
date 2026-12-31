@@ -111,7 +111,8 @@ def main() -> int:
          "the flow were tuned on; with 0 false in this many, the false-certificate rate on that distribution is below "
          "about 3 / N per design (the rule of three).", "",
          f"Composition set (C3, `out/c3set_r73.json`): {sum(1 for v in c3.values() if v.get('certified'))} / "
-         f"{len(c3)} certified, {sum(1 for v in c3.values() if v.get('identical'))} bit-identical.", "",
+         f"{len(c3)} certified, {sum(1 for v in c3.values() if v.get('identical'))} bit-identical; two of them (c3_chain1, c3_chain2) "
+         "were wrong all the same, see the end of this page.", "",
          "## Every batch", "",
          "| Batch | Finished | Designs | Certified | Identical | Rechecked identical | Unverified | False | Tree |",
          "|---|---|---|---|---|---|---|---|---|"]
@@ -124,6 +125,11 @@ def main() -> int:
         for d in fl:
             day, why = CAUSE.get(d, ("?", "not recorded"))
             L.append(f"| {d} | `{name}` | {day} | {why} |")
+    # identical to Quartus's build, so no batch counts them: found from the source's side (#108)
+    for d in ("c3_chain1", "c3_chain2"):
+        L.append(f"| {d} | `c3set_r73` | 2026-12-31 | **bit-identical to Quartus, and wrong:** the source starts a register at 1, the device "
+                 "starts them all at 0; the value was dropped before our netlist, which is what Quartus gets too (#108). Such registers are "
+                 "refused now; the two designs, changed to start at 0, certify and are identical |")
     open(os.path.join(HERE, "docs", "VALIDATION.md"), "w").write("\n".join(L) + "\n")
     print(f"docs/VALIDATION.md: {len(rows)} batches; headline {head}")
     return 0

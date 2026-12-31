@@ -117153,7 +117153,12 @@
   "C4_X8_Y25_N0_I22->R4_X9_Y26_N0_I15": [],
   "C4_X9_Y25_N0_I20->R4_X6_Y25_N0_I29": [],
   "C4_X9_Y26_N0_I13->R4_X10_Y26_N0_I3": [],
-  "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I2": []
+  "IO_DATAIN_X1_Y0_N0_I0->C16_X2_Y1_N0_I2": [],
+  "C4_X6_Y0_N0_I34->LOCAL_INTERCONNECT_X6_Y0_N0_I7": "#74 (2026-12-31): only in the router's graph with the edge C4 entry on, and fewer than 10 corpus uses: its code couldn't be checked by the rate test",
+  "C4_X6_Y0_N0_I34->LOCAL_INTERCONNECT_X6_Y0_N0_I8": "#74 (2026-12-31): only in the router's graph with the edge C4 entry on, and fewer than 10 corpus uses: its code couldn't be checked by the rate test",
+  "LE_BUFFER_X11_Y4_N0_I30->R4_X7_Y4_N0_I28": "#74 (2026-12-31): only in the router's graph with the edge C4 entry on, and fewer than 10 corpus uses: its code couldn't be checked by the rate test",
+  "LE_BUFFER_X11_Y8_N0_I30->R4_X7_Y8_N0_I28": "#74 (2026-12-31): only in the router's graph with the edge C4 entry on, and fewer than 10 corpus uses: its code couldn't be checked by the rate test",
+  "LE_BUFFER_X11_Y12_N0_I30->R4_X7_Y12_N0_I28": "#74 (2026-12-31): only in the router's graph with the edge C4 entry on, and fewer than 10 corpus uses: its code couldn't be checked by the rate test"
  },
  "held_class_keys": {
   "C4|19|-1|-2|LOCAL_INTERCONNECT|23|x6y2": "#52 r3-161: a model-only cell set in every build (the class code may lack it)",

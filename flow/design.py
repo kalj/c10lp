@@ -110,11 +110,10 @@ def main() -> int:
              f"-top {top}; write_json out/{top}_ena.json"], "Yosys (enables in registers, for the proof)")
         sims = "read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v"
         prep = f"hierarchy -top {top}; proc; flatten; opt_clean; splitnets; rename -hide w:*dffeas* w:*lut* w:*.*"
-        pr = subprocess.run(["yosys", "-q", "-p",
-                             f"read_json out/{top}_ena.json; {sims}; {prep}; rename {top} gold; design -stash gold; "
+        pr = eqproof.run(f"read_json out/{top}_ena.json; {sims}; {prep}; rename {top} gold; design -stash gold; "
                              f"read_json out/{top}.json; {sims}; {prep}; rename {top} gate; design -stash gate; "
                              f"design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; "
-                             + eqproof.commands(10)], cwd=HERE, capture_output=True, text=True)
+                             "", eqproof.commands(10), cwd=HERE)
         if pr.returncode:
             print(pr.stdout[-800:] + pr.stderr[-800:])
             raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")
@@ -229,7 +228,7 @@ def main() -> int:
                                    capture_output=True, text=True)
             print("decode: " + (c.stdout.strip().splitlines() or ["(failed)"])[0])
             e = subprocess.run([sys.executable, "flow/snetlist.py", src, top, "--decoded", dec_], cwd=HERE, capture_output=True, text=True)
-            print("decompile: " + (e.stdout.strip().splitlines() or ["(failed)"])[-1])
+            print("\n".join("decompile: " + ln for ln in (e.stdout.strip().splitlines() or ["(failed)"])[-2 if "SOURCE EQ" in e.stdout or "against the source" in e.stdout else -1:]))
         # strict mode fails closed (external review 2026-12-11, T3 / T5): no certificate, an incomplete decode, no
         # proof, or a hop the assembler didn't model (other than D5's block-input mux, which the D5 bundle writes)
         why = []
@@ -278,8 +277,10 @@ def main() -> int:
     if "--no-check" in sys.argv and strict:
         # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
         # validation, not what makes it safe
-        print(f"-> {rbf}: certified by construction and independently checked (decode, proof); not cross-checked "
-              f"with Quartus (validation only)")
+        from_src = "SOURCE EQUIVALENT" in e.stdout         # Kepler, #108: the two are not the same claim
+        print(f"-> {rbf}: certified by construction and independently checked (decode, proof) "
+              + ("against the source" if from_src else "against the synthesized netlist only: its equivalence to the source is undecided")
+              + "; not cross-checked with Quartus (validation only)")
         return 0
     if "--no-check" in sys.argv:
         # no Quartus: certify.py grades every routing hop by its evidence (in testing: no wrong file certified so

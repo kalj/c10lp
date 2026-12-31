@@ -38,7 +38,8 @@ uncertified flow remains for developers (`DEV_UNCERTIFIED=1`; its files are neve
 reached: random designs placed anywhere on the die certify at a high rate (300 / 300 small ones, 60 / 60 with about
 100 registers), every one bit-identical to Quartus; strict mode covers 50.5% of the LAB routing PIPs Quartus is seen to
 use (the Coverage track aims at 99%); since the #60 fixes (2026-12-17) over 13,000 certified designs have been compared
-with Quartus, every one bit-identical, with no false certificate; seven strict-certified designs from all four
+with Quartus, every one bit-identical (on 2026-12-31 three older holes in the certificate were found and closed, #108: two
+certified test designs from 10 December, identical to Quartus, were wrong); seven strict-certified designs from all four
 quadrants of the die passed on the board (2026-12-18); a fresh clone reproduces the examples byte for byte.
 
 **How reliable is it?** Fresh random designs are built in strict mode and every certified file is compared bit for bit
@@ -72,7 +73,7 @@ the file and `decompile: EQUIVALENT`. The bitstream is `out/ypnr_<TOP>.rbf`.
 
 **Your design.** One Verilog module with these port names:
 
-- `K`: the 48 MHz clock (the Vidor's iCLK); registers are clocked on `K`;
+- `K`: the 48 MHz clock (the Vidor's iCLK); registers are clocked on `K`'s rising edge and start at 0 (any other clock or a starting value of 1 is refused);
 - `A`, `B`, `C`, `D`: inputs from header pins D1, D2, D3, D4;
 - `Q`: the output, header pin D5.
 
@@ -272,8 +273,8 @@ Older code, file names and issues use some earlier terms; they are listed in the
 | **class-solved / class-measured / pooled** | feature bits solved or measured for the PIP's class key and applied at every position of the class, not measured at this one. Together: **class-carried** | solved / measured for its class, pooled corner |
 | **rule tier** | feature bits from goal C's structural rule, applied at a position (also carried, not measured there) | rule |
 | **strict table** | the PIPs strict mode may route over (`out/strict_switches_goald.json`) | certified PIPs |
-| **certificate** | a design whose every PIP is in the strict table, whose bitstream decodes with no unknown bits, and whose decompiled netlist Yosys proves equivalent to the source. Says nothing about Quartus. Its rules exclude routing through uncertified PIPs or hops Quartus was never seen to route; a refused route made of certified PIPs, the LUT input order and LE configuration rest on identical-build evidence instead (29,489 designs, 0 different; Kepler on #89) | certified by construction |
-| **cross-check** | our bitstream compared with Quartus's build of the same design (our routing forced): **identical** or **different**. A certified design whose cross-check differs is a **false certificate** | Quartus check |
+| **certificate** | a design whose every PIP is in the strict table, whose bitstream decodes with no unknown bits, and whose decompiled netlist Yosys proves equivalent to the netlist Yosys synthesized. That netlist is itself compared with the source: proven equal, or reported as undecided in the result line; a difference shown within 20 cycles of power-up is refused (since 2026-12-31). Says nothing about Quartus. Its rules exclude routing through uncertified PIPs or hops Quartus was never seen to route; a refused route made of certified PIPs, the LUT input order and LE configuration rest on identical-build evidence instead (29,489 designs, 0 different; Kepler on #89) | certified by construction |
+| **cross-check** | our bitstream compared with Quartus's build of the same design (our routing forced): **identical** or **different**. A certified design whose cross-check differs, or whose circuit isn't the source's, is a **false certificate** | Quartus check |
 | **rim** | a PIP with an end at X <= 2, X >= 37, Y1, Y28 or in the hole's class (`lib/rim.py`); where the first flaws were found, 18 of which were withdrawn as chance verdicts (DECISIONS 2026-12-29); the rim rule stays as an instrument. **Not the same as the edge position class** | (new) |
 | **edge** (position class) | LAB positions with X <= 1, X >= 38, Y <= 1 or Y >= 25 (`indegree.pclass`); one of the position classes a class key is split by. Differs from the rim: it has rows 25-27 but not X2, X37 or the hole. Related: **edgecol** (X4-5, X36-38), a class of its own in the entry cuts (#78) | |
 | **flaw** | a PIP that was in the strict table and whose feature bits were shown wrong: by a cross-check against real builds, by a missing near bit, or by a far flag that was replicated and whose bit stayed with the PIP in the attribution test. A flag from one probe run alone is no flaw, and neither is a replicated flag whose bit moves with the next hop (a companion) (`docs/goal_d/FLAWS.md`) | faulty code |
