@@ -25,16 +25,9 @@ RES = os.environ.get("RV_RES", os.path.join(OUT, "romval.json"))
 
 
 def partial(rnd: random.Random) -> tuple:
-    """RV_PARTIAL=1: (words, address expression) of a ROM that leaves address pins unconnected: 16 to 256 words, or 512 words
-    with one to five address bits tied to 0 or 1."""
+    """RV_PARTIAL=1: (words, address expression) of a ROM of 16 to 256 words: the top address pins stay unconnected."""
     n = rnd.randrange(4, 9)
-    if rnd.random() < 0.5:
-        return 1 << n, f"a[{n - 1}:0]"
-    tied, k, bits = set(rnd.sample(range(9), 9 - n)), 0, []
-    for i in range(9):
-        bits.append(f"1'b{rnd.randrange(2)}" if i in tied else f"a[{k}]")
-        k += i not in tied
-    return 512, "{" + ", ".join(reversed(bits)) + "}"
+    return 1 << n, f"a[{n - 1}:0]"
 
 
 def source(top: str, rnd: random.Random, words: int = 512, addr: str = "a") -> str:

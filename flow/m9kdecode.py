@@ -4,7 +4,8 @@
   configuration, contents  lib/m9kblock.py: every named cell at its value, every other set cell of the block's band explained
   address pins             each pin's port code (out/m9k_strict.json, two cells): exactly one line per pin, or none of its codes'
                            cells set: the pin is unconnected and reads 1 (a ROM of fewer than 512 words; Quartus's builds of such
-                           ROMs hold word w at w | those bits, and examples/rom.v read right on the board, 16 of 16)
+                           ROMs hold word w at w | those bits, and examples/rom.v read right on the board, 16 of 16).  Only the
+                           top pins: a lower constant address bit Quartus connects to a constant, so there is no build to compare with
   clock                    the global clock's cell for the block, and the row clock select of its region (the decoder's rule)
 Only a 512x9 ROM is accepted; whatever doesn't fit is a problem, and a problem means no
 certificate.
@@ -75,6 +76,8 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None) -> dict:
             else:
                 bad.append(f"address pin {k}: {'no line' if not hit else f'lines {hit}'} decoded")
         used = [ln for ln in addr.values() if ln is not None]
+        if [k for k in addr if addr[k] is None] != list(range(len(used), 9)):
+            bad.append(f"unconnected address pins {[k for k in addr if addr[k] is None]}: not the top ones only")
         if len(set(used)) != len(used):
             bad.append("two address pins on one line")
         clk = clock_cell(site)

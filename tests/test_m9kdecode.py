@@ -69,9 +69,12 @@ F = {"no row clock": (good, set()), "the row clock of the other region": (good, 
      "a stray bit in the band": (write({B.cell(site, (260, -20))}, (), good), rc)}
 quiet = [k for k, (b, c) in F.items() if not D.decode(b, set(), c, ports)["problems"]]
 check(f"{len(F)} faulty blocks are each a problem", not quiet, quiet)
-z = D.decode(write((), ports[site][3][13] | ports[site][8][18], good), set(), rc, ports)
-check("two pins without any cell of their codes: unconnected, no problem", not z["problems"] and z["blocks"][site] == {
-    "words": words, "address": {k: None if k in (3, 8) else 10 + k for k in range(9)}}, z["problems"])
+for pins in ((3,), (0,), (3, 8), (6, 7)):
+    z = D.decode(write((), set().union(*(ports[site][k][10 + k] for k in pins)), good), set(), rc, ports)
+    check(f"pins {pins} unconnected, not the top ones: a problem", z["problems"], z["blocks"])
+z = D.decode(write((), ports[site][7][17] | ports[site][8][18], good), set(), rc, ports)
+check("the two top pins without any cell of their codes: unconnected, no problem", not z["problems"] and z["blocks"][site] == {
+    "words": words, "address": {k: None if k in (7, 8) else 10 + k for k in range(9)}}, z["problems"])
 z = D.decode(write({B.cell(site, (260, -20))}, (), good), {B.cell(site, (260, -20))}, rc, ports)
 check("the same bit is accepted as part of a decoded switch", not z["problems"], z["problems"])
 edges = {f"frame {f:+d}": D.decode(write({B.cell(site, (f, -20))}, (), good), set(), rc, ports)["problems"] for f in (-16, -15, 283, 284)}

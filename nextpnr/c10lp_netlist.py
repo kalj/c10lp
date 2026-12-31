@@ -239,6 +239,10 @@ def main() -> int:
         conn = {"CLK": [bit(r["clk"])]}
         if r["clk"] != clk:
             raise SystemExit(f"{name}: the ROM's clock must be the design's clock")
+        tied = [j for j, a in enumerate(r["addr"]) if a.startswith("1'b")]
+        if strict_rom() and tied != list(range(9 - len(tied), 9)):
+            raise SystemExit(f"{name}: address bits {tied} are constant: only the top ones may be (a ROM of fewer words), Quartus "
+                             "connects lower ones differently and there is no build to compare with")
         for j, a in enumerate(r["addr"]):
             if a.startswith("1'b"):
                 # a constant address bit stays unconnected: an M9K address pin without a route reads 1, and Quartus
