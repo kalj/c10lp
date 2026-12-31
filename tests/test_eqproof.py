@@ -93,14 +93,20 @@ def hinted(src: str, hint: str, net: str = "x ^ B") -> bool:
     with tempfile.NamedTemporaryFile("w", suffix=".v") as f:
         f.write(head.format("gold", same + src) + head.format("gate", same + f"assign Q = {net};"))
         f.flush()
-        load = f"read_verilog {f.name}; proc; opt_clean; splitnets; cd gate; add -wire f 1; connect -set f {hint}; cd ..; "
-        got = [E.run(load, cmd).returncode == 0 for cmd in (at_once, E.commands(2))]
+        with tempfile.TemporaryDirectory() as td:
+            load = E.with_hints(f"read_verilog {f.name}; proc; opt_clean; splitnets; ", [("f", hint)], os.path.join(td, "h.json"))
+            got = [E.run(load, cmd).returncode == 0 for cmd in (at_once, E.commands(2))]
     return got[0] if got[0] == got[1] else None
 
 
 # Kepler (#113): hints for registers that synthesis removed are points to prove, so a false one is refused however plausible it looks
 check("a true hint: a flag that can't rise", hinted("reg f = 0; always @(posedge K) f <= f & A; assign Q = x ^ B ^ f;", "1'0") is True)
 check("a true hint: a copy of another register", hinted("reg f = 0; always @(posedge K) f <= A ^ n[0]; assign Q = f ^ B;", "x") is True)
+check("a true hint: the inverse of another register, which starts at 1", hinted("reg f = 1; always @(posedge K) f <= ~(A ^ n[0]); assign Q = ~f ^ B;", "~x") is True)
+for what, src, hint in (("the inverse, but both start at 0", "reg f = 0; always @(posedge K) f <= ~(A ^ n[0]); assign Q = ~f ^ B;", "~x"),
+                        ("the inverse except on a rare input", "reg f = 1; always @(posedge K) f <= ~(A ^ n[0] ^ (n == 9 & B)); assign Q = ~f ^ B;", "~x"),
+                        ("equal, called the inverse", "reg f = 0; always @(posedge K) f <= A ^ n[0]; assign Q = f ^ B;", "~x")):
+    check(f"a false hint is refused: {what}", hinted(src, hint) is False)
 for what, src, hint in (("a sticky flag after 40,000 cycles", "reg f = 0; always @(posedge K) f <= f | (n == 40000); assign Q = x ^ B ^ f;", "1'0"),
                         ("a flag that a rare input sets", "reg f = 0; always @(posedge K) f <= n == 7 & ~A & B; assign Q = x ^ B ^ f;", "1'0"),
                         ("a flag set in cycle 5 only", "reg f = 0; reg [3:0] t = 0; always @(posedge K) begin if (!t[3]) t <= t + 1; f <= t == 4; end assign Q = x ^ B ^ f;", "1'0"),
