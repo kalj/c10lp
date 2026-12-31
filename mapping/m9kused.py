@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""#106 (Kepler's review, criterion 6): how many of the M9K entry's switches and of the address pins' port codes at the usable sites
+have been used in a certified design identical to Quartus's build.  The rest stands on the gate (rules, sweep, dual) alone.
+
+  m9kused.py RECORDS.json [...] [--out FILE]      (romval.py's records; needs the designs' files in out/)
+
+A design counts only if its two files, ours and Quartus's, compare identical again here, and its decoded switches belong to our file."""
+import collections
+import hashlib
+import json
+import os
+import pickle
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+import m9kblock  # noqa: E402
+import m9kdecode  # noqa: E402
+import ycheck  # noqa: E402
+
+OUT = os.path.join(HERE, "out")
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    dest = a[a.index("--out") + 1] if "--out" in a else None
+    tops = {k for f in a if f.endswith(".json") and f != dest for k, r in json.load(open(f)).items() if r["certified"] and r["identical"]}
+    ready = {s for s, x in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x["ready"]}
+    codes = {(s, k, ln): c for s, p in m9kdecode.port_codes().items() if s in ready for k, lines in p.items() for ln, c in lines.items()}
+    entry, near = m9kdecode.entry_switches(), {}
+    for h in entry:                                      # the site a switch belongs to: the M9K node's
+        near[h] = next((f"X{x}_Y{y}" for n in h for x, y in [n.split("_X")[1].split("_N")[0].split("_Y")] if x in ("13", "25")), None)
+    sw, pc, left = collections.Counter(), collections.Counter(), []
+    for t in sorted(tops):
+        try:
+            mine, q = (open(os.path.join(OUT, n), "rb").read() for n in (f"ypnr_{t}.rbf", f"quartus_{t}_forced.rbf"))
+            d = pickle.load(open(os.path.join(OUT, f"decoded_{t}.pkl"), "rb"))
+        except FileNotFoundError as e:
+            left.append(f"{t}: no {os.path.basename(e.filename)}")
+            continue
+        if ycheck.whole_file(mine, q) or d["sha256"] != hashlib.sha256(mine).hexdigest():
+            left.append(f"{t}: the files in out/ aren't those of the record")
+            continue
+        sw.update(h for h in d["result"]["switches"] if h in entry)
+        for s in ready:
+            if m9kblock.read(mine, s)["used"]:
+                pc.update(x for x, c in codes.items() if x[0] == s and all(m9kblock.is_set(mine, y) for y in c))
+    usable = {h for h in entry if near[h] in ready}
+    res = {"designs": len(tops) - len(left), "left out": left,
+           "entry switches": len(entry), "of them at usable sites": len(usable), "entry switches used": len(sw),
+           "used at usable sites": len(set(sw) & usable), "uses of the used ones, total": sum(sw.values()),
+           "port codes at usable sites": len(codes), "port codes used": len(pc), "sites": len(ready),
+           "port codes used per site": {s: sum(x[0] == s for x in pc) for s in sorted(ready)}}
+    print("\n".join(f"{k}: {v if not isinstance(v, list) else len(v)}" for k, v in res.items() if k != "port codes used per site"))
+    n = sorted(res["port codes used per site"].values())
+    print(f"port codes used per site: {n[0]} to {n[-1]}, median {n[len(n) // 2]}")
+    if dest:
+        json.dump(res, open(dest, "w"), indent=1)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
