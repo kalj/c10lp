@@ -16,11 +16,13 @@ and the regions start again.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
+import threading
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 OUT = os.path.join(HERE, "out")
@@ -33,8 +35,29 @@ NPNR = os.environ.get("NEXTPNR_BIN", os.path.join(HERE, "..", "nextpnr", "build"
 # thousands (rd410: 36,000 in 60 s).  Router1's cap was 5000 until 2026-12-31: at a ROM's address inputs an arc takes 0.3 s, so the
 # 900 s safety timeout always came first and the design never got a second seed (#106: 8 of 12 such ROMs certify with 600).
 R2_MAX_ITER = int(os.environ.get("C10LP_R2_MAXITER", "1000"))
+# The first attempt at each connection counts too, so the cap grows with the design: with 600 alone, one of more than 600 connections (the
+# UART: 765, SERV: 3,401) could never finish on router1.
 R1_MAX_ARCS = int(os.environ.get("C10LP_R1_MAXARCS", "600"))
-CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]
+R1_ARCS_EACH = 3
+
+
+def connections(netlist: dict) -> int:
+    """the input bits that aren't constants"""
+    return sum(1 for m in netlist.get("modules", {}).values() for c in m.get("cells", {}).values() for p, bits in c.get("connections", {}).items()
+               if c["port_directions"].get(p) == "input" for b in bits if not isinstance(b, str))
+
+
+def r1_cap(netlist: dict) -> int:
+    """router1's cap for a design: three routes per connection, at least R1_MAX_ARCS."""
+    return max(R1_MAX_ARCS, R1_ARCS_EACH * connections(netlist))
+
+
+# In a design of more connections than this router2 gets the seeds and router1 none: on SERV (3,800) router1 had 2,000 left after 11,000
+# routes, router2 finished each of five placements within 40 iterations (#96); the UART's boxes were all routed by router2 too.
+LARGE = 600
+
+
+CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]      # route() sets router1's for the design
 
 
 R2_SEEDS = 4                                              # router2 seeds per round, independent of NPNR_PAR (#10)
@@ -53,7 +76,42 @@ def run(cmd, log, env, timeout=900):
                              f"would depend on the machine's speed; stopping")
 
 
+# A route that misses the 100 MHz target is complete and correct, only slower.  The target is there to keep nets short; the clock is
+# 48 MHz, and Quartus's timing check (ycheck.py --timing) judges against that.  nextpnr's delays are nominal, so with a margin:
+SLOW_OK = float(os.environ.get("C10LP_SLOW_OK", "60"))   # MHz, nextpnr's own estimate; 0: only routes that meet the target
+
+
+def fmax(text: str) -> float | None:
+    """The estimate of the slowest clock after routing, from nextpnr's log (the last one it prints for each clock)."""
+    last = {m[1]: float(m[2]) for m in re.finditer(r"Max frequency for clock\s+'([^']+)':\s+([\d.]+) MHz", text)}
+    return min(last.values()) if last else None
+
+
+def binary() -> str:
+    """The first 16 digits of the nextpnr binary's sha256: `make strict-db` copies build/ over build-strict/, so a patched binary put only
+    in the latter was silently replaced (31 Dec: runs described as patched weren't, and a placer hang came back)."""
+    try:
+        with open(NPNR, "rb") as f:
+            return hashlib.file_digest(f, "sha256").hexdigest()[:16]
+    except OSError:
+        return "?"
+
+
 def main() -> int:
+    """route(); if it finds nothing that meets the target, the fastest complete route it saw (#96: the UART in three small boxes)."""
+    slow = {}
+    print(f"nextpnr binary: {binary()}", flush=True)
+    rc = route(slow)
+    if rc and slow.get("mhz", 0) >= SLOW_OK > 0:
+        print(f"round {slow['round']}: routed with {slow['how']}, slower than the target: {slow['mhz']:.0f} MHz by nextpnr's estimate", flush=True)
+        os.replace(slow["file"], slow["routed"])
+        return subprocess.run([sys.executable, os.path.join(HERE, "nextpnr", "npnr2asm.py"), slow["routed"], *slow["args"]]).returncode
+    if slow.get("file") and os.path.exists(slow["file"]):
+        os.remove(slow["file"])
+    return rc
+
+
+def route(slow: dict) -> int:
     args = sys.argv[1:]
     opt = lambda k, d: args[args.index(k) + 1] if k in args else d
     netlist, side, top = [a for i, a in enumerate(args) if not a.startswith("--") and
@@ -65,13 +123,36 @@ def main() -> int:
     probed, widened = {}, {}
     regions_path = netlist.replace(".json", "_regions.json")
     regions = json.load(open(regions_path))
+    size = json.load(open(netlist))
+    CAPS[-1] = str(r1_cap(size))
+    large = connections(size) > LARGE
+    first = os.environ.get("C10LP_ROUTER", "router2" if large else "router1")
     work = os.path.join(OUT, f"npnr_{top}_io_regions.json")
     routed, log = os.path.join(OUT, f"npnr_{top}_routed.json"), os.path.join(OUT, f"npnr_{top}.log")
     env = dict(os.environ, C10LP_REGION=region, C10LP_CELL_REGIONS=work)
     # a real timing target (the default 12 MHz makes detours free: cnt_sclr's routes wandered from X6 to X30, through
     # many rarely used hops); timing-driven placement and routing then keep nets short
+    lock = threading.Lock()
     base = [NPNR, "--device", "10CL016", "--json", netlist, "--pre-place", os.path.join(HERE, "nextpnr", "region_row.py"),
             "--freq", opt("--freq", "100")]
+
+    def routes(seed: int, router: str, out: str, lg: str) -> int:
+        """One nextpnr run; 0 if it routed and met the target.  A complete route that only misses the target: 1, remembered if it is
+        the fastest so far."""
+        rc = run(base + ["--seed", str(seed), "--router", router, "--timing-allow-fail", "--write", out], lg, env)
+        if rc or "FAIL at" not in (text := open(lg).read()):
+            return rc
+        got = {m[1]: m[2] for m in re.finditer(r"Max frequency for clock\s+'([^']+)':\s+[\d.]+ MHz \((PASS|FAIL)", text)}
+        if "FAIL" not in got.values():
+            return 0                                     # only the estimate before routing missed it
+        with lock:
+            rank = (mhz := fmax(text) or 0, -rnd, router != "router2", -seed)      # equal speeds: not by which run ended first
+            if rank <= slow.get("rank", (0,)):
+                os.remove(out)
+            else:
+                os.replace(out, f"{routed}.slow")
+                slow.update(rank=rank, mhz=mhz, round=rnd, how=f"{router}, seed {seed}", file=f"{routed}.slow", routed=routed, args=[side, top])
+        return 1
     for rnd in range(rounds):
         json.dump(regions, open(work, "w"))
         net = None
@@ -85,8 +166,7 @@ def main() -> int:
         for b0 in range(1, seeds + 1, par):
             batch = list(range(b0, min(b0 + par, seeds + 1)))
             with cf.ThreadPoolExecutor(len(batch)) as ex:
-                rcs = list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", os.environ.get("C10LP_ROUTER", "router1"), "--write",
-                                                         f"{routed}.s{sd}"], f"{log}.s{sd}", env), batch))
+                rcs = list(ex.map(lambda sd: routes(sd, first, f"{routed}.s{sd}", f"{log}.s{sd}"), batch))
             ok = [sd for sd, rc in zip(batch, rcs) if rc == 0]
             for sd in batch:
                 if not ok or sd != ok[0]:
@@ -116,13 +196,12 @@ def main() -> int:
         # time limit with 1-3 arcs left (4 of 7 unroutable in the 60-design M6 measurement)
         # a fixed number of seeds (issue #10: it was NPNR_PAR, so the output could depend on a parallelism setting),
         # run NPNR_PAR at a time; the lowest seed that routes wins
-        r2 = list(range(1, R2_SEEDS + 1))
+        r2 = [] if large and first == "router2" else list(range(1, R2_SEEDS + 1))       # a large design had router2 on every seed
         rcs = []
         for b0 in range(0, len(r2), par):
             batch = r2[b0:b0 + par]
             with cf.ThreadPoolExecutor(len(batch)) as ex:
-                rcs += list(ex.map(lambda sd: run(base + ["--seed", str(sd), "--router", "router2", "--write",
-                                                          f"{routed}.r{sd}"], f"{log}.r{sd}", env), batch))
+                rcs += list(ex.map(lambda sd: routes(sd, "router2", f"{routed}.r{sd}", f"{log}.r{sd}"), batch))
         ok = [sd for sd, rc in zip(r2, rcs) if rc == 0]
         for x in r2:
             if not ok or x != ok[0]:
@@ -135,6 +214,8 @@ def main() -> int:
             print(f"round {rnd}: routed with router2, seed {ok[0]}", flush=True)
             return subprocess.run([sys.executable, os.path.join(HERE, "nextpnr", "npnr2asm.py"), routed, side,
                                    top]).returncode
+        if large and slow.get("mhz", 0) >= SLOW_OK > 0:
+            return 1                                     # a complete route: more rounds would cost minutes each, for speed only
         if net is None:
             # a placement that can't be legalised (tight pin-fed LAB sets under the LAB control rule: rd451 / rd457 /
             # rd459): widen that cell's set by the whole current region and try again
@@ -161,6 +242,19 @@ def main() -> int:
             os.remove(placed)
         rcp = run(base + ["--seed", str(seeds), "--no-route", "--write", placed], log + ".place", env)
         if rcp != 0 or not os.path.exists(placed):
+            # #115: the diagnosis run (the last seed) may not legalise a placement that other seeds found (tight
+            # pin-fed LAB sets, as above): a placement failure of this round, widened the same way; the round limit
+            # stays the stop (b3 / b6 / b10 of the UART benchmark ended here)
+            mp = re.search(r"Unable to find legal placement for cell '([^']+)'", open(log + ".place").read())
+            own = mp and (mp.group(1)[2:] if mp.group(1).startswith("r_") else mp.group(1))
+            if own and own in regions and not widened.get(own):
+                x0, y0, x1, y1 = map(int, region.split(","))
+                add = [[x, y] for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
+                regions[own] = regions[own] + [l for l in add if l not in regions[own] and len(l) == 2]
+                widened[own] = True
+                print(f"round {rnd}: net {net} fails; the place-only run can't place {own}: its LAB set widened to the "
+                      f"region {region}", flush=True)
+                continue
             print(f"round {rnd}: the place-only run failed (exit {rcp}):\n{open(log + '.place').read()[-400:]}")
             return 1
         mod = next(iter(json.load(open(placed))["modules"].values()))

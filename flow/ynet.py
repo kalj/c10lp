@@ -128,6 +128,88 @@ def chains(luts: dict, regs: dict, ports: dict) -> tuple[list, set]:
     return out, used
 
 
+PASS_LES = (13, 15)                                        # LEs whose output buffers have few certified exits (#100)
+
+
+def pass_carry(path: str, top: str, max_len: int = 48, skip_output: bool = False) -> int:
+    """#100: long carry chains skip LE13 / LE15, whose sums rarely route over certified switches: an element that only
+    passes the carry on (carry-out = carry-in for any a, b; its sum read by nothing) is put there, in Yosys's netlist
+    itself, so the source check, the decompile proof and Quartus's build all see it.  Chains of up to 13 LEs stay as they
+    are (c10lp_netlist.py keeps them off the two LEs), and so does one that would grow past max_len, the longest chain
+    validated.  skip_output: nor the chain with a member that drives an output pin (few LEs reach the pin, and the shifted
+    member may miss them all).  Rewrites the file; -> the number of elements added."""
+    luts, regs, ports, dirs = read(path, top)
+    pins = {b for p, bits in ports.items() if dirs[p] == "output" for b in bits}
+    pins |= {r["d"] for r in regs.values() if r["q"] in pins}
+    if not any(L.get("arith") for L in luts.values()):
+        return 0
+    net = json.load(open(path))
+    mod = net["modules"][top]
+    cells, names = mod["cells"], mod["netnames"]
+    top_bit = max([b for n in names.values() for b in n["bits"] if isinstance(b, int)]
+                  + [b for c in cells.values() for v in c["connections"].values() for b in v if isinstance(b, int)])
+    read_by = {v for L in luts.values() for v in L["inputs"].values()} | {r["d"] for r in regs.values()} \
+        | {v for r in regs.values() for k, v in r.items() if k in ("ena", "clrn", "sclr")}
+    added = 0
+    for ch in chains(luts, regs, ports)[0]:
+        n = len(ch) + (luts[ch[-1]]["arith"]["cout"] in read_by)      # a carry-out read by logic takes one more LE (pack())
+        slots = [s for s in range(2 * n + 2) if s % 16 not in PASS_LES][:n]
+        if slots[-1] + 1 > max_len or (skip_output and pins & {luts[c]["out"] for c in ch}):
+            continue
+        for i, s in enumerate(slots[:-1]):
+            if slots[i + 1] == s + 1:
+                continue
+            # the element takes over the old carry-out net, so whatever reads it (the next LE, logic) needs no change
+            prev, old = cells[ch[i]], cells[ch[i]]["connections"]["CO"]
+            carry, total = top_bit + 1, top_bit + 2
+            top_bit += 2
+            prev["connections"]["CO"] = [carry]
+            name = f"{ch[i]}$pass"
+            cells[name] = dict(hide_name=1, type="C10LP_ALU", attributes={}, parameters={"MASK": format(0xF0F0, "016b"), "CHAIN_START": "0" * 32},
+                               port_directions={"A": "input", "B": "input", "CI": "input", "S": "output", "CO": "output"},
+                               connections={"A": ["0"], "B": ["0"], "CI": [carry], "S": [total], "CO": old})
+            for net_, b in ((f"{name}_ci", carry), (f"{name}_s", total)):
+                names[net_] = dict(hide_name=1, bits=[b], attributes={})
+            added += 1
+    if added:
+        json.dump(net, open(path, "w"), indent=1)
+    return added
+
+
+def buffer_output(path: str, top: str) -> int:
+    """#100: an output pin driven by a member of a carry chain (a counter's top bit) gets an LE of its own that only passes the
+    signal on.  Few LEs reach the pin, and the member's place in its chain is fixed, so it may be none of them.  Rewrites Yosys's
+    netlist, as pass_carry(); -> the number of LEs added."""
+    luts, regs, ports, dirs = read(path, top)
+    chained = {L["out"] for L in luts.values() if L.get("arith")}
+    chained |= {r["q"] for r in regs.values() if r["d"] in chained}
+    net = json.load(open(path))
+    mod = net["modules"][top]
+    top_bit = max([b for n in mod["netnames"].values() for b in n["bits"] if isinstance(b, int)]
+                  + [b for c in mod["cells"].values() for v in c["connections"].values() for b in v if isinstance(b, int)])
+    added = 0
+    for p, bits in ports.items():
+        if dirs[p] != "output" or not chained & set(bits):
+            continue
+        old = list(mod["ports"][p]["bits"])
+        for i, b in enumerate(bits):
+            if b not in chained:
+                continue
+            top_bit += 1
+            mod["cells"][f"{p}_{i}$pass"] = dict(
+                hide_name=1, type="cyclone10lp_lcell_comb", attributes={}, parameters={"lut_mask": format(0xFF00, "016b"), "sum_lutc_input": "datac"},
+                port_directions={"dataa": "input", "datab": "input", "datac": "input", "datad": "input", "combout": "output"},
+                connections={"dataa": ["1"], "datab": ["1"], "datac": ["1"], "datad": [old[i]], "combout": [top_bit]})
+            mod["ports"][p]["bits"][i] = top_bit
+            added += 1
+        # the pin's name goes with the pin; the chain's net keeps a name, for the proofs' pairing of registers
+        mod["netnames"][f"{p}$chain"] = dict(hide_name=1, bits=old, attributes=mod["netnames"].get(p, {}).get("attributes", {}))
+        mod["netnames"][p] = dict(hide_name=0, bits=list(mod["ports"][p]["bits"]), attributes={})
+    if added:
+        json.dump(net, open(path, "w"), indent=1)
+    return added
+
+
 def roms(path: str, top: str) -> dict:
     """M8: the netlist's M9K ROMs: {name: {"init": 512 words of 9 bits (x = 0), "addr": [9 nets or 1'b0/1'b1],
     "clk": net, "data": [9 nets or None]}}."""

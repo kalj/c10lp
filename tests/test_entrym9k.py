@@ -68,7 +68,12 @@ with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
     f.flush()
     got = E.E.findings(f.name)
 check("a findings file: classes, hops and lists are read, 'look at' sections aren't", got == {"A->B", "C->D", "E->F", "I->J"}, got)
-check("the flag is off by default", "entry106" not in S.entries() and "C10LP_ENTRY106" not in tablefp.settings())
+check("by default as tablefp.ROM_DEFAULT says, in the certifier and in the fingerprint",
+      ("entry106" in S.entries()) == ("C10LP_ENTRY106" in tablefp.settings()) == (tablefp.ROM_DEFAULT == "1"))
+G = {"C10LP_GOALD": "1"}
+check("the setting overrules the default, and goal D is needed", tablefp.rom_on({**G, "C10LP_ENTRY106": "1"}) and not tablefp.rom_on({**G, "C10LP_ENTRY106": "0"})
+      and not tablefp.rom_on({"C10LP_ENTRY106": "1"}) and tablefp.rom_on({**G, "C10LP_ENTRY106": ""}) == tablefp.rom_on(G) == (tablefp.ROM_DEFAULT == "1"))
+os.environ["C10LP_ENTRY106"] = "0"
 
 p = os.path.join(HERE, "out", "entry106_codes.json")
 if not os.path.exists(p):

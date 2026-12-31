@@ -41,6 +41,15 @@ DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10L
                "C10LP_PREFER": "", "C10LP_GOALD_LONG": "1", "C10LP_ENTRY71": "1"}   # (#59: on by default in goal D since 2026-12-18, Karl; #71 entry since 2026-12-23, Karl)
 
 
+ROM_DEFAULT = "0"          # #106: ROMs in the M9K blocks, off by default; turning it on is Karl's decision
+
+
+def rom_on(env: dict | None = None) -> bool:
+    """Are ROMs in the M9K blocks supported (C10LP_ENTRY106; goal D only)?  The one place that knows the default."""
+    env = os.environ if env is None else env
+    return env.get("C10LP_GOALD") == "1" and (env.get("C10LP_ENTRY106") or ROM_DEFAULT) == "1"
+
+
 def settings(env=None) -> dict:
     """The effective values of the database-shaping settings in env (default: the environment)."""
     env = os.environ if env is None else env
@@ -63,7 +72,7 @@ def settings(env=None) -> dict:
         s["C10LP_ENTRY74"] = env.get("C10LP_ENTRY74", "1") or "1"       # #74's edge C4 entry: on by default since 2026-12-31 (Karl), =0 turns it off
         if env.get("C10LP_ENTRY74_SEEN") == "1":                     # only its switches used in an identical design (Kepler)
             s["C10LP_ENTRY74_SEEN"] = "1"
-        if env.get("C10LP_ENTRY106") == "1":                         # #106's M9K outputs: likewise
+        if rom_on(env):                                              # #106: listed only when on
             s["C10LP_ENTRY106"] = "1"
     if env.get("C10LP_CARRY", "1") == "0":
         s["C10LP_CARRY"] = "0"                                   # F1 (#98): carry chains on by default since 2026-12-30 (Karl); listed only when off
@@ -141,7 +150,7 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
             names += ["entry56_codes.json", "entry56_keys.json"]
         if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: on by default in goal D since 2026-12-31 (Karl); =0 turns it off
             names += ["entry74_codes.json", "entry74_keys.json", "entry74_seen.json", "entry74_base.json"]
-        if settings(env).get("C10LP_ENTRY106") == "1":             # #106 M9K outputs: off by default (needs Karl's OK to change)
+        if rom_on(env):                                            # #106: ROMs in the M9K blocks
             names += ["entry106_codes.json", "entry106_keys.json", "entry106_seen.json", "m9k_strict.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")

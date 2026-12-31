@@ -20,21 +20,38 @@ openFPGALoader -c usb-blaster out/ypnr_TOP.rbf).
 """
 from __future__ import annotations
 
+import collections
 import json
 import os
 import re
 import subprocess
 import sys
 
-import eqproof
-
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
+sys.path.insert(1, os.path.join(HERE, "lib"))
+import eqproof  # noqa: E402
+import tablefp  # noqa: E402
+
 OUT = os.path.join(HERE, "out")
 REGIONS = "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10"
 # C10LP_REGIONS overrides the placement regions ("x0,y0,x1,y1;..." tried in turn), e.g. one LAB for a strict build;
 # C10LP_OUT_REGION the output LE's box (default the first region): logic far from the pin, output LE near it (#53)
 # (goal C: inside a LAB every connection is a proven rule)
 REGIONS = os.environ.get("C10LP_REGIONS", REGIONS)
+
+
+# #114: the device starts every register at 0; one that starts at 1 is stored inverted (its inverters go into the LUTs around it),
+# before synth_intel's own step, which would keep the 1
+ONLY_INIT0 = "dfflegalize -cell $_DFFE_PN0P_ 0"
+# #96: a LAB has two clock enables, so a register file with one enable per word needs a LAB for every two words.  In a design
+# with many enables of a few registers each, those become logic, mostly in the LUT next to the register, which was unused
+FEW, MANY = 4, 16
+
+
+def small_enables(cells):
+    """how many clock enables serve at most FEW registers"""
+    n = collections.Counter(str(c["connections"]["ena"]) for c in cells if c["type"] == "dffeas" and c["connections"].get("ena", ["1"]) not in (["1"], ["0"], []))
+    return sum(1 for v in n.values() if v <= FEW)
 
 
 def run(cmd, what, env=None, fail=True):
@@ -72,7 +89,7 @@ def main() -> int:
     # mode certifies like any logic; the hard-block mapping stays in the developer flow (DEV_UNCERTIFIED=1)
     hard = "--strict" not in sys.argv
     # #106 (in development, off by default): with the M9K entry on (C10LP_ENTRY106=1) a strict build uses an M9K for a ROM
-    rom_ok = hard or (os.environ.get("C10LP_ENTRY106") == "1" and os.environ.get("C10LP_GOALD") == "1")
+    rom_ok = hard or tablefp.rom_on()
     is_rom = "$readmem" in open(src).read() and rom_ok
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
@@ -82,19 +99,28 @@ def main() -> int:
         mem = (mem or f"hierarchy -top {top}; proc; ") + ("opt -nodffe -nosdff; wreduce; techmap -map +/mul2dsp.v "
                "-map yosys/c10lp_mul_map.v -D DSP_A_MAXWIDTH=18 -D DSP_B_MAXWIDTH=18 -D DSP_A_MINWIDTH=2 "
                "-D DSP_B_MINWIDTH=2 -D DSP_NAME=\\$__MUL18X18 t:\\$mul; ")
-    syn = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
+    base = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
+    syn = f"{base} -run :map_ffs"                        # up to the register mapping
     if os.environ.get("C10LP_CARRY", "1") != "0":
         # F1 (#98), in development: adders / counters / comparisons onto carry chains (yosys/c10lp_alu_map.v, proven by
         # tests/test_alu_map.py); the later stages refuse carry cells until they support them (ynet.pack)
         rom = (rom or "") + "read_verilog -lib yosys/c10lp_alu_bb.v; "
-        syn = f"{syn} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; {syn} -run map_ffram:"
+        syn = f"{base} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; {base} -run map_ffram:map_ffs"
     if os.environ.get("C10LP_NO_ENA") == "1":
         # clock enables as logic (goal C, C2): each enabled register becomes a plain register whose LUT feeds back
         # its own output (dffunmap -ce-only before the register mapping), instead of the LAB-wide ENA line.  A pin
         # enable reaches a LAB's control mux strictly in very few LABs (one in the measured area for pin B): all 39
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
-        syn = f"{syn} -run :map_ffs; dffunmap -ce-only; {syn} -run map_ffs:"
-    run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; write_json out/{top}.json"], "Yosys")
+        syn = f"{syn}; dffunmap -ce-only"
+    run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
+    cells = json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
+    high = any(c["type"] == "dffeas" and c["parameters"].get("power_up") == "high" for c in cells)
+    small = small_enables(cells)
+    if high or small >= MANY:
+        # only then: the step changes the order of the cells, and with it the placement of every design
+        step = (ONLY_INIT0 if high else ONLY_INIT0 + "1") + (f" -mince {FEW + 1}" if small >= MANY else "")
+        run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {step}; {base} -run map_ffs:; write_json out/{top}.json"],
+            "Yosys (" + "; ".join(["registers that start at 1, stored inverted"] * high + [f"{small} clock enables of at most {FEW} registers, as logic"] * (small >= MANY)) + ")")
     if not hard and not is_rom:
         # #93 (Kepler): what a memory / multiply costs as logic, from the netlist (a quick pre-pass, ~0.02 s; catches
         # inferred memories a look at the source would miss): sizes, and the LEs the synthesised design uses
@@ -128,6 +154,13 @@ def main() -> int:
             print(pr.stdout[-800:] + pr.stderr[-800:])
             raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")
         print("enables as logic: netlist proven equivalent to the normal synthesis (Yosys equiv, registers by name)")
+    import ynet as _yp
+    n_pass, passing, plain = 0, False, open(os.path.join(OUT, f"{top}.json")).read()
+    if "--strict" in sys.argv and os.environ.get("C10LP_CARRY", "1") != "0" and os.environ.get("C10LP_CARRY_PASS", "1") != "0":
+        passing = True
+        n_pass = _yp.pass_carry(os.path.join(OUT, f"{top}.json"), top)
+        if n_pass:
+            print(f"carry chains: {n_pass} LE(s) only pass the carry on, where a sum has few certified ways out (LE13 / LE15, #100)")
     # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
     tries = [(g, k) for g in (("1", "0") if hard else ("1",)) for k in range(int(os.environ.get("C10LP_ROM_TRIES", "6")))] if is_rom else [("1", 0)]
@@ -135,7 +168,6 @@ def main() -> int:
     strict = "--strict" in sys.argv
     # the chip database must have been built from the current tables and with the current goal-D flag (issue #15)
     sys.path.insert(0, os.path.join(HERE, "lib"))
-    import tablefp
     tablefp.require(os.path.join(OUT, "chipdb-strict.bba" if strict else "chipdb-10CL016.bba"),
                     ("C10LP_GOALD=1 " if tablefp.goald() else "") + ("make strict-db" if strict else "make chipdb"),
                     dict(os.environ, C10LP_STRICT="1") if strict else None)
@@ -149,11 +181,25 @@ def main() -> int:
             # (NEXTPNR_DIR as the Makefile's: a worktree with other tables, e.g. an entry switched on, builds and uses its
             # own build-strict; with the shared one a flag-on strict-db replaced the default database under every
             # checkout on the machine, 2026-12-28)
-        print(run([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
-                   "--out-le", "auto"] + (["--out-region", os.environ.get("C10LP_OUT_REGION", REGIONS.split(";")[0])]
+        cmd = ([sys.executable, "nextpnr/c10lp_netlist.py", f"out/{top}.json", top, f"out/npnr_{top}.json", "--io",
+                "--out-le", "auto"] + (["--out-region", os.environ.get("C10LP_OUT_REGION", REGIONS.split(";")[0])]
                                     if "C10LP_REGIONS" in os.environ or "C10LP_OUT_REGION" in os.environ else [])
-                   + (["--pin-region", REGIONS.split(";")[0]] if "C10LP_OUT_REGION" in os.environ else []),
-                  "netlist", env).strip().splitlines()[0 if is_rom else -1])
+                   + (["--pin-region", REGIONS.split(";")[0]] if "C10LP_OUT_REGION" in os.environ else []))
+        nl = run(cmd, "netlist", env, fail=False)
+        if nl is None and n_pass:
+            # #100: a counter whose top bit is the output: with the pass elements that bit may sit where no way to the pin starts
+            open(os.path.join(OUT, f"{top}.json"), "w").write(plain)
+            n_pass = _yp.pass_carry(os.path.join(OUT, f"{top}.json"), top, skip_output=True)
+            print(f"carry chains: the one with the output keeps its LE13 / LE15; {n_pass} LE(s) only pass the carry on in the others")
+            nl = run(cmd, "netlist", env, fail=False)
+        if nl is None and not is_rom:
+            open(os.path.join(OUT, f"{top}.json"), "w").write(plain)
+            n_pass = _yp.pass_carry(os.path.join(OUT, f"{top}.json"), top) if passing else 0
+            if _yp.buffer_output(os.path.join(OUT, f"{top}.json"), top):
+                print("carry chains: the output, a member of a chain, reaches its pin through an LE of its own")
+        if nl is None:
+            nl = run(cmd, "netlist", env)
+        print(nl.strip().splitlines()[0 if is_rom else -1])
         if strict and os.environ.get("C10LP_STRICTPLACE") == "1":
             # connectivity-aware LE assignment (nextpnr/strictplace.py) into the regions file nextpnr reads; several
             # placer seeds, each with one quick router2 attempt (the remaining conflicts are shared R4 / C4 wires the
@@ -184,7 +230,7 @@ def main() -> int:
                   "nextpnr place / route, assemble", env, fail=last)
         if out is not None:
             break
-    print("\n".join(ln for ln in out.splitlines() if ln.startswith(("round", "  bundle")) or "LEs from" in ln))
+    print("\n".join(ln for ln in out.splitlines() if ln.startswith(("round", "  bundle", "nextpnr binary")) or "LEs from" in ln))
     rbf = os.path.join(OUT, f"ypnr_{top}.rbf")
     # the tables this build used: tablefp's fingerprint of the inputs (issue #16: the earlier hash covered every tracked
     # out/*.json, outputs such as out/regress.json too, so it changed on every regression run)

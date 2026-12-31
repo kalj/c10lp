@@ -122,8 +122,10 @@ def one(site: str, seed: int) -> dict:
 def main() -> int:
     n, s0 = int(sys.argv[1]), int(sys.argv[2])
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 3
-    if any(os.environ.get(k) != "1" for k in ("C10LP_GOALD", "C10LP_ENTRY106")):
-        raise SystemExit("romval: set C10LP_GOALD=1 and C10LP_ENTRY106=1 (the ROM support is off by default)")
+    sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
+    import tablefp
+    if not tablefp.rom_on():
+        raise SystemExit("romval: set C10LP_GOALD=1 and C10LP_ENTRY106=1")
     ready = [s for s, x in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x["ready"]]
     got = json.load(open(RES)) if os.path.exists(RES) else {}
     with cf.ThreadPoolExecutor(jobs) as ex:

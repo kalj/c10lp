@@ -504,3 +504,44 @@ def design4(seed: int) -> str:
     lines.append(f"  assign Q = {' ^ '.join(obs)};")
     lines.append("endmodule")
     return "\n".join(lines) + "\n"
+
+
+def design5(seed: int) -> str:
+    """#100: arithmetic as real designs use it (the UART of #96), which design4 seldom makes: sums that other logic reads
+    without a register between, in long chains.  1-2 blocks, widths SV_W5 (default 8,36), each one of: a timer (counts down, reloads when it
+    reaches zero: logic reads every bit), an adder of two shift registers whose sums go into LUTs, a counter with the sum
+    behind a multiplexer, and a phase accumulator whose sum is mixed before it is stored.  Every bit reaches Q."""
+    rnd = random.Random(seed ^ 0x5A17)
+    pins = ["A", "B", "C", "D"]
+    lines = [f"// random design {seed}, generator 5 (mapping/designcheck.py design5: unregistered sums)",
+             f"module rd{seed}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);", "  initial Q = 0;"]
+    if rnd.random() < 0.15:                              # a blinker: the output is a register of the chain itself
+        w = rnd.randint(*map(int, os.environ.get("SV_W5", "8,36").split(",")))
+        lines[1] = lines[1].replace("output reg Q", "output wire Q")
+        lines[2:] = [f"  reg [{w - 1}:0] r = 0;", f"  always @(posedge K) if (A) r <= r + {rnd.choice(['1', '{B, 1' + chr(39) + 'b1}', '3'])};", f"  assign Q = r[{w - 1}];", "endmodule"]
+        return "\n".join(lines) + "\n"
+    obs = []
+    for b in range(rnd.randint(1, 2)):
+        w = rnd.randint(*map(int, os.environ.get("SV_W5", "8,36").split(",")))
+        kind = rnd.choice(["timer", "add", "mux", "mix"])
+        r, s_, m = f"r{b}", f"s{b}", w - 1
+        p, q = rnd.sample(pins, 2)
+        const = f"{w}'d{rnd.randint(1, 2 ** min(w, 24) - 1)}"
+        # #114: four in ten start at a random value: their registers that start at 1 are stored inverted
+        start = f"{w}'d{rnd.randint(1, 2 ** min(w, 24) - 1)}" if rnd.random() < 0.4 else "0"
+        lines += [f"  reg [{m}:0] {r} = {start};", f"  reg o{b} = {rnd.choice('001')};"]
+        if kind == "timer":
+            lines += [f"  reg t{b} = 0;", f"  wire z{b} = {r} == 0;",
+                      f"  always @(posedge K) begin {r} <= z{b} ? {const} : {r} - 1'b1; t{b} <= t{b} ^ z{b}; o{b} <= t{b} ^ ({r}[{m}] & {p}); end"]
+        elif kind == "add":
+            lines += [f"  reg [{m}:0] y{b} = 0;", f"  wire [{m}:0] {s_} = {r} + y{b};",
+                      f"  always @(posedge K) begin {r} <= {{{r}, {p}}}; y{b} <= {{y{b}, {q}}}; o{b} <= ^{s_}; end"]
+        elif kind == "mux":
+            lines += [f"  wire [{m}:0] {s_} = {r} + {{{p}, 1'b1}};",
+                      f"  always @(posedge K) begin {r} <= {q} ? {s_} : {{{r}, {p}}}; o{b} <= ^{r}; end"]
+        else:
+            lines += [f"  wire [{m}:0] {s_} = {r} + {const};",
+                      f"  always @(posedge K) begin {r} <= {s_} ^ {{{s_}, {p}}}; o{b} <= ^{r}; end"]
+        obs.append(f"o{b}")
+    lines += [f"  always @(posedge K) Q <= {' ^ '.join(obs)};", "endmodule"]
+    return "\n".join(lines) + "\n"

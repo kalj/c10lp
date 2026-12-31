@@ -25,6 +25,7 @@ import json
 import os
 
 import m9kblock
+import tablefp
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "out")
@@ -34,7 +35,7 @@ REGION = {13: 13, 25: 21}                              # the row clock region of
 
 
 def enabled() -> bool:
-    return os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY106") == "1"
+    return tablefp.rom_on()
 
 
 def entry_switches() -> dict:
