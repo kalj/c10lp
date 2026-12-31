@@ -108,11 +108,10 @@ def main() -> int:
              f"-top {top}; write_json out/{top}_ena.json"], "Yosys (enables in registers, for the proof)")
         sims = "read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v"
         prep = f"hierarchy -top {top}; proc; flatten; opt_clean; splitnets; rename -hide w:*dffeas* w:*lut* w:*.*"
-        pr = subprocess.run(["yosys", "-q", "-p",
-                             f"read_json out/{top}_ena.json; {sims}; {prep}; rename {top} gold; design -stash gold; "
+        pr = eqproof.run(f"read_json out/{top}_ena.json; {sims}; {prep}; rename {top} gold; design -stash gold; "
                              f"read_json out/{top}.json; {sims}; {prep}; rename {top} gate; design -stash gate; "
                              f"design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; "
-                             + eqproof.commands(10)], cwd=HERE, capture_output=True, text=True)
+                             "", eqproof.commands(10), cwd=HERE)
         if pr.returncode:
             print(pr.stdout[-800:] + pr.stderr[-800:])
             raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")

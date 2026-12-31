@@ -34,7 +34,7 @@ h, onward = next(iter(pairs.items()))
 v = h.split("->")[1]
 check("control: a second way out is found", gains(pairs, [*onward, v + "->C4_X40_Y1_N0_I0"]) == [v + "->C4_X40_Y1_N0_I0"])
 check("control: the listed one alone isn't reported", gains(pairs, [*onward, h]) == [])
-seen = 0
+strict = 0
 for f in [os.path.join(HERE, "out", "strict_switches_goald.json"), *sorted(glob.glob(os.path.join(HERE, "out", "entry*_keys.json")))]:
     if not os.path.exists(f):
         print("skip:", os.path.relpath(f, HERE), "not built")
@@ -42,7 +42,8 @@ for f in [os.path.join(HERE, "out", "strict_switches_goald.json"), *sorted(glob.
     d = json.load(open(f))
     hops = d["heldout"] if isinstance(d, dict) and "heldout" in d else d
     n = sum("->" in x for x in hops)
-    seen += n
+    strict += n * f.endswith("strict_switches_goald.json")
     check(f"{os.path.relpath(f, HERE)}: no second way out ({n} switches)", not gains(pairs, hops), gains(pairs, hops)[:9])
+check("the built strict table was read", strict > 500000, f"{strict} switches: build it (C10LP_GOALD=1 python3 flow/sdecode.py build)")
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

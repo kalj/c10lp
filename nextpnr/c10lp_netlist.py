@@ -99,6 +99,10 @@ def main() -> int:
         # one global clock is all the flow supports: refuse rather than put every register on one of them (issue #14)
         raise SystemExit(f"{len(clocks)} clock nets ({', '.join(sorted(clocks))}): only one clock is supported")
     clk = sorted(clocks)[0] if clocks else None
+    if io and clk and (dirs.get("K") != "input" or ports["K"][0] != clk):
+        # the global clock is driven from the board's clock pin, K.  Any other clock (a data pin, a LUT, the falling edge) was
+        # silently replaced by it, and the equivalence proof doesn't see clocks: a wrong circuit was certified (#108, 2026-12-31)
+        raise SystemExit(f"the registers' clock ({clk}) isn't the rising edge of input K: only that clock is supported")
     bits = {}
     bit = lambda n: bits.setdefault(n, len(bits) + 2)        # yosys uses 0/1 for constants
     cells, phys_of, pinned = {}, {}, set()

@@ -312,7 +312,7 @@ def prove(top: str, path: str):
               "miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
               "sat -verify -tempinduct -prove trigger 0 -set-init-zero -maxsteps 40 miter")]
     for how, cmd in tries:
-        p = subprocess.run(["yosys", "-q", "-p", load + cmd], capture_output=True, text=True)
+        p = eqproof.run(load, cmd)
         ok = p.returncode == 0
         if ok:
             break

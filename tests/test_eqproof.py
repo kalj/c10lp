@@ -42,5 +42,29 @@ for k in (2, 10):
     check(f"depth {k}: a difference for one input value fails it", not passes("a[0]", "a[0] ^ (A & n == 1)", E.base(k)))
 check("control: a difference after the base case's cycles isn't its business (the induction refuses it)",
       passes("1'b0", "n == 14", E.base(10)) and not passes("1'b0", "n == 14", E.commands(10)))
+
+
+# clocks (#108): the commands above let all registers step together, whatever clocks them; run() checks the clocks
+def clocked(gold: str, gate: str, extra: str = "") -> tuple:
+    """(run()'s verdict, what it says) for two modules with one register each, clocked as given."""
+    mod = "module {}(input K, input D, input A, output reg Q = 0); {} always @({}) Q <= A; endmodule\n"
+    wire = "wire k = K & D; reg h = 0;"
+    with tempfile.NamedTemporaryFile("w", suffix=".v") as f:
+        f.write(mod.format("gold", wire, gold) + mod.format("gate", wire, gate))
+        f.flush()
+        p = E.run(f"read_verilog {f.name}; proc; opt_clean; {extra}", E.commands(2))
+        q = subprocess.run(["yosys", "-q", "-p", f"read_verilog {f.name}; proc; opt_clean; {extra} {E.commands(2)}"], capture_output=True)
+    return p.returncode == 0, "clock: " in p.stderr, q.returncode == 0
+
+
+for extra, how in (("", "registers as $dff"), ("techmap; opt_clean;", "gate-level registers")):
+    check(f"{how}: the same clock passes", clocked("posedge K", "posedge K", extra) == (True, False, True))
+    for ck, what in (("posedge D", "a data input"), ("negedge K", "the falling edge"), ("posedge k", "a LUT's output")):
+        for pair in (("posedge K", ck), (ck, "posedge K"), (ck, ck)):
+            if pair != ("posedge D", "posedge D"):       # one input port for all of them: that proof is sound
+                check(f"{how}: {pair[0]} against {pair[1]} ({what}): refused for the clock, though the commands alone accept it",
+                      clocked(*pair, extra) == (False, True, True))
+check("one_clock: a latch or a register without a clock is refused", all(E.one_clock({"m": {"ports": {}, "cells": {"c": {
+    "type": t, "parameters": {}, "connections": {"D": [2], "Q": [3], "E": [4]}}}}}) for t in ("$dlatch", "$_DLATCH_P_", "$ff", "$_FF_", "$sr")))
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
