@@ -197,7 +197,9 @@ def with_hints(load: str, gone: list, path: str, **kw) -> str:
         subprocess.run(["yosys", "-q", "-p", f"{load.rstrip().rstrip(';')}; write_json {path}"], check=True, capture_output=True, **kw)
         design = json.load(open(path))
         gate = design["modules"]["gate"]
-        new = 1 + max(b for m in (gate["netnames"], gate["ports"]) for n in m.values() for b in n["bits"] if isinstance(b, int))
+        named = [n["bits"] for m in (gate["netnames"], gate["ports"]) for n in m.values()]
+        wired = [bits for c in gate["cells"].values() for bits in c["connections"].values()]
+        new = 1 + max(b for bits in named + wired for b in bits if isinstance(b, int))           # a net nothing else has (Kepler, #113)
         for k, (a, b) in enumerate(turned):
             if a in gate["netnames"] or len(gate["netnames"][b]["bits"]) != 1:
                 raise KeyError(a)

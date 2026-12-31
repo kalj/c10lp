@@ -21,6 +21,7 @@ openFPGALoader -c usb-blaster out/ypnr_TOP.rbf).
 from __future__ import annotations
 
 import collections
+import fcntl
 import json
 import os
 import re
@@ -92,11 +93,24 @@ def decode_refusal(c) -> str:
     return "the decoder did not run, nothing is known about the file: " + (err[-1][:300] if err else f"no message, exit code {c.returncode}")
 
 
+def alone(top: str):
+    """The lock file of the top name, held while the process lives.  Every file of a build is named after its top module: a second build of
+    that name in the same checkout would replace them midway, and the first one's verdict could end up beside the second one's bitstream
+    (benny, 31 Dec: a certified design compared with another one's files, reported as different)."""
+    f = open(os.path.join(OUT, f".building_{top}.lock"), "w")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(f"REFUSED: another build of {top} is running in this checkout; both would write out/{top}.* and out/ypnr_{top}.*") from None
+    return f
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 2:
         raise SystemExit(__doc__)
     src, top = args
+    lock = alone(top)  # noqa: F841 (held until the process ends)
     # no stale result: a failed build must not leave the previous build's file in place (review T3 follow-up)
     for ext in ("", ".refused"):
         if os.path.exists(os.path.join(OUT, f"ypnr_{top}.rbf{ext}")):
