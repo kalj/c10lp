@@ -43,3 +43,23 @@
 - Lost cell repeats across the class: R4 123, C4 22. Candidate at one site only: 73 + 23. No candidate: 1,611 + 257.
 - Control 20/20.
 - The entry rule of `../onecell/README.md` applies.
+
+## Mux-block rule (31 Dec, after ev1's false certificate rd270156; `../muxrule.py`)
+
+**Rule (Tycho):**
+- All inputs of an R4 / C4 / local-line mux sit together.
+- Each code cell must lie within 4 frames and 2 plane-aware rows of a cell of another input into the same destination. The other inputs come from this entry, entry74 and the released table.
+- A hop with fewer than 2 other inputs can't be judged and is out.
+
+**Check against entry74:** exactly 1 cell outside its block: C4_X17_Y1_I54 -> C4_X17_Y0_I27 at (923,85,7), rd270156's cell. 710 hops have fewer than 2 other inputs.
+
+**Effect here** (`entry_candidates.json.gz` now carries the rule):
+
+| Hop kind | Reason | Taken out |
+|---|---|---|
+| C4 → LI | fewer than 2 other inputs | 24 |
+| C4 → R4 | fewer than 2 other inputs | 56 |
+| LE_BUFFER → C4 | fewer than 2 other inputs | 2 |
+| LE_BUFFER → C4 | cell outside its mux block | 1 |
+
+Result: **16,341 in, 529 thin** (was 16,421 / 532).
