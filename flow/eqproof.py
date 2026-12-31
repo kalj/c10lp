@@ -59,11 +59,30 @@ def run(load: str, cmd: str, **kw) -> subprocess.CompletedProcess:
         return p
 
 
-def pairs_by_simulation(load: str, clock: str, rounds: int = 40, **kw) -> list:
+def _feeds(cell: dict, k: int, width: int) -> list:
+    """The input bits that bit k of a cell's output can depend on: in a sum the bits up to k, in a bitwise cell, a multiplexer or a register bit
+    k, else all.  Used to choose the points worth comparing, never to excuse an output, so a slip here can only leave a proof open."""
+    t, out = cell["type"], []
+    for p, bits in cell["connections"].items():
+        if cell["port_directions"].get(p) == "output":
+            continue
+        if t in ("$add", "$sub", "$neg"):
+            out += bits[:k + 1]
+        elif len(bits) == width and width > 1 and (t in ("$and", "$or", "$xor", "$xnor", "$not", "$pos", "$mux") or t.endswith(("dff", "dffe", "dffsr", "dffce"))):
+            out += bits[k:k + 1]
+        else:
+            out += bits
+    return out
+
+
+def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool = False, **kw) -> list:
     """[(net of gold, net of gate)]: registers with the same values in a simulation of both modules with the same pseudo-random
     inputs, where that trace belongs to one register on each side.  The first simulation starts from power-up; the next ones start the
     registers paired so far at 1, or at random values, the same on both sides, so that the high bits of a counter move too.  Only a hint
-    for the proof (Kepler, #108): a wrong pair is a compared point that fails."""
+    for the proof (Kepler, #108): a wrong pair is a compared point that fails.
+    removed: only the registers of gold without a net of that name in gate, which synthesis removed (SERV, #96): [(net of gold, "1'0", "1'1" or
+    a net of gate)], the constant it stays at from power-up on, or a register it is always equal to; and (net of both, None): no output of
+    gold depends on it, so synthesis may have put anything there: no point to compare.  Never a port."""
     with tempfile.TemporaryDirectory() as td:
         f, w, vcd = (os.path.join(td, x) for x in ("loaded.json", "sim.v", "sim.vcd"))
         subprocess.run(["yosys", "-q", "-p", f"{load.rstrip().rstrip(';')}; write_json {f}"], check=True, capture_output=True, **kw)
@@ -118,6 +137,35 @@ def pairs_by_simulation(load: str, clock: str, rounds: int = 40, **kw) -> list:
                         trace.setdefault(k, []).append((t, v))
             return trace
         pairs, idle, rnd = {}, 0, random.Random(1)
+        if removed:
+            trace = simulate(100)
+            same = {}
+            for (m, bit), tr in trace.items():
+                if m == "gate":
+                    same.setdefault(tuple(v for _, v in tr) if len(tr) == 1 else tuple(tr), names[m, bit][0])
+            found = []
+            for (m, bit), tr in sorted(trace.items()):
+                if m == "gold" and not any(n in mods["gate"]["netnames"] for n in names[m, bit]):
+                    if len(tr) == 1 and tr[0][1] in "01":
+                        found.append((names[m, bit][0], f"1'{tr[0][1]}"))
+                    elif len(tr) > 1 and tuple(tr) in same:
+                        found.append((names[m, bit][0], same[tuple(tr)]))
+            # what the outputs of gold depend on, backwards from its output ports
+            by_out, gold = {}, mods["gold"]
+            for c in gold["cells"].values():
+                for p, bits in c["connections"].items():
+                    if c["port_directions"].get(p) != "input":
+                        for k, b in enumerate(bits):
+                            by_out.setdefault(b, []).append((c, k, len(bits)))
+            live, todo = set(), [b for p in gold["ports"].values() if p["direction"] != "input" for b in p["bits"]]
+            while todo:
+                b = todo.pop()
+                if b not in live:
+                    live.add(b)
+                    todo += [x for c, k, w in by_out.get(b, ()) for x in _feeds(c, k, w)]
+            ports = {n for m in mods.values() for n in m["ports"]}
+            return found + [(n, None) for n in sorted(mods["gate"]["netnames"]) if n not in ports and n in gold["netnames"]
+                            and not live & set(gold["netnames"][n]["bits"])]
         for r in range(rounds):
             for a, b in pairs.items():                   # odd rounds: all 1, even: random; the first: as they power up
                 v = "1" if r % 2 else rnd.choice("01")
@@ -177,15 +225,16 @@ def late_difference(load: str, clock: str, cycles: int = 100_000, **kw) -> tuple
         return None, "no long simulation: " + " ".join(said[-200:].split())
 
 
-def commands(*depths: int) -> str:
+def commands(depth: int, joint: bool = False) -> str:
     """The proof, after the two modules are loaded; Yosys exits with an error unless both halves hold.
 
-    Several depths: one after the other on the same points.  equiv_induct assumes earlier agreement only of the points not proven yet, so a
-    point behind one that equiv_simple has proven can stay open at one depth and be proven at another (SERV, #96: p1 at 1, dlo at 2).  Each
-    step says: if all points agreed in the last DEPTH cycles, this one agrees now.  So all of them together, which equiv_status demands, give
-    the induction for the largest depth, and the base case covers that one."""
-    steps = " ".join(f"equiv_simple -seq {d}; equiv_induct -seq {d};" for d in depths)
-    return f"design -save loaded; {_MAKE}{steps} equiv_status -assert; design -load loaded; {base(max(depths))}"
+    joint: the induction over all points at once, without equiv_simple before it.  equiv_induct assumes earlier agreement only of the points
+    not proven yet, so what is behind a point that equiv_simple has proven can stay open (SERV, #96: 4 of 456 at depth 1 and 4 others at
+    depth 2; at once all 456, in 3 s instead of 40).  Each point: if all agreed in the last DEPTH cycles, it agrees now; equiv_status
+    demands all of them, and the base case covers the first cycles."""
+    simple = "" if joint else f"equiv_simple -seq {depth}; "
+    return (f"design -save loaded; {_MAKE}{simple}equiv_induct -seq {depth}; equiv_status -assert; "
+            f"design -load loaded; {base(depth)}")
 
 
 def base(depth: int) -> str:

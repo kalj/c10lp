@@ -76,16 +76,16 @@ with tempfile.TemporaryDirectory() as td:
     open(v, "w").write(f"module t(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q); {"" if "always @* Q" in body else "initial Q = 0; "}{body} endmodule\n")
     subprocess.run(["yosys", "-q", "-p", f"read_verilog {v}; synth_intel -family cyclone10lp -nodsp -nobram -top t; write_json {net}"], check=True, capture_output=True)
     real = eqproof.pairs_by_simulation
-    got = []
+    got, gone = [], []
 
     def exchanged(*a, **k):
         r = real(*a, **k)
-        got.extend(r)
+        (gone if k.get("removed") else got).extend(r)
         return [(g, r[(i + 1) % len(r)][1]) for i, (g, _) in enumerate(r)]
     eqproof.pairs_by_simulation = exchanged
     r = S.prove_source(v, "t", net, limit=10)
     eqproof.pairs_by_simulation = real
-    check(f"{len(got)} pairs exchanged: undecided, not proven", len(got) == 5 and r[0] is None, (got, r[:2]))
+    check(f"{len(got)} pairs exchanged, and what {len(gone)} registers without a namesake are: undecided, not proven", len(got) == 5 and len(gone) == 4 and r[0] is None, (got, gone, r[:2]))
     check("... and refused, if the proof was tried and failed rather than out of time",
           S.source_refused(*r[:2]) is (r[1].kind != "timeout"), r[:2])
     check("refused: different, proof failed; not refused: proven, out of time",
@@ -135,5 +135,38 @@ with tempfile.TemporaryDirectory() as td:
     check("... and a number cut off at the end isn't taken for the last cycle", r == (False, "600 cycles"), r)
     r = eqproof.late_difference(load + "bogus; ", "K", 100)
     check("... and a run that fails is no answer", r[0] is None, r)
+
+# SERV (#96): registers that synthesis removes (constant, a copy of another, unread), so the source has more than the netlist.  Synthesis
+# is stood in for by hand-written netlists: the same circuit without them, and wrong ones
+SRC = ("module t(input wire K, input wire A, input wire B, output reg Q); initial Q = 0; reg [2:0] z = 0; reg p = 0, q = 0, x = 0; reg [1:0] u = 0; reg [3:0] s = 0; "
+       "always @(posedge K) begin z <= {1'b0, z[2:1]}; p <= A ^ s[3]; q <= A ^ s[3]; u <= {1'b1, B}; s <= {s[2:0], p & B}; x <= (q | z[0]) ^ s[1]; Q <= x; end endmodule\n")
+FF = "always @(posedge K) begin p <= {p}; s <= {{s[2:0], {s0}}}; x <= {x}; Q <= x; end"
+NET = ("module t(input wire K, input wire A, input wire B, output reg Q); initial Q = 0; reg p = 0, x = 0; reg [3:0] s = 0; wire [1:0] u = 0; ")
+with tempfile.TemporaryDirectory() as td:
+    v, g, j = (os.path.join(td, f) for f in ("t.v", "g.v", "t.json"))
+    open(v, "w").write(SRC)
+    for what, d, want in (("removed registers: proven", {}, True), ("... a wrong copy", {"x": "~p ^ s[1]"}, False), ("... a wrong constant", {"x": "s[1]"}, False),
+                          ("... another register's input", {"s0": "p"}, False)):
+        open(g, "w").write(NET + FF.format(**{"p": "A ^ s[3]", "s0": "p & B", "x": "p ^ s[1]", **d}) + " endmodule\n")
+        subprocess.run(["yosys", "-q", "-p", f"read_verilog {g}; proc; write_json {j}"], check=True, capture_output=True)
+        r = S.prove_source(v, "t", j)
+        good = r[0] is want and (not want or "3 registers that synthesis removed" in r[1] or "4 registers that synthesis removed" in r[1])
+        ok &= good
+        print(f"{'ok:  ' if good else 'FAIL:'} {what}: {r[0]} ({r[1][:170]})")
+# the UART (#96): the upper bits of a counter that nothing reads; as a sum they feed only each other
+with tempfile.TemporaryDirectory() as td:
+    v, j = os.path.join(td, "t.v"), os.path.join(td, "t.json")
+    head = "module t(input wire K, input wire A, input wire B, output reg Q); initial Q = 0; "
+    for what, src, net, want in (
+            ("unread upper bits: proven", "reg [7:0] n = 0; always @(posedge K) begin if (A) n <= n + 1; Q <= n[3] ^ B; end",
+             "reg [3:0] m = 0; wire [7:0] n = {4'd0, m}; always @(posedge K) begin if (A) m <= m + 1; Q <= m[3] ^ B; end", True),
+            ("... but one of them read: not", "reg [7:0] n = 0; always @(posedge K) begin if (A) n <= n + 1; Q <= n[4] ^ B; end",
+             "reg [3:0] m = 0; wire [7:0] n = {4'd0, m}; always @(posedge K) begin if (A) m <= m + 1; Q <= n[4] ^ B; end", False)):
+        open(v, "w").write(head + src + " endmodule\n")
+        open(v + ".n", "w").write(head + net + " endmodule\n")
+        subprocess.run(["yosys", "-q", "-p", f"read_verilog {v}.n; proc; write_json {j}"], check=True, capture_output=True)
+        r = S.prove_source(v, "t", j)
+        ok &= r[0] is want
+        print(f"{'ok:  ' if r[0] is want else 'FAIL:'} {what}: {r[0]} ({r[1][:120]})")
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

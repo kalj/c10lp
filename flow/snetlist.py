@@ -318,8 +318,8 @@ def _methods(eqproof) -> list:
     # bounds completeness, not soundness), and depth 10 took ~4.8 s where depth 2 proved the same design in ~0.2 s
     return [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2",
              eqproof.commands(2)),
-            ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 1 then 2",
-             eqproof.commands(1, 2)),
+            ("equiv_make / equiv_induct, registers paired by name and the pairing proven, all at once",
+             eqproof.commands(1, joint=True)),
             ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
              eqproof.commands(10)),
             ("miter of the outputs, SAT with temporal induction from all-zero registers",
@@ -413,19 +413,36 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         except subprocess.TimeoutExpired:
             return subprocess.CompletedProcess([], None, "", f"stopped after {limit} s\n")
     compare = 5 * limit                                  # for the two comparisons a certificate without a proof rests on
-    two, both, ten, miter = _methods(eqproof)
+    two, joint, ten, miter = _methods(eqproof)
     simulated = 100_000                                  # cycles of the long simulation
     late = False                                         # did a step run out of time?
-    p = run(two[1])
-    late |= p.returncode is None
-    if p.returncode == 0:
-        return True, two[0], p
+    for how, cmd in (two, joint):                        # the quick ones first; the searches below can take minutes on a large design
+        p = run(cmd)
+        late |= p.returncode is None
+        if p.returncode == 0:
+            return True, how, p
+    # registers that synthesis removed (a constant, or a copy of another): what each is, by a simulation, as further points to prove
+    try:
+        gone = eqproof.pairs_by_simulation(load, "K", removed=True, timeout=limit)
+    except (subprocess.SubprocessError, KeyError, StopIteration):
+        gone = []
+    if gone:
+        more = "cd gate; " + "".join(f"add -wire {a} 1; connect -set {a} {b}; " if b else f"rename {a} unread_{i}; " for i, (a, b) in enumerate(gone)) + "cd ..; "
+        for how, cmd in (joint, two):
+            try:
+                p = eqproof.run(load + more, cmd, timeout=limit)
+            except subprocess.TimeoutExpired:
+                late = True
+                continue
+            if p.returncode == 0:
+                n = sum(1 for _, b in gone if b)
+                return True, how + (f"; {n} registers that synthesis removed, proven constant or equal to another" if n else ""), p
     p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
             f"sat -verify -tempinduct-baseonly -prove trigger 0 -set-init-zero -maxsteps {cycles} miter", compare)
     slow = p.returncode is None                          # no answer in time: only the pairing by simulation is tried after it
     if p.returncode:
         return False, Reason("different", "it differs from the source within the first cycles, or can't be compared"), p
-    for how, cmd in () if slow else (both, ten, miter):
+    for how, cmd in () if slow else (ten, miter):
         p = run(cmd)
         late |= p.returncode is None
         if p.returncode == 0:
@@ -438,7 +455,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     if pairs:
         for side, mod in enumerate(("gold", "gate")):
             load += f"cd {mod}; " + "".join(f"rename {p[side]} pair_{i}; " for i, p in enumerate(pairs)) + "cd ..; "
-        for how, cmd in (two, both, ten):
+        for how, cmd in (two, joint, ten):
             p = run(cmd)
             late |= p.returncode is None
             if p.returncode == 0:
