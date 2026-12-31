@@ -41,19 +41,13 @@ good = {"verdict": "in", "class code": [[484, 211, 5], [486, 211, 5]], U: [10, 1
         "existence": {"witness (measurement)": "a", "witness (holdout)": "b"}, "pooled far test v2": pool}
 check("a good candidate is taken (a neighbour's cell at its own site doesn't count once pooled)", E.why_not(H, good, NoCode) is None)
 one = {**good, "pooled far test v2": {**pool, T: [{"cell": [285, -39], "absolute (this site)": [802, 2, 4]}]}}
-def verdict(m, t, what="companion", hop="two-cell code", cell=(802, 2, 4)):  # noqa: E302
-    return {H: {"verdict v2": hop, "cells": [{"cell": list(cell), E.COUNTS: m, "test": t, "verdict v2": what}]}}
-Z, L = H.split("->")[1], "follows the destination"
-yes, all_ = [15, 3, 0, 0, 30, 30], [15, 15, 0, 0, 30, 30]
-two = {Z: [{(1, 1, 1)}, {(2, 2, 2)}]}
-check("contrast: a third cell that is clear with the hop on both sides is accounted for", not E.unaccounted(H, one, verdict(yes, yes), {}))
-check("... so is one that follows the wire, with two certified switches without it", not E.unaccounted(H, one, verdict(all_, all_, L), two))
-F = {"no verdict on the cell": (verdict(yes, yes, cell=(802, 3, 4)), two), "no verdict on the hop": ({}, two),
-     "clear on one side only": (verdict(yes, all_), two), "9 builds": (verdict([9, 3, 0, 0, 30, 30], yes), two),
-     "hop undecided": (verdict(yes, yes, hop="undecided"), two), "one witness": (verdict(all_, all_, L), {Z: [{(1, 1, 1)}]}),
-     "a witness has the cell": (verdict(all_, all_, L), {Z: [{(1, 1, 1)}, {(2, 2, 2)}, {(802, 2, 4)}]}),
-     "shared": (verdict(all_, all_, "shared?"), two)}
-quiet = [k for k, (v, w) in F.items() if not E.unaccounted(H, one, v, w)]
+def contrast(what="companion", hop="two-cell code", cell="[802, 2, 4]", n=(10, 10)):  # noqa: E302
+    return {**one, E.CONTRAST: {"hop verdict": hop, "builds with the hop (measure, test)": list(n), "candidate cells": {cell: what}}}
+bad = [w for w in ("companion", "onward switch") if E.unaccounted(H, contrast(w))]
+check("contrast: a third cell that is a companion or an onward switch's is accounted for", not bad, bad)
+F = {**{w: contrast(w) for w in ("line", "not determined", "shared?", "disagree")}, "no contrast": one, "9 builds": contrast(n=(9, 20)),
+     "no verdict on the cell": contrast(cell="[802, 3, 4]"), "hop undecided": contrast(hop="undecided")}
+quiet = [k for k, e in F.items() if not E.unaccounted(H, e)]
 check(f"{len(F)} contrast results that don't account for it", not quiet, quiet)
 F = {"verdict": {"verdict": "out"}, "9 uses": {U: [9, 10]}, "9 held out": {U: [10, 9], "uses with all cells set": 9},
      "a use without a cell": {"uses with all cells set": 9}, "sweep": {"sweep": "flag"}, "dual": {"dual max k/K": 1e-4},

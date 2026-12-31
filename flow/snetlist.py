@@ -117,6 +117,8 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         key = ("osel", x, y, n, "direct_line") if path == "direct" else ("osel2", x, y, n, path)
         return f"f_{x}_{y}_{n}" if key in rules else f"q_{x}_{y}_{n}"
 
+    blocks = r.get("m9k") or {}                          # #106: the ROMs in M9K blocks (flow/m9kdecode.py)
+
     def trace(w):
         seen = set()
         while w in back and w not in seen:
@@ -126,6 +128,8 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         if m and m[1] == "LE_BUFFER":
             b = int(m[5])
             return le_sig(int(m[2]), int(m[3]), 2 * (b // 2), b % 2)
+        if m and m[1] == "M4K_BUFFER" and f"X{m[2]}_Y{m[3]}" in blocks and int(m[5]) < 9:
+            return f"rom_{m[2]}_{m[3]}_q[{m[5]}]"
         for nd in (w,) + tuple(seen):
             if nd in pin_of and pin_of[nd] in PINS:
                 return PINS[pin_of[nd]]
@@ -230,6 +234,18 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
             problems.append(f"LE X{x}Y{y} N{n} takes the carry from an LE that isn't placed (stray carry select): refused")
             continue
         inputs[(x, y, n, 0)] = cout(*pv)
+    roms = []
+    for site, b in sorted(blocks.items()):
+        nm = "rom_" + site[1:].replace("_Y", "_")
+        pins = []
+        for k in range(9):
+            s_ = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['address'].get(k)}")
+            pins.append(s_ or "1'b1")
+            if s_ is None:
+                problems.append(f"M9K {site} address pin {k}: source not traced")
+        init = sum(w << (9 * a) for a, w in enumerate(b["words"]))
+        roms.append(f"  wire [8:0] {nm}_q;\n  C10LP_M9K_ROM #(.INIT(4608'h{init:x})) {nm} (.PORT_R_CLK(K), "
+                    f".PORT_R_ADDR({{{', '.join(reversed(pins))}}}), .PORT_R_RD_DATA({nm}_q));")
     regs = []
     for x, y, n in sorted(usedset | carry_set):
         # normalised as asm.finish writes them (a plane-boundary LE's mask bits at raw byte 253 are in the next plane:
@@ -282,7 +298,7 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
             decl_alias.append(f"  wire \\{nm}[0] ;")
             alias.append(f"  assign \\{nm}[0]  = q_{x}_{y}_{n};")
     src = f"module decoded({decl});\n"
-    src += "\n".join(extra + lines + cdefs + regs + decl_alias + alias) + f"\n  assign Q = {q or "1'b0"};\nendmodule\n"
+    src += "\n".join(extra + roms + lines + cdefs + regs + decl_alias + alias) + f"\n  assign Q = {q or "1'b0"};\nendmodule\n"
     return src, problems, len(usedset | carry_set)
 
 
@@ -294,6 +310,9 @@ def prove(top: str, path: str):
     checks D5 = 0 right after loading, 12 / 12, and hwtests/fsmtest.py starts from state 0, 6 / 6; docs/RESULTS.md),
     so states unreachable from all-zero are not compared.  tests/test_proof_controls.py: a mutated LUT mask and a mutated register enable must
     stay unproven at every stage (Kepler on #88)."""
+    if "C10LP_M9K_ROM" in open(path).read() or any(
+            c["type"] == "C10LP_M9K_ROM" for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
+        return prove_roms(top, path)
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
     load = (f"read_json out/{top}.json; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; hierarchy -top {top}; proc; "
@@ -318,6 +337,31 @@ def prove(top: str, path: str):
         if ok:
             break
     return ok, how, p
+
+
+
+def prove_roms(top: str, path: str):
+    """prove() for a design with M9K ROMs (#106): the blocks are cut out of both sides, contents compared here, clock and
+    address proven equal (flow/m9kproof.py).  Same models and register pairing as above."""
+    import tempfile
+    import m9kproof
+    models = ("read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
+              "read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
+    mods = []
+    with tempfile.TemporaryDirectory() as td:
+        for name, read in ((top, f"read_json out/{top}.json"), ("decoded", f"read_verilog {path}")):
+            f = os.path.join(td, name + ".json")
+            p = subprocess.run(["yosys", "-q", "-p", f"{models}{read}; hierarchy -top {name}; proc; flatten; opt_clean; splitnets; "
+                                f"write_json {f}"], capture_output=True, text=True)
+            if p.returncode:
+                return False, "M9K proof", p
+            mods.append(json.load(open(f))["modules"][name])
+    try:
+        ok, how = m9kproof.prove(*mods)
+    except (ValueError, RuntimeError) as e:
+        ok, how = False, str(e)
+    return ok, how, subprocess.CompletedProcess([], 0 if ok else 1, how, "")
+
 
 def main() -> int:
     a = sys.argv[1:]

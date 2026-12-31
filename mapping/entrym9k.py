@@ -5,15 +5,15 @@ ROM builds and checked on builds the measurement didn't see.  Outputs: M4K_BUFFE
 the block's own local lines, and local line -> clock / control input.  From benny's candidate files (results/m9kroutes/
 out_entry and in_entry, entry_candidates_v3.json.gz):
 
-  entrym9k.py CANDIDATES.json.gz [...] [--leave-out FINDINGS.json ...] [--one-cell SCAN.json.gz] [--contrast VERDICTS.json.gz]   -> out/entry106_codes.json, out/entry106_keys.json, docs/goal_d/existence_m9kout.json.gz
+  entrym9k.py CANDIDATES.json.gz [...] [--leave-out FINDINGS.json ...] [--one-cell SCAN.json.gz]   -> out/entry106_codes.json, out/entry106_keys.json, docs/goal_d/existence_m9kout.json.gz
 
 The rules are the edge entry's (entryedge.why_not): >= 10 uses on each side, every cell set in all of them, a dual of 0,
 the sweep passed, no far cell.  The far-cell search is pooled over the sites of a class: the ROM builds of one site are too
 alike to tell a missing cell from a neighbour's, while a cell of the code must repeat at (nearly) every site.  A class too
 small to pool, with codes that differ between its sites, or with a possible third cell is out, unless builds made for it
-(--contrast, >= 10 with the hop on each side) account for every such cell: clear in a build with the hop, or set for every
-source of the wire while >= 2 certified switches into the wire, in designs identical to Quartus's, lack it.  A cell without a
-verdict keeps the hop out.  --one-cell: one-cell codes that a scan
+(the "contrast", >= 10 with the hop on each side) give every such cell a verdict: "companion" (clear in a build with the hop)
+or "onward switch" (it changes with the switch after the wire).  A cell without a verdict keeps the hop out.
+--one-cell: one-cell codes that a scan
 without the undriven subtraction (benny, onecell_in.json.gz) did not find clean are out.  Quartus's own routes in those builds are the evidence that the switch exists."""
 import collections
 import gzip
@@ -33,26 +33,19 @@ _HOP = re.compile(r"M4K_BUFFER_X(13|25)_Y\d+_N0_I\d+->(?:R4|C4|LOCAL_INTERCONNEC
                   r"|LOCAL_INTERCONNECT_X(13|25)_Y\d+_N0_I\d+->M4K_LEFT_CONTROL_INPUT_X(13|25)_Y\d+_N0_I\d+$")
 
 
-COUNTS = "measure (with n, set, undriven n, set, other source n, set)"
+CONTRAST = "contrast (31 Dec, merged with the top-up)"
 
 
-def unaccounted(h: str, e: dict, verdicts: dict, into: dict) -> list:
-    """The surviving and third cells of an entry that the contrast builds don't account for.  into: {wire: [cells of each
-    certified switch into it that an identical design used]}."""
-    p, site, out = e.get("pooled far test v2") or {}, h.split("BUFFER_")[-1].split("_N0")[0], []
-    v = verdicts.get(h) or {}
-    tested = {tuple(c["cell"]): c for c in v.get("cells", ())}
-    for c in (p.get("surviving cells") or []) + (p.get("third cell (measurement-only selection, holdout retest)") or []):
-        rel, at = (c["cell"], c.get("absolute (this site)")) if isinstance(c, dict) else (c, None)
-        at = tuple(at or m9kblock.cell(site, tuple(rel)))
-        t = tested.get(at)
-        sides = [t[COUNTS], t["test"]] if t and v.get("verdict v2") == "two-cell code" else []
-        if not sides or min(s[0] for s in sides) < 10:
+def unaccounted(h: str, e: dict) -> list:
+    """The surviving and third cells of an entry that the contrast builds give no verdict for."""
+    p, site, c = e.get("pooled far test v2") or {}, h.split("BUFFER_")[-1].split("_N0")[0], e.get(CONTRAST) or {}
+    ok = c.get("hop verdict") == "two-cell code" and min(c.get("builds with the hop (measure, test)") or [0]) >= 10
+    verdict, out = c.get("candidate cells") or {}, []
+    for x in (p.get("surviving cells") or []) + (p.get("third cell (measurement-only selection, holdout retest)") or []):
+        rel, at = (x["cell"], x.get("absolute (this site)")) if isinstance(x, dict) else (x, None)
+        at = list(at or m9kblock.cell(site, tuple(rel)))
+        if not ok or verdict.get(str(at)) not in ("companion", "onward switch"):
             out.append(at)
-        elif not all(s[1] < s[0] for s in sides):
-            codes = into.get(h.split("->")[1], ())
-            if t["verdict v2"] != "follows the destination" or len(codes) < 2 or any(at in x for x in codes):
-                out.append(at)
     return out
 
 
@@ -79,18 +72,7 @@ def main() -> int:
     os.environ["C10LP_GOALD"], os.environ["C10LP_ENTRY106"] = "1", "0"
     import switchmodel as S
     m, take, left = S.Model(), {}, collections.Counter()
-    a, stay_out, scan, verdicts, into = sys.argv[1:], set(), {}, {}, collections.defaultdict(list)
-    if "--contrast" in a:
-        i = a.index("--contrast")
-        verdicts = json.load(gzip.open(a[i + 1], "rt"))["hops"]
-        del a[i:i + 2]
-        used = json.load(gzip.open(os.path.join(HERE, "docs", "goal_d", "existence_validation.json.gz"), "rt"))["exists"]
-        import certify
-        st, wires = certify.Strict(m), {h.split("->")[1] for h in verdicts}
-        for g in used:
-            u, v = g.split("->")
-            if v in wires and not st.status(u, v).startswith("not"):
-                into[v].append({tuple(c) for c in m.bits(u, v)})
+    a, stay_out, scan = sys.argv[1:], set(), {}
     if "--one-cell" in a:
         i = a.index("--one-cell")
         scan = json.load(gzip.open(a[i + 1], "rt"))["hops"]
@@ -100,7 +82,7 @@ def main() -> int:
         stay_out |= E.findings(a[i + 1])
         del a[i:i + 2]
     for h, e in (x for f in a for x in json.load(gzip.open(f, "rt"))["hops"].items()):
-        if e.get("contrast (31 Dec)") and e.get("verdict") == "in" and not unaccounted(h, e, verdicts, into):
+        if e.get(CONTRAST) and e.get("verdict") == "in" and not unaccounted(h, e):
             e = {**e, "pooled far test v2": {**e["pooled far test v2"], "surviving cells": [],
                                              "third cell (measurement-only selection, holdout retest)": []}}
         r = "named in a findings file" if h in stay_out and e.get("verdict") == "in" else why_not(h, e, m)
