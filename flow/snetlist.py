@@ -445,20 +445,21 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     def without_gone(quiet, ways):
         """(how, run) of a proof with those points, or None"""
         nonlocal late
-        try:
-            gone = eqproof.pairs_by_simulation(load, "K", removed=True, quiet=quiet, timeout=compare if quiet else limit)
-        except (subprocess.SubprocessError, KeyError, StopIteration):
-            return None
-        more = "cd gate; " + "".join(f"add -wire {a} 1; connect -set {a} {b}; " if b else f"rename {a} unread_{i}; " for i, (a, b) in enumerate(gone)) + "cd ..; "
-        for how, cmd in ways if gone else ():
+        with tempfile.TemporaryDirectory() as td:
             try:
-                p = eqproof.run(load + more, cmd, timeout=limit)
-            except subprocess.TimeoutExpired:
-                late = True
-                continue
-            if p.returncode == 0:
-                n = sum(1 for _, b in gone if b)
-                return how + (f"; {n} registers that synthesis removed, proven constant or equal to another" if n else ""), p
+                gone = eqproof.pairs_by_simulation(load, "K", removed=True, quiet=quiet, timeout=compare if quiet else limit)
+                more = eqproof.with_hints(load, gone, os.path.join(td, "hints.json"), timeout=limit) if gone else ""
+            except (subprocess.SubprocessError, KeyError, StopIteration):
+                return None
+            for how, cmd in ways if gone else ():
+                try:
+                    p = eqproof.run(more, cmd, timeout=limit)
+                except subprocess.TimeoutExpired:
+                    late = True
+                    continue
+                if p.returncode == 0:
+                    n = sum(1 for _, b in gone if b)
+                    return how + (f"; {n} registers that synthesis removed, proven constant, or equal to another or its inverse" if n else ""), p
         return None
     if done := without_gone(False, (joint, two)):
         return True, *done

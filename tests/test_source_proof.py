@@ -184,5 +184,20 @@ with tempfile.TemporaryDirectory() as td:
         good = r[0] is want if want else r[0] is not True
         ok &= good
         print(f"{'ok:  ' if good else 'FAIL:'} {what}: {r[0]} ({r[1][:150]})")
+# designs of benny's list (#113): a register that starts at 1 is stored inverted, and nothing in the netlist has its name; unproven until 31 Dec
+import designcheck  # noqa: E402
+import design  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    for seed in (520031, 520313):
+        top = f"rd{seed}"
+        v, j = os.path.join(td, "t.v"), os.path.join(td, "t.json")
+        open(v, "w").write(designcheck.design5(seed))
+        syn = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
+        subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_alu_bb.v; read_verilog {v}; {syn} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; "
+                        f"{syn} -run map_ffram:map_ffs; {design.ONLY_INIT0}; {syn} -run map_ffs:; write_json {j}"], check=True, capture_output=True)
+        r = S.prove_source(v, top, j)
+        good = r[0] is True and "or its inverse" in r[1]
+        ok &= good
+        print(f"{'ok:  ' if good else 'FAIL:'} {top}, registers stored inverted: {r[0]} ({r[1][-120:]})")
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

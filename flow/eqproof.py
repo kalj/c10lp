@@ -81,7 +81,8 @@ def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool =
     registers paired so far at 1, or at random values, the same on both sides, so that the high bits of a counter move too.  Only a hint
     for the proof (Kepler, #108): a wrong pair is a compared point that fails.
     removed: only the registers of gold without a net of that name in gate, which synthesis removed (SERV, #96): [(net of gold, "1'0", "1'1" or
-    a net of gate)], the constant it stays at from power-up on, or a register it is always equal to; and (net of both, None): no output of
+    a net of gate, "~" before it: inverted)], the constant it stays at from power-up on, or a register it is always equal to, or always the
+    inverse of (a register that starts at 1 is stored inverted, #114); and (net of both, None): no output of
     gold depends on it, so synthesis may have put anything there: no point to compare.  Never a port.
     quiet: that simulation with 20,000 cycles of all inputs at 0 after the random ones: random inputs can hold a design in its reset for good
     (SERV's board program: 16,384 cycles without all four pins high)."""
@@ -152,6 +153,8 @@ def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool =
                         found.append((names[m, bit][0], f"1'{tr[0][1]}"))
                     elif len(tr) > 1 and tuple(tr) in same:
                         found.append((names[m, bit][0], same[tuple(tr)]))
+                    elif len(tr) > 1 and (turned := tuple((t, {"0": "1", "1": "0"}.get(v, v)) for t, v in tr)) in same:
+                        found.append((names[m, bit][0], "~" + same[turned]))
             # what the outputs of gold depend on, backwards from its output ports
             by_out, gold = {}, mods["gold"]
             for c in gold["cells"].values():
@@ -184,6 +187,27 @@ def pairs_by_simulation(load: str, clock: str, rounds: int = 40, removed: bool =
                 break
         ports = {m: {b for p in mods[m]["ports"].values() for b in p["bits"]} for m in ("gold", "gate")}
         return [(names["gold", a][0], names["gate", b][0]) for a, b in pairs.items() if not (a in ports["gold"] or b in ports["gate"])]
+
+
+def with_hints(load: str, gone: list, path: str, **kw) -> str:
+    """Yosys commands that load gold and gate with pairs_by_simulation(removed=True)'s answer put into gate, as nets with the names of gold's
+    registers: points to prove.  The inverters go in through the file `path`: Yosys has no command that adds a cell."""
+    turned = [(a, b[1:]) for a, b in gone if b and b.startswith("~")]
+    if turned:
+        subprocess.run(["yosys", "-q", "-p", f"{load.rstrip().rstrip(';')}; write_json {path}"], check=True, capture_output=True, **kw)
+        design = json.load(open(path))
+        gate = design["modules"]["gate"]
+        new = 1 + max(b for m in (gate["netnames"], gate["ports"]) for n in m.values() for b in n["bits"] if isinstance(b, int))
+        for k, (a, b) in enumerate(turned):
+            if a in gate["netnames"] or len(gate["netnames"][b]["bits"]) != 1:
+                raise KeyError(a)
+            gate["netnames"][a] = {"hide_name": 0, "bits": [new + k], "attributes": {}}
+            gate["cells"][f"turned_{k}"] = {"hide_name": 0, "type": "$_NOT_", "parameters": {}, "attributes": {}, "port_directions": {"A": "input", "Y": "output"},
+                                            "connections": {"A": gate["netnames"][b]["bits"], "Y": [new + k]}}
+        json.dump(design, open(path, "w"))
+        load = f"read_json {path}; "
+    return load + "cd gate; " + "".join(f"rename {a} unread_{i}; " if b is None else f"add -wire {a} 1; connect -set {a} {b}; "
+                                        for i, (a, b) in enumerate(gone) if not (b and b.startswith("~"))) + "cd ..; "
 
 
 def late_difference(load: str, clock: str, cycles: int = 100_000, **kw) -> tuple[bool | None, str]:
