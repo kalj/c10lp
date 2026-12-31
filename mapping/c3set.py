@@ -58,8 +58,10 @@ def fanout(top, seed):
 
 def chain(top, seed):
     taps = {1: (31, 21, 1, 0), 2: (31, 27, 5, 2)}[seed]    # maximal-length 32-bit LFSR taps (x^32 + ...)
-    body = ["  reg [31:0] s = 32'h1;",
-            f"  always @(posedge K) s <= {{s[30:0], s[{taps[0]}] ^ s[{taps[1]}] ^ s[{taps[2]}] ^ s[{taps[3]}] ^ A}};",
+    # XNOR feedback, starting at 0: until 2026-12-31 it started at 32'h1, which the device doesn't do; both designs were certified
+    # and identical to Quartus's build, and wrong (#108)
+    body = ["  reg [31:0] s = 0;",
+            f"  always @(posedge K) s <= {{s[30:0], ~(s[{taps[0]}] ^ s[{taps[1]}] ^ s[{taps[2]}] ^ s[{taps[3]}] ^ A)}};",
             "  assign Q = s[31];"]
     return _mod(top, body, "a 32-stage register chain")
 

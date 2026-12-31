@@ -29,6 +29,12 @@ def one(job):
             os.symlink(os.path.abspath(d), os.path.join(td, "out"))
             os.chdir(td)
             ok, how, p = S.prove(top, os.path.join("out", f"decoded_{top}.v"))
+            if ok:                                       # and the synthesis against the source, where that is still there
+                v = next((f for f in (os.path.join("out", f"{top}.v"), os.path.join(HERE, "examples", f"{top}.v")) if os.path.exists(f)), None)
+                if v:
+                    s, _h, p = S.prove_source(v, top)
+                    how += {True: "; source proven", None: "; source undecided", False: "; SOURCE DIFFERS"}[s]
+                    ok = s is not False
             os.chdir(HERE)
         return top, bool(ok), how, "" if ok else (p.stderr.strip() or p.stdout.strip())[-300:]
     except Exception as e:                               # a build that can't be read is reported, not skipped
@@ -57,7 +63,7 @@ def main() -> int:
         json.dump(res, open(opt["--res"], "w"), indent=0, sort_keys=True)
     bad = [t for t, r in res.items() if not r["proven"]]
     print(f"{len(tops)} decompiled netlists, {len(have)} with everything needed, {len(have) - len(bad)} proven, {len(bad)} not")
-    print(dict(collections.Counter(re.sub(r"^\d+ ROMs.*depth", "ROMs, depth", r["how"])[-70:] for r in res.values() if r["proven"])))
+    print(dict(collections.Counter(re.sub(r"^\d+ ROMs.*depth", "ROMs, depth", r["how"])[-78:] for r in res.values() if r["proven"])))
     return 1 if bad or not have else 0
 
 

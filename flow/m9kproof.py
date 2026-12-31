@@ -108,13 +108,17 @@ def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
             json.dump({"modules": {"gold": cut(gold, [g for g, _ in way]), "gate": cut(gate, [t for _, t in way])}}, open(f, "w"))
             for k in (2, 10):
                 start = f"read_json {f}; {load} hierarchy; proc; flatten; opt_clean; "
-                cmd = start + PROVE.format(k=k)
+                flat = os.path.join(td, "flat.json")
+                cmd = f"{start}write_json {flat}; " + PROVE.format(k=k)
                 p = subprocess.run(["yosys", "-p", cmd], capture_output=True, text=True)
                 m = re.findall(r"Of those cells (\d+) are proven and (\d+) are unproven", p.stdout)
                 if not m or (p.returncode != 0) != (int(m[-1][1]) > 0):
                     raise RuntimeError("m9kproof: Yosys did not finish the proof: " + (p.stderr.strip() or p.stdout[-300:])[-300:])
                 last = f"{m[-1][1]} points unproven"
                 if p.returncode == 0:
+                    bad = eqproof.one_clock({n: m_ for n, m_ in json.load(open(flat))["modules"].items() if n in ("gold", "gate")})
+                    if bad:
+                        return False, f"clock: {bad}"
                     b = subprocess.run(["yosys", "-p", start + eqproof.base(k)], capture_output=True, text=True)
                     if b.returncode == 0:
                         return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}"

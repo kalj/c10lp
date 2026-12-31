@@ -1,0 +1,80 @@
+{
+ "_about": "Released switches u->v that no build separates from an onward switch v->w (rate test over 161,911 builds, results a7b40f8; #74): no other driver of v was seen in 10 or more uses, and every use has the listed onward switch. A cell of v->w in the code of u->v would go unnoticed. Harmless while v has no other way out (tests/test_unseparated.py). Take a switch out of this list only with a build that has u->v without v->w.",
+ "switches": {
+  "LE_BUFFER_X39_Y16_N0_I25->R4_X40_Y16_N0_I13": [
+   "R4_X40_Y16_N0_I13->C4_X40_Y12_N0_I21"
+  ],
+  "LE_BUFFER_X39_Y17_N0_I25->R4_X40_Y17_N0_I13": [
+   "R4_X40_Y17_N0_I13->C4_X40_Y13_N0_I21"
+  ],
+  "LE_BUFFER_X39_Y17_N0_I29->R4_X40_Y17_N0_I15": [
+   "R4_X40_Y17_N0_I15->C4_X39_Y13_N0_I23"
+  ],
+  "LE_BUFFER_X39_Y19_N0_I14->R4_X40_Y19_N0_I6": [
+   "R4_X40_Y19_N0_I6->LOCAL_INTERCONNECT_X40_Y19_N0_I32"
+  ],
+  "LE_BUFFER_X39_Y19_N0_I25->R4_X40_Y19_N0_I12": [
+   "R4_X40_Y19_N0_I12->C4_X40_Y20_N0_I9"
+  ],
+  "LE_BUFFER_X39_Y20_N0_I25->R4_X40_Y20_N0_I13": [
+   "R4_X40_Y20_N0_I13->C4_X40_Y16_N0_I21"
+  ],
+  "LE_BUFFER_X39_Y21_N0_I10->R4_X40_Y21_N0_I8": [
+   "R4_X40_Y21_N0_I8->C4_X39_Y17_N0_I18"
+  ],
+  "LE_BUFFER_X39_Y21_N0_I25->R4_X40_Y21_N0_I13": [
+   "R4_X40_Y21_N0_I13->C4_X40_Y17_N0_I21"
+  ],
+  "LE_BUFFER_X39_Y21_N0_I29->R4_X40_Y21_N0_I15": [
+   "R4_X40_Y21_N0_I15->C4_X39_Y17_N0_I23"
+  ],
+  "LE_BUFFER_X39_Y23_N0_I14->R4_X40_Y23_N0_I6": [
+   "R4_X40_Y23_N0_I6->LOCAL_INTERCONNECT_X40_Y23_N0_I32"
+  ],
+  "LE_BUFFER_X39_Y23_N0_I17->R4_X40_Y23_N0_I7": [
+   "R4_X40_Y23_N0_I7->C4_X40_Y19_N0_I17"
+  ],
+  "LE_BUFFER_X39_Y24_N0_I0->R4_X40_Y24_N0_I2": [
+   "R4_X40_Y24_N0_I2->C4_X39_Y20_N0_I13"
+  ],
+  "LE_BUFFER_X39_Y24_N0_I25->R4_X40_Y24_N0_I13": [
+   "R4_X40_Y24_N0_I13->C4_X40_Y20_N0_I21"
+  ],
+  "LE_BUFFER_X39_Y25_N0_I10->R4_X40_Y25_N0_I8": [
+   "R4_X40_Y25_N0_I8->C4_X39_Y21_N0_I18"
+  ],
+  "LE_BUFFER_X39_Y25_N0_I25->R4_X40_Y25_N0_I13": [
+   "R4_X40_Y25_N0_I13->C4_X40_Y21_N0_I21"
+  ],
+  "LE_BUFFER_X39_Y25_N0_I6->R4_X40_Y25_N0_I5": [
+   "R4_X40_Y25_N0_I5->C4_X39_Y21_N0_I16"
+  ],
+  "LE_BUFFER_X39_Y3_N0_I25->R4_X40_Y3_N0_I12": [
+   "R4_X40_Y3_N0_I12->C4_X40_Y4_N0_I9"
+  ],
+  "LE_BUFFER_X39_Y5_N0_I6->R4_X40_Y5_N0_I3": [
+   "R4_X40_Y5_N0_I3->C4_X40_Y6_N0_I3"
+  ],
+  "R4_X36_Y1_N0_I3->R4_X40_Y1_N0_I5": [
+   "R4_X40_Y1_N0_I5->LOCAL_INTERCONNECT_X40_Y1_N0_I32"
+  ],
+  "R4_X36_Y27_N0_I1->R4_X40_Y27_N0_I2": [
+   "R4_X40_Y27_N0_I2->LOCAL_INTERCONNECT_X40_Y27_N0_I30"
+  ],
+  "R4_X36_Y27_N0_I14->R4_X40_Y27_N0_I15": [
+   "R4_X40_Y27_N0_I15->C4_X39_Y23_N0_I23"
+  ],
+  "R4_X36_Y28_N0_I1->R4_X40_Y28_N0_I0": [
+   "R4_X40_Y28_N0_I0->LOCAL_INTERCONNECT_X40_Y28_N0_I30"
+  ],
+  "R4_X36_Y28_N0_I7->R4_X40_Y28_N0_I8": [
+   "R4_X40_Y28_N0_I8->LOCAL_INTERCONNECT_X40_Y28_N0_I8"
+  ],
+  "R4_X37_Y11_N0_I3->R4_X40_Y11_N0_I16": [
+   "R4_X40_Y11_N0_I16->LOCAL_INTERCONNECT_X40_Y11_N0_I3"
+  ],
+  "R4_X37_Y15_N0_I3->R4_X40_Y15_N0_I16": [
+   "R4_X40_Y15_N0_I16->C4_X39_Y11_N0_I14"
+  ]
+ }
+}
