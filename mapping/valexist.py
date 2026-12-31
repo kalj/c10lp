@@ -10,6 +10,7 @@ version, written ad hoc, read uncommitted local records too).
 """
 from __future__ import annotations
 
+import collections
 import gzip
 import json
 import os
@@ -30,9 +31,26 @@ def records() -> list[str]:
 SKIPPED = {}                                             # why designs were left out (printed with the summary)
 
 
+WIRE = ("R4_", "C4_", "R24_", "C16_")
+
+
+def leads_on(hs: list) -> set:
+    """The switches of one design that are evidence.  The lists come from decoded files, so a cell pair the model gives to
+    two switches is read as both (#74, 2026-12-31: LE_BUFFER_X5_Y4 I31 -> C4_X5_Y0 I45, and a ghost -> I23).  A wire that
+    nothing leaves isn't used, so a switch into it isn't shown to exist."""
+    left = {h.split("->")[0] for h in hs}
+    into = collections.Counter(h.split("->")[1] for h in hs)
+
+    def real(h):
+        u, v = h.split("->")
+        # Kepler's two further guards (#74 comment 8239410722; neither case occurs in the records up to 2026-12-31): a
+        # wire read with two drivers is evidence for neither, and a source wire must itself be driven
+        return (not v.startswith(WIRE) or v in left) and into[v] == 1 and (not u.startswith(WIRE) or u in into)
+    return {h for h in hs if real(h)}
+
+
 def collect() -> tuple[set, int, int]:
     """-> (switches, records read, certified identical designs)."""
-    import collections
     sw, ndes = set(), 0
     SKIPPED.clear()
     sk = collections.Counter()
@@ -56,7 +74,8 @@ def collect() -> tuple[set, int, int]:
                 sk["identical certified designs without a switch list (older record format)"] += 1
                 continue
             ndes += 1
-            sw |= {h for h in hs if isinstance(h, str) and h.count("->") == 1}
+            hs = [h for h in hs if isinstance(h, str) and h.count("->") == 1]
+            sw |= leads_on(hs)
     SKIPPED.update(sk)
     return sw, len(files), ndes
 
