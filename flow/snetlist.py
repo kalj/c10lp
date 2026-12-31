@@ -38,6 +38,13 @@ def _cell(f: int, b: int, p: int) -> tuple:
         raise SystemExit(f"cell ({f}, {b}, {p}) can't be normalised: refusing")
     return c
 
+def source_index(net: dict, i: int) -> tuple:
+    """(the source's index of a net's bit i, a width: over 1 if the name carries an index).  A vector needn't start at 0: SERV's `reg [4:2]
+    o_cnt` (#96) was named o_cnt[0] here and o_cnt[2] in Yosys, and one register without its partner leaves all behind it unproven."""
+    w, first = len(net["bits"]), net.get("offset", 0)
+    return first + (w - 1 - i if net.get("upto") else i), max(w, 2) if first else w
+
+
 def reg_names_yosys(top: str) -> dict:
     """(x, y, slot n) -> the register's net in Yosys's synthesized netlist (out/TOP.json), as name[index]: nextpnr's
     net nB is Yosys's bit B (c10lp_netlist.py), and the DFF at a bel drives its Q net."""
@@ -57,7 +64,7 @@ def reg_names_yosys(top: str) -> dict:
     for nm, net in ym["netnames"].items():
         for i, b in enumerate(net["bits"]):
             if isinstance(b, int) and (b not in yname or rank(nm) < rank(yname[b][0])):
-                yname[b] = (nm, i, len(net["bits"]))
+                yname[b] = (nm, *source_index(net, i))
     out = {}
     for _c, cell in mod["cells"].items():
         m = re.match(r"X(\d+)Y(\d+)/LE(\d+)_FF$", cell.get("attributes", {}).get("NEXTPNR_BEL", ""))
