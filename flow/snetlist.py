@@ -306,10 +306,11 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
 def prove(top: str, path: str):
     """Is the decompiled netlist at `path` (module `decoded`) equivalent to Yosys's synthesized netlist out/TOP.json?
     (ok, how, the last Yosys run).  The standing assumption of every stage: both sides power up with all registers 0
-    (the base case of the induction; the device clears every register at configuration: on silicon, hwtests/regtest.py
+    (the base case of the induction, itself proven since 2026-12-31: flow/eqproof.py; the device clears every register at configuration: on silicon, hwtests/regtest.py
     checks D5 = 0 right after loading, 12 / 12, and hwtests/fsmtest.py starts from state 0, 6 / 6; docs/RESULTS.md),
     so states unreachable from all-zero are not compared.  tests/test_proof_controls.py: a mutated LUT mask and a mutated register enable must
     stay unproven at every stage (Kepler on #88)."""
+    import eqproof
     if "C10LP_M9K_ROM" in open(path).read() or any(
             c["type"] == "C10LP_M9K_ROM" for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
         return prove_roms(top, path)
@@ -323,11 +324,9 @@ def prove(top: str, path: str):
     # #88: depth 2 first, depth 10 only if something is left unproven: a point proven at any depth is proven (the depth
     # bounds completeness, not soundness), and depth 10 took ~4.8 s where depth 2 proved the same design in ~0.2 s
     tries = [("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven, depth 2",
-              "equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 2; equiv_induct -seq 2; "
-              "equiv_status -assert"),
+              eqproof.commands(2)),
              ("equiv_make / equiv_simple / equiv_induct, registers paired by name and the pairing proven",
-              "equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq 10; equiv_induct -seq 10; "
-              "equiv_status -assert"),
+              eqproof.commands(10)),
              ("miter of the outputs, SAT with temporal induction from all-zero registers",
               "miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
               "sat -verify -tempinduct -prove trigger 0 -set-init-zero -maxsteps 40 miter")]
