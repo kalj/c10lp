@@ -36,6 +36,8 @@
 
 The candidates (128 / 80 / 35 hops, 155 repeating across their class) are listed per hop under "lost-cell candidates" and "repeating across the class". They are the cases to look at, e.g. with a contrast.
 
+**Entry rule (Tycho, 31 Dec):** a one-cell hop is taken into the entry only if this scan finds nothing in "set in every use". Hops with any other cell set in every use, at any undriven rate, are left out: 422 in the combined entry of rows 0, 1, 15 and 20. That closes the 1–60% gap without a further control. The 155 that repeat across their class wait.
+
 **Control:** a certified two-cell code (table 20dfaa0) with one cell hidden; the scan must list the hidden cell at 100% of uses.
 - Row 0: 20/20. Rows 15/20: 20/20. Row 1: **3/3** (only 3 certified two-cell codes have ≥ 10 half-A uses in row 1's index).
 - **Limitation:** every hidden cell had 0 undriven hits. The control shows the scan finds a missing cell; it does not exercise the 1–60% band.
