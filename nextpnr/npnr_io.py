@@ -196,13 +196,19 @@ def route(slow: dict) -> int:
         # time limit with 1-3 arcs left (4 of 7 unroutable in the 60-design M6 measurement)
         # a fixed number of seeds (issue #10: it was NPNR_PAR, so the output could depend on a parallelism setting),
         # run NPNR_PAR at a time; the lowest seed that routes wins
-        r2 = [] if large and first == "router2" else list(range(1, R2_SEEDS + 1))       # a large design had router2 on every seed
+        # a large design had router2 on every seed: here it gets router1 on a few, which also names a net that has no way at all (the
+        # UART's boxes b4 / b10), so that the steps below can move its cells
+        second = "router1" if large and first == "router2" else "router2"
+        r2 = [] if large and slow.get("mhz", 0) >= SLOW_OK > 0 else list(range(1, R2_SEEDS + 1))
         rcs = []
         for b0 in range(0, len(r2), par):
             batch = r2[b0:b0 + par]
             with cf.ThreadPoolExecutor(len(batch)) as ex:
-                rcs += list(ex.map(lambda sd: routes(sd, "router2", f"{routed}.r{sd}", f"{log}.r{sd}"), batch))
+                rcs += list(ex.map(lambda sd: routes(sd, second, f"{routed}.r{sd}", f"{log}.r{sd}"), batch))
         ok = [sd for sd, rc in zip(r2, rcs) if rc == 0]
+        for x in r2 if second == "router1" and not ok else []:
+            mm = re.search(r"Failed to find a route for arc \d+ of net (\S+)\.", open(f"{log}.r{x}").read())
+            net = mm.group(1) if mm else net
         for x in r2:
             if not ok or x != ok[0]:
                 for f in (f"{routed}.r{x}", f"{log}.r{x}"):
@@ -211,7 +217,7 @@ def route(slow: dict) -> int:
         if ok:
             os.replace(f"{routed}.r{ok[0]}", routed)
             os.replace(f"{log}.r{ok[0]}", log)
-            print(f"round {rnd}: routed with router2, seed {ok[0]}", flush=True)
+            print(f"round {rnd}: routed with {second}, seed {ok[0]}", flush=True)
             return subprocess.run([sys.executable, os.path.join(HERE, "nextpnr", "npnr2asm.py"), routed, side,
                                    top]).returncode
         if large and slow.get("mhz", 0) >= SLOW_OK > 0:
