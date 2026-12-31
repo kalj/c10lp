@@ -375,6 +375,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
              clocks differ, or Yosys can't read it;
       None   undecided, and why: "no proof in time" (a step ran into `limit`), or "proof attempted and failed": synthesis can drop the names
              that pair the registers, but a difference that shows later than the simulation got looks the same (Kepler, #113).
+             The second refuses the design, the first is a note: source_refused().
     Source registers without a starting value count as 0, what the device gives them."""
     import eqproof
     models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
@@ -426,6 +427,12 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     return None, (f"no proof in time ({limit} s a step); " if slow or late else "proof attempted and failed; ") + seen, p
 
 
+def source_refused(answer, why: str) -> bool:
+    """Is the design refused on prove_source()'s answer?  Different: yes.  A proof that was tried and failed: yes too (Karl,
+    2026-12-31, #113), it may hide a late difference.  Out of time: no, that stays a note."""
+    return answer is False or (answer is None and not why.startswith("no proof in time"))
+
+
 def main() -> int:
     a = sys.argv[1:]
     if len(a) < 2:
@@ -450,6 +457,9 @@ def main() -> int:
     if sok is False:
         print("\n".join((sp.stdout + sp.stderr).strip().splitlines()[-4:]))
         print(f"NOT PROVEN: the synthesized netlist: {show} (a register that an asynchronous control sets needs a starting value of 1)")
+        return 1
+    if source_refused(sok, show):
+        print(f"NOT PROVEN: the synthesized netlist against the source: {show}")
         return 1
     print(f"SOURCE EQUIVALENT to the synthesized netlist (Yosys: {show})" if sok else f"NOTE: synthesis against the source undecided: {show}")
     # problems (an untraced source became 1'b1) make the proof meaningless: not proven (review T3)

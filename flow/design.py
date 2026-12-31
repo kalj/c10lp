@@ -247,7 +247,8 @@ def main() -> int:
         elif c.returncode:
             why.append(decode_refusal(c))
         elif e.returncode or "EQUIVALENT (" not in e.stdout:
-            why.append("decompiled netlist not proven equivalent")
+            src_ = re.search(r"NOT PROVEN: (the synthesized netlist.*)", e.stdout)      # the source check refused it (#108, #113)
+            why.append(src_[1] if src_ else "decompiled netlist not proven equivalent")
         # issue #47: a registered LE whose combinational output also leaves the LE (to another LUT or the output pin):
         # the assembler writes no output select for it (only unregistered LEs get one), Quartus sets the second-path
         # select at the LE's frame +8 (rd89007 in goal D, combout in goal C), and the decoder doesn't require it
