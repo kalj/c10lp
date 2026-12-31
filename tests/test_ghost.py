@@ -5,7 +5,7 @@ a decoded file then shows both, and only the one whose wire leads on is real.
   1. mapping/valexist.py doesn't count a switch into a wire that nothing leaves;
   2. the three ghosts found are refused, and would be certified if they were taken as shown to exist (so 1 is what
      refuses them);
-  3. no certified switch lacking a Quartus route of its own shares its whole code with another switch from the same
+  3. no certified switch lacking a route of its own in Quartus's route records (out/exists_hops.json.gz "routed") shares its whole code with another switch from the same
      source into a different wire that is shown to exist."""
 import collections
 import gzip
@@ -32,6 +32,10 @@ def check(name, cond, info=""):
 d = ["LE_BUFFER_X5_Y4_N0_I31->C4_X5_Y0_N0_I45", "LE_BUFFER_X5_Y4_N0_I31->C4_X5_Y0_N0_I23",
      "C4_X5_Y0_N0_I45->LOCAL_INTERCONNECT_X6_Y0_N0_I16"]
 check("a switch into a wire that nothing leaves isn't evidence, the others are", V.leads_on(d) == {d[0], d[2]}, V.leads_on(d))
+e = d + ["R4_X3_Y4_N0_I5->C4_X5_Y0_N0_I45"]
+check("a wire read with two drivers is evidence for neither", V.leads_on(e) == {d[2]}, V.leads_on(e))
+e = ["C4_X5_Y0_N0_I45->LOCAL_INTERCONNECT_X6_Y0_N0_I16"]
+check("a switch from a wire that nothing drives isn't evidence", V.leads_on(e) == set(), V.leads_on(e))
 
 m = S.Model()
 st = C.Strict(m)

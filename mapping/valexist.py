@@ -10,6 +10,7 @@ version, written ad hoc, read uncommitted local records too).
 """
 from __future__ import annotations
 
+import collections
 import gzip
 import json
 import os
@@ -38,12 +39,18 @@ def leads_on(hs: list) -> set:
     two switches is read as both (#74, 2026-12-31: LE_BUFFER_X5_Y4 I31 -> C4_X5_Y0 I45, and a ghost -> I23).  A wire that
     nothing leaves isn't used, so a switch into it isn't shown to exist."""
     left = {h.split("->")[0] for h in hs}
-    return {h for h in hs if not (h.split("->")[1].startswith(WIRE) and h.split("->")[1] not in left)}
+    into = collections.Counter(h.split("->")[1] for h in hs)
+
+    def real(h):
+        u, v = h.split("->")
+        # Kepler's two further guards (#74 comment 8239410722; neither case occurs in the records up to 2026-12-31): a
+        # wire read with two drivers is evidence for neither, and a source wire must itself be driven
+        return (not v.startswith(WIRE) or v in left) and into[v] == 1 and (not u.startswith(WIRE) or u in into)
+    return {h for h in hs if real(h)}
 
 
 def collect() -> tuple[set, int, int]:
     """-> (switches, records read, certified identical designs)."""
-    import collections
     sw, ndes = set(), 0
     SKIPPED.clear()
     sk = collections.Counter()
