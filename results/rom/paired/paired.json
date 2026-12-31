@@ -1,0 +1,570 @@
+{
+ "pairs": {
+  "both": 255,
+  "neither": 34,
+  "only new": 8,
+  "only old": 3
+ },
+ "per site": {
+  "X13_Y3": {
+   "neither": 2,
+   "both": 6
+  },
+  "X13_Y5": {
+   "both": 8
+  },
+  "X13_Y6": {
+   "both": 8
+  },
+  "X13_Y7": {
+   "both": 8
+  },
+  "X13_Y8": {
+   "only new": 1,
+   "both": 4,
+   "neither": 2,
+   "only old": 1
+  },
+  "X13_Y9": {
+   "both": 8
+  },
+  "X13_Y10": {
+   "both": 8
+  },
+  "X13_Y11": {
+   "both": 8
+  },
+  "X13_Y12": {
+   "both": 7,
+   "only new": 1
+  },
+  "X13_Y14": {
+   "both": 8
+  },
+  "X13_Y15": {
+   "both": 8
+  },
+  "X13_Y16": {
+   "neither": 5,
+   "both": 3
+  },
+  "X13_Y17": {
+   "both": 8
+  },
+  "X13_Y19": {
+   "both": 8
+  },
+  "X13_Y20": {
+   "both": 7,
+   "neither": 1
+  },
+  "X13_Y22": {
+   "neither": 1,
+   "both": 7
+  },
+  "X13_Y23": {
+   "only new": 1,
+   "both": 7
+  },
+  "X13_Y24": {
+   "only new": 2,
+   "both": 6
+  },
+  "X13_Y25": {
+   "both": 9
+  },
+  "X13_Y26": {
+   "both": 9
+  },
+  "X25_Y2": {
+   "both": 9
+  },
+  "X25_Y6": {
+   "both": 9
+  },
+  "X25_Y7": {
+   "both": 8
+  },
+  "X25_Y9": {
+   "both": 8
+  },
+  "X25_Y10": {
+   "both": 8
+  },
+  "X25_Y11": {
+   "both": 8
+  },
+  "X25_Y14": {
+   "neither": 8
+  },
+  "X25_Y15": {
+   "both": 8
+  },
+  "X25_Y17": {
+   "both": 8
+  },
+  "X25_Y18": {
+   "both": 4,
+   "neither": 4
+  },
+  "X25_Y19": {
+   "both": 8
+  },
+  "X25_Y21": {
+   "both": 8
+  },
+  "X25_Y22": {
+   "both": 8
+  },
+  "X25_Y23": {
+   "only new": 3,
+   "both": 3,
+   "neither": 2
+  },
+  "X25_Y25": {
+   "both": 5,
+   "only old": 1,
+   "neither": 2
+  },
+  "X25_Y26": {
+   "both": 8
+  },
+  "X25_Y27": {
+   "neither": 7,
+   "only old": 1
+  }
+ },
+ "old": {
+  "certified": 258,
+  "identical": 258,
+  "certified but different": 0,
+  "median s": 16.0,
+  "total s": 33319,
+  "reasons": {
+   "timeout": 32,
+   "a net that doesn't route": 6,
+   "refused": 4
+  },
+  "sites with no identical design": [
+   "X25_Y14"
+  ],
+  "uncertified": {
+   "rv351008": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351015": [
+    "X25_Y23",
+    "timeout",
+    903
+   ],
+   "rv351018": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351019": [
+    "X13_Y3",
+    "a net that doesn't route",
+    8
+   ],
+   "rv351023": [
+    "X13_Y8",
+    "a net that doesn't route",
+    4
+   ],
+   "rv351030": [
+    "X13_Y16",
+    "timeout",
+    900
+   ],
+   "rv351034": [
+    "X13_Y22",
+    "refused",
+    18
+   ],
+   "rv351035": [
+    "X13_Y23",
+    "a net that doesn't route",
+    15
+   ],
+   "rv351036": [
+    "X13_Y24",
+    "a net that doesn't route",
+    4
+   ],
+   "rv351045": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351048": [
+    "X25_Y18",
+    "timeout",
+    900
+   ],
+   "rv351082": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351092": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351104": [
+    "X13_Y16",
+    "timeout",
+    900
+   ],
+   "rv351119": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351126": [
+    "X25_Y23",
+    "timeout",
+    902
+   ],
+   "rv351129": [
+    "X25_Y27",
+    "timeout",
+    902
+   ],
+   "rv351134": [
+    "X13_Y8",
+    "refused",
+    16
+   ],
+   "rv351141": [
+    "X13_Y16",
+    "timeout",
+    900
+   ],
+   "rv351156": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351159": [
+    "X25_Y18",
+    "timeout",
+    900
+   ],
+   "rv351166": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351167": [
+    "X13_Y3",
+    "a net that doesn't route",
+    7
+   ],
+   "rv351178": [
+    "X13_Y16",
+    "timeout",
+    900
+   ],
+   "rv351193": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351196": [
+    "X25_Y18",
+    "timeout",
+    900
+   ],
+   "rv351200": [
+    "X25_Y23",
+    "timeout",
+    900
+   ],
+   "rv351203": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351212": [
+    "X13_Y12",
+    "refused",
+    19
+   ],
+   "rv351218": [
+    "X13_Y20",
+    "timeout",
+    900
+   ],
+   "rv351221": [
+    "X13_Y24",
+    "a net that doesn't route",
+    8
+   ],
+   "rv351230": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351237": [
+    "X25_Y23",
+    "timeout",
+    903
+   ],
+   "rv351238": [
+    "X25_Y25",
+    "timeout",
+    900
+   ],
+   "rv351240": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351245": [
+    "X13_Y8",
+    "refused",
+    15
+   ],
+   "rv351267": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351270": [
+    "X25_Y18",
+    "timeout",
+    900
+   ],
+   "rv351274": [
+    "X25_Y23",
+    "timeout",
+    903
+   ],
+   "rv351275": [
+    "X25_Y25",
+    "timeout",
+    900
+   ],
+   "rv351277": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351289": [
+    "X13_Y16",
+    "timeout",
+    900
+   ]
+  }
+ },
+ "new": {
+  "certified": 263,
+  "identical": 263,
+  "certified but different": 0,
+  "median s": 17.0,
+  "total s": 30063,
+  "reasons": {
+   "timeout": 28,
+   "a net that doesn't route": 5,
+   "refused": 4
+  },
+  "sites with no identical design": [
+   "X25_Y14",
+   "X25_Y27"
+  ],
+  "uncertified": {
+   "rv351008": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351018": [
+    "X25_Y27",
+    "a net that doesn't route",
+    4
+   ],
+   "rv351019": [
+    "X13_Y3",
+    "a net that doesn't route",
+    7
+   ],
+   "rv351030": [
+    "X13_Y16",
+    "timeout",
+    900
+   ],
+   "rv351034": [
+    "X13_Y22",
+    "refused",
+    17
+   ],
+   "rv351045": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351048": [
+    "X25_Y18",
+    "timeout",
+    900
+   ],
+   "rv351055": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351082": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351092": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351104": [
+    "X13_Y16",
+    "timeout",
+    900
+   ],
+   "rv351119": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351129": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351134": [
+    "X13_Y8",
+    "refused",
+    13
+   ],
+   "rv351141": [
+    "X13_Y16",
+    "timeout",
+    900
+   ],
+   "rv351156": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351159": [
+    "X25_Y18",
+    "timeout",
+    900
+   ],
+   "rv351164": [
+    "X25_Y25",
+    "timeout",
+    900
+   ],
+   "rv351166": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351167": [
+    "X13_Y3",
+    "a net that doesn't route",
+    7
+   ],
+   "rv351178": [
+    "X13_Y16",
+    "timeout",
+    900
+   ],
+   "rv351193": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351196": [
+    "X25_Y18",
+    "timeout",
+    900
+   ],
+   "rv351200": [
+    "X25_Y23",
+    "timeout",
+    900
+   ],
+   "rv351203": [
+    "X25_Y27",
+    "a net that doesn't route",
+    4
+   ],
+   "rv351208": [
+    "X13_Y8",
+    "refused",
+    15
+   ],
+   "rv351218": [
+    "X13_Y20",
+    "timeout",
+    900
+   ],
+   "rv351230": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351238": [
+    "X25_Y25",
+    "timeout",
+    900
+   ],
+   "rv351240": [
+    "X25_Y27",
+    "a net that doesn't route",
+    5
+   ],
+   "rv351245": [
+    "X13_Y8",
+    "refused",
+    16
+   ],
+   "rv351267": [
+    "X25_Y14",
+    "timeout",
+    900
+   ],
+   "rv351270": [
+    "X25_Y18",
+    "timeout",
+    900
+   ],
+   "rv351274": [
+    "X25_Y23",
+    "timeout",
+    903
+   ],
+   "rv351275": [
+    "X25_Y25",
+    "timeout",
+    900
+   ],
+   "rv351277": [
+    "X25_Y27",
+    "timeout",
+    900
+   ],
+   "rv351289": [
+    "X13_Y16",
+    "timeout",
+    900
+   ]
+  }
+ },
+ "sites with no identical design, either binary": [
+  "X25_Y14"
+ ]
+}

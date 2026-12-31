@@ -1,0 +1,12 @@
+2026-12-31 09:56:29 rompair start: old 554bed41943a6e9a, new 69bf46d56e9b8f38; chipdb 79cd3ab4f5bcef8f / 79cd3ab4f5bcef8f
+2026-12-31 09:56:29 batch p: 10 designs from 350100 with both binaries, --jobs 5 each; PGIDs 812019 812020
+2026-12-31 09:58:29 batch p done in 120 s, MemAvailable min 56 GB
+2026-12-31 09:58:29 batch p old: 10 designs, 10 certified, 10 identical, 0 not compared, 0 false certificates []; sites with an identical design: 10 of 37
+2026-12-31 09:58:29 batch p new: 10 designs, 10 certified, 10 identical, 0 not compared, 0 false certificates []; sites with an identical design: 10 of 37
+2026-12-31 09:58:29 pilot check: designs old 10 new 10; different []; binaries by worktree {'c10lp-rom': ['/home/kalle/claude-c10lp-workdir/nextpnr-rom/build-strict/nextpnr-himbaechel'], 'c10lp-rom2': ['/home/kalle/claude-c10lp-workdir/nextpnr-rom2/build-strict/nextpnr-himbaechel']}; own binary each: True; estimate 0.7 h
+2026-12-31 09:58:29 batch m: 300 designs from 351000 with both binaries, --jobs 7 each; PGIDs 833331 833332
+2026-12-31 11:32:03 batch m done in 5614 s, MemAvailable min 52 GB
+2026-12-31 11:32:03 batch m old: 300 designs, 258 certified, 258 identical, 0 not compared, 0 false certificates []; sites with an identical design: 36 of 37
+2026-12-31 11:32:03 batch m new: 300 designs, 263 certified, 263 identical, 0 not compared, 0 false certificates []; sites with an identical design: 35 of 37
+2026-12-31 11:32:03 all batches done
+2026-12-31 11:32:03 driver finished

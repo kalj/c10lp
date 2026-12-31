@@ -1,0 +1,2876 @@
+{
+"rv351000": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 25,
+"site": "X13_Y25"
+},
+"rv351001": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 22,
+"site": "X13_Y26"
+},
+"rv351002": {
+"certified": true,
+"honoured": [
+79,
+79
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y2"
+},
+"rv351003": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 23,
+"site": "X25_Y6"
+},
+"rv351004": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y7"
+},
+"rv351005": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 21,
+"site": "X25_Y9"
+},
+"rv351006": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y10"
+},
+"rv351007": {
+"certified": true,
+"honoured": [
+77,
+77
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y11"
+},
+"rv351008": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y14",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y14 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351008.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351009": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 23,
+"site": "X25_Y15"
+},
+"rv351010": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 19,
+"site": "X25_Y17"
+},
+"rv351011": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 19,
+"site": "X25_Y18"
+},
+"rv351012": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y19"
+},
+"rv351013": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 21,
+"site": "X25_Y21"
+},
+"rv351014": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y22"
+},
+"rv351015": {
+"certified": false,
+"identical": null,
+"seconds": 903,
+"site": "X25_Y23",
+"why": "round 0: net n15 fails, no pin-fed end to narrow: next region 1,1,33,28"
+},
+"rv351016": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y25"
+},
+"rv351017": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y26"
+},
+"rv351018": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y27",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y27 (strict), 7 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351018.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351019": {
+"certified": false,
+"identical": null,
+"seconds": 8,
+"site": "X13_Y3",
+"why": "round 0: net n43 fails, no pin-fed end to narrow: next region 1,1,21,9 | round 1: net n43 fails and no pin-fed end has another LAB to go to ({'rom_mem.0.0': 'X13Y3/ROM', 'r_pt3': 'X12Y2/LE3_FF', 'pt4': 'X12Y1/LE4_LUT'})"
+},
+"rv351020": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y5"
+},
+"rv351021": {
+"certified": true,
+"honoured": [
+62,
+62
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y6"
+},
+"rv351022": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y7"
+},
+"rv351023": {
+"certified": false,
+"identical": null,
+"seconds": 4,
+"site": "X13_Y8",
+"why": "round 0: net n27 fails, no pin-fed end to narrow: next region 1,1,21,14 | round 1: net n27 fails and no pin-fed end has another LAB to go to ({'rx8': 'X12Y8/LE12_LUT', 'rom_mem.0.0': 'X13Y8/ROM'})"
+},
+"rv351024": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y9"
+},
+"rv351025": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 12,
+"site": "X13_Y10"
+},
+"rv351026": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 19,
+"site": "X13_Y11"
+},
+"rv351027": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y12"
+},
+"rv351028": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y14"
+},
+"rv351029": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y15"
+},
+"rv351030": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X13_Y16",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X13_Y16 (strict), 2 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351030.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351031": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y17"
+},
+"rv351032": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 27,
+"site": "X13_Y19"
+},
+"rv351033": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y20"
+},
+"rv351034": {
+"certified": false,
+"identical": null,
+"seconds": 18,
+"site": "X13_Y22",
+"why": "round 0: net n37 fails, no pin-fed end to narrow: next region 1,1,21,28 | STRICT: REFUSED (decode incomplete (unknown cells or ambiguous destinations)); the file is /home/kalle/claude-c10lp-workdir/c10lp-rom/out/ypnr_rv351034.rbf.refused, not to be loaded"
+},
+"rv351035": {
+"certified": false,
+"identical": null,
+"seconds": 15,
+"site": "X13_Y23",
+"why": "round 0: net n37 fails, no pin-fed end to narrow: next region 1,1,21,28 | round 1: net n46 fails and no pin-fed end has another LAB to go to ({'rx8': 'X14Y23/LE1_LUT', 'rom_mem.0.0': 'X13Y23/ROM'})"
+},
+"rv351036": {
+"certified": false,
+"identical": null,
+"seconds": 4,
+"site": "X13_Y24",
+"why": "round 0: net n36 fails, no pin-fed end to narrow: next region 1,1,21,28 | round 1: net n46 fails and no pin-fed end has another LAB to go to ({'rx8': 'X12Y24/LE9_LUT', 'rom_mem.0.0': 'X13Y24/ROM'})"
+},
+"rv351037": {
+"certified": true,
+"honoured": [
+68,
+68
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y25"
+},
+"rv351038": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 19,
+"site": "X13_Y26"
+},
+"rv351039": {
+"certified": true,
+"honoured": [
+71,
+71
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y2"
+},
+"rv351040": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y6"
+},
+"rv351041": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y7"
+},
+"rv351042": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y9"
+},
+"rv351043": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y10"
+},
+"rv351044": {
+"certified": true,
+"honoured": [
+68,
+68
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y11"
+},
+"rv351045": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y14",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y14 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351045.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351046": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 19,
+"site": "X25_Y15"
+},
+"rv351047": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y17"
+},
+"rv351048": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y18",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y18 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351048.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351049": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 19,
+"site": "X25_Y19"
+},
+"rv351050": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y21"
+},
+"rv351051": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y22"
+},
+"rv351052": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y23"
+},
+"rv351053": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y25"
+},
+"rv351054": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 29,
+"site": "X25_Y26"
+},
+"rv351055": {
+"certified": true,
+"honoured": [
+71,
+71
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y27"
+},
+"rv351056": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y3"
+},
+"rv351057": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y5"
+},
+"rv351058": {
+"certified": true,
+"honoured": [
+72,
+72
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y6"
+},
+"rv351059": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y7"
+},
+"rv351060": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y8"
+},
+"rv351061": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y9"
+},
+"rv351062": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y10"
+},
+"rv351063": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y11"
+},
+"rv351064": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y12"
+},
+"rv351065": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y14"
+},
+"rv351066": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y15"
+},
+"rv351067": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y16"
+},
+"rv351068": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y17"
+},
+"rv351069": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 81,
+"site": "X13_Y19"
+},
+"rv351070": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y20"
+},
+"rv351071": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y22"
+},
+"rv351072": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y23"
+},
+"rv351073": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y24"
+},
+"rv351074": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 19,
+"site": "X13_Y25"
+},
+"rv351075": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y26"
+},
+"rv351076": {
+"certified": true,
+"honoured": [
+70,
+70
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y2"
+},
+"rv351077": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y6"
+},
+"rv351078": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y7"
+},
+"rv351079": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y9"
+},
+"rv351080": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y10"
+},
+"rv351081": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y11"
+},
+"rv351082": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y14",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y14 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351082.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351083": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 20,
+"site": "X25_Y15"
+},
+"rv351084": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y17"
+},
+"rv351085": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y18"
+},
+"rv351086": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y19"
+},
+"rv351087": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y21"
+},
+"rv351088": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 19,
+"site": "X25_Y22"
+},
+"rv351089": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 28,
+"site": "X25_Y23"
+},
+"rv351090": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y25"
+},
+"rv351091": {
+"certified": true,
+"honoured": [
+77,
+77
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y26"
+},
+"rv351092": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y27",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y27 (strict), 7 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351092.log.s2): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351093": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y3"
+},
+"rv351094": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y5"
+},
+"rv351095": {
+"certified": true,
+"honoured": [
+62,
+62
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y6"
+},
+"rv351096": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y7"
+},
+"rv351097": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y8"
+},
+"rv351098": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y9"
+},
+"rv351099": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y10"
+},
+"rv351100": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y11"
+},
+"rv351101": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y12"
+},
+"rv351102": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y14"
+},
+"rv351103": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y15"
+},
+"rv351104": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X13_Y16",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X13_Y16 (strict), 2 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351104.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351105": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y17"
+},
+"rv351106": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 78,
+"site": "X13_Y19"
+},
+"rv351107": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y20"
+},
+"rv351108": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y22"
+},
+"rv351109": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 22,
+"site": "X13_Y23"
+},
+"rv351110": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 19,
+"site": "X13_Y24"
+},
+"rv351111": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y25"
+},
+"rv351112": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y26"
+},
+"rv351113": {
+"certified": true,
+"honoured": [
+81,
+81
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y2"
+},
+"rv351114": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y6"
+},
+"rv351115": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y7"
+},
+"rv351116": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y9"
+},
+"rv351117": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y10"
+},
+"rv351118": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 13,
+"site": "X25_Y11"
+},
+"rv351119": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y14",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y14 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351119.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351120": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 23,
+"site": "X25_Y15"
+},
+"rv351121": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y17"
+},
+"rv351122": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y18"
+},
+"rv351123": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y19"
+},
+"rv351124": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y21"
+},
+"rv351125": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y22"
+},
+"rv351126": {
+"certified": false,
+"identical": null,
+"seconds": 902,
+"site": "X25_Y23",
+"why": "round 0: net n8 fails; le0 leaves X24Y23 (3 LABs left)"
+},
+"rv351127": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y25"
+},
+"rv351128": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y26"
+},
+"rv351129": {
+"certified": false,
+"identical": null,
+"seconds": 902,
+"site": "X25_Y27",
+"why": "round 0: net romexit_4 fails; rx4 leaves X24Y27 (4 LABs left)"
+},
+"rv351130": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y3"
+},
+"rv351131": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 12,
+"site": "X13_Y5"
+},
+"rv351132": {
+"certified": true,
+"honoured": [
+63,
+63
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y6"
+},
+"rv351133": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y7"
+},
+"rv351134": {
+"certified": false,
+"identical": null,
+"seconds": 16,
+"site": "X13_Y8",
+"why": "STRICT: REFUSED (decode incomplete (unknown cells or ambiguous destinations)); the file is /home/kalle/claude-c10lp-workdir/c10lp-rom/out/ypnr_rv351134.rbf.refused, not to be loaded"
+},
+"rv351135": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y9"
+},
+"rv351136": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y10"
+},
+"rv351137": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y11"
+},
+"rv351138": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y12"
+},
+"rv351139": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y14"
+},
+"rv351140": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y15"
+},
+"rv351141": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X13_Y16",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X13_Y16 (strict), 2 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351141.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351142": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y17"
+},
+"rv351143": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y19"
+},
+"rv351144": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y20"
+},
+"rv351145": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y22"
+},
+"rv351146": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y23"
+},
+"rv351147": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y24"
+},
+"rv351148": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y25"
+},
+"rv351149": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y26"
+},
+"rv351150": {
+"certified": true,
+"honoured": [
+79,
+79
+],
+"identical": true,
+"seconds": 13,
+"site": "X25_Y2"
+},
+"rv351151": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y6"
+},
+"rv351152": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y7"
+},
+"rv351153": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 13,
+"site": "X25_Y9"
+},
+"rv351154": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y10"
+},
+"rv351155": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y11"
+},
+"rv351156": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y14",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y14 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351156.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351157": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y15"
+},
+"rv351158": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y17"
+},
+"rv351159": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y18",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y18 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351159.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351160": {
+"certified": true,
+"honoured": [
+77,
+77
+],
+"identical": true,
+"seconds": 21,
+"site": "X25_Y19"
+},
+"rv351161": {
+"certified": true,
+"honoured": [
+68,
+68
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y21"
+},
+"rv351162": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y22"
+},
+"rv351163": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y23"
+},
+"rv351164": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y25"
+},
+"rv351165": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 23,
+"site": "X25_Y26"
+},
+"rv351166": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y27",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y27 (strict), 7 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351166.log.s2): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351167": {
+"certified": false,
+"identical": null,
+"seconds": 7,
+"site": "X13_Y3",
+"why": "round 0: net n14 fails, no pin-fed end to narrow: next region 1,1,21,9 | round 1: net n14 fails and no pin-fed end has another LAB to go to ({'rom_mem.0.0': 'X13Y3/ROM', 'r_pt1': 'X12Y3/LE8_FF', 'pt0': 'X12Y1/LE4_LUT'})"
+},
+"rv351168": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y5"
+},
+"rv351169": {
+"certified": true,
+"honoured": [
+72,
+72
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y6"
+},
+"rv351170": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y7"
+},
+"rv351171": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y8"
+},
+"rv351172": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y9"
+},
+"rv351173": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y10"
+},
+"rv351174": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 23,
+"site": "X13_Y11"
+},
+"rv351175": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y12"
+},
+"rv351176": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y14"
+},
+"rv351177": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y15"
+},
+"rv351178": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X13_Y16",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X13_Y16 (strict), 2 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351178.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351179": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y17"
+},
+"rv351180": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 22,
+"site": "X13_Y19"
+},
+"rv351181": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 19,
+"site": "X13_Y20"
+},
+"rv351182": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y22"
+},
+"rv351183": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y23"
+},
+"rv351184": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y24"
+},
+"rv351185": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y25"
+},
+"rv351186": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y26"
+},
+"rv351187": {
+"certified": true,
+"honoured": [
+71,
+71
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y2"
+},
+"rv351188": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y6"
+},
+"rv351189": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y7"
+},
+"rv351190": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y9"
+},
+"rv351191": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y10"
+},
+"rv351192": {
+"certified": true,
+"honoured": [
+68,
+68
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y11"
+},
+"rv351193": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y14",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y14 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351193.log.s2): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351194": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y15"
+},
+"rv351195": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y17"
+},
+"rv351196": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y18",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y18 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351196.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351197": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y19"
+},
+"rv351198": {
+"certified": true,
+"honoured": [
+77,
+77
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y21"
+},
+"rv351199": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y22"
+},
+"rv351200": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y23",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y23 (strict), 4 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351200.log.s2): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351201": {
+"certified": true,
+"honoured": [
+68,
+68
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y25"
+},
+"rv351202": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y26"
+},
+"rv351203": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y27",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y27 (strict), 7 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351203.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351204": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y3"
+},
+"rv351205": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y5"
+},
+"rv351206": {
+"certified": true,
+"honoured": [
+63,
+63
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y6"
+},
+"rv351207": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y7"
+},
+"rv351208": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y8"
+},
+"rv351209": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y9"
+},
+"rv351210": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y10"
+},
+"rv351211": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y11"
+},
+"rv351212": {
+"certified": false,
+"identical": null,
+"seconds": 19,
+"site": "X13_Y12",
+"why": "STRICT: REFUSED (decode incomplete (unknown cells or ambiguous destinations)); the file is /home/kalle/claude-c10lp-workdir/c10lp-rom/out/ypnr_rv351212.rbf.refused, not to be loaded"
+},
+"rv351213": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y14"
+},
+"rv351214": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y15"
+},
+"rv351215": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y16"
+},
+"rv351216": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y17"
+},
+"rv351217": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y19"
+},
+"rv351218": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X13_Y20",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X13_Y20 (strict), 2 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351218.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351219": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y22"
+},
+"rv351220": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 19,
+"site": "X13_Y23"
+},
+"rv351221": {
+"certified": false,
+"identical": null,
+"seconds": 8,
+"site": "X13_Y24",
+"why": "round 0: net n27 fails, no pin-fed end to narrow: next region 1,1,21,28 | round 1: net n26 fails and no pin-fed end has another LAB to go to ({'rom_mem.0.0': 'X13Y24/ROM', 'le6': 'X8Y20/LE5_LUT'})"
+},
+"rv351222": {
+"certified": true,
+"honoured": [
+68,
+68
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y25"
+},
+"rv351223": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y26"
+},
+"rv351224": {
+"certified": true,
+"honoured": [
+71,
+71
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y2"
+},
+"rv351225": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y6"
+},
+"rv351226": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y7"
+},
+"rv351227": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y9"
+},
+"rv351228": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y10"
+},
+"rv351229": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y11"
+},
+"rv351230": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y14",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y14 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351230.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351231": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y15"
+},
+"rv351232": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y17"
+},
+"rv351233": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 33,
+"site": "X25_Y18"
+},
+"rv351234": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 19,
+"site": "X25_Y19"
+},
+"rv351235": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y21"
+},
+"rv351236": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y22"
+},
+"rv351237": {
+"certified": false,
+"identical": null,
+"seconds": 903,
+"site": "X25_Y23",
+"why": "round 0: net n15 fails, no pin-fed end to narrow: next region 1,1,33,28"
+},
+"rv351238": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y25",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y25 (strict), 4 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351238.log.s2): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351239": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y26"
+},
+"rv351240": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y27",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y27 (strict), 7 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351240.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351241": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y3"
+},
+"rv351242": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y5"
+},
+"rv351243": {
+"certified": true,
+"honoured": [
+71,
+71
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y6"
+},
+"rv351244": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y7"
+},
+"rv351245": {
+"certified": false,
+"identical": null,
+"seconds": 15,
+"site": "X13_Y8",
+"why": "STRICT: REFUSED (decode incomplete (unknown cells or ambiguous destinations)); the file is /home/kalle/claude-c10lp-workdir/c10lp-rom/out/ypnr_rv351245.rbf.refused, not to be loaded"
+},
+"rv351246": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y9"
+},
+"rv351247": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y10"
+},
+"rv351248": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y11"
+},
+"rv351249": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y12"
+},
+"rv351250": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y14"
+},
+"rv351251": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y15"
+},
+"rv351252": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y16"
+},
+"rv351253": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y17"
+},
+"rv351254": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y19"
+},
+"rv351255": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y20"
+},
+"rv351256": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y22"
+},
+"rv351257": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 19,
+"site": "X13_Y23"
+},
+"rv351258": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y24"
+},
+"rv351259": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 19,
+"site": "X13_Y25"
+},
+"rv351260": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y26"
+},
+"rv351261": {
+"certified": true,
+"honoured": [
+81,
+81
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y2"
+},
+"rv351262": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 13,
+"site": "X25_Y6"
+},
+"rv351263": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y7"
+},
+"rv351264": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y9"
+},
+"rv351265": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y10"
+},
+"rv351266": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y11"
+},
+"rv351267": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y14",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y14 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351267.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351268": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y15"
+},
+"rv351269": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X25_Y17"
+},
+"rv351270": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y18",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y18 (strict), 3 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351270.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351271": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y19"
+},
+"rv351272": {
+"certified": true,
+"honoured": [
+76,
+76
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y21"
+},
+"rv351273": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y22"
+},
+"rv351274": {
+"certified": false,
+"identical": null,
+"seconds": 903,
+"site": "X25_Y23",
+"why": "round 0: net n8 fails; le0 leaves X24Y23 (3 LABs left)"
+},
+"rv351275": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y25",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y25 (strict), 4 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351275.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351276": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 20,
+"site": "X25_Y26"
+},
+"rv351277": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X25_Y27",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X25_Y27 (strict), 7 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351277.log.s2): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351278": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y3"
+},
+"rv351279": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y5"
+},
+"rv351280": {
+"certified": true,
+"honoured": [
+72,
+72
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y6"
+},
+"rv351281": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y7"
+},
+"rv351282": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y8"
+},
+"rv351283": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y9"
+},
+"rv351284": {
+"certified": true,
+"honoured": [
+63,
+63
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y10"
+},
+"rv351285": {
+"certified": true,
+"honoured": [
+73,
+73
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y11"
+},
+"rv351286": {
+"certified": true,
+"honoured": [
+74,
+74
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y12"
+},
+"rv351287": {
+"certified": true,
+"honoured": [
+72,
+72
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y14"
+},
+"rv351288": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y15"
+},
+"rv351289": {
+"certified": false,
+"identical": null,
+"seconds": 900,
+"site": "X13_Y16",
+"why": "== Yosys\n== netlist\nROM mem.0.0 at M9K X13_Y16 (strict), 2 pass-through LUTs\n== nextpnr place / route, assemble\nround: nextpnr hit the 900 s safety timeout (npnr_rv351289.log.s1): the result would depend on the machine's speed; stopping\n\nFAILED: nextpnr place / route, assemble\n"
+},
+"rv351290": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 12,
+"site": "X13_Y17"
+},
+"rv351291": {
+"certified": true,
+"honoured": [
+65,
+65
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y19"
+},
+"rv351292": {
+"certified": true,
+"honoured": [
+64,
+64
+],
+"identical": true,
+"seconds": 15,
+"site": "X13_Y20"
+},
+"rv351293": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 11,
+"site": "X13_Y22"
+},
+"rv351294": {
+"certified": true,
+"honoured": [
+75,
+75
+],
+"identical": true,
+"seconds": 11,
+"site": "X13_Y23"
+},
+"rv351295": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 14,
+"site": "X13_Y24"
+},
+"rv351296": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 13,
+"site": "X13_Y25"
+},
+"rv351297": {
+"certified": true,
+"honoured": [
+66,
+66
+],
+"identical": true,
+"seconds": 11,
+"site": "X13_Y26"
+},
+"rv351298": {
+"certified": true,
+"honoured": [
+80,
+80
+],
+"identical": true,
+"seconds": 10,
+"site": "X25_Y2"
+},
+"rv351299": {
+"certified": true,
+"honoured": [
+67,
+67
+],
+"identical": true,
+"seconds": 11,
+"site": "X25_Y6"
+}
+}
