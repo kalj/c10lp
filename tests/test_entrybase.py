@@ -24,9 +24,9 @@ with tempfile.TemporaryDirectory() as td:
     def keys(h):
         json.dump({"_about": "", "keys": {}, "heldout": dict.fromkeys(h, {})}, open(td + "/entry9_keys.json", "w"))
 
-    def fits(t):
+    def fits(t):                                          # True if check() accepts it
         try:
-            return E.check("entry9", t, td) == set(hops)
+            return set(hops) <= E.check("entry9", t, td)
         except SystemExit:
             return False
     keys(hops)
@@ -35,6 +35,12 @@ with tempfile.TemporaryDirectory() as td:
     check("a table built with the entry on fits", fits(table + hops))
     check("a table with a switch missing is refused", not fits(table[1:]))
     check("a table with another switch is refused", not fits(table + ["x->y"]))
+    E.record("entry9", table + hops + ["o->p", "p->q"], table, td)
+    fits_all = lambda t: set(E.check("entry9", t, td)) == {*hops, "o->p", "p->q"}  # noqa: E731
+    check("switches the entry opens: named, and part of what must be checked", fits_all(table + hops + ["o->p", "p->q"]))
+    check("... the released table alone still fits", fits_all(table))
+    check("... a table with only one of them is refused", not fits(table + hops + ["o->p"]))
+    check("... a table with yet another switch is refused", not fits(table + hops + ["o->p", "p->q", "x->y"]))
     keys(hops[:1])
     check("an entry with a switch missing is refused", not fits(table))
 if os.path.exists(os.path.join(E.OUT, "entry74_base.json")):
