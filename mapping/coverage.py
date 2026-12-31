@@ -24,6 +24,7 @@ os.environ["C10LP_GOALD"] = "1"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("mapping", "lib", "flow", "nextpnr")]
 OUT = os.path.join(HERE, "out")
+import tablefp  # noqa: E402
 
 
 EXCL = set()
@@ -157,6 +158,12 @@ def main() -> int:
         obs |= set(json.load(_gz.open(f_) if f_.endswith(".gz") else open(f_)).get("exists", []))
     labk = {"R4", "C4", "R24", "C16", "LE_BUFFER", "LOCAL_INTERCONNECT"}
     obs = {h for h in obs if h.split("->")[0].split("_X")[0] in labk and h.split("->")[1].split("_X")[0] in labk}
+    # this script's walk doesn't list the edge entry's switches (#74, 2026-12-31: 12,000 went uncounted), nor every pin path: the
+    # built strict table has them.  It must be the one built from the present tables
+    p_ = os.path.join(OUT, "strict_switches_goald.json")
+    if not os.path.exists(p_) or json.load(open(p_ + ".fp"))["tables"] != tablefp.fingerprint():
+        raise SystemExit("out/strict_switches_goald.json isn't built from the present tables: C10LP_GOALD=1 python3 flow/sdecode.py build")
+    verified |= {h for h in json.load(open(p_)) if "->" in h}
     vobs = len(verified & obs)
     print(f"D1 over the hops Quartus is seen to use (#71): {vobs} verified of {len(obs)} = {100 * vobs / max(len(obs), 1):.2f}% "
           f"(verified model switches never seen used: {len(verified - obs)})")
