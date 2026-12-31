@@ -136,6 +136,47 @@ def pairs_by_simulation(load: str, clock: str, rounds: int = 40, **kw) -> list:
         return [(names["gold", a][0], names["gate", b][0]) for a, b in pairs.items() if not (a in ports["gold"] or b in ports["gate"])]
 
 
+def late_difference(load: str, clock: str, cycles: int = 100_000, **kw) -> tuple[bool | None, str]:
+    """Do the outputs of gold and gate differ within `cycles` cycles of simulation from power-up, with the same pseudo-random inputs?
+    (True, when), (False, how far it got: all cycles, or as many as the timeout allows), or (None, why it has no answer).  For a source check without a proof (#113, Kepler): a difference
+    that needs a counter to reach 200 is beyond the bounded search.  The inputs' level changes every 512 cycles (as in
+    pairs_by_simulation), and how often they leave it too: 1 cycle in 8, in 64, in 1024, or never, so a counter with a clear gets far."""
+    with tempfile.TemporaryDirectory() as td:
+        f, w = os.path.join(td, "loaded.json"), os.path.join(td, "late.v")
+        try:
+            subprocess.run(["yosys", "-q", "-p", f"{load.rstrip().rstrip(';')}; write_json {f}"], check=True, capture_output=True, **kw)
+            ports = json.load(open(f))["modules"]["gold"]["ports"]
+            ins = [(n, len(p["bits"])) for n, p in ports.items() if p["direction"] == "input" and n != clock]
+            outs = [(n, len(p["bits"])) for n, p in ports.items() if p["direction"] == "output"]
+            tap = lambda k, j: f"s[{((2 * j + 3) * k + 7 * j + j * j) % 63}]"  # noqa: E731
+            some = lambda k, n: "&{" + ", ".join(tap(k, j) for j in range(n)) + "}"  # noqa: E731
+            pin = lambda k: (f"((c[14:13] == 0 ? {some(k, 3)} : c[14:13] == 1 ? {some(k, 6)} : c[14:13] == 2 ? {some(k, 10)} : 1'b0) "  # noqa: E731
+                             f"^ c[{9 + k % 4}])")
+            con = "".join(f", .{n}({{{', '.join(pin(i + k) for k in range(width))}}})" for i, (n, width) in enumerate(ins))
+            wires = "".join(f"wire [{width - 1}:0] {m}_{n}; " for m in ("gold", "gate") for n, width in outs)
+            both = lambda m: "".join(f", .{n}({m}_{n})" for n, _ in outs)  # noqa: E731
+            differ = " | ".join(f"((^(gold_{n} ^ gate_{n}) === 1'bx) ? 1'b0 : gold_{n} != gate_{n})" for n, _ in outs)
+            open(w, "w").write(f"module simtop(input clk); reg [62:0] s; initial s = 63'h2ACE13579BDF0246; reg [16:0] c; initial c = 0; {wires}\n"
+                               "always @(negedge clk) begin s <= {s[55:0], s[62:55] ^ s[61:54]}; c <= c + 1; end\n"
+                               + "".join(f"{m} u_{m} (.{clock}(clk){con}{both(m)});\n" for m in ("gold", "gate"))
+                               + f"always @* assert (!({differ}));\nendmodule\n")
+            p = subprocess.run(["yosys", "-p", f"read_json {f}; read_verilog -formal {w}; hierarchy -top simtop; proc; flatten; chformal -lower; opt_clean; "
+                                f"sim -clock clk -n {cycles} -zinit -assert simtop"], capture_output=True, text=True, **kw)
+        except subprocess.TimeoutExpired as e:           # stops at the first difference, so none up to the last cycle it names
+            said = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else e.stdout or ""
+            at = re.findall(r"Simulating cycle (\d+)", said)
+            return (False, f"{int(at[-1]) // 2} cycles") if at and int(at[-1]) > 1 else (None, "the long simulation ran out of time")
+        except (subprocess.CalledProcessError, KeyError) as e:
+            return None, f"no long simulation ({type(e).__name__})"
+        said = p.stdout + p.stderr
+        if p.returncode == 0:
+            return False, f"{cycles} cycles"
+        at = re.findall(r"Simulating cycle (\d+)", said)
+        if at and re.search(r"Assert \S+ failed|assertion.*failed|failed.*assert", said[said.rfind("Executing SIM"):], re.I):
+            return True, f"about cycle {int(at[-1]) // 2}"
+        return None, "no long simulation: " + " ".join(said[-200:].split())
+
+
 def commands(depth: int) -> str:
     """The proof, after the two modules are loaded; Yosys exits with an error unless both halves hold."""
     return (f"design -save loaded; {_MAKE}equiv_simple -seq {depth}; equiv_induct -seq {depth}; equiv_status -assert; "
