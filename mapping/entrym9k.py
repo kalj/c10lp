@@ -4,7 +4,7 @@
 data output, M4K_BUFFER -> R4 / C4 / local line, measured on ROM builds and checked on builds the measurement didn't see.
 From benny's candidate file (results/m9kroutes/out_entry/entry_candidates_pooled.json.gz):
 
-  entrym9k.py CANDIDATES.json.gz   -> out/entry106_codes.json, out/entry106_keys.json, docs/goal_d/existence_m9kout.json.gz
+  entrym9k.py CANDIDATES.json.gz [--leave-out FINDINGS.json ...]   -> out/entry106_codes.json, out/entry106_keys.json, docs/goal_d/existence_m9kout.json.gz
 
 The rules are the edge entry's (entryedge.why_not): >= 10 uses on each side, every cell set in all of them, a dual of 0,
 the sweep passed, no far cell.  The far-cell search is pooled over the sites of a class: the ROM builds of one site are too
@@ -48,8 +48,13 @@ def main() -> int:
     os.environ["C10LP_GOALD"], os.environ["C10LP_ENTRY106"] = "1", "0"
     import switchmodel as S
     m, take, left = S.Model(), {}, collections.Counter()
-    for h, e in json.load(gzip.open(sys.argv[1], "rt"))["hops"].items():
-        r = why_not(h, e, m)
+    a, stay_out = sys.argv[1:], set()
+    while "--leave-out" in a:
+        i = a.index("--leave-out")
+        stay_out |= E.findings(a[i + 1])
+        del a[i:i + 2]
+    for h, e in json.load(gzip.open(a[0], "rt"))["hops"].items():
+        r = "named in a findings file" if h in stay_out and e.get("verdict") == "in" else why_not(h, e, m)
         if r:
             left[r] += 1
         else:

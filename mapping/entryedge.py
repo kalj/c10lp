@@ -48,6 +48,25 @@ def confirms(h: str, e: dict, model, status) -> str | None:
     return None if st in WANTS_MEASUREMENT else "certified already" if not st.startswith("not") else "stays: " + st[:60]
 
 
+def findings(path: str) -> set:
+    """The hops a findings file (Kepler's) names to be left out: every section but those called "look at"; a section lists
+    hops, or classes with their "hops"."""
+    out = set()
+    for name, part in json.load(open(path)).items():
+        if name.startswith("look at") or not isinstance(part, (dict, list)):
+            continue
+        for x in part:
+            v = part[x] if isinstance(part, dict) else None
+            if isinstance(v, dict) and "->" not in x:
+                out |= set(v.get("hops", ()))
+            else:
+                h = x if isinstance(x, str) else x.get("hop", "") if isinstance(x, dict) else x[0]
+                out |= {h} if "->" in h else set()
+    if not out:
+        raise SystemExit(f"no hop found in {path}")
+    return out
+
+
 def one_cell(h: str, e: dict, scan: dict) -> str | None:
     """A one-cell code into a C4 from an R4 or C4 is taken only if a scan without the undriven subtraction found no other
     cell set in every use (Kepler, #74 comment 8239173943: the subtraction would remove a cell shared with another mux)."""
@@ -93,13 +112,7 @@ def main() -> int:
     a, stay_out, confirmed = sys.argv[1:], set(), set()
     while "--leave-out" in a:
         i = a.index("--leave-out")
-        n0 = len(stay_out)
-        for part in json.load(open(a[i + 1])).values():
-            for x in part if isinstance(part, (dict, list)) else ():
-                h = x if isinstance(x, str) else x.get("hop", "") if isinstance(x, dict) else x[0]
-                stay_out |= {h} if "->" in h else set()
-        if len(stay_out) == n0:
-            raise SystemExit(f"entryedge: no hop found in {a[i + 1]}")
+        stay_out |= findings(a[i + 1])
         del a[i:i + 2]
     scan = {}
     while "--one-cell" in a:

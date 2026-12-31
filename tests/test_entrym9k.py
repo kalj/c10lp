@@ -48,6 +48,13 @@ F = {"verdict": {"verdict": "out"}, "9 uses": {"half-A uses": 9}, "9 held out": 
 quiet = [k for k, f in F.items() if E.why_not(H, {**copy.deepcopy(good), **f}, NoCode) is None]
 quiet += [h for h in ("LE_BUFFER_X13_Y10_N0_I0->R4_X12_Y10_N0_I3", H.replace("X13_Y10_N0_I0", "X14_Y10_N0_I0")) if E.why_not(h, good, NoCode) is None]
 check(f"{len(F) + 2} faults each keep it out", not quiet, quiet)
+import tempfile  # noqa: E402
+with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
+    json.dump({"_what": "x", "leave out: a": {"(1, 'R4')": {"sites": 6, "hops": ["A->B", "C->D"]}}, "leave out: b": {"E->F": [["G->H"]]},
+               "leave out: c": ["I->J"], "look at: d": {"K->L": 1}}, f)
+    f.flush()
+    got = E.E.findings(f.name)
+check("a findings file: classes, hops and lists are read, 'look at' sections aren't", got == {"A->B", "C->D", "E->F", "I->J"}, got)
 check("the flag is off by default", "entry106" not in S.entries() and "C10LP_ENTRY106" not in tablefp.settings())
 
 p = os.path.join(HERE, "out", "entry106_codes.json")
