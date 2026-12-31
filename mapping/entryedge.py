@@ -126,6 +126,7 @@ def off_block(codes: dict) -> dict:
 def main() -> int:
     os.environ["C10LP_GOALD"], os.environ["C10LP_ENTRY74"] = "1", "0"
     import certify as C
+    import entrybase
     import switchmodel as S
     m, take, left = S.Model(), {}, collections.Counter()
     strict = C.Strict(m)
@@ -171,6 +172,7 @@ def main() -> int:
     about = "edge C4 entry (#74, C10LP_ENTRY74, off by default): mapping/entryedge.py"
     json.dump({"_about": about, **{h: t["cells"] for h, t in sorted(take.items()) if h not in confirmed}}, open(os.path.join(OUT, "entry74_codes.json"), "w"), indent=0)
     json.dump({"_about": about, "keys": {}, "heldout": dict(sorted(take.items()))}, open(os.path.join(OUT, "entry74_keys.json"), "w"), indent=0)
+    entrybase.write("entry74", released, take)
     print(f"{len(take)} hops taken, {len(confirmed)} of them with the model's own code confirmed; left out: {dict(left.most_common())}")
     return 0
 
