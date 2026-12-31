@@ -11,7 +11,13 @@ address before it.  With equal contents, and equal outputs up to a step, equal c
 for every value of the free inputs) give equal outputs after it.  The first outputs, before any clock edge, are free,
 so nothing is assumed about them beyond both sides being the same block.  "Up to a step" includes the first steps from
 power-up, all registers 0: flow/eqproof.py.
-This is for a ROM.  In a RAM a data bit unread on one port can be read on another, so comparing only the read bits would be wrong."""
+A RAM (cell C10LP_M9K_RAM, one write and one read port, one clock) is cut out the same way, and more strictly:
+  - starting contents: all 512 words in all nine bits, whether read or not; an x bit counts as 0 here too;
+  - its write address, write data (all nine bits) and write enable are outputs to be proven equal, like the clocks and the read address.
+Its state is the contents and the output register.  Both are equal at power-up, and equal inputs at a clock edge change them equally,
+so the argument above holds: equal outputs up to a step and equal inputs at that step give equal state and outputs after it.
+Which data a read of the word being written gives isn't part of the proof: it is the block's mode, and the decoder has to
+name the cell C10LP_M9K_RAM only for the mode that cell describes (old data).  Constant pins of a RAM are compared as they are."""
 from __future__ import annotations
 
 import copy
@@ -25,7 +31,11 @@ import tempfile
 import eqproof
 
 ROM = "C10LP_M9K_ROM"
+RAM = "C10LP_M9K_RAM"
 PINS = {"PORT_R_CLK": 1, "PORT_R_ADDR": 9, "PORT_R_RD_DATA": 9}
+RAM_PINS = {**PINS, "CLK_C": 1, "PORT_W_CLK": 1, "PORT_W_ADDR": 9, "PORT_W_WR_EN": 1, "PORT_W_WR_DATA": 9}
+SHORT = {"PORT_R_CLK": "clk", "PORT_R_ADDR": "addr", "PORT_R_RD_DATA": "q", "CLK_C": "clkc", "PORT_W_CLK": "wclk", "PORT_W_ADDR": "waddr",
+         "PORT_W_WR_EN": "we", "PORT_W_WR_DATA": "d"}
 
 
 def _init(cell: dict) -> str:
@@ -58,6 +68,11 @@ def roms(mod: dict) -> dict:
                 raise ValueError(f"m9kproof: {n}: not the ROM cell's pins and parameters")
             rd, v = _read_bits(mod, n), _init(c)          # v: bit 4607 first; word w bit k = v[4607 - (9 * w + k)]
             out[n] = rd, "".join(x if (4607 - i) % 9 in rd else "0" for i, x in enumerate(v))
+        elif c["type"] == RAM:
+            if {p: len(b) for p, b in c["connections"].items()} != RAM_PINS or set(c["parameters"]) != {"INIT"}:
+                raise ValueError(f"m9kproof: {n}: not the RAM cell's pins and parameters")
+            _read_bits(mod, n)                            # its data pins: nine separate nets
+            out[n] = "RAM", _init(c)                      # never equal to a ROM's entry, so the two kinds are never paired
     return out
 
 
@@ -102,8 +117,8 @@ def cut(mod: dict, order: list[str]) -> dict:
         raise ValueError("m9kproof: the order must name every ROM once")
     for i, n in enumerate(order):
         con = mod["cells"].pop(n)["connections"]
-        for pin, nm, d in (("PORT_R_CLK", "clk", "output"), ("PORT_R_ADDR", "addr", "output"), ("PORT_R_RD_DATA", "q", "input")):
-            p = f"m9k{i}_{nm}"
+        for pin in con:                                  # roms() has checked that they are exactly the known ones
+            p, d = f"m9k{i}_{SHORT[pin]}", "input" if pin == "PORT_R_RD_DATA" else "output"
             if p in mod["ports"] or p in mod["netnames"]:
                 raise ValueError(f"m9kproof: the design already has a net named {p}")
             mod["ports"][p] = {"direction": d, "bits": con[pin]}

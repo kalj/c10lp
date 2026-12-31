@@ -23,6 +23,7 @@ block at all 56 sites and clear in 1,500 of 1,500 ROM builds of every layout (th
 Offsets: (frame - F[X], plane-unrolled byte position - ROW[Y]'s)."""
 from __future__ import annotations
 
+import functools
 import lutpos
 import m9kpatch
 
@@ -76,6 +77,7 @@ def _origin(y: int) -> int:
     return low + lutpos.PLANE_START[plane]
 
 
+@functools.lru_cache(maxsize=None)                     # read only: every caller shares the dict
 def _positions(y: int) -> dict:
     """{unrolled offset: (byte, plane)} of the row's band.  Where a byte position exists in two planes (the planes
     overlap by the checksum bytes) the one below the checksum is the stored bit."""

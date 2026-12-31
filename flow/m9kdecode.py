@@ -105,3 +105,29 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None, proven: 
             out["set"] |= on | mine | {clk}
             out["clear"] |= off
     return out
+
+
+def ram_ports(rbf: bytes, site: str, table: dict | None = None) -> tuple[dict, set, list]:
+    """({pin: line}, the cells of their codes, problems) of a 512x9 RAM's inputs (#106, in development): A0-A8 the write address, B0-B8 the
+    read address, D0-D8 the data, WE.  Every pin must read exactly one line's code, no line may serve two pins, and no cell of the pins'
+    codes may be set beyond the ones read.  The codes: out/m9kram_ports.json (two cells each; lines not in it are never accepted)."""
+    t = table or json.load(open(os.path.join(OUT, "m9kram_ports.json")))
+    at = lambda o: m9kblock.cell(site, tuple(o))  # noqa: E731
+    pins, mine, bad, every = {}, {at(o) for o in t["write enable"]}, [], set()
+    if not all(m9kblock.is_set(rbf, c) for c in mine):
+        bad.append("the write enable's control input isn't selected")
+    for pin, lines in t["ports"].items():
+        cells = {ln: {at(o) for o in code} for ln, code in lines.items()}
+        every |= set().union(*cells.values())
+        hit = [ln for ln, c in cells.items() if all(m9kblock.is_set(rbf, x) for x in c)]
+        if len(hit) == 1:
+            pins[pin] = int(hit[0])
+            mine |= cells[hit[0]]
+        else:
+            bad.append(f"pin {pin}: {'no line' if not hit else f'lines {hit}'} decoded")
+    if len(set(pins.values())) != len(pins):
+        bad.append("one line decoded for two pins")
+    extra = sorted(c for c in every - mine if m9kblock.is_set(rbf, c))
+    if extra:
+        bad.append(f"{len(extra)} cells of the pins' codes set beyond the ones read: {extra[:3]}")
+    return pins, mine, bad
