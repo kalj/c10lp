@@ -1,0 +1,53 @@
+{
+ "corpus builds read": 80737,
+ "half-B builds checked": 80737,
+ "hops >= 10 half-A uses": 35911,
+ "tested (class code placed)": 30254,
+ "class codes reduced by ownership after the class step": 0,
+ "class codes with a cell of a local-line candidate": 0,
+ "class codes with a cell an uncertified PIP claims": 688,
+ "groups": {
+  "class code = own code": 29401,
+  "no class code (empty own code, class seen nowhere else)": 5643,
+  "own code differs: class code": 656,
+  "own code empty: class code": 197,
+  "no class code (two sites, neither code a subset of the other)": 14
+ },
+ "sweep (all corpus uses)": {
+  "pass": 30168,
+  "flag": 69,
+  "too few": 17
+ },
+ "sweep (held-out uses only)": {
+  "pass": 30168,
+  "flag": 69,
+  "too few": 17
+ },
+ "sweep by group": {
+  "own code empty: class code": {
+   "pass": 186,
+   "flag": 11
+  },
+  "class code = own code": {
+   "pass": 29365,
+   "flag": 19,
+   "too few": 17
+  },
+  "no class code (two sites, neither code a subset of the other)": {},
+  "no class code (empty own code, class seen nowhere else)": {},
+  "own code differs: class code": {
+   "pass": 617,
+   "flag": 39
+  }
+ },
+ "dual": {
+  "0": 29615,
+  "(0.1%, 1%]": 538,
+  "(0, 0.1%]": 68,
+  "(1%, 10%]": 33
+ },
+ "dual cells set in the baseline (excepted)": 0,
+ "tests with K >= 10": 30254,
+ "control A (sweep seeds, >= 3 uses)": "44/44 flagged",
+ "control B (dual seeds)": "12/12 > 1%"
+}
