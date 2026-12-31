@@ -1,0 +1,1362 @@
+{
+ "C10LP_RIM_RULE": "0",
+ "evidence run": "not loadable without a same-run Quartus comparison; not in any certified total",
+ "switch -> identical designs (the 184)": {
+  "LE_BUFFER_X10_Y20_N0_I1->C4_X9_Y16_N0_I12": 0,
+  "LE_BUFFER_X10_Y20_N0_I11->C4_X9_Y16_N0_I16": 0,
+  "LE_BUFFER_X10_Y20_N0_I13->C4_X9_Y16_N0_I16": 0,
+  "LE_BUFFER_X10_Y20_N0_I15->C4_X9_Y16_N0_I17": 0,
+  "LE_BUFFER_X10_Y20_N0_I16->C4_X9_Y16_N0_I18": 0,
+  "LE_BUFFER_X10_Y20_N0_I18->C4_X9_Y16_N0_I18": 0,
+  "LE_BUFFER_X10_Y20_N0_I18->C4_X9_Y16_N0_I19": 0,
+  "LE_BUFFER_X10_Y20_N0_I20->C4_X9_Y16_N0_I18": 0,
+  "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I19": 0,
+  "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I20": 2,
+  "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I20": 3,
+  "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I21": 0,
+  "LE_BUFFER_X10_Y20_N0_I28->C4_X9_Y16_N0_I21": 0,
+  "LE_BUFFER_X10_Y20_N0_I5->C4_X9_Y16_N0_I13": 0,
+  "LE_BUFFER_X10_Y20_N0_I7->C4_X9_Y16_N0_I14": 0,
+  "LE_BUFFER_X10_Y20_N0_I9->C4_X9_Y16_N0_I15": 0,
+  "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I0": 0,
+  "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I1": 0,
+  "LE_BUFFER_X1_Y20_N0_I1->R4_X1_Y20_N0_I1": 0,
+  "LE_BUFFER_X1_Y20_N0_I11->C4_X0_Y21_N0_I4": 0,
+  "LE_BUFFER_X1_Y20_N0_I11->C4_X0_Y21_N0_I5": 0,
+  "LE_BUFFER_X1_Y20_N0_I11->R4_X1_Y20_N0_I16": 0,
+  "LE_BUFFER_X1_Y20_N0_I3->R4_X1_Y20_N0_I1": 0,
+  "LE_BUFFER_X1_Y20_N0_I5->C4_X0_Y21_N0_I1": 1,
+  "LE_BUFFER_X1_Y20_N0_I5->C4_X0_Y21_N0_I2": 0,
+  "LE_BUFFER_X1_Y20_N0_I6->C4_X1_Y21_N0_I2": 0,
+  "LE_BUFFER_X1_Y20_N0_I7->C4_X0_Y21_N0_I2": 0,
+  "LE_BUFFER_X1_Y20_N0_I7->C4_X0_Y21_N0_I3": 1,
+  "LE_BUFFER_X1_Y20_N0_I9->C4_X0_Y21_N0_I3": 0,
+  "LE_BUFFER_X1_Y20_N0_I9->C4_X0_Y21_N0_I4": 0,
+  "LE_BUFFER_X1_Y20_N0_I9->R4_X1_Y20_N0_I16": 0,
+  "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I0": 0,
+  "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I1": 0,
+  "LE_BUFFER_X2_Y20_N0_I11->R4_X2_Y20_N0_I3": 0,
+  "LE_BUFFER_X2_Y20_N0_I13->R4_X2_Y20_N0_I3": 0,
+  "LE_BUFFER_X2_Y20_N0_I13->R4_X2_Y20_N0_I5": 0,
+  "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5": 0,
+  "LE_BUFFER_X2_Y20_N0_I15->R4_X2_Y20_N0_I7": 0,
+  "LE_BUFFER_X2_Y20_N0_I16->C4_X1_Y21_N0_I6": 0,
+  "LE_BUFFER_X2_Y20_N0_I16->R4_X2_Y20_N0_I6": 0,
+  "LE_BUFFER_X2_Y20_N0_I18->C4_X1_Y21_N0_I7": 0,
+  "LE_BUFFER_X2_Y20_N0_I18->R4_X2_Y20_N0_I12": 0,
+  "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8": 0,
+  "LE_BUFFER_X2_Y20_N0_I22->R4_X2_Y20_N0_I14": 0,
+  "LE_BUFFER_X2_Y20_N0_I28->R4_X2_Y20_N0_I13": 0,
+  "LE_BUFFER_X2_Y20_N0_I3->R4_X2_Y20_N0_I2": 0,
+  "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I1": 0,
+  "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I2": 0,
+  "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I0": 0,
+  "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4": 0,
+  "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I2": 0,
+  "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I3": 1,
+  "LE_BUFFER_X2_Y20_N0_I7->R4_X2_Y20_N0_I4": 0,
+  "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3": 0,
+  "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I4": 0,
+  "LE_BUFFER_X2_Y20_N0_I9->R4_X2_Y20_N0_I16": 0,
+  "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0": 0,
+  "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I1": 1,
+  "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5": 0,
+  "LE_BUFFER_X3_Y20_N0_I16->C4_X2_Y21_N0_I6": 3,
+  "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8": 0,
+  "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9": 0,
+  "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1": 0,
+  "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2": 0,
+  "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I2": 0,
+  "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3": 0,
+  "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3": 0,
+  "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I4": 1,
+  "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I0": 0,
+  "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1": 11,
+  "LE_BUFFER_X4_Y20_N0_I13->R4_X4_Y20_N0_I5": 1,
+  "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5": 6,
+  "LE_BUFFER_X4_Y20_N0_I16->C4_X3_Y21_N0_I6": 5,
+  "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7": 5,
+  "LE_BUFFER_X4_Y20_N0_I24->C4_X3_Y21_N0_I9": 3,
+  "LE_BUFFER_X4_Y20_N0_I28->R4_X4_Y20_N0_I11": 0,
+  "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I1": 5,
+  "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2": 4,
+  "LE_BUFFER_X4_Y20_N0_I5->R4_X4_Y20_N0_I3": 0,
+  "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3": 0,
+  "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I4": 2,
+  "LE_BUFFER_X4_Y20_N0_I9->R4_X4_Y20_N0_I4": 0,
+  "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I0": 2,
+  "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1": 10,
+  "LE_BUFFER_X5_Y20_N0_I1->R4_X5_Y20_N0_I1": 0,
+  "LE_BUFFER_X5_Y20_N0_I11->R4_X5_Y20_N0_I16": 0,
+  "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I4": 3,
+  "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I5": 1,
+  "LE_BUFFER_X5_Y20_N0_I15->C4_X4_Y21_N0_I5": 3,
+  "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6": 5,
+  "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8": 11,
+  "LE_BUFFER_X5_Y20_N0_I24->C4_X4_Y21_N0_I9": 1,
+  "LE_BUFFER_X5_Y20_N0_I3->C4_X4_Y21_N0_I1": 0,
+  "LE_BUFFER_X5_Y20_N0_I3->R4_X5_Y20_N0_I1": 0,
+  "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I1": 2,
+  "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2": 11,
+  "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I2": 2,
+  "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I3": 2,
+  "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I3": 2,
+  "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4": 7,
+  "LE_BUFFER_X5_Y20_N0_I9->R4_X5_Y20_N0_I16": 1,
+  "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I0": 2,
+  "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1": 24,
+  "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3": 7,
+  "LE_BUFFER_X6_Y20_N0_I11->R4_X6_Y20_N0_I3": 0,
+  "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I3": 2,
+  "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I5": 2,
+  "LE_BUFFER_X6_Y20_N0_I15->C4_X5_Y21_N0_I5": 2,
+  "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7": 0,
+  "LE_BUFFER_X6_Y20_N0_I16->C4_X5_Y21_N0_I6": 2,
+  "LE_BUFFER_X6_Y20_N0_I16->R4_X6_Y20_N0_I6": 4,
+  "LE_BUFFER_X6_Y20_N0_I18->C4_X5_Y21_N0_I7": 1,
+  "LE_BUFFER_X6_Y20_N0_I18->R4_X6_Y20_N0_I12": 2,
+  "LE_BUFFER_X6_Y20_N0_I22->C4_X5_Y21_N0_I8": 1,
+  "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14": 0,
+  "LE_BUFFER_X6_Y20_N0_I24->C4_X5_Y21_N0_I9": 3,
+  "LE_BUFFER_X6_Y20_N0_I28->R4_X6_Y20_N0_I13": 0,
+  "LE_BUFFER_X6_Y20_N0_I3->R4_X6_Y20_N0_I2": 0,
+  "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I1": 0,
+  "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I2": 2,
+  "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I0": 0,
+  "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4": 11,
+  "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I2": 2,
+  "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I3": 4,
+  "LE_BUFFER_X6_Y20_N0_I7->R4_X6_Y20_N0_I4": 2,
+  "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I3": 3,
+  "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I4": 1,
+  "LE_BUFFER_X6_Y20_N0_I9->R4_X6_Y20_N0_I16": 4,
+  "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I0": 1,
+  "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1": 18,
+  "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4": 7,
+  "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I5": 4,
+  "LE_BUFFER_X7_Y20_N0_I16->C4_X6_Y21_N0_I6": 2,
+  "LE_BUFFER_X7_Y20_N0_I24->C4_X6_Y21_N0_I9": 5,
+  "LE_BUFFER_X7_Y20_N0_I25->C4_X7_Y21_N0_I10": 2,
+  "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I1": 1,
+  "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2": 5,
+  "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I2": 1,
+  "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3": 6,
+  "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I3": 1,
+  "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I4": 1,
+  "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I0": 1,
+  "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1": 10,
+  "LE_BUFFER_X8_Y20_N0_I11->C4_X7_Y21_N0_I4": 4,
+  "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I4": 2,
+  "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I5": 1,
+  "LE_BUFFER_X8_Y20_N0_I13->R4_X8_Y20_N0_I5": 0,
+  "LE_BUFFER_X8_Y20_N0_I15->C4_X7_Y21_N0_I5": 2,
+  "LE_BUFFER_X8_Y20_N0_I16->C4_X7_Y21_N0_I6": 4,
+  "LE_BUFFER_X8_Y20_N0_I22->C4_X7_Y21_N0_I8": 2,
+  "LE_BUFFER_X8_Y20_N0_I24->C4_X7_Y21_N0_I9": 1,
+  "LE_BUFFER_X8_Y20_N0_I28->R4_X8_Y20_N0_I11": 0,
+  "LE_BUFFER_X8_Y20_N0_I3->C4_X7_Y21_N0_I2": 4,
+  "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I1": 2,
+  "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2": 6,
+  "LE_BUFFER_X8_Y20_N0_I5->R4_X8_Y20_N0_I3": 0,
+  "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I2": 2,
+  "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3": 6,
+  "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I3": 2,
+  "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I4": 3,
+  "LE_BUFFER_X8_Y20_N0_I9->R4_X8_Y20_N0_I4": 0,
+  "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0": 0,
+  "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I1": 1,
+  "LE_BUFFER_X9_Y20_N0_I1->R4_X9_Y20_N0_I1": 0,
+  "LE_BUFFER_X9_Y20_N0_I11->C4_X8_Y21_N0_I4": 2,
+  "LE_BUFFER_X9_Y20_N0_I11->R4_X9_Y20_N0_I16": 0,
+  "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I4": 2,
+  "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I5": 2,
+  "LE_BUFFER_X9_Y20_N0_I15->C4_X8_Y21_N0_I5": 3,
+  "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6": 10,
+  "LE_BUFFER_X9_Y20_N0_I17->C4_X9_Y16_N0_I18": 0,
+  "LE_BUFFER_X9_Y20_N0_I21->C4_X9_Y16_N0_I19": 0,
+  "LE_BUFFER_X9_Y20_N0_I22->C4_X8_Y21_N0_I8": 3,
+  "LE_BUFFER_X9_Y20_N0_I24->C4_X8_Y21_N0_I9": 1,
+  "LE_BUFFER_X9_Y20_N0_I25->C4_X9_Y16_N0_I21": 0,
+  "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10": 6,
+  "LE_BUFFER_X9_Y20_N0_I3->R4_X9_Y20_N0_I1": 0,
+  "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I1": 1,
+  "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2": 6,
+  "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I2": 3,
+  "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I3": 1,
+  "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I3": 2,
+  "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I4": 1,
+  "LE_BUFFER_X9_Y20_N0_I9->R4_X9_Y20_N0_I16": 0
+ },
+ "per certified design": {
+  "rd550003": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I20",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2",
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550004": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I0",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550001": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550006": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I11->C4_X7_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I5",
+    "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550005": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550000": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I3",
+    "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I4",
+    "LE_BUFFER_X9_Y20_N0_I11->C4_X8_Y21_N0_I4",
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550010": {
+   "region": "1,20,4,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X1_Y20_N0_I5->C4_X0_Y21_N0_I1",
+    "LE_BUFFER_X1_Y20_N0_I7->C4_X0_Y21_N0_I3",
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550011": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550012": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X7_Y20_N0_I16->C4_X6_Y21_N0_I6",
+    "LE_BUFFER_X7_Y20_N0_I24->C4_X6_Y21_N0_I9",
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3",
+    "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550013": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6",
+    "LE_BUFFER_X9_Y20_N0_I22->C4_X8_Y21_N0_I8",
+    "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550009": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I16->R4_X6_Y20_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I4",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I5",
+    "LE_BUFFER_X7_Y20_N0_I24->C4_X6_Y21_N0_I9",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2",
+    "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550015": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I4",
+    "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10",
+    "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550007": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550017": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I5",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I3",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550018": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I15->C4_X7_Y21_N0_I5",
+    "LE_BUFFER_X8_Y20_N0_I16->C4_X7_Y21_N0_I6",
+    "LE_BUFFER_X8_Y20_N0_I22->C4_X7_Y21_N0_I8",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550019": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I20"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550014": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I9->R4_X6_Y20_N0_I16"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550016": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I15->C4_X5_Y21_N0_I5",
+    "LE_BUFFER_X6_Y20_N0_I7->R4_X6_Y20_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550008": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I0",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I15->C4_X5_Y21_N0_I5",
+    "LE_BUFFER_X6_Y20_N0_I24->C4_X5_Y21_N0_I9",
+    "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I2",
+    "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I3",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I5",
+    "LE_BUFFER_X7_Y20_N0_I16->C4_X6_Y21_N0_I6",
+    "LE_BUFFER_X7_Y20_N0_I24->C4_X6_Y21_N0_I9",
+    "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I2",
+    "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550022": {
+   "region": "1,20,4,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550023": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550025": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6",
+    "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I2",
+    "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550024": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550028": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550029": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550020": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I3->C4_X7_Y21_N0_I2",
+    "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550026": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I3->C4_X7_Y21_N0_I2",
+    "LE_BUFFER_X9_Y20_N0_I22->C4_X8_Y21_N0_I8",
+    "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550021": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I20",
+    "LE_BUFFER_X8_Y20_N0_I16->C4_X7_Y21_N0_I6",
+    "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3",
+    "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I4",
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550035": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550027": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X3_Y20_N0_I16->C4_X2_Y21_N0_I6",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I4",
+    "LE_BUFFER_X4_Y20_N0_I16->C4_X3_Y21_N0_I6",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I22->C4_X5_Y21_N0_I8",
+    "LE_BUFFER_X6_Y20_N0_I24->C4_X5_Y21_N0_I9",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3",
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6",
+    "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550036": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550037": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550039": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X3_Y20_N0_I16->C4_X2_Y21_N0_I6",
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5",
+    "LE_BUFFER_X4_Y20_N0_I24->C4_X3_Y21_N0_I9",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550040": {
+   "region": "1,20,4,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550030": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550038": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550042": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I13->C4_X7_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3",
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550032": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I13->R4_X4_Y20_N0_I5",
+    "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5",
+    "LE_BUFFER_X4_Y20_N0_I16->C4_X3_Y21_N0_I6",
+    "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I4",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I0",
+    "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I9->R4_X5_Y20_N0_I16",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I0",
+    "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I2",
+    "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I9->R4_X6_Y20_N0_I16",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I0",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550045": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I20",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I3->C4_X7_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550046": {
+   "region": "1,20,4,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I3",
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5",
+    "LE_BUFFER_X4_Y20_N0_I24->C4_X3_Y21_N0_I9",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550047": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I5",
+    "LE_BUFFER_X6_Y20_N0_I24->C4_X5_Y21_N0_I9",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I2",
+    "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I3",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550048": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X8_Y20_N0_I11->C4_X7_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I24->C4_X7_Y21_N0_I9",
+    "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550049": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I1",
+    "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I5"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550053": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I16->C4_X3_Y21_N0_I6",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550043": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550055": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I11->C4_X8_Y21_N0_I4",
+    "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I5",
+    "LE_BUFFER_X9_Y20_N0_I24->C4_X8_Y21_N0_I9",
+    "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I1",
+    "LE_BUFFER_X9_Y20_N0_I7->C4_X8_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550056": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I5",
+    "LE_BUFFER_X7_Y20_N0_I24->C4_X6_Y21_N0_I9",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2",
+    "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550050": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550051": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I20",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X9_Y20_N0_I15->C4_X8_Y21_N0_I5"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550059": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I24->C4_X3_Y21_N0_I9",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550060": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550061": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I15->C4_X8_Y21_N0_I5",
+    "LE_BUFFER_X9_Y20_N0_I22->C4_X8_Y21_N0_I8",
+    "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10",
+    "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2",
+    "LE_BUFFER_X9_Y20_N0_I9->C4_X8_Y21_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550052": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I18->R4_X6_Y20_N0_I12",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4",
+    "LE_BUFFER_X7_Y20_N0_I25->C4_X7_Y21_N0_I10",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550058": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I16->R4_X6_Y20_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550062": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I16->C4_X3_Y21_N0_I6",
+    "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I3",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550066": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550067": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550068": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550065": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I15->C4_X4_Y21_N0_I5",
+    "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I16->R4_X6_Y20_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I18->C4_X5_Y21_N0_I7",
+    "LE_BUFFER_X6_Y20_N0_I7->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I9->R4_X6_Y20_N0_I16"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550070": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I15->C4_X4_Y21_N0_I5",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I24->C4_X4_Y21_N0_I9",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I9->C4_X5_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550071": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I13->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550072": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X8_Y20_N0_I11->C4_X7_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550073": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550075": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I5",
+    "LE_BUFFER_X6_Y20_N0_I16->C4_X5_Y21_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I2",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4",
+    "LE_BUFFER_X7_Y20_N0_I25->C4_X7_Y21_N0_I10"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550078": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I0",
+    "LE_BUFFER_X8_Y20_N0_I11->C4_X7_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I22->C4_X7_Y21_N0_I8",
+    "LE_BUFFER_X8_Y20_N0_I3->C4_X7_Y21_N0_I2",
+    "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I1"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550081": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X3_Y20_N0_I16->C4_X2_Y21_N0_I6",
+    "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5",
+    "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550082": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550076": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I3",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550083": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550084": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X7_Y20_N0_I24->C4_X6_Y21_N0_I9",
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I15->C4_X7_Y21_N0_I5",
+    "LE_BUFFER_X8_Y20_N0_I16->C4_X7_Y21_N0_I6",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I2",
+    "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550085": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6",
+    "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550079": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550087": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I16->C4_X5_Y21_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I18->R4_X6_Y20_N0_I12",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550080": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I16->R4_X6_Y20_N0_I6"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550091": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550092": {
+   "region": "1,18,10,20",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550089": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5",
+    "LE_BUFFER_X4_Y20_N0_I16->C4_X3_Y21_N0_I6",
+    "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7",
+    "LE_BUFFER_X5_Y20_N0_I15->C4_X4_Y21_N0_I5",
+    "LE_BUFFER_X5_Y20_N0_I7->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X6_Y20_N0_I9->R4_X6_Y20_N0_I16",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I5",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2",
+    "LE_BUFFER_X7_Y20_N0_I7->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550093": {
+   "region": "3,18,12,20",
+   "identical": true,
+   "used of the 184": [],
+   "other rim-deferred switches used": []
+  },
+  "rd550077": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I28->C4_X8_Y21_N0_I10",
+    "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550096": {
+   "region": "7,20,10,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X8_Y20_N0_I1->C4_X7_Y21_N0_I1",
+    "LE_BUFFER_X8_Y20_N0_I16->C4_X7_Y21_N0_I6",
+    "LE_BUFFER_X8_Y20_N0_I5->C4_X7_Y21_N0_I2",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I3"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550095": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I13->R4_X6_Y20_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550098": {
+   "region": "4,20,7,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4"
+   ],
+   "other rim-deferred switches used": []
+  },
+  "rd550097": {
+   "region": "9,20,12,22",
+   "identical": true,
+   "used of the 184": [
+    "LE_BUFFER_X9_Y20_N0_I13->C4_X8_Y21_N0_I4",
+    "LE_BUFFER_X9_Y20_N0_I15->C4_X8_Y21_N0_I5"
+   ],
+   "other rim-deferred switches used": []
+  }
+ },
+ "refused designs": {
+  "rd550002": {
+   "regions tried": [
+    "1,18,10,20",
+    "3,18,12,20",
+    "1,20,4,22",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "routing: congestion",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550034": {
+   "regions tried": [
+    "1,20,4,22",
+    "4,20,7,22",
+    "7,20,10,22",
+    "9,20,12,22",
+    "1,18,10,20",
+    "3,18,12,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "other: FAILED: nextpnr place / route, assemble"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550041": {
+   "regions tried": [
+    "4,20,7,22",
+    "7,20,10,22",
+    "9,20,12,22",
+    "1,18,10,20",
+    "3,18,12,20",
+    "1,20,4,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "other: FAILED: nextpnr place / route, assemble",
+    "placement"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550031": {
+   "regions tried": [
+    "9,20,12,22 refused by the independent check",
+    "1,18,10,20",
+    "3,18,12,20",
+    "1,20,4,22",
+    "4,20,7,22 refused by the independent check",
+    "7,20,10,22"
+   ],
+   "causes": [
+    "refused by the independent check",
+    "routing: no path",
+    "routing: congestion",
+    "routing: no path",
+    "refused by the independent check",
+    "timeout"
+   ],
+   "refused after a certificate": [
+    "STRICT: REFUSED (the synthesized netlist against the source: proof attempted and failed",
+    "STRICT: REFUSED (the synthesized netlist against the source: proof attempted and failed"
+   ]
+  },
+  "rd550033": {
+   "regions tried": [
+    "3,18,12,20",
+    "1,20,4,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550044": {
+   "regions tried": [
+    "1,18,10,20",
+    "3,18,12,20",
+    "1,20,4,22",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "routing: congestion",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550054": {
+   "regions tried": [
+    "7,20,10,22",
+    "9,20,12,22",
+    "1,18,10,20",
+    "3,18,12,20",
+    "1,20,4,22",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "routing: congestion",
+    "placement",
+    "routing: congestion",
+    "routing: no path",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550057": {
+   "regions tried": [
+    "3,18,12,20",
+    "1,20,4,22"
+   ],
+   "causes": [
+    "timeout",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550064": {
+   "regions tried": [
+    "1,20,4,22",
+    "4,20,7,22",
+    "7,20,10,22",
+    "9,20,12,22",
+    "1,18,10,20",
+    "3,18,12,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550063": {
+   "regions tried": [
+    "3,18,12,20",
+    "1,20,4,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550069": {
+   "regions tried": [
+    "3,18,12,20",
+    "1,20,4,22",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "timeout",
+    "placement",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550074": {
+   "regions tried": [
+    "1,18,10,20",
+    "3,18,12,20"
+   ],
+   "causes": [
+    "placement",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550088": {
+   "regions tried": [
+    "1,20,4,22",
+    "4,20,7,22",
+    "7,20,10,22",
+    "9,20,12,22",
+    "1,18,10,20",
+    "3,18,12,20"
+   ],
+   "causes": [
+    "routing: no path",
+    "routing: congestion",
+    "placement",
+    "placement",
+    "placement",
+    "routing: congestion"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550086": {
+   "regions tried": [
+    "1,18,10,20",
+    "3,18,12,20"
+   ],
+   "causes": [
+    "timeout",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550090": {
+   "regions tried": [
+    "7,20,10,22",
+    "9,20,12,22",
+    "1,18,10,20",
+    "3,18,12,20"
+   ],
+   "causes": [
+    "routing: congestion",
+    "timeout",
+    "placement",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550094": {
+   "regions tried": [
+    "1,20,4,22",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "timeout",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  },
+  "rd550099": {
+   "regions tried": [
+    "3,18,12,20",
+    "1,20,4,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "timeout"
+   ],
+   "refused after a certificate": []
+  }
+ }
+}
