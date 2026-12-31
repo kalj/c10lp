@@ -1,0 +1,3874 @@
+{
+"_what": "Kepler's check of results/m9kroutes/out_entry/entry_candidates_pooled.json.gz (results 38a0c60): the 2,113 'in'. Reader checks/m9k106/route_codes.py (row space), table export at master 8ba76e4. #106, 31 Dec. No cell shared with a certified or uncertified table PIP into another destination, none with another entry switch.",
+"leave out: an unexplained cell repeats at one position beside the code (within 8 frames / 6 rows) in at least n-1 sites of the class": {
+"(16, 'LOCAL_INTERCONNECT', -1, 0, 7, 13, 1)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X13_Y13_N0_I16->LOCAL_INTERCONNECT_X12_Y13_N0_I7",
+"M4K_BUFFER_X13_Y1_N0_I16->LOCAL_INTERCONNECT_X12_Y1_N0_I7",
+"M4K_BUFFER_X13_Y21_N0_I16->LOCAL_INTERCONNECT_X12_Y21_N0_I7",
+"M4K_BUFFER_X13_Y25_N0_I16->LOCAL_INTERCONNECT_X12_Y25_N0_I7",
+"M4K_BUFFER_X13_Y5_N0_I16->LOCAL_INTERCONNECT_X12_Y5_N0_I7",
+"M4K_BUFFER_X13_Y9_N0_I16->LOCAL_INTERCONNECT_X12_Y9_N0_I7"
+],
+"cells": [
+[
+[
+-4,
+4
+],
+5
+]
+]
+},
+"(28, 'LOCAL_INTERCONNECT', -1, 0, 10, 13, 1)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y13_N0_I28->LOCAL_INTERCONNECT_X12_Y13_N0_I10",
+"M4K_BUFFER_X13_Y21_N0_I28->LOCAL_INTERCONNECT_X12_Y21_N0_I10",
+"M4K_BUFFER_X13_Y25_N0_I28->LOCAL_INTERCONNECT_X12_Y25_N0_I10",
+"M4K_BUFFER_X13_Y5_N0_I28->LOCAL_INTERCONNECT_X12_Y5_N0_I10"
+],
+"cells": [
+[
+[
+-4,
+-2
+],
+3
+],
+[
+[
+-4,
+6
+],
+3
+]
+]
+},
+"(6, 'R4', -4, 0, 22, 13, 1)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y13_N0_I6->R4_X9_Y13_N0_I22",
+"M4K_BUFFER_X13_Y21_N0_I6->R4_X9_Y21_N0_I22",
+"M4K_BUFFER_X13_Y25_N0_I6->R4_X9_Y25_N0_I22",
+"M4K_BUFFER_X13_Y5_N0_I6->R4_X9_Y5_N0_I22",
+"M4K_BUFFER_X13_Y9_N0_I6->R4_X9_Y9_N0_I22"
+],
+"cells": [
+[
+[
+-4,
+2
+],
+4
+]
+]
+},
+"(34, 'LOCAL_INTERCONNECT', 1, 0, 36, 13, 1)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I34->LOCAL_INTERCONNECT_X14_Y17_N0_I36",
+"M4K_BUFFER_X13_Y1_N0_I34->LOCAL_INTERCONNECT_X14_Y1_N0_I36",
+"M4K_BUFFER_X13_Y21_N0_I34->LOCAL_INTERCONNECT_X14_Y21_N0_I36",
+"M4K_BUFFER_X13_Y25_N0_I34->LOCAL_INTERCONNECT_X14_Y25_N0_I36",
+"M4K_BUFFER_X13_Y9_N0_I34->LOCAL_INTERCONNECT_X14_Y9_N0_I36"
+],
+"cells": [
+[
+[
+-1,
+-6
+],
+4
+]
+]
+},
+"(28, 'LOCAL_INTERCONNECT', -1, 0, 10, 25, 0)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X25_Y12_N0_I28->LOCAL_INTERCONNECT_X24_Y12_N0_I10",
+"M4K_BUFFER_X25_Y16_N0_I28->LOCAL_INTERCONNECT_X24_Y16_N0_I10",
+"M4K_BUFFER_X25_Y20_N0_I28->LOCAL_INTERCONNECT_X24_Y20_N0_I10",
+"M4K_BUFFER_X25_Y24_N0_I28->LOCAL_INTERCONNECT_X24_Y24_N0_I10",
+"M4K_BUFFER_X25_Y28_N0_I28->LOCAL_INTERCONNECT_X24_Y28_N0_I10",
+"M4K_BUFFER_X25_Y4_N0_I28->LOCAL_INTERCONNECT_X24_Y4_N0_I10"
+],
+"cells": [
+[
+[
+-4,
+6
+],
+5
+]
+]
+},
+"(5, 'LOCAL_INTERCONNECT', -1, 0, 9, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I5->LOCAL_INTERCONNECT_X24_Y13_N0_I9",
+"M4K_BUFFER_X25_Y17_N0_I5->LOCAL_INTERCONNECT_X24_Y17_N0_I9",
+"M4K_BUFFER_X25_Y1_N0_I5->LOCAL_INTERCONNECT_X24_Y1_N0_I9",
+"M4K_BUFFER_X25_Y21_N0_I5->LOCAL_INTERCONNECT_X24_Y21_N0_I9",
+"M4K_BUFFER_X25_Y25_N0_I5->LOCAL_INTERCONNECT_X24_Y25_N0_I9",
+"M4K_BUFFER_X25_Y5_N0_I5->LOCAL_INTERCONNECT_X24_Y5_N0_I9",
+"M4K_BUFFER_X25_Y9_N0_I5->LOCAL_INTERCONNECT_X24_Y9_N0_I9"
+],
+"cells": [
+[
+[
+-4,
+1
+],
+6
+]
+]
+},
+"(32, 'LOCAL_INTERCONNECT', -1, 0, 8, 25, 2)": {
+"sites": 3,
+"hops": [
+"M4K_BUFFER_X25_Y18_N0_I32->LOCAL_INTERCONNECT_X24_Y18_N0_I8",
+"M4K_BUFFER_X25_Y26_N0_I32->LOCAL_INTERCONNECT_X24_Y26_N0_I8",
+"M4K_BUFFER_X25_Y2_N0_I32->LOCAL_INTERCONNECT_X24_Y2_N0_I8"
+],
+"cells": [
+[
+[
+-4,
+-2
+],
+3
+]
+]
+},
+"(20, 'R4', -3, 0, 32, 25, 3)": {
+"sites": 3,
+"hops": [
+"M4K_BUFFER_X25_Y23_N0_I20->R4_X22_Y23_N0_I32",
+"M4K_BUFFER_X25_Y27_N0_I20->R4_X22_Y27_N0_I32",
+"M4K_BUFFER_X25_Y3_N0_I20->R4_X22_Y3_N0_I32"
+],
+"cells": [
+[
+[
+0,
+4
+],
+3
+],
+[
+[
+1,
+4
+],
+3
+]
+]
+}
+},
+"leave out until tested: a cell is also in the measured code of an output hop into a different destination (that hop has no tested code)": {
+"M4K_BUFFER_X13_Y15_N0_I19->R4_X14_Y15_N0_I5": [
+[
+[
+786,
+58,
+3
+],
+"M4K_BUFFER_X13_Y15_N0_I19->LOCAL_INTERCONNECT_X14_Y15_N0_I31",
+"out",
+"no tested code (fewer than 10 measuremen",
+4
+]
+],
+"M4K_BUFFER_X13_Y19_N0_I19->R4_X14_Y19_N0_I5": [
+[
+[
+786,
+86,
+2
+],
+"M4K_BUFFER_X13_Y19_N0_I19->LOCAL_INTERCONNECT_X14_Y19_N0_I31",
+"out",
+"no tested code (fewer than 10 measuremen",
+4
+]
+],
+"M4K_BUFFER_X13_Y22_N0_I9->R4_X14_Y22_N0_I13": [
+[
+[
+786,
+4,
+1
+],
+"M4K_BUFFER_X13_Y22_N0_I34->LOCAL_INTERCONNECT_X14_Y22_N0_I26",
+"out",
+"no tested code (fewer than 10 measuremen",
+16
+],
+[
+[
+786,
+4,
+1
+],
+"M4K_BUFFER_X13_Y22_N0_I34->LOCAL_INTERCONNECT_X14_Y22_N0_I36",
+"out",
+"no tested code (fewer than 10 measuremen",
+5
+]
+],
+"M4K_BUFFER_X13_Y26_N0_I9->R4_X14_Y26_N0_I13": [
+[
+[
+786,
+32,
+0
+],
+"M4K_BUFFER_X13_Y26_N0_I34->LOCAL_INTERCONNECT_X14_Y26_N0_I36",
+"out",
+"no tested code (fewer than 10 measuremen",
+5
+],
+[
+[
+786,
+32,
+0
+],
+"M4K_BUFFER_X13_Y26_N0_I34->LOCAL_INTERCONNECT_X14_Y26_N0_I26",
+"out",
+"no tested code (fewer than 10 measuremen",
+15
+]
+],
+"M4K_BUFFER_X13_Y2_N0_I9->R4_X14_Y2_N0_I13": [
+[
+[
+784,
+112,
+7
+],
+"M4K_BUFFER_X13_Y2_N0_I34->LOCAL_INTERCONNECT_X14_Y2_N0_I26",
+"out",
+"no tested code (fewer than 10 measuremen",
+21
+],
+[
+[
+786,
+113,
+7
+],
+"M4K_BUFFER_X13_Y2_N0_I34->LOCAL_INTERCONNECT_X14_Y2_N0_I36",
+"out",
+"no tested code (fewer than 10 measuremen",
+4
+],
+[
+[
+786,
+113,
+7
+],
+"M4K_BUFFER_X13_Y2_N0_I34->LOCAL_INTERCONNECT_X14_Y2_N0_I26",
+"out",
+"no tested code (fewer than 10 measuremen",
+21
+]
+],
+"M4K_BUFFER_X13_Y6_N0_I9->R4_X14_Y6_N0_I13": [
+[
+[
+786,
+142,
+6
+],
+"M4K_BUFFER_X13_Y6_N0_I34->LOCAL_INTERCONNECT_X14_Y6_N0_I36",
+"out",
+"no tested code (fewer than 10 measuremen",
+7
+],
+[
+[
+786,
+142,
+6
+],
+"M4K_BUFFER_X13_Y6_N0_I34->LOCAL_INTERCONNECT_X14_Y6_N0_I26",
+"out",
+"no tested code (fewer than 10 measuremen",
+19
+]
+],
+"M4K_BUFFER_X25_Y10_N0_I6->R4_X21_Y10_N0_I23": [
+[
+[
+1156,
+196,
+5
+],
+"M4K_BUFFER_X25_Y10_N0_I16->LOCAL_INTERCONNECT_X24_Y10_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+26
+],
+[
+[
+1158,
+196,
+5
+],
+"M4K_BUFFER_X25_Y10_N0_I16->LOCAL_INTERCONNECT_X24_Y10_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+26
+]
+],
+"M4K_BUFFER_X25_Y12_N0_I4->R4_X21_Y12_N0_I17": [
+[
+[
+1158,
+109,
+4
+],
+"M4K_BUFFER_X25_Y12_N0_I33->LOCAL_INTERCONNECT_X24_Y12_N0_I0",
+"out",
+"no tested code (fewer than 10 measuremen",
+4
+]
+],
+"M4K_BUFFER_X25_Y12_N0_I6->R4_X21_Y12_N0_I23": [
+[
+[
+1158,
+85,
+4
+],
+"M4K_BUFFER_X25_Y12_N0_I16->LOCAL_INTERCONNECT_X24_Y12_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+23
+]
+],
+"M4K_BUFFER_X25_Y15_N0_I32->R4_X21_Y15_N0_I21": [
+[
+[
+1156,
+32,
+3
+],
+"M4K_BUFFER_X25_Y15_N0_I32->LOCAL_INTERCONNECT_X24_Y15_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+3
+],
+[
+[
+1156,
+32,
+3
+],
+"M4K_BUFFER_X25_Y15_N0_I35->LOCAL_INTERCONNECT_X24_Y15_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+19
+],
+[
+[
+1158,
+32,
+3
+],
+"M4K_BUFFER_X25_Y15_N0_I35->LOCAL_INTERCONNECT_X24_Y15_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+19
+]
+],
+"M4K_BUFFER_X25_Y18_N0_I19->R4_X22_Y18_N0_I22": [
+[
+[
+1450,
+21,
+2
+],
+"M4K_BUFFER_X25_Y18_N0_I20->R4_X22_Y18_N0_I29",
+"out",
+"no tested code (fewer than 10 measuremen",
+14
+]
+],
+"M4K_BUFFER_X25_Y18_N0_I31->R4_X21_Y18_N0_I22": [
+[
+[
+1158,
+5,
+2
+],
+"M4K_BUFFER_X25_Y18_N0_I20->R4_X22_Y18_N0_I29",
+"out",
+"no tested code (fewer than 10 measuremen",
+14
+]
+],
+"M4K_BUFFER_X25_Y1_N0_I6->R4_X21_Y1_N0_I22": [
+[
+[
+1158,
+68,
+7
+],
+"M4K_BUFFER_X25_Y1_N0_I16->LOCAL_INTERCONNECT_X24_Y1_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+32
+]
+],
+"M4K_BUFFER_X25_Y20_N0_I6->R4_X21_Y20_N0_I23": [
+[
+[
+1158,
+141,
+2
+],
+"M4K_BUFFER_X25_Y20_N0_I16->LOCAL_INTERCONNECT_X24_Y20_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+22
+]
+],
+"M4K_BUFFER_X25_Y22_N0_I6->R4_X21_Y22_N0_I23": [
+[
+[
+1156,
+29,
+1
+],
+"M4K_BUFFER_X25_Y22_N0_I16->LOCAL_INTERCONNECT_X24_Y22_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+24
+],
+[
+[
+1158,
+29,
+1
+],
+"M4K_BUFFER_X25_Y22_N0_I16->LOCAL_INTERCONNECT_X24_Y22_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+24
+]
+],
+"M4K_BUFFER_X25_Y23_N0_I32->R4_X21_Y23_N0_I21": [
+[
+[
+1156,
+88,
+1
+],
+"M4K_BUFFER_X25_Y23_N0_I32->LOCAL_INTERCONNECT_X24_Y23_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+1
+],
+[
+[
+1156,
+88,
+1
+],
+"M4K_BUFFER_X25_Y23_N0_I35->LOCAL_INTERCONNECT_X24_Y23_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+16
+],
+[
+[
+1158,
+88,
+1
+],
+"M4K_BUFFER_X25_Y23_N0_I35->LOCAL_INTERCONNECT_X24_Y23_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+16
+]
+],
+"M4K_BUFFER_X25_Y24_N0_I6->R4_X21_Y24_N0_I23": [
+[
+[
+1158,
+169,
+1
+],
+"M4K_BUFFER_X25_Y24_N0_I16->LOCAL_INTERCONNECT_X24_Y24_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+22
+]
+],
+"M4K_BUFFER_X25_Y26_N0_I31->R4_X21_Y26_N0_I22": [
+[
+[
+1158,
+61,
+0
+],
+"M4K_BUFFER_X25_Y26_N0_I20->R4_X22_Y26_N0_I29",
+"out",
+"no tested code (fewer than 10 measuremen",
+15
+]
+],
+"M4K_BUFFER_X25_Y27_N0_I32->R4_X21_Y27_N0_I21": [
+[
+[
+1156,
+116,
+0
+],
+"M4K_BUFFER_X25_Y27_N0_I32->LOCAL_INTERCONNECT_X24_Y27_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+3
+],
+[
+[
+1156,
+116,
+0
+],
+"M4K_BUFFER_X25_Y27_N0_I35->LOCAL_INTERCONNECT_X24_Y27_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+17
+],
+[
+[
+1158,
+116,
+0
+],
+"M4K_BUFFER_X25_Y27_N0_I35->LOCAL_INTERCONNECT_X24_Y27_N0_I8",
+"out",
+"no tested code (fewer than 10 measuremen",
+17
+]
+],
+"M4K_BUFFER_X25_Y28_N0_I6->R4_X21_Y28_N0_I23": [
+[
+[
+1158,
+197,
+0
+],
+"M4K_BUFFER_X25_Y28_N0_I16->LOCAL_INTERCONNECT_X24_Y28_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+25
+]
+],
+"M4K_BUFFER_X25_Y2_N0_I16->R4_X21_Y2_N0_I23": [
+[
+[
+1156,
+138,
+7
+],
+"M4K_BUFFER_X25_Y2_N0_I16->LOCAL_INTERCONNECT_X24_Y2_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+21
+]
+],
+"M4K_BUFFER_X25_Y2_N0_I6->R4_X21_Y2_N0_I23": [
+[
+[
+1156,
+138,
+7
+],
+"M4K_BUFFER_X25_Y2_N0_I16->LOCAL_INTERCONNECT_X24_Y2_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+21
+],
+[
+[
+1158,
+138,
+7
+],
+"M4K_BUFFER_X25_Y2_N0_I16->LOCAL_INTERCONNECT_X24_Y2_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+21
+]
+],
+"M4K_BUFFER_X25_Y4_N0_I4->R4_X21_Y4_N0_I17": [
+[
+[
+1158,
+51,
+6
+],
+"M4K_BUFFER_X25_Y4_N0_I33->LOCAL_INTERCONNECT_X24_Y4_N0_I0",
+"out",
+"no tested code (fewer than 10 measuremen",
+7
+]
+],
+"M4K_BUFFER_X25_Y4_N0_I6->R4_X21_Y4_N0_I23": [
+[
+[
+1158,
+27,
+6
+],
+"M4K_BUFFER_X25_Y4_N0_I16->LOCAL_INTERCONNECT_X24_Y4_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+19
+]
+],
+"M4K_BUFFER_X25_Y7_N0_I5->R4_X21_Y7_N0_I33": [
+[
+[
+1158,
+222,
+6
+],
+"M4K_BUFFER_X25_Y7_N0_I32->R4_X25_Y7_N0_I6",
+"out",
+"no tested code (fewer than 10 measuremen",
+24
+]
+],
+"M4K_BUFFER_X25_Y8_N0_I4->R4_X21_Y8_N0_I17": [
+[
+[
+1158,
+80,
+5
+],
+"M4K_BUFFER_X25_Y8_N0_I33->LOCAL_INTERCONNECT_X24_Y8_N0_I0",
+"out",
+"no tested code (fewer than 10 measuremen",
+6
+]
+],
+"M4K_BUFFER_X25_Y8_N0_I6->R4_X21_Y8_N0_I23": [
+[
+[
+1158,
+56,
+5
+],
+"M4K_BUFFER_X25_Y8_N0_I16->LOCAL_INTERCONNECT_X24_Y8_N0_I7",
+"out",
+"no tested code (fewer than 10 measuremen",
+16
+]
+]
+},
+"look at: an unexplained per-site far cell repeats at one relative position in at least n-1 sites, far from the code (class key -> hops, cells)": {
+"(10, 'R4', -3, 0, 22, 13, 2)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X13_Y10_N0_I10->R4_X10_Y10_N0_I22",
+"M4K_BUFFER_X13_Y14_N0_I10->R4_X10_Y14_N0_I22",
+"M4K_BUFFER_X13_Y18_N0_I10->R4_X10_Y18_N0_I22",
+"M4K_BUFFER_X13_Y22_N0_I10->R4_X10_Y22_N0_I22",
+"M4K_BUFFER_X13_Y26_N0_I10->R4_X10_Y26_N0_I22",
+"M4K_BUFFER_X13_Y2_N0_I10->R4_X10_Y2_N0_I22",
+"M4K_BUFFER_X13_Y6_N0_I10->R4_X10_Y6_N0_I22"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-311,
+-12
+],
+6
+],
+[
+[
+1,
+-36
+],
+7
+]
+]
+},
+"(18, 'LOCAL_INTERCONNECT', 1, 0, 25, 13, 2)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X13_Y10_N0_I18->LOCAL_INTERCONNECT_X14_Y10_N0_I25",
+"M4K_BUFFER_X13_Y14_N0_I18->LOCAL_INTERCONNECT_X14_Y14_N0_I25",
+"M4K_BUFFER_X13_Y22_N0_I18->LOCAL_INTERCONNECT_X14_Y22_N0_I25",
+"M4K_BUFFER_X13_Y26_N0_I18->LOCAL_INTERCONNECT_X14_Y26_N0_I25",
+"M4K_BUFFER_X13_Y2_N0_I18->LOCAL_INTERCONNECT_X14_Y2_N0_I25",
+"M4K_BUFFER_X13_Y6_N0_I18->LOCAL_INTERCONNECT_X14_Y6_N0_I25"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+3
+],
+5
+],
+[
+[
+28,
+2
+],
+5
+],
+[
+[
+28,
+11
+],
+5
+],
+[
+[
+28,
+-5
+],
+5
+],
+[
+[
+25,
+-6
+],
+5
+]
+]
+},
+"(23, 'LOCAL_INTERCONNECT', 1, 0, 16, 13, 2)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X13_Y10_N0_I23->LOCAL_INTERCONNECT_X14_Y10_N0_I16",
+"M4K_BUFFER_X13_Y14_N0_I23->LOCAL_INTERCONNECT_X14_Y14_N0_I16",
+"M4K_BUFFER_X13_Y22_N0_I23->LOCAL_INTERCONNECT_X14_Y22_N0_I16",
+"M4K_BUFFER_X13_Y26_N0_I23->LOCAL_INTERCONNECT_X14_Y26_N0_I16",
+"M4K_BUFFER_X13_Y2_N0_I23->LOCAL_INTERCONNECT_X14_Y2_N0_I16",
+"M4K_BUFFER_X13_Y6_N0_I23->LOCAL_INTERCONNECT_X14_Y6_N0_I16"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-44
+],
+5
+],
+[
+[
+28,
+-36
+],
+5
+],
+[
+[
+28,
+-52
+],
+5
+]
+]
+},
+"(29, 'R4', 0, 0, 0, 13, 2)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X13_Y10_N0_I29->R4_X13_Y10_N0_I0",
+"M4K_BUFFER_X13_Y14_N0_I29->R4_X13_Y14_N0_I0",
+"M4K_BUFFER_X13_Y22_N0_I29->R4_X13_Y22_N0_I0",
+"M4K_BUFFER_X13_Y26_N0_I29->R4_X13_Y26_N0_I0",
+"M4K_BUFFER_X13_Y2_N0_I29->R4_X13_Y2_N0_I0",
+"M4K_BUFFER_X13_Y6_N0_I29->R4_X13_Y6_N0_I0"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-31
+],
+5
+],
+[
+[
+320,
+-47
+],
+5
+],
+[
+[
+320,
+-40
+],
+6
+],
+[
+[
+320,
+-39
+],
+5
+],
+[
+[
+317,
+-48
+],
+5
+]
+]
+},
+"(8, 'LOCAL_INTERCONNECT', 1, 0, 18, 13, 2)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X13_Y10_N0_I8->LOCAL_INTERCONNECT_X14_Y10_N0_I18",
+"M4K_BUFFER_X13_Y14_N0_I8->LOCAL_INTERCONNECT_X14_Y14_N0_I18",
+"M4K_BUFFER_X13_Y18_N0_I8->LOCAL_INTERCONNECT_X14_Y18_N0_I18",
+"M4K_BUFFER_X13_Y22_N0_I8->LOCAL_INTERCONNECT_X14_Y22_N0_I18",
+"M4K_BUFFER_X13_Y26_N0_I8->LOCAL_INTERCONNECT_X14_Y26_N0_I18",
+"M4K_BUFFER_X13_Y2_N0_I8->LOCAL_INTERCONNECT_X14_Y2_N0_I18",
+"M4K_BUFFER_X13_Y6_N0_I8->LOCAL_INTERCONNECT_X14_Y6_N0_I18"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+18,
+-25
+],
+6
+]
+]
+},
+"(14, 'R4', -3, 0, 20, 13, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X13_Y11_N0_I14->R4_X10_Y11_N0_I20",
+"M4K_BUFFER_X13_Y15_N0_I14->R4_X10_Y15_N0_I20",
+"M4K_BUFFER_X13_Y19_N0_I14->R4_X10_Y19_N0_I20",
+"M4K_BUFFER_X13_Y23_N0_I14->R4_X10_Y23_N0_I20",
+"M4K_BUFFER_X13_Y27_N0_I14->R4_X10_Y27_N0_I20",
+"M4K_BUFFER_X13_Y3_N0_I14->R4_X10_Y3_N0_I20",
+"M4K_BUFFER_X13_Y7_N0_I14->R4_X10_Y7_N0_I20"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-297,
+-2
+],
+6
+],
+[
+[
+-301,
+-20
+],
+6
+],
+[
+[
+-301,
+-27
+],
+6
+]
+]
+},
+"(15, 'R4', -3, 0, 27, 13, 3)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X13_Y11_N0_I15->R4_X10_Y11_N0_I27",
+"M4K_BUFFER_X13_Y15_N0_I15->R4_X10_Y15_N0_I27",
+"M4K_BUFFER_X13_Y19_N0_I15->R4_X10_Y19_N0_I27",
+"M4K_BUFFER_X13_Y23_N0_I15->R4_X10_Y23_N0_I27",
+"M4K_BUFFER_X13_Y27_N0_I15->R4_X10_Y27_N0_I27",
+"M4K_BUFFER_X13_Y3_N0_I15->R4_X10_Y3_N0_I27"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-301,
+17
+],
+6
+],
+[
+[
+-297,
+42
+],
+6
+],
+[
+[
+-306,
+23
+],
+5
+],
+[
+[
+1,
+39
+],
+5
+],
+[
+[
+-323,
+-11
+],
+5
+],
+[
+[
+1,
+-16
+],
+6
+],
+[
+[
+-301,
+24
+],
+5
+],
+[
+[
+-311,
+24
+],
+5
+]
+]
+},
+"(16, 'R4', 0, 0, 8, 13, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X13_Y11_N0_I16->R4_X13_Y11_N0_I8",
+"M4K_BUFFER_X13_Y15_N0_I16->R4_X13_Y15_N0_I8",
+"M4K_BUFFER_X13_Y19_N0_I16->R4_X13_Y19_N0_I8",
+"M4K_BUFFER_X13_Y23_N0_I16->R4_X13_Y23_N0_I8",
+"M4K_BUFFER_X13_Y27_N0_I16->R4_X13_Y27_N0_I8",
+"M4K_BUFFER_X13_Y3_N0_I16->R4_X13_Y3_N0_I8",
+"M4K_BUFFER_X13_Y7_N0_I16->R4_X13_Y7_N0_I8"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+3
+],
+7
+],
+[
+[
+320,
+10
+],
+7
+]
+]
+},
+"(17, 'LOCAL_INTERCONNECT', 1, 0, 31, 13, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X13_Y11_N0_I17->LOCAL_INTERCONNECT_X14_Y11_N0_I31",
+"M4K_BUFFER_X13_Y15_N0_I17->LOCAL_INTERCONNECT_X14_Y15_N0_I31",
+"M4K_BUFFER_X13_Y19_N0_I17->LOCAL_INTERCONNECT_X14_Y19_N0_I31",
+"M4K_BUFFER_X13_Y23_N0_I17->LOCAL_INTERCONNECT_X14_Y23_N0_I31",
+"M4K_BUFFER_X13_Y27_N0_I17->LOCAL_INTERCONNECT_X14_Y27_N0_I31",
+"M4K_BUFFER_X13_Y3_N0_I17->LOCAL_INTERCONNECT_X14_Y3_N0_I31",
+"M4K_BUFFER_X13_Y7_N0_I17->LOCAL_INTERCONNECT_X14_Y7_N0_I31"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+25,
+-7
+],
+6
+],
+[
+[
+25,
+-14
+],
+7
+]
+]
+},
+"(31, 'LOCAL_INTERCONNECT', -1, 0, 6, 13, 3)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y11_N0_I31->LOCAL_INTERCONNECT_X12_Y11_N0_I6",
+"M4K_BUFFER_X13_Y23_N0_I31->LOCAL_INTERCONNECT_X12_Y23_N0_I6",
+"M4K_BUFFER_X13_Y27_N0_I31->LOCAL_INTERCONNECT_X12_Y27_N0_I6",
+"M4K_BUFFER_X13_Y3_N0_I31->LOCAL_INTERCONNECT_X12_Y3_N0_I6"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+298,
+17
+],
+3
+],
+[
+[
+298,
+-45
+],
+3
+],
+[
+[
+298,
+-26
+],
+3
+],
+[
+[
+-4,
+-23
+],
+4
+],
+[
+[
+297,
+-27
+],
+3
+],
+[
+[
+-7,
+-24
+],
+3
+]
+]
+},
+"(23, 'R4', -3, 0, 19, 13, 0)": {
+"sites": 3,
+"hops": [
+"M4K_BUFFER_X13_Y12_N0_I23->R4_X10_Y12_N0_I19",
+"M4K_BUFFER_X13_Y16_N0_I23->R4_X10_Y16_N0_I19",
+"M4K_BUFFER_X13_Y24_N0_I23->R4_X10_Y24_N0_I19"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-301,
+-45
+],
+3
+],
+[
+[
+1,
+-56
+],
+3
+]
+]
+},
+"(26, 'LOCAL_INTERCONNECT', -1, 0, 12, 13, 0)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y12_N0_I26->LOCAL_INTERCONNECT_X12_Y12_N0_I12",
+"M4K_BUFFER_X13_Y24_N0_I26->LOCAL_INTERCONNECT_X12_Y24_N0_I12",
+"M4K_BUFFER_X13_Y28_N0_I26->LOCAL_INTERCONNECT_X12_Y28_N0_I12",
+"M4K_BUFFER_X13_Y4_N0_I26->LOCAL_INTERCONNECT_X12_Y4_N0_I12"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+298,
+-2
+],
+3
+],
+[
+[
+-4,
+9
+],
+3
+],
+[
+[
+-9,
+32
+],
+3
+],
+[
+[
+298,
+6
+],
+3
+],
+[
+[
+-4,
+47
+],
+3
+],
+[
+[
+-4,
+31
+],
+3
+],
+[
+[
+-14,
+31
+],
+3
+],
+[
+[
+297,
+34
+],
+3
+]
+]
+},
+"(4, 'LOCAL_INTERCONNECT', -1, 0, 1, 13, 0)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X13_Y12_N0_I4->LOCAL_INTERCONNECT_X12_Y12_N0_I1",
+"M4K_BUFFER_X13_Y16_N0_I4->LOCAL_INTERCONNECT_X12_Y16_N0_I1",
+"M4K_BUFFER_X13_Y20_N0_I4->LOCAL_INTERCONNECT_X12_Y20_N0_I1",
+"M4K_BUFFER_X13_Y24_N0_I4->LOCAL_INTERCONNECT_X12_Y24_N0_I1",
+"M4K_BUFFER_X13_Y28_N0_I4->LOCAL_INTERCONNECT_X12_Y28_N0_I1",
+"M4K_BUFFER_X13_Y4_N0_I4->LOCAL_INTERCONNECT_X12_Y4_N0_I1",
+"M4K_BUFFER_X13_Y8_N0_I4->LOCAL_INTERCONNECT_X12_Y8_N0_I1"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-14,
+-36
+],
+6
+]
+]
+},
+"(7, 'R4', 0, 0, 12, 13, 0)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X13_Y12_N0_I7->R4_X13_Y12_N0_I12",
+"M4K_BUFFER_X13_Y16_N0_I7->R4_X13_Y16_N0_I12",
+"M4K_BUFFER_X13_Y20_N0_I7->R4_X13_Y20_N0_I12",
+"M4K_BUFFER_X13_Y24_N0_I7->R4_X13_Y24_N0_I12",
+"M4K_BUFFER_X13_Y28_N0_I7->R4_X13_Y28_N0_I12",
+"M4K_BUFFER_X13_Y8_N0_I7->R4_X13_Y8_N0_I12"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+321,
+24
+],
+6
+],
+[
+[
+311,
+24
+],
+6
+]
+]
+},
+"(8, 'LOCAL_INTERCONNECT', 1, 0, 18, 13, 0)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X13_Y12_N0_I8->LOCAL_INTERCONNECT_X14_Y12_N0_I18",
+"M4K_BUFFER_X13_Y16_N0_I8->LOCAL_INTERCONNECT_X14_Y16_N0_I18",
+"M4K_BUFFER_X13_Y20_N0_I8->LOCAL_INTERCONNECT_X14_Y20_N0_I18",
+"M4K_BUFFER_X13_Y24_N0_I8->LOCAL_INTERCONNECT_X14_Y24_N0_I18",
+"M4K_BUFFER_X13_Y28_N0_I8->LOCAL_INTERCONNECT_X14_Y28_N0_I18",
+"M4K_BUFFER_X13_Y4_N0_I8->LOCAL_INTERCONNECT_X14_Y4_N0_I18",
+"M4K_BUFFER_X13_Y8_N0_I8->LOCAL_INTERCONNECT_X14_Y8_N0_I18"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-25
+],
+6
+],
+[
+[
+18,
+-25
+],
+6
+]
+]
+},
+"(30, 'LOCAL_INTERCONNECT', -1, 0, 13, 13, 1)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y13_N0_I30->LOCAL_INTERCONNECT_X12_Y13_N0_I13",
+"M4K_BUFFER_X13_Y21_N0_I30->LOCAL_INTERCONNECT_X12_Y21_N0_I13",
+"M4K_BUFFER_X13_Y25_N0_I30->LOCAL_INTERCONNECT_X12_Y25_N0_I13",
+"M4K_BUFFER_X13_Y5_N0_I30->LOCAL_INTERCONNECT_X12_Y5_N0_I13"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-4,
+22
+],
+3
+],
+[
+[
+298,
+11
+],
+3
+],
+[
+[
+-4,
+14
+],
+3
+],
+[
+[
+297,
+10
+],
+3
+],
+[
+[
+298,
+34
+],
+3
+],
+[
+[
+297,
+18
+],
+3
+]
+]
+},
+"(7, 'R4', 0, 0, 15, 13, 1)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y13_N0_I7->R4_X13_Y13_N0_I15",
+"M4K_BUFFER_X13_Y17_N0_I7->R4_X13_Y17_N0_I15",
+"M4K_BUFFER_X13_Y21_N0_I7->R4_X13_Y21_N0_I15",
+"M4K_BUFFER_X13_Y25_N0_I7->R4_X13_Y25_N0_I15",
+"M4K_BUFFER_X13_Y9_N0_I7->R4_X13_Y9_N0_I15"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+321,
+24
+],
+4
+]
+]
+},
+"(24, 'LOCAL_INTERCONNECT', 1, 0, 29, 13, 3)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y15_N0_I24->LOCAL_INTERCONNECT_X14_Y15_N0_I29",
+"M4K_BUFFER_X13_Y19_N0_I24->LOCAL_INTERCONNECT_X14_Y19_N0_I29",
+"M4K_BUFFER_X13_Y23_N0_I24->LOCAL_INTERCONNECT_X14_Y23_N0_I29",
+"M4K_BUFFER_X13_Y27_N0_I24->LOCAL_INTERCONNECT_X14_Y27_N0_I29",
+"M4K_BUFFER_X13_Y7_N0_I24->LOCAL_INTERCONNECT_X14_Y7_N0_I29"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+19
+],
+5
+],
+[
+[
+28,
+11
+],
+4
+],
+[
+[
+28,
+27
+],
+4
+]
+]
+},
+"(20, 'LOCAL_INTERCONNECT', 1, 0, 27, 13, 0)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X13_Y16_N0_I20->LOCAL_INTERCONNECT_X14_Y16_N0_I27",
+"M4K_BUFFER_X13_Y20_N0_I20->LOCAL_INTERCONNECT_X14_Y20_N0_I27",
+"M4K_BUFFER_X13_Y24_N0_I20->LOCAL_INTERCONNECT_X14_Y24_N0_I27",
+"M4K_BUFFER_X13_Y28_N0_I20->LOCAL_INTERCONNECT_X14_Y28_N0_I27",
+"M4K_BUFFER_X13_Y4_N0_I20->LOCAL_INTERCONNECT_X14_Y4_N0_I27",
+"M4K_BUFFER_X13_Y8_N0_I20->LOCAL_INTERCONNECT_X14_Y8_N0_I27"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+11
+],
+5
+]
+]
+},
+"(32, 'R4', 0, 0, 14, 13, 0)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y16_N0_I32->R4_X13_Y16_N0_I14",
+"M4K_BUFFER_X13_Y20_N0_I32->R4_X13_Y20_N0_I14",
+"M4K_BUFFER_X13_Y28_N0_I32->R4_X13_Y28_N0_I14",
+"M4K_BUFFER_X13_Y8_N0_I32->R4_X13_Y8_N0_I14"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-14
+],
+3
+],
+[
+[
+320,
+2
+],
+3
+]
+]
+},
+"(35, 'R4', 0, 0, 9, 13, 0)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y16_N0_I35->R4_X13_Y16_N0_I9",
+"M4K_BUFFER_X13_Y20_N0_I35->R4_X13_Y20_N0_I9",
+"M4K_BUFFER_X13_Y28_N0_I35->R4_X13_Y28_N0_I9",
+"M4K_BUFFER_X13_Y8_N0_I35->R4_X13_Y8_N0_I9"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-2
+],
+3
+],
+[
+[
+320,
+-18
+],
+3
+]
+]
+},
+"(9, 'R4', 1, 0, 14, 13, 0)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y16_N0_I9->R4_X14_Y16_N0_I14",
+"M4K_BUFFER_X13_Y20_N0_I9->R4_X14_Y20_N0_I14",
+"M4K_BUFFER_X13_Y4_N0_I9->R4_X14_Y4_N0_I14",
+"M4K_BUFFER_X13_Y8_N0_I9->R4_X14_Y8_N0_I14"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+6
+],
+4
+]
+]
+},
+"(18, 'LOCAL_INTERCONNECT', 1, 0, 25, 13, 1)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I18->LOCAL_INTERCONNECT_X14_Y17_N0_I25",
+"M4K_BUFFER_X13_Y1_N0_I18->LOCAL_INTERCONNECT_X14_Y1_N0_I25",
+"M4K_BUFFER_X13_Y21_N0_I18->LOCAL_INTERCONNECT_X14_Y21_N0_I25",
+"M4K_BUFFER_X13_Y25_N0_I18->LOCAL_INTERCONNECT_X14_Y25_N0_I25",
+"M4K_BUFFER_X13_Y9_N0_I18->LOCAL_INTERCONNECT_X14_Y9_N0_I25"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+2,
+-9
+],
+4
+],
+[
+[
+28,
+3
+],
+4
+]
+]
+},
+"(19, 'LOCAL_INTERCONNECT', 1, 0, 31, 13, 1)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I19->LOCAL_INTERCONNECT_X14_Y17_N0_I31",
+"M4K_BUFFER_X13_Y1_N0_I19->LOCAL_INTERCONNECT_X14_Y1_N0_I31",
+"M4K_BUFFER_X13_Y25_N0_I19->LOCAL_INTERCONNECT_X14_Y25_N0_I31",
+"M4K_BUFFER_X13_Y9_N0_I19->LOCAL_INTERCONNECT_X14_Y9_N0_I31"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+25,
+-7
+],
+3
+],
+[
+[
+-1,
+-48
+],
+3
+],
+[
+[
+25,
+-14
+],
+4
+],
+[
+[
+22,
+-45
+],
+3
+],
+[
+[
+20,
+-8
+],
+3
+],
+[
+[
+15,
+-7
+],
+4
+],
+[
+[
+15,
+-37
+],
+3
+],
+[
+[
+25,
+-36
+],
+3
+]
+]
+},
+"(21, 'LOCAL_INTERCONNECT', 1, 0, 19, 13, 1)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I21->LOCAL_INTERCONNECT_X14_Y17_N0_I19",
+"M4K_BUFFER_X13_Y1_N0_I21->LOCAL_INTERCONNECT_X14_Y1_N0_I19",
+"M4K_BUFFER_X13_Y21_N0_I21->LOCAL_INTERCONNECT_X14_Y21_N0_I19",
+"M4K_BUFFER_X13_Y25_N0_I21->LOCAL_INTERCONNECT_X14_Y25_N0_I19",
+"M4K_BUFFER_X13_Y9_N0_I21->LOCAL_INTERCONNECT_X14_Y9_N0_I19"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+2,
+-40
+],
+4
+],
+[
+[
+28,
+-28
+],
+4
+]
+]
+},
+"(22, 'LOCAL_INTERCONNECT', 1, 0, 23, 13, 1)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I22->LOCAL_INTERCONNECT_X14_Y17_N0_I23",
+"M4K_BUFFER_X13_Y1_N0_I22->LOCAL_INTERCONNECT_X14_Y1_N0_I23",
+"M4K_BUFFER_X13_Y21_N0_I22->LOCAL_INTERCONNECT_X14_Y21_N0_I23",
+"M4K_BUFFER_X13_Y9_N0_I22->LOCAL_INTERCONNECT_X14_Y9_N0_I23"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+3
+],
+4
+],
+[
+[
+28,
+-13
+],
+3
+],
+[
+[
+2,
+-17
+],
+3
+],
+[
+[
+28,
+-5
+],
+4
+]
+]
+},
+"(24, 'LOCAL_INTERCONNECT', 1, 0, 29, 13, 1)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I24->LOCAL_INTERCONNECT_X14_Y17_N0_I29",
+"M4K_BUFFER_X13_Y1_N0_I24->LOCAL_INTERCONNECT_X14_Y1_N0_I29",
+"M4K_BUFFER_X13_Y21_N0_I24->LOCAL_INTERCONNECT_X14_Y21_N0_I29",
+"M4K_BUFFER_X13_Y25_N0_I24->LOCAL_INTERCONNECT_X14_Y25_N0_I29",
+"M4K_BUFFER_X13_Y9_N0_I24->LOCAL_INTERCONNECT_X14_Y9_N0_I29"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+2,
+7
+],
+4
+],
+[
+[
+28,
+19
+],
+4
+]
+]
+},
+"(27, 'R4', 0, 0, 10, 13, 1)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I27->R4_X13_Y17_N0_I10",
+"M4K_BUFFER_X13_Y1_N0_I27->R4_X13_Y1_N0_I10",
+"M4K_BUFFER_X13_Y25_N0_I27->R4_X13_Y25_N0_I10",
+"M4K_BUFFER_X13_Y9_N0_I27->R4_X13_Y9_N0_I10"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-31
+],
+4
+],
+[
+[
+320,
+-23
+],
+3
+],
+[
+[
+294,
+-43
+],
+3
+]
+]
+},
+"(29, 'R4', 0, 0, 4, 13, 1)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I29->R4_X13_Y17_N0_I4",
+"M4K_BUFFER_X13_Y1_N0_I29->R4_X13_Y1_N0_I4",
+"M4K_BUFFER_X13_Y21_N0_I29->R4_X13_Y21_N0_I4",
+"M4K_BUFFER_X13_Y25_N0_I29->R4_X13_Y25_N0_I4",
+"M4K_BUFFER_X13_Y9_N0_I29->R4_X13_Y9_N0_I4"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-31
+],
+5
+],
+[
+[
+320,
+-47
+],
+5
+],
+[
+[
+320,
+-39
+],
+5
+],
+[
+[
+294,
+-51
+],
+4
+]
+]
+},
+"(33, 'R4', 0, 0, 2, 13, 1)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X13_Y17_N0_I33->R4_X13_Y17_N0_I2",
+"M4K_BUFFER_X13_Y1_N0_I33->R4_X13_Y1_N0_I2",
+"M4K_BUFFER_X13_Y21_N0_I33->R4_X13_Y21_N0_I2",
+"M4K_BUFFER_X13_Y25_N0_I33->R4_X13_Y25_N0_I2",
+"M4K_BUFFER_X13_Y9_N0_I33->R4_X13_Y9_N0_I2"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+294,
+-58
+],
+4
+]
+]
+},
+"(22, 'LOCAL_INTERCONNECT', 1, 0, 23, 13, 0)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X13_Y20_N0_I22->LOCAL_INTERCONNECT_X14_Y20_N0_I23",
+"M4K_BUFFER_X13_Y24_N0_I22->LOCAL_INTERCONNECT_X14_Y24_N0_I23",
+"M4K_BUFFER_X13_Y28_N0_I22->LOCAL_INTERCONNECT_X14_Y28_N0_I23",
+"M4K_BUFFER_X13_Y8_N0_I22->LOCAL_INTERCONNECT_X14_Y8_N0_I23"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-5
+],
+4
+],
+[
+[
+28,
+3
+],
+3
+],
+[
+[
+28,
+-13
+],
+3
+]
+]
+},
+"(20, 'LOCAL_INTERCONNECT', 1, 0, 27, 25, 2)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X25_Y10_N0_I20->LOCAL_INTERCONNECT_X26_Y10_N0_I27",
+"M4K_BUFFER_X25_Y14_N0_I20->LOCAL_INTERCONNECT_X26_Y14_N0_I27",
+"M4K_BUFFER_X25_Y22_N0_I20->LOCAL_INTERCONNECT_X26_Y22_N0_I27",
+"M4K_BUFFER_X25_Y2_N0_I20->LOCAL_INTERCONNECT_X26_Y2_N0_I27",
+"M4K_BUFFER_X25_Y6_N0_I20->LOCAL_INTERCONNECT_X26_Y6_N0_I27"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+11
+],
+5
+],
+[
+[
+23,
+12
+],
+4
+]
+]
+},
+"(23, 'LOCAL_INTERCONNECT', 1, 0, 16, 25, 2)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X25_Y10_N0_I23->LOCAL_INTERCONNECT_X26_Y10_N0_I16",
+"M4K_BUFFER_X25_Y14_N0_I23->LOCAL_INTERCONNECT_X26_Y14_N0_I16",
+"M4K_BUFFER_X25_Y22_N0_I23->LOCAL_INTERCONNECT_X26_Y22_N0_I16",
+"M4K_BUFFER_X25_Y2_N0_I23->LOCAL_INTERCONNECT_X26_Y2_N0_I16",
+"M4K_BUFFER_X25_Y6_N0_I23->LOCAL_INTERCONNECT_X26_Y6_N0_I16"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-44
+],
+5
+],
+[
+[
+23,
+-43
+],
+4
+]
+]
+},
+"(24, 'LOCAL_INTERCONNECT', 1, 0, 29, 25, 2)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X25_Y10_N0_I24->LOCAL_INTERCONNECT_X26_Y10_N0_I29",
+"M4K_BUFFER_X25_Y14_N0_I24->LOCAL_INTERCONNECT_X26_Y14_N0_I29",
+"M4K_BUFFER_X25_Y22_N0_I24->LOCAL_INTERCONNECT_X26_Y22_N0_I29",
+"M4K_BUFFER_X25_Y2_N0_I24->LOCAL_INTERCONNECT_X26_Y2_N0_I29",
+"M4K_BUFFER_X25_Y6_N0_I24->LOCAL_INTERCONNECT_X26_Y6_N0_I29"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+19
+],
+4
+]
+]
+},
+"(29, 'R4', 0, 0, 2, 25, 2)": {
+"sites": 3,
+"hops": [
+"M4K_BUFFER_X25_Y10_N0_I29->R4_X25_Y10_N0_I2",
+"M4K_BUFFER_X25_Y14_N0_I29->R4_X25_Y14_N0_I2",
+"M4K_BUFFER_X25_Y6_N0_I29->R4_X25_Y6_N0_I2"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+317,
+-52
+],
+3
+],
+[
+[
+320,
+-43
+],
+3
+]
+]
+},
+"(6, 'R4', 0, 0, 5, 25, 2)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y10_N0_I6->R4_X25_Y10_N0_I5",
+"M4K_BUFFER_X25_Y14_N0_I6->R4_X25_Y14_N0_I5",
+"M4K_BUFFER_X25_Y18_N0_I6->R4_X25_Y18_N0_I5",
+"M4K_BUFFER_X25_Y22_N0_I6->R4_X25_Y22_N0_I5",
+"M4K_BUFFER_X25_Y26_N0_I6->R4_X25_Y26_N0_I5",
+"M4K_BUFFER_X25_Y2_N0_I6->R4_X25_Y2_N0_I5",
+"M4K_BUFFER_X25_Y6_N0_I6->R4_X25_Y6_N0_I5"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-16
+],
+7
+]
+]
+},
+"(9, 'LOCAL_INTERCONNECT', 1, 0, 26, 25, 2)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y10_N0_I9->LOCAL_INTERCONNECT_X26_Y10_N0_I26",
+"M4K_BUFFER_X25_Y14_N0_I9->LOCAL_INTERCONNECT_X26_Y14_N0_I26",
+"M4K_BUFFER_X25_Y18_N0_I9->LOCAL_INTERCONNECT_X26_Y18_N0_I26",
+"M4K_BUFFER_X25_Y22_N0_I9->LOCAL_INTERCONNECT_X26_Y22_N0_I26",
+"M4K_BUFFER_X25_Y26_N0_I9->LOCAL_INTERCONNECT_X26_Y26_N0_I26",
+"M4K_BUFFER_X25_Y2_N0_I9->LOCAL_INTERCONNECT_X26_Y2_N0_I26",
+"M4K_BUFFER_X25_Y6_N0_I9->LOCAL_INTERCONNECT_X26_Y6_N0_I26"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+29
+],
+6
+]
+]
+},
+"(10, 'LOCAL_INTERCONNECT', 1, 0, 17, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I10->LOCAL_INTERCONNECT_X26_Y11_N0_I17",
+"M4K_BUFFER_X25_Y15_N0_I10->LOCAL_INTERCONNECT_X26_Y15_N0_I17",
+"M4K_BUFFER_X25_Y19_N0_I10->LOCAL_INTERCONNECT_X26_Y19_N0_I17",
+"M4K_BUFFER_X25_Y23_N0_I10->LOCAL_INTERCONNECT_X26_Y23_N0_I17",
+"M4K_BUFFER_X25_Y27_N0_I10->LOCAL_INTERCONNECT_X26_Y27_N0_I17",
+"M4K_BUFFER_X25_Y3_N0_I10->LOCAL_INTERCONNECT_X26_Y3_N0_I17",
+"M4K_BUFFER_X25_Y7_N0_I10->LOCAL_INTERCONNECT_X26_Y7_N0_I17"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-18
+],
+6
+]
+]
+},
+"(13, 'R4', -3, 0, 32, 25, 3)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I13->R4_X22_Y11_N0_I32",
+"M4K_BUFFER_X25_Y15_N0_I13->R4_X22_Y15_N0_I32",
+"M4K_BUFFER_X25_Y19_N0_I13->R4_X22_Y19_N0_I32",
+"M4K_BUFFER_X25_Y7_N0_I13->R4_X22_Y7_N0_I32"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-297,
+38
+],
+4
+],
+[
+[
+-297,
+54
+],
+4
+],
+[
+[
+1,
+44
+],
+4
+],
+[
+[
+0,
+16
+],
+3
+]
+]
+},
+"(17, 'LOCAL_INTERCONNECT', 1, 0, 31, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I17->LOCAL_INTERCONNECT_X26_Y11_N0_I31",
+"M4K_BUFFER_X25_Y15_N0_I17->LOCAL_INTERCONNECT_X26_Y15_N0_I31",
+"M4K_BUFFER_X25_Y19_N0_I17->LOCAL_INTERCONNECT_X26_Y19_N0_I31",
+"M4K_BUFFER_X25_Y23_N0_I17->LOCAL_INTERCONNECT_X26_Y23_N0_I31",
+"M4K_BUFFER_X25_Y27_N0_I17->LOCAL_INTERCONNECT_X26_Y27_N0_I31",
+"M4K_BUFFER_X25_Y3_N0_I17->LOCAL_INTERCONNECT_X26_Y3_N0_I31",
+"M4K_BUFFER_X25_Y7_N0_I17->LOCAL_INTERCONNECT_X26_Y7_N0_I31"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+25,
+-14
+],
+6
+]
+]
+},
+"(18, 'LOCAL_INTERCONNECT', 1, 0, 25, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I18->LOCAL_INTERCONNECT_X26_Y11_N0_I25",
+"M4K_BUFFER_X25_Y15_N0_I18->LOCAL_INTERCONNECT_X26_Y15_N0_I25",
+"M4K_BUFFER_X25_Y19_N0_I18->LOCAL_INTERCONNECT_X26_Y19_N0_I25",
+"M4K_BUFFER_X25_Y23_N0_I18->LOCAL_INTERCONNECT_X26_Y23_N0_I25",
+"M4K_BUFFER_X25_Y27_N0_I18->LOCAL_INTERCONNECT_X26_Y27_N0_I25",
+"M4K_BUFFER_X25_Y3_N0_I18->LOCAL_INTERCONNECT_X26_Y3_N0_I25",
+"M4K_BUFFER_X25_Y7_N0_I18->LOCAL_INTERCONNECT_X26_Y7_N0_I25"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+11
+],
+6
+],
+[
+[
+28,
+3
+],
+7
+]
+]
+},
+"(21, 'LOCAL_INTERCONNECT', 1, 0, 19, 25, 3)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I21->LOCAL_INTERCONNECT_X26_Y11_N0_I19",
+"M4K_BUFFER_X25_Y15_N0_I21->LOCAL_INTERCONNECT_X26_Y15_N0_I19",
+"M4K_BUFFER_X25_Y19_N0_I21->LOCAL_INTERCONNECT_X26_Y19_N0_I19",
+"M4K_BUFFER_X25_Y23_N0_I21->LOCAL_INTERCONNECT_X26_Y23_N0_I19",
+"M4K_BUFFER_X25_Y27_N0_I21->LOCAL_INTERCONNECT_X26_Y27_N0_I19",
+"M4K_BUFFER_X25_Y7_N0_I21->LOCAL_INTERCONNECT_X26_Y7_N0_I19"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-28
+],
+6
+],
+[
+[
+28,
+-6
+],
+6
+],
+[
+[
+28,
+-20
+],
+5
+],
+[
+[
+23,
+-5
+],
+5
+]
+]
+},
+"(23, 'LOCAL_INTERCONNECT', 1, 0, 16, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I23->LOCAL_INTERCONNECT_X26_Y11_N0_I16",
+"M4K_BUFFER_X25_Y15_N0_I23->LOCAL_INTERCONNECT_X26_Y15_N0_I16",
+"M4K_BUFFER_X25_Y19_N0_I23->LOCAL_INTERCONNECT_X26_Y19_N0_I16",
+"M4K_BUFFER_X25_Y23_N0_I23->LOCAL_INTERCONNECT_X26_Y23_N0_I16",
+"M4K_BUFFER_X25_Y27_N0_I23->LOCAL_INTERCONNECT_X26_Y27_N0_I16",
+"M4K_BUFFER_X25_Y3_N0_I23->LOCAL_INTERCONNECT_X26_Y3_N0_I16",
+"M4K_BUFFER_X25_Y7_N0_I23->LOCAL_INTERCONNECT_X26_Y7_N0_I16"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-44
+],
+7
+],
+[
+[
+28,
+-36
+],
+6
+]
+]
+},
+"(24, 'LOCAL_INTERCONNECT', 1, 0, 29, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I24->LOCAL_INTERCONNECT_X26_Y11_N0_I29",
+"M4K_BUFFER_X25_Y15_N0_I24->LOCAL_INTERCONNECT_X26_Y15_N0_I29",
+"M4K_BUFFER_X25_Y19_N0_I24->LOCAL_INTERCONNECT_X26_Y19_N0_I29",
+"M4K_BUFFER_X25_Y23_N0_I24->LOCAL_INTERCONNECT_X26_Y23_N0_I29",
+"M4K_BUFFER_X25_Y27_N0_I24->LOCAL_INTERCONNECT_X26_Y27_N0_I29",
+"M4K_BUFFER_X25_Y3_N0_I24->LOCAL_INTERCONNECT_X26_Y3_N0_I29",
+"M4K_BUFFER_X25_Y7_N0_I24->LOCAL_INTERCONNECT_X26_Y7_N0_I29"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+19
+],
+7
+],
+[
+[
+28,
+27
+],
+6
+]
+]
+},
+"(34, 'LOCAL_INTERCONNECT', 1, 0, 36, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I34->LOCAL_INTERCONNECT_X26_Y11_N0_I36",
+"M4K_BUFFER_X25_Y15_N0_I34->LOCAL_INTERCONNECT_X26_Y15_N0_I36",
+"M4K_BUFFER_X25_Y19_N0_I34->LOCAL_INTERCONNECT_X26_Y19_N0_I36",
+"M4K_BUFFER_X25_Y23_N0_I34->LOCAL_INTERCONNECT_X26_Y23_N0_I36",
+"M4K_BUFFER_X25_Y27_N0_I34->LOCAL_INTERCONNECT_X26_Y27_N0_I36",
+"M4K_BUFFER_X25_Y3_N0_I34->LOCAL_INTERCONNECT_X26_Y3_N0_I36",
+"M4K_BUFFER_X25_Y7_N0_I34->LOCAL_INTERCONNECT_X26_Y7_N0_I36"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+25,
+6
+],
+7
+],
+[
+[
+25,
+14
+],
+6
+]
+]
+},
+"(35, 'R4', 0, 0, 10, 25, 3)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I35->R4_X25_Y11_N0_I10",
+"M4K_BUFFER_X25_Y19_N0_I35->R4_X25_Y19_N0_I10",
+"M4K_BUFFER_X25_Y23_N0_I35->R4_X25_Y23_N0_I10",
+"M4K_BUFFER_X25_Y27_N0_I35->R4_X25_Y27_N0_I10",
+"M4K_BUFFER_X25_Y3_N0_I35->R4_X25_Y3_N0_I10",
+"M4K_BUFFER_X25_Y7_N0_I35->R4_X25_Y7_N0_I10"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-2
+],
+6
+],
+[
+[
+320,
+-10
+],
+6
+],
+[
+[
+320,
+-18
+],
+5
+]
+]
+},
+"(4, 'LOCAL_INTERCONNECT', -1, 0, 1, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I4->LOCAL_INTERCONNECT_X24_Y11_N0_I1",
+"M4K_BUFFER_X25_Y15_N0_I4->LOCAL_INTERCONNECT_X24_Y15_N0_I1",
+"M4K_BUFFER_X25_Y19_N0_I4->LOCAL_INTERCONNECT_X24_Y19_N0_I1",
+"M4K_BUFFER_X25_Y23_N0_I4->LOCAL_INTERCONNECT_X24_Y23_N0_I1",
+"M4K_BUFFER_X25_Y27_N0_I4->LOCAL_INTERCONNECT_X24_Y27_N0_I1",
+"M4K_BUFFER_X25_Y3_N0_I4->LOCAL_INTERCONNECT_X24_Y3_N0_I1",
+"M4K_BUFFER_X25_Y7_N0_I4->LOCAL_INTERCONNECT_X24_Y7_N0_I1"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-4,
+-36
+],
+6
+]
+]
+},
+"(6, 'LOCAL_INTERCONNECT', -1, 0, 7, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I6->LOCAL_INTERCONNECT_X24_Y11_N0_I7",
+"M4K_BUFFER_X25_Y15_N0_I6->LOCAL_INTERCONNECT_X24_Y15_N0_I7",
+"M4K_BUFFER_X25_Y19_N0_I6->LOCAL_INTERCONNECT_X24_Y19_N0_I7",
+"M4K_BUFFER_X25_Y23_N0_I6->LOCAL_INTERCONNECT_X24_Y23_N0_I7",
+"M4K_BUFFER_X25_Y27_N0_I6->LOCAL_INTERCONNECT_X24_Y27_N0_I7",
+"M4K_BUFFER_X25_Y3_N0_I6->LOCAL_INTERCONNECT_X24_Y3_N0_I7",
+"M4K_BUFFER_X25_Y7_N0_I6->LOCAL_INTERCONNECT_X24_Y7_N0_I7"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-14,
+-12
+],
+6
+]
+]
+},
+"(6, 'R4', 0, 0, 8, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I6->R4_X25_Y11_N0_I8",
+"M4K_BUFFER_X25_Y15_N0_I6->R4_X25_Y15_N0_I8",
+"M4K_BUFFER_X25_Y19_N0_I6->R4_X25_Y19_N0_I8",
+"M4K_BUFFER_X25_Y23_N0_I6->R4_X25_Y23_N0_I8",
+"M4K_BUFFER_X25_Y27_N0_I6->R4_X25_Y27_N0_I8",
+"M4K_BUFFER_X25_Y3_N0_I6->R4_X25_Y3_N0_I8",
+"M4K_BUFFER_X25_Y7_N0_I6->R4_X25_Y7_N0_I8"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+308,
+-13
+],
+6
+]
+]
+},
+"(7, 'LOCAL_INTERCONNECT', -1, 0, 14, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I7->LOCAL_INTERCONNECT_X24_Y11_N0_I14",
+"M4K_BUFFER_X25_Y15_N0_I7->LOCAL_INTERCONNECT_X24_Y15_N0_I14",
+"M4K_BUFFER_X25_Y19_N0_I7->LOCAL_INTERCONNECT_X24_Y19_N0_I14",
+"M4K_BUFFER_X25_Y23_N0_I7->LOCAL_INTERCONNECT_X24_Y23_N0_I14",
+"M4K_BUFFER_X25_Y27_N0_I7->LOCAL_INTERCONNECT_X24_Y27_N0_I14",
+"M4K_BUFFER_X25_Y3_N0_I7->LOCAL_INTERCONNECT_X24_Y3_N0_I14",
+"M4K_BUFFER_X25_Y7_N0_I7->LOCAL_INTERCONNECT_X24_Y7_N0_I14"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-14,
+25
+],
+6
+]
+]
+},
+"(8, 'LOCAL_INTERCONNECT', 1, 0, 18, 25, 3)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y11_N0_I8->LOCAL_INTERCONNECT_X26_Y11_N0_I18",
+"M4K_BUFFER_X25_Y15_N0_I8->LOCAL_INTERCONNECT_X26_Y15_N0_I18",
+"M4K_BUFFER_X25_Y19_N0_I8->LOCAL_INTERCONNECT_X26_Y19_N0_I18",
+"M4K_BUFFER_X25_Y23_N0_I8->LOCAL_INTERCONNECT_X26_Y23_N0_I18",
+"M4K_BUFFER_X25_Y27_N0_I8->LOCAL_INTERCONNECT_X26_Y27_N0_I18",
+"M4K_BUFFER_X25_Y3_N0_I8->LOCAL_INTERCONNECT_X26_Y3_N0_I18",
+"M4K_BUFFER_X25_Y7_N0_I8->LOCAL_INTERCONNECT_X26_Y7_N0_I18"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-25
+],
+7
+],
+[
+[
+18,
+-25
+],
+6
+]
+]
+},
+"(11, 'LOCAL_INTERCONNECT', 1, 0, 24, 25, 0)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y12_N0_I11->LOCAL_INTERCONNECT_X26_Y12_N0_I24",
+"M4K_BUFFER_X25_Y16_N0_I11->LOCAL_INTERCONNECT_X26_Y16_N0_I24",
+"M4K_BUFFER_X25_Y20_N0_I11->LOCAL_INTERCONNECT_X26_Y20_N0_I24",
+"M4K_BUFFER_X25_Y24_N0_I11->LOCAL_INTERCONNECT_X26_Y24_N0_I24",
+"M4K_BUFFER_X25_Y28_N0_I11->LOCAL_INTERCONNECT_X26_Y28_N0_I24",
+"M4K_BUFFER_X25_Y4_N0_I11->LOCAL_INTERCONNECT_X26_Y4_N0_I24",
+"M4K_BUFFER_X25_Y8_N0_I11->LOCAL_INTERCONNECT_X26_Y8_N0_I24"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+21
+],
+7
+]
+]
+},
+"(13, 'R4', -3, 0, 31, 25, 0)": {
+"sites": 6,
+"hops": [
+"M4K_BUFFER_X25_Y12_N0_I13->R4_X22_Y12_N0_I31",
+"M4K_BUFFER_X25_Y16_N0_I13->R4_X22_Y16_N0_I31",
+"M4K_BUFFER_X25_Y20_N0_I13->R4_X22_Y20_N0_I31",
+"M4K_BUFFER_X25_Y24_N0_I13->R4_X22_Y24_N0_I31",
+"M4K_BUFFER_X25_Y28_N0_I13->R4_X22_Y28_N0_I31",
+"M4K_BUFFER_X25_Y8_N0_I13->R4_X22_Y8_N0_I31"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+1,
+47
+],
+6
+]
+]
+},
+"(14, 'LOCAL_INTERCONNECT', 1, 0, 15, 25, 0)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y12_N0_I14->LOCAL_INTERCONNECT_X26_Y12_N0_I15",
+"M4K_BUFFER_X25_Y16_N0_I14->LOCAL_INTERCONNECT_X26_Y16_N0_I15",
+"M4K_BUFFER_X25_Y20_N0_I14->LOCAL_INTERCONNECT_X26_Y20_N0_I15",
+"M4K_BUFFER_X25_Y24_N0_I14->LOCAL_INTERCONNECT_X26_Y24_N0_I15",
+"M4K_BUFFER_X25_Y28_N0_I14->LOCAL_INTERCONNECT_X26_Y28_N0_I15",
+"M4K_BUFFER_X25_Y4_N0_I14->LOCAL_INTERCONNECT_X26_Y4_N0_I15",
+"M4K_BUFFER_X25_Y8_N0_I14->LOCAL_INTERCONNECT_X26_Y8_N0_I15"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-26
+],
+7
+]
+]
+},
+"(29, 'LOCAL_INTERCONNECT', -1, 0, 2, 25, 0)": {
+"sites": 5,
+"hops": [
+"M4K_BUFFER_X25_Y12_N0_I29->LOCAL_INTERCONNECT_X24_Y12_N0_I2",
+"M4K_BUFFER_X25_Y16_N0_I29->LOCAL_INTERCONNECT_X24_Y16_N0_I2",
+"M4K_BUFFER_X25_Y20_N0_I29->LOCAL_INTERCONNECT_X24_Y20_N0_I2",
+"M4K_BUFFER_X25_Y24_N0_I29->LOCAL_INTERCONNECT_X24_Y24_N0_I2",
+"M4K_BUFFER_X25_Y4_N0_I29->LOCAL_INTERCONNECT_X24_Y4_N0_I2"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+294,
+-50
+],
+4
+],
+[
+[
+294,
+-38
+],
+4
+],
+[
+[
+294,
+-54
+],
+4
+],
+[
+[
+-4,
+-31
+],
+5
+]
+]
+},
+"(4, 'LOCAL_INTERCONNECT', -1, 0, 1, 25, 0)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y12_N0_I4->LOCAL_INTERCONNECT_X24_Y12_N0_I1",
+"M4K_BUFFER_X25_Y16_N0_I4->LOCAL_INTERCONNECT_X24_Y16_N0_I1",
+"M4K_BUFFER_X25_Y20_N0_I4->LOCAL_INTERCONNECT_X24_Y20_N0_I1",
+"M4K_BUFFER_X25_Y24_N0_I4->LOCAL_INTERCONNECT_X24_Y24_N0_I1",
+"M4K_BUFFER_X25_Y28_N0_I4->LOCAL_INTERCONNECT_X24_Y28_N0_I1",
+"M4K_BUFFER_X25_Y4_N0_I4->LOCAL_INTERCONNECT_X24_Y4_N0_I1",
+"M4K_BUFFER_X25_Y8_N0_I4->LOCAL_INTERCONNECT_X24_Y8_N0_I1"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+294,
+-11
+],
+6
+],
+[
+[
+-14,
+-36
+],
+6
+]
+]
+},
+"(5, 'LOCAL_INTERCONNECT', -1, 0, 9, 25, 0)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y12_N0_I5->LOCAL_INTERCONNECT_X24_Y12_N0_I9",
+"M4K_BUFFER_X25_Y16_N0_I5->LOCAL_INTERCONNECT_X24_Y16_N0_I9",
+"M4K_BUFFER_X25_Y20_N0_I5->LOCAL_INTERCONNECT_X24_Y20_N0_I9",
+"M4K_BUFFER_X25_Y24_N0_I5->LOCAL_INTERCONNECT_X24_Y24_N0_I9",
+"M4K_BUFFER_X25_Y28_N0_I5->LOCAL_INTERCONNECT_X24_Y28_N0_I9",
+"M4K_BUFFER_X25_Y4_N0_I5->LOCAL_INTERCONNECT_X24_Y4_N0_I9",
+"M4K_BUFFER_X25_Y8_N0_I5->LOCAL_INTERCONNECT_X24_Y8_N0_I9"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-14,
+1
+],
+6
+]
+]
+},
+"(6, 'LOCAL_INTERCONNECT', -1, 0, 7, 25, 0)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y12_N0_I6->LOCAL_INTERCONNECT_X24_Y12_N0_I7",
+"M4K_BUFFER_X25_Y16_N0_I6->LOCAL_INTERCONNECT_X24_Y16_N0_I7",
+"M4K_BUFFER_X25_Y20_N0_I6->LOCAL_INTERCONNECT_X24_Y20_N0_I7",
+"M4K_BUFFER_X25_Y24_N0_I6->LOCAL_INTERCONNECT_X24_Y24_N0_I7",
+"M4K_BUFFER_X25_Y28_N0_I6->LOCAL_INTERCONNECT_X24_Y28_N0_I7",
+"M4K_BUFFER_X25_Y4_N0_I6->LOCAL_INTERCONNECT_X24_Y4_N0_I7",
+"M4K_BUFFER_X25_Y8_N0_I6->LOCAL_INTERCONNECT_X24_Y8_N0_I7"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-14,
+-12
+],
+6
+]
+]
+},
+"(13, 'LOCAL_INTERCONNECT', 1, 0, 28, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I13->LOCAL_INTERCONNECT_X26_Y13_N0_I28",
+"M4K_BUFFER_X25_Y17_N0_I13->LOCAL_INTERCONNECT_X26_Y17_N0_I28",
+"M4K_BUFFER_X25_Y1_N0_I13->LOCAL_INTERCONNECT_X26_Y1_N0_I28",
+"M4K_BUFFER_X25_Y21_N0_I13->LOCAL_INTERCONNECT_X26_Y21_N0_I28",
+"M4K_BUFFER_X25_Y25_N0_I13->LOCAL_INTERCONNECT_X26_Y25_N0_I28",
+"M4K_BUFFER_X25_Y5_N0_I13->LOCAL_INTERCONNECT_X26_Y5_N0_I28",
+"M4K_BUFFER_X25_Y9_N0_I13->LOCAL_INTERCONNECT_X26_Y9_N0_I28"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+37
+],
+6
+]
+]
+},
+"(13, 'R4', -3, 0, 28, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I13->R4_X22_Y13_N0_I28",
+"M4K_BUFFER_X25_Y17_N0_I13->R4_X22_Y17_N0_I28",
+"M4K_BUFFER_X25_Y1_N0_I13->R4_X22_Y1_N0_I28",
+"M4K_BUFFER_X25_Y21_N0_I13->R4_X22_Y21_N0_I28",
+"M4K_BUFFER_X25_Y25_N0_I13->R4_X22_Y25_N0_I28",
+"M4K_BUFFER_X25_Y5_N0_I13->R4_X22_Y5_N0_I28",
+"M4K_BUFFER_X25_Y9_N0_I13->R4_X22_Y9_N0_I28"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+0,
+8
+],
+6
+]
+]
+},
+"(14, 'LOCAL_INTERCONNECT', 1, 0, 15, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I14->LOCAL_INTERCONNECT_X26_Y13_N0_I15",
+"M4K_BUFFER_X25_Y17_N0_I14->LOCAL_INTERCONNECT_X26_Y17_N0_I15",
+"M4K_BUFFER_X25_Y1_N0_I14->LOCAL_INTERCONNECT_X26_Y1_N0_I15",
+"M4K_BUFFER_X25_Y21_N0_I14->LOCAL_INTERCONNECT_X26_Y21_N0_I15",
+"M4K_BUFFER_X25_Y25_N0_I14->LOCAL_INTERCONNECT_X26_Y25_N0_I15",
+"M4K_BUFFER_X25_Y5_N0_I14->LOCAL_INTERCONNECT_X26_Y5_N0_I15",
+"M4K_BUFFER_X25_Y9_N0_I14->LOCAL_INTERCONNECT_X26_Y9_N0_I15"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-26
+],
+6
+]
+]
+},
+"(15, 'LOCAL_INTERCONNECT', 1, 0, 22, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I15->LOCAL_INTERCONNECT_X26_Y13_N0_I22",
+"M4K_BUFFER_X25_Y17_N0_I15->LOCAL_INTERCONNECT_X26_Y17_N0_I22",
+"M4K_BUFFER_X25_Y1_N0_I15->LOCAL_INTERCONNECT_X26_Y1_N0_I22",
+"M4K_BUFFER_X25_Y21_N0_I15->LOCAL_INTERCONNECT_X26_Y21_N0_I22",
+"M4K_BUFFER_X25_Y25_N0_I15->LOCAL_INTERCONNECT_X26_Y25_N0_I22",
+"M4K_BUFFER_X25_Y5_N0_I15->LOCAL_INTERCONNECT_X26_Y5_N0_I22",
+"M4K_BUFFER_X25_Y9_N0_I15->LOCAL_INTERCONNECT_X26_Y9_N0_I22"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+13
+],
+6
+]
+]
+},
+"(16, 'R4', 0, 0, 7, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I16->R4_X25_Y13_N0_I7",
+"M4K_BUFFER_X25_Y17_N0_I16->R4_X25_Y17_N0_I7",
+"M4K_BUFFER_X25_Y1_N0_I16->R4_X25_Y1_N0_I7",
+"M4K_BUFFER_X25_Y21_N0_I16->R4_X25_Y21_N0_I7",
+"M4K_BUFFER_X25_Y25_N0_I16->R4_X25_Y25_N0_I7",
+"M4K_BUFFER_X25_Y5_N0_I16->R4_X25_Y5_N0_I7",
+"M4K_BUFFER_X25_Y9_N0_I16->R4_X25_Y9_N0_I7"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-12
+],
+6
+],
+[
+[
+320,
+3
+],
+6
+]
+]
+},
+"(17, 'LOCAL_INTERCONNECT', 1, 0, 31, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I17->LOCAL_INTERCONNECT_X26_Y13_N0_I31",
+"M4K_BUFFER_X25_Y17_N0_I17->LOCAL_INTERCONNECT_X26_Y17_N0_I31",
+"M4K_BUFFER_X25_Y1_N0_I17->LOCAL_INTERCONNECT_X26_Y1_N0_I31",
+"M4K_BUFFER_X25_Y21_N0_I17->LOCAL_INTERCONNECT_X26_Y21_N0_I31",
+"M4K_BUFFER_X25_Y25_N0_I17->LOCAL_INTERCONNECT_X26_Y25_N0_I31",
+"M4K_BUFFER_X25_Y5_N0_I17->LOCAL_INTERCONNECT_X26_Y5_N0_I31",
+"M4K_BUFFER_X25_Y9_N0_I17->LOCAL_INTERCONNECT_X26_Y9_N0_I31"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+15,
+-7
+],
+6
+],
+[
+[
+25,
+-14
+],
+6
+]
+]
+},
+"(23, 'LOCAL_INTERCONNECT', 1, 0, 16, 25, 1)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I23->LOCAL_INTERCONNECT_X26_Y13_N0_I16",
+"M4K_BUFFER_X25_Y17_N0_I23->LOCAL_INTERCONNECT_X26_Y17_N0_I16",
+"M4K_BUFFER_X25_Y5_N0_I23->LOCAL_INTERCONNECT_X26_Y5_N0_I16",
+"M4K_BUFFER_X25_Y9_N0_I23->LOCAL_INTERCONNECT_X26_Y9_N0_I16"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-36
+],
+4
+],
+[
+[
+22,
+0
+],
+3
+],
+[
+[
+28,
+1
+],
+4
+],
+[
+[
+28,
+-52
+],
+3
+],
+[
+[
+28,
+-14
+],
+3
+]
+]
+},
+"(6, 'R4', 0, 0, 7, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I6->R4_X25_Y13_N0_I7",
+"M4K_BUFFER_X25_Y17_N0_I6->R4_X25_Y17_N0_I7",
+"M4K_BUFFER_X25_Y1_N0_I6->R4_X25_Y1_N0_I7",
+"M4K_BUFFER_X25_Y21_N0_I6->R4_X25_Y21_N0_I7",
+"M4K_BUFFER_X25_Y25_N0_I6->R4_X25_Y25_N0_I7",
+"M4K_BUFFER_X25_Y5_N0_I6->R4_X25_Y5_N0_I7",
+"M4K_BUFFER_X25_Y9_N0_I6->R4_X25_Y9_N0_I7"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+320,
+-12
+],
+6
+]
+]
+},
+"(9, 'LOCAL_INTERCONNECT', 1, 0, 26, 25, 1)": {
+"sites": 7,
+"hops": [
+"M4K_BUFFER_X25_Y13_N0_I9->LOCAL_INTERCONNECT_X26_Y13_N0_I26",
+"M4K_BUFFER_X25_Y17_N0_I9->LOCAL_INTERCONNECT_X26_Y17_N0_I26",
+"M4K_BUFFER_X25_Y1_N0_I9->LOCAL_INTERCONNECT_X26_Y1_N0_I26",
+"M4K_BUFFER_X25_Y21_N0_I9->LOCAL_INTERCONNECT_X26_Y21_N0_I26",
+"M4K_BUFFER_X25_Y25_N0_I9->LOCAL_INTERCONNECT_X26_Y25_N0_I26",
+"M4K_BUFFER_X25_Y5_N0_I9->LOCAL_INTERCONNECT_X26_Y5_N0_I26",
+"M4K_BUFFER_X25_Y9_N0_I9->LOCAL_INTERCONNECT_X26_Y9_N0_I26"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+29
+],
+6
+]
+]
+},
+"(32, 'R4', -4, 0, 21, 25, 3)": {
+"sites": 3,
+"hops": [
+"M4K_BUFFER_X25_Y15_N0_I32->R4_X21_Y15_N0_I21",
+"M4K_BUFFER_X25_Y23_N0_I32->R4_X21_Y23_N0_I21",
+"M4K_BUFFER_X25_Y27_N0_I32->R4_X21_Y27_N0_I21"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+294,
+11
+],
+3
+],
+[
+[
+294,
+-12
+],
+3
+]
+]
+},
+"(30, 'LOCAL_INTERCONNECT', -1, 0, 13, 25, 2)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X25_Y18_N0_I30->LOCAL_INTERCONNECT_X24_Y18_N0_I13",
+"M4K_BUFFER_X25_Y22_N0_I30->LOCAL_INTERCONNECT_X24_Y22_N0_I13",
+"M4K_BUFFER_X25_Y26_N0_I30->LOCAL_INTERCONNECT_X24_Y26_N0_I13",
+"M4K_BUFFER_X25_Y2_N0_I30->LOCAL_INTERCONNECT_X24_Y2_N0_I13"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+-4,
+22
+],
+3
+]
+]
+},
+"(33, 'R4', -4, 0, 17, 25, 3)": {
+"sites": 3,
+"hops": [
+"M4K_BUFFER_X25_Y23_N0_I33->R4_X21_Y23_N0_I17",
+"M4K_BUFFER_X25_Y27_N0_I33->R4_X21_Y27_N0_I17",
+"M4K_BUFFER_X25_Y3_N0_I33->R4_X21_Y3_N0_I17"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+294,
+-28
+],
+3
+],
+[
+[
+294,
+-51
+],
+3
+],
+[
+[
+293,
+-27
+],
+3
+],
+[
+[
+293,
+-59
+],
+3
+],
+[
+[
+294,
+-59
+],
+3
+]
+]
+},
+"(22, 'LOCAL_INTERCONNECT', 1, 0, 23, 25, 0)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X25_Y24_N0_I22->LOCAL_INTERCONNECT_X26_Y24_N0_I23",
+"M4K_BUFFER_X25_Y28_N0_I22->LOCAL_INTERCONNECT_X26_Y28_N0_I23",
+"M4K_BUFFER_X25_Y4_N0_I22->LOCAL_INTERCONNECT_X26_Y4_N0_I23",
+"M4K_BUFFER_X25_Y8_N0_I22->LOCAL_INTERCONNECT_X26_Y8_N0_I23"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-5
+],
+3
+]
+]
+},
+"(23, 'LOCAL_INTERCONNECT', 1, 0, 16, 25, 0)": {
+"sites": 4,
+"hops": [
+"M4K_BUFFER_X25_Y24_N0_I23->LOCAL_INTERCONNECT_X26_Y24_N0_I16",
+"M4K_BUFFER_X25_Y28_N0_I23->LOCAL_INTERCONNECT_X26_Y28_N0_I16",
+"M4K_BUFFER_X25_Y4_N0_I23->LOCAL_INTERCONNECT_X26_Y4_N0_I16",
+"M4K_BUFFER_X25_Y8_N0_I23->LOCAL_INTERCONNECT_X26_Y8_N0_I16"
+],
+"cells (relative to the lowest code cell: frame, row) and sites": [
+[
+[
+28,
+-44
+],
+3
+],
+[
+[
+28,
+-14
+],
+4
+],
+[
+[
+28,
+-36
+],
+4
+]
+]
+}
+},
+"look at: local-line codes whose two cells are 3 frames apart in one row (shape not among certified LE-buffer codes into local lines)": {
+"M4K_BUFFER_X13_Y10_N0_I17->LOCAL_INTERCONNECT_X14_Y10_N0_I31": {
+"code": [
+[
+787,
+212,
+5
+],
+[
+790,
+212,
+5
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y11_N0_I17->LOCAL_INTERCONNECT_X14_Y11_N0_I31": {
+"code": [
+[
+787,
+31,
+4
+],
+[
+790,
+31,
+4
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y14_N0_I17->LOCAL_INTERCONNECT_X14_Y14_N0_I31": {
+"code": [
+[
+787,
+241,
+4
+],
+[
+790,
+241,
+4
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y15_N0_I17->LOCAL_INTERCONNECT_X14_Y15_N0_I31": {
+"code": [
+[
+787,
+59,
+3
+],
+[
+790,
+59,
+3
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y16_N0_I17->LOCAL_INTERCONNECT_X14_Y16_N0_I31": {
+"code": [
+[
+787,
+129,
+3
+],
+[
+790,
+129,
+3
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y17_N0_I34->LOCAL_INTERCONNECT_X14_Y17_N0_I36": {
+"code": [
+[
+787,
+157,
+3
+],
+[
+790,
+157,
+3
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y18_N0_I17->LOCAL_INTERCONNECT_X14_Y18_N0_I31": {
+"code": [
+[
+787,
+17,
+2
+],
+[
+790,
+17,
+2
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y19_N0_I17->LOCAL_INTERCONNECT_X14_Y19_N0_I31": {
+"code": [
+[
+787,
+87,
+2
+],
+[
+790,
+87,
+2
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y1_N0_I34->LOCAL_INTERCONNECT_X14_Y1_N0_I36": {
+"code": [
+[
+787,
+42,
+7
+],
+[
+790,
+42,
+7
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y21_N0_I34->LOCAL_INTERCONNECT_X14_Y21_N0_I36": {
+"code": [
+[
+787,
+185,
+2
+],
+[
+790,
+185,
+2
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y22_N0_I17->LOCAL_INTERCONNECT_X14_Y22_N0_I31": {
+"code": [
+[
+787,
+45,
+1
+],
+[
+790,
+45,
+1
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y23_N0_I17->LOCAL_INTERCONNECT_X14_Y23_N0_I31": {
+"code": [
+[
+787,
+115,
+1
+],
+[
+790,
+115,
+1
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y25_N0_I34->LOCAL_INTERCONNECT_X14_Y25_N0_I36": {
+"code": [
+[
+787,
+213,
+1
+],
+[
+790,
+213,
+1
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y26_N0_I17->LOCAL_INTERCONNECT_X14_Y26_N0_I31": {
+"code": [
+[
+787,
+73,
+0
+],
+[
+790,
+73,
+0
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y27_N0_I17->LOCAL_INTERCONNECT_X14_Y27_N0_I31": {
+"code": [
+[
+787,
+143,
+0
+],
+[
+790,
+143,
+0
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y28_N0_I17->LOCAL_INTERCONNECT_X14_Y28_N0_I31": {
+"code": [
+[
+787,
+213,
+0
+],
+[
+790,
+213,
+0
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y2_N0_I17->LOCAL_INTERCONNECT_X14_Y2_N0_I31": {
+"code": [
+[
+787,
+154,
+7
+],
+[
+790,
+154,
+7
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y3_N0_I17->LOCAL_INTERCONNECT_X14_Y3_N0_I31": {
+"code": [
+[
+787,
+224,
+7
+],
+[
+790,
+224,
+7
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y6_N0_I17->LOCAL_INTERCONNECT_X14_Y6_N0_I31": {
+"code": [
+[
+787,
+183,
+6
+],
+[
+790,
+183,
+6
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y7_N0_I17->LOCAL_INTERCONNECT_X14_Y7_N0_I31": {
+"code": [
+[
+787,
+2,
+5
+],
+[
+790,
+2,
+5
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X13_Y9_N0_I34->LOCAL_INTERCONNECT_X14_Y9_N0_I36": {
+"code": [
+[
+787,
+100,
+5
+],
+[
+790,
+100,
+5
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y10_N0_I17->LOCAL_INTERCONNECT_X26_Y10_N0_I31": {
+"code": [
+[
+1455,
+212,
+5
+],
+[
+1458,
+212,
+5
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y11_N0_I17->LOCAL_INTERCONNECT_X26_Y11_N0_I31": {
+"code": [
+[
+1455,
+31,
+4
+],
+[
+1458,
+31,
+4
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y11_N0_I34->LOCAL_INTERCONNECT_X26_Y11_N0_I36": {
+"code": [
+[
+1455,
+240,
+5
+],
+[
+1458,
+240,
+5
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y13_N0_I17->LOCAL_INTERCONNECT_X26_Y13_N0_I31": {
+"code": [
+[
+1455,
+171,
+4
+],
+[
+1458,
+171,
+4
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y14_N0_I17->LOCAL_INTERCONNECT_X26_Y14_N0_I31": {
+"code": [
+[
+1455,
+241,
+4
+],
+[
+1458,
+241,
+4
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y15_N0_I17->LOCAL_INTERCONNECT_X26_Y15_N0_I31": {
+"code": [
+[
+1455,
+59,
+3
+],
+[
+1458,
+59,
+3
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y15_N0_I34->LOCAL_INTERCONNECT_X26_Y15_N0_I36": {
+"code": [
+[
+1455,
+17,
+3
+],
+[
+1458,
+17,
+3
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y16_N0_I17->LOCAL_INTERCONNECT_X26_Y16_N0_I31": {
+"code": [
+[
+1455,
+129,
+3
+],
+[
+1458,
+129,
+3
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y17_N0_I17->LOCAL_INTERCONNECT_X26_Y17_N0_I31": {
+"code": [
+[
+1455,
+199,
+3
+],
+[
+1458,
+199,
+3
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y18_N0_I17->LOCAL_INTERCONNECT_X26_Y18_N0_I31": {
+"code": [
+[
+1455,
+17,
+2
+],
+[
+1458,
+17,
+2
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y19_N0_I17->LOCAL_INTERCONNECT_X26_Y19_N0_I31": {
+"code": [
+[
+1455,
+87,
+2
+],
+[
+1458,
+87,
+2
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y19_N0_I34->LOCAL_INTERCONNECT_X26_Y19_N0_I36": {
+"code": [
+[
+1455,
+45,
+2
+],
+[
+1458,
+45,
+2
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y1_N0_I17->LOCAL_INTERCONNECT_X26_Y1_N0_I31": {
+"code": [
+[
+1455,
+84,
+7
+],
+[
+1458,
+84,
+7
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y20_N0_I17->LOCAL_INTERCONNECT_X26_Y20_N0_I31": {
+"code": [
+[
+1455,
+157,
+2
+],
+[
+1458,
+157,
+2
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y21_N0_I17->LOCAL_INTERCONNECT_X26_Y21_N0_I31": {
+"code": [
+[
+1455,
+227,
+2
+],
+[
+1458,
+227,
+2
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y22_N0_I17->LOCAL_INTERCONNECT_X26_Y22_N0_I31": {
+"code": [
+[
+1455,
+45,
+1
+],
+[
+1458,
+45,
+1
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y23_N0_I17->LOCAL_INTERCONNECT_X26_Y23_N0_I31": {
+"code": [
+[
+1455,
+115,
+1
+],
+[
+1458,
+115,
+1
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y23_N0_I34->LOCAL_INTERCONNECT_X26_Y23_N0_I36": {
+"code": [
+[
+1455,
+73,
+1
+],
+[
+1458,
+73,
+1
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y24_N0_I17->LOCAL_INTERCONNECT_X26_Y24_N0_I31": {
+"code": [
+[
+1455,
+185,
+1
+],
+[
+1458,
+185,
+1
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y25_N0_I17->LOCAL_INTERCONNECT_X26_Y25_N0_I31": {
+"code": [
+[
+1455,
+3,
+0
+],
+[
+1458,
+3,
+0
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y26_N0_I17->LOCAL_INTERCONNECT_X26_Y26_N0_I31": {
+"code": [
+[
+1455,
+73,
+0
+],
+[
+1458,
+73,
+0
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y27_N0_I17->LOCAL_INTERCONNECT_X26_Y27_N0_I31": {
+"code": [
+[
+1455,
+143,
+0
+],
+[
+1458,
+143,
+0
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y27_N0_I34->LOCAL_INTERCONNECT_X26_Y27_N0_I36": {
+"code": [
+[
+1455,
+101,
+0
+],
+[
+1458,
+101,
+0
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y28_N0_I17->LOCAL_INTERCONNECT_X26_Y28_N0_I31": {
+"code": [
+[
+1455,
+213,
+0
+],
+[
+1458,
+213,
+0
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y2_N0_I17->LOCAL_INTERCONNECT_X26_Y2_N0_I31": {
+"code": [
+[
+1455,
+154,
+7
+],
+[
+1458,
+154,
+7
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y3_N0_I17->LOCAL_INTERCONNECT_X26_Y3_N0_I31": {
+"code": [
+[
+1455,
+224,
+7
+],
+[
+1458,
+224,
+7
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y3_N0_I34->LOCAL_INTERCONNECT_X26_Y3_N0_I36": {
+"code": [
+[
+1455,
+182,
+7
+],
+[
+1458,
+182,
+7
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y5_N0_I17->LOCAL_INTERCONNECT_X26_Y5_N0_I31": {
+"code": [
+[
+1455,
+113,
+6
+],
+[
+1458,
+113,
+6
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y6_N0_I17->LOCAL_INTERCONNECT_X26_Y6_N0_I31": {
+"code": [
+[
+1455,
+183,
+6
+],
+[
+1458,
+183,
+6
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y7_N0_I17->LOCAL_INTERCONNECT_X26_Y7_N0_I31": {
+"code": [
+[
+1455,
+2,
+5
+],
+[
+1458,
+2,
+5
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y7_N0_I34->LOCAL_INTERCONNECT_X26_Y7_N0_I36": {
+"code": [
+[
+1455,
+211,
+6
+],
+[
+1458,
+211,
+6
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y8_N0_I17->LOCAL_INTERCONNECT_X26_Y8_N0_I31": {
+"code": [
+[
+1455,
+72,
+5
+],
+[
+1458,
+72,
+5
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+},
+"M4K_BUFFER_X25_Y9_N0_I17->LOCAL_INTERCONNECT_X26_Y9_N0_I31": {
+"code": [
+[
+1455,
+142,
+5
+],
+[
+1458,
+142,
+5
+]
+],
+"shape": [
+[
+3,
+0
+]
+]
+}
+}
+}
