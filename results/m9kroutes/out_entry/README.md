@@ -168,3 +168,35 @@ Bases alternate between a measure side and a test side (separate builds).
 - **42 admitted → 1,655 "in"**.
 - Not admitted: 8 with < 10 contrast builds on a side.
 - Field "contrast (31 Dec)" on every tested hop; "admitted by" on the admitted ones.
+
+## Fifth entry (`entry_candidates_v5.json.gz`; Tycho's review of v4)
+
+**v4 admitted too early.**
+- `outca.py` v1 read only the n−1 always-set cells as candidates. It left out the surviving and third-cell lists where those weren't also n−1 cells.
+- So 19 cells that had kept admitted hops out had no verdict. Mostly q8 I8 -> LI I18 of the next LAB, [285,-39]; also X13_Y18 / X13_Y2 I7 -> I14.
+- The cause was the reader's cell list, not the frame region. `outca.py` v2 reads every surviving and third cell.
+- New rule: no verdict on a cell means the hop stays out.
+
+**Top-up** (`plan_outc_topup`): the 15 undecided or short hops that serve a missing site, up to 60 bases, new seed, earlier fits skipped. **1,807/1,807 honoured.** Merged with the full run (`outc_merged_*`).
+
+**The 19 cells:** all "follows the destination". Set in every build with the hop (12–15 per side) and in 30/30 per side with another source; no build had the line undriven. Counts per cell are in `outc_merged_verdicts`.
+
+**Direct test of "follows the destination"** (`onward.py`, `outc_onward*`):
+- The forced refits keep the base's placement, so in the contrast builds with another source the line still feeds the base's onward input.
+- In the measurement builds the onward input varies. There, e.g. q8 X25_Y4 [1470,14,6] / [1480,14,6] are clear in 18/18 builds with another source.
+- Reading of the 318 destination-following cells:
+
+| Reading | Cells | Meaning |
+|---|---|---|
+| onward switch | 237 | set with another source when the onward input is the base's; clear with another source in measurement builds |
+| line | 31 | set with every other source in the measurement builds too |
+| not determined | 50 | < 3 measurement builds with another source |
+
+**Admission (v5):**
+- Every candidate cell must be a companion (clear in a build with the hop) or an onward-switch cell, on both sides.
+- The code cells must be set in every build with the hop.
+- ≥ 10 contrast builds with the hop on each side, plus the first entry's conditions.
+- "line", "not determined", "shared?" and "disagree" keep the hop out. The line cells wait for Tycho's check against certified switches in identical designs.
+- Result: **28 admitted → 1,641 "in"**.
+
+**Readiness (step 5e):** **39/56** for both layouts.

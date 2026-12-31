@@ -12,7 +12,7 @@ A cell's verdict = both sides agree; else "disagree".  Hop: "two-cell code" when
 sides and both code cells are set in every build with the hop on both sides; "third cell" when a candidate is a code
 cell on both sides; "shared cell" when a candidate is shared? on both sides; else "undecided".   outcv.py IN.json OUT.json"""
 import json, sys, collections
-d = json.load(open(sys.argv[1])); OS = json.load(open("outc_full_othersources.json"))
+d = json.load(open(sys.argv[1])); OS = json.load(open(__import__("os").environ.get("OUTC_OS", "outc_full_othersources.json")))
 def v(s, nsrc):
     wn, ws, un, us, on, os_ = s
     if wn and ws < wn: return "companion"

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Analysis of the M9K output contrast builds (outc.py).  Per candidate hop h: its candidate cells = the class's
-always-set cells (n-1 rule, output entry v3, any rates) at this site, plus its two code cells as a control.
+always-set cells (n-1 rule, output entry v3, any rates) at this site, (v2, 31 Dec) plus its surviving cells and its
+third-cell list (v1 left those out when they weren't also n-1 cells: 19 cells the hop was out for had no verdict), plus
+its two code cells as a control.
 Per forced build (honoured, with a bitstream): is h routed in the build's new routes; the state of each cell.
 Per cell and side (measure / test, separate builds): with h: set k/n; without h and the destination undriven: set k/n
 (builds without h whose destination is driven by another source are counted apart: a shared group cell is set there).
@@ -29,6 +31,8 @@ for h in {b["hop"] for b in B}:
     x, y = int(h.split("_X")[1].split("_")[0]), int(h.split("_Y")[1].split("_")[0])
     p = OE[h]["pooled far test v2"]
     cs = {tuple(absc(x, y, tuple(r["cell"])) or ()): "candidate" for r in p.get("always set (n-1 rule) with rates", [])}
+    for r in p.get("surviving cells", []) + p.get("third cell (measurement-only selection, holdout retest)", []):   # (v2, Tycho 31 Dec: the cells
+        if r.get("absolute (this site)"): cs[tuple(r["absolute (this site)"])] = "candidate"                    # that kept the hop out)
     for c in OE[h]["class code"]: cs[tuple(c)] = "code cell"
     cells[h] = {c: k for c, k in cs.items() if c}
 for i, b in enumerate(B):
