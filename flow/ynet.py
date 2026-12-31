@@ -176,6 +176,40 @@ def pass_carry(path: str, top: str, max_len: int = 48, skip_output: bool = False
     return added
 
 
+def buffer_output(path: str, top: str) -> int:
+    """#100: an output pin driven by a member of a carry chain (a counter's top bit) gets an LE of its own that only passes the
+    signal on.  Few LEs reach the pin, and the member's place in its chain is fixed, so it may be none of them.  Rewrites Yosys's
+    netlist, as pass_carry(); -> the number of LEs added."""
+    luts, regs, ports, dirs = read(path, top)
+    chained = {L["out"] for L in luts.values() if L.get("arith")}
+    chained |= {r["q"] for r in regs.values() if r["d"] in chained}
+    net = json.load(open(path))
+    mod = net["modules"][top]
+    top_bit = max([b for n in mod["netnames"].values() for b in n["bits"] if isinstance(b, int)]
+                  + [b for c in mod["cells"].values() for v in c["connections"].values() for b in v if isinstance(b, int)])
+    added = 0
+    for p, bits in ports.items():
+        if dirs[p] != "output" or not chained & set(bits):
+            continue
+        old = list(mod["ports"][p]["bits"])
+        for i, b in enumerate(bits):
+            if b not in chained:
+                continue
+            top_bit += 1
+            mod["cells"][f"{p}_{i}$pass"] = dict(
+                hide_name=1, type="cyclone10lp_lcell_comb", attributes={}, parameters={"lut_mask": format(0xFF00, "016b"), "sum_lutc_input": "datac"},
+                port_directions={"dataa": "input", "datab": "input", "datac": "input", "datad": "input", "combout": "output"},
+                connections={"dataa": ["1"], "datab": ["1"], "datac": ["1"], "datad": [old[i]], "combout": [top_bit]})
+            mod["ports"][p]["bits"][i] = top_bit
+            added += 1
+        # the pin's name goes with the pin; the chain's net keeps a name, for the proofs' pairing of registers
+        mod["netnames"][f"{p}$chain"] = dict(hide_name=1, bits=old, attributes=mod["netnames"].get(p, {}).get("attributes", {}))
+        mod["netnames"][p] = dict(hide_name=0, bits=list(mod["ports"][p]["bits"]), attributes={})
+    if added:
+        json.dump(net, open(path, "w"), indent=1)
+    return added
+
+
 def roms(path: str, top: str) -> dict:
     """M8: the netlist's M9K ROMs: {name: {"init": 512 words of 9 bits (x = 0), "addr": [9 nets or 1'b0/1'b1],
     "clk": net, "data": [9 nets or None]}}."""

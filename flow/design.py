@@ -139,10 +139,10 @@ def main() -> int:
             print(pr.stdout[-800:] + pr.stderr[-800:])
             raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")
         print("enables as logic: netlist proven equivalent to the normal synthesis (Yosys equiv, registers by name)")
-    n_pass = 0
+    import ynet as _yp
+    n_pass, passing, plain = 0, False, open(os.path.join(OUT, f"{top}.json")).read()
     if "--strict" in sys.argv and os.environ.get("C10LP_CARRY", "1") != "0" and os.environ.get("C10LP_CARRY_PASS", "1") != "0":
-        import ynet as _yp
-        plain = open(os.path.join(OUT, f"{top}.json")).read()
+        passing = True
         n_pass = _yp.pass_carry(os.path.join(OUT, f"{top}.json"), top)
         if n_pass:
             print(f"carry chains: {n_pass} LE(s) only pass the carry on, where a sum has few certified ways out (LE13 / LE15, #100)")
@@ -171,12 +171,19 @@ def main() -> int:
                 "--out-le", "auto"] + (["--out-region", os.environ.get("C10LP_OUT_REGION", REGIONS.split(";")[0])]
                                     if "C10LP_REGIONS" in os.environ or "C10LP_OUT_REGION" in os.environ else [])
                    + (["--pin-region", REGIONS.split(";")[0]] if "C10LP_OUT_REGION" in os.environ else []))
-        nl = run(cmd, "netlist", env, fail=not n_pass)
-        if nl is None:
+        nl = run(cmd, "netlist", env, fail=False)
+        if nl is None and n_pass:
             # #100: a counter whose top bit is the output: with the pass elements that bit may sit where no way to the pin starts
             open(os.path.join(OUT, f"{top}.json"), "w").write(plain)
             n_pass = _yp.pass_carry(os.path.join(OUT, f"{top}.json"), top, skip_output=True)
             print(f"carry chains: the one with the output keeps its LE13 / LE15; {n_pass} LE(s) only pass the carry on in the others")
+            nl = run(cmd, "netlist", env, fail=False)
+        if nl is None and not is_rom:
+            open(os.path.join(OUT, f"{top}.json"), "w").write(plain)
+            n_pass = _yp.pass_carry(os.path.join(OUT, f"{top}.json"), top) if passing else 0
+            if _yp.buffer_output(os.path.join(OUT, f"{top}.json"), top):
+                print("carry chains: the output, a member of a chain, reaches its pin through an LE of its own")
+        if nl is None:
             nl = run(cmd, "netlist", env)
         print(nl.strip().splitlines()[0 if is_rom else -1])
         if strict and os.environ.get("C10LP_STRICTPLACE") == "1":
