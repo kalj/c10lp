@@ -7,7 +7,8 @@
 
 The candidates: benny, results/bench/ram-in/*_entry_candidates.json.gz, held to the ROM entry's rules (entrym9k.why_not).  Only switches into the
 block's lines are taken; one the ROM entry already has must have the same code.  A line may carry the write enable at a position only if its
-switch into the block's control input passed there, too, with the code the assembler writes (out/m9kram_ports.json).  Per position:
+switch into the block's control input passed there, too, with the code the assembler writes (out/m9kram_ports.json: the line's two cells and
+the one that selects the write enable).  Per position:
   lines   {line: [wires that may drive it]}, wires reachable from an LE output over certified switches
   pins    {A0..A8 write address, B0..B8 read address, D0..D8 data, WE: [lines]}
   near, from, drive   as in out/m9k_strict.json (mapping/m9ksites.py)
@@ -48,8 +49,10 @@ def main() -> int:
             raise SystemExit(f"{h}: another code than in the ROM entry")
         if not r and w:
             code = ports["ports"]["WE"].get(w[2])
-            if code is None or norm(m9kblock.cell(w[1], tuple(c)) for c in code) != norm(e["class code"]):
-                r = "write enable: another code than out/m9kram_ports.json"
+            if code is None:
+                r = "write enable: the line's own code is one cell, part of other lines' codes"
+            elif norm(m9kblock.cell(w[1], tuple(c)) for c in code + ports["write enable"]) != norm(e["class code"]):
+                raise SystemExit(f"{h}: another code than out/m9kram_ports.json has")
         if r:
             left[r] += 1
         elif w:
