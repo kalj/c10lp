@@ -1,0 +1,70 @@
+{
+ "romsm13": {
+  "sha256": "aea289e26e6a0faf",
+  "kind": "small",
+  "addresses right": 16,
+  "pass": true
+ },
+ "romsm25": {
+  "sha256": "ce440ab139a9871b",
+  "kind": "small",
+  "addresses right": 16,
+  "pass": true
+ },
+ "romall13": {
+  "sha256": "7e6065c6a3680580",
+  "kind": "all",
+  "power-up": [
+   [
+    0,
+    511
+   ],
+   [
+    0,
+    511
+   ],
+   [
+    0,
+    511
+   ],
+   [
+    0,
+    511
+   ],
+   [
+    0,
+    511
+   ]
+  ],
+  "wrong bits": [],
+  "pass": true
+ },
+ "romall25": {
+  "sha256": "c42306e461fdd35d",
+  "kind": "all",
+  "power-up": [
+   [
+    0,
+    511
+   ],
+   [
+    0,
+    511
+   ],
+   [
+    0,
+    511
+   ],
+   [
+    0,
+    511
+   ],
+   [
+    0,
+    511
+   ]
+  ],
+  "wrong bits": [],
+  "pass": true
+ }
+}
