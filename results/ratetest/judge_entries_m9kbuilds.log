@@ -1,0 +1,45 @@
+builds 17248
+  ('M9K inputs', 'used >= MIN', 'as coded') 2297
+  ('edge entry', 'never used here', '') 23615
+  ('edge entry', 'used >= MIN', 'as coded') 137
+  ('edge entry', 'used less', 'as coded') 5821
+  ('measured (pooled corner)', 'never used here', '') 16005
+  ('measured (pooled corner)', 'used >= MIN', 'as coded') 43
+  ('measured (pooled corner)', 'used less', 'as coded') 2940
+  ('measured for its class', 'never used here', '') 70727
+  ('measured for its class', 'used >= MIN', 'as coded') 1063
+  ('measured for its class', 'used less', 'as coded') 25163
+  ('measured here', 'never used here', '') 9849
+  ('measured here', 'used >= MIN', 'as coded') 61
+  ('measured here', 'used less', 'as coded') 2961
+  ('measured here (correlation)', 'never used here', '') 1833
+  ('measured here (correlation)', 'used >= MIN', 'as coded') 18
+  ('measured here (correlation)', 'used less', 'as coded') 444
+  ('measured here (driver)', 'never used here', '') 3325
+  ('measured here (driver)', 'used >= MIN', 'as coded') 149
+  ('measured here (driver)', 'used less', 'as coded') 1720
+  ('rule', 'never used here', '') 40584
+  ('rule', 'used >= MIN', 'as coded') 1616
+  ('rule', 'used less', 'as coded') 13101
+  ('solved for its class', 'never used here', '') 299530
+  ('solved for its class', 'used >= MIN', 'as coded') 5888
+  ('solved for its class', 'used less', 'as coded') 77739
+rate of each code cell under the wire's other drivers:
+  ('M9K inputs', '0 or 1') 2037
+  ('M9K inputs', 'no other driver') 260
+  ('edge entry', '0 or 1') 3313
+  ('edge entry', 'no other driver') 26260
+  ('measured (pooled corner)', '0 or 1') 2065
+  ('measured (pooled corner)', 'no other driver') 16923
+  ('measured for its class', '0 or 1') 8831
+  ('measured for its class', 'no other driver') 88122
+  ('measured here', '0 or 1') 821
+  ('measured here', 'no other driver') 12050
+  ('measured here (correlation)', '0 or 1') 130
+  ('measured here (correlation)', 'no other driver') 2165
+  ('measured here (driver)', '0 or 1') 858
+  ('measured here (driver)', 'no other driver') 4336
+  ('rule', '0 or 1') 8599
+  ('rule', 'no other driver') 46702
+  ('solved for its class', '0 or 1') 57945
+  ('solved for its class', 'no other driver') 325212

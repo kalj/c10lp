@@ -1,0 +1,40 @@
+builds 161911
+  ('M9K inputs', 'never used here', '') 2297
+  ('edge entry', 'used >= MIN', 'as coded') 29573
+  ('measured (pooled corner)', 'never used here', '') 750
+  ('measured (pooled corner)', 'used >= MIN', 'as coded') 13643
+  ('measured (pooled corner)', 'used less', 'as coded') 4595
+  ('measured for its class', 'never used here', '') 1501
+  ('measured for its class', 'used >= MIN', 'as coded') 88350
+  ('measured for its class', 'used less', 'as coded') 7102
+  ('measured here', 'never used here', '') 160
+  ('measured here', 'used >= MIN', 'as coded') 12039
+  ('measured here', 'used less', 'as coded') 672
+  ('measured here (correlation)', 'never used here', '') 7
+  ('measured here (correlation)', 'used >= MIN', 'as coded') 2259
+  ('measured here (correlation)', 'used less', 'as coded') 29
+  ('measured here (driver)', 'never used here', '') 90
+  ('measured here (driver)', 'used >= MIN', 'as coded') 5041
+  ('measured here (driver)', 'used less', 'as coded') 63
+  ('rule', 'never used here', '') 7981
+  ('rule', 'used >= MIN', 'as coded') 41941
+  ('rule', 'used less', 'as coded') 5379
+  ('solved for its class', 'never used here', '') 220
+  ('solved for its class', 'used >= MIN', 'as coded') 369871
+  ('solved for its class', 'used less', 'as coded') 13066
+rate of each code cell under the wire's other drivers:
+  ('M9K inputs', 'no other driver') 2297
+  ('edge entry', '0 or 1') 29573
+  ('measured (pooled corner)', '0 or 1') 18987
+  ('measured (pooled corner)', 'no other driver') 1
+  ('measured for its class', '0 or 1') 96933
+  ('measured for its class', 'no other driver') 20
+  ('measured here', '0 or 1') 12871
+  ('measured here (correlation)', '0 or 1') 2290
+  ('measured here (correlation)', 'no other driver') 5
+  ('measured here (driver)', '0 or 1') 5187
+  ('measured here (driver)', 'no other driver') 7
+  ('rule', '0 or 1') 55253
+  ('rule', 'no other driver') 48
+  ('solved for its class', '0 or 1') 383069
+  ('solved for its class', 'no other driver') 88
