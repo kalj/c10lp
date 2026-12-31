@@ -392,12 +392,10 @@ def main() -> int:
     if "--no-check" in sys.argv and strict:
         # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
         # validation, not what makes it safe
-        from_src = "SOURCE EQUIVALENT" in e.stdout         # Kepler, #108: the two are not the same claim
-        und = re.search(r"NOTE: synthesis against the source undecided: (.*)", e.stdout)       # and why it is undecided (#113)
-        print(f"-> {rbf}: certified by construction and independently checked (decode, proof) "
-              + ("against the source" if from_src else "against the synthesized netlist only: its equivalence to the source is undecided"
-                 + (f" ({und[1]})" if und else ""))
-              + "; not cross-checked with Quartus (validation only)")
+        if "SOURCE EQUIVALENT" not in e.stdout:            # Kepler, #108: the netlist proof alone is not the same claim; since #113 it is refused
+            raise SystemExit("design.py: no proof against the source, and yet not refused: a fault of the flow")
+        print(f"-> {rbf}: certified by construction and independently checked (decode, proof) against the source; not cross-checked "
+              "with Quartus (validation only)")
         return 0
     if "--no-check" in sys.argv:
         # no Quartus: certify.py grades every routing hop by its evidence (in testing: no wrong file certified so

@@ -3246,9 +3246,6 @@
   "LE_BUFFER|10|-1|0|R4|8|N13Y28+spine": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|10|0|-1|C4|3|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|11|0|0|R4|16|X1y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -3277,12 +3274,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|11|1|-1|C4|4|N0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|11|1|-1|C4|4|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|11|1|-1|C4|4|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|11|1|-1|C4|5|N0y1+hole": {
@@ -3375,9 +3366,6 @@
   "LE_BUFFER|13|0|0|R4|3|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|13|0|0|R4|3|x6y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|13|0|0|R4|5|X2y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -3390,13 +3378,7 @@
   "LE_BUFFER|13|0|0|R4|5|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|13|0|0|R4|5|x4y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|13|0|0|R4|5|x4y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|13|0|0|R4|5|x6y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|13|0|0|R4|5|x6y2+hole": {
@@ -3426,16 +3408,10 @@
   "LE_BUFFER|13|1|-1|C4|4|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|13|1|-1|C4|4|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|13|1|-1|C4|4|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|13|1|-1|C4|4|x3y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|13|1|-1|C4|4|x4y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|13|1|-1|C4|4|x4y2+hole": {
@@ -3444,13 +3420,7 @@
   "LE_BUFFER|13|1|-1|C4|4|x5y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|13|1|-1|C4|4|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|13|1|-1|C4|4|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|13|1|-1|C4|4|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|13|1|-1|C4|4|x7y2+hole": {
@@ -3480,9 +3450,6 @@
   "LE_BUFFER|13|1|-1|C4|5|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|13|1|-1|C4|5|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|13|1|-1|C4|5|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -3492,22 +3459,13 @@
   "LE_BUFFER|13|1|-1|C4|5|x3y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|13|1|-1|C4|5|x4y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|13|1|-1|C4|5|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|13|1|-1|C4|5|x5y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|13|1|-1|C4|5|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|13|1|-1|C4|5|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|13|1|-1|C4|5|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|13|1|-1|C4|5|x7y2+hole": {
@@ -3714,9 +3672,6 @@
   "LE_BUFFER|15|1|-1|C4|5|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|15|1|-1|C4|5|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|15|1|-1|C4|5|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -3726,19 +3681,10 @@
   "LE_BUFFER|15|1|-1|C4|5|x1y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|15|1|-1|C4|5|x3y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|15|1|-1|C4|5|x3y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|15|1|-1|C4|5|x4y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|15|1|-1|C4|5|x4y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|15|1|-1|C4|5|x5y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|15|1|-1|C4|5|x5y2+hole": {
@@ -3748,9 +3694,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|15|1|-1|C4|5|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|15|1|-1|C4|5|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|15|1|-1|C4|5|x7y2+hole": {
@@ -3873,9 +3816,6 @@
   "LE_BUFFER|16|0|0|R4|6|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|16|0|0|R4|6|x6y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|16|1|-1|C4|6|N0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -3903,13 +3843,7 @@
   "LE_BUFFER|16|1|-1|C4|6|X29Y28+spine": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|16|1|-1|C4|6|X2y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|16|1|-1|C4|6|X2y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|16|1|-1|C4|6|x0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|16|1|-1|C4|6|x0y2+hole": {
@@ -3921,28 +3855,13 @@
   "LE_BUFFER|16|1|-1|C4|6|x1y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|16|1|-1|C4|6|x3y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|16|1|-1|C4|6|x3y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|16|1|-1|C4|6|x4y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|16|1|-1|C4|6|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|16|1|-1|C4|6|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|16|1|-1|C4|6|x5y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|16|1|-1|C4|6|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|16|1|-1|C4|6|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|16|1|-1|C4|6|x7y2+hole": {
@@ -4008,9 +3927,6 @@
   "LE_BUFFER|18|0|0|R4|12|X2y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|18|0|0|R4|12|x6y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|18|1|-1|C4|7|N0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -4069,9 +3985,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|18|1|-1|C4|7|x4y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|18|1|-1|C4|7|x5y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|18|1|-1|C4|7|x5y2+hole": {
@@ -4353,18 +4266,6 @@
   "LE_BUFFER|1|1|-1|C4|0|x3y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|1|1|-1|C4|0|x4y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|1|1|-1|C4|0|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|1|1|-1|C4|0|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|1|1|-1|C4|0|x7y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|1|1|-1|C4|1|N0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -4395,13 +4296,7 @@
   "LE_BUFFER|1|1|-1|C4|1|X29Y28+spine": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|1|1|-1|C4|1|X2y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|1|1|-1|C4|1|X2y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|1|1|-1|C4|1|x0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|1|1|-1|C4|1|x0y2+hole": {
@@ -4413,31 +4308,16 @@
   "LE_BUFFER|1|1|-1|C4|1|x1y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|1|1|-1|C4|1|x3y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|1|1|-1|C4|1|x3y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|1|1|-1|C4|1|x4y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|1|1|-1|C4|1|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|1|1|-1|C4|1|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|1|1|-1|C4|1|x5y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|1|1|-1|C4|1|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|1|1|-1|C4|1|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|1|1|-1|C4|1|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|1|1|-1|C4|1|x7y2+hole": {
@@ -4558,9 +4438,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|20|1|-1|C4|7|X29Y28+spine": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|20|1|-1|C4|7|x3y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|20|1|0|LOCAL_INTERCONNECT|10|X1y0+hole": {
@@ -4722,9 +4599,6 @@
   "LE_BUFFER|22|1|-1|C4|8|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|22|1|-1|C4|8|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|22|1|-1|C4|8|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -4740,13 +4614,7 @@
   "LE_BUFFER|22|1|-1|C4|8|x3y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|22|1|-1|C4|8|x4y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|22|1|-1|C4|8|x4y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|22|1|-1|C4|8|x5y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|22|1|-1|C4|8|x5y2+hole": {
@@ -4756,9 +4624,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|22|1|-1|C4|8|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|22|1|-1|C4|8|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|22|1|-1|C4|8|x7y2+hole": {
@@ -4810,9 +4675,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|22|1|4|C4|20|N0y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|22|1|4|C4|20|N9y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|22|1|4|C4|20|N9y1+hole": {
@@ -4884,9 +4746,6 @@
   "LE_BUFFER|24|1|-1|C4|9|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|24|1|-1|C4|9|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|24|1|-1|C4|9|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -4896,40 +4755,22 @@
   "LE_BUFFER|24|1|-1|C4|9|x1y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|24|1|-1|C4|9|x3y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|24|1|-1|C4|9|x3y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|24|1|-1|C4|9|x4y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|24|1|-1|C4|9|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|24|1|-1|C4|9|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|24|1|-1|C4|9|x5y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|24|1|-1|C4|9|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|24|1|-1|C4|9|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|24|1|-1|C4|9|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|24|1|-1|C4|9|x7y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|24|1|4|C4|20|N0y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|24|1|4|C4|20|N9y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|24|1|4|C4|20|N9y1+hole": {
@@ -5014,9 +4855,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|25|-1|0|R4|11|N13Y2+spine": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|25|0|-1|C4|10|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|25|0|4|C4|21|N9y0+hole": {
@@ -5110,9 +4948,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|28|0|0|R4|13|x6y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|28|1|-1|C4|10|x0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|28|1|0|LOCAL_INTERCONNECT|13|X1y0+hole": {
@@ -5235,9 +5070,6 @@
   "LE_BUFFER|3|1|-1|C4|2|X29Y28+spine": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|3|1|-1|C4|2|x7y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|3|1|0|LOCAL_INTERCONNECT|1|X1y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5343,12 +5175,6 @@
   "LE_BUFFER|5|0|0|R4|4|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|5|0|0|R4|4|x6y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|5|1|-1|C4|1|N0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|5|1|-1|C4|1|N9y0+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5382,9 +5208,6 @@
   "LE_BUFFER|5|1|-1|C4|1|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|5|1|-1|C4|1|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|5|1|-1|C4|1|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5394,13 +5217,7 @@
   "LE_BUFFER|5|1|-1|C4|1|x1y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|5|1|-1|C4|1|x3y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|5|1|-1|C4|1|x3y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|5|1|-1|C4|1|x4y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|5|1|-1|C4|1|x4y2+hole": {
@@ -5412,13 +5229,7 @@
   "LE_BUFFER|5|1|-1|C4|1|x5y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|5|1|-1|C4|1|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|5|1|-1|C4|1|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|5|1|-1|C4|1|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|5|1|-1|C4|1|x7y2+hole": {
@@ -5460,9 +5271,6 @@
   "LE_BUFFER|5|1|-1|C4|2|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|5|1|-1|C4|2|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|5|1|-1|C4|2|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5472,25 +5280,10 @@
   "LE_BUFFER|5|1|-1|C4|2|x1y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|5|1|-1|C4|2|x3y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|5|1|-1|C4|2|x3y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|5|1|-1|C4|2|x4y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|5|1|-1|C4|2|x4y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|5|1|-1|C4|2|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|5|1|-1|C4|2|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|5|1|-1|C4|2|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|5|1|-1|C4|2|x7y2+hole": {
@@ -5577,9 +5370,6 @@
   "LE_BUFFER|7|0|0|R4|4|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|7|0|0|R4|4|x6y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|7|1|-1|C4|2|N0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5616,9 +5406,6 @@
   "LE_BUFFER|7|1|-1|C4|2|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|7|1|-1|C4|2|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|7|1|-1|C4|2|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5631,28 +5418,13 @@
   "LE_BUFFER|7|1|-1|C4|2|x3y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|7|1|-1|C4|2|x4y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|7|1|-1|C4|2|x4y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|7|1|-1|C4|2|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|7|1|-1|C4|2|x6y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|7|1|-1|C4|2|x6y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|7|1|-1|C4|2|x7y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|7|1|-1|C4|2|x7y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|7|1|-1|C4|3|N0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|7|1|-1|C4|3|N9y0+hole": {
@@ -5667,9 +5439,6 @@
   "LE_BUFFER|7|1|-1|C4|3|N9y3+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|7|1|-1|C4|3|X1y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|7|1|-1|C4|3|X29Y2+spine": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5680,9 +5449,6 @@
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|7|1|-1|C4|3|X2y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|7|1|-1|C4|3|x0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|7|1|-1|C4|3|x0y2+hole": {
@@ -5697,22 +5463,10 @@
   "LE_BUFFER|7|1|-1|C4|3|x3y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|7|1|-1|C4|3|x4y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|7|1|-1|C4|3|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|7|1|-1|C4|3|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|7|1|-1|C4|3|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|7|1|-1|C4|3|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|7|1|-1|C4|3|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|7|1|0|LOCAL_INTERCONNECT|3|X1y0+hole": {
@@ -5847,12 +5601,6 @@
   "LE_BUFFER|9|0|0|R4|16|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|9|0|0|R4|16|x5y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|9|0|0|R4|16|x6y0+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|9|0|0|R4|16|x7y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5898,9 +5646,6 @@
   "LE_BUFFER|9|1|-1|C4|3|X2y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|9|1|-1|C4|3|x0y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|9|1|-1|C4|3|x0y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
@@ -5913,22 +5658,10 @@
   "LE_BUFFER|9|1|-1|C4|3|x3y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|9|1|-1|C4|3|x4y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|9|1|-1|C4|3|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|9|1|-1|C4|3|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|9|1|-1|C4|3|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|9|1|-1|C4|3|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|9|1|-1|C4|3|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|9|1|-1|C4|4|N0y1+hole": {
@@ -5961,13 +5694,7 @@
   "LE_BUFFER|9|1|-1|C4|4|X29Y28+spine": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|9|1|-1|C4|4|X2y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|9|1|-1|C4|4|X2y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|9|1|-1|C4|4|x0y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|9|1|-1|C4|4|x0y2+hole": {
@@ -5979,31 +5706,16 @@
   "LE_BUFFER|9|1|-1|C4|4|x1y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|9|1|-1|C4|4|x3y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|9|1|-1|C4|4|x3y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|9|1|-1|C4|4|x4y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|9|1|-1|C4|4|x4y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|9|1|-1|C4|4|x5y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|9|1|-1|C4|4|x5y2+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
-  "LE_BUFFER|9|1|-1|C4|4|x6y1+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
   "LE_BUFFER|9|1|-1|C4|4|x6y2+hole": {
-   "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
-  },
-  "LE_BUFFER|9|1|-1|C4|4|x7y1+hole": {
    "why": "issue #51 (Kepler, 2026-12-16): a key with 1-2 switches on the die and a +hole / +spine / +sp tag; tagged keys are over-represented among the direct samples' flagged keys (7 of 263 measured vs 5 of 543 untagged): the tagged part held until explained"
   },
   "LE_BUFFER|9|1|-1|C4|4|x7y2+hole": {
