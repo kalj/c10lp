@@ -6,9 +6,10 @@ certify, decode from the bits, prove equivalent), then Quartus's build of the sa
   C10LP_GOALD=1 C10LP_ENTRY106=1 romval.py N SEED0 [--jobs J]   -> $RV_RES (default out/romval.json), one record per design
 
 Design i sits at the (SEED0 + i)-th ready site (out/m9k_strict.json), so consecutive seeds cover them all.  Random per design:
-contents, address source (counter, counter with a pin, shift register), and a readout in which every data bit that is read has a
-place of its own, so that any swapped or missing bit changes the function (with a rotation by 3 or 6, three bits may go unread).  A certified design that isn't bit-identical is a false
-certificate: exit code 1."""
+contents, address source (counter, counter with a pin, shift register), and a readout in which every data bit is read and has a
+place of its own, so that any swapped or missing bit changes the function (a rotation by 3 or 6 would leave bits unread: Quartus
+drops those and packs the others onto other pins, so its build can't be compared).  A certified design that differs although Quartus
+followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared"."""
 import concurrent.futures as cf
 import json
 import os
@@ -25,7 +26,7 @@ RES = os.environ.get("RV_RES", os.path.join(OUT, "romval.json"))
 
 def source(top: str, rnd: random.Random) -> str:
     step = rnd.choice(["a + 1", "a + {8'd0, A}", "{a[7:0], ~(a[8] ^ a[4])}", "{a[7:0], ~(a[8] ^ a[4] ^ B)}"])
-    rot, t1, t2 = rnd.randrange(1, 9), *rnd.sample(range(9), 2)
+    rot, t1, t2 = rnd.choice([1, 2, 4, 5, 7, 8]), *rnd.sample(range(9), 2)
     mix = rnd.choice(["^ q", "^ (q & {9{~C}})", "+ q"])
     return f"""module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
   reg [8:0] mem [0:511];
@@ -74,8 +75,8 @@ def one(site: str, seed: int) -> dict:
     rc, o = run("flow/ycheck.py", f"out/{top}.json", top, "--fresh")
     h, d = re.search(r"branches honoured (\d+) / (\d+)", o), re.search(r"core bits differing.*", o)
     rec["honoured"] = h and [int(h[1]), int(h[2])]
-    if h and d:                                          # no comparison isn't a difference: "identical" stays None
-        rec["identical"] = "whole file: identical to Quartus's except the RCF-mode bit" in o and h[1] == h[2]
+    if h and d and h[1] == h[2]:                         # no comparison isn't a difference: "identical" stays None
+        rec["identical"] = "whole file: identical to Quartus's except the RCF-mode bit" in o
     if not rec["identical"]:
         rec["why"] = d[0][:300] if d else o[-300:]
     return rec
