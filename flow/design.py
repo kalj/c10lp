@@ -162,10 +162,12 @@ def main() -> int:
         # enable reaches a LAB's control mux strictly in very few LABs (one in the measured area for pin B): all 39
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
         syn = f"{syn}; dffunmap -ce-only"
+    is_ram = False
     if not hard and not is_rom and tablefp.ram_on():
         why = unsupported_ram(src, top)
         print(f"NOTE: {'the memory goes to a RAM block (in development)' if why is None else f'no RAM block: {why}'}")
         if why is None:
+            is_ram = True
             rom = "read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "")
             mem = f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9kram.txt; opt; "
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
@@ -219,7 +221,7 @@ def main() -> int:
             print(f"carry chains: {n_pass} LE(s) only pass the carry on, where a sum has few certified ways out (LE13 / LE15, #100)")
     # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
-    tries = [(g, k) for g in (("1", "0") if hard else ("1",)) for k in range(int(os.environ.get("C10LP_ROM_TRIES", "6")))] if is_rom else [("1", 0)]
+    tries = [(g, k) for g in (("1", "0") if hard else ("1",)) for k in range(int(os.environ.get("C10LP_ROM_TRIES", "6")))] if is_rom or is_ram else [("1", 0)]
     out = None
     strict = "--strict" in sys.argv
     # the chip database must have been built from the current tables and with the current goal-D flag (issue #15)

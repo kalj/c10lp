@@ -415,8 +415,11 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     import eqproof
     models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
               "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
-    rom = "C10LP_M9K_ROM" in open(net or f"out/{top}.json").read()
-    if rom:
+    cells = {c["type"] for c in json.load(open(net or f"out/{top}.json"))["modules"][top]["cells"].values()}
+    rom = bool(cells & {"C10LP_M9K_ROM", "C10LP_M9K_RAM"})
+    if "C10LP_M9K_RAM" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9kram_sim.v; "
+    if "C10LP_M9K_ROM" in cells:
         models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
     load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
             f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; "
