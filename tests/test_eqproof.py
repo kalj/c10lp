@@ -84,6 +84,28 @@ at_once = E.commands(1, joint=True)
 check("all at once: equal circuits pass", passes("a[0] & A", "~(~A | ~a[0])", at_once) and passes("x ^ p1", "(x & ~p1) | (~x & p1)", at_once, P))
 check("all at once: wrong ones are refused", not passes("a[0]", "1'b1", at_once) and not passes("x ^ p1", "x ^ p0", at_once, P)
       and not passes("1'b0", "n == 14", at_once) and not passes("1'b0", "n == 0", at_once))
+
+
+def hinted(src: str, hint: str, net: str = "x ^ B") -> bool:
+    """Is a netlist without the register f (or y) proven equal to a source that has it, given this hint of what it is?"""
+    head = "module {}(input K, input A, input B, output Q); reg [15:0] n = 0; reg x = 0; {} endmodule\n"
+    same = "always @(posedge K) begin if (A) n <= n + 1; x <= A ^ n[0]; end "
+    with tempfile.NamedTemporaryFile("w", suffix=".v") as f:
+        f.write(head.format("gold", same + src) + head.format("gate", same + f"assign Q = {net};"))
+        f.flush()
+        load = f"read_verilog {f.name}; proc; opt_clean; splitnets; cd gate; add -wire f 1; connect -set f {hint}; cd ..; "
+        got = [E.run(load, cmd).returncode == 0 for cmd in (at_once, E.commands(2))]
+    return got[0] if got[0] == got[1] else None
+
+
+# Kepler (#113): hints for registers that synthesis removed are points to prove, so a false one is refused however plausible it looks
+check("a true hint: a flag that can't rise", hinted("reg f = 0; always @(posedge K) f <= f & A; assign Q = x ^ B ^ f;", "1'0") is True)
+check("a true hint: a copy of another register", hinted("reg f = 0; always @(posedge K) f <= A ^ n[0]; assign Q = f ^ B;", "x") is True)
+for what, src, hint in (("a sticky flag after 40,000 cycles", "reg f = 0; always @(posedge K) f <= f | (n == 40000); assign Q = x ^ B ^ f;", "1'0"),
+                        ("a flag that a rare input sets", "reg f = 0; always @(posedge K) f <= n == 7 & ~A & B; assign Q = x ^ B ^ f;", "1'0"),
+                        ("a flag set in cycle 5 only", "reg f = 0; reg [3:0] t = 0; always @(posedge K) begin if (!t[3]) t <= t + 1; f <= t == 4; end assign Q = x ^ B ^ f;", "1'0"),
+                        ("a copy that differs on a rare input", "reg f = 0; always @(posedge K) f <= A ^ n[0] ^ (n == 9 & B); assign Q = f ^ B;", "x")):
+    check(f"a false hint is refused: {what}", hinted(src, hint) is False)
 check("registers that start at 1 on both sides, or at 0 on both: pass", starts("high", "high") and starts("low", "low") and starts("low", "dontcare"))
 check("a register that starts at 1 on one side only: refused", not starts("high", "low") and not starts("low", "high"))
 print("PASS" if ok else "FAIL")
