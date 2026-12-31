@@ -575,6 +575,12 @@ def main() -> int:
             # a chain runs through consecutive LEs and crosses LABs from LE15. Their outputs leave over their own local
             # line or buffers; an output that can't be routed refuses the design
             regions["_chain"] = sorted(chain_pos)
+            # #100: no sum at LE13 / LE15: a chain with pass elements (ynet.pass_carry) starts at LE0, one of up to 13 LEs where
+            # it ends at LE12 or below; the others (too long for pass elements, C10LP_CARRY_PASS=0) start anywhere
+            starts = {}
+            if os.environ.get("C10LP_STRICT") == "1" and os.environ.get("C10LP_CARRY_PASS", "1") != "0":
+                passed = {chain_pos[i][0] for i in chain_pos if design[i]["src"].endswith("$pass")}
+                starts = {r: [0] if r in passed else list(range(14 - ln)) for r, k, ln in chain_pos.values() if k == 0 and (r in passed or ln <= 13)}
             # a region on a chain member that isn't the start (a pin-fed member's LABs; nextpnr places a chain from its
             # start and doesn't meet a child's region): every member's LAB set, shifted to the start's LAB (a chain
             # longer than a LAB starts k / 16 LABs above member k), intersected, becomes the start's; single-LE
@@ -605,6 +611,13 @@ def main() -> int:
                     if not allow:
                         raise SystemExit(f"carry chain from {root}: its pin-fed members share no reachable LAB")
                     regions[root] = [list(l) for l in sorted(allow)]
+            for root, les in list(starts.items()):       # the output LE is in this chain: its candidates that fit the rule
+                if any(len(e) == 3 for e in regions.get(root, [])):
+                    fit = [e for e in regions[root] if e[2] in les]
+                    if fit:
+                        regions[root] = fit
+                    del starts[root]
+            regions["_starts"] = starts
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},
