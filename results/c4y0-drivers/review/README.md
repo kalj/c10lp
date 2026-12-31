@@ -24,7 +24,7 @@ The shared cell's state by which wire of the pair is driven, over the whole corp
 
 - **No pair is one-directional.** Neither wire feeds the other, and they are not two names for one wire.
 - Along the row, no pair (I, I+20) or (I, I+22) in any column has one wire that is never driven without the other (≥ 20 builds). In total: +20 has 773 pairs driven together somewhere and 96 never; +22 has 465 and 87.
-- The certified owners are  and , "measured for its class", with 0 uses in the corpus.
+- The certified owners are `LE_BUFFER_X5_Y4_N0_I31->C4_X5_Y0_N0_I23` and `LE_BUFFER_X7_Y4_N0_I30->C4_X6_Y0_N0_I22`, "measured for its class", with 0 uses in the corpus.
   - The candidate hops have the cell set in every use: 2,693/2,693 and 28/28.
 - **Correction (Tycho, 31 Dec): both certified codes are right.**
   - They are used in certified designs that are bit-identical to Quartus: 271 and 2 distinct designs in benny's strictval files (Tycho counts 265 and 2).
@@ -38,7 +38,7 @@ Kepler's 279 + 21 hops give 500 (hop, cell, PIP) claims by 221 uncertified PIPs.
 - **493 claims: the cell is CLEAR in every such use**, so P's model code is contradicted at that cell. Use counts per claim are in the file; 385 claims have ≥ 100 uses.
 - 7 claims: no use of P with d undriven (no evidence).
 - By PIP: **218 contradicted, 3 no evidence, 0 supported.** The list per PIP with counts is in `"(a) per uncertified PIP"`.
-- **Falsification check** (, ): no contradicted PIP is used in any certified, bit-identical design.
+- **Falsification check** (`strictcheck.py`, `strictcheck.json`): no contradicted PIP is used in any certified, bit-identical design.
   - Coverage: 0 of 218 (row 0) and 0 of 299 (rows 15/20) PIPs, over 33,510 distinct such designs from 5,990 strictval files.
   - Positive control: the two LE_BUFFER owners above are found (271 and 2).
 - These are candidates for a correction of the model (to Kepler via Tycho). Until that is agreed, the 300 hops stay out with reason "held: an uncertified table PIP claims a class-code cell".
