@@ -58,4 +58,30 @@ After subtracting each build's measured port codes, unnamed bits per block go fr
 - **Tested and rejected:** the data-out side, q_a[k] -> its first node M4K_BUFFER (`port4b.py`). Each q index uses one fixed buffer node, and the 79 (layout, q, buffer) keys carry no cells.
 - The likeliest rest is cells of routed hops in the block routing frames that have no code yet (m9k-read step 2 found nearly all unnamed bits following routing). Address bits tied to a constant and unused data ports remain to be checked.
 
-## Step 5 (site readiness for 9x512 / 9x1024): not done yet.
+## Step 5: site readiness for 9x512 and 9x1024 (, , )
+
+**Input-side codes on the holdout first** (, ). The m9k-holdout builds were never used for an input-side measurement; they are now used up for this too.
+- Codes: m9k-contrast step 1, replaced by the contrast result where a 3+ cell code became regular. Only 1–2 cell codes are tested.
+- Sweep on holdout uses; dual over holdout builds of **all sites** with the destination undriven.
+
+| Hops into | passed | too few uses | flag | dual > 0 |
+|---|---|---|---|---|
+| the block's local lines | **8,261** | 5,064 | 34 | 62 |
+| the control inputs | **497** | 81 | 6 | 40 |
+
+**Readiness.** Per site and layout, every item must be reachable over codes that passed a held-out test:
+
+| Item | Ready if |
+|---|---|
+| address pin k | some line l with a passed port code (layout, k, l) (step 3: sweep, dual 0, 0 wrong decodes) AND a passed hop into LOCAL_INTERCONNECT_site_Il |
+| clock | some line l with a passed hop LI_l -> M4K_LEFT_CONTROL_INPUT I0/I1 AND a passed hop into l (the BLK_CLK_BUF route has no codes and is not counted) |
+| output q_a[k] | its fixed buffer has an output hop with verdict "in" in the pooled output entry |
+
+**Result: 49 of 56 sites are ready for both 9x512 and 9x1024.** The 7 others miss only **q8**:
+- They are X25_Y4, Y8, Y12, Y16, Y20, Y24, Y28 (X25 with y mod 4 = 0).
+- There, q8's buffer (I8) has only 2–3 output hops: those with a tested code are out on pooled survivors, the others have too few uses.
+- Every address pin and the clock is ready at all 56 sites.
+
+**Limits:**
+- "Reachable" here means the block's last hop. The hop into each local line also needs its own source reachable over certified fabric codes; that is not checked.
+- The clock only counts the control-input route.
