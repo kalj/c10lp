@@ -23,8 +23,6 @@ try:
     import classsolve as CS
     corpus = sorted(glob.glob(os.path.join(CS.CORPUS, "*.rbf")))
     files += random.Random(101).sample(corpus, min(30, len(corpus)))
-    roms = [f for f in corpus if "__rom" in os.path.basename(f)]     # M9K contents have a weight of their own (#106)
-    files += random.Random(106).sample(roms, min(20, len(roms)))
 except Exception:
     pass
 files = [f for f in files if os.path.exists(f)]

@@ -141,7 +141,7 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
         if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: off by default (needs Karl's OK to change)
             names += ["entry74_codes.json", "entry74_keys.json"]
         if settings(env).get("C10LP_ENTRY106") == "1":             # #106 M9K outputs: off by default (needs Karl's OK to change)
-            names += ["entry106_codes.json", "entry106_keys.json"]
+            names += ["entry106_codes.json", "entry106_keys.json", "m9k_strict.json"]
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
     if settings(env).get("C10LP_CARRY") != "0":
