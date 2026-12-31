@@ -288,8 +288,10 @@ def main() -> int:
         # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
         # validation, not what makes it safe
         from_src = "SOURCE EQUIVALENT" in e.stdout         # Kepler, #108: the two are not the same claim
+        und = re.search(r"NOTE: synthesis against the source undecided: (.*)", e.stdout)       # and why it is undecided (#113)
         print(f"-> {rbf}: certified by construction and independently checked (decode, proof) "
-              + ("against the source" if from_src else "against the synthesized netlist only: its equivalence to the source is undecided")
+              + ("against the source" if from_src else "against the synthesized netlist only: its equivalence to the source is undecided"
+                 + (f" ({und[1]})" if und else ""))
               + "; not cross-checked with Quartus (validation only)")
         return 0
     if "--no-check" in sys.argv:

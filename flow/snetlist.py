@@ -371,8 +371,10 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     starts from that netlist, and so does Quartus's build in the cross-check, so neither sees what synthesis itself changes
     (Kepler, #108).  -> (answer, how or why, the last Yosys run):
       True   proven;
-      False  different: an input sequence of at most `cycles` cycles from power-up shows it, or the clocks differ, or Yosys can't read it;
-      None   undecided: no difference in `cycles` cycles, and no proof (synthesis can drop the names that pair the registers).
+      False  different: an input sequence of at most `cycles` cycles from power-up shows it, or a long random simulation (#113), or the
+             clocks differ, or Yosys can't read it;
+      None   undecided, and why: "no proof in time" (a step ran into `limit`), or "proof attempted and failed": synthesis can drop the names
+             that pair the registers, but a difference that shows later than the simulation got looks the same (Kepler, #113).
     Source registers without a starting value count as 0, what the device gives them."""
     import eqproof
     models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
@@ -389,7 +391,9 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         except subprocess.TimeoutExpired:
             return subprocess.CompletedProcess([], None, "", f"stopped after {limit} s\n")
     two, ten, miter = _methods(eqproof)
+    late = False                                         # did a step run out of time?
     p = run(two[1])
+    late |= p.returncode is None
     if p.returncode == 0:
         return True, two[0], p
     p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
@@ -399,6 +403,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         return False, "it differs from the source within the first cycles, or can't be compared", p
     for how, cmd in () if slow else (ten, miter):
         p = run(cmd)
+        late |= p.returncode is None
         if p.returncode == 0:
             return True, how, p
     # registers whose names synthesis dropped, paired by their values in a simulation; the proof has to confirm every pair
@@ -411,9 +416,14 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
             load += f"cd {mod}; " + "".join(f"rename {p[side]} pair_{i}; " for i, p in enumerate(pairs)) + "cd ..; "
         for how, cmd in (two, ten):
             p = run(cmd)
+            late |= p.returncode is None
             if p.returncode == 0:
                 return True, how.replace("registers paired by name", "registers paired by simulation"), p
-    return None, f"no answer within {limit} s" if slow else f"no difference in the first {cycles} cycles from power-up, but no proof", p
+    found, far = eqproof.late_difference(load, "K", timeout=limit)
+    if found:
+        return False, f"it differs from the source at {far} of a simulation with random inputs", p
+    seen = f"no difference in {far} of simulation" if found is False else far
+    return None, (f"no proof in time ({limit} s a step); " if slow or late else "proof attempted and failed; ") + seen, p
 
 
 def main() -> int:
