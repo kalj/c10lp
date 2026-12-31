@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""#106, RAM (in development, C10LP_RAM106=1): the switches into the block that only a RAM uses, and what a 512x9 RAM may use at each position.
+
+  m9kramentry.py CANDIDATES.json.gz [...] [--switches STRICT_SWITCHES.json]
+     -> out/entry106ram_codes.json, out/entry106ram_keys.json, docs/goal_d/existence_m9kram.json.gz, out/m9kram_strict.json
+
+The candidates: benny, results/bench/ram-in/*_entry_candidates.json.gz, held to the ROM entry's rules (entrym9k.why_not).  Only switches into the
+block's lines are taken; one the ROM entry already has must have the same code.  A line may carry the write enable at a position only if its
+switch into the block's control input passed there, too, with the code the assembler writes (out/m9kram_ports.json).  Per position:
+  lines   {line: [wires that may drive it]}, wires reachable from an LE output over certified switches
+  pins    {A0..A8 write address, B0..B8 read address, D0..D8 data, WE: [lines]}
+  near, from, drive   as in out/m9k_strict.json (mapping/m9ksites.py)
+  ready   every pin can have a line of its own at the same time, and the position is ready for a ROM (outputs, clock)"""
+import collections
+import gzip
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextpnr")]
+OUT = os.path.join(HERE, "out")
+LINE = re.compile(r"((?:R4|C4)_X\d+_Y\d+_N0_I\d+)->LOCAL_INTERCONNECT_(X(?:13|25)_Y\d+)_N0_I(\d+)$")
+WE = re.compile(r"LOCAL_INTERCONNECT_(X(?:13|25)_Y\d+)_N0_I(\d+)->M4K_LEFT_CONTROL_INPUT_\1_N0_I11$")
+
+
+def main() -> int:
+    os.environ["C10LP_GOALD"], os.environ["C10LP_ENTRY106"] = "1", "0"          # the codes without either entry
+    import entrym9k
+    import m9kblock
+    import m9ksites as MS
+    import switchmodel
+    a, table = sys.argv[1:], os.path.join(OUT, "strict_switches_goald.json")
+    if "--switches" in a:
+        i = a.index("--switches")
+        table = a[i + 1]
+        del a[i:i + 2]
+    load = lambda f: json.load(open(os.path.join(OUT, f)))  # noqa: E731
+    model, ports, rom, romsites = switchmodel.Model(), load("m9kram_ports.json"), load("entry106_codes.json"), load("m9k_strict.json")["sites"]
+    take, left, we = {}, collections.Counter(), collections.defaultdict(set)
+    norm = lambda c: sorted(map(tuple, c))  # noqa: E731
+    for h, e in (x for f in a for x in json.load(gzip.open(f, "rt"))["hops"].items()):
+        m, w = LINE.match(h), WE.match(h)
+        r = "another control input" if not (m or w) else entrym9k.why_not(h, e, model)
+        if not r and h in rom and norm(rom[h]) != norm(e["class code"]):
+            raise SystemExit(f"{h}: another code than in the ROM entry")
+        if not r and w:
+            code = ports["ports"]["WE"].get(w[2])
+            if code is None or norm(m9kblock.cell(w[1], tuple(c)) for c in code) != norm(e["class code"]):
+                r = "write enable: another code than out/m9kram_ports.json"
+        if r:
+            left[r] += 1
+        elif w:
+            we[w[1]].add(int(w[2]))
+        elif h in rom:
+            left["already in the ROM entry"] += 1
+        else:
+            take[h] = {"cells": sorted(map(list, e["class code"])), "held-out uses": e["uses (measurement, holdout) in these builds"][1]}
+    rom = {h for h in rom if not h.startswith("_")}
+    entry, switches = rom | set(take), {h for h in json.load(open(table)) if "->" in h}
+    src, _ = MS.reach(switches, entry)
+    bw, lines = collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(list))
+    for h in switches - entry:
+        bw[h.split("->")[1]].append(h.split("->")[0])
+    for h in sorted(entry):
+        if (m := LINE.match(h)) and m[1] in src:
+            lines[m[2]][int(m[3])].append(m[1])
+    sites = {}
+    for s in sorted(we, key=lambda s: tuple(map(int, re.findall(r"\d+", s)))):
+        pins = {p: sorted(int(ln) for ln in c if int(ln) in lines[s] and (p != "WE" or int(ln) in we[s])) for p, c in ports["ports"].items()}
+        from_ = {p: MS.les_reaching(bw, [u for ln in c for u in lines[s][ln]]) for p, c in pins.items()}
+        drive = MS.les_reaching(bw, [u for p, c in pins.items() if not from_[p] for ln in c for u in lines[s][ln]], 999, 99999)
+        missing = ([] if MS.match(pins) else ["pins"]) + ([] if romsites.get(s, {}).get("ready") else ["not a ROM position"])
+        sites[s] = {"ready": not missing, "missing": missing, "pins": pins, "lines": {ln: lines[s][ln] for ln in sorted({x for c in pins.values() for x in c})},
+                    "near": romsites.get(s, {}).get("near", {}), "from": {p: n for p, n in from_.items() if n}, "drive": drive or []}
+    if not take or not sites:
+        raise SystemExit(f"m9kramentry: {len(take)} switches, {len(sites)} positions with a write enable; left out: {dict(left.most_common())}")
+    about = "#106: RAM in the M9K blocks (in development, C10LP_RAM106=1): mapping/m9kramentry.py"
+    json.dump({"_about": about, **{h: t["cells"] for h, t in sorted(take.items())}}, open(os.path.join(OUT, "entry106ram_codes.json"), "w"), indent=0)
+    json.dump({"_about": about, "keys": {}, "heldout": dict(sorted(take.items()))}, open(os.path.join(OUT, "entry106ram_keys.json"), "w"), indent=0)
+    json.dump({"_about": about, "sites": sites}, open(os.path.join(OUT, "m9kram_strict.json"), "w"), indent=0)
+    with gzip.GzipFile(os.path.join(HERE, "docs", "goal_d", "existence_m9kram.json.gz"), "wb", mtime=0) as f:
+        f.write(json.dumps({"_what": "Switches into the M9Ks' lines routed by Quartus in >= 10 measurement and >= 10 held-out RAM builds (#106; benny, "
+                                     "results/bench/ram-in)", "exists": sorted(take), "refused": {}}).encode())
+    print(f"{len(take)} switches taken; left out: {dict(left.most_common())}")
+    for s, x in sites.items():
+        print(s, "ready" if x["ready"] else f"not ready ({', '.join(x['missing'])})", "fewest lines:", sorted((len(c), p) for p, c in x["pins"].items())[:4], "through a LUT:", sorted(x["from"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
