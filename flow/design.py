@@ -60,7 +60,10 @@ def unsupported_rom(src: str, top: str) -> str | None:
     if len(blocks) != 1:
         return f"{len(blocks)} memory blocks needed, one per design is supported" if blocks else "no memory of it fits a memory block"
     tied = [k for k, b in enumerate(blocks[0]["connections"]["PORT_R_ADDR"]) if isinstance(b, str)]
-    return None if tied == list(range(9 - len(tied), 9)) else f"address bits {tied} are constant, only the top ones may be: #110"
+    if tied != list(range(9 - len(tied), 9)):
+        return f"address bits {tied} are constant, only the top ones may be: #110"
+    one = [k for k in tied if blocks[0]["connections"]["PORT_R_ADDR"][k] != "0"]          # the netlist step refuses these (Kepler, #106)
+    return f"address bits {one} are constant and not 0" if one else None
 
 
 def small_enables(cells):
