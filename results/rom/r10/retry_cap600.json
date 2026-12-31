@@ -1,0 +1,110 @@
+{
+ "rv330002": {
+  "certified": false,
+  "identical": null,
+  "seconds": 905,
+  "site": "X25_Y27",
+  "why": "round 1: net n8 fails; le0 leaves X24Y27 (2 LABs left) | round 2: net romexit_7 fails, no pin-fed end to narrow: next region 1,1,33,28 | round 3: net romexit_7 fails and no pin-fed end has another LAB to go to ({'rx7': 'X24Y27/LE0_LUT', 'le15': 'X11Y8/LE3_LUT'})"
+ },
+ "rv330014": {
+  "certified": true,
+  "honoured": [
+   65,
+   65
+  ],
+  "identical": true,
+  "seconds": 615,
+  "site": "X13_Y16"
+ },
+ "rv330036": {
+  "certified": true,
+  "honoured": [
+   66,
+   66
+  ],
+  "identical": true,
+  "seconds": 224,
+  "site": "X25_Y23"
+ },
+ "rv330066": {
+  "certified": false,
+  "identical": null,
+  "seconds": 819,
+  "site": "X25_Y14",
+  "why": "1 warning, 1 error"
+ },
+ "rv330069": {
+  "certified": true,
+  "honoured": [
+   66,
+   66
+  ],
+  "identical": true,
+  "seconds": 382,
+  "site": "X25_Y18"
+ },
+ "rv330076": {
+  "certified": true,
+  "honoured": [
+   79,
+   79
+  ],
+  "identical": true,
+  "seconds": 34,
+  "site": "X25_Y27"
+ },
+ "rv330088": {
+  "certified": false,
+  "identical": null,
+  "seconds": 768,
+  "site": "X13_Y16",
+  "why": "1 warning, 1 error"
+ },
+ "rv330251": {
+  "certified": true,
+  "honoured": [
+   66,
+   66
+  ],
+  "identical": true,
+  "seconds": 269,
+  "site": "X25_Y14"
+ },
+ "rv330254": {
+  "certified": true,
+  "honoured": [
+   67,
+   67
+  ],
+  "identical": true,
+  "seconds": 385,
+  "site": "X25_Y18"
+ },
+ "rv330261": {
+  "certified": false,
+  "identical": null,
+  "seconds": 1259,
+  "site": "X25_Y27",
+  "why": "round 0: net n8 fails; le0 leaves X24Y25 (3 LABs left) | round 1: net n8 fails; le0 leaves X24Y27 (2 LABs left) | round 2: net romexit_7 fails; le17 leaves X23Y26 (3 LABs left)"
+ },
+ "rv330272": {
+  "certified": true,
+  "honoured": [
+   64,
+   64
+  ],
+  "identical": true,
+  "seconds": 211,
+  "site": "X13_Y15"
+ },
+ "rv330279": {
+  "certified": true,
+  "honoured": [
+   76,
+   76
+  ],
+  "identical": true,
+  "seconds": 18,
+  "site": "X13_Y24"
+ }
+}
