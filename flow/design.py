@@ -37,6 +37,11 @@ REGIONS = "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10"
 REGIONS = os.environ.get("C10LP_REGIONS", REGIONS)
 
 
+# #114: the device starts every register at 0; one that starts at 1 is stored inverted (its inverters go into the LUTs around it),
+# before synth_intel's own step, which would keep the 1
+ONLY_INIT0 = "dfflegalize -cell $_DFFE_PN0P_ 0"
+
+
 def run(cmd, what, env=None, fail=True):
     print(f"== {what}", flush=True)
     r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True, env=env)
@@ -82,19 +87,25 @@ def main() -> int:
         mem = (mem or f"hierarchy -top {top}; proc; ") + ("opt -nodffe -nosdff; wreduce; techmap -map +/mul2dsp.v "
                "-map yosys/c10lp_mul_map.v -D DSP_A_MAXWIDTH=18 -D DSP_B_MAXWIDTH=18 -D DSP_A_MINWIDTH=2 "
                "-D DSP_B_MINWIDTH=2 -D DSP_NAME=\\$__MUL18X18 t:\\$mul; ")
-    syn = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
+    base = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
+    syn = f"{base} -run :map_ffs"                        # up to the register mapping
     if os.environ.get("C10LP_CARRY", "1") != "0":
         # F1 (#98), in development: adders / counters / comparisons onto carry chains (yosys/c10lp_alu_map.v, proven by
         # tests/test_alu_map.py); the later stages refuse carry cells until they support them (ynet.pack)
         rom = (rom or "") + "read_verilog -lib yosys/c10lp_alu_bb.v; "
-        syn = f"{syn} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; {syn} -run map_ffram:"
+        syn = f"{base} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; {base} -run map_ffram:map_ffs"
     if os.environ.get("C10LP_NO_ENA") == "1":
         # clock enables as logic (goal C, C2): each enabled register becomes a plain register whose LUT feeds back
         # its own output (dffunmap -ce-only before the register mapping), instead of the LAB-wide ENA line.  A pin
         # enable reaches a LAB's control mux strictly in very few LABs (one in the measured area for pin B): all 39
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
-        syn = f"{syn} -run :map_ffs; dffunmap -ce-only; {syn} -run map_ffs:"
-    run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; write_json out/{top}.json"], "Yosys")
+        syn = f"{syn}; dffunmap -ce-only"
+    run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
+    if any(c["type"] == "dffeas" and c["parameters"].get("power_up") == "high"
+           for c in json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()):
+        # only then: the step changes the order of the cells, and with it the placement of every design
+        run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {ONLY_INIT0}; {base} -run map_ffs:; write_json out/{top}.json"],
+            "Yosys (registers that start at 1, stored inverted)")
     if not hard and not is_rom:
         # #93 (Kepler): what a memory / multiply costs as logic, from the netlist (a quick pre-pass, ~0.02 s; catches
         # inferred memories a look at the source would miss): sizes, and the LEs the synthesised design uses
