@@ -1,0 +1,262 @@
+{
+ "designs": {
+  "designs": 1171,
+  "certified": 1160,
+  "identical": 1160
+ },
+ "entry switches": 29461,
+ "used in certified identical designs": 4888,
+ "unused": 24573,
+ "by group (hop type, first C4 row)": {
+  "C4->C4 row 0": {
+   "entry": 4,
+   "used": 1,
+   "unused": 3
+  },
+  "C4->C4 row 1": {
+   "entry": 156,
+   "used": 28,
+   "unused": 128
+  },
+  "C4->C4 row 2": {
+   "entry": 608,
+   "used": 89,
+   "unused": 519
+  },
+  "C4->C4 row 3": {
+   "entry": 617,
+   "used": 73,
+   "unused": 544
+  },
+  "C4->C4 row 4": {
+   "entry": 630,
+   "used": 188,
+   "unused": 442
+  },
+  "C4->C4 row 5": {
+   "entry": 327,
+   "used": 144,
+   "unused": 183
+  },
+  "C4->C4 row 11": {
+   "entry": 127,
+   "used": 8,
+   "unused": 119
+  },
+  "C4->C4 row 12": {
+   "entry": 159,
+   "used": 43,
+   "unused": 116
+  },
+  "C4->C4 row 13": {
+   "entry": 7,
+   "used": 4,
+   "unused": 3
+  },
+  "C4->C4 row 14": {
+   "entry": 2,
+   "used": 1,
+   "unused": 1
+  },
+  "C4->C4 row 15": {
+   "entry": 394,
+   "used": 68,
+   "unused": 326
+  },
+  "C4->C4 row 16": {
+   "entry": 49,
+   "used": 14,
+   "unused": 35
+  },
+  "C4->C4 row 17": {
+   "entry": 132,
+   "used": 34,
+   "unused": 98
+  },
+  "C4->C4 row 18": {
+   "entry": 134,
+   "used": 17,
+   "unused": 117
+  },
+  "C4->C4 row 19": {
+   "entry": 34,
+   "used": 1,
+   "unused": 33
+  },
+  "C4->C4 row 20": {
+   "entry": 605,
+   "used": 60,
+   "unused": 545
+  },
+  "C4->C4 row 21": {
+   "entry": 13,
+   "used": 7,
+   "unused": 6
+  },
+  "C4->C4 row 22": {
+   "entry": 50,
+   "used": 4,
+   "unused": 46
+  },
+  "C4->C4 row 23": {
+   "entry": 407,
+   "used": 87,
+   "unused": 320
+  },
+  "C4->C4 row 24": {
+   "entry": 348,
+   "used": 33,
+   "unused": 315
+  },
+  "C4->C4 row 25": {
+   "entry": 63,
+   "used": 3,
+   "unused": 60
+  },
+  "C4->C4 row 26": {
+   "entry": 1,
+   "used": 1,
+   "unused": 0
+  },
+  "C4->C4 row 27": {
+   "entry": 2,
+   "used": 1,
+   "unused": 1
+  },
+  "C4->C4 row 28": {
+   "entry": 2,
+   "used": 0,
+   "unused": 2
+  },
+  "C4->LI row 0": {
+   "entry": 2340,
+   "used": 418,
+   "unused": 1922
+  },
+  "C4->LI row 1": {
+   "entry": 2613,
+   "used": 751,
+   "unused": 1862
+  },
+  "C4->LI row 15": {
+   "entry": 1119,
+   "used": 153,
+   "unused": 966
+  },
+  "C4->LI row 20": {
+   "entry": 2045,
+   "used": 18,
+   "unused": 2027
+  },
+  "C4->LI row 26": {
+   "entry": 348,
+   "used": 110,
+   "unused": 238
+  },
+  "C4->LI row 27": {
+   "entry": 505,
+   "used": 96,
+   "unused": 409
+  },
+  "C4->LI row 28": {
+   "entry": 185,
+   "used": 28,
+   "unused": 157
+  },
+  "C4->R4 row 1": {
+   "entry": 453,
+   "used": 243,
+   "unused": 210
+  },
+  "C4->R4 row 15": {
+   "entry": 751,
+   "used": 204,
+   "unused": 547
+  },
+  "C4->R4 row 20": {
+   "entry": 1105,
+   "used": 177,
+   "unused": 928
+  },
+  "C4->R4 row 26": {
+   "entry": 344,
+   "used": 132,
+   "unused": 212
+  },
+  "C4->R4 row 27": {
+   "entry": 398,
+   "used": 162,
+   "unused": 236
+  },
+  "C4->R4 row 28": {
+   "entry": 262,
+   "used": 78,
+   "unused": 184
+  },
+  "LE_BUFFER->C4 row 1": {
+   "entry": 58,
+   "used": 0,
+   "unused": 58
+  },
+  "LE_BUFFER->C4 row 15": {
+   "entry": 619,
+   "used": 40,
+   "unused": 579
+  },
+  "LE_BUFFER->C4 row 20": {
+   "entry": 267,
+   "used": 10,
+   "unused": 257
+  },
+  "LE_BUFFER->C4 row 26": {
+   "entry": 10,
+   "used": 6,
+   "unused": 4
+  },
+  "LE_BUFFER->C4 row 27": {
+   "entry": 12,
+   "used": 1,
+   "unused": 11
+  },
+  "LE_BUFFER->C4 row 28": {
+   "entry": 64,
+   "used": 11,
+   "unused": 53
+  },
+  "R4->C4 row 0": {
+   "entry": 3882,
+   "used": 386,
+   "unused": 3496
+  },
+  "R4->C4 row 1": {
+   "entry": 1478,
+   "used": 355,
+   "unused": 1123
+  },
+  "R4->C4 row 15": {
+   "entry": 1649,
+   "used": 210,
+   "unused": 1439
+  },
+  "R4->C4 row 20": {
+   "entry": 1649,
+   "used": 109,
+   "unused": 1540
+  },
+  "R4->C4 row 26": {
+   "entry": 367,
+   "used": 70,
+   "unused": 297
+  },
+  "R4->C4 row 27": {
+   "entry": 869,
+   "used": 114,
+   "unused": 755
+  },
+  "R4->C4 row 28": {
+   "entry": 1198,
+   "used": 97,
+   "unused": 1101
+  }
+ }
+}
