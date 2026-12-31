@@ -349,15 +349,26 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         return True, two[0], p
     p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
             f"sat -verify -tempinduct-baseonly -prove trigger 0 -set-init-zero -maxsteps {cycles} miter")
-    if p.returncode is None:
-        return None, f"not checked: no answer within {limit} s", p
+    slow = p.returncode is None                          # no answer in time: only the pairing by simulation is tried after it
     if p.returncode:
         return False, "it differs from the source within the first cycles, or can't be compared", p
-    for how, cmd in (ten, miter):
+    for how, cmd in () if slow else (ten, miter):
         p = run(cmd)
         if p.returncode == 0:
             return True, how, p
-    return None, f"no difference in the first {cycles} cycles, but no proof", p
+    # registers whose names synthesis dropped, paired by their values in a simulation; the proof has to confirm every pair
+    try:
+        pairs = eqproof.pairs_by_simulation(load, "K", timeout=limit)
+    except (subprocess.SubprocessError, KeyError, StopIteration):
+        pairs = []
+    if pairs:
+        for side, mod in enumerate(("gold", "gate")):
+            load += f"cd {mod}; " + "".join(f"rename {p[side]} pair_{i}; " for i, p in enumerate(pairs)) + "cd ..; "
+        for how, cmd in (two, ten):
+            p = run(cmd)
+            if p.returncode == 0:
+                return True, how.replace("registers paired by name", "registers paired by simulation"), p
+    return None, f"no answer within {limit} s" if slow else f"no difference in the first {cycles} cycles from power-up, but no proof", p
 
 
 def main() -> int:

@@ -12,11 +12,13 @@ import tempfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, "flow"), os.path.join(HERE, "lib")]
 os.chdir(HERE)
+import eqproof  # noqa: E402
 import snetlist as S  # noqa: E402
 
 SRC = {
-    "enable, clears, a register starting at 1": (None, "reg [3:0] n = 0; reg s = 1; always @(posedge K or posedge D) if (D) n <= 0; else if (B) n <= n + 1; "
+    "enable, clears, a register starting at 1": (True, "reg [3:0] n = 0; reg s = 1; always @(posedge K or posedge D) if (D) n <= 0; else if (B) n <= n + 1; "
                                                 "always @(posedge K) begin s <= (s & A) ^ n[2]; Q <= C ? 1'b0 : s ^ n[3]; end"),
+    "a slow counter, its register names lost": (True, "reg [23:0] n = 0; always @(posedge K) n <= n + 1; always @* Q = n[23];"),
     "a small memory with contents": (True, "reg [1:0] m [0:3]; initial begin m[0] = 1; m[1] = 2; m[2] = 3; m[3] = 1; end reg [1:0] a = 0; "
                                     "always @(posedge K) begin a <= a + A; if (B) m[a] <= {C, D}; Q <= ^m[a]; end"),
     "arithmetic and a case": (True, "reg [7:0] x = 0; always @(posedge K) begin case ({A, B}) 0: x <= x + 3; 1: x <= x - 5; 2: x <= {x[6:0], C}; default: x <= ~x; endcase "
@@ -34,7 +36,7 @@ def check(what, cond, detail=""):
 with tempfile.TemporaryDirectory() as td:
     v, net, bad = (os.path.join(td, x) for x in ("t.v", "t.json", "bad.json"))
     for what, (want, body) in SRC.items():
-        open(v, "w").write(f"module t(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q); initial Q = 0; {body} endmodule\n")
+        open(v, "w").write(f"module t(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q); {"" if "always @* Q" in body else "initial Q = 0; "}{body} endmodule\n")
         subprocess.run(["yosys", "-q", "-p", f"read_verilog {v}; synth_intel -family cyclone10lp -nodsp -nobram -top t; write_json {net}"], check=True,
                        capture_output=True)
         good, how, p = S.prove_source(v, "t", net)
@@ -60,12 +62,29 @@ with tempfile.TemporaryDirectory() as td:
         x["modules"]["t"]["cells"][ffs[0]]["connections"]["clk"] = [99999]
         wrong["one register on the falling edge"] = x
         missed, open_ = [], []
+        if "slow counter" in what:                       # a wrong high bit shows only after millions of cycles: never proven is what counts
+            wrong = dict(list(wrong.items())[-2:])
         for w, x in wrong.items():
             json.dump(x, open(bad, "w"))
-            r = S.prove_source(v, "t", bad, limit=10)[0]
+            r = S.prove_source(v, "t", bad, limit=5)[0]
             missed += [w] if r else []
             open_ += [w] if r is None else []
         check(f"{what}: {len(wrong)} planted synthesis errors, none proven, {len(wrong) - len(open_)} shown different", not missed and
-              len(wrong) > 5 and len(open_) <= len(wrong) // 10, (missed, open_))
+              len(wrong) >= 2 and (len(open_) <= len(wrong) // 10 or "slow counter" in what), (missed, open_))
+    # the pairs from the simulation are only a hint: exchanged ones must not give a proof, whatever the design
+    want, body = SRC["enable, clears, a register starting at 1"]
+    open(v, "w").write(f"module t(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q); {"" if "always @* Q" in body else "initial Q = 0; "}{body} endmodule\n")
+    subprocess.run(["yosys", "-q", "-p", f"read_verilog {v}; synth_intel -family cyclone10lp -nodsp -nobram -top t; write_json {net}"], check=True, capture_output=True)
+    real = eqproof.pairs_by_simulation
+    got = []
+
+    def exchanged(*a, **k):
+        r = real(*a, **k)
+        got.extend(r)
+        return [(g, r[(i + 1) % len(r)][1]) for i, (g, _) in enumerate(r)]
+    eqproof.pairs_by_simulation = exchanged
+    r = S.prove_source(v, "t", net, limit=10)
+    eqproof.pairs_by_simulation = real
+    check(f"{len(got)} pairs exchanged: undecided, not proven", len(got) == 5 and r[0] is None, (got, r[:2]))
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

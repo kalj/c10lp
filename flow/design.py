@@ -275,8 +275,10 @@ def main() -> int:
     if "--no-check" in sys.argv and strict:
         # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
         # validation, not what makes it safe
-        print(f"-> {rbf}: certified by construction and independently checked (decode, proof); not cross-checked "
-              f"with Quartus (validation only)")
+        from_src = "SOURCE EQUIVALENT" in e.stdout         # Kepler, #108: the two are not the same claim
+        print(f"-> {rbf}: certified by construction and independently checked (decode, proof) "
+              + ("against the source" if from_src else "against the synthesized netlist only: its equivalence to the source is undecided")
+              + "; not cross-checked with Quartus (validation only)")
         return 0
     if "--no-check" in sys.argv:
         # no Quartus: certify.py grades every routing hop by its evidence (in testing: no wrong file certified so
