@@ -161,10 +161,10 @@ def features(site: str, layout: tuple[int, int], words: list[int]) -> list[str]:
     return [f"{m}.MODE.ROM", f"{m}.PORT_A.WIDTH.X{w}", f"{m}.PORT_A.DEPTH.D{d}", f"{m}.INIT[9215:0] = 9216'h{init:X}"]
 
 
-def block_cells(site: str, layout: tuple[int, int], words: list[int], clock: str) -> tuple[set, set]:
-    """(set, clear): the cells a ROM changes from the empty design, with its clock select, without its routes."""
+def block_cells(site: str, layout: tuple[int, int], words: list[int], clock: str, mode: str = "rom") -> tuple[set, set]:
+    """(set, clear): the cells a ROM (or a RAM of this mode, MODES) changes from the empty design, with its clock select, without its routes."""
     w, _d = layout
-    want = config((18, 512) if layout == (9, 512) else layout, clock)
+    want = config((18, 512) if layout == (9, 512) else layout, clock, mode)
     on = {cell(site, o) for o in want - EMPTY}
     on |= {m9kpatch.cell(site, a, b, layout) for a, v in enumerate(words) for b in range(w) if v >> b & 1}
     return on, {cell(site, o) for o in EMPTY - want}

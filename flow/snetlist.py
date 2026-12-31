@@ -246,6 +246,17 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
     for site, b in sorted(blocks.items()):
         nm = "rom_" + site[1:].replace("_Y", "_")
         pins = []
+        if b.get("kind") == "ram":                       # #106, C10LP_RAM106=1 (in development): every input is connected (m9kdecode.decode_ram)
+            at = {}
+            for pin in [f"{c}{k}" for c in "ABD" for k in range(9)] + ["WE"]:
+                at[pin] = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['pins'].get(pin)}")
+                if at[pin] is None:
+                    problems.append(f"M9K {site} pin {pin}: source not traced")
+            bus = lambda c: "{" + ", ".join(at[f"{c}{k}"] or "1'bx" for k in reversed(range(9))) + "}"  # noqa: E731
+            init, unknown = sum(w << (9 * a) for a, w in enumerate(b["words"])), "1'bx"
+            roms.append(f"  wire [8:0] {nm}_q;\n  C10LP_M9K_RAM #(.INIT(4608'h{init:x})) {nm} (.CLK_C(K), .PORT_R_CLK(K), .PORT_W_CLK(K), .PORT_R_ADDR({bus('B')}), "
+                        f".PORT_R_RD_DATA({nm}_q), .PORT_W_ADDR({bus('A')}), .PORT_W_WR_EN({at['WE'] or unknown}), .PORT_W_WR_DATA({bus('D')}));")
+            continue
         for k in range(9):
             if k in b["address"] and b["address"][k] is None:
                 pins.append("1'b1")                      # unconnected (flow/m9kdecode.py): reads 1
@@ -339,8 +350,8 @@ def prove(top: str, path: str):
     so states unreachable from all-zero are not compared.  tests/test_proof_controls.py: a mutated LUT mask and a mutated register enable must
     stay unproven at every stage (Kepler on #88)."""
     import eqproof
-    if "C10LP_M9K_ROM" in open(path).read() or any(
-            c["type"] == "C10LP_M9K_ROM" for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
+    if "C10LP_M9K_R" in open(path).read() or any(
+            c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM") for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
         return prove_roms(top, path)
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
@@ -360,7 +371,7 @@ def prove_roms(top: str, path: str):
     """prove() for a design with M9K ROMs (#106): the blocks are cut out of both sides, contents compared here, clock and
     address proven equal (flow/m9kproof.py).  Same models and register pairing as above."""
     import m9kproof
-    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
+    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v yosys/c10lp_m9kram_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
               "read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
     mods = []
     with tempfile.TemporaryDirectory() as td:

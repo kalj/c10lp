@@ -72,6 +72,9 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None, proven: 
         r = m9kblock.read(rbf, site)
         if not r["used"]:
             continue
+        if ram_on() and m9kblock.read(rbf, site, ram=True)["mode"] != "rom":
+            decode_ram(rbf, site, explained, rowclocks, out)
+            continue
         bad, addr, mine = [], {}, set()
         if site not in proven["sites"]:                  # criterion 2 of #106: by the evidence, not by "routes exist"
             bad.append("no certified ROM identical to Quartus's build at this position yet")
@@ -105,6 +108,32 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None, proven: 
             out["set"] |= on | mine | {clk}
             out["clear"] |= off
     return out
+
+
+def ram_on() -> bool:
+    """C10LP_RAM106=1: RAMs in M9K blocks (#106, in development; needs Karl's decision before it is ever a default)"""
+    return enabled() and os.environ.get("C10LP_RAM106") == "1"
+
+
+def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: dict | None = None) -> None:
+    """decode() for one block that isn't a ROM: adds it to `out`.  Accepted: a 512x9 RAM, port A writing and port B reading, old data on a read
+    of the word being written (the one mode the cell C10LP_M9K_RAM describes), every input connected, the global clock."""
+    pins, mine, bad = ram_ports(rbf, site, table)
+    r = m9kblock.read(rbf, site, owned=mine | set(explained), ram=True)
+    bad += r["problems"]
+    if r["mode"] != "dual old":
+        bad.append(f"RAM mode {r['mode']}: not supported")
+    if r["layout"] != (18, 512) or any(w >> 9 for w in r["words"]):
+        bad.append(f"layout {r['layout']}: not a 512x9 RAM")
+    clk, (x, y) = clock_cell(site), m9kblock._site(site)
+    if r["clock"] != "BUF" or not m9kblock.is_set(rbf, clk) or (REGION[x], y) not in rowclocks:
+        bad.append("the block isn't clocked from the global clock")
+    out["blocks"][site] = {"kind": "ram", "words": r["words"], "pins": pins}
+    out["problems"] += [f"M9K {site}: {b}" for b in bad]
+    if r["layout"] == (18, 512) and r["clock"]:
+        on, off = m9kblock.block_cells(site, (18, 512), r["words"], r["clock"], r["mode"])
+        out["set"] |= on | mine | {clk}
+        out["clear"] |= off
 
 
 def ram_ports(rbf: bytes, site: str, table: dict | None = None) -> tuple[dict, set, list]:
