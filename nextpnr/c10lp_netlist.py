@@ -242,8 +242,9 @@ def main() -> int:
         for j, a in enumerate(r["addr"]):
             if a.startswith("1'b"):
                 # a constant address bit stays unconnected: an M9K address pin without a route reads 1, and Quartus
-                # (rom design's check build) leaves it so and stores the words there (the assembler does the same, for a
-                # bit tied to 1 too: npnr2asm.m9k_contents)
+                # (rom design's check build) leaves it so and stores the words there (the assembler does the same)
+                if a != "1'b0":
+                    raise SystemExit(f"{name}: address bit {j} tied to 1 not supported")
                 continue
             conn[f"A[{j}]"] = [bit(a)]
         for k, q in enumerate(r["data"]):
