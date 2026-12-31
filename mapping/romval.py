@@ -6,8 +6,8 @@ certify, decode from the bits, prove equivalent), then Quartus's build of the sa
   C10LP_GOALD=1 C10LP_ENTRY106=1 romval.py N SEED0 [--jobs J]   -> $RV_RES (default out/romval.json), one record per design
 
 Design i sits at the (SEED0 + i)-th ready site (out/m9k_strict.json), so consecutive seeds cover them all.  Random per design:
-contents, address source (counter, counter with a pin, shift register), and a readout in which every data bit has a place of its
-own, so that any swapped or missing bit changes the function.  A certified design that isn't bit-identical is a false
+contents, address source (counter, counter with a pin, shift register), and a readout in which every data bit that is read has a
+place of its own, so that any swapped or missing bit changes the function (with a rotation by 3 or 6, three bits may go unread).  A certified design that isn't bit-identical is a false
 certificate: exit code 1."""
 import concurrent.futures as cf
 import json

@@ -92,6 +92,27 @@ for what in ("contents bit", "two address pins swapped", "address pin tied to 1"
     check(f"{what}: not proven ({r[1]})", not r[0], r)
 r = P.prove(*pair(True))
 check(f"two ROMs with the same contents: proven ({r[1]})", r[0], r)
+# data bits nothing reads: in the first ROM (q0) bits 5, 6, 7 have no reader
+rd = {n: P.roms(gate)[n][0] for n in names}
+q0 = next(n for n in names if rd[n] == (0, 1, 2, 3, 4, 8))
+check("the data bits read are found (six of one ROM, all nine of the other)", sorted(map(len, rd.values())) == [6, 9], rd)
+
+
+def flipped(word, bit):
+    g = copy.deepcopy(gate)
+    v, i = P._init(g["cells"][q0]), 4607 - (9 * word + bit)
+    g["cells"][q0]["parameters"]["INIT"] = v[:i] + ("0" if v[i] == "1" else "1") + v[i + 1:]
+    return g
+
+
+r = [P.prove(gold, flipped(w, k)) for w, k in ((0, 5), (511, 7))]
+check("a contents bit in a column nobody reads doesn't matter", all(x[0] for x in r), r)
+r = [P.prove(gold, flipped(w, k)) for w, k in ((0, 4), (511, 8), (0, 0))]
+check("... one in the column next to it does", not any(x[0] for x in r), r)
+g = copy.deepcopy(gate)
+g["cells"]["reader"] = {"hide_name": 0, "type": "$_NOT_", "parameters": {}, "attributes": {}, "port_directions": {"A": "input", "Y": "output"},
+                        "connections": {"A": [g["cells"][q0]["connections"]["PORT_R_RD_DATA"][6]], "Y": [999999]}}
+check("one side reads a bit more: not proven", not P.prove(gold, g)[0])
 bad = copy.deepcopy(gate)
 del bad["cells"][names[0]]["connections"]["PORT_R_CLK"]
 try:
