@@ -21,10 +21,10 @@ In rd270156 the cell (923,85,7) of C4_X17_Y1_I54 -> C4_X17_Y0_I27 belonged to th
 
 | Entry | Own by variation | Own | Undecided | Companion's |
 |---|---|---|---|---|
-| Edge entry (29,433) | 26,589 | 2,840 | 2 | 0 |
+| Edge entry (29,433) | 26,531 | 2,900 | 2 | 0 |
 | M9K inputs (2,297) | 2,136 | 140 | 21 | 0 |
 
-- Edge entry: 2,901 hops have companions; the "own" figure (2,840) excludes the controls. The scan held 29,433 entry hops + 1 control + 60 released controls.
+- Edge entry: entry hops only. The scan also held 1 control hop and 60 released controls (58 own by variation, 1 own, 1 without uses; the control hop is companion's).
 - Edge entry cells: 5,069 own, 3 undecided, 1 companion's (the control).
 - M9K inputs: 48 of the 60 released controls have no uses in the M9K builds.
 - Undecided hops: `out_lists.json`.
