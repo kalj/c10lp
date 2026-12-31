@@ -35,8 +35,20 @@ NPNR = os.environ.get("NEXTPNR_BIN", os.path.join(HERE, "..", "nextpnr", "build"
 # thousands (rd410: 36,000 in 60 s).  Router1's cap was 5000 until 2026-12-31: at a ROM's address inputs an arc takes 0.3 s, so the
 # 900 s safety timeout always came first and the design never got a second seed (#106: 8 of 12 such ROMs certify with 600).
 R2_MAX_ITER = int(os.environ.get("C10LP_R2_MAXITER", "1000"))
+# The first attempt at each connection counts too, so the cap grows with the design: with 600 alone, one of more than 600 connections (the
+# UART: 765, SERV: 3,401) could never finish on router1.
 R1_MAX_ARCS = int(os.environ.get("C10LP_R1_MAXARCS", "600"))
-CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]
+R1_ARCS_EACH = 3
+
+
+def r1_cap(netlist: dict) -> int:
+    """router1's cap for a design: three routes per connection (an input bit that isn't a constant), at least R1_MAX_ARCS."""
+    n = sum(1 for m in netlist.get("modules", {}).values() for c in m.get("cells", {}).values() for p, bits in c.get("connections", {}).items()
+            if c["port_directions"].get(p) == "input" for b in bits if not isinstance(b, str))
+    return max(R1_MAX_ARCS, R1_ARCS_EACH * n)
+
+
+CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]      # route() sets router1's for the design
 
 
 R2_SEEDS = 4                                              # router2 seeds per round, independent of NPNR_PAR (#10)
@@ -102,6 +114,7 @@ def route(slow: dict) -> int:
     probed, widened = {}, {}
     regions_path = netlist.replace(".json", "_regions.json")
     regions = json.load(open(regions_path))
+    CAPS[-1] = str(r1_cap(json.load(open(netlist))))
     work = os.path.join(OUT, f"npnr_{top}_io_regions.json")
     routed, log = os.path.join(OUT, f"npnr_{top}_routed.json"), os.path.join(OUT, f"npnr_{top}.log")
     env = dict(os.environ, C10LP_REGION=region, C10LP_CELL_REGIONS=work)
