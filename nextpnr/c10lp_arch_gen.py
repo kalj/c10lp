@@ -33,6 +33,7 @@ import lutpos  # noqa: E402
 import router  # noqa: E402
 import routemap as R  # noqa: E402
 import switchmodel as S  # noqa: E402
+import tablefp  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 X, Y = 42, 30
@@ -626,10 +627,10 @@ def main() -> int:
                 pips[(sx, sy)] |= set(zip(chain, chain[1:]))
             n_m9k += 1
         print(f"  M9K: {n_m9k} ROM sites with library routes", flush=True)
-    # #106, strict mode with the M9K entry on (C10LP_ENTRY106=1, off by default): a 512x9 ROM at the sites where every pin has
+    # #106, strict mode with the M9K entry on (C10LP_ENTRY106, on by default): a 512x9 ROM at the sites where every pin has
     # a certified way in or out, and nothing but those switches (out/m9k_strict.json, mapping/m9ksites.py); all 9 data
     # bits.  No library paths: each switch joins a wire the fabric already has
-    if STRICT and os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY106") == "1":
+    if STRICT and tablefp.rom_on():
         msites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x_["ready"]}
         for site, ms in msites.items():
             sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
@@ -866,7 +867,6 @@ def main() -> int:
     dff.add_setup_hold("CLK", "SCLR", ClockEdge.RISING, ps(cellv("FF:sclr", 0.8)), TimingValue(50))
     dff.add_clock_out("CLK", "Q", ClockEdge.RISING, ps(tco))
     ch.write_bba(bba)
-    import tablefp                                       # the tables and flag this database was built from (issue #15)
     fp = tablefp.write(bba)
     print(f"{len(labs)} LAB tiles, {len(rep)} tile types, {npips} pips over the types -> {bba} (tables {fp})")
     return 0

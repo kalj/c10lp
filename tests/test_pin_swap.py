@@ -17,6 +17,10 @@ need = [os.path.join(HERE, "out", f) for f in ("ypnr_lock.rbf", "lock.json", "de
 if not all(map(os.path.exists, need)):
     print("SKIP: the lock example isn't built (make examples, goal D, STRICT=1)")
     sys.exit(0)
+if os.path.getmtime(need[2]) < os.path.getmtime(need[0]):
+    # make regress builds the same examples outside strict mode, without decoding them (31 Dec: a failure that looked like the design's)
+    print("the lock example was rebuilt without its decoder (make regress?): build it again, C10LP_GOALD=1 python3 flow/examples_check.py\nFAIL")
+    sys.exit(1)
 rbf, right, good = open(need[0], "rb").read(), dict(snetlist.PINS), True
 with tempfile.TemporaryDirectory() as td:
     for pair in [None, *itertools.combinations(sorted(right), 2)]:

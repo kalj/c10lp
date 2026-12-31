@@ -56,28 +56,52 @@ def reach(switches, m9):
     return spread(fw, [u for u in fw if u.startswith("LE_BUFFER_")]), spread(bw, lab)
 
 
-def labs_reached(fw, starts, limit=70, close=4) -> list | None:
+def line_les(dw) -> dict:
+    """{LAB line: the LEs with a LUT input it reaches}, from the LUT-input table (out/limux_dw.json: "LI|line|input|LE parity").  Not
+    LE13 / LE15 (nextpnr/region_row.py).  Two lines reach one parity only (14 the even LEs)."""
+    at = collections.defaultdict(set)
+    for k in dw:
+        t, ln, _i, par = k.split("|")
+        if t == "LI":
+            at[int(ln)] |= {n for n in range(16) if n % 2 == int(par) and n not in (13, 15)}
+    return at
+
+
+def labs_reached(fw, starts, limit=70, close=4, few=6, les=None) -> list | None:
     """None if a signal on these wires can be read in more than `limit` LABs, else the nearest of those LABs [[x, y], ...]: all
-    within as few wires as give at least `close` of them."""
-    seen, level, labs, near = set(starts), list(starts), set(), None
+    within as few wires as give at least `close` of them.  The same for a signal with a bottleneck: at most `few` new long wires
+    in the third step (q4 at X25_Y21: 1, at X13_Y25: 5; no design with a reader further away was routed there, 7 or more elsewhere).
+    les (line_les()): a LAB of which these lines reach only some LEs is given as those LEs, [x, y, LE] each (31 Dec: line 14 reaches even
+    LEs only, and a reader placed on an odd one can't be routed)."""
+    seen, level, labs, near, step = set(starts), list(starts), collections.defaultdict(set), None, 0
+
+    def found():
+        full = 14
+        return sorted(e for (x, y), n in labs.items() for e in ([[x, y]] if les is None or len(n) == full else [[x, y, k] for k in sorted(n)]))
     while level:
         up = []
         for w in level:
             m = re.match(r"LOCAL_INTERCONNECT_(X\d+_)Y", w)
             if m:
                 if m[1] not in BLOCK_COLS:
-                    labs.add(tuple(map(int, re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_", w).groups())))
+                    x, y, ln = map(int, re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)", w).groups())
+                    n = les.get(ln, set()) if les is not None else set()
+                    if n or les is None:                 # a line no LE can read is no way in
+                        labs[x, y] |= n
                 continue
             for n in fw.get(w, ()):
                 if n not in seen:
                     seen.add(n)
                     up.append(n)
+        step += 1
+        if near is None and len(labs) >= close:
+            near = found()
+        if step == 3 and near and sum(not w.startswith("LOCAL_") for w in up) <= few:
+            return near
         if len(labs) > limit:
             return None
-        if near is None and len(labs) >= close:
-            near = sorted(map(list, labs))
         level = up
-    return near or sorted(map(list, labs))
+    return near or found()
 
 
 def les_reaching(bw, wires, limit=16, most=40) -> list | None:
@@ -109,7 +133,7 @@ def match(want: dict) -> dict | None:
     return {p: ln for ln, p in at.items()} if all(place(p, set()) for p in sorted(want, key=lambda p: len(want[p]))) else None
 
 
-def build(entry, ports, bufs, switches) -> dict:
+def build(entry, ports, bufs, switches, dw) -> dict:
     src, dst = reach(switches, entry)
     lines = collections.defaultdict(lambda: collections.defaultdict(list))
     outs = collections.defaultdict(lambda: collections.defaultdict(list))
@@ -136,13 +160,13 @@ def build(entry, ports, bufs, switches) -> dict:
         if "->" in h and h not in entry:
             fw[h.split("->")[0]].append(h.split("->")[1])
             bw[h.split("->")[1]].append(h.split("->")[0])
-    sites = {}
+    sites, les = {}, line_les(dw)
     for s in sorted(set(lines) | set(outs), key=lambda s: tuple(map(int, re.findall(r"\d+", s)))):
         p = {k: {ln: c for ln, c in sorted(port[k].items()) if ln in lines[s]} for k in range(NA)}
         q = {b: [buf[b], outs[s].get(buf[b], [])] for b in range(ND)}
         used = sorted({ln for c in p.values() for ln in c})
         missing = [f"q{b}" for b in q if not q[b][1]] + ([] if match(p) else ["address"]) + (["clock"] if s in OTHER_CLOCK else [])
-        near = {b: labs_reached(fw, q[b][1]) for b in q if q[b][1]}
+        near = {b: labs_reached(fw, q[b][1], les=les) for b in q if q[b][1]}
         from_ = {k: les_reaching(bw, [u for ln in c for u in lines[s][ln]]) for k, c in p.items()}
         drive = les_reaching(bw, [u for k, c in p.items() if k not in from_ or not from_[k] for ln in c for u in lines[s][ln]], 999, 99999)
         sites[s] = {"drive": drive or [], "near": {b: n for b, n in near.items() if n}, "from": {k: n for k, n in from_.items() if n}, "ready": not missing, "missing": missing, "lines": {ln: lines[s][ln] for ln in used}, "ports": p, "outputs": q}
@@ -152,7 +176,7 @@ def build(entry, ports, bufs, switches) -> dict:
 def main() -> int:
     entry = {h for h in load(os.path.join(OUT, "entry106_codes.json")) if not h.startswith("_")}
     sites = build(entry, load(sys.argv[1])["codes"], load(sys.argv[2])["codes"],
-                  load(sys.argv[3] if len(sys.argv) > 3 else os.path.join(OUT, "strict_switches_goald.json")))
+                  load(sys.argv[3] if len(sys.argv) > 3 else os.path.join(OUT, "strict_switches_goald.json")), load(os.path.join(OUT, "limux_dw.json")))
     json.dump({"_about": "#106: mapping/m9ksites.py", "layout": LAYOUT, "sites": sites}, open(os.path.join(OUT, "m9k_strict.json"), "w"), indent=0)
     ok = [s for s in sites if sites[s]["ready"]]
     print(f"{len(ok)} of {len(sites)} sites ready: {' '.join(ok)}")

@@ -61,6 +61,24 @@ def roms(mod: dict) -> dict:
     return out
 
 
+def constant_pins(mod: dict) -> dict:
+    """The module with every constant address pin at 1: the word read then is moved to where that address points, and the words
+    no address reaches are 0.  (The same function; an unconnected pin of the block reads 1, so the bitstream's side has them at 1.)"""
+    mod = copy.deepcopy(mod)
+    for n, c in mod["cells"].items():
+        if c["type"] == ROM:
+            a = c["connections"]["PORT_R_ADDR"]
+            const = {k: b for k, b in enumerate(a) if isinstance(b, str)}
+            if set(const.values()) - {"0", "1"}:
+                raise ValueError(f"m9kproof: {n}: an address pin is undefined")
+            if const and len(a) == 9:
+                v, mask, val = _init(c), sum(1 << k for k in const), sum(1 << k for k, b in const.items() if b == "1")
+                word = lambda w: v[4608 - 9 * (w + 1):4608 - 9 * w]  # noqa: E731
+                c["parameters"]["INIT"] = "".join(word(w & ~mask | val) if w & mask == mask else "0" * 9 for w in reversed(range(512)))
+                c["connections"]["PORT_R_ADDR"] = ["1" if k in const else b for k, b in enumerate(a)]
+    return mod
+
+
 def pairings(gold: dict, gate: dict, limit: int = 24):
     """The ways to pair the ROMs with equal contents (one, unless two ROMs have the same contents), at most `limit`."""
     by = {}
@@ -100,6 +118,7 @@ PROVE = ("equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_si
 def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
     """Two modules (Yosys JSON, same ports) -> (proven, how or why not).  `load`: Yosys commands that read the
     simulation models of the other cells.  Raises if Yosys ends in anything but a proof or unproven points."""
+    gold, gate = constant_pins(gold), constant_pins(gate)
     a, b = roms(gold), roms(gate)
     last = f"contents: {len(a)} ROMs against {len(b)}, no pairing with equal contents"
     for way in pairings(a, b):

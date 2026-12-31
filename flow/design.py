@@ -27,9 +27,11 @@ import re
 import subprocess
 import sys
 
-import eqproof
-
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
+sys.path.insert(1, os.path.join(HERE, "lib"))
+import eqproof  # noqa: E402
+import tablefp  # noqa: E402
+
 OUT = os.path.join(HERE, "out")
 REGIONS = "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10"
 # C10LP_REGIONS overrides the placement regions ("x0,y0,x1,y1;..." tried in turn), e.g. one LAB for a strict build;
@@ -44,6 +46,21 @@ ONLY_INIT0 = "dfflegalize -cell $_DFFE_PN0P_ 0"
 # #96: a LAB has two clock enables, so a register file with one enable per word needs a LAB for every two words.  In a design
 # with many enables of a few registers each, those become logic, mostly in the LUT next to the register, which was unused
 FEW, MANY = 4, 16
+
+
+def unsupported_rom(src: str, top: str) -> str | None:
+    """Why a strict build can't put the design's ROMs into memory blocks (None: it can): one block a design, and only its top address pins
+    may be constant (#110)."""
+    pre = os.path.join(OUT, f"{top}_rom.json")
+    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog {src}; hierarchy -top {top}; proc; opt; memory -nomap; "
+                        f"memory_libmap -lib yosys/c10lp_m9k.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
+    if p.returncode:
+        return "Yosys can't map its memories to blocks"
+    blocks = [c for c in json.load(open(pre))["modules"][top]["cells"].values() if c["type"] == "C10LP_M9K_ROM"]
+    if len(blocks) != 1:
+        return f"{len(blocks)} memory blocks needed, one per design is supported" if blocks else "no memory of it fits a memory block"
+    tied = [k for k, b in enumerate(blocks[0]["connections"]["PORT_R_ADDR"]) if isinstance(b, str)]
+    return None if tied == list(range(9 - len(tied), 9)) else f"address bits {tied} are constant, only the top ones may be: #110"
 
 
 def small_enables(cells):
@@ -86,9 +103,12 @@ def main() -> int:
     # build doesn't use them: a ROM and a multiply synthesise into LUT logic (synth_intel -nodsp -nobram), which strict
     # mode certifies like any logic; the hard-block mapping stays in the developer flow (DEV_UNCERTIFIED=1)
     hard = "--strict" not in sys.argv
-    # #106 (in development, off by default): with the M9K entry on (C10LP_ENTRY106=1) a strict build uses an M9K for a ROM
-    rom_ok = hard or (os.environ.get("C10LP_ENTRY106") == "1" and os.environ.get("C10LP_GOALD") == "1")
+    # #106: with the M9K entry on (C10LP_ENTRY106, the default since 2026-12-31, Karl) a strict build uses an M9K for a ROM
+    rom_ok = hard or tablefp.rom_on()
     is_rom = "$readmem" in open(src).read() and rom_ok
+    why_logic = "the M9K and the embedded multiplier aren't certified yet: goal F" if not tablefp.rom_on() else "not certified as a hard block: goal F"
+    if is_rom and not hard and (why := unsupported_rom(src, top)):
+        is_rom, why_logic = False, why                   # built as logic, as every ROM was before the default changed
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
     # a multiply ("*") goes to an embedded multiplier (yosys/c10lp_mul_map.v, M10)
@@ -134,7 +154,7 @@ def main() -> int:
                 les = sum(1 for c in json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
                           if c["type"] == "cyclone10lp_lcell_comb")
                 what = "; ".join([f"memory {m}" for m in mems] + [f"multiply {m}" for m in muls])
-                print(f"NOTE: built as logic: {what} (the M9K and the embedded multiplier aren't certified yet: goal F); "
+                print(f"NOTE: built as logic: {what} ({why_logic}); "
                       f"the synthesised design has {les} LUTs")
     if os.environ.get("C10LP_NO_ENA") == "1":
         # the netlist with enables as logic, proven equivalent to the normal synthesis (registers paired by the
@@ -166,7 +186,6 @@ def main() -> int:
     strict = "--strict" in sys.argv
     # the chip database must have been built from the current tables and with the current goal-D flag (issue #15)
     sys.path.insert(0, os.path.join(HERE, "lib"))
-    import tablefp
     tablefp.require(os.path.join(OUT, "chipdb-strict.bba" if strict else "chipdb-10CL016.bba"),
                     ("C10LP_GOALD=1 " if tablefp.goald() else "") + ("make strict-db" if strict else "make chipdb"),
                     dict(os.environ, C10LP_STRICT="1") if strict else None)

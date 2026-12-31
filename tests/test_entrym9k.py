@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#106's M9K output entry (mapping/entrym9k.py, C10LP_ENTRY106, off by default).
+"""#106's M9K output entry (mapping/entrym9k.py, C10LP_ENTRY106, on by default).
   1. the rules on a synthetic candidate: the good one is taken, each single fault keeps it out;
   2. (with out/entry106_*.json only) flag off: none is certified; flag on: all are, in the entry's own tier; no code is
      shared between two entry switches, and none shares a cell with a certified switch into another wire."""
@@ -68,7 +68,12 @@ with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
     f.flush()
     got = E.E.findings(f.name)
 check("a findings file: classes, hops and lists are read, 'look at' sections aren't", got == {"A->B", "C->D", "E->F", "I->J"}, got)
-check("the flag is off by default", "entry106" not in S.entries() and "C10LP_ENTRY106" not in tablefp.settings())
+check("by default as tablefp.ROM_DEFAULT says, in the certifier and in the fingerprint",
+      ("entry106" in S.entries()) == ("C10LP_ENTRY106" in tablefp.settings()) == (tablefp.ROM_DEFAULT == "1"))
+G = {"C10LP_GOALD": "1"}
+check("the setting overrules the default, and goal D is needed", tablefp.rom_on({**G, "C10LP_ENTRY106": "1"}) and not tablefp.rom_on({**G, "C10LP_ENTRY106": "0"})
+      and not tablefp.rom_on({"C10LP_ENTRY106": "1"}) and tablefp.rom_on({**G, "C10LP_ENTRY106": ""}) == tablefp.rom_on(G) == (tablefp.ROM_DEFAULT == "1"))
+os.environ["C10LP_ENTRY106"] = "0"
 
 p = os.path.join(HERE, "out", "entry106_codes.json")
 if not os.path.exists(p):
@@ -80,7 +85,7 @@ else:
     check(f"flag off: none of the {len(d)} is certified", not bad, bad[:2])
     os.environ["C10LP_ENTRY106"] = "1"
     on = C.Strict(S.Model())
-    bad = [h for h in d if on.status(*h.split("->")) != "measured in the corpus, held out (goal D)"]
+    bad = [h for h in d if not on.status(*h.split("->")).startswith("measured in the corpus, held out; ")]
     check("flag on: all are, in the entry's own tier", not bad, bad[:2])
     by = collections.defaultdict(set)
     for h, c in d.items():

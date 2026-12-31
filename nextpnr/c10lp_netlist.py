@@ -26,6 +26,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 import asm  # noqa: E402
+import tablefp  # noqa: E402
 import ynet  # noqa: E402
 import ypnr  # noqa: E402
 
@@ -36,8 +37,8 @@ RADIUS = 6                                                # LABs (Manhattan) aro
 
 
 def strict_rom() -> bool:
-    """#106: ROMs in strict mode, with the M9K entry on (off by default)."""
-    return all(os.environ.get(k) == "1" for k in ("C10LP_STRICT", "C10LP_GOALD", "C10LP_ENTRY106"))
+    """#106: ROMs in strict mode, with the M9K entry on (the default)."""
+    return os.environ.get("C10LP_STRICT") == "1" and tablefp.rom_on()
 
 
 def _certified_out_starts(ssp: str, lib_out: dict) -> set:
@@ -76,7 +77,10 @@ def strict_rom_site(design: dict, roms: dict):
         return None, {}, {}
     if len(roms) > 1:
         raise SystemExit("one ROM per design")
-    sites = {s: x for s, x in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x["ready"]}
+    proven = json.load(open(os.path.join(HERE, "out", "entry106_seen.json")))["sites"]           # the decoder refuses the others
+    if os.environ.get("C10LP_ROM_SITE_NEW") == "1":      # to collect the first evidence at a site
+        proven = None
+    sites = {s: x for s, x in json.load(open(os.path.join(HERE, "out", "m9k_strict.json")))["sites"].items() if x["ready"] and (proven is None or s in proven)}
     pos = lambda s: tuple(map(int, re.match(r"X(\d+)_Y(\d+)$", s).groups()))  # noqa: E731
     ready = sorted(sites, key=lambda s: (abs(pos(s)[0] - 6) + abs(pos(s)[1] - 6), s))
     want, skip = os.environ.get("C10LP_ROM_SITE"), int(os.environ.get("C10LP_ROM_SKIP", "0"))
@@ -239,6 +243,10 @@ def main() -> int:
         conn = {"CLK": [bit(r["clk"])]}
         if r["clk"] != clk:
             raise SystemExit(f"{name}: the ROM's clock must be the design's clock")
+        tied = [j for j, a in enumerate(r["addr"]) if a.startswith("1'b")]
+        if strict_rom() and tied != list(range(9 - len(tied), 9)):
+            raise SystemExit(f"{name}: address bits {tied} are constant: only the top ones may be (a ROM of fewer words), Quartus "
+                             "connects lower ones differently and there is no build to compare with")
         for j, a in enumerate(r["addr"]):
             if a.startswith("1'b"):
                 # a constant address bit stays unconnected: an M9K address pin without a route reads 1, and Quartus

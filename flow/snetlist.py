@@ -247,6 +247,9 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         nm = "rom_" + site[1:].replace("_Y", "_")
         pins = []
         for k in range(9):
+            if k in b["address"] and b["address"][k] is None:
+                pins.append("1'b1")                      # unconnected (flow/m9kdecode.py): reads 1
+                continue
             s_ = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['address'].get(k)}")
             pins.append(s_ or "1'b1")
             if s_ is None:
@@ -401,19 +404,35 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     import eqproof
     models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
               "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
-    if "C10LP_M9K_ROM" in open(net or f"out/{top}.json").read():
+    rom = "C10LP_M9K_ROM" in open(net or f"out/{top}.json").read()
+    if rom:
         models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
     load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
             f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; "
             f"splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
 
-    def run(cmd, limit=limit):
+    def run(cmd, limit=limit, load=None):
         try:
-            return eqproof.run(load, cmd, timeout=limit)
+            return eqproof.run(load or whole_load(), cmd, timeout=limit)
         except subprocess.TimeoutExpired:
             return subprocess.CompletedProcess([], None, "", f"stopped after {limit} s\n")
+    whole_load = lambda: load  # noqa: E731               # `load` grows below (the register pairs)
     compare = 5 * limit                                  # for the two comparisons a certificate without a proof rests on
     two, joint, ten, miter = _methods(eqproof)
+    if rom:
+        # Kepler, #106 1a: contents compared exactly, the rest proven with the arrays cut out.  Contents that don't match: refused; a
+        # proof tried and failed: refused, unless the whole designs are proven equal below
+        answer, why, p = _source_roms(models, src, top, net or f"out/{top}.json", limit, run)
+        if answer is not None:
+            return answer, why, p
+        for how, cmd in (two, joint, ten) if why.kind == "failed" else ():
+            q = run(cmd)
+            if q.returncode == 0:
+                return True, how, q
+        if why.kind == "failed":
+            return None, why, p
+    # Kepler, #106: what the note of a design with a ROM says that the general one doesn't
+    known = "memory contents compared, addresses not proven in time; " if rom else ""
     simulated = 100_000                                  # cycles of the long simulation
     late = False                                         # did a step run out of time?
     for how, cmd in (two, joint):                        # the quick ones first; the searches below can take minutes on a large design
@@ -477,8 +496,48 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     if (slow or late) and (slow or found is not False or far != f"{simulated} cycles"):
         return None, Reason("not compared", "the source could not be compared in time: " + (f"the first {cycles} cycles weren't searched in {compare} s; "
                                                                                              if slow else "") + seen), p
-    return None, (Reason("timeout", f"no proof in time ({limit} s a step); " + seen) if late
+    return None, (Reason("timeout", f"no proof in time ({limit} s a step); " + known + seen) if late
                   else Reason("failed", "proof attempted and failed; " + seen)), p
+
+
+def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> tuple:
+    """prove_source() of a netlist with ROM blocks, their arrays cut out of both sides (flow/srcrom.py): (True, how, run), (False, ..) if a
+    block's contents are no source memory's, else (None, Reason "failed" or "timeout", run)."""
+    import eqproof
+    import srcrom
+    none = subprocess.CompletedProcess([], 1, "", "")
+    late, p, ways = False, none, 0
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            for load, last in srcrom.loads(models, src, top, net, td, limit):
+                ways += 1
+                two, joint, ten, miter = _methods(eqproof)
+                for how, cmd in (two, joint, ten, miter) if last else (two, joint):
+                    p = run(cmd, load=load)
+                    late |= p.returncode is None
+                    if p.returncode == 0:
+                        return True, f"memory contents compared, arrays cut out; {how}", p
+                if not last:
+                    continue
+                try:
+                    pairs = eqproof.pairs_by_simulation(load, "K", timeout=limit)
+                except (subprocess.SubprocessError, KeyError, StopIteration):
+                    pairs = []
+                for side, mod in enumerate(("gold", "gate")) if pairs else ():
+                    load += f"cd {mod}; " + "".join(f"rename {q[side]} pair_{i}; " for i, q in enumerate(pairs)) + "cd ..; "
+                for how, cmd in (two, joint, ten) if pairs else ():
+                    p = run(cmd, load=load)
+                    late |= p.returncode is None
+                    if p.returncode == 0:
+                        return True, "memory contents compared, arrays cut out; " + how.replace("by name", "by simulation"), p
+        except srcrom.Unpaired as e:
+            return False, Reason("different", f"memory contents: {e}"), none
+        except subprocess.TimeoutExpired:
+            return False, Reason("not compared", f"memory contents: not read in {limit} s"), none
+    if not ways:
+        return False, Reason("different", "memory contents: two blocks for one memory of the source"), none
+    return None, (Reason("timeout", f"no proof in time ({limit} s a step), memory contents equal") if late
+                  else Reason("failed", "proof attempted and failed, memory contents equal")), p
 
 
 def source_refused(answer, why: str) -> bool:

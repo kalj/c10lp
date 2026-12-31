@@ -394,6 +394,8 @@ class Strict:
         # #74 (Kepler): the edge entry's switches already used in an identical design; C10LP_ENTRY74_SEEN=1 certifies only those
         self.edge, self.edge_seen = frozenset(), frozenset()
         self.edge_only_seen = os.environ.get("C10LP_ENTRY74_SEEN") == "1"
+        # #106 (Kepler): the same for the M9K entry
+        self.m9k_seen = frozenset(load("entry106_seen.json")["seen"]) if "entry106" in S.entries() else frozenset()
         if "entry74" in S.entries():
             self.edge, self.edge_seen = frozenset(load("entry74_keys.json")["heldout"]), frozenset(load("entry74_seen.json")["seen"])
         for _nm in S.entries():
@@ -687,7 +689,9 @@ class Strict:
             d_ = self.heldout[f"{u}->{v}"]
             if d_.get("held-out uses", 0) >= 10 and sorted(map(tuple, cells)) == sorted(map(tuple, d_["cells"])):
                 if f"{u}->{v}" not in self.edge:         # #106's M9K entry
-                    return "measured in the corpus, held out (goal D)"
+                    if f"{u}->{v}" in self.m9k_seen:
+                        return "measured in the corpus, held out; used in an identical design (goal D)"
+                    return "measured in the corpus, held out; sweep, dual; not yet used in an identical design (goal D)"
                 if f"{u}->{v}" in self.edge_seen:
                     return "measured in the corpus, held out; used in an identical design (goal D)"
                 return ("measured in the corpus, held out; sweep, dual, rate, block, companion; not yet used in an identical "

@@ -29,6 +29,7 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 import asm  # noqa: E402
 import rcfforce as F  # noqa: E402
 import switchmodel as S  # noqa: E402
+import tablefp  # noqa: E402
 import ypnr  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
@@ -107,7 +108,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
             raise SystemExit(f"M9K X{sx}Y{sy}: no cell at ({f}, {r})")
         cells_v[c] = v
     fixed = json.load(open(os.path.join(OUT, "m9k_fixed.json")))
-    if all(os.environ.get(k) == "1" for k in ("C10LP_STRICT", "C10LP_GOALD", "C10LP_ENTRY106")):
+    if os.environ.get("C10LP_STRICT") == "1" and tablefp.rom_on():
         # #106, strict mode: the switches come from the model like any other; here only the block's own cells: its
         # configuration (lib/m9kblock.py: 512x9, global clock) and each address pin's port code (out/m9k_strict.json)
         import m9kblock as MB
@@ -170,11 +171,13 @@ def m9k_contents(sx: int, sy: int, sd: dict):
     def post(data: bytes) -> bytes:
         buf = bytearray(data)
         hs = lutpatch.header_sum(data)
-        # unconnected (constant) address bits read 1: logical word w sits at w | those bits (Quartus does the same)
+        # unconnected (constant) address bits read 1, whatever the constant: the words with the constants' values in those bits,
+        # the only ones the design can address, sit at w | those bits (Quartus does the same)
         ones = sum(1 << j for j, a_ in enumerate(rom["addr"]) if a_.startswith("1'b"))
+        value = sum(1 << j for j, a_ in enumerate(rom["addr"]) if a_ == "1'b1")
         for w, val in enumerate(rom["init"]):
-            if w & ones:
-                continue                                 # only the words the design can address
+            if w & ones != value:
+                continue
             for b in rbits:
                 if val >> b & 1:
                     f, p, pl = m9kpatch.cell(site, w | ones, b)

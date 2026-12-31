@@ -113,6 +113,40 @@ g = copy.deepcopy(gate)
 g["cells"]["reader"] = {"hide_name": 0, "type": "$_NOT_", "parameters": {}, "attributes": {}, "port_directions": {"A": "input", "Y": "output"},
                         "connections": {"A": [g["cells"][q0]["connections"]["PORT_R_RD_DATA"][6]], "Y": [999999]}}
 check("one side reads a bit more: not proven", not P.prove(gold, g)[0])
+
+# constant address pins (a ROM of fewer words): the bitstream's side has them at 1, with word w at w | those bits
+def tied(const, move, wrong=None):
+    """prove(): gold with the pins of ROM q0 in const ({pin: "0" or "1"}) tied; gate with them at 1 and the words moved by move(w)."""
+    a, b = copy.deepcopy(gold), copy.deepcopy(gate)
+    words = [int(P._init(gate["cells"][q0])[4608 - 9 * (w + 1):4608 - 9 * w], 2) for w in range(512)]
+    other = next(n for n in a["cells"] if a["cells"][n]["type"] == P.ROM and P._init(a["cells"][n]) == P._init(gate["cells"][q0]))
+    new = [0] * 512
+    for w in range(512):
+        if all(str(w >> k & 1) == v for k, v in const.items()):
+            new[move(w)] = words[w]
+    if wrong is not None:
+        new[wrong] ^= 1
+    b["cells"][q0]["parameters"]["INIT"] = "".join(format(w, "09b") for w in reversed(new))
+    for k, v in const.items():
+        a["cells"][other]["connections"]["PORT_R_ADDR"][k] = v
+        b["cells"][q0]["connections"]["PORT_R_ADDR"][k] = "1"
+    return P.prove(a, b)
+
+
+hi = 0b111110000
+r = [tied({k: "0" for k in range(4, 9)}, lambda w: w | hi), tied({8: "1"}, lambda w: w), tied({0: "0", 3: "1", 8: "0"}, lambda w: w | 0b100001001)]
+check("16 words with five pins at 0, 256 with one at 1, 64 with three mixed: proven", all(x[0] for x in r), r)
+r = [tied({k: "0" for k in range(4, 9)}, lambda w: w), tied({8: "1"}, lambda w: w & 255), tied({k: "0" for k in range(4, 9)}, lambda w: w | hi, hi | 5)]
+check("... with the words left at w, the other half's place, or one bit changed: not proven", not any(x[0] for x in r), r)
+r = tied({k: "0" for k in range(4, 9)}, lambda w: w | hi, 5)
+check("... a bit changed in a word no address reaches doesn't matter", r[0], r)
+x = copy.deepcopy(gate)
+x["cells"][q0]["connections"]["PORT_R_ADDR"][8] = "x"
+try:
+    P.prove(gold, x)
+    check("an undefined address pin is refused", False)
+except ValueError:
+    check("an undefined address pin is refused", True)
 bad = copy.deepcopy(gate)
 del bad["cells"][names[0]]["connections"]["PORT_R_CLK"]
 try:

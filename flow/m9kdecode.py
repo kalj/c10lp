@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """#106 (F2): the M9K blocks of a bitstream, for the independent decoder (flow/sdecode.py), with the M9K entry on
-(C10LP_ENTRY106=1 with C10LP_GOALD=1; off by default).  From the bits alone, for each of the 56 sites whose block is used:
+(C10LP_ENTRY106 with C10LP_GOALD=1; on by default since 2026-12-31).  From the bits alone, for each of the 56 sites whose block is used:
   configuration, contents  lib/m9kblock.py: every named cell at its value, every other set cell of the block's band explained
-  address pins             each pin's port code (out/m9k_strict.json, two cells): exactly one line per pin
+  address pins             each pin's port code (out/m9k_strict.json, two cells): exactly one line per pin, or none of its codes'
+                           cells set: the pin is unconnected and reads 1 (a ROM of fewer than 512 words; Quartus's builds of such
+                           ROMs hold word w at w | those bits, and examples/rom.v read right on the board, 16 of 16).  Only the
+                           top pins: a lower constant address bit Quartus connects to a constant, so there is no build to compare with
   clock                    the global clock's cell for the block, and the row clock select of its region (the decoder's rule)
-Only a 512x9 ROM with all nine address pins connected is accepted; whatever doesn't fit is a problem, and a problem means no
+Only a 512x9 ROM is accepted; whatever doesn't fit is a problem, and a problem means no
 certificate.
 
 What this rests on (Kepler's review, #106, 31 Dec):
@@ -22,6 +25,7 @@ import json
 import os
 
 import m9kblock
+import tablefp
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "out")
@@ -31,13 +35,18 @@ REGION = {13: 13, 25: 21}                              # the row clock region of
 
 
 def enabled() -> bool:
-    return os.environ.get("C10LP_GOALD") == "1" and os.environ.get("C10LP_ENTRY106") == "1"
+    return tablefp.rom_on()
 
 
 def entry_switches() -> dict:
     """{(source, destination): cells} of the M9K entry."""
     d = json.load(open(os.path.join(OUT, "entry106_codes.json")))
     return {tuple(h.split("->")): frozenset(tuple(c) for c in cells) for h, cells in d.items() if not h.startswith("_")}
+
+
+def evidence() -> dict:
+    """out/entry106_seen.json: the sites, switches and port codes used in a design identical to Quartus's build (mapping/m9kused.py)."""
+    return json.load(open(os.path.join(OUT, "entry106_seen.json")))
 
 
 def port_codes() -> dict:
@@ -53,24 +62,32 @@ def clock_cell(site: str) -> tuple:
     return (m9kblock.m9kpatch.F[x] + f, *m9kblock._positions(y)[u])
 
 
-def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None) -> dict:
-    """{"blocks": {site: {"words", "address": {bit: line}}}, "set": cells, "clear": cells, "problems": [texts]}.
+def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None, proven: dict | None = None) -> dict:
+    """{"blocks": {site: {"words", "address": {bit: line, None if unconnected}}}, "set": cells, "clear": cells, "problems": [texts]}.
     explained: the cells of the decoded switches; rowclocks: {(region, row)} of the decoded row clock selects."""
     ports = port_codes() if ports is None else ports
+    proven = evidence() if proven is None else proven
     out = {"blocks": {}, "set": set(), "clear": set(), "problems": []}
     for site in SITES:
         r = m9kblock.read(rbf, site)
         if not r["used"]:
             continue
         bad, addr, mine = [], {}, set()
+        if site not in proven["sites"]:                  # criterion 2 of #106: by the evidence, not by "routes exist"
+            bad.append("no certified ROM identical to Quartus's build at this position yet")
         for k in range(9):
             hit = [ln for ln, c in ports.get(site, {}).get(k, {}).items() if all(m9kblock.is_set(rbf, x) for x in c)]
             if len(hit) == 1:
                 addr[k] = hit[0]
                 mine |= ports[site][k][hit[0]]
+            elif not hit and k in ports.get(site, {}) and not any(m9kblock.is_set(rbf, x) for c in ports[site][k].values() for x in c):
+                addr[k] = None                           # unconnected.  A cell of a code not in the table is a bit without a name: a problem
             else:
                 bad.append(f"address pin {k}: {'no line' if not hit else f'lines {hit}'} decoded")
-        if len(set(addr.values())) != len(addr):
+        used = [ln for ln in addr.values() if ln is not None]
+        if [k for k in addr if addr[k] is None] != list(range(len(used), 9)):
+            bad.append(f"unconnected address pins {[k for k in addr if addr[k] is None]}: not the top ones only")
+        if len(set(used)) != len(used):
             bad.append("two address pins on one line")
         clk = clock_cell(site)
         r = m9kblock.read(rbf, site, owned=mine | set(explained))
@@ -80,7 +97,8 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None) -> dict:
         x, y = m9kblock._site(site)
         if r["clock"] != "BUF" or not m9kblock.is_set(rbf, clk) or (REGION[x], y) not in rowclocks:
             bad.append("the block isn't clocked from the global clock")
-        out["blocks"][site] = {"words": r["words"], "address": addr}
+        new = [k for k, ln in addr.items() if ln is not None and ln not in proven["ports"].get(site, {}).get(str(k), [])]
+        out["blocks"][site] = {"words": r["words"], "address": addr, "new ports": new}
         out["problems"] += [f"M9K {site}: {b}" for b in bad]
         if r["layout"] == (18, 512) and r["clock"]:
             on, off = m9kblock.block_cells(site, (18, 512), r["words"], r["clock"])
