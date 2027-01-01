@@ -1,0 +1,408 @@
+{
+ "_about": "#106 forcing run (research/106-multi c51f5f7, C10LP_RAM_UNSEEN=1, C10LP_PREFER = the listed unused RAM entry switches, 383 in round 1, 348 in round 2). Listed switches used by a certified design whose two bitstreams compare identical (rechecked here): switch -> designs. Names only.",
+ "seen": {
+  "C4_X13_Y10_N0_I12->LOCAL_INTERCONNECT_X13_Y10_N0_I0": [
+   "rv901003 (round 1a)",
+   "rv901009 (round 1a)",
+   "rv901015 (round 1a)",
+   "rv901303 (round 1b)",
+   "rv901309 (round 1b)",
+   "rv901315 (round 1b)",
+   "rv901603 (round 1c)",
+   "rv901609 (round 1c)",
+   "rv901615 (round 1c)"
+  ],
+  "C4_X13_Y10_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I7": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901304 (round 1b)",
+   "rv901310 (round 1b)",
+   "rv901316 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "C4_X13_Y10_N0_I22->LOCAL_INTERCONNECT_X13_Y11_N0_I45": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901304 (round 1b)",
+   "rv901310 (round 1b)",
+   "rv901316 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "C4_X13_Y8_N0_I20->LOCAL_INTERCONNECT_X13_Y9_N0_I11": [
+   "rv901002 (round 1a)",
+   "rv901008 (round 1a)",
+   "rv901014 (round 1a)",
+   "rv901302 (round 1b)",
+   "rv901308 (round 1b)",
+   "rv901314 (round 1b)",
+   "rv901602 (round 1c)",
+   "rv901608 (round 1c)",
+   "rv901614 (round 1c)"
+  ],
+  "C4_X25_Y7_N0_I8->LOCAL_INTERCONNECT_X25_Y10_N0_I11": [
+   "rv901000 (round 1a)",
+   "rv901006 (round 1a)",
+   "rv901012 (round 1a)",
+   "rv901018 (round 1a)",
+   "rv901300 (round 1b)",
+   "rv901306 (round 1b)",
+   "rv901312 (round 1b)",
+   "rv901318 (round 1b)",
+   "rv901600 (round 1c)",
+   "rv901606 (round 1c)",
+   "rv901612 (round 1c)",
+   "rv901618 (round 1c)"
+  ],
+  "C4_X25_Y8_N0_I12->LOCAL_INTERCONNECT_X25_Y9_N0_I0": [
+   "rv901005 (round 1a)",
+   "rv901011 (round 1a)",
+   "rv901017 (round 1a)",
+   "rv901305 (round 1b)",
+   "rv901311 (round 1b)",
+   "rv901317 (round 1b)",
+   "rv901605 (round 1c)",
+   "rv901611 (round 1c)",
+   "rv901617 (round 1c)"
+  ],
+  "C4_X25_Y8_N0_I8->LOCAL_INTERCONNECT_X25_Y11_N0_I11": [
+   "rv901001 (round 1a)",
+   "rv901007 (round 1a)",
+   "rv901013 (round 1a)",
+   "rv901019 (round 1a)",
+   "rv901301 (round 1b)",
+   "rv901307 (round 1b)",
+   "rv901313 (round 1b)",
+   "rv901319 (round 1b)",
+   "rv901601 (round 1c)",
+   "rv901607 (round 1c)",
+   "rv901613 (round 1c)",
+   "rv901619 (round 1c)"
+  ],
+  "LOCAL_INTERCONNECT_X25_Y11_N0_I25->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": [
+   "rv901307 (round 1b)"
+  ],
+  "M4K_BUFFER_X13_Y9_N0_I26->LOCAL_INTERCONNECT_X12_Y9_N0_I12": [
+   "rv902310 (round 2b)"
+  ],
+  "R4_X10_Y11_N0_I2->LOCAL_INTERCONNECT_X13_Y11_N0_I52": [
+   "rv902006 (round 2a)"
+  ],
+  "R4_X11_Y11_N0_I30->LOCAL_INTERCONNECT_X13_Y11_N0_I27": [
+   "rv901304 (round 1b)",
+   "rv901316 (round 1b)"
+  ],
+  "R4_X11_Y11_N0_I30->LOCAL_INTERCONNECT_X13_Y11_N0_I74": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901310 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "R4_X11_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I47": [
+   "rv901002 (round 1a)",
+   "rv901008 (round 1a)",
+   "rv901014 (round 1a)",
+   "rv901302 (round 1b)",
+   "rv901308 (round 1b)",
+   "rv901314 (round 1b)",
+   "rv901602 (round 1c)",
+   "rv901608 (round 1c)",
+   "rv901614 (round 1c)"
+  ],
+  "R4_X12_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I0": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901304 (round 1b)",
+   "rv901310 (round 1b)",
+   "rv901316 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "R4_X12_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I40": [
+   "rv902000 (round 2a)",
+   "rv902006 (round 2a)",
+   "rv902012 (round 2a)",
+   "rv902018 (round 2a)",
+   "rv902300 (round 2b)",
+   "rv902306 (round 2b)",
+   "rv902312 (round 2b)",
+   "rv902318 (round 2b)",
+   "rv902600 (round 2c)",
+   "rv902606 (round 2c)",
+   "rv902612 (round 2c)",
+   "rv902618 (round 2c)"
+  ],
+  "R4_X12_Y11_N0_I19->LOCAL_INTERCONNECT_X13_Y11_N0_I17": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901304 (round 1b)",
+   "rv901310 (round 1b)",
+   "rv901316 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "R4_X12_Y11_N0_I20->LOCAL_INTERCONNECT_X13_Y11_N0_I54": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901304 (round 1b)",
+   "rv901310 (round 1b)",
+   "rv901316 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "R4_X12_Y11_N0_I31->LOCAL_INTERCONNECT_X13_Y11_N0_I14": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901304 (round 1b)",
+   "rv901310 (round 1b)",
+   "rv901316 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "R4_X12_Y9_N0_I18->LOCAL_INTERCONNECT_X13_Y9_N0_I40": [
+   "rv901002 (round 1a)",
+   "rv901008 (round 1a)",
+   "rv901014 (round 1a)",
+   "rv901302 (round 1b)",
+   "rv901308 (round 1b)",
+   "rv901314 (round 1b)",
+   "rv901602 (round 1c)",
+   "rv901608 (round 1c)",
+   "rv901614 (round 1c)"
+  ],
+  "R4_X12_Y9_N0_I29->LOCAL_INTERCONNECT_X13_Y9_N0_I26": [
+   "rv901002 (round 1a)",
+   "rv901008 (round 1a)",
+   "rv901014 (round 1a)",
+   "rv901302 (round 1b)",
+   "rv901308 (round 1b)",
+   "rv901602 (round 1c)"
+  ],
+  "R4_X12_Y9_N0_I29->LOCAL_INTERCONNECT_X13_Y9_N0_I72": [
+   "rv901314 (round 1b)",
+   "rv901608 (round 1c)",
+   "rv901614 (round 1c)"
+  ],
+  "R4_X13_Y10_N0_I30->LOCAL_INTERCONNECT_X13_Y10_N0_I43": [
+   "rv901003 (round 1a)",
+   "rv901009 (round 1a)",
+   "rv901015 (round 1a)",
+   "rv901303 (round 1b)",
+   "rv901309 (round 1b)",
+   "rv901315 (round 1b)",
+   "rv901603 (round 1c)",
+   "rv901609 (round 1c)"
+  ],
+  "R4_X13_Y11_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I0": [
+   "rv902000 (round 2a)",
+   "rv902006 (round 2a)",
+   "rv902012 (round 2a)",
+   "rv902018 (round 2a)",
+   "rv902300 (round 2b)",
+   "rv902306 (round 2b)",
+   "rv902312 (round 2b)",
+   "rv902318 (round 2b)",
+   "rv902600 (round 2c)",
+   "rv902606 (round 2c)",
+   "rv902612 (round 2c)",
+   "rv902618 (round 2c)"
+  ],
+  "R4_X13_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I40": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901304 (round 1b)",
+   "rv901310 (round 1b)",
+   "rv901316 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "R4_X13_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I52": [
+   "rv901002 (round 1a)",
+   "rv901008 (round 1a)",
+   "rv901014 (round 1a)",
+   "rv901302 (round 1b)",
+   "rv901308 (round 1b)",
+   "rv901314 (round 1b)",
+   "rv901602 (round 1c)",
+   "rv901608 (round 1c)",
+   "rv901614 (round 1c)"
+  ],
+  "R4_X13_Y9_N0_I26->LOCAL_INTERCONNECT_X13_Y9_N0_I23": [
+   "rv901008 (round 1a)",
+   "rv901602 (round 1c)",
+   "rv901608 (round 1c)",
+   "rv901614 (round 1c)"
+  ],
+  "R4_X13_Y9_N0_I26->LOCAL_INTERCONNECT_X13_Y9_N0_I66": [
+   "rv901002 (round 1a)",
+   "rv901014 (round 1a)",
+   "rv901302 (round 1b)",
+   "rv901308 (round 1b)",
+   "rv901314 (round 1b)"
+  ],
+  "R4_X13_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I13": [
+   "rv901008 (round 1a)",
+   "rv901014 (round 1a)",
+   "rv901308 (round 1b)"
+  ],
+  "R4_X13_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I45": [
+   "rv901002 (round 1a)",
+   "rv901302 (round 1b)",
+   "rv901314 (round 1b)",
+   "rv901602 (round 1c)",
+   "rv901608 (round 1c)",
+   "rv901614 (round 1c)"
+  ],
+  "R4_X14_Y11_N0_I20->LOCAL_INTERCONNECT_X13_Y11_N0_I2": [
+   "rv901004 (round 1a)",
+   "rv901010 (round 1a)",
+   "rv901016 (round 1a)",
+   "rv901304 (round 1b)",
+   "rv901310 (round 1b)",
+   "rv901316 (round 1b)",
+   "rv901604 (round 1c)",
+   "rv901610 (round 1c)",
+   "rv901616 (round 1c)"
+  ],
+  "R4_X24_Y11_N0_I28->LOCAL_INTERCONNECT_X25_Y11_N0_I25": [
+   "rv901307 (round 1b)"
+  ],
+  "R4_X25_Y10_N0_I31->LOCAL_INTERCONNECT_X25_Y10_N0_I45": [
+   "rv901000 (round 1a)",
+   "rv901006 (round 1a)",
+   "rv901012 (round 1a)",
+   "rv901018 (round 1a)",
+   "rv901300 (round 1b)",
+   "rv901306 (round 1b)",
+   "rv901312 (round 1b)",
+   "rv901318 (round 1b)",
+   "rv901600 (round 1c)",
+   "rv901606 (round 1c)",
+   "rv901612 (round 1c)",
+   "rv901618 (round 1c)"
+  ],
+  "R4_X25_Y10_N0_I32->LOCAL_INTERCONNECT_X25_Y10_N0_I47": [
+   "rv901000 (round 1a)",
+   "rv901006 (round 1a)",
+   "rv901012 (round 1a)",
+   "rv901018 (round 1a)",
+   "rv901300 (round 1b)",
+   "rv901306 (round 1b)",
+   "rv901312 (round 1b)",
+   "rv901318 (round 1b)",
+   "rv901600 (round 1c)",
+   "rv901606 (round 1c)",
+   "rv901612 (round 1c)",
+   "rv901618 (round 1c)"
+  ],
+  "R4_X25_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I17": [
+   "rv901019 (round 1a)",
+   "rv901319 (round 1b)",
+   "rv901607 (round 1c)",
+   "rv901619 (round 1c)"
+  ],
+  "R4_X25_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I2": [
+   "rv901001 (round 1a)",
+   "rv901007 (round 1a)",
+   "rv901013 (round 1a)",
+   "rv901301 (round 1b)",
+   "rv901307 (round 1b)",
+   "rv901313 (round 1b)",
+   "rv901601 (round 1c)",
+   "rv901613 (round 1c)"
+  ],
+  "R4_X25_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I2": [
+   "rv901005 (round 1a)",
+   "rv901011 (round 1a)",
+   "rv901017 (round 1a)",
+   "rv901305 (round 1b)",
+   "rv901311 (round 1b)",
+   "rv901317 (round 1b)",
+   "rv901605 (round 1c)",
+   "rv901611 (round 1c)",
+   "rv901617 (round 1c)"
+  ],
+  "R4_X26_Y9_N0_I31->LOCAL_INTERCONNECT_X25_Y9_N0_I14": [
+   "rv901005 (round 1a)",
+   "rv901011 (round 1a)",
+   "rv901017 (round 1a)",
+   "rv901305 (round 1b)",
+   "rv901311 (round 1b)",
+   "rv901317 (round 1b)",
+   "rv901605 (round 1c)",
+   "rv901611 (round 1c)",
+   "rv901617 (round 1c)"
+  ],
+  "R4_X9_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I29": [
+   "rv901002 (round 1a)",
+   "rv901008 (round 1a)",
+   "rv901014 (round 1a)",
+   "rv901302 (round 1b)",
+   "rv901308 (round 1b)",
+   "rv901314 (round 1b)",
+   "rv901602 (round 1c)",
+   "rv901608 (round 1c)",
+   "rv901614 (round 1c)"
+  ],
+  "R4_X9_Y9_N0_I16->LOCAL_INTERCONNECT_X13_Y9_N0_I18": [
+   "rv901308 (round 1b)"
+  ]
+ },
+ "alone_seen": [
+  "C4_X13_Y10_N0_I12->LOCAL_INTERCONNECT_X13_Y10_N0_I0",
+  "C4_X13_Y10_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I7",
+  "C4_X13_Y10_N0_I22->LOCAL_INTERCONNECT_X13_Y11_N0_I45",
+  "C4_X13_Y8_N0_I20->LOCAL_INTERCONNECT_X13_Y9_N0_I11",
+  "C4_X25_Y7_N0_I8->LOCAL_INTERCONNECT_X25_Y10_N0_I11",
+  "C4_X25_Y8_N0_I12->LOCAL_INTERCONNECT_X25_Y9_N0_I0",
+  "C4_X25_Y8_N0_I8->LOCAL_INTERCONNECT_X25_Y11_N0_I11",
+  "R4_X10_Y11_N0_I2->LOCAL_INTERCONNECT_X13_Y11_N0_I52",
+  "R4_X11_Y11_N0_I30->LOCAL_INTERCONNECT_X13_Y11_N0_I27",
+  "R4_X11_Y11_N0_I30->LOCAL_INTERCONNECT_X13_Y11_N0_I74",
+  "R4_X11_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I47",
+  "R4_X12_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I0",
+  "R4_X12_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I40",
+  "R4_X12_Y11_N0_I19->LOCAL_INTERCONNECT_X13_Y11_N0_I17",
+  "R4_X12_Y11_N0_I20->LOCAL_INTERCONNECT_X13_Y11_N0_I54",
+  "R4_X12_Y11_N0_I31->LOCAL_INTERCONNECT_X13_Y11_N0_I14",
+  "R4_X12_Y9_N0_I18->LOCAL_INTERCONNECT_X13_Y9_N0_I40",
+  "R4_X12_Y9_N0_I29->LOCAL_INTERCONNECT_X13_Y9_N0_I26",
+  "R4_X12_Y9_N0_I29->LOCAL_INTERCONNECT_X13_Y9_N0_I72",
+  "R4_X13_Y10_N0_I30->LOCAL_INTERCONNECT_X13_Y10_N0_I43",
+  "R4_X13_Y11_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I0",
+  "R4_X13_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I40",
+  "R4_X13_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I52",
+  "R4_X13_Y9_N0_I26->LOCAL_INTERCONNECT_X13_Y9_N0_I23",
+  "R4_X13_Y9_N0_I26->LOCAL_INTERCONNECT_X13_Y9_N0_I66",
+  "R4_X13_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I13",
+  "R4_X13_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I45",
+  "R4_X14_Y11_N0_I20->LOCAL_INTERCONNECT_X13_Y11_N0_I2",
+  "R4_X24_Y11_N0_I28->LOCAL_INTERCONNECT_X25_Y11_N0_I25",
+  "R4_X25_Y10_N0_I31->LOCAL_INTERCONNECT_X25_Y10_N0_I45",
+  "R4_X25_Y10_N0_I32->LOCAL_INTERCONNECT_X25_Y10_N0_I47",
+  "R4_X25_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I17",
+  "R4_X25_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I2",
+  "R4_X25_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I2",
+  "R4_X26_Y9_N0_I31->LOCAL_INTERCONNECT_X25_Y9_N0_I14",
+  "R4_X9_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I29",
+  "R4_X9_Y9_N0_I16->LOCAL_INTERCONNECT_X13_Y9_N0_I18"
+ ]
+}

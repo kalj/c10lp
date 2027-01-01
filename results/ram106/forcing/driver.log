@@ -1,0 +1,20 @@
+2027-01-01 14:32:17 worktree at c51f5f79, 5056 inputs; git status: 0 lines
+2027-01-01 14:32:18 nextpnr-frc: build ee1851ea4d63ea74 build-strict ee1851ea4d63ea74; uarch = the worktree's
+2027-01-01 14:38:20 r1: 383 listed; sdecode 602727 strict switches (602220 LAB pips, 507 more from pin p; tables e497642260168a7e .fp e497642260168a7e; git status 0 lines
+2027-01-01 14:38:20 start 20 from 901000 --jobs 10, RV_RES=out/frc_r1a.json (PREFER=prefer_r1.json RV_COMB= RV_SHALLOW=)
+2027-01-01 14:42:00 romval rc=0: 20 designs, 20 certified, 20 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 14:42:00 start 20 from 901300 --jobs 10, RV_RES=out/frc_r1b.json (PREFER=prefer_r1.json RV_COMB=1 RV_SHALLOW=)
+2027-01-01 14:46:01 romval rc=0: 20 designs, 20 certified, 20 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 14:46:01 start 20 from 901600 --jobs 10, RV_RES=out/frc_r1c.json (PREFER=prefer_r1.json RV_COMB= RV_SHALLOW=1)
+2027-01-01 14:49:01 romval rc=0: 20 designs, 20 certified, 20 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 14:49:05 ROUND 1: NEW 35 | 60 identical designs; listed 383 -> left 348; of the 324 alone left 290
+2027-01-01 14:55:12 r2: 348 listed; sdecode 602727 strict switches (602220 LAB pips, 507 more from pin p; tables 56257f0d1f9edce5 .fp 56257f0d1f9edce5; git status 0 lines
+2027-01-01 14:55:12 start 20 from 902000 --jobs 10, RV_RES=out/frc_r2a.json (PREFER=prefer_r2.json RV_COMB= RV_SHALLOW=)
+2027-01-01 15:01:13 romval rc=0: 20 designs, 20 certified, 20 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 15:01:13 start 20 from 902300 --jobs 10, RV_RES=out/frc_r2b.json (PREFER=prefer_r2.json RV_COMB=1 RV_SHALLOW=)
+2027-01-01 15:07:14 romval rc=0: 20 designs, 19 certified, 19 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 15:07:14 start 20 from 902600 --jobs 10, RV_RES=out/frc_r2c.json (PREFER=prefer_r2.json RV_COMB= RV_SHALLOW=1)
+2027-01-01 15:12:54 romval rc=0: 20 designs, 20 certified, 20 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 15:13:00 ROUND 2: NEW 4 | 59 identical designs; listed 348 -> left 344; of the 324 alone left 287
+2027-01-01 15:13:00 round 2 added 4 (< 10): stop
+2027-01-01 15:13:00 driver finished
