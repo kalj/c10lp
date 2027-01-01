@@ -142,6 +142,9 @@ def strict_ram_site(design: dict, ram: dict, here: dict, tag: str, steered: dict
     """#106, in development (C10LP_RAM106=1): strict_rom_site() for a RAM (out/m9kram_strict.json, same fields, "pins" for its 28 inputs).
     A pin that only a few LEs can drive gets a pass-through LUT in one of them, unless it has the same driver as another such pin."""
     exits, steer = {}, {}
+    if os.environ.get("C10LP_RAM_SPREAD", "1") == "1":
+        import ramspread                                 # #96: a wide RAM needs its hard lines: a LUT at an LE that reaches each
+        here = dict(here, **{"from": {**here["from"], **ramspread.places(here, [p for p, a in ram["pins"].items() if a is not None], set(here["from"]))}})
     for k, q in enumerate(ram["data"]):
         readers = [(d, p) for d in design.values() for p, n in d["inputs"].items() if n == q]
         if readers and here["near"].get(str(k)):
