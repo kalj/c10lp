@@ -13,8 +13,9 @@
 `x25_entry_candidates.json.gz` now has this result: same procedure and write-enable rule as X13 below.
 - Builds: all builds up to the end of the X25 WE-group top-up (523 builds, `scripts/weplan2.py`, WE-group lines only, all three rows).
 - Codes: from all even-seed builds; controls pass. Pooled test on the X25 builds only.
-- **Sweep and dual:** 166 WE codes pass (114 three-cell codes with the selection cell measured), 7 too few.
-  - 1 WE sweep flag: LI_X25_Y10 I49 -> I11, as before. 1 LI switch with dual > 0. Both are left out and listed in the file.
+- **Sweep and dual** (both columns, as the codes): 166 WE codes pass, 7 too few. 114 three-cell codes contain their site's selection cell.
+  - 1 WE sweep flag, LI_X25_Y10 I49 -> I11 as before: left out and listed in the file.
+  - 1 LI switch with dual > 0 is at X13, not in this file.
 
 | X25 | LI | WE |
 |---|---|---|
