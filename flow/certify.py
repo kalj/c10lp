@@ -399,6 +399,7 @@ class Strict:
         import tablefp
         if tablefp.ram_on() and os.path.exists(os.path.join(HERE, "out", "entry106ram_seen.json")):
             self.m9k_seen |= frozenset(load("entry106ram_seen.json")["seen"])
+        self.ram_held = tablefp.ram_held()
         if "entry74" in S.entries():
             self.edge, self.edge_seen = frozenset(load("entry74_keys.json")["heldout"]), frozenset(load("entry74_seen.json")["seen"])
         for _nm in S.entries():
@@ -584,6 +585,8 @@ class Strict:
         """"rule", "measured here", "measured for its class", or a reason it isn't (starting with "not")."""
         if self.edge_only_seen and f"{u}->{v}" in self.edge and f"{u}->{v}" not in self.edge_seen:
             return "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)"        # whatever other evidence it has
+        if f"{u}->{v}" in self.ram_held:
+            return "not: a RAM switch no identical design has used, with no released input on its wire to compare (#106)"
         import muxanalyse as MA
         if cells is None:
             cells = self.m.bits(u, v)
@@ -816,6 +819,7 @@ UNBLOCK = {
     "not measured": _H_NOCODE,
     "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)": "certified without C10LP_ENTRY74_SEEN=1, which allows only the edge switches used in a design identical to Quartus's",
     "not priced": _H_NOCODE,
+    "not: a RAM switch no identical design has used, with no released input on its wire to compare (#106)": "certified once a design identical to Quartus's has used it (validation: C10LP_RAM_UNSEEN=1)",
     "not: Quartus refuses it in forced routes and never routes it (d1_excluded.json, #54)": _H_REFUSED,
     "not: refused by Quartus in a cross-check (hopfix.json)": _H_REFUSED,
     "not: long wire -> R24 / C16, not yet validated (#80: the extra R24 cell's rule is unknown)": _H_LONG,

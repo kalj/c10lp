@@ -56,6 +56,16 @@ def ram_on(env: dict | None = None) -> bool:
     return rom_on(env) and env.get("C10LP_RAM106") == "1"
 
 
+def ram_held(env=None) -> frozenset:
+    """#106 (Kepler, 1 Jan 2027): the RAM entry's switches that no design identical to Quartus's build has used and whose wire has no released input to
+    compare the code with.  Neither certified nor in the router's database, unless C10LP_RAM_UNSEEN=1 (validation, compared with Quartus's build)."""
+    if not ram_on(env) or (os.environ if env is None else env).get("C10LP_RAM_UNSEEN") == "1":
+        return frozenset()
+    keys = json.load(open(os.path.join(OUT, "entry106ram_keys.json")))
+    p = os.path.join(OUT, "entry106ram_seen.json")
+    return frozenset(keys["alone"]) - frozenset(json.load(open(p))["seen"] if os.path.exists(p) else ())
+
+
 def settings(env=None) -> dict:
     """The effective values of the database-shaping settings in env (default: the environment)."""
     env = os.environ if env is None else env
@@ -82,6 +92,8 @@ def settings(env=None) -> dict:
             s["C10LP_ENTRY106"] = "1"
         if ram_on(env):
             s["C10LP_RAM106"] = "1"
+            if env.get("C10LP_RAM_UNSEEN") == "1":                   # validation only: ram_held()'s switches too, to get their evidence
+                s["C10LP_RAM_UNSEEN"] = "1"
     if env.get("C10LP_CARRY", "1") == "0":
         s["C10LP_CARRY"] = "0"                                   # F1 (#98): carry chains on by default since 2026-12-30 (Karl); listed only when off
     if env.get("C10LP_CARRY_LONG") == "1":

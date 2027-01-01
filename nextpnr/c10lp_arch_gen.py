@@ -674,7 +674,13 @@ def main() -> int:
             # #106, in development (C10LP_RAM106=1): the same blocks as 512x9 RAMs, a second bel in the site's tile (a design has one block):
             # write address A, read address B, data D, write enable WE, from the block's own lines; read data from port B's buffers
             rsites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].items() if x_["ready"] and s_ in msites}
+            held = tablefp.ram_held()
             for site, ms in rsites.items():
+                line, buf = f"LOCAL_INTERCONNECT_{site}_N0_I", f"M4K_BUFFER_{site}_N0_I"
+                ctl = f"M4K_LEFT_CONTROL_INPUT_{site}_N0_I11"
+                ms = dict(ms, lines={ln: [u for u in us if f"{u}->{line}{ln}" not in held] for ln, us in ms["lines"].items()},
+                          pins={p: [ln for ln in lns if p != "WE" or f"{line}{ln}->{ctl}" not in held] for p, lns in ms["pins"].items()},
+                          outputs={k: [b, [v for v in vs if f"{buf}{b}->{v}" not in held]] for k, (b, vs) in ms["outputs"].items()})
                 sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
                 t = tiles[(sx, sy)]
                 bel = t.create_bel("RAM", "M9K_RAM", z=1)
