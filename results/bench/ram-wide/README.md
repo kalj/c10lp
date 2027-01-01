@@ -24,11 +24,11 @@ In all, 272 builds ran in 178 s, all OK. The analysis scripts are `wa.py` (fitte
 | blocks | 1 M9K each. Fitter RAM Summary: Simple Dual Port, implementation = the logical size, mixed-port RDW "Old data" |
 | layout / mode (m9kblock.read, ram=True) | 36x256, "dual old", clock BUF, 0 config-bit problems, in 66 of 66 |
 | config cells vs the 256x9 partner | none differs in all 6 builds of any size (named or unnamed). What differs in single builds are routes: cells of line codes of pins with no codes yet (D9-D35) and lines without a learned code |
-| logical data bit k -> input pin | Dk. Checked by the known (pin, line) codes of m9kram_ports.json for k = 0-8: 372 of 372 uses read the code of Dk set, 0 clear, 0 another pin's. D9-D35 have no codes yet (part 2) |
+| logical data bit k -> input pin | Dk. Checked by the known (pin, line) codes of m9kram_ports.json for k = 0-8: 372 of 372 uses read the code of Dk set, 0 clear, 0 another pin's. Part 1's designs read every bit; when a read bit is unread, Quartus packs the data pins (see part 2) |
 | logical address bit k -> pin | A(k+1) for write, B(k+1) for read. 376 of 376 (A) and 401 of 401 (B) uses with a known code read it set, 0 clear, 0 another pin's. Not connected: A0 and B0, and the pins above the depth (32 words: A6-A8 / B6-B8; 16 words: A5-A8 / B5-B8). No route goes to them |
 | what unconnected address pins read | 1. Contents of a 32-word memory sit at layout addresses 224+w, of a 16-word one at 240+w, in all 24 of 24 builds. For depth 256, word w is at address w |
 | contents, word w bit b | the 36x256 layout's cell (address w OR (256-D), column b). Cells outside W x D are 0, in 66 of 66 builds |
-| read data bit k -> buffer | M4K_BUFFER I(18+k) for k = 0-17, I(k-18) for k = 18-35, in 66 of 66 (as FIRST_BUFFER["ram"] = 18 for 9 bits) |
+| read data bit k -> buffer | M4K_BUFFER I(18+k) for k = 0-17, I(k-18) for k = 18-35, in 66 of 66 (as FIRST_BUFFER["ram"] = 18 for 9 bits); with unread bits, k is the packed index (part 2) |
 | write enable | from the line through M4K_LEFT_CONTROL_INPUT I11 in 56 of 66 builds; I9 in 10, all X25_Y10 seed 9202 (10 of its 11 sizes) |
 
 **Contents control: 200 of 200 flips change exactly the predicted cell and nothing else outside the frames' CRC bytes.** That is 20 per size;
@@ -63,3 +63,71 @@ address ports are PORTAADDR[i] and PORTBADDR[i], and the write enable is PORTAWE
   column of the seed's site, 1-5 rows apart (X13_Y8/Y10, X13_Y3/Y8, X13_Y12/Y13, X25_Y4/Y6, X25_Y5/Y8, X25_Y14/Y18), never at the site.
 
 So PicoRV32's register file is 2 blocks at 36x256 with bits 0-31, one per read port, both written together.
+
+# ram-wide, part 2: the routes of data pins D9-D35 and read buffers I0-I17, I27-I35 (#96, #106; 1 Jan 2027)
+
+Same worktree (c10lp-rw106, 81493d5). Design `ramp:sdpw36:SITE:SEED` (scripts2/rampw.py): a simple dual port 36x256 "dual old" RAM.
+- Its registers a[7:0], w[7:0], d[35:0] and we are in one shift register, each in a real LAB slot drawn from SEED (±6 columns / ±8 rows).
+- Each read bit has a register s[k] of its own, placed as xdev's sdpoldq.
+- In a fifth of the builds, 12 read bits are left unread (no s[k]).
+- Contents r<SEED>.
+
+Builds, all OK:
+- rampw: seeds 10000-10399 at the six ready positions (X13/X25, Y9-Y11), 2,400 builds. The first 100 passed the pwcheck.py gate.
+- rampw3, the output top-up: seeds 20000-20099, fully read, at Y1-Y8 and Y12 in both columns, 1,800 builds. See "Outputs" for why.
+  Its yield check: 20/20 builds route all 36 read pins at the asked position.
+
+Even seeds measure, odd seeds are held out (routes wA/wB, wC/wD).
+
+## Findings
+
+**Unread read bits are packed.** When a read bit is read by nothing, Quartus leaves its column out of the block and packs the rest down.
+- In the 480 builds with 12 bits unread, only 24 data pins are routed.
+- Logical bit k goes in on physical pin D(k − unread bits below k), and comes out at M4K_BUFFER I(18 + k' mod 36), k' the packed index.
+  This holds in 11,688 of 11,688 read uses there and 68,868 of 68,868 in fully read builds (outpins_packed.txt). The logical index fails 10,767 times.
+- For the inputs: with the 512x9 codes, 665 of the 675 uses that looked wrong fit the packed pin exactly; the other 10 have no known code set.
+- The RCF keeps the logical name q_b[k].
+- Tycho confirmed this on research/106-multi, where it also hits 9-bit RAMs (a 512x9 design with 4 unread bits was certified and proven but
+  differed from Quartus's build in 2,204 bits); the flow now packs the netlist the same way.
+- Tycho also found that a write-data register which only feeds an unread bit is deleted by Quartus, for instance a counter's top bits. The
+  flow now removes it too (opt_clean after the packing).
+
+**Names follow the logical width.** All 2,400 rampw builds are altsyncram_q8d1: the 1,920 read as 36 bits and the 480 packed to 24.
+
+## Input pin codes (m9kram_ports_w36.json, portsw4.py; pushed 692df134)
+
+m9kramports' rule on the physical pin names:
+- Held out: D9-D35 17,725 right, 0 wrong, 0 double; D0-D8 6,850 right, 0 wrong; A1-A8 7,817 and B1-B8 7,831 right; WE 765 right.
+- Another line's code fails in every use.
+- Against m9kram_ports.json: 172 of 173 D codes and 160/160 A and B codes are the same. D0 line 81 has one extra cell in the 36x256 builds,
+  so its old code is kept.
+
+## Entry candidates (the ram-in form)
+
+**Inputs** (x13_entry_candidates_w6.json.gz, x25_entry_candidates_w6b.json.gz; scripts2/chain.sh, x25.sh): the c5 pipeline with wA/wB added.
+
+| | LI in | control input in | control: "in" in the pushed file |
+|---|---|---|---|
+| X13 (c5's route set) | 893 (c5: 538) | 80 (65) | 603 of 603 in, same code (incontrol_x13.txt) |
+| X25 (the X25 file's own route set, stepc3) | 1,026 (404) | 79 (55) | 457 of 459 in, same code (incontrol_x25.txt) |
+
+- The two X25 hops not in are C4 I10 → LI I13 at rows 9 and 10. They are now "codes differ between the sites of the class": the new
+  builds grow the class to 20 rows, and its row-0 member's code is frames 1449/1451, not 1449/1450. This is a stricter outcome, not a
+  contradiction.
+- A first X25 run on c5's X13 route set gave 13 of the file's "in" as thin (too few X25 builds there); it was replaced by this one.
+- The X13 run took 4 minutes against c5's 2.5 hours. The n-1 rule's "always set" list of a class is the AND over its uses, and with the
+  varied 36x256 builds it holds 2 cells instead of about 2,000. The rule is unchanged.
+
+**Outputs** (x13_out_candidates_w36b.json.gz, x25_out_candidates_w36b.json.gz; scripts2/o36_run.sh, o36b_run.sh):
+- ramout_codes kept only M4K_BUFFER I18-I26 (9 bits), so ramout_codes_w36.py takes I0-I35.
+- The class key is the ROM's, with y mod 4, unchanged. With rampw's Y9-Y11 alone, every new pin's class had 1 site: 0 of 608 new-pin
+  hops were in. Hence the top-up rows.
+- With them, every read pin has outputs in: X13 1,213 in (I0-I17 and I27-I35: 11-30 each), X25 1,212 (14-26 each).
+- Control (outcontrol.txt): all 207 X13 and 196 X25 outputs that are in in the pushed files are still in, with the same code.
+
+## Ready lines (ready_w36.txt)
+
+m9kramentry in a scratch copy with m9kram_ports_w36.json, the input candidates above and the o36 output files.
+- D9-D35: 15-18 lines per pin at each of the six positions, except D24 and D35 with 4.
+- A1-A8 and B1-B8: 20. D0-D8: 16-18. WE: 15-16.
+- Every position reports "missing: pins". That comes from MS.match, written for 9 data pins; it is not looked into here.
