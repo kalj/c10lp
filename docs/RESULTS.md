@@ -1,5 +1,7 @@
 # Detailed results
 
+*Terms: this document keeps the words used when it was written: switch or hop = PIP, cell = bit, code = feature bits. See the README's [Glossary](../README.md#glossary).*
+
 The mapping results behind the flow, moved here from the README (2026-12-04) unchanged. Newer work, the open flow
 and goal C, is in `docs/GOAL_C.md`, `docs/HISTORY.md` and `RESEARCH_LOG.md`.
 

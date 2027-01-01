@@ -1,5 +1,7 @@
 # Goal C: full reliability without Quartus
 
+*Terms: this document keeps the words used when it was written: switch or hop = PIP, cell = bit, code = feature bits. See the README's [Glossary](../README.md#glossary).*
+
 Released 2026-12-11 (tag goal-c); since then fail-closed fixes only. Scope (the user's decision on #5, 2026-12-14): goal C certifies inside the measured area X4-X9 / Y8-Y14, and its rules and class codes are validated there only. Current state: the pinned status issue; validation record: `docs/VALIDATION.md`. Moved here from STATUS.md 2026-12-15, as it stood then.
 
 A certified file is correct by construction. Every bit it sets comes from one of:
