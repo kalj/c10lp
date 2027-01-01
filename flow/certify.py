@@ -255,6 +255,13 @@ class Strict:
     _VALIDATED = None
 
     @staticmethod
+    def entry_positions() -> dict:
+        """{key: [target positions]} outside the entries' own, where a switch of that key has evidence of its own (docs/goal_d/existence_entrypos.json.gz)."""
+        import gzip
+        import json
+        return json.load(gzip.open(os.path.join(HERE, "docs", "goal_d", "existence_entrypos.json.gz")))["positions"]
+
+    @staticmethod
     def validated() -> set:
         """The hops used in Quartus-identical certified designs (docs/goal_d/existence_validation.json.gz), loaded once."""
         if Strict._VALIDATED is None:
@@ -398,16 +405,18 @@ class Strict:
         self.m9k_seen = frozenset(load("entry106_seen.json")["seen"]) if "entry106" in S.entries() else frozenset()
         if "entry74" in S.entries():
             self.edge, self.edge_seen = frozenset(load("entry74_keys.json")["heldout"]), frozenset(load("entry74_seen.json")["seen"])
+        _own = Strict.entry_positions() if S.entries() else {}
         for _nm in S.entries():
             # #71 / #78 entries: the entered mux keys, with the positions where Quartus is seen to use them
             _ek = load(f"{_nm}_keys.json").get("keys", {}) if load(f"{_nm}_keys.json") else {}
             # an entry of switches measured at their own position in the corpus and checked on builds held out (#74)
             self.heldout.update((load(f"{_nm}_keys.json") or {}).get("heldout", {}))
             for k_, e_ in _ek.items():
-                if _nm == "entry56" and k_ not in self.csol:
-                    # #56 (1 Jan 2027): a key only this entry has counts at the entry's own positions, not wherever Quartus is seen to
-                    # use the switch: 27 switches cut for lack of evidence and 297 that never were in the entry came back that way
-                    self.exists[k_] = set()
+                if _nm in ("entry56", "entry71", "entry78") and k_ not in self.csol and self.exists is not None:
+                    # #56 (1 Jan 2027): a key only the entries have counts at their own positions, not wherever Quartus is seen to use the
+                    # switch: in entry56, 27 switches cut for lack of evidence and 297 that never were in the entry came back that way.
+                    # Of entry71 / entry78, 403 released ones were certified so; all turned out to have evidence of their own, and are listed
+                    self.exists[k_] = {tuple(p_) for p_ in _own.get(k_, ())}
                 self.csol.setdefault(k_, e_)
                 if self.exists is not None:
                     self.exists.setdefault(k_, set()).update(tuple(p_) for p_ in e_.get("die_positions_routed", ()))
