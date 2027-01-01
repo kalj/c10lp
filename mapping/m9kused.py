@@ -8,6 +8,7 @@ have been used in a certified design identical to Quartus's build.  The rest sta
   the switches and port codes used in one (the certificate says when a design uses others)
   --ram (with C10LP_RAM106=1, in development): the same for RAMs, from RV_RAM=1 records; --table writes out/entry106ram_seen.json, the only
   positions where a RAM is certified
+  --ram --merge SEEN.json [...]: out/entry106ram_seen.json from such files made on several machines (--table there): whatever one of them has
 
 A design counts only if its two files, ours and Quartus's, compare identical again here, and its decoded switches belong to our file."""
 import collections
@@ -24,6 +25,21 @@ import m9kdecode  # noqa: E402
 import ycheck  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+
+
+def merge(files: list) -> int:
+    ds = [json.load(open(f)) for f in files]
+    ports = {}
+    for d in ds:
+        for s, p in d["ports"].items():
+            for k, lines in p.items():
+                ports.setdefault(s, {}).setdefault(k, set()).update(lines)
+    out = {"_about": " + ".join(d["_about"] for d in ds), **{k: sorted({x for d in ds for x in d[k]}) for k in ("sites", "sites of 16-256 words", "seen")},
+           "ports": {s: {k: sorted(v) for k, v in sorted(p.items())} for s, p in sorted(ports.items())}}
+    json.dump(out, open(os.path.join(OUT, "entry106ram_seen.json"), "w"), indent=0)
+    print(f"{len(ds)} files: {len(out['sites'])} + {len(out['sites of 16-256 words'])} positions, {len(out['seen'])} switches, "
+          f"{sum(len(v) for p in ports.values() for v in p.values())} port codes")
+    return 0
 
 
 def ram(a: list, tops: set) -> int:
@@ -65,6 +81,8 @@ def ram(a: list, tops: set) -> int:
 
 def main() -> int:
     a = sys.argv[1:]
+    if "--merge" in a:
+        return merge([f for f in a if f.endswith(".json")])
     dest = a[a.index("--out") + 1] if "--out" in a else None
     tops = {k for f in a if f.endswith(".json") and f != dest for k, r in json.load(open(f)).items() if r["certified"] and r["identical"]}
     if "--ram" in a:

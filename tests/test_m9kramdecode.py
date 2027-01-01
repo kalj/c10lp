@@ -34,7 +34,7 @@ def write(on, off=(), buf=base):
 
 T = json.load(open(os.path.join(HERE, "out", "m9kram_ports.json")))
 rnd = random.Random(1063)
-D.ram_sites = lambda small=False: set()                   # as without evidence, whatever out/entry106ram_seen.json has
+D.ram_evidence = lambda: {"sites": [], "ports": {}}            # as without evidence, whatever out/entry106ram_seen.json has
 for site, rc in (("X25_Y10", (21, 10)), ("X13_Y15", (13, 15))):
     D.SITES = [site]
     words = [rnd.randrange(512) for _ in range(512)]
@@ -63,7 +63,10 @@ for site, rc in (("X25_Y10", (21, 10)), ("X13_Y15", (13, 15))):
     on, off = block()
     good = write(on, off)
     r = decode(good)
-    check(f"{site}: contents and 28 lines, no problem", not r["problems"] and r["blocks"].get(site) == {"kind": "ram", "words": words, "pins": pins, "trial": True}, r["problems"][:3])
+    check(f"{site}: contents and 28 lines, no problem", not r["problems"] and r["blocks"].get(site) == {"kind": "ram", "words": words, "pins": pins, "trial": True, "new ports": sorted(pins)}, r["problems"][:3])
+    D.ram_evidence = lambda: {"sites": [site], "ports": {site: {p: [ln] for p, ln in pins.items() if p not in ("B3", "D7")}}}
+    check(f"{site}: the pins on lines not seen in an identical design are named", decode(good)["blocks"][site]["new ports"] == ["B3", "D7"], decode(good)["blocks"][site]["new ports"])
+    D.ram_evidence = lambda: {"sites": [], "ports": {}}
     os.environ["C10LP_RAM_TRIAL"] = "0"
     check(f"{site}: without an identical design at the position, refused", any("no certified RAM identical" in p for p in decode(good)["problems"]))
     os.environ["C10LP_RAM_TRIAL"] = "1"
