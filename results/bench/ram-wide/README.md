@@ -131,3 +131,43 @@ m9kramentry in a scratch copy with m9kram_ports_w36.json, the input candidates a
 - D9-D35: 15-18 lines per pin at each of the six positions, except D24 and D35 with 4.
 - A1-A8 and B1-B8: 20. D0-D8: 16-18. WE: 15-16.
 - Every position reports "missing: pins". That comes from MS.match, written for 9 data pins; it is not looked into here.
+
+# ram-wide, part 3: X13 output top-up for X13_Y9 bit 17, X13_Y10 bit 14, X13_Y11 bit 13 (#106; Tycho 1 Jan ~13:30)
+
+Goal: at least one output "in" for the three data bits that stopped the X13 positions' widths (bit k leaves at M4K_BUFFER I(18+k mod 36)).
+Result: all three have outputs in: X13_Y9 bit 17: 3, X13_Y10 bit 14: 1, X13_Y11 bit 13: 2. So X13_Y9 and X13_Y10 have an output for every
+bit 0-35, and X13_Y11 for every bit but 34 (not a goal). X13 outputs in: 1,213 (o36b) -> 1,664 (o36f); no bit lost any; controls: all
+"back" (438 pooled classes), codes control A/B PASS.
+
+Method: the part 2 chain (ramout_codes_w36 -> m9kown -> ramout_check -> ramoutentry -> rampool_out, X13 only) with more 36x256 rampw builds
+(c10lp-rw106, 81493d5), in new route folders so part 2's o36b stays as pushed:
+
+| step | builds | sites (X13) | seeds | routes | chain | bits 17 / 14 / 13 in |
+|---|---|---|---|---|---|---|
+| part 2 (o36b) | 4,200 | Y1-Y12 | 10000-10399, 20000-20099 | wA-wD | o36b | 0 / 0 / 0 |
+| rampw4 | 500 | Y1, Y2, Y5, Y6, Y7 | 20100-20199 | wE / wF | o36c | 0 / 1 / 2 |
+| rampw5 + rampw6 | 600 | Y13, Y17 | 20200-20499 | wG / wH | o36e | 0 (1 thin) / 1 / 2 |
+| rampw7 | 600 | Y9, Y13, Y17 | 20500-20699 | wG / wH | o36f | 3 / 1 / 2 |
+
+Why bits 14 and 13 were out (x13_out_missing_why_o36b.txt): an output class (the ROM's key, y mod 4 per column) has at most 3 sites in Y1-Y12,
+and the pool needs 3 sites with a tested code (>= 10 measurement uses). The routes of those bits were used 5-9 times at a third row
+(bit 14: Y2, Y6; bit 13: Y7); 100 more builds per row gave them the uses.
+Why bit 17 needed more rows: of its four routes two were held by untested claims; C4_X12_Y5_N0_I18 goes 4 rows down, so at Y1 it would need
+C4 row -3 (off the chip) and its class can have at most 2 sites in Y1-Y12; C4_X12_Y10_N0_I6 was used only 4 times in 50 measurement builds at
+Y5. Y13 and Y17 (y mod 4 = 1, in the data so far only from 9-bit ROM builds, which never use I35) gave both classes third and fourth sites;
+rampw7 then gave Y9 the held-out uses (C4_X12_Y5_N0_I18 was thin: 7 of 10). In o36f also R4_X9_Y9_N0_I24 is in (its claim was tested).
+
+Files: x13_out_candidates_w36f.json.gz (the ram-out form, replaces x13_out_candidates_w36b.json.gz for X13), x13_out_per_bit.txt ("in"
+per bit and step), x13_out_missing_why_o36b.txt (the o36b analysis: each zero bit's routes and the rows their classes lack), scripts3/
+(rampw4-7.py = rampw3.py with SITES/SEEDS/route folders changed; the w36f chain copies = the pushed w36b ones with the route folders
+wE-wH added and paths -> o36f; the drivers). x25_lines.txt: the X25 lines no wide data pin has in m9kram_ports_w36.json (see below).
+
+## X25: lines no wide data pin can use (x25_lines.txt)
+
+24 lines at X25_Y9 and X25_Y11 (39, 41, 42, 44, 46, 48, 49, 51, 53, 55, 56, 57, 59, 60, 61, 64, 67, 68, 69, 71, 73, 75, 77, 78), the same
++ 65 at X25_Y10, have entry switches "in" but no pin in m9kram_ports_w36.json. Not a chip limit: in the 4,200 part 2 builds about 2,500
+paths end on each of them (65,160 in all), carrying data bits (every d0-d35 34-39 % of the time) and the addresses. Not too few samples:
+portsw4's local learning has codes for 16-18 pins on each of them, but every one is 1 cell beyond the cells set in > 80 % of builds, so
+the "whole code" rule (2 cells beyond those) leaves them out (held out D9-D35: 10,011 uses with a 1-cell code). A retry that subtracts
+only the cells set in every build (as for WE) is not usable (1,714 doubles, 54 wrong, 150 control passes for D9-D35). A per-pin rule
+would be needed.

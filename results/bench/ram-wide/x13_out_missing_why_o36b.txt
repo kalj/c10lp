@@ -1,0 +1,46 @@
+zero-'in' bits per position (bit k leaves at I(18+k mod 36)):
+X13_Y9 bit 17 (I35):
+   R4_X13_Y9_N0_I8        held: a claim by another hop's code
+   R4_X9_Y9_N0_I24        held: a claim by another hop's code
+   C4_X12_Y10_N0_I6       coded rows [9]; below 10 uses: {1: 7, 5: 4}; never used: []
+   C4_X12_Y5_N0_I18       coded rows [9]; below 10 uses: {}; never used: [1, 5]
+X13_Y9 bit 18 (I0):
+   R4_X9_Y9_N0_I18        held: a claim by another hop's code
+   R4_X13_Y9_N0_I16       coded rows [1, 9]; below 10 uses: {5: 7}; never used: []
+   R4_X13_Y9_N0_I4        coded rows [5, 9]; below 10 uses: {1: 9}; never used: []
+   R4_X13_Y9_N0_I1        coded rows [9]; below 10 uses: {1: 1, 5: 4}; never used: []
+X13_Y9 bit 23 (I5):
+   R4_X9_Y9_N0_I28        held: a claim by another hop's code
+   R4_X13_Y9_N0_I12       held: a claim by another hop's code
+   R4_X13_Y9_N0_I6        coded rows [9]; below 10 uses: {1: 6, 5: 6}; never used: []
+== X13_Y9: zero-in bits [17, 18, 23]
+X13_Y10 bit 14 (I32):
+   R4_X9_Y10_N0_I25       held: a claim by another hop's code
+   R4_X13_Y10_N0_I10      held: a claim by another hop's code
+   R4_X13_Y10_N0_I7       coded rows [10]; below 10 uses: {2: 6, 6: 8}; never used: []
+   C4_X12_Y11_N0_I6       coded rows [10]; below 10 uses: {2: 7}; never used: [6]
+   C4_X12_Y6_N0_I18       coded rows [10]; below 10 uses: {6: 9}; never used: [2]
+== X13_Y10: zero-in bits [14]
+X13_Y11 bit 13 (I31):
+   R4_X9_Y11_N0_I26       held: a claim by another hop's code
+   R4_X13_Y11_N0_I5       coded rows [3, 11]; below 10 uses: {7: 5}; never used: []
+   R4_X13_Y11_N0_I1       coded rows [3, 11]; below 10 uses: {7: 9}; never used: []
+X13_Y11 bit 34 (I16):
+   R4_X13_Y11_N0_I8       held: a claim by another hop's code
+   R4_X9_Y11_N0_I24       held: a claim by another hop's code
+   C4_X12_Y7_N0_I17       coded rows [11]; below 10 uses: {7: 3}; never used: [3]
+== X13_Y11: zero-in bits [13, 34]
+== X25_Y9: zero-in bits []
+X25_Y10 bit 27 (I9):
+   R4_X22_Y10_N0_I29      coded rows [6, 10]; below 10 uses: {2: 19}; never used: []
+   R4_X26_Y10_N0_I13      coded rows [2, 10]; below 10 uses: {6: 9}; never used: []
+   R4_X26_Y10_N0_I15      coded rows [6, 10]; below 10 uses: {2: 9}; never used: []
+   R4_X22_Y10_N0_I28      coded rows [10]; below 10 uses: {2: 3, 6: 8}; never used: []
+X25_Y10 bit 33 (I15):
+   R4_X26_Y10_N0_I10      coded rows [2, 10]; below 10 uses: {6: 9}; never used: []
+   R4_X26_Y10_N0_I6       coded rows [6, 10]; below 10 uses: {2: 9}; never used: []
+   C4_X25_Y6_N0_I18       coded rows [10]; below 10 uses: {6: 4}; never used: [2]
+== X25_Y10: zero-in bits [27, 33]
+== X25_Y11: zero-in bits []
+{'held (claim)': 10, 'too small: member below 10 uses': 18, 'too small: row never used': 1}
+top-up need (column, row): extra measurement uses at most {('X13', 1): 9, ('X13', 2): 4, ('X13', 5): 6, ('X13', 6): 2, ('X13', 7): 7, ('X25', 2): 7, ('X25', 6): 6}
