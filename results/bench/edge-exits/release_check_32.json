@@ -1,0 +1,365 @@
+{
+ "_about": "#84: 40 fresh designs (SV_GEN=5, seeds 571000-571039, six boxes over row Y20) on research/84-release35 c4ab85b (the 32), default settings",
+ "designs": {
+  "rd571000": {
+   "certified": false,
+   "identical": null,
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ],
+   "used of the 32": []
+  },
+  "rd571001": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571002": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571003": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571004": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571005": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "other: FAILED: netlist",
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571006": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571007": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "routing: no path",
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571008": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571009": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571010": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "other: FAILED: netlist",
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571011": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571012": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571013": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571014": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571015": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571016": {
+   "certified": false,
+   "identical": null,
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ],
+   "used of the 32": []
+  },
+  "rd571017": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571018": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571019": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571020": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571021": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "other: FAILED: netlist",
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571022": {
+   "certified": false,
+   "identical": null,
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ],
+   "used of the 32": []
+  },
+  "rd571023": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571024": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571025": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd571026": {
+   "certified": false,
+   "identical": null,
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ],
+   "used of the 32": []
+  },
+  "rd571027": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd571028": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571029": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571030": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571031": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd571032": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd571033": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571034": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571035": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd571036": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571037": {
+   "certified": false,
+   "identical": null,
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ],
+   "used of the 32": []
+  },
+  "rd571038": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "certified"
+   ],
+   "used of the 32": []
+  },
+  "rd571039": {
+   "certified": true,
+   "identical": true,
+   "causes": [
+    "other: FAILED: netlist",
+    "certified"
+   ],
+   "used of the 32": []
+  }
+ }
+}
