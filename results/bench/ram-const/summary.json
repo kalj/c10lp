@@ -1,0 +1,376 @@
+{
+ "counts": {
+  "9x512 contents random": {
+   "builds": 48,
+   "same layout/mode as partner": 48,
+   "config-bit problems": 0,
+   "other 8 data routes same as partner": 47,
+   "band cells (not contents) differing from partner: builds with any": 48,
+   "band cells (not contents) differing from partner: total": 197,
+   "column k read back equal to the partner's": 48,
+   "column k all = constant": 0,
+   "other columns equal to the partner's": 48
+  },
+  "9x512 contents random: tied 0 vs tied 1": {
+   "pairs": 24,
+   "tied pin's route the same hop list": 0,
+   "pairs with band cells (not contents) differing": 24,
+   "pairs with band cells differing while the route is the same": 0,
+   "pairs with band cells differing while the route is the same: cells in RAM_NAMED": 0,
+   "bytes differing in the whole RBF": 950
+  },
+  "9x512 contents column = constant": {
+   "builds": 48,
+   "same layout/mode as partner": 48,
+   "config-bit problems": 0,
+   "other 8 data routes same as partner": 47,
+   "band cells (not contents) differing from partner: builds with any": 48,
+   "band cells (not contents) differing from partner: total": 197,
+   "column k read back equal to the partner's": 48,
+   "column k all = constant": 48,
+   "other columns equal to the partner's": 48
+  },
+  "9x512 contents column = constant: tied 0 vs tied 1": {
+   "pairs": 24,
+   "tied pin's route the same hop list": 0,
+   "pairs with band cells (not contents) differing": 24,
+   "pairs with band cells differing while the route is the same": 0,
+   "pairs with band cells differing while the route is the same: cells in RAM_NAMED": 0,
+   "bytes differing in the whole RBF": 25578
+  },
+  "9x512 two pins (D0 = 0, D8 = 1), contents random": {
+   "builds": 6,
+   "same layout/mode as partner": 6,
+   "config-bit problems": 0
+  },
+  "9x32 contents random": {
+   "builds": 48,
+   "same layout/mode as partner": 48,
+   "config-bit problems": 0,
+   "other 8 data routes same as partner": 45,
+   "band cells (not contents) differing from partner: builds with any": 48,
+   "band cells (not contents) differing from partner: total": 161,
+   "column k read back equal to the partner's": 48,
+   "column k all = constant": 0,
+   "other columns equal to the partner's": 48
+  },
+  "9x32 contents random: tied 0 vs tied 1": {
+   "pairs": 24,
+   "tied pin's route the same hop list": 0,
+   "pairs with band cells (not contents) differing": 24,
+   "pairs with band cells differing while the route is the same": 0,
+   "pairs with band cells differing while the route is the same: cells in RAM_NAMED": 0,
+   "bytes differing in the whole RBF": 801
+  },
+  "9x32 contents column = constant": {
+   "builds": 48,
+   "same layout/mode as partner": 48,
+   "config-bit problems": 0,
+   "other 8 data routes same as partner": 45,
+   "band cells (not contents) differing from partner: builds with any": 48,
+   "band cells (not contents) differing from partner: total": 161,
+   "column k read back equal to the partner's": 48,
+   "column k all = constant": 24,
+   "other columns equal to the partner's": 48
+  },
+  "9x32 contents column = constant: tied 0 vs tied 1": {
+   "pairs": 24,
+   "tied pin's route the same hop list": 0,
+   "pairs with band cells (not contents) differing": 24,
+   "pairs with band cells differing while the route is the same": 0,
+   "pairs with band cells differing while the route is the same: cells in RAM_NAMED": 0,
+   "bytes differing in the whole RBF": 3111
+  },
+  "9x32 two pins (D0 = 0, D8 = 1), contents random": {
+   "builds": 6,
+   "same layout/mode as partner": 6,
+   "config-bit problems": 0
+  }
+ },
+ "fitter RAM summary (kind, size, summary): builds": [
+  [
+   "9x32 two pins (D0 = 0, D8 = 1), contents random",
+   "9x32",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x32",
+    "B": "9x32",
+    "M9Ks": 1,
+    "memory bits": 288
+   },
+   6
+  ],
+  [
+   "9x512 two pins (D0 = 0, D8 = 1), contents random",
+   "9x512",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x512",
+    "B": "9x512",
+    "M9Ks": 1,
+    "memory bits": 4608
+   },
+   6
+  ],
+  [
+   "forced partner",
+   "9x32",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x32",
+    "B": "9x32",
+    "M9Ks": 1,
+    "memory bits": 288
+   },
+   48
+  ],
+  [
+   "forced partner",
+   "9x512",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x512",
+    "B": "9x512",
+    "M9Ks": 1,
+    "memory bits": 4608
+   },
+   48
+  ],
+  [
+   "partner",
+   "9x32",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x32",
+    "B": "9x32",
+    "M9Ks": 1,
+    "memory bits": 288
+   },
+   6
+  ],
+  [
+   "partner",
+   "9x512",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x512",
+    "B": "9x512",
+    "M9Ks": 1,
+    "memory bits": 4608
+   },
+   6
+  ],
+  [
+   "tied 0, 9x32 contents column = constant",
+   "9x32",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x32",
+    "B": "9x32",
+    "M9Ks": 1,
+    "memory bits": 288
+   },
+   24
+  ],
+  [
+   "tied 0, 9x32 contents random",
+   "9x32",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x32",
+    "B": "9x32",
+    "M9Ks": 1,
+    "memory bits": 288
+   },
+   24
+  ],
+  [
+   "tied 0, 9x512 contents column = constant",
+   "9x512",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x512",
+    "B": "9x512",
+    "M9Ks": 1,
+    "memory bits": 4608
+   },
+   24
+  ],
+  [
+   "tied 0, 9x512 contents random",
+   "9x512",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x512",
+    "B": "9x512",
+    "M9Ks": 1,
+    "memory bits": 4608
+   },
+   24
+  ],
+  [
+   "tied 1, 9x32 contents column = constant",
+   "9x32",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x32",
+    "B": "9x32",
+    "M9Ks": 1,
+    "memory bits": 288
+   },
+   24
+  ],
+  [
+   "tied 1, 9x32 contents random",
+   "9x32",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x32",
+    "B": "9x32",
+    "M9Ks": 1,
+    "memory bits": 288
+   },
+   24
+  ],
+  [
+   "tied 1, 9x512 contents column = constant",
+   "9x512",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x512",
+    "B": "9x512",
+    "M9Ks": 1,
+    "memory bits": 4608
+   },
+   24
+  ],
+  [
+   "tied 1, 9x512 contents random",
+   "9x512",
+   {
+    "rows": 1,
+    "type": "M9K",
+    "mode": "Simple Dual Port",
+    "A": "9x512",
+    "B": "9x512",
+    "M9Ks": 1,
+    "memory bits": 4608
+   },
+   24
+  ]
+ ],
+ "tied pin's driver net: builds": [
+  [
+   "9x32 contents column = constant",
+   "tied 0",
+   "~GND",
+   24
+  ],
+  [
+   "9x32 contents column = constant",
+   "tied 1",
+   "not routed",
+   24
+  ],
+  [
+   "9x32 contents random",
+   "tied 0",
+   "~GND",
+   24
+  ],
+  [
+   "9x32 contents random",
+   "tied 1",
+   "not routed",
+   24
+  ],
+  [
+   "9x32 two pins (D0 = 0, D8 = 1), contents random",
+   "D0",
+   "~GND",
+   6
+  ],
+  [
+   "9x32 two pins (D0 = 0, D8 = 1), contents random",
+   "D8",
+   "not routed",
+   6
+  ],
+  [
+   "9x512 contents column = constant",
+   "tied 0",
+   "~GND",
+   24
+  ],
+  [
+   "9x512 contents column = constant",
+   "tied 1",
+   "not routed",
+   24
+  ],
+  [
+   "9x512 contents random",
+   "tied 0",
+   "~GND",
+   24
+  ],
+  [
+   "9x512 contents random",
+   "tied 1",
+   "not routed",
+   24
+  ],
+  [
+   "9x512 two pins (D0 = 0, D8 = 1), contents random",
+   "D0",
+   "~GND",
+   6
+  ],
+  [
+   "9x512 two pins (D0 = 0, D8 = 1), contents random",
+   "D8",
+   "not routed",
+   6
+  ]
+ ],
+ "tied pin's route source (kind, first node type and row, hops): builds": [
+  [
+   "tied 0",
+   "LE_BUFFER in the block's row",
+   2,
+   56
+  ],
+  [
+   "tied 0",
+   "LE_BUFFER in the block's row",
+   3,
+   40
+  ]
+ ]
+}
