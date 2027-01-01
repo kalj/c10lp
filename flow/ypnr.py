@@ -16,6 +16,7 @@ Writes out/ypnr_TOP.rbf, out/ypnr_TOP.rcf (the route description) and out/ypnr_T
 from __future__ import annotations
 
 import collections
+import glob
 import json
 import os
 import re
@@ -197,11 +198,72 @@ RAM_NAMES = {512: "25d1 45d1 65d1 85d1 a5d1 c5d1 e5d1 g5d1 i5d1", 256: "a5d1 c5d
              32: "k1d1 m1d1 o1d1 q1d1 s1d1 u1d1 02d1 22d1 42d1", 16: "m1d1 o1d1 q1d1 s1d1 u1d1 02d1 22d1 42d1 62d1"}
 
 
-def ram_name(width: int, depth: int = 512) -> str:
-    """Quartus's name of a RAM's read data; it depends on the size (read from builds of ramp:sdpnWxD, W = 1 to 9)"""
-    return f"altsyncram:u|altsyncram_{RAM_NAMES[depth].split()[width - 1]}:auto_generated|q_b"
+def _nth(name: str, k: int) -> str:
+    """The name of block 0's read data, for the design's block k: instance u<k>, contents rom<k>.mif.  Quartus's suffix is a checksum, four
+    digits of 0-9a-v, lowest first, that grows by the codes of the characters added to the contents file's name (1 Jan, a build with seven blocks)."""
+    if not k:
+        return name
+    m, dig = re.match(r"altsyncram:u\|altsyncram_(\w+):auto_generated\|(q_\w)$", name), "0123456789abcdefghijklmnopqrstuv"
+    n = sum(dig.index(c) * 32 ** i for i, c in enumerate(m[1])) + sum(map(ord, str(k)))
+    suffix = ""
+    while n:
+        n, r = divmod(n, 32)
+        suffix += dig[r]
+    return f"altsyncram:u{k}|altsyncram_{suffix}:auto_generated|{m[2]}"
 
 
+def ram_name(width: int, depth: int = 512, k: int = 0) -> str:
+    """Quartus's name of a RAM's read data; it depends on the size (read from builds of ramp:sdpnWxD, W = 1 to 9).  k: the design's k-th block"""
+    return _nth(f"altsyncram:u|altsyncram_{RAM_NAMES[depth].split()[width - 1]}:auto_generated|q_b", k)
+
+
+def rom_name(k: int = 0) -> str:
+    return _nth(ROM_NAME, k)
+
+
+def block_name(rom: dict, k: int) -> str:
+    """for emit()'s memory `rom`, the design's k-th"""
+    return ram_name(rom.get("width", 9), rom.get("depth", 512), k) if rom.get("pins") else rom_name(k)
+
+
+
+
+def _block(rom: dict, i_: int, v, clk: str) -> str:
+    """write_netlist()'s instance of the design's i_-th memory block"""
+    L = []
+    if rom.get("pins"):
+        # #106: a RAM as the corpus's ramp:sdpold: design has it (write port a, read port b, old data)
+        wide = rom.get("width", 9)                       # fewer than 9: the block's upper data pins stay unconnected, as in ramp:sdpnWx512
+        q = [v(n) if n else f"rom{i_ or ''}_q{k}" for k, n in enumerate(rom["data"][:wide])]
+        if any(not n for n in rom["data"][:wide]):
+            L.append("  wire " + ", ".join(x for x, n in zip(q, rom["data"]) if not n) + ";")
+        deep = rom.get("depth", 512)                     # fewer than 512: as in ramp:sdpnWxD, the block's address pins 1 and up
+        na, first = deep.bit_length() - 1, int(deep < 512)
+        bus = {p: "{" + ", ".join(v(rom["pins"][f"{p}{k}"]) for k in reversed(range(wide) if p == "D" else range(first, first + na))) + "}" for p in "ABD"}
+        L.append(f"""  altsyncram #(.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA"), .width_b({wide}), .widthad_b({na}), .numwords_b({deep}),
+    .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0"), .width_a({wide}), .widthad_a({na}), .numwords_a({deep}), .lpm_type("altsyncram"),
+    .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"), .init_file("rom{i_ or ''}.mif"), .intended_device_family("Cyclone 10 LP")) u{i_ or ''} (
+    .clock0({v(clk)}), .address_a({bus["A"]}), .wren_a({v(rom["pins"]["WE"])}), .data_a({bus["D"]}), .address_b({bus["B"]}),
+    .q_b({{{", ".join(reversed(q))}}}));""")
+    else:
+        # M8: the ROM as the corpus's romx: design has it (same parameters, so Quartus names its nets alike:
+        # altsyncram:u|altsyncram_lqt:auto_generated|q_a[k])
+        q = [v(n) if n else f"rom{i_ or ''}_q{k}" for k, n in enumerate(rom["data"])]
+        if any(not n for n in rom["data"]):
+            L.append("  wire " + ", ".join(x for x, n in zip(q, rom["data"]) if not n) + ";")
+        L.append(f"""  altsyncram #(.operation_mode("ROM"), .width_a(9), .widthad_a(9), .numwords_a(512),
+    .lpm_type("altsyncram"), .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"),
+    .init_file("rom{i_ or ''}.mif"), .intended_device_family("Cyclone 10 LP")) u{i_ or ''} (
+    .clock0({v(clk)}), .address_a({{{", ".join(v(a) if a else "1'b0" for a in reversed(rom["addr"]))}}}),
+    .q_a({{{", ".join(reversed(q))}}}));""")
+    return "\n".join(L)
+
+
+def mifs(top: str) -> list:
+    """(the name the check netlist has for it, the file) of each memory block's contents"""
+    fs = {0: os.path.join(OUT, f"ypnr_{top}.mif")}
+    fs |= {int(m[1]): f for f in glob.glob(os.path.join(OUT, f"ypnr_{top}.*.mif")) if (m := re.search(r"\.(\d+)\.mif$", f))}
+    return [(f"rom{k or ''}.mif", f) for k, f in sorted(fs.items()) if os.path.exists(f)]
 
 
 def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str, rom=None, mul=None):
@@ -240,31 +302,8 @@ def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str,
         if d["registered"]:
             L.append(f"  dffeas {d['src_reg']} (.d({v(d['net'])}), .clk({v(clk)}), .q({v(d['q'])}), .ena({v(d.get('ena', "1'b1"))}), .clrn({v(d.get('clrn', "1'b1"))}),"
                      f" .prn(1'b1), .sclr({v(d.get('sclr', "1'b0"))}), .aload(1'b0), .asdata(1'b0), .sload(1'b0));")
-    if rom and rom.get("pins"):
-        # #106: a RAM as the corpus's ramp:sdpold: design has it (write port a, read port b, old data)
-        wide = rom.get("width", 9)                       # fewer than 9: the block's upper data pins stay unconnected, as in ramp:sdpnWx512
-        q = [v(n) if n else f"rom_q{k}" for k, n in enumerate(rom["data"][:wide])]
-        if any(not n for n in rom["data"][:wide]):
-            L.append("  wire " + ", ".join(x for x, n in zip(q, rom["data"]) if not n) + ";")
-        deep = rom.get("depth", 512)                     # fewer than 512: as in ramp:sdpnWxD, the block's address pins 1 and up
-        na, first = deep.bit_length() - 1, int(deep < 512)
-        bus = {p: "{" + ", ".join(v(rom["pins"][f"{p}{k}"]) for k in reversed(range(wide) if p == "D" else range(first, first + na))) + "}" for p in "ABD"}
-        L.append(f"""  altsyncram #(.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA"), .width_b({wide}), .widthad_b({na}), .numwords_b({deep}),
-    .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0"), .width_a({wide}), .widthad_a({na}), .numwords_a({deep}), .lpm_type("altsyncram"),
-    .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"), .init_file("rom.mif"), .intended_device_family("Cyclone 10 LP")) u (
-    .clock0({v(clk)}), .address_a({bus["A"]}), .wren_a({v(rom["pins"]["WE"])}), .data_a({bus["D"]}), .address_b({bus["B"]}),
-    .q_b({{{", ".join(reversed(q))}}}));""")
-    elif rom:
-        # M8: the ROM as the corpus's romx: design has it (same parameters, so Quartus names its nets alike:
-        # altsyncram:u|altsyncram_lqt:auto_generated|q_a[k])
-        q = [v(n) if n else f"rom_q{k}" for k, n in enumerate(rom["data"])]
-        if any(not n for n in rom["data"]):
-            L.append("  wire " + ", ".join(x for x, n in zip(q, rom["data"]) if not n) + ";")
-        L.append(f"""  altsyncram #(.operation_mode("ROM"), .width_a(9), .widthad_a(9), .numwords_a(512),
-    .lpm_type("altsyncram"), .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"),
-    .init_file("rom.mif"), .intended_device_family("Cyclone 10 LP")) u (
-    .clock0({v(clk)}), .address_a({{{", ".join(v(a) if a else "1'b0" for a in reversed(rom["addr"]))}}}),
-    .q_a({{{", ".join(reversed(q))}}}));""")
+    for i_, rom in enumerate(rom or []):
+        L.append(_block(rom, i_, v, clk))
     if mul:
         # M10: the multiplier as the corpus's mulx: design has it (mac_mult "mm" -> o, mac_out "mo" -> po)
         L.append("  wire [35:0] o, po;")
@@ -325,8 +364,8 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     further cells to set (the input pads' IOIBUF -> IO_DATAIN selects).  cells_v: {(frame, byte, plane): value} to
     write as well (the M9K's taps, address muxes, mode and clock); clock_sinks: further clock destinations (x, y,
     dest line) for clock_block; post: a function applied to the finished bytes (the M9K's contents, whose header
-    weights differ); rom: {"site": (x, y), "addr": [9 nets], "data": [9 nets or None], "init": [512 words]} for the
-    check build's netlist (an altsyncram "u" at the site, contents in ypnr_TOP.mif); mul: {"site": (x, y), "a" / "b":
+    weights differ); rom: a list of {"site": (x, y), "addr": [9 nets], "data": [9 nets or None], "init": [512 words]} for the
+    check build's netlist (altsyncrams "u", "u1", .. at the sites, contents in ypnr_TOP.mif, ypnr_TOP.1.mif, ..); mul: {"site": (x, y), "a" / "b":
     [18 nets or 1'b0], "y": [36 nets or None]} for a multiplier (mac_mult "mm" + mac_out "mo" at the site)."""
     mux_clear = set()
     if outpath:
@@ -365,7 +404,7 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
         aliases.update({f"po[{k}]": q for k, q in enumerate(mul["y"]) if q})   # M10: the multiplier's outputs
     if rom:
         # the ROM's data nets go by Quartus's names in the .rcf (npnr2asm.py); the LUT inputs match by signal
-        aliases.update({f"{ram_name(rom.get('width', 9), rom.get('depth', 512)) if rom.get('pins') else ROM_NAME}[{k}]": q for k, q in enumerate(rom["data"]) if q})
+        aliases.update({f"{block_name(r_, i_)}[{k}]": q for i_, r_ in enumerate(rom) for k, q in enumerate(r_["data"]) if q})
     a = asm.assemble(top, rcf, les, None, None, dw, insts=design, aliases=aliases)
     # #73: the output path as a feature (OUT_LE's measured path, or a pin-library path's D5 block-input line)
     a.outpath_feature = (("OUTPATH", "OUT_LE") if not outpath else
@@ -383,19 +422,20 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     open(os.path.join(OUT, f"ypnr_{top}.rbf"), "wb").write(data)
     open(os.path.join(OUT, f"ypnr_{top}.fasm"), "w").write(fasm_text)            # #73: the design's feature list
     write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"), rom, mul)
-    if rom:
+    for _n, f_ in mifs(top):
+        os.remove(f_)
+    for i_, r_ in enumerate(rom or []):
         import xdev
-        open(os.path.join(OUT, f"ypnr_{top}.mif"), "w").write(xdev.rom_mif(rom["init"] if rom.get("depth", 512) == 512 else rom["init"][512 - 2 * rom["depth"]::2], rom.get("width", 9)))
-    elif os.path.exists(os.path.join(OUT, f"ypnr_{top}.mif")):
-        os.remove(os.path.join(OUT, f"ypnr_{top}.mif"))
+        open(os.path.join(OUT, f"ypnr_{top}{f'.{i_}' if i_ else ''}.mif"), "w").write(
+            xdev.rom_mif(r_["init"] if r_.get("depth", 512) == 512 else r_["init"][512 - 2 * r_["depth"]::2], r_.get("width", 9)))
     with open(os.path.join(OUT, f"ypnr_{top}_locs.qsf"), "w") as f:
         for i, (x, y, n) in sorted(les.items(), key=lambda kv: kv[1]):
             d = design[i]
             f.write(f'set_location_assignment LCCOMB_X{x}_Y{y}_N{n} -to "{d["src"]}"\n')
             if d["registered"]:
                 f.write(f'set_location_assignment FF_X{x}_Y{y}_N{n + 1} -to "{d["src_reg"]}"\n')
-        if rom:
-            f.write(f'set_location_assignment M9K_X{rom["site"][0]}_Y{rom["site"][1]}_N0 -to "u"\n')
+        for i_, r_ in enumerate(rom or []):
+            f.write(f'set_location_assignment M9K_X{r_["site"][0]}_Y{r_["site"][1]}_N0 -to "u{i_ or ''}"\n')
         if mul:
             f.write(f'set_location_assignment DSPMULT_X{mul["site"][0]}_Y{mul["site"][1]}_N0 -to "mm"\n')
             f.write(f'set_location_assignment DSPOUT_X{mul["site"][0]}_Y{mul["site"][1]}_N2 -to "mo"\n')

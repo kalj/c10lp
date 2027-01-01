@@ -13,7 +13,9 @@ followed every branch of our routing is a false certificate: exit code 1.  With 
 RV_RAM=1 (with C10LP_RAM106=1, in development): a 512x9 RAM instead, at the positions of out/m9kram_strict.json: random contents, write address,
 read address, data and write enable, with reads of the word being written.  RV_COMB=1 too: the inputs come straight from LUTs, adders and
 pins instead of registers.  RV_SHALLOW=1 too: 16 to 256 words.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused).
-RV_GATED=1: a RAM only at positions in out/entry106ram_seen.json, as a user gets it (without it: a trial, which collects that evidence)."""
+RV_GATED=1: a RAM only at positions in out/entry106ram_seen.json, as a user gets it (without it: a trial, which collects that evidence).
+RV_MULTI=1 (for ROMs, or for RAMs with RV_RAM=1): 2 or 3 such memories in one design, each fed by the one before; in a third of the designs two of them
+have the same contents.  The first goes to the design's position, the others to the ones nearest to it."""
 import collections
 import concurrent.futures as cf
 import json
@@ -103,6 +105,27 @@ endmodule
 """
 
 
+def several(top: str, rnd: random.Random) -> list:
+    """RV_MULTI=1: writes the design; [(words, width) of each memory].  Two alike: the same module, so the same size and contents."""
+    n = rnd.choice([2, 2, 3])
+    alike, src, mems = rnd.random() < 1 / 3, [], []
+    for i in range(n):
+        src.append(ram_source(f"{top}_{i}", rnd) if RAM else source(f"{top}_{i}", rnd))
+        d, w = (1 + int(x) for x in re.search(r"reg \[(\d+):0\] mem \[0:(\d+)\]", src[i]).groups()[::-1])
+        mems.append((d, w))
+        open(os.path.join(OUT, f"{top}_{i}.hex"), "w").write("\n".join(f"{rnd.randrange(1 << w):03x}" for _ in range(d)) + "\n")
+    use = [0 if alike and i == 1 else i for i in range(n)]
+    con = "\n".join(f"  {top}_{k} m{i} (K, {', '.join(rnd.sample('ABC', 3))}, {f'q[{i - 1}]' if i else 'D'}, q[{i}]);" for i, k in enumerate(use))
+    open(os.path.join(OUT, f"{top}.v"), "w").write("".join(s for i, s in enumerate(src) if i in use) + f"""
+module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
+  wire [{n - 1}:0] q;
+{con}
+  always @(posedge K) Q <= ^q;
+endmodule
+""")
+    return [mems[k] for k in use]
+
+
 def box(site: str) -> str:
     x, y = map(int, re.findall(r"\d+", site))
     clip = lambda x0, y0, x1, y1: f"{max(1, x0)},{max(1, y0)},{min(40, x1)},{min(28, y1)}"  # noqa: E731
@@ -140,7 +163,10 @@ def one(site: str, seed: int) -> dict:
     open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words) + "\n")
     open(os.path.join(OUT, f"{top}.v"), "w").write(ram_source(top, rnd) if RAM else source(top, rnd, size, addr))
     rec = {"site": site, "certified": False, "identical": None, **({"words": size, "address": addr} if addr != "a" else {})}
-    if RAM:
+    if os.environ.get("RV_MULTI") == "1":
+        rec["memories"] = several(top, rnd)
+        size = 512                                       # the contents control flips cells of the block at `site`, whatever it holds
+    elif RAM:
         size = 1 + int(re.search(r"mem \[0:(\d+)\]", open(os.path.join(OUT, f"{top}.v")).read())[1])
         rec["words"] = size
         open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words[:size]) + "\n")

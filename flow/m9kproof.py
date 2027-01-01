@@ -79,19 +79,17 @@ def roms(mod: dict) -> dict:
 
 
 def narrow(gold: dict, gate: dict) -> tuple[dict, dict]:
-    """A RAM narrower than the block: the data bits whose input is constant or undefined in gold, and whose output nothing reads on either side,
-    with contents and input at 0 on both sides.  Only with one RAM a side, so that there is no doubt which belongs to which."""
-    pair = [[n for n, c in m["cells"].items() if c["type"] == RAM] for m in (gold, gate)]
-    if [len(p) for p in pair] != [1, 1]:
-        return gold, gate
+    """RAMs narrower than the block: the data bits whose input is constant or undefined and whose output nothing reads, with contents and input at 0.
+    Each RAM of each side by itself: what such a bit holds can't be seen, so its side stays the same function."""
     gold, gate = copy.deepcopy(gold), copy.deepcopy(gate)
-    roms(gold), roms(gate)                               # the cells' pins and parameters checked
-    d = gold["cells"][pair[0][0]]["connections"]["PORT_W_WR_DATA"]
-    free = {k for k in range(9) if isinstance(d[k], str)} - set(_read_bits(gold, pair[0][0])) - set(_read_bits(gate, pair[1][0]))
-    for m, (n,) in zip((gold, gate), pair):
-        c, v = m["cells"][n], _init(m["cells"][n])
-        c["parameters"]["INIT"] = "".join("0" if (4607 - i) % 9 in free else x for i, x in enumerate(v))
-        c["connections"]["PORT_W_WR_DATA"] = ["0" if k in free else b for k, b in enumerate(c["connections"]["PORT_W_WR_DATA"])]
+    for m in (gold, gate):
+        roms(m)                                          # the cells' pins and parameters checked
+        for n in [n for n, c in m["cells"].items() if c["type"] == RAM]:
+            c, v = m["cells"][n], _init(m["cells"][n])
+            d = c["connections"]["PORT_W_WR_DATA"]
+            free = {k for k in range(9) if isinstance(d[k], str)} - set(_read_bits(m, n))
+            c["parameters"]["INIT"] = "".join("0" if (4607 - i) % 9 in free else x for i, x in enumerate(v))
+            c["connections"]["PORT_W_WR_DATA"] = ["0" if k in free else b for k, b in enumerate(d)]
     return gold, gate
 
 
