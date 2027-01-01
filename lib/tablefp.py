@@ -43,6 +43,7 @@ DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10L
 
 ROM_DEFAULT = "1"          # #106: ROMs in the M9K blocks, on by default in goal D since 2026-12-31 (Karl); C10LP_ENTRY106=0 turns them off
 RAM_DEFAULT = "1"          # #106: and RAMs (C10LP_RAM106=0 turns them off)
+ENTRY56_DEFAULT = "1"      # #56: the M9K output entry, on by default in goal D; C10LP_ENTRY56=0 turns it off
 
 
 def rom_on(env: dict | None = None) -> bool:
@@ -83,8 +84,8 @@ def settings(env=None) -> dict:
         # #78 (goal D only): on by default since 2026-12-26 (Karl), =0 turns it off; listed in goal D only, so goal C's
         # settings (and fingerprint) are unchanged
         s["C10LP_ENTRY78"] = env.get("C10LP_ENTRY78", "1") or "1"
-        # #56 entry (goal D only): off by default; listed only when on, so no existing fingerprint changes (as #78 was)
-        if env.get("C10LP_ENTRY56") == "1":
+        # #56 entry (goal D only): listed only when on
+        if (env.get("C10LP_ENTRY56") or ENTRY56_DEFAULT) == "1":
             s["C10LP_ENTRY56"] = "1"
         s["C10LP_ENTRY74"] = env.get("C10LP_ENTRY74", "1") or "1"       # #74's edge C4 entry: on by default since 2026-12-31 (Karl), =0 turns it off
         if env.get("C10LP_ENTRY74_SEEN") == "1":                     # only its switches used in an identical design (Kepler)
@@ -167,7 +168,7 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
             names += ["entry71_codes.json", "entry71_keys.json"]
         if settings(env).get("C10LP_ENTRY78") == "1":              # #78 entry: on by default in goal D since 2026-12-26 (Karl); =0 turns it off
             names += ["entry78_codes.json", "entry78_keys.json"]
-        if settings(env).get("C10LP_ENTRY56") == "1":              # #56 entry: off by default (needs Karl's OK to change)
+        if settings(env).get("C10LP_ENTRY56") == "1":              # #56 entry (ENTRY56_DEFAULT); =0 turns it off
             names += ["entry56_codes.json", "entry56_keys.json"]
         if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: on by default in goal D since 2026-12-31 (Karl); =0 turns it off
             names += ["entry74_codes.json", "entry74_keys.json", "entry74_seen.json", "entry74_base.json"]
