@@ -42,7 +42,8 @@ checks = {
     "the write enable's fastest line is left out, at X13 only": [s for s in ("X13_Y9", "X13_Y10", "X13_Y11", "X25_Y9") if not m9ksites.we_line_ok(s, 18)]
                                                                == ["X13_Y9", "X13_Y10", "X13_Y11"] and m9ksites.we_line_ok("X13_Y9", "20"),
     "the setting is in the fingerprint": tablefp.fingerprint({**os.environ, "C10LP_RAM_UNSEEN": "1"}) != tablefp.fingerprint({**os.environ}),
-    "without RAM nothing is held": not tablefp.ram_held({"C10LP_GOALD": "1"})}
+    "with RAM turned off nothing is held": not tablefp.ram_held({"C10LP_GOALD": "1", "C10LP_RAM106": "0"}),
+    "RAM is on by default": tablefp.ram_held({"C10LP_GOALD": "1"}) == held}
 print(f"{len(codes)} RAM switches, {len(held)} held, {len(ok['0'])} certified")
 for k, v in checks.items():
     print("ok:  " if v else "FAIL:", k)
