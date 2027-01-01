@@ -49,7 +49,7 @@ struct C10lpImpl : HimbaechelAPI
         // The clock comes from a GCLK_DRV cell; I/O cells (c10lp_netlist.py --io) are pinned to their pads.  A
         // register's D is its own LUT's output (the only D path).
         // F1 (#98): a carry chain (LUT4 cells linked COUT -> CIN, a start without CIN) is one cluster, rooted at its
-        // start: the k-th LUT at z + 2k of the same LAB, each LUT's register (its F's only user, on D) at z + 2k + 1.
+        // start: the k-th LUT at z + 2k of the same LAB, each LUT's register (a D on its F) at z + 2k + 1.
         // Built before the LUT-register pairs, which skip cells already in a cluster. A chain that doesn't fit the
         // allowed LEs of one LAB (strict mode leaves LE13 / LE15 out) finds no placement: the design is refused.
         int chains = 0;
@@ -86,9 +86,13 @@ struct C10lpImpl : HimbaechelAPI
                     ci->constr_children.push_back(cur);
                 }
                 NetInfo *f = cur->getPort(id_F);
-                if (f && f->users.entries() == 1) {
-                    CellInfo *ff = (*f->users.begin()).cell;
-                    if (ff->type == id_DFF && (*f->users.begin()).port == id_D && ff->cluster == ClusterId()) {
+                CellInfo *ff = nullptr;
+                if (f)
+                    for (auto &u : f->users)
+                        if (u.cell->type == id_DFF && u.port == id_D)
+                            ff = u.cell;
+                if (ff) {
+                    if (ff->cluster == ClusterId()) {
                         ff->cluster = ci->name;
                         ff->constr_x = 0;
                         ff->constr_y = wrap ? -(k / 16) : 0;
@@ -113,7 +117,8 @@ struct C10lpImpl : HimbaechelAPI
         }
         if (chains)
             log_info("Constrained %d carry chains.\n", chains);
-        int lutffs = h.constrain_cell_pairs(pool<CellTypePort>{{id_LUT4, id_F}}, pool<CellTypePort>{{id_DFF, id_D}}, 1);
+        int lutffs = h.constrain_cell_pairs(pool<CellTypePort>{{id_LUT4, id_F}}, pool<CellTypePort>{{id_DFF, id_D}}, 1,
+                                             true); // also when something else (a memory block, a pin) reads the LUT
         log_info("Constrained %d LUT-register pairs.\n", lutffs);
     }
 

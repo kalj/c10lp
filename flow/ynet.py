@@ -313,7 +313,7 @@ def pack(luts: dict, regs: dict, carry: bool = False, ports: dict | None = None,
         for n in [n for n, L in luts.items() if port_bits is not None and L.get("arith") and L["out"] not in read2
                   and L["out"] not in port_bits and not n.endswith("$cout")]:
             luts[n] = dict(luts[n], arith=dict(luts[n]["arith"], sum_unused=True))
-    loads = collections.Counter(blocks)
+    loads = collections.Counter()
     for l in luts.values():
         for v in l["inputs"].values():
             loads[v] += 1

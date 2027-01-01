@@ -11,7 +11,8 @@ place of its own, so that any swapped or missing bit changes the function (a rot
 drops those and packs the others onto other pins, so its build can't be compared).  A certified design that differs although Quartus
 followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared".
 RV_RAM=1 (with C10LP_RAM106=1, in development): a 512x9 RAM instead, at the positions of out/m9kram_strict.json: random contents, write address,
-read address, data and write enable, with reads of the word being written.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused)."""
+read address, data and write enable, with reads of the word being written.  RV_COMB=1 too: the inputs come straight from LUTs, adders and
+pins instead of registers.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused)."""
 import collections
 import concurrent.futures as cf
 import json
@@ -66,6 +67,16 @@ def ram_source(top: str, rnd: random.Random) -> str:
     mix = rnd.choice(["^ q", "+ q"])
     w = rnd.randint(1, 8) if os.environ.get("RV_NARROW") == "1" else 9          # (no draw without RV_NARROW: the 9-bit designs stay as they were)
     wide = "q" if w == 9 else f"{{{9 - w}'d0, q}}"
+    comb = os.environ.get("RV_COMB") == "1"
+    nets = {k: k for k in ("wa", "ra", "d", "we")}
+    if comb:                                            # each input group: its register, the register's next value, or a sum nothing else reads
+        nets = {k: rnd.choice([k, f"{k}_n", f"{k}_n"] + ([f"{k}_s"] if k != "we" else [])) for k in nets}
+        pin = {k: rnd.sample(range(9), 1)[0] if k != "we" and rnd.random() < 0.4 else None for k in nets}
+    wires = "" if not comb else "".join(
+        f"  wire [8:0] {k}_n = {e};\n  wire [8:0] {k}_s = {k} + {o};\n  wire [8:0] {k}_u = "
+        + (nets[k] if pin[k] is None else "{" + ", ".join("D" if b == pin[k] else f"{nets[k]}[{b}]" for b in range(8, -1, -1)) + "}") + ";\n"
+        for k, e, o in (("wa", wa, "s"), ("ra", ra, "d"), ("d", d, "ra"))) + f"  wire we_n = {we};\n"
+    use = {k: f"{k}_u" if comb and k != "we" else nets[k] for k in nets}
     return f"""module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
   reg [{w - 1}:0] mem [0:511];
   initial $readmemh("out/{top}.hex", mem);
@@ -75,13 +86,13 @@ def ram_source(top: str, rnd: random.Random) -> str:
   reg we = 0;
   reg [{w - 1}:0] q;
   reg [8:0] s = 0;
-  always @(posedge K) begin
+{wires}  always @(posedge K) begin
     wa <= {wa};
     ra <= {ra};
     d <= {d};
     we <= {we};
-    if (we) mem[wa] <= d{'' if w == 9 else f'[{w - 1}:0]'};
-    q <= mem[ra];
+    if ({use["we"]}) mem[{use["wa"]}] <= {use["d"]}{'' if w == 9 else f'[{w - 1}:0]'};
+    q <= mem[{use["ra"]}];
     s <= {{s[{8 - rot}:0], s[8:{9 - rot}]}} {mix.replace("q", wide)};
     Q <= s[{t1}] {rnd.choice(['&', '|', '^'])} {rnd.choice(['', '~'])}s[{t2}];
   end
