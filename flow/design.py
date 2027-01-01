@@ -258,6 +258,8 @@ def main() -> int:
             raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")
         print("enables as logic: netlist proven equivalent to the normal synthesis (Yosys equiv, registers by name)")
     import ynet as _yp
+    if "--strict" in sys.argv and os.environ.get("C10LP_CARRY", "1") != "0" and (n_idle := _yp.drop_idle(os.path.join(OUT, f"{top}.json"), top)):
+        print(f"carry chains: {n_idle} LE(s) with constant inputs at their starts left out (#96)")
     n_pass, passing, plain = 0, False, open(os.path.join(OUT, f"{top}.json")).read()
     if "--strict" in sys.argv and os.environ.get("C10LP_CARRY", "1") != "0" and os.environ.get("C10LP_CARRY_PASS", "1") != "0":
         passing = True
