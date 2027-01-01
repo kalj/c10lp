@@ -227,12 +227,43 @@ def roms(path: str, top: str) -> dict:
     return out
 
 
+def _readers(mod: dict, cell: dict) -> set:
+    """every net bit that a port or a cell names, `cell`'s own read data left out"""
+    used = {b for p in mod["ports"].values() for b in p["bits"]}
+    return used | {b for c in mod["cells"].values() for p, bits in c["connections"].items() if c is not cell or p != "PORT_R_RD_DATA" for b in bits}
+
+
+def pack_unread(path: str, top: str) -> int:
+    """Rewrite the netlist at `path`: a RAM's data bits that nothing reads are taken out and the others move down, as Quartus does (#96, benny's 480
+    builds with 12 of 36 bits unread); otherwise its build of our netlist has other columns.  The proof against the source runs on the result.
+    Returns the number of bits taken out."""
+    d, n = json.load(open(path)), 0
+    mod = d["modules"][top]
+    for c in mod["cells"].values():
+        if c["type"] not in ("C10LP_M9K_RAM", "C10LP_M9K_RAMW"):
+            continue
+        con, used = c["connections"], _readers(mod, c)
+        q, w = con["PORT_R_RD_DATA"], con["PORT_W_WR_DATA"]
+        keep = [k for k, b in enumerate(q) if b in used]
+        out = [k for k in range(len(q)) if k not in keep]
+        live = [k for k in out if not isinstance(w[k], str)]
+        if not keep or not live and keep == list(range(len(keep))):
+            continue
+        words = (256 if len(q) == 36 else 512)
+        init = c["parameters"]["INIT"].rjust(len(q) * words, "x")[::-1]           # bit 0 first
+        c["parameters"]["INIT"] = "".join("".join(init[len(q) * a + k] for k in keep) + "x" * len(out) for a in range(words))[::-1]
+        con["PORT_R_RD_DATA"], con["PORT_W_WR_DATA"] = [q[k] for k in keep + out], [w[k] for k in keep] + ["x"] * len(out)
+        n += len(out)
+    if n:
+        json.dump(d, open(path, "w"))
+    return n
+
+
 def ram_width(cell: dict, mod: dict) -> int:
     """How many data pins of a C10LP_M9K_RAM cell the design needs, counted from pin 0: above them every data input is constant or undefined and
     nothing reads the output, so those columns of the block can't matter (#106)."""
     d, q = (cell["connections"][p] for p in ("PORT_W_WR_DATA", "PORT_R_RD_DATA"))
-    used = {b for p in mod["ports"].values() for b in p["bits"]}
-    used |= {b for c in mod["cells"].values() for p, bits in c["connections"].items() if c is not cell or p != "PORT_R_RD_DATA" for b in bits}
+    used = _readers(mod, cell)
     w = 9
     while w > 1 and isinstance(d[w - 1], str) and q[w - 1] not in used:
         w -= 1
