@@ -7,3 +7,6 @@ The scripts as used on 1 January 2027, kept here because they are not in the flo
 - `seqeq_m.py`: the same, but drops a lost definition instead of stopping. Used for the controls.
 - `mutseq2.py`, `mutrun2.sh`: controls. Each flips one bit of one LUT, and skips flips that leave the circuit unchanged.
 - `whymut.py`, `sat121.py`: check whether a changed LUT entry can be reached, for the controls that were proved equal.
+- `seqeq_d.py`: the search as last used; it also writes the relations to `rel.json` (here `rel.json.gz`).
+- `jointcheck.py`: the independent checker. It takes the comparison circuit and the relations, and trusts nothing from the search.
+- `jcctl.py`: its controls: 16 altered designs and 9 damaged proofs.
