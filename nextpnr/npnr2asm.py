@@ -387,7 +387,7 @@ def main() -> int:
                 blocks[name].append((path, f"\tdest = ( o[0], DATA{dm[1]}[{dm[2]}] );"))
                 nroutes += 1
                 continue
-            wm = re.match(r"RAM_(WE|[ABD]\d)$", m[3]) if m else None
+            wm = re.match(r"RAM_(WE|[AB]\d|D\d+)$", m[3]) if m else None
             if wm:
                 # #106: a RAM's input: the route ends at the block's own line; the write enable's goes on to its control input
                 path, w, root = [], parent[wire], None
@@ -401,7 +401,7 @@ def main() -> int:
                     rname[name] = f"{in_port[name]}~input"
                 pin, node_ = wm[1], rom_at[int(m[1]), int(m[2])][:-3]
                 rom_addr.append((int(m[1]), int(m[2]), pin, path))
-                port, k = {"W": ("PORTAWE", 0), "A": (f"PORTAADDR[{pin[1]}]", 0), "B": (f"PORTBADDR[{pin[1]}]", 0), "D": ("PORTADATAIN[0]", pin[1])}[pin[0]]
+                port, k = {"W": ("PORTAWE", 0), "A": (f"PORTAADDR[{pin[1]}]", 0), "B": (f"PORTBADDR[{pin[1]}]", 0), "D": ("PORTADATAIN[0]", pin[1:])}[pin[0]]
                 blocks[name].append((path + ([f"M4K_LEFT_CONTROL_INPUT_X{m[1]}_Y{m[2]}_N0_I11"] if pin == "WE" else []), f"\tdest = ( {node_}[{k}], {port} );"))
                 nroutes += 1
                 continue
