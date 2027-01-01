@@ -1,0 +1,150 @@
+{
+ "about": "rim PIPs (of rim_swept_first.json) used in designs certified and bit-identical to Quartus's build, 2027-01-01; mapping/probegen.py --targets, seed 5603, branch research/56-cut at 34a56b8",
+ "designs": 112,
+ "identical": 108,
+ "pips": {
+  "C4_X30_Y25_N0_I7->LOCAL_INTERCONNECT_X31_Y28_N0_I35": [
+   "probe5603_87"
+  ],
+  "C4_X37_Y12_N0_I11->LOCAL_INTERCONNECT_X38_Y12_N0_I35": [
+   "probe5603_28"
+  ],
+  "C4_X37_Y16_N0_I11->LOCAL_INTERCONNECT_X37_Y18_N0_I14": [
+   "probe5603_69"
+  ],
+  "C4_X37_Y4_N0_I11->LOCAL_INTERCONNECT_X37_Y7_N0_I14": [
+   "probe5603_25"
+  ],
+  "C4_X38_Y8_N0_I10->C4_X38_Y12_N0_I10": [
+   "probe5603_55"
+  ],
+  "C4_X39_Y4_N0_I11->LOCAL_INTERCONNECT_X40_Y7_N0_I37": [
+   "probe5603_57"
+  ],
+  "C4_X3_Y24_N0_I2->C4_X3_Y28_N0_I2": [
+   "probe5603_26"
+  ],
+  "C4_X40_Y4_N0_I11->LOCAL_INTERCONNECT_X40_Y6_N0_I14": [
+   "probe5603_99"
+  ],
+  "C4_X40_Y4_N0_I11->LOCAL_INTERCONNECT_X40_Y7_N0_I14": [
+   "probe5603_72"
+  ],
+  "LE_BUFFER_X10_Y1_N0_I10->R4_X11_Y1_N0_I7": [
+   "probe5603_66"
+  ],
+  "LE_BUFFER_X1_Y2_N0_I29->R4_X2_Y2_N0_I11": [
+   "probe5603_73"
+  ],
+  "LE_BUFFER_X1_Y4_N0_I14->R4_X2_Y4_N0_I7": [
+   "probe5603_98"
+  ],
+  "LE_BUFFER_X2_Y1_N0_I10->R4_X3_Y1_N0_I7": [
+   "probe5603_23",
+   "probe5603_111"
+  ],
+  "LE_BUFFER_X2_Y1_N0_I17->R4_X3_Y1_N0_I6": [
+   "probe5603_20"
+  ],
+  "LE_BUFFER_X2_Y1_N0_I25->R4_X3_Y1_N0_I15": [
+   "probe5603_67"
+  ],
+  "LE_BUFFER_X2_Y1_N0_I28->C4_X1_Y2_N0_I10": [
+   "probe5603_15",
+   "probe5603_84"
+  ],
+  "LE_BUFFER_X2_Y1_N0_I6->R4_X3_Y1_N0_I16": [
+   "probe5603_24"
+  ],
+  "LE_BUFFER_X2_Y1_N0_I8->R4_X3_Y1_N0_I7": [
+   "probe5603_71"
+  ],
+  "LE_BUFFER_X2_Y2_N0_I17->R4_X3_Y2_N0_I14": [
+   "probe5603_64"
+  ],
+  "LE_BUFFER_X2_Y2_N0_I17->R4_X3_Y2_N0_I9": [
+   "probe5603_58"
+  ],
+  "LE_BUFFER_X2_Y3_N0_I1->C4_X1_Y4_N0_I0": [
+   "probe5603_56"
+  ],
+  "LE_BUFFER_X2_Y4_N0_I17->C4_X2_Y5_N0_I7": [
+   "probe5603_45"
+  ],
+  "LE_BUFFER_X2_Y4_N0_I22->R4_X2_Y4_N0_I14": [
+   "probe5603_16"
+  ],
+  "LE_BUFFER_X2_Y4_N0_I8->R4_X3_Y4_N0_I3": [
+   "probe5603_27"
+  ],
+  "LE_BUFFER_X39_Y20_N0_I19->C4_X39_Y16_N0_I19": [
+   "probe5603_100"
+  ],
+  "LE_BUFFER_X3_Y3_N0_I16->C4_X2_Y4_N0_I6": [
+   "probe5603_97"
+  ],
+  "LE_BUFFER_X5_Y1_N0_I14->R4_X2_Y1_N0_I23": [
+   "probe5603_96"
+  ],
+  "LE_BUFFER_X6_Y1_N0_I21->R4_X7_Y1_N0_I9": [
+   "probe5603_65"
+  ],
+  "R4_X15_Y28_N0_I8->LOCAL_INTERCONNECT_X16_Y28_N0_I34": [
+   "probe5603_92"
+  ],
+  "R4_X19_Y28_N0_I13->C4_X20_Y24_N0_I21": [
+   "probe5603_43"
+  ],
+  "R4_X1_Y3_N0_I3->C4_X3_Y4_N0_I3": [
+   "probe5603_61"
+  ],
+  "R4_X1_Y3_N0_I5->LOCAL_INTERCONNECT_X4_Y3_N0_I5": [
+   "probe5603_11"
+  ],
+  "R4_X20_Y1_N0_I0->R4_X24_Y1_N0_I1": [
+   "probe5603_76"
+  ],
+  "R4_X22_Y1_N0_I11->R4_X26_Y1_N0_I14": [
+   "probe5603_33"
+  ],
+  "R4_X23_Y1_N0_I4->R4_X27_Y1_N0_I7": [
+   "probe5603_105"
+  ],
+  "R4_X2_Y1_N0_I11->R4_X6_Y1_N0_I14": [
+   "probe5603_17"
+  ],
+  "R4_X2_Y8_N0_I1->C4_X4_Y4_N0_I13": [
+   "probe5603_110"
+  ],
+  "R4_X34_Y18_N0_I10->R4_X37_Y18_N0_I8": [
+   "probe5603_47"
+  ],
+  "R4_X34_Y28_N0_I7->C4_X34_Y24_N0_I17": [
+   "probe5603_88"
+  ],
+  "R4_X36_Y17_N0_I11->R4_X40_Y17_N0_I10": [
+   "probe5603_95"
+  ],
+  "R4_X36_Y19_N0_I7->LOCAL_INTERCONNECT_X39_Y19_N0_I21": [
+   "probe5603_51"
+  ],
+  "R4_X36_Y3_N0_I8->LOCAL_INTERCONNECT_X39_Y3_N0_I22": [
+   "probe5603_49"
+  ],
+  "R4_X38_Y6_N0_I1->C4_X40_Y7_N0_I1": [
+   "probe5603_6"
+  ],
+  "R4_X39_Y12_N0_I11->C4_X40_Y13_N0_I8": [
+   "probe5603_90"
+  ],
+  "R4_X39_Y17_N0_I2->C4_X40_Y18_N0_I2": [
+   "probe5603_59"
+  ],
+  "R4_X4_Y1_N0_I9->LOCAL_INTERCONNECT_X5_Y1_N0_I22": [
+   "probe5603_89"
+  ],
+  "R4_X6_Y1_N0_I11->R4_X10_Y1_N0_I14": [
+   "probe5603_21"
+  ]
+ }
+}
