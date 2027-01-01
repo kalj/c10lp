@@ -28,7 +28,7 @@ COVERED = {"measured_classsolve_accepted.json", "measured_classsolve_accepted_po
            "carry_links.json",          # F1 (#98): in the fingerprint unless C10LP_CARRY=0 (the only setting arch_gen reads it in)
            "entry74_codes.json", "entry74_keys.json", "entry74_seen.json",     # #74: likewise (C10LP_ENTRY74, default in goal D since 2026-12-31)
            "m9k_strict.json", "entry106_seen.json",           # #106: in the fingerprint when C10LP_ENTRY106=1 (nothing reads it otherwise)
-           "m9kram_strict.json",        # #106: in the fingerprint when C10LP_RAM106=1 (the same)
+           "m9kram_strict.json", "entry106ram_seen.json",     # #106: in the fingerprint when C10LP_RAM106=1 (the same)
            "position_confirmed.json"}   # #102: in the fingerprint when C10LP_GOALD=1 (only certify reads it, in goal D)
 
 

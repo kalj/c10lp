@@ -107,6 +107,13 @@ def main() -> int:
                     "from": {p: n for p, n in from_.items() if n}, "drive": drive or []}
     if not take or not sites:
         raise SystemExit(f"m9kramentry: {len(take)} switches, {len(sites)} positions with a write enable; left out: {dict(left.most_common())}")
+    # only at the positions where a RAM can be built: elsewhere no design could show a switch right or wrong (Kepler, 1 Jan)
+    at = lambda h: (LINE.match(h) or WE.match(h) or OUTS.match(h))  # noqa: E731
+    where = lambda h: next(g for g in at(h).groups() if re.fullmatch(r"X\d+_Y\d+", g))  # noqa: E731
+    n = len(take)
+    take = {h: t for h, t in take.items() if sites.get(where(h), {}).get("ready")}
+    alone = [h for h in alone if h in take]
+    print(f"{n - len(take)} switches left out: no RAM can be built at their position; {len(take)} stay")
     about = "#106: RAM in the M9K blocks (in development, C10LP_RAM106=1): mapping/m9kramentry.py"
     json.dump({"_about": about, **{h: t["cells"] for h, t in sorted(take.items())}}, open(os.path.join(OUT, "entry106ram_codes.json"), "w"), indent=0)
     json.dump({"_about": about, "keys": {}, "heldout": dict(sorted(take.items())), "alone": sorted(alone)}, open(os.path.join(OUT, "entry106ram_keys.json"), "w"), indent=0)

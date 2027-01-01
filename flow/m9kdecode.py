@@ -120,12 +120,16 @@ def ram_on() -> bool:
     return tablefp.ram_on()
 
 
+def ram_evidence() -> dict:
+    p = os.path.join(OUT, "entry106ram_seen.json")
+    return json.load(open(p)) if os.path.exists(p) else {"sites": [], "ports": {}}
+
+
 def ram_sites(small: bool = False) -> set:
     """The positions with a RAM design identical to Quartus's build (out/entry106ram_seen.json; no file: none), for 512 words and for fewer
     (`small`, "sites of 16-256 words") apart: the layouts differ, and one of our first small RAMs' cells was missing (1 Jan).  Without one a RAM is refused: the
     source proof can't find an error that the flow and this decoder share about the block (#106, 1 Jan: the read data's buffers)."""
-    p = os.path.join(OUT, "entry106ram_seen.json")
-    return set(json.load(open(p)).get("sites of 16-256 words" if small else "sites", [])) if os.path.exists(p) else set()
+    return set(ram_evidence().get("sites of 16-256 words" if small else "sites", []))
 
 
 def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: dict | None = None) -> None:
@@ -158,7 +162,9 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
     wide = next((k for k in range(9) if pins.get(f"D{k}", 0) is None), 9)
     if any(w >> wide for w in words):
         bad.append(f"contents above the {wide} data pins")
-    out["blocks"][site] = {"kind": "ram", "words": words, "pins": pins, "trial": new}
+    seen = ram_evidence()["ports"].get(site, {})
+    out["blocks"][site] = {"kind": "ram", "words": words, "pins": pins, "trial": new,
+                           "new ports": sorted(p for p, ln in pins.items() if ln is not None and ln not in seen.get(p, []))}
     out["problems"] += [f"M9K {site}: {b}" for b in bad]
     if r["layout"] in ((18, 512), m9kblock.X36) and r["clock"]:
         on, off = m9kblock.block_cells(site, r["layout"], r["words"], r["clock"], r["mode"])

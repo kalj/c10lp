@@ -217,6 +217,10 @@ def main() -> int:
         step = (ONLY_INIT0 if high else ONLY_INIT0 + "1") + (f" -mince {FEW + 1}" if small >= MANY else "")
         run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {step}; {base} -run map_ffs:; write_json out/{top}.json"],
             "Yosys (" + "; ".join(["registers that start at 1, stored inverted"] * high + [f"{small} clock enables of at most {FEW} registers, as logic"] * (small >= MANY)) + ")")
+    if is_ram:
+        import ynet
+        if n := ynet.pack_unread(os.path.join(OUT, f"{top}.json"), top):
+            print(f"RAM: {n} data bits that nothing reads are left out, as Quartus does")
     if not hard and not is_rom:
         # #93 (Kepler): what a memory / multiply costs as logic, from the netlist (a quick pre-pass, ~0.02 s; catches
         # inferred memories a look at the source would miss): sizes, and the LEs the synthesised design uses

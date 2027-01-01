@@ -555,10 +555,13 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
                         return False, Reason("undriven", f"it reads a signal that nothing drives ({loose[1][:200]})"), p
                 # SERV's register file in a RAM (#106): 7 of 302 points are open at depth 1, none at depth 3
                 deep = ("equiv_make / equiv_induct, registers paired by name and the pairing proven, all at once, depth 4", eqproof.commands(4, joint=True))
-                done, out = _removed(load, (joint, deep, two), limit, limit)
-                late |= out
-                if done:
-                    return True, f"memory contents compared, arrays cut out; {done[0]}", done[1]
+                # then what those registers are after many cycles of quiet inputs, as in prove_source(): SERV's board program with its registers in a
+                # RAM needs that and depth 4 (#96)
+                for quiet in (False, True):
+                    done, out = _removed(load, (joint, deep, two), limit, max(limit, 300) if quiet else limit, quiet)
+                    late |= out
+                    if done:
+                        return True, f"memory contents compared, arrays cut out; {done[0]}", done[1]
                 if not last:
                     continue
                 for how, cmd in (ten, miter):
