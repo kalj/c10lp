@@ -1,0 +1,118 @@
+{
+ "note": "#56 entry PIPs with a u's ('source wire's') far reading that were in neither us602 nor open135. Driver test as us602 (us602-run/drvtest.py), certified list = master 1895d23 strict table. Names and counts only.",
+ "R4_X35_Y28_N0_I6->C4_X37_Y24_N0_I16": {
+  "reading": "odd8: confirmed, far bits u's (10 honoured, 8 controls); pack2_s1: u's; own56 chunk06: undecided; no run refuted",
+  "driver_test_odd8": {
+   "verdict": "open: only one driver seen, and u has certified drivers",
+   "usable_controls": 8,
+   "control_targets": 8,
+   "builds_neither_u_nor_v": 27,
+   "far_bit_set_in_neither": 0,
+   "drivers": {
+    "LE_BUFFER_X35_Y28_N0_I15": {
+     "cat": "no feature bits",
+     "builds": 18,
+     "far_bits": "all"
+    }
+   }
+  },
+  "drivers_of_u_on_die": 5,
+  "certified_drivers_of_u": [
+   "R4_X31_Y28_N0_I7"
+  ],
+  "own56_chunks_01_15": {
+   "LE_BUFFER_X35_Y28_N0_I15 (no feature bits)": "19 builds (10 with the PIP, 9 u only): both far bits set in all",
+   "R4_X31_Y28_N0_I7 (certified)": "2 builds (1 with the PIP, 1 u only): both far bits off",
+   "R24_X20_Y28_N0_I0": "2 builds, u only: both off",
+   "C4_X34_Y28_N0_I7": "1 build, u only: one of the 2 far bits set"
+  },
+  "verdict": "open: only one driver seen in odd8, and u has a certified driver. #56's chunks add 1 honoured build with the certified driver R4_X31_Y28_N0_I7 and both far bits off, pointing to 'off with another driver', but 1 build is below the bar",
+  "next": "forced-driver probe through R4_X31_Y28_N0_I7, 8 honoured builds and 4 controls, after the probebits pilot's builds"
+ },
+ "gap_count": {
+  "entry PIPs with a u's reading in some run": 619,
+  "of those, in neither us602 nor open135": 18,
+  "of the 18, far bits refuted in another run (settled)": 12,
+  "no run refuted (the gap)": 6,
+  "the 6": "odd8's PIP (10 honoured, 8 controls) and 5 from the earlier runs behind probed_own, each with only 2 controls, below us602's bar of 4; all 6 are in probed_own's confirmed list",
+  "the 5": {
+   "C4_X13_Y7_N0_I0->C4_X13_Y11_N0_I0": "zen hole/next (results/local-56probe/tp_holenext_01): 5 honoured, 2 controls",
+   "C4_X40_Y23_N0_I15->R4_X37_Y26_N0_I33": "zen edge (results/local-56probe/tp_edge_01): 5 honoured, 2 controls",
+   "R4_X15_Y2_N0_I9->C4_X15_Y3_N0_I7": "r3-288 chunk03: 9 honoured, 2 controls",
+   "R4_X2_Y11_N0_I6->C4_X3_Y12_N0_I5": "r3-284 chunk05: 6 honoured, 2 controls",
+   "R4_X3_Y4_N0_I9->C4_X5_Y5_N0_I7": "r3-284 chunk06: 5 honoured, 2 controls; local-78 p78b_interior_05: 6 honoured, 2 controls (u's, set in a control); own56: undecided"
+  },
+  "builds": "none of the 5's builds are on benny (r3-284/r3-288 retired, zen's and #78's on other machines): a driver test needs new probes",
+  "settled 12 (readings per run)": {
+   "LE_BUFFER_X29_Y10_N0_I13->R4_X25_Y10_N0_I22": {
+    "tp_side_p78b_next_04": "refuted",
+    "tp_holenext_02": "u's"
+   },
+   "LE_BUFFER_X39_Y22_N0_I7->R4_X35_Y22_N0_I22": {
+    "tp_side_p78b_next_04": "u's",
+    "tp_holenext_02": "refuted"
+   },
+   "R4_X10_Y21_N0_I28->C4_X11_Y17_N0_I20": {
+    "odd8": "refuted",
+    "pack2_s3": "u's",
+    "own56_chunk06": "undecided"
+   },
+   "R4_X15_Y22_N0_I25->C4_X16_Y23_N0_I6": {
+    "odd8": "refuted",
+    "pack2_s3": "u's",
+    "pack_s3": "u's",
+    "own56_chunk09": "undecided"
+   },
+   "R4_X23_Y12_N0_I17->C4_X23_Y13_N0_I0": {
+    "pack2_s3": "u's",
+    "pack_s3": "refuted",
+    "own56_chunk09": "refuted"
+   },
+   "R4_X25_Y16_N0_I28->C4_X25_Y12_N0_I20": {
+    "odd8": "refuted",
+    "pack2_s3": "u's",
+    "own56_chunk06": "undecided"
+   },
+   "R4_X25_Y16_N0_I28->C4_X27_Y12_N0_I20": {
+    "odd8": "refuted",
+    "pack2_s1": "u's",
+    "own56_chunk02": "undecided"
+   },
+   "R4_X2_Y2_N0_I13->C4_X3_Y3_N0_I10": {
+    "own56_chunk03": "refuted",
+    "tp_p78r_far_01": "lacks",
+    "tp_p78b_interior_04": "u's"
+   },
+   "R4_X30_Y28_N0_I21->C4_X30_Y24_N0_I15": {
+    "r3288_chunk06": "refuted",
+    "tp_p78v_packcheck_02": "u's",
+    "tp_p78v_packcheck_01": "u's",
+    "tp_p78v_far3_u2": "lacks",
+    "tp_p78v_far3_u1": "lacks",
+    "tp_p78v_far3_p2": "refuted",
+    "tp_p78v_far3_p1fix": "refuted",
+    "tp_p78v_far3_p1": "refuted",
+    "tp_p78r_far_01": "refuted",
+    "tp_p78b_interior_04": "lacks"
+   },
+   "R4_X31_Y2_N0_I21->C4_X31_Y3_N0_I3": {
+    "pack2_s2": "u's",
+    "pack_s2": "u's",
+    "own56_chunk08": "refuted"
+   },
+   "R4_X36_Y9_N0_I28->C4_X36_Y10_N0_I8": {
+    "pack2_s1": "u's",
+    "pack_s1": "refuted",
+    "own56_chunk09": "refuted",
+    "r3288_chunk07": "refuted",
+    "r3284_chunk06": "far side not measured (fewer t"
+   },
+   "R4_X3_Y28_N0_I21->C4_X4_Y24_N0_I15": {
+    "pack2_B": "u's",
+    "own56_chunk01": "refuted",
+    "r3288_chunk07": "far side not measured (fewer t"
+   }
+  },
+  "scan": "2,752 JSON files: benny's run folders (top level and out/), #56's chunks, and the results branch at 00:40 on 2 Jan; 261 of them hold far records"
+ }
+}
