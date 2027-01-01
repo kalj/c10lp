@@ -291,3 +291,24 @@ This replaces the Y9-Y11 result above in `x13_out_candidates.json.gz` and `x25_o
 - Its cell (496,71,4) reads set without the switch in c10_016__ramp-sdpold-X13_Y11-s4249__vidor.
 - It was already out in the X13 file ("a code cell is supported in another hop's code"); the new evidence is recorded on it.
 - Its class (dx -1, dy -1) has no other row in the file. No "in" switch changes.
+
+## X13 with the 3,020 X13_Y11 top-up builds (1 Jan 09:30): `x13_entry_candidates_c5.json.gz`
+
+Step C again (`stepc5.sh`, `raminhold5.py`, `rampool5.py`) over the same route snapshot as `x13_entry_candidates.json.gz`
+(files older than 1 Jan 00:43:30; the codes step on it reproduces the earlier codes file exactly) plus the 3,020 X13_Y11 builds
+of seeds 5000-8019 (`conv3.py`: even seeds measure, odd seeds hold out). 3,580 X13 builds in the codes step (was 2,277).
+
+| | pushed file (ee1ab925 / 23208e7) | c5 |
+|---|---|---|
+| LOCAL_INTERCONNECT in | 416 | 538 |
+| M4K_LEFT_CONTROL_INPUT in | 51 | 65 |
+| pooled classes | 258 | 286 (codes differing 0) |
+| claims contradicted | 3 | 4 |
+
+- In before and out now: 0. The 467 hops in both files have the same class code.
+- The 136 newly in: 122 LI + 14 WE-group; before 106 "thin", 23 absent, 7 out.
+- C4_X12_Y8 I18 -> LI_X13_Y9 I65 (the 23208e7 note) is not in the c5 file (not in).
+- Loaded (m9kramentry with the pushed X25 entry and out files): X13_Y11's thinnest inputs have 12 (WE), 13 (B0), 14 (D0, D1)
+  ready lines, and no pin needs a LUT (the pushed file: WE 3, B0/D0/D1 7, seven pins through a LUT).
+- Not yet the default: `x13_entry_candidates.json.gz` is unchanged, so every table load stays as it was until Tycho swaps it.
+  The 100-design comparison (same X13_Y11 seeds, old vs c5 file) runs now.
