@@ -122,6 +122,7 @@ chipdb: out/lo_quartus_0000.rbf
 	$(GD) nextpnr/build_chipdb.sh $(NEXTPNR_DIR)
 
 strict-db: out/lo_quartus_0000.rbf
+	$(GD) NEXTPNR_DIR=$(NEXTPNR_DIR) python3 flow/precheck.py --binary
 	mkdir -p $(NEXTPNR_DIR)/build-strict/share/himbaechel/c10lp
 	cp $(NEXTPNR_DIR)/build/nextpnr-himbaechel $(NEXTPNR_DIR)/build-strict/
 	$(GD) C10LP_STRICT=1 python3 nextpnr/c10lp_arch_gen.py $(NEXTPNR_DIR) out/chipdb-strict.bba
@@ -143,8 +144,10 @@ npnr-rom: out/rom.json out/lo_quartus_0000.rbf
 	python3 nextpnr/c10lp_netlist.py out/rom.json rom out/npnr_rom.json --io --out-le auto
 	python3 nextpnr/npnr_io.py out/npnr_rom.json out/npnr_rom_side.json rom --region "4,5,8,8;5,6,7,7;3,4,9,9;2,3,10,10" --seeds 20 --rounds 12
 
-# unit / regression tests (tests/test_*.py; each exits non-zero on failure)
+# unit / regression tests (tests/test_*.py; each exits non-zero on failure), after a check that the caches, the chip database and nextpnr match
+# the tables (flow/precheck.py; PRECHECK=0 skips it, for a checkout without nextpnr)
 test:
+	@[ "$(PRECHECK)" = 0 ] || $(GD) NEXTPNR_DIR=$(NEXTPNR_DIR) python3 flow/precheck.py
 	@set -e; for t in tests/test_*.py; do echo "== $$t"; python3 $$t; done
 
 # the .gitignore whitelist of out/ from the tracked files (tests/test_gitignore.py checks they match)
