@@ -1,0 +1,3794 @@
+{
+ "C10LP_RIM_RULE": 0,
+ "evidence run": "not loadable without a same-run Quartus comparison; not in any certified total",
+ "build": "research/84-row20 1f924fb + r84's merged table; C10LP_PREFER = the 88 (p88_b, c) / the 56 not yet used (p88_d), a quarter of the price",
+ "switch -> identical designs (the 88)": {
+  "LE_BUFFER_X10_Y20_N0_I1->C4_X9_Y16_N0_I12": {
+   "identical designs": [
+    "rd562035"
+   ],
+   "n": 1,
+   "note": "single identical design"
+  },
+  "LE_BUFFER_X10_Y20_N0_I11->C4_X9_Y16_N0_I16": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I13->C4_X9_Y16_N0_I16": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I15->C4_X9_Y16_N0_I17": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I16->C4_X9_Y16_N0_I18": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I18->C4_X9_Y16_N0_I18": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I18->C4_X9_Y16_N0_I19": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I20->C4_X9_Y16_N0_I18": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I19": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I24->C4_X9_Y16_N0_I21": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I28->C4_X9_Y16_N0_I21": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I5->C4_X9_Y16_N0_I13": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I7->C4_X9_Y16_N0_I14": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X10_Y20_N0_I9->C4_X9_Y16_N0_I15": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I0": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I1": {
+   "identical designs": [
+    "rd561006"
+   ],
+   "n": 1,
+   "note": "single identical design"
+  },
+  "LE_BUFFER_X1_Y20_N0_I1->R4_X1_Y20_N0_I1": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I11->C4_X0_Y21_N0_I4": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I11->C4_X0_Y21_N0_I5": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I11->R4_X1_Y20_N0_I16": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I3->R4_X1_Y20_N0_I1": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I5->C4_X0_Y21_N0_I2": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I6->C4_X1_Y21_N0_I2": {
+   "identical designs": [
+    "rd562104"
+   ],
+   "n": 1,
+   "note": "single identical design"
+  },
+  "LE_BUFFER_X1_Y20_N0_I7->C4_X0_Y21_N0_I2": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I9->C4_X0_Y21_N0_I3": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I9->C4_X0_Y21_N0_I4": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X1_Y20_N0_I9->R4_X1_Y20_N0_I16": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I0": {
+   "identical designs": [
+    "rd562032",
+    "rd563148",
+    "rd563159"
+   ],
+   "n": 3,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I1": {
+   "identical designs": [
+    "rd562032",
+    "rd563136"
+   ],
+   "n": 2,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I11->R4_X2_Y20_N0_I3": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I13->R4_X2_Y20_N0_I3": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I13->R4_X2_Y20_N0_I5": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5": {
+   "identical designs": [
+    "rd562003",
+    "rd562032",
+    "rd562099",
+    "rd563134",
+    "rd563153",
+    "rd563159"
+   ],
+   "n": 6,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I15->R4_X2_Y20_N0_I7": {
+   "identical designs": [
+    "rd562020"
+   ],
+   "n": 1,
+   "note": "single identical design"
+  },
+  "LE_BUFFER_X2_Y20_N0_I16->C4_X1_Y21_N0_I6": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I16->R4_X2_Y20_N0_I6": {
+   "identical designs": [
+    "rd562008",
+    "rd563021"
+   ],
+   "n": 2,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I18->C4_X1_Y21_N0_I7": {
+   "identical designs": [
+    "rd561014"
+   ],
+   "n": 1,
+   "note": "single identical design"
+  },
+  "LE_BUFFER_X2_Y20_N0_I18->R4_X2_Y20_N0_I12": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8": {
+   "identical designs": [
+    "rd561014",
+    "rd562032",
+    "rd563021",
+    "rd563148",
+    "rd563155",
+    "rd563159"
+   ],
+   "n": 6,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I22->R4_X2_Y20_N0_I14": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I28->R4_X2_Y20_N0_I13": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I3->R4_X2_Y20_N0_I2": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I1": {
+   "identical designs": [
+    "rd562003",
+    "rd563043",
+    "rd563125",
+    "rd563159"
+   ],
+   "n": 4,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I2": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I0": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4": {
+   "identical designs": [
+    "rd562008",
+    "rd562020",
+    "rd562032",
+    "rd562065",
+    "rd562111",
+    "rd563032",
+    "rd563040",
+    "rd563093",
+    "rd563148"
+   ],
+   "n": 9,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I2": {
+   "identical designs": [
+    "rd563035",
+    "rd563134",
+    "rd563155",
+    "rd563159"
+   ],
+   "n": 4,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I7->R4_X2_Y20_N0_I4": {
+   "identical designs": [
+    "rd563092"
+   ],
+   "n": 1,
+   "note": "single identical design"
+  },
+  "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3": {
+   "identical designs": [
+    "rd561014",
+    "rd562003",
+    "rd563090",
+    "rd563120",
+    "rd563126",
+    "rd563148",
+    "rd563155",
+    "rd563159"
+   ],
+   "n": 8,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I4": {
+   "identical designs": [
+    "rd562065",
+    "rd563004"
+   ],
+   "n": 2,
+   "note": ""
+  },
+  "LE_BUFFER_X2_Y20_N0_I9->R4_X2_Y20_N0_I16": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0": {
+   "identical designs": [
+    "rd562029",
+    "rd562051",
+    "rd562116",
+    "rd563004",
+    "rd563134",
+    "rd563159"
+   ],
+   "n": 6,
+   "note": ""
+  },
+  "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5": {
+   "identical designs": [
+    "rd562003",
+    "rd562005",
+    "rd562029",
+    "rd562041",
+    "rd562058",
+    "rd562065",
+    "rd562067",
+    "rd562111",
+    "rd562116",
+    "rd563021",
+    "rd563023",
+    "rd563079",
+    "rd563103",
+    "rd563159"
+   ],
+   "n": 14,
+   "note": ""
+  },
+  "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8": {
+   "identical designs": [
+    "rd562020",
+    "rd562041",
+    "rd562044",
+    "rd562051",
+    "rd562082",
+    "rd562084",
+    "rd562096",
+    "rd562111",
+    "rd563004",
+    "rd563092",
+    "rd563136",
+    "rd563159"
+   ],
+   "n": 12,
+   "note": ""
+  },
+  "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9": {
+   "identical designs": [
+    "rd562003",
+    "rd562051",
+    "rd562067",
+    "rd562082",
+    "rd562096",
+    "rd562116",
+    "rd563120"
+   ],
+   "n": 7,
+   "note": ""
+  },
+  "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1": {
+   "identical designs": [
+    "rd562029",
+    "rd562041",
+    "rd562051",
+    "rd562092",
+    "rd563021",
+    "rd563103",
+    "rd563120"
+   ],
+   "n": 7,
+   "note": ""
+  },
+  "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2": {
+   "identical designs": [
+    "rd561006",
+    "rd562020",
+    "rd562051",
+    "rd562104",
+    "rd562111",
+    "rd563084",
+    "rd563092",
+    "rd563153",
+    "rd563155"
+   ],
+   "n": 9,
+   "note": ""
+  },
+  "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I2": {
+   "identical designs": [
+    "rd562041",
+    "rd562116",
+    "rd563004"
+   ],
+   "n": 3,
+   "note": ""
+  },
+  "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3": {
+   "identical designs": [
+    "rd561006",
+    "rd562003",
+    "rd562029",
+    "rd562065",
+    "rd563092",
+    "rd563109",
+    "rd563155"
+   ],
+   "n": 7,
+   "note": ""
+  },
+  "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3": {
+   "identical designs": [
+    "rd562058",
+    "rd562067",
+    "rd562099",
+    "rd562111",
+    "rd562116",
+    "rd563004",
+    "rd563021",
+    "rd563035",
+    "rd563084",
+    "rd563090",
+    "rd563103",
+    "rd563136"
+   ],
+   "n": 12,
+   "note": ""
+  },
+  "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I0": {
+   "identical designs": [
+    "rd562058",
+    "rd562084",
+    "rd562118"
+   ],
+   "n": 3,
+   "note": ""
+  },
+  "LE_BUFFER_X4_Y20_N0_I28->R4_X4_Y20_N0_I11": {
+   "identical designs": [
+    "rd563118"
+   ],
+   "n": 1,
+   "note": "single identical design"
+  },
+  "LE_BUFFER_X4_Y20_N0_I5->R4_X4_Y20_N0_I3": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3": {
+   "identical designs": [
+    "rd561014",
+    "rd562003",
+    "rd562070",
+    "rd562077",
+    "rd562092",
+    "rd562096"
+   ],
+   "n": 6,
+   "note": ""
+  },
+  "LE_BUFFER_X4_Y20_N0_I9->R4_X4_Y20_N0_I4": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X5_Y20_N0_I1->R4_X5_Y20_N0_I1": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X5_Y20_N0_I11->R4_X5_Y20_N0_I16": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X5_Y20_N0_I3->C4_X4_Y21_N0_I1": {
+   "identical designs": [
+    "rd562031",
+    "rd562110",
+    "rd563030"
+   ],
+   "n": 3,
+   "note": ""
+  },
+  "LE_BUFFER_X5_Y20_N0_I3->R4_X5_Y20_N0_I1": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X6_Y20_N0_I11->R4_X6_Y20_N0_I3": {
+   "identical designs": [
+    "rd562034",
+    "rd562108",
+    "rd563080"
+   ],
+   "n": 3,
+   "note": ""
+  },
+  "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7": {
+   "identical designs": [
+    "rd561002",
+    "rd562087",
+    "rd562106",
+    "rd563016",
+    "rd563096"
+   ],
+   "n": 5,
+   "note": ""
+  },
+  "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14": {
+   "identical designs": [
+    "rd561013",
+    "rd562024",
+    "rd562048",
+    "rd562087",
+    "rd562091"
+   ],
+   "n": 5,
+   "note": ""
+  },
+  "LE_BUFFER_X6_Y20_N0_I28->R4_X6_Y20_N0_I13": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X6_Y20_N0_I3->R4_X6_Y20_N0_I2": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I1": {
+   "identical designs": [
+    "rd561004",
+    "rd562101"
+   ],
+   "n": 2,
+   "note": ""
+  },
+  "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I0": {
+   "identical designs": [
+    "rd562031",
+    "rd562038",
+    "rd562110"
+   ],
+   "n": 3,
+   "note": ""
+  },
+  "LE_BUFFER_X8_Y20_N0_I13->R4_X8_Y20_N0_I5": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X8_Y20_N0_I28->R4_X8_Y20_N0_I11": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X8_Y20_N0_I5->R4_X8_Y20_N0_I3": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X8_Y20_N0_I9->R4_X8_Y20_N0_I4": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0": {
+   "identical designs": [
+    "rd562090",
+    "rd563022",
+    "rd563033",
+    "rd563034",
+    "rd563053",
+    "rd563142",
+    "rd563144"
+   ],
+   "n": 7,
+   "note": ""
+  },
+  "LE_BUFFER_X9_Y20_N0_I1->R4_X9_Y20_N0_I1": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X9_Y20_N0_I11->R4_X9_Y20_N0_I16": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X9_Y20_N0_I17->C4_X9_Y16_N0_I18": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X9_Y20_N0_I21->C4_X9_Y16_N0_I19": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X9_Y20_N0_I25->C4_X9_Y16_N0_I21": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X9_Y20_N0_I3->R4_X9_Y20_N0_I1": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  },
+  "LE_BUFFER_X9_Y20_N0_I9->R4_X9_Y20_N0_I16": {
+   "identical designs": [],
+   "n": 0,
+   "note": "unused, deferred"
+  }
+ },
+ "summary": {
+  "used (in >= 1 identical design)": 35,
+  "single identical design": 7,
+  "unused, deferred": 53,
+  "certified designs": 222,
+  "identical": 222,
+  "false certificates": 0,
+  "refused designs": 78
+ },
+ "per certified design": {
+  "rd561004": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I1"
+   ]
+  },
+  "rd561003": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561008": {
+   "batch": "p88_b",
+   "region": "7,17,10,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561009": {
+   "batch": "p88_b",
+   "region": "1,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561010": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561011": {
+   "batch": "p88_b",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561012": {
+   "batch": "p88_b",
+   "region": "7,17,10,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561013": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14"
+   ]
+  },
+  "rd561007": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561002": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7"
+   ]
+  },
+  "rd561015": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561017": {
+   "batch": "p88_b",
+   "region": "7,17,10,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561018": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561019": {
+   "batch": "p88_b",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd561014": {
+   "batch": "p88_b",
+   "region": "1,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I18->C4_X1_Y21_N0_I7",
+    "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8",
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3",
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3"
+   ]
+  },
+  "rd561006": {
+   "batch": "p88_b",
+   "region": "1,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X1_Y20_N0_I1->C4_X0_Y21_N0_I1",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd562000": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562001": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562014": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562013": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562011": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562015": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562002": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562019": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562003": {
+   "batch": "p88_c",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5",
+    "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I1",
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3",
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3",
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3"
+   ]
+  },
+  "rd562005": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5"
+   ]
+  },
+  "rd562016": {
+   "batch": "p88_c",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562012": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562024": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14"
+   ]
+  },
+  "rd562026": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562028": {
+   "batch": "p88_c",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562030": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562020": {
+   "batch": "p88_c",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I15->R4_X2_Y20_N0_I7",
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4",
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2"
+   ]
+  },
+  "rd562010": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562034": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I11->R4_X6_Y20_N0_I3"
+   ]
+  },
+  "rd562032": {
+   "batch": "p88_c",
+   "region": "1,20,3,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I0",
+    "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I1",
+    "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5",
+    "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8",
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4"
+   ]
+  },
+  "rd562008": {
+   "batch": "p88_c",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I16->R4_X2_Y20_N0_I6",
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4"
+   ]
+  },
+  "rd562037": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562017": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562039": {
+   "batch": "p88_c",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562035": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X10_Y20_N0_I1->C4_X9_Y16_N0_I12"
+   ]
+  },
+  "rd562004": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562043": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562023": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562031": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X5_Y20_N0_I3->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I0"
+   ]
+  },
+  "rd562045": {
+   "batch": "p88_c",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562047": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562038": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I0"
+   ]
+  },
+  "rd562022": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562046": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562036": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562052": {
+   "batch": "p88_c",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562029": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0",
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd562051": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0",
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2"
+   ]
+  },
+  "rd562053": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562058": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3",
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I0"
+   ]
+  },
+  "rd562041": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I2"
+   ]
+  },
+  "rd562061": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562048": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14"
+   ]
+  },
+  "rd562062": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562066": {
+   "batch": "p88_c",
+   "region": "5,17,8,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562067": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd562060": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562069": {
+   "batch": "p88_c",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562070": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3"
+   ]
+  },
+  "rd562072": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562071": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562073": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562074": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562077": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3"
+   ]
+  },
+  "rd562079": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562065": {
+   "batch": "p88_c",
+   "region": "2,17,4,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4",
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I4",
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd562044": {
+   "batch": "p88_c",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8"
+   ]
+  },
+  "rd562082": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9"
+   ]
+  },
+  "rd562083": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562085": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562086": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562088": {
+   "batch": "p88_c",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562090": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd562093": {
+   "batch": "p88_c",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562081": {
+   "batch": "p88_c",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562095": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562096": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9",
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3"
+   ]
+  },
+  "rd562097": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562084": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I0"
+   ]
+  },
+  "rd562099": {
+   "batch": "p88_c",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd562094": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562105": {
+   "batch": "p88_c",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562106": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7"
+   ]
+  },
+  "rd562108": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I11->R4_X6_Y20_N0_I3"
+   ]
+  },
+  "rd562091": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14"
+   ]
+  },
+  "rd562107": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562112": {
+   "batch": "p88_c",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562115": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562114": {
+   "batch": "p88_c",
+   "region": "7,20,10,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562087": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7",
+    "LE_BUFFER_X6_Y20_N0_I22->R4_X6_Y20_N0_I14"
+   ]
+  },
+  "rd562119": {
+   "batch": "p88_c",
+   "region": "8,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562111": {
+   "batch": "p88_c",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4",
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd562118": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I0"
+   ]
+  },
+  "rd562104": {
+   "batch": "p88_c",
+   "region": "1,20,3,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X1_Y20_N0_I6->C4_X1_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2"
+   ]
+  },
+  "rd562101": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I1"
+   ]
+  },
+  "rd562113": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562100": {
+   "batch": "p88_c",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562089": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd562110": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X5_Y20_N0_I3->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I0"
+   ]
+  },
+  "rd562092": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I3"
+   ]
+  },
+  "rd562116": {
+   "batch": "p88_c",
+   "region": "3,20,6,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0",
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd562103": {
+   "batch": "p88_c",
+   "region": "5,20,8,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563008": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563009": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563016": {
+   "batch": "p88_d",
+   "region": "5,17,8,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7"
+   ]
+  },
+  "rd563003": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563006": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563020": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563010": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563022": {
+   "batch": "p88_d",
+   "region": "8,19,11,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd563023": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5"
+   ]
+  },
+  "rd563004": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I4",
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0",
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563011": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563014": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563028": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563012": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563032": {
+   "batch": "p88_d",
+   "region": "1,17,3,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4"
+   ]
+  },
+  "rd563030": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X5_Y20_N0_I3->C4_X4_Y21_N0_I1"
+   ]
+  },
+  "rd563007": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563033": {
+   "batch": "p88_d",
+   "region": "8,19,11,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd563035": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563037": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563021": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I16->R4_X2_Y20_N0_I6",
+    "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563039": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563031": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563041": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563040": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4"
+   ]
+  },
+  "rd563045": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563047": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563002": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563013": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563050": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563034": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd563025": {
+   "batch": "p88_d",
+   "region": "8,19,11,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563053": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd563057": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563055": {
+   "batch": "p88_d",
+   "region": "8,19,11,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563059": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563062": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563064": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563063": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563058": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563068": {
+   "batch": "p88_d",
+   "region": "1,20,3,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563067": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563069": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563043": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I1"
+   ]
+  },
+  "rd563066": {
+   "batch": "p88_d",
+   "region": "8,19,11,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563072": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563073": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563070": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563077": {
+   "batch": "p88_d",
+   "region": "8,19,11,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563075": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563029": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563078": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563074": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563081": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563083": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563084": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563065": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563088": {
+   "batch": "p88_d",
+   "region": "8,19,11,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563079": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5"
+   ]
+  },
+  "rd563085": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563093": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4"
+   ]
+  },
+  "rd563094": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563096": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I15->R4_X6_Y20_N0_I7"
+   ]
+  },
+  "rd563092": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I7->R4_X2_Y20_N0_I4",
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563044": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563090": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563102": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563080": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X6_Y20_N0_I11->R4_X6_Y20_N0_I3"
+   ]
+  },
+  "rd563098": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563107": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563108": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563100": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563095": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563109": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563105": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563111": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563113": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563118": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X4_Y20_N0_I28->R4_X4_Y20_N0_I11"
+   ]
+  },
+  "rd563089": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563119": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563121": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563120": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3",
+    "LE_BUFFER_X3_Y20_N0_I24->C4_X2_Y21_N0_I9",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1"
+   ]
+  },
+  "rd563124": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563126": {
+   "batch": "p88_d",
+   "region": "1,20,3,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3"
+   ]
+  },
+  "rd563130": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563117": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563103": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563129": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563135": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563125": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I1"
+   ]
+  },
+  "rd563138": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563131": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563140": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563141": {
+   "batch": "p88_d",
+   "region": "9,17,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563110": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563136": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I1",
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8",
+    "LE_BUFFER_X3_Y20_N0_I9->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563145": {
+   "batch": "p88_d",
+   "region": "1,20,3,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563133": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563146": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563134": {
+   "batch": "p88_d",
+   "region": "1,20,3,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5",
+    "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0"
+   ]
+  },
+  "rd563151": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563152": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563144": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd563155": {
+   "batch": "p88_d",
+   "region": "1,19,3,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8",
+    "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I2",
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2",
+    "LE_BUFFER_X3_Y20_N0_I7->C4_X2_Y21_N0_I3"
+   ]
+  },
+  "rd563158": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563157": {
+   "batch": "p88_d",
+   "region": "9,16,11,20",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563153": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I5->C4_X2_Y21_N0_I2"
+   ]
+  },
+  "rd563148": {
+   "batch": "p88_d",
+   "region": "1,20,3,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I0",
+    "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8",
+    "LE_BUFFER_X2_Y20_N0_I5->R4_X2_Y20_N0_I4",
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3"
+   ]
+  },
+  "rd563154": {
+   "batch": "p88_d",
+   "region": "8,19,11,21",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563143": {
+   "batch": "p88_d",
+   "region": "4,20,7,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563150": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  },
+  "rd563142": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I0"
+   ]
+  },
+  "rd563159": {
+   "batch": "p88_d",
+   "region": "2,20,4,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": [
+    "LE_BUFFER_X2_Y20_N0_I1->C4_X1_Y21_N0_I0",
+    "LE_BUFFER_X2_Y20_N0_I15->C4_X1_Y21_N0_I5",
+    "LE_BUFFER_X2_Y20_N0_I22->C4_X1_Y21_N0_I8",
+    "LE_BUFFER_X2_Y20_N0_I5->C4_X1_Y21_N0_I1",
+    "LE_BUFFER_X2_Y20_N0_I7->C4_X1_Y21_N0_I2",
+    "LE_BUFFER_X2_Y20_N0_I9->C4_X1_Y21_N0_I3",
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I0",
+    "LE_BUFFER_X3_Y20_N0_I15->C4_X2_Y21_N0_I5",
+    "LE_BUFFER_X3_Y20_N0_I22->C4_X2_Y21_N0_I8"
+   ]
+  },
+  "rd563156": {
+   "batch": "p88_d",
+   "region": "8,20,11,22",
+   "identical": true,
+   "false certificate": false,
+   "used of the 88": []
+  }
+ },
+ "refused designs": {
+  "rd561005": {
+   "batch": "p88_b",
+   "regions tried": [
+    "7,20,10,22",
+    "1,17,4,20",
+    "4,17,7,20",
+    "7,17,10,20",
+    "1,20,4,22",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "other: FAILED: netlist",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd561000": {
+   "batch": "p88_b",
+   "regions tried": [
+    "1,17,4,20",
+    "4,17,7,20",
+    "7,17,10,20",
+    "1,20,4,22",
+    "4,20,7,22",
+    "7,20,10,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd561001": {
+   "batch": "p88_b",
+   "regions tried": [
+    "4,17,7,20",
+    "7,17,10,20",
+    "1,20,4,22",
+    "4,20,7,22",
+    "7,20,10,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "routing: congestion",
+    "routing: congestion",
+    "timeout"
+   ]
+  },
+  "rd561016": {
+   "batch": "p88_b",
+   "regions tried": [
+    "4,20,7,22",
+    "7,20,10,22",
+    "1,17,4,20",
+    "4,17,7,20",
+    "7,17,10,20",
+    "1,20,4,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "routing: congestion",
+    "placement",
+    "placement",
+    "routing: no path",
+    "routing: congestion"
+   ]
+  },
+  "rd562006": {
+   "batch": "p88_c",
+   "regions tried": [
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562018": {
+   "batch": "p88_c",
+   "regions tried": [
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562021": {
+   "batch": "p88_c",
+   "regions tried": [
+    "8,20,11,22",
+    "9,17,11,20",
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562027": {
+   "batch": "p88_c",
+   "regions tried": [
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20",
+    "1,16,4,20",
+    "3,20,6,22",
+    "5,20,8,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562033": {
+   "batch": "p88_c",
+   "regions tried": [
+    "8,20,11,22",
+    "9,17,11,20",
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562040": {
+   "batch": "p88_c",
+   "regions tried": [
+    "9,17,11,20",
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist"
+   ]
+  },
+  "rd562042": {
+   "batch": "p88_c",
+   "regions tried": [
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20"
+   ],
+   "causes": [
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562054": {
+   "batch": "p88_c",
+   "regions tried": [
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20"
+   ],
+   "causes": [
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562057": {
+   "batch": "p88_c",
+   "regions tried": [
+    "8,20,11,22",
+    "9,17,11,20",
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22"
+   ],
+   "causes": [
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist"
+   ]
+  },
+  "rd562007": {
+   "batch": "p88_c",
+   "regions tried": [
+    "3,20,6,22 refused by the independent check",
+    "5,20,8,22"
+   ],
+   "causes": [
+    "refused by the independent check",
+    "timeout"
+   ]
+  },
+  "rd562009": {
+   "batch": "p88_c",
+   "regions tried": [
+    "8,20,11,22",
+    "9,17,11,20",
+    "8,16,11,20"
+   ],
+   "causes": [
+    "timeout",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd562049": {
+   "batch": "p88_c",
+   "regions tried": [
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20",
+    "1,16,4,20"
+   ],
+   "causes": [
+    "routing: no path",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562025": {
+   "batch": "p88_c",
+   "regions tried": [
+    "7,20,10,22 refused by the independent check",
+    "1,20,3,22",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "refused by the independent check",
+    "timeout",
+    "timeout"
+   ]
+  },
+  "rd562078": {
+   "batch": "p88_c",
+   "regions tried": [
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20"
+   ],
+   "causes": [
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562064": {
+   "batch": "p88_c",
+   "regions tried": [
+    "9,17,11,20",
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "placement",
+    "routing: congestion",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562050": {
+   "batch": "p88_c",
+   "regions tried": [
+    "5,20,8,22",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "timeout"
+   ]
+  },
+  "rd562055": {
+   "batch": "p88_c",
+   "regions tried": [
+    "3,20,6,22",
+    "5,20,8,22",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "routing: congestion",
+    "timeout"
+   ]
+  },
+  "rd562056": {
+   "batch": "p88_c",
+   "regions tried": [
+    "1,20,3,22",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "routing: congestion"
+   ]
+  },
+  "rd562059": {
+   "batch": "p88_c",
+   "regions tried": [
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "placement",
+    "routing: no path",
+    "timeout"
+   ]
+  },
+  "rd562063": {
+   "batch": "p88_c",
+   "regions tried": [
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20",
+    "1,16,4,20",
+    "3,20,6,22",
+    "5,20,8,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "placement",
+    "placement",
+    "placement",
+    "routing: congestion",
+    "timeout"
+   ]
+  },
+  "rd562098": {
+   "batch": "p88_c",
+   "regions tried": [
+    "5,20,8,22",
+    "8,20,11,22",
+    "9,17,11,20",
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562068": {
+   "batch": "p88_c",
+   "regions tried": [
+    "1,20,3,22",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "timeout",
+    "timeout"
+   ]
+  },
+  "rd562080": {
+   "batch": "p88_c",
+   "regions tried": [
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20",
+    "1,16,4,20",
+    "3,20,6,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd562102": {
+   "batch": "p88_c",
+   "regions tried": [
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562075": {
+   "batch": "p88_c",
+   "regions tried": [
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20",
+    "1,16,4,20",
+    "3,20,6,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "placement",
+    "placement",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd562076": {
+   "batch": "p88_c",
+   "regions tried": [
+    "9,17,11,20",
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22"
+   ],
+   "causes": [
+    "placement",
+    "timeout",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd562109": {
+   "batch": "p88_c",
+   "regions tried": [
+    "7,20,10,22",
+    "1,20,3,22",
+    "2,20,4,22",
+    "1,17,3,20",
+    "2,17,4,20",
+    "1,16,4,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd562117": {
+   "batch": "p88_c",
+   "regions tried": [
+    "8,20,11,22",
+    "9,17,11,20",
+    "8,16,11,20",
+    "5,17,8,20",
+    "7,20,10,22",
+    "1,20,3,22"
+   ],
+   "causes": [
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist"
+   ]
+  },
+  "rd563001": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,19,3,21",
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20",
+    "8,19,11,21",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563018": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563019": {
+   "batch": "p88_d",
+   "regions tried": [
+    "4,20,7,22",
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563000": {
+   "batch": "p88_d",
+   "regions tried": [
+    "8,19,11,21",
+    "4,20,7,22",
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20"
+   ],
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563027": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563005": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "routing: no path",
+    "placement",
+    "placement",
+    "routing: congestion",
+    "placement"
+   ]
+  },
+  "rd563036": {
+   "batch": "p88_d",
+   "regions tried": [
+    "9,16,11,20",
+    "8,19,11,21",
+    "4,20,7,22",
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "routing: congestion",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563042": {
+   "batch": "p88_d",
+   "regions tried": [
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20",
+    "8,19,11,21",
+    "4,20,7,22",
+    "5,17,8,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563049": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563024": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22 refused by the independent check"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "refused by the independent check"
+   ]
+  },
+  "rd563052": {
+   "batch": "p88_d",
+   "regions tried": [
+    "4,20,7,22",
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563051": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563060": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563056": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,19,3,21",
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20",
+    "8,19,11,21",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563015": {
+   "batch": "p88_d",
+   "regions tried": [
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "timeout",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563017": {
+   "batch": "p88_d",
+   "regions tried": [
+    "9,17,11,20 refused by the independent check",
+    "9,16,11,20 refused by the independent check",
+    "8,19,11,21"
+   ],
+   "causes": [
+    "refused by the independent check",
+    "refused by the independent check",
+    "timeout"
+   ]
+  },
+  "rd563071": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563026": {
+   "batch": "p88_d",
+   "regions tried": [
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20",
+    "8,19,11,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "timeout",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563082": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563086": {
+   "batch": "p88_d",
+   "regions tried": [
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20",
+    "8,19,11,21",
+    "4,20,7,22",
+    "5,17,8,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563038": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "placement",
+    "placement",
+    "routing: congestion",
+    "placement"
+   ]
+  },
+  "rd563099": {
+   "batch": "p88_d",
+   "regions tried": [
+    "8,19,11,21",
+    "4,20,7,22",
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563046": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "routing: no path",
+    "placement",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563048": {
+   "batch": "p88_d",
+   "regions tried": [
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "timeout",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563104": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563061": {
+   "batch": "p88_d",
+   "regions tried": [
+    "9,17,11,20 refused by the independent check",
+    "9,16,11,20 refused by the independent check",
+    "8,19,11,21 refused by the independent check",
+    "4,20,7,22 refused by the independent check",
+    "5,17,8,20",
+    "1,20,3,22"
+   ],
+   "causes": [
+    "refused by the independent check",
+    "refused by the independent check",
+    "refused by the independent check",
+    "refused by the independent check",
+    "placement",
+    "routing: congestion"
+   ]
+  },
+  "rd563054": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "routing: congestion",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563114": {
+   "batch": "p88_d",
+   "regions tried": [
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20",
+    "8,19,11,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563115": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563076": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22",
+    "9,17,11,20"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "routing: congestion",
+    "placement",
+    "routing: congestion",
+    "timeout"
+   ]
+  },
+  "rd563087": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "routing: congestion",
+    "routing: congestion",
+    "timeout"
+   ]
+  },
+  "rd563091": {
+   "batch": "p88_d",
+   "regions tried": [
+    "9,16,11,20",
+    "8,19,11,21",
+    "4,20,7,22"
+   ],
+   "causes": [
+    "placement",
+    "timeout",
+    "timeout"
+   ]
+  },
+  "rd563127": {
+   "batch": "p88_d",
+   "regions tried": [
+    "9,17,11,20",
+    "9,16,11,20",
+    "8,19,11,21",
+    "4,20,7,22",
+    "5,17,8,20",
+    "1,20,3,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563101": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563097": {
+   "batch": "p88_d",
+   "regions tried": [
+    "8,20,11,22",
+    "9,17,11,20",
+    "9,16,11,20"
+   ],
+   "causes": [
+    "timeout",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563106": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563112": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "timeout",
+    "placement",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563116": {
+   "batch": "p88_d",
+   "regions tried": [
+    "9,17,11,20",
+    "9,16,11,20"
+   ],
+   "causes": [
+    "timeout",
+    "timeout"
+   ]
+  },
+  "rd563122": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,19,3,21",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "routing: no path",
+    "timeout"
+   ]
+  },
+  "rd563123": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "timeout",
+    "placement",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563132": {
+   "batch": "p88_d",
+   "regions tried": [
+    "8,19,11,21",
+    "4,20,7,22",
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20"
+   ],
+   "causes": [
+    "placement",
+    "timeout",
+    "placement",
+    "placement",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563128": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563137": {
+   "batch": "p88_d",
+   "regions tried": [
+    "5,17,8,20",
+    "1,20,3,22",
+    "1,17,3,20",
+    "1,16,3,20",
+    "2,20,4,22"
+   ],
+   "causes": [
+    "placement",
+    "timeout",
+    "placement",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563139": {
+   "batch": "p88_d",
+   "regions tried": [
+    "1,16,3,20",
+    "2,20,4,22",
+    "1,19,3,21",
+    "8,20,11,22"
+   ],
+   "causes": [
+    "placement",
+    "timeout",
+    "placement",
+    "timeout"
+   ]
+  },
+  "rd563149": {
+   "batch": "p88_d",
+   "regions tried": [
+    "9,17,11,20",
+    "9,16,11,20",
+    "8,19,11,21",
+    "4,20,7,22",
+    "5,17,8,20",
+    "1,20,3,22"
+   ],
+   "causes": [
+    "placement",
+    "placement",
+    "placement",
+    "routing: congestion",
+    "placement",
+    "placement"
+   ]
+  },
+  "rd563147": {
+   "batch": "p88_d",
+   "regions tried": [
+    "2,20,4,22",
+    "1,19,3,21"
+   ],
+   "causes": [
+    "timeout",
+    "timeout"
+   ]
+  }
+ }
+}
