@@ -12,7 +12,8 @@ drops those and packs the others onto other pins, so its build can't be compared
 followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared".
 RV_RAM=1 (with C10LP_RAM106=1, in development): a 512x9 RAM instead, at the positions of out/m9kram_strict.json: random contents, write address,
 read address, data and write enable, with reads of the word being written.  RV_COMB=1 too: the inputs come straight from LUTs, adders and
-pins instead of registers.  RV_SHALLOW=1 too: 16 to 256 words.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused)."""
+pins instead of registers.  RV_SHALLOW=1 too: 16 to 256 words.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused).
+RV_GATED=1: a RAM only at positions in out/entry106ram_seen.json, as a user gets it (without it: a trial, which collects that evidence)."""
 import collections
 import concurrent.futures as cf
 import json
@@ -145,7 +146,7 @@ def one(site: str, seed: int) -> dict:
         open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words[:size]) + "\n")
         rec["width"] = int(re.search(r"reg \[(\d+):0\] mem", open(os.path.join(OUT, f"{top}.v")).read())[1]) + 1
     env = dict(os.environ, C10LP_ROM_SITE=site, C10LP_ROM_TRIES="1", C10LP_REGIONS=box(site), C10LP_OUT_REGION="4,5,8,8", NPNR_PAR="2",
-               C10LP_SEEDS="4", C10LP_ROUNDS="4", **({"C10LP_RAM_TRIAL": "1"} if RAM else {}))
+               C10LP_SEEDS="4", C10LP_ROUNDS="4", **({"C10LP_RAM_TRIAL": "1"} if RAM and os.environ.get("RV_GATED") != "1" else {}))
 
     def run(*cmd):
         try:

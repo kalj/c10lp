@@ -2,12 +2,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """#106, criterion 7 and condition A8 on the board.
 
-  romalltest.py [--gate-only] all:TOP ... small:TOP ...
+  romalltest.py [--gate-only] all:TOP ... small:TOP ... ram:TOP ...
 
   all:TOP    examples/romall.v under the name TOP: every one of the 4608 contents bits read back, twice; the block's output before the first
              clock edge after configuration (expected 0) and, as the control, before the second (word 0, all ones), after each of 5 loads
   small:TOP  examples/rom.v under the name TOP: a ROM of 16 words, whose five upper address pins stay unconnected and read 1:
              all 16 addresses, 3 readings each
+  ram:TOP    examples/ramall.v under the name TOP (RAM, in development): the contents from the configuration, 4608 bits; then 512 random words
+             written, and after each the old word as the block read it on the writing edge; then all the new ones; then a new load: the first
+             contents again.  Control: the new words must not match the old ones (about half the bits differ)
 
 Each file is first compared with Quartus's build of the same netlist (gate.py, header sum included, as romtest.py).  The all-zero design runs before
 and after each file: D5 must read low.  Stops on a failed load, on inputs that don't read back as driven, and on a control that isn't low."""
@@ -16,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import sys
 import time
 
@@ -130,6 +134,41 @@ def main() -> int:
                     rec["wrong bits"].append([_pass, "wrap", 0])
             good &= not rec["wrong bits"]
             print(f"  {top}: {2 * 4608 - sum(x[1] != 'wrap' for x in rec['wrong bits'])} of {2 * 4608} bit readings right", flush=True)
+        elif kind == "ram":
+            words = hexfile("ramall.hex")
+            rnd = random.Random(shas[top])
+            new = [rnd.randrange(512) for _ in range(512)]
+            wrong = rec["wrong bits"] = {}
+
+            def every(name, want):
+                rewind()
+                bad = wrong[name] = []
+                for w in range(512):
+                    for b in range(9):
+                        if read(0, 0, 0, 0) != want[w] >> b & 1:
+                            bad.append([w, b])
+                        step()
+                print(f"  {top}: {name}: {4608 - len(bad)} of 4608 bits right, {time.time() - t0:.0f} s", flush=True)
+            load(f"ypnr_{top}.rbf")
+            bench.cmd("A")
+            every("contents from the configuration", words)
+            rewind()
+            bad = wrong["the old word, read on the writing edge"] = []
+            for w in range(512):
+                for b in range(9):
+                    read(0, 0, 1, new[w] >> b & 1)
+                    step()
+                for b in range(9):
+                    if read(0, 0, 0, 1) != words[w] >> b & 1:
+                        bad.append([w, b])
+                    step()
+            print(f"  {top}: the old word, read on the writing edge: {4608 - len(bad)} of 4608 bits right, {time.time() - t0:.0f} s", flush=True)
+            every("the new contents", new)
+            load(f"ypnr_{top}.rbf")
+            bench.cmd("A")
+            every("contents after a new load", words)
+            rec["control, bits that differ between old and new"] = sum((x ^ y).bit_count() for x, y in zip(words, new))
+            good = not any(wrong.values()) and rec["control, bits that differ between old and new"] > 2000
         else:
             words, right = hexfile("rom.hex"), 0
             load(f"ypnr_{top}.rbf")
