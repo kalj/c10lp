@@ -1,0 +1,7 @@
+602693 strict switches (602186 LAB pips, 507 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-bl6/out/strict_switches_goald.json
+  + 264552 observed hops with a solved code (/home/kalle/claude-c10lp-workdir/bl6-run/classsolve_accepted_sib226.json)
+935496 strict switches (670317 LAB pips, 265179 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-bl6/out/own_switches_goald.json
+120 builds decoded; 10672 distinct unknown cells next to coded hops only
+{'not tied to a coded hop': 10288, 'partly with a coded hop': 108, 'tied, hop not certified': 16, 'too few builds': 258, 'tied, hop certified': 2}
+  certified: R4_X11_Y1_N0_I24->R4_X7_Y1_N0_I24 [280, 69] [3225, 3225, 3305]
+  certified: R4_X11_Y1_N0_I24->R4_X7_Y1_N0_I24 [283, 68] [3225, 3225, 3305]
