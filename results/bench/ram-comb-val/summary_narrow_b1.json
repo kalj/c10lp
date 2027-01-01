@@ -1,0 +1,241 @@
+{
+ "per width": {
+  "1": {
+   "designs": 32,
+   "certified": 32,
+   "certified, identical": 32,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  },
+  "2": {
+   "designs": 35,
+   "certified": 35,
+   "certified, identical": 35,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  },
+  "3": {
+   "designs": 41,
+   "certified": 39,
+   "certified, identical": 39,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 2
+  },
+  "4": {
+   "designs": 36,
+   "certified": 33,
+   "certified, identical": 33,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 3
+  },
+  "5": {
+   "designs": 45,
+   "certified": 39,
+   "certified, identical": 39,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 6
+  },
+  "6": {
+   "designs": 36,
+   "certified": 32,
+   "certified, identical": 32,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 4
+  },
+  "7": {
+   "designs": 36,
+   "certified": 32,
+   "certified, identical": 32,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 4
+  },
+  "8": {
+   "designs": 39,
+   "certified": 34,
+   "certified, identical": 34,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 5
+  }
+ },
+ "per position": {
+  "X13_Y10": {
+   "designs": 50,
+   "certified": 44,
+   "certified, identical": 44,
+   "identical designs using >= 1 released switch": 44,
+   "refused, constant pin": 6
+  },
+  "X13_Y11": {
+   "designs": 50,
+   "certified": 45,
+   "certified, identical": 45,
+   "identical designs using >= 1 released switch": 45,
+   "refused, constant pin": 5
+  },
+  "X13_Y9": {
+   "designs": 50,
+   "certified": 47,
+   "certified, identical": 47,
+   "identical designs using >= 1 released switch": 47,
+   "refused, constant pin": 3
+  },
+  "X25_Y10": {
+   "designs": 50,
+   "certified": 47,
+   "certified, identical": 47,
+   "identical designs using >= 1 released switch": 47,
+   "refused, constant pin": 3
+  },
+  "X25_Y11": {
+   "designs": 50,
+   "certified": 46,
+   "certified, identical": 46,
+   "identical designs using >= 1 released switch": 46,
+   "refused, constant pin": 4
+  },
+  "X25_Y9": {
+   "designs": 50,
+   "certified": 47,
+   "certified, identical": 47,
+   "identical designs using >= 1 released switch": 47,
+   "refused, constant pin": 3
+  }
+ },
+ "total": {
+  "designs": 300,
+  "certified": 276,
+  "certified, identical": 276,
+  "identical designs using >= 1 released switch": 276,
+  "refused, constant pin": 24
+ },
+ "refusal reasons": {
+  "RAM pin is constant: not supported (netlist)": 24
+ },
+ "per input group source (regenerated from the seed)": {
+  "d: next value (LUT/adder)": {
+   "designs": 88,
+   "certified, identical": 83,
+   "refused, constant pin": 5
+  },
+  "d: next value (LUT/adder), one bit from pin D": {
+   "designs": 64,
+   "certified, identical": 59,
+   "refused, constant pin": 5
+  },
+  "d: register": {
+   "designs": 51,
+   "certified, identical": 42,
+   "refused, constant pin": 9
+  },
+  "d: register, one bit from pin D": {
+   "designs": 32,
+   "certified, identical": 27,
+   "refused, constant pin": 5
+  },
+  "d: sum nothing else reads": {
+   "designs": 41,
+   "certified, identical": 41
+  },
+  "d: sum nothing else reads, one bit from pin D": {
+   "designs": 24,
+   "certified, identical": 24
+  },
+  "ra: next value (LUT/adder)": {
+   "designs": 96,
+   "certified, identical": 86,
+   "refused, constant pin": 10
+  },
+  "ra: next value (LUT/adder), one bit from pin D": {
+   "designs": 51,
+   "certified, identical": 47,
+   "refused, constant pin": 4
+  },
+  "ra: register": {
+   "designs": 34,
+   "certified, identical": 32,
+   "refused, constant pin": 2
+  },
+  "ra: register, one bit from pin D": {
+   "designs": 26,
+   "certified, identical": 24,
+   "refused, constant pin": 2
+  },
+  "ra: sum nothing else reads": {
+   "designs": 46,
+   "refused, constant pin": 3,
+   "certified, identical": 43
+  },
+  "ra: sum nothing else reads, one bit from pin D": {
+   "designs": 47,
+   "certified, identical": 44,
+   "refused, constant pin": 3
+  },
+  "wa: next value (LUT/adder)": {
+   "designs": 83,
+   "certified, identical": 78,
+   "refused, constant pin": 5
+  },
+  "wa: next value (LUT/adder), one bit from pin D": {
+   "designs": 72,
+   "certified, identical": 66,
+   "refused, constant pin": 6
+  },
+  "wa: register": {
+   "designs": 46,
+   "certified, identical": 44,
+   "refused, constant pin": 2
+  },
+  "wa: register, one bit from pin D": {
+   "designs": 27,
+   "certified, identical": 23,
+   "refused, constant pin": 4
+  },
+  "wa: sum nothing else reads": {
+   "designs": 44,
+   "certified, identical": 39,
+   "refused, constant pin": 5
+  },
+  "wa: sum nothing else reads, one bit from pin D": {
+   "designs": 28,
+   "certified, identical": 26,
+   "refused, constant pin": 2
+  },
+  "we: next value (LUT)": {
+   "designs": 201,
+   "certified, identical": 177,
+   "refused, constant pin": 24
+  },
+  "we: register": {
+   "designs": 99,
+   "certified, identical": 99
+  }
+ },
+ "constant pins": {
+  "D2": 14,
+  "D3": 10
+ },
+ "released switches (1814)": {
+  "used in >= 1 identical design": 476,
+  "of them alone": 421,
+  "alone total": 1334,
+  "not alone total": 480,
+  "used >= 3 times": 387,
+  "first identical design in this batch (not in BASE)": 14,
+  "first in this batch, of them alone": 14,
+  "BASE switches": 545,
+  "BASE files": [
+   "ram-val/switch_uses_b1.json",
+   "ram-narrow-val/switch_uses_b1.json",
+   "ram-comb-val/switch_uses_b1.json"
+  ]
+ },
+ "certified, not compared": []
+}
