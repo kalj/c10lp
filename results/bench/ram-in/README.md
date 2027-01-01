@@ -313,7 +313,7 @@ of seeds 5000-8019 (`conv3.py`: even seeds measure, odd seeds hold out). 3,580 X
 - Not yet the default: `x13_entry_candidates.json.gz` is unchanged, so every table load stays as it was until Tycho swaps it.
   The 100-design comparison (same X13_Y11 seeds, old vs c5 file) runs now.
 
-## For review: ready lines per input pin and position, pushed X13 file vs c5 (1 Jan 10:40)
+## For review: ready lines per input pin and position, pushed X13 file vs c5 (1 Jan ~10:00)
 
 What the numbers are: `mapping/m9kramentry.py` (at e9893b6) loads the entry and out candidate files, checks every switch against the
 released table, and writes out/m9kram_strict.json. Per position, `pins` lists for each block input pin (A0-A8 write address, B0-B8
