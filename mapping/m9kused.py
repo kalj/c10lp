@@ -3,9 +3,11 @@
 """#106 (Kepler's review, criterion 6): how many of the M9K entry's switches and of the address pins' port codes at the usable sites
 have been used in a certified design identical to Quartus's build.  The rest stands on the gate (rules, sweep, dual) alone.
 
-  m9kused.py RECORDS.json [...] [--out FILE] [--table]      (romval.py's records; needs the designs' files in out/)
+  m9kused.py RECORDS.json [...] [--out FILE] [--table] [--ram]      (romval.py's records; needs the designs' files in out/)
   --table: write out/entry106_seen.json: the sites with an identical design (the only ones where a ROM is certified, criterion 2), and
   the switches and port codes used in one (the certificate says when a design uses others)
+  --ram (with C10LP_RAM106=1, in development): the same for RAMs, from RV_RAM=1 records; --table writes out/entry106ram_seen.json, the only
+  positions where a RAM is certified
 
 A design counts only if its two files, ours and Quartus's, compare identical again here, and its decoded switches belong to our file."""
 import collections
@@ -24,10 +26,47 @@ import ycheck  # noqa: E402
 OUT = os.path.join(HERE, "out")
 
 
+def ram(a: list, tops: set) -> int:
+    """The RAM part: only files of certified designs that compare identical again here, and only blocks that decode as a RAM without a problem."""
+    if not m9kdecode.ram_on():
+        raise SystemExit("m9kused: --ram needs C10LP_RAM106=1")
+    entry = {h for h in json.load(open(os.path.join(OUT, "entry106ram_codes.json"))) if not h.startswith("_")}
+    ready = {s for s, x in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].items() if x["ready"]}
+    sites, sw, pc, left = collections.Counter(), collections.Counter(), collections.Counter(), []
+    for t in sorted(tops):
+        try:
+            mine, q = (open(os.path.join(OUT, n), "rb").read() for n in (f"ypnr_{t}.rbf", f"quartus_{t}_forced.rbf"))
+            d = pickle.load(open(os.path.join(OUT, f"decoded_{t}.pkl"), "rb"))
+        except FileNotFoundError as e:
+            left.append(f"{t}: no {os.path.basename(e.filename)}")
+            continue
+        here = {s for s in ready if m9kblock.read(mine, s, ram=True)["used"]}
+        pins = {s: m9kdecode.ram_ports(mine, s) for s in here}
+        if ycheck.whole_file(mine, q) or d["sha256"] != hashlib.sha256(mine).hexdigest() or not here or any(p[2] for p in pins.values()):
+            left.append(f"{t}: the files in out/ aren't those of the record, or hold no RAM that decodes")
+            continue
+        sites.update(here)
+        sw.update(x for h in d["result"]["switches"] if (x := "->".join(h)) in entry)
+        pc.update((s, k, ln) for s, p in pins.items() for k, ln in p[0].items())
+    print(f"{len(tops) - len(left)} identical RAM designs, {len(left)} left out {left[:3]}; positions {dict(sites)}; "
+          f"{len(sw)} of {len(entry)} RAM entry switches used, {len(pc)} port codes")
+    if "--table" in a:
+        if left or not sites:
+            raise SystemExit("m9kused: no table: designs left out, or none")
+        ports = {}
+        for s, k, ln in sorted(pc):
+            ports.setdefault(s, {}).setdefault(k, []).append(ln)
+        json.dump({"_about": f"#106: what {len(tops)} certified RAM designs identical to Quartus's build have used (mapping/m9kused.py --ram)",
+                   "sites": sorted(sites), "ports": ports, "seen": sorted(sw)}, open(os.path.join(OUT, "entry106ram_seen.json"), "w"), indent=0)
+    return 0
+
+
 def main() -> int:
     a = sys.argv[1:]
     dest = a[a.index("--out") + 1] if "--out" in a else None
     tops = {k for f in a if f.endswith(".json") and f != dest for k, r in json.load(open(f)).items() if r["certified"] and r["identical"]}
+    if "--ram" in a:
+        return ram(a, tops)
     ready = {s for s, x in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x["ready"]}
     codes = {(s, k, ln): c for s, p in m9kdecode.port_codes().items() if s in ready for k, lines in p.items() for ln, c in lines.items()}
     entry, near = m9kdecode.entry_switches(), {}
