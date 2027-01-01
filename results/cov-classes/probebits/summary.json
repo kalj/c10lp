@@ -1,0 +1,316 @@
+{
+ "p500": {
+  "pips": 500,
+  "all": {
+   "exact": 500
+  },
+  "first6_4": {
+   "exact": 485,
+   "plus more": 15
+  },
+  "control_swapped": {
+   "nothing": 200
+  },
+  "by_kinds": {
+   "C4->C4": {
+    "exact": 47
+   },
+   "C4->R4": {
+    "exact": 82
+   },
+   "LE_BUFFER->C4": {
+    "exact": 10
+   },
+   "LE_BUFFER->R4": {
+    "exact": 49
+   },
+   "R4->C4": {
+    "exact": 297
+   },
+   "R4->R4": {
+    "exact": 15
+   }
+  },
+  "by_next_pips": {
+   "0": {},
+   "1": {
+    "exact": 6
+   },
+   "2": {
+    "exact": 29
+   },
+   "3": {
+    "exact": 465
+   }
+  },
+  "by_next_coded": {
+   "all": {
+    "exact": 476
+   },
+   "some": {
+    "exact": 22
+   },
+   "none": {
+    "exact": 2
+   }
+  },
+  "far_bits_found": {
+   "0": 362,
+   "5": 13,
+   "1": 61,
+   "2": 41,
+   "3": 14,
+   "4": 9
+  }
+ },
+ "nonconfirmed11": {
+  "R4_X25_Y16_N0_I28->C4_X27_Y12_N0_I20": {
+   "verdict56": "far side undecided",
+   "all": {
+    "cls": "exact",
+    "H": 10,
+    "C": 6,
+    "found": 2,
+    "far": 0,
+    "truth": 2
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 4,
+    "found": 2,
+    "far": 3,
+    "truth": 2
+   }
+  },
+  "R4_X2_Y2_N0_I14->C4_X3_Y3_N0_I10": {
+   "verdict56": "far side undecided",
+   "all": {
+    "cls": "exact",
+    "H": 10,
+    "C": 7,
+    "found": 1,
+    "far": 0,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 4,
+    "found": 1,
+    "far": 6,
+    "truth": 1
+   }
+  },
+  "R4_X10_Y21_N0_I28->C4_X11_Y17_N0_I20": {
+   "verdict56": "far side undecided",
+   "all": {
+    "cls": "exact",
+    "H": 10,
+    "C": 4,
+    "found": 1,
+    "far": 1,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 4,
+    "found": 1,
+    "far": 6,
+    "truth": 1
+   }
+  },
+  "R4_X35_Y28_N0_I6->C4_X37_Y24_N0_I16": {
+   "verdict56": "far side undecided",
+   "all": {
+    "cls": "exact",
+    "H": 10,
+    "C": 5,
+    "found": 1,
+    "far": 0,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 4,
+    "found": 1,
+    "far": 3,
+    "truth": 1
+   }
+  },
+  "R4_X25_Y28_N0_I25->C4_X27_Y24_N0_I18": {
+   "verdict56": "far side not measured",
+   "all": {
+    "cls": "exact",
+    "H": 10,
+    "C": 3,
+    "found": 1,
+    "far": 7,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 3,
+    "found": 1,
+    "far": 22,
+    "truth": 1
+   }
+  },
+  "R4_X25_Y16_N0_I28->C4_X25_Y12_N0_I20": {
+   "verdict56": "far side undecided",
+   "all": {
+    "cls": "exact",
+    "H": 10,
+    "C": 9,
+    "found": 1,
+    "far": 0,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "plus more",
+    "H": 6,
+    "C": 4,
+    "found": 3,
+    "far": 4,
+    "truth": 1
+   }
+  },
+  "R4_X39_Y9_N0_I6->C4_X39_Y5_N0_I16": {
+   "verdict56": "far side not measured",
+   "all": {
+    "cls": "exact",
+    "H": 10,
+    "C": 1,
+    "found": 1,
+    "far": 149,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 1,
+    "found": 1,
+    "far": 364,
+    "truth": 1
+   }
+  },
+  "R4_X15_Y22_N0_I25->C4_X16_Y23_N0_I6": {
+   "verdict56": "far side undecided",
+   "all": {
+    "cls": "exact",
+    "H": 10,
+    "C": 7,
+    "found": 1,
+    "far": 0,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 4,
+    "found": 1,
+    "far": 4,
+    "truth": 1
+   }
+  },
+  "R4_X22_Y13_N0_I28->C4_X23_Y9_N0_I20": {
+   "verdict56": "far side undecided",
+   "all": {
+    "cls": "exact",
+    "H": 9,
+    "C": 4,
+    "found": 1,
+    "far": 5,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 4,
+    "found": 1,
+    "far": 10,
+    "truth": 1
+   }
+  },
+  "R4_X30_Y19_N0_I1->C4_X31_Y15_N0_I13": {
+   "verdict56": "far side not measured",
+   "all": {
+    "cls": "exact",
+    "H": 9,
+    "C": 7,
+    "found": 1,
+    "far": 0,
+    "truth": 1
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 4,
+    "found": 1,
+    "far": 10,
+    "truth": 1
+   }
+  },
+  "R4_X16_Y3_N0_I17->C4_X15_Y4_N0_I0": {
+   "verdict56": "far side undecided",
+   "all": {
+    "cls": "exact",
+    "H": 9,
+    "C": 5,
+    "found": 2,
+    "far": 3,
+    "truth": 2
+   },
+   "six_four": {
+    "cls": "exact",
+    "H": 6,
+    "C": 4,
+    "found": 2,
+    "far": 9,
+    "truth": 2
+   }
+  }
+ },
+ "plus_more15_grid": {
+  "6/3": {
+   "plus more": 15
+  },
+  "6/4": {
+   "plus more": 15
+  },
+  "6/5": {
+   "plus more": 10,
+   "exact": 5
+  },
+  "6/6": {
+   "plus more": 6,
+   "exact": 9
+  },
+  "6/8": {
+   "plus more": 5,
+   "exact": 10
+  },
+  "8/4": {
+   "plus more": 6,
+   "exact": 9
+  },
+  "10/2": {
+   "exact": 9,
+   "plus more": 6
+  },
+  "10/3": {
+   "exact": 10,
+   "plus more": 5
+  },
+  "10/4": {
+   "exact": 11,
+   "plus more": 4
+  },
+  "all": {
+   "exact": 15
+  }
+ }
+}
