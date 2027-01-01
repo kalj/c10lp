@@ -59,3 +59,6 @@ Per build of the stream: the driver of u, and whether the far bits are set. Bits
 - R24_X26_Y24_N0_I0->C4_X34_Y25_N0_I7: 2 bits set in 772 of 772 #56 builds that route it and in 0 of 18,128 others. It has no feature bits in our model and is not on master. A candidate for feature bits; not probed now (Tycho, 1 Jan).
 
 Files: summary.json (counts), pips.json (per PIP: probe verdict, far class, controls, targets, drivers with category and whether the far bits are set in all, none, some (partial), or explained).
+
+## odd8 and the earlier runs (2 Jan, odd8_driver.json)
+- Count check: 619 entry PIPs have a u's reading in some run = 601 of us602's 602 (R4_X35_Y28_N0_I9->C4_X36_Y24_N0_I18 left the final entry; open135 lies inside us602) + 18 outside us602 and open135. Of the 18, 12 were refuted in another run; 6 not, and these 6 get a forced-driver probe (six-run, 8 honoured builds and 4 controls each).
