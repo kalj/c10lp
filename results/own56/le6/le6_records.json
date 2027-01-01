@@ -1,0 +1,78 @@
+{
+ "seed": "106101",
+ "planner": "tiersample, no planner option",
+ "records": {
+  "LE_BUFFER_X32_Y11_N0_I20->R4_X28_Y11_N0_I33": {
+   "verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "builds": 17,
+   "honoured": 12,
+   "no path": 0,
+   "controls": 4,
+   "controls rejected (v routed)": 1,
+   "far cells": 24592,
+   "far background cells": 213,
+   "group": "interior"
+  },
+  "LE_BUFFER_X32_Y23_N0_I20->R4_X28_Y23_N0_I33": {
+   "verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "builds": 17,
+   "honoured": 12,
+   "no path": 0,
+   "controls": 5,
+   "controls rejected (v routed)": null,
+   "far cells": 24592,
+   "far background cells": 213,
+   "group": "interior"
+  },
+  "LE_BUFFER_X32_Y5_N0_I22->R4_X28_Y5_N0_I24": {
+   "verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "builds": 15,
+   "honoured": 12,
+   "no path": 0,
+   "controls": 3,
+   "controls rejected (v routed)": null,
+   "far cells": 24592,
+   "far background cells": 213,
+   "group": "interior"
+  },
+  "LE_BUFFER_X32_Y6_N0_I22->R4_X28_Y6_N0_I33": {
+   "verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "builds": 18,
+   "honoured": 12,
+   "no path": 0,
+   "controls": 6,
+   "controls rejected (v routed)": null,
+   "far cells": 24592,
+   "far background cells": 213,
+   "group": "interior"
+  },
+  "LE_BUFFER_X32_Y16_N0_I22->R4_X28_Y16_N0_I27": {
+   "verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "builds": 17,
+   "honoured": 12,
+   "no path": 0,
+   "controls": 5,
+   "controls rejected (v routed)": null,
+   "far cells": 24592,
+   "far background cells": 213,
+   "group": "interior"
+  },
+  "LE_BUFFER_X32_Y21_N0_I20->R4_X28_Y21_N0_I31": {
+   "verdict": "confirmed",
+   "far verdict": "far cells not with the hop (refuted)",
+   "builds": 17,
+   "honoured": 12,
+   "no path": 0,
+   "controls": 5,
+   "controls rejected (v routed)": null,
+   "far cells": 24592,
+   "far background cells": 213,
+   "group": "interior"
+  }
+ }
+}
