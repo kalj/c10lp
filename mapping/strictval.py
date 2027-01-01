@@ -284,7 +284,7 @@ def run_design(top: str, src: str, regions: list) -> dict:
             rec["noena"] = ne
             rec["certified"] = True
             rec["decode"] = next((l for l in txt.splitlines() if l.startswith("decode:")), "")
-            rec["source"] = "proven" if "decompile: SOURCE EQUIVALENT" in txt else "undecided" if "against the source undecided" in txt else None
+            rec["source"] = "proven" if "decompile: SOURCE EQUIVALENT" in txt else None     # (without that proof: refused since 2026-12-31, #113)
             rec["equivalent"] = "EQUIVALENT (" in next((l for l in txt.splitlines() if l.startswith("decompile:")), "")
             # provenance (review V4): the tables' fingerprint design.py printed, and the commit
             tb = re.search(r"tables: (\w+)", txt)
