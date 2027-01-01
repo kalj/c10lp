@@ -1,9 +1,8 @@
-2027-01-01 04:00:19 worktree c10lp-bl5 at c9090317, 5056 inputs from copy.txt; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-bl5
-2027-01-01 04:03:34 sdecode: 602693 strict switches (602186 LAB pips, 507 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-bl
-2027-01-01 04:04:17 strict-db done: chipdb a49904189ec01a12, tables 89413d1358e6e982, .fp 89413d1358e6e982
-2027-01-01 04:11:52 examples_check rc=0: examples (goald): PASS
-2027-01-01 04:11:52 tables 89413d1358e6e982; start wd PGID 3436184 (1000 from 202000, --jobs 20), big PGID 3436185 (200 from 204000, SV_MAXREG=120, --jobs 10); timeout 4 h each
-2027-01-01 04:12:22 MemAvailable 7 GB < 10: stopping both
-2027-01-01 04:12:32 wd rc=143: 
-2027-01-01 04:12:32 big rc=143: 
-2027-01-01 04:12:32 MemAvailable min 7 GB
+2027-01-01 06:04:55 worktree c10lp-bl5 at c9090317, 0 inputs from copy.txt; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-bl5
+2027-01-01 06:05:08 sdecode: 602693 strict switches (602186 LAB pips, 507 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-bl
+2027-01-01 06:05:48 strict-db done: chipdb a49904189ec01a12, tables 89413d1358e6e982, .fp 89413d1358e6e982
+2027-01-01 06:07:29 examples_check rc=0: examples (goald): PASS
+2027-01-01 06:07:29 tables 89413d1358e6e982; start wd PGID 3553641 (1000 from 202000, --jobs 14), big PGID 3553642 (200 from 204000, SV_MAXREG=120, --jobs 6); timeout 4 h each
+2027-01-01 07:27:18 wd rc=0: 1000 fresh designs: 1000 certified (100%, C2); decompiled and proven equivalent 1000/1000 (C5); Quartus cross-check bit-identical 1000/1000; false certificates 0 (C4)
+2027-01-01 07:27:18 big rc=0: 200 fresh designs: 195 certified (97%, C2); decompiled and proven equivalent 195/195 (C5); Quartus cross-check bit-identical 195/195; false certificates 0 (C4)
+2027-01-01 07:27:18 MemAvailable min 13 GB

@@ -1,5 +1,5 @@
 # bl5 at c9090317 (worktree c10lp-bl5, nextpnr-bl5, default flags): sdecode: 602693 strict switches (602186 LAB pips, 507 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-bl; strict db a49904189ec01a12, tables 89413d1358e6e982; examples: examples (goald): PASS
-wd (1000 whole-die from 202000, --jobs 20) rc=143: 
-big (200, SV_MAXREG=120, from 204000, --jobs 10) rc=143: 
+wd (1000 whole-die from 202000, --jobs 14) rc=0: 1000 fresh designs: 1000 certified (100%, C2); decompiled and proven equivalent 1000/1000 (C5); Quartus cross-check bit-identical 1000/1000; false certificates 0 (C4)
+big (200, SV_MAXREG=120, from 204000, --jobs 6) rc=0: 200 fresh designs: 195 certified (97%, C2); decompiled and proven equivalent 195/195 (C5); Quartus cross-check bit-identical 195/195; false certificates 0 (C4)
 unverified (cross-check build failed): none
-MemAvailable min 7 GB
+MemAvailable min 13 GB
