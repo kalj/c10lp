@@ -131,6 +131,49 @@ def chains(luts: dict, regs: dict, ports: dict) -> tuple[list, set]:
 PASS_LES = (13, 15)                                        # LEs whose output buffers have few certified exits (#100)
 
 
+def drop_idle(path: str, top: str) -> int:
+    """#96: a carry chain's first elements that have constant inputs and a sum nothing reads (the low bits of a program counter + 4) are left out; the
+    next element starts the chain, with the constant carry folded into its mask.  In Yosys's netlist itself, as pass_carry(), so the source check
+    sees it.  Besides the LEs, this avoids a form in which Quartus counts the carry's alternating polarity otherwise than flow/asm.py (the same
+    function, but every mask of the chain differs: PicoRV32, 1 Jan 2027).  -> the number of elements left out."""
+    net = json.load(open(path))
+    mod = net["modules"][top]
+    cells = mod["cells"]
+    alus = {n: c for n, c in cells.items() if c["type"] == "C10LP_ALU"}
+    if not alus:
+        return 0
+    used = {}                                            # {net bit: readers}
+    for n, c in cells.items():
+        for q, bs in c["connections"].items():
+            if c["port_directions"][q] == "input":
+                for b in bs:
+                    used.setdefault(b, []).append((n, q))
+    pins = {b for p in mod["ports"].values() if p["direction"] == "output" for b in p["bits"]}
+    gone = 0
+    for n in [n for n, c in alus.items() if int(c["parameters"]["CHAIN_START"], 2)]:
+        while True:
+            c = cells[n]
+            con = c["connections"]
+            a, b = con["A"][0], con["B"][0]
+            s_, co = con["S"][0], con["CO"][0]
+            if a not in ("0", "1") or b not in ("0", "1") or s_ in pins or co in pins or used.get(s_) or len(used.get(co, ())) != 1 or used[co][0][1] != "CI":
+                break
+            nxt = used[co][0][0]
+            if cells[nxt]["type"] != "C10LP_ALU":
+                break
+            v = int(c["parameters"]["MASK"], 2) >> (int(a) | int(b) << 1) & 1      # a chain start's mask doesn't depend on its carry-in
+            m = int(cells[nxt]["parameters"]["MASK"], 2)
+            cells[nxt]["parameters"]["MASK"] = format(sum((m >> (i & ~4 | v << 2) & 1) << i for i in range(16)), "016b")
+            cells[nxt]["parameters"]["CHAIN_START"] = format(1, "032b")
+            cells[nxt]["connections"]["CI"] = ["0"]
+            del cells[n]
+            gone += 1
+            n = nxt
+    if gone:
+        json.dump(net, open(path, "w"), indent=1)
+    return gone
+
+
 def pass_carry(path: str, top: str, max_len: int = 48, skip_output: bool = False) -> int:
     """#100: long carry chains skip LE13 / LE15, whose sums rarely route over certified switches: an element that only
     passes the carry on (carry-out = carry-in for any a, b; its sum read by nothing) is put there, in Yosys's netlist
