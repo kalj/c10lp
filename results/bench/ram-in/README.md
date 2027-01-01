@@ -8,6 +8,26 @@
 - Even seeds measure, odd seeds test.
 - Bitstreams and the lists of their set bits stay on benny.
 
+## X25 with three-cell write-enable codes (1 Jan 03:05)
+
+`x25_entry_candidates.json.gz` now has this result: same procedure and write-enable rule as X13 below.
+- Builds: all builds up to the end of the X25 WE-group top-up (523 builds, `scripts/weplan2.py`, WE-group lines only, all three rows).
+- Codes: from all even-seed builds; controls pass. Pooled test on the X25 builds only.
+- **Sweep and dual:** 166 WE codes pass (114 three-cell codes with the selection cell measured), 7 too few.
+  - 1 WE sweep flag: LI_X25_Y10 I49 -> I11, as before. 1 LI switch with dual > 0. Both are left out and listed in the file.
+
+| X25 | LI | WE |
+|---|---|---|
+| in | **404** | **55** |
+| out: class too small to pool | 1,480 | 88 |
+| out: codes differ between the sites of the class | 3 | 0 |
+| out: held (claim untested) | 26 | 0 |
+| thin | 251 | 23 |
+
+- **Three-cell WE in at all three rows:** lines 18, 20, 25, 26, 29, 31, 33, 54, 58, 62, 66, 74, 76, 83 (14 of 18). Lines 16, 22 and 35 are in at Y9 and Y10; line 79 at Y10 and Y11.
+- Classes: 253 pooled, all with equal codes and no surviving cell; controls 253/253 back on all four.
+- The class with codes differing between rows, C4_X25_Y6/7/8 I16 -> LI_X25_Y9/10/11 I10, stays out (stop rule).
+
 ## X13 with three-cell write-enable codes (1 Jan 01:34)
 
 `x13_entry_candidates.json.gz` now has this result. It replaces the 00:22 X13 file: same procedure, plus the write-enable rule below. X25 keeps its 00:22 file until its top-up is done.
