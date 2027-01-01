@@ -8,7 +8,7 @@
 - Even seeds measure, odd seeds test.
 - Bitstreams and the lists of their set bits stay on benny.
 
-## X13 with three-cell write-enable codes (1 Jan 02:10)
+## X13 with three-cell write-enable codes (1 Jan 01:34)
 
 `x13_entry_candidates.json.gz` now has this result. It replaces the 00:22 X13 file: same procedure, plus the write-enable rule below. X25 keeps its 00:22 file until its top-up is done.
 
@@ -147,7 +147,7 @@ The procedure is the one of `../../m9kroutes/in_entry/` on these builds. `script
 
 Its file (`x13_entry_candidates.json.gz` at 1b9de11) had the same format as `../../m9kroutes/in_entry/entry_candidates_v3.json.gz` (class code, sweep, dual, uses, witness builds, pooled far test with rates, verdict and reason per hop).
 
-## Out of the block: port B read data, M4K_BUFFER I18..I26 (1 Jan 02:50)
+## Out of the block: port B read data, M4K_BUFFER I18..I26 (1 Jan 01:53)
 
 **Why (Tycho):** a RAM's read data bit k leaves through M4K_BUFFER I(18+k) in all 34,614 uses of his 3,846 sdpold + 30 sdpany builds. A ROM uses I(k).
 
