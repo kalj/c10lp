@@ -2,7 +2,7 @@
 
 **In short:**
 - **What:** Verilog to bitstream for the Vidor's FPGA (10CL016) with Yosys, nextpnr and our own assembler. No Quartus.
-- **Trust:** strict mode certifies a file only if every bit it sets comes from a switch code measured or proven on this
+- **Trust:** strict mode certifies a file only if every bit it sets comes from feature bits (formerly: switch codes) measured or proven on this
   chip; anything else is refused, not guessed. Certified files are validated against Quartus's builds and on the
   board.
 - **Status:** the current goal, coverage and validation figures are kept in the pinned issue
@@ -12,7 +12,7 @@
 c10lp turns Verilog into a bitstream for the Intel/Altera Cyclone 10 LP 10CL016 on the Arduino MKR Vidor 4000 using
 open tools only: Yosys for synthesis, nextpnr for placement and routing, and our own bitstream assembler. Quartus
 isn't needed to build or to trust a design. In **strict mode** a bitstream is *certified by construction*: every bit
-it sets comes from a switch measured on this chip or a proven rule, the file is decoded and proven equivalent to your
+it sets belongs to a PIP measured on this chip or follows from a proven rule, the file is decoded and proven equivalent to your
 design, and anything that can't be certified is refused rather than guessed.
 
 ## One mode
@@ -47,7 +47,7 @@ quadrants of the die passed on the board (2026-12-18); a fresh clone reproduces 
 with Quartus's build of the same placement and routing; every false certificate ever found is listed in
 [`docs/VALIDATION.md`](docs/VALIDATION.md) with its cause and fix, and the current totals are on [#48](https://github.com/kalj/c10lp/issues/48). Every certified
 file also decodes completely and its decompiled netlist is proven equivalent to Yosys's; that shows the file is
-consistent with the switch codes, while the codes themselves are tested by the Quartus comparisons and on silicon.
+consistent with the feature bits in our tables, while the tables themselves are tested by the Quartus comparisons and on silicon.
 
 ## Getting started
 
@@ -93,11 +93,11 @@ make design V=my.v TOP=mymodule
 - `C10LP_REGIONS=x0,y0,x1,y1` restricts placement to a box.
 - `C10LP_NO_ENA=1` builds clock enables as logic instead of the LAB's shared enable line; the flow proves that netlist
   equivalent first. The validation tool (`mapping/strictval.py`) retries with it automatically.
-- Switch groups added to the certified database are on by default and can be turned off one by one for comparison
+- Groups of PIPs added to the certified database are on by default and can be turned off one by one for comparison
   (`C10LP_GOALD_LONG=0`, `C10LP_ENTRY71=0`); each is recorded with its evidence in
   [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-**Checking.** `python3 flow/certify.py --strict TOP` lists the evidence behind every hop; `make regress` runs the
+**Checking.** `python3 flow/certify.py --strict TOP` lists the evidence behind every PIP; `make regress` runs the
 board-tested examples against Quartus (needs Quartus); `flow/clonetest.sh` repeats the fresh-clone test.
 
 ## Limitations
@@ -106,7 +106,7 @@ board-tested examples against Quartus (needs Quartus); `flow/clonetest.sh` repea
   is shared with the SAMD21, and other FPGA pins (HDMI, SDRAM, flash, NINA) aren't supported (see "Hazards").
 - **Strict mode** covers logic, registers, carry chains, one ROM block, clock and I/O; other memories and
   multipliers are built from logic instead. Larger designs certify less often, since they need more of the
-  switches not yet certified.
+  PIPs not yet certified.
 - **One clock domain**, no PLL in the flow (the PLL is mapped, not yet used).
 - **No timing analysis without Quartus.** The chip database's delays are nominal; a fast design should be checked
   with Quartus (`flow/ycheck.py --timing`).
@@ -164,29 +164,29 @@ D1/D2 to GND).
 ## How it works
 
 **Mapping the bitstream.** Thousands of small probe designs are compiled with Quartus and their bitstreams compared:
-which bits a LUT mask, a register setting or a routing switch sets, at which positions. Three techniques do most of
+which bits a LUT mask, a register setting or a routing PIP sets, at which positions. Three techniques do most of
 the work:
-- **forced routing:** Quartus can be told to use an exact route (a routing constraints file), so a single switch
-  can be switched on and its bits read off;
-- **peeling:** in ~28,000 ordinary Quartus builds whose routes are known, the bits of already known switches are
+- **forced routing:** Quartus can be told to use an exact route (a routing constraints file), so a single PIP
+  can be turned on and its bits read off;
+- **peeling:** in ~28,000 ordinary Quartus builds whose routes are known, the bits of already known PIPs are
   subtracted, and what remains is attributed to the rest;
-- **correlation** (Project X-Ray's method): for a switch, the bits set in every build that uses it and in none that
+- **correlation** (Project X-Ray's method): for a PIP, the bits set in every build that uses it and in none that
   doesn't.
 
-The results are tables of switch codes and rules: LUT positions, LE settings, routing inside and between logic
+The results are tables of feature bits and rules: LUT positions, LE settings, routing inside and between logic
 blocks (LABs), long wires, pins, clocks, block memory and multipliers.
 
 **The open flow.** Yosys synthesises the design. nextpnr places and routes it on a chip database generated from our
 tables. Our assembler (`flow/asm.py`) writes the bitstream from the same tables onto a generated empty design.
 
-**Certification.** In strict mode nextpnr only gets certified switches, and `flow/certify.py --strict` checks every
-hop of the result. A switch code counts when it is measured at its own position, follows from a proven rule, or is
-solved for its position class from the corpus of Quartus builds and passes a held-out test; codes are only used where
-Quartus is seen to use the switch at that position, and any code contradicted by a measurement or by Quartus is held.
+**Certification.** In strict mode nextpnr only gets certified PIPs, and `flow/certify.py --strict` checks every
+PIP of the result. A PIP's feature bits count when they are measured at its own position, follow from a proven rule, or are
+solved for its position class from the corpus of Quartus builds and pass a held-out test. They are only used where
+Quartus is seen to use the PIP at that position, and a PIP contradicted by a measurement or by Quartus is held.
 Two checks follow every strict build, and a failure refuses the file: the strict decoder (`flow/sdecode.py`) must
 explain every set bit, and the netlist decompiled from it (`flow/snetlist.py`) must be proven equivalent to Yosys's
-with Yosys's own equivalence checker. Both use the same switch codes as the assembler, so they catch assembly errors,
-not a wrong code; the codes themselves are tested by the Quartus comparisons and on the board.
+with Yosys's own equivalence checker. Both use the same feature bits as the assembler, so they catch assembly errors,
+not wrong feature bits; those are tested by the Quartus comparisons and on the board.
 Each kind of evidence and every trade-off is
 recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md), with how the established open toolchains (Project X-Ray,
 Prjtrellis, IceStorm) handle the same question.
@@ -202,7 +202,7 @@ for the smaller die.
 **Goals:** (A) a Quartus-free blinky, reached 2026-11-25; (B) Verilog to a working bitstream without Quartus,
 reached 2026-12-01; (C) full reliability without Quartus (certified by construction, validated against Quartus and on
 the board, reproducible) inside one measured area, released as tag `goal-c` on 2026-12-11; (D) the same over the
-whole chip in practice, reached 2026-12-26; (E) one mode, with no strict / standard switch, reached 2026-12-27; (F) hard blocks (carry chains, block
+whole chip in practice, reached 2026-12-26; (E) one mode, with no choice between strict and standard, reached 2026-12-27; (F) hard blocks (carry chains, block
 memory, multipliers, clocks / PLL), the current goal. In parallel, the **Coverage** track grows the routing database towards 99% of the PIPs Quartus uses. Each goal is an
 epic issue; the criteria and where each stands are on [#48](https://github.com/kalj/c10lp/issues/48).
 
@@ -235,7 +235,8 @@ back-annotation, error messages). Quartus's binaries and device databases are ne
 ## Glossary
 
 Terms follow Project X-Ray and nextpnr where an equivalent exists, and Quartus's own names for the routing resources.
-Older code, file names and issues use some earlier terms; they are listed in the last column.
+Older code, file names, logs and issues use some earlier terms; they are listed in the last column. During the change,
+texts give the earlier term in brackets where a term first appears: PIP (switch), bit (cell), feature bits (code).
 
 | Term | Meaning | Earlier term in code / issues |
 |---|---|---|
