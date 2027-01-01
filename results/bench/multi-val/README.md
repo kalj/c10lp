@@ -63,3 +63,12 @@ Set (b) is not in the table. m9kused --ram leaves out 179 of its 263 identical d
 - `--table` refuses when any design is left out, so there is no (b) table. This is a limit of the tool, not a problem of the designs.
 
 Set (c) has no RAM.
+
+## Set (b) with m9kused at 48628dd (entry106ram_seen_multi_b.json, m9kused_b.log, m9kused_ab.log)
+
+Tycho fixed m9kused at research/106-ram 48628dd: a ROM beside the RAMs is skipped (told apart by the block's mode), instead of failing
+the design. Its mapping/m9kused.py and flow/m9kdecode.py were put into the same scratch copy; nothing else changed.
+- (b) alone: 263 identical RAM designs, 0 left out. All are 16-256 words; 526 of 1,934 RAM entry switches used, 1,803 port codes.
+  `--table` still refuses, because it needs a 512-word design.
+- (a) and (b) together, `--table`: 524 designs, 0 left out, 6 positions for 512 words and 6 for 16-256 words; 614 of 1,934 switches
+  used, 2,426 port codes. This is entry106ram_seen_multi_b.json, so it covers (a) as well.
