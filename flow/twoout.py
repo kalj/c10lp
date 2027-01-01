@@ -6,8 +6,7 @@ import json
 import re
 
 # {ways out of the LE: cells in designs identical to Quartus's build, 1 Jan 2027: 60 designs with RAMs (#96, #106)}
-SEEN = {("even buffer",): 45, ("odd buffer",): 39, ("local line",): 24,
-        ("even buffer", "local line"): 1, ("local line", "odd buffer"): 2}      # the last two in PicoRV32 (#96) only
+SEEN = {("even buffer",): 45, ("odd buffer",): 39, ("local line",): 24}      # both at once: in trial builds only (PicoRV32, #96), not accepted
 
 
 def cells(side: str, routed: str) -> dict:

@@ -780,22 +780,38 @@ def we_hold(top: str, hops, netlist: str | None = None) -> list:
     guarantees").  Its timing model shows no failure there, so nothing else would tell.  Such a route passes over one wire only if Quartus kept exactly
     that one (out/m9kram_we_routes.json), and never without a wire; over two or more it does (500 in finished builds, none replaced; the fastest 0.321 ns).
     So do the 24 nearest two-wire routes our tables allow, forced alone (0.400 to 0.475 ns).  Condition: register and block on the one global clock.
-    A LUT before the write enable: no case (610 paths, the smallest slack 0.407 ns).  Returns entries for strict()'s `missing`."""
+    A LUT before the write enable: no case (610 paths, the smallest slack 0.407 ns); a pin is treated as a register.  Each route is matched with the RAM
+    the netlist puts at its block: without one, or without its write enable, the route is refused (a check that finds nothing to look at must not
+    pass), and so is a route into any other control input of a block.  Returns entries for strict()'s `missing`."""
     import json as _j
-    ends = [(u, v) for u, v in hops if v.startswith("M4K_LEFT_CONTROL_INPUT_") and v.endswith("_I11")]
+    import re as _re
+    ends, bad = [], []
+    for u, v in hops:
+        m = _re.fullmatch(r"M\w*_CONTROL_INPUT_(X\d+)_(Y\d+)_N\d+_I(\d+)", v)
+        if m and m[3] == "11":
+            ends.append((u, v, m[1] + m[2]))
+        elif m or "_CONTROL_INPUT_" in v:
+            bad.append((u, v, "not: a memory block's control input other than the write enable's (#106)"))
     if not ends:
-        return []
+        return bad
     p = netlist or os.path.join(HERE, "out", f"npnr_{top}.json")
     if not os.path.exists(p):
-        return [(u, v, "not: the write enable's driver isn't known (no netlist)") for u, v in ends]
+        return bad + [(u, v, "not: the write enable's driver isn't known (no netlist)") for u, v, _ in ends]
     cells = next(iter(_j.load(open(p))["modules"].values()))["cells"].values()
     drv = {b: c["type"] for c in cells for q, bs in c["connections"].items() if c["port_directions"].get(q) == "output" for b in bs}
-    if all(drv.get(b) == "LUT4" for c in cells if c["type"] == "M9K_RAM" for b in c["connections"].get("WE", ())):
-        return []
+    we = {}                                                  # block -> the write enable's driver, of the RAMs in the netlist
+    for c in cells:
+        pos, bits = c.get("attributes", {}).get("BEL", "").partition("/")[0], c["connections"].get("WE", ())
+        if c["type"] == "M9K_RAM" and pos and len(bits) == 1 and isinstance(bits[0], int):
+            we[pos] = "two RAMs" if pos in we else drv.get(bits[0], "a pin")
     kept = _j.load(open(os.path.join(HERE, "out", "m9kram_we_routes.json")))["kept"]
     up = {v: u for u, v in hops}
-    bad = []
-    for line, ctl in ends:
+    for line, ctl, pos in ends:
+        if pos not in we or we[pos] == "two RAMs":
+            bad.append((line, ctl, "not: the netlist shows no single RAM with a write enable at this block (hold time, #106)"))
+            continue
+        if we[pos] == "LUT4":
+            continue
         path = [line]
         while path[0] in up and not path[0].startswith("LE_BUFFER") and len(path) < 50:
             path.insert(0, up[path[0]])
