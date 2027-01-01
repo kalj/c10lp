@@ -221,6 +221,8 @@ def main() -> int:
         import ynet
         if n := ynet.pack_unread(os.path.join(OUT, f"{top}.json"), top):
             print(f"RAM: {n} data bits that nothing reads are left out, as Quartus does")
+            # what only fed those bits goes too: Quartus removes it, a counter's top bits for instance (2 of the first 15 random designs)
+            run(["yosys", "-q", "-p", f"read_json out/{top}.json; opt_clean; write_json out/{top}.json"], "Yosys (logic that only fed them)")
     if not hard and not is_rom:
         # #93 (Kepler): what a memory / multiply costs as logic, from the netlist (a quick pre-pass, ~0.02 s; catches
         # inferred memories a look at the source would miss): sizes, and the LEs the synthesised design uses
