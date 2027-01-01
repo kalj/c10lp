@@ -1,0 +1,73 @@
+{
+ "per position": {
+  "X13_Y10": {
+   "designs": 100,
+   "certified": 100,
+   "certified, identical": 100,
+   "identical designs using >= 1 released switch": 100
+  },
+  "X13_Y11": {
+   "designs": 100,
+   "refused (not certified)": 63,
+   "certified": 37,
+   "certified, identical": 37,
+   "identical designs using >= 1 released switch": 37
+  },
+  "X13_Y9": {
+   "designs": 100,
+   "certified": 100,
+   "certified, identical": 99,
+   "identical designs using >= 1 released switch": 99,
+   "certified, not compared": 1
+  },
+  "X25_Y10": {
+   "designs": 100,
+   "certified": 100,
+   "certified, identical": 100,
+   "identical designs using >= 1 released switch": 100
+  },
+  "X25_Y11": {
+   "designs": 100,
+   "certified": 100,
+   "certified, identical": 100,
+   "identical designs using >= 1 released switch": 100
+  },
+  "X25_Y9": {
+   "designs": 100,
+   "certified": 100,
+   "certified, identical": 100,
+   "identical designs using >= 1 released switch": 100
+  }
+ },
+ "total": {
+  "designs": 600,
+  "certified": 537,
+  "certified, identical": 536,
+  "identical designs using >= 1 released switch": 536,
+  "certified, not compared": 1,
+  "refused (not certified)": 63
+ },
+ "refusal reasons": {
+  "nextpnr: Routing design failed (1 warning, 1 error)": 54,
+  "nextpnr hit the 900 s safety timeout": 9
+ },
+ "released switches (1814)": {
+  "used in >= 1 identical design": 499,
+  "of them alone": 423,
+  "alone total": 1334,
+  "not alone total": 480,
+  "used >= 3 times": 438,
+  "alone used >= 3 times": 372
+ },
+ "certified, not compared": [
+  {
+   "design": "rv820440",
+   "site": "X13_Y9",
+   "honoured": [
+    120,
+    121
+   ],
+   "why": "bits differ; not every branch honoured (cell lists local)"
+  }
+ ]
+}
