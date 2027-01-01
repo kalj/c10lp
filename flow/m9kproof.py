@@ -110,6 +110,17 @@ def constant_pins(mod: dict) -> dict:
                 word = lambda w: v[4608 - 9 * (w + 1):4608 - 9 * w]  # noqa: E731
                 c["parameters"]["INIT"] = "".join(word(w & ~mask | val) if w & mask == mask else "0" * 9 for w in reversed(range(512)))
                 c["connections"]["PORT_R_ADDR"] = ["1" if k in const else b for k, b in enumerate(a)]
+        elif c["type"] == RAM:
+            # both ports constant on the same pins, with the same values: the other pins, in order, become the lowest ones, the constants 0
+            r, w = (c["connections"][p] for p in ("PORT_R_ADDR", "PORT_W_ADDR"))
+            const = {k: b for k, b in enumerate(r) if isinstance(b, str)}
+            if const and const == {k: b for k, b in enumerate(w) if isinstance(b, str)} and not set(const.values()) - {"0", "1"} and len(r) == len(w) == 9:
+                v, free = _init(c), [k for k in range(9) if k not in const]
+                base = sum(1 << k for k, b in const.items() if b == "1")
+                at = [base + sum(1 << k for i, k in enumerate(free) if a >> i & 1) for a in range(1 << len(free))]
+                c["parameters"]["INIT"] = "0" * 9 * (512 - len(at)) + "".join(v[4608 - 9 * (a + 1):4608 - 9 * a] for a in reversed(at))
+                for p, bits in (("PORT_R_ADDR", r), ("PORT_W_ADDR", w)):
+                    c["connections"][p] = [bits[k] for k in free] + ["0"] * len(const)
     return mod
 
 

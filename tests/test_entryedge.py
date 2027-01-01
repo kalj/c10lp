@@ -15,6 +15,7 @@ sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping", "nextp
 os.environ["C10LP_GOALD"] = "1"
 os.environ.pop("C10LP_ENTRY74", None)                    # the default; the comparisons with the entry off set it to 0
 os.environ["C10LP_ENTRY106"] = "0"                          # the ROM entry adds switches of its own (tests/test_entrym9k.py)
+os.environ["C10LP_RAM106"] = "0"                            # and so does the RAM entry
 import certify as C  # noqa: E402
 import entryedge as E  # noqa: E402
 import switchmodel as S  # noqa: E402

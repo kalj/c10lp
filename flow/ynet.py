@@ -242,7 +242,7 @@ def ram_width(cell: dict, mod: dict) -> int:
 def rams(path: str, top: str) -> dict:
     """#106: the netlist's M9K RAMs (one write port, one read port): {name: {"init": 512 words of 9 bits (x = 0), "clk": net, "pins": {"A0".."A8"
     the write address, "B0".."B8" the read address, "D0".."D8" the data, "WE"}: nets or 1'b0 / 1'b1, "data": [9 nets], "width": data pins
-    used}}.  One clock, or stop.  A data pin above the width is None, its column of the contents 0."""
+    used, "depth": words}}.  Pins and words are the block's: with fewer than 512 words some address pins are None.  One clock, or stop.  A data pin above the width is None, its column of the contents 0."""
     out = {}
     mod = json.load(open(path))["modules"][top]
     for name, c in mod["cells"].items():
@@ -255,7 +255,15 @@ def rams(path: str, top: str) -> dict:
         wide = ram_width(c, mod)
         pins = {f"{p}{k}": None if p == "D" and k >= wide else bitname(b)
                 for p, port in (("A", "PORT_W_ADDR"), ("B", "PORT_R_ADDR"), ("D", "PORT_W_WR_DATA")) for k, b in enumerate(con[port])}
-        out[name] = dict(init=[sum(bits[9 * w + k] << k for k in range(wide)) for w in range(512)], clk=clocks.pop(), width=wide,
+        init = [sum(bits[9 * w + k] << k for k in range(wide)) for w in range(512)]
+        # a memory of 256 words or fewer, its top address bits 0: the block's other layout (lib/m9kblock.py X36_MODES)
+        n = max([k + 1 for p in "AB" for k in range(9) if pins[f"{p}{k}"] != "1'b0"], default=0)
+        if n < 9:
+            if n < 4:
+                raise SystemExit(f"{name}: a RAM of {1 << n} words: 16 is the fewest supported")
+            pins.update({f"{p}{k}": pins[f"{p}{k - 1}"] if 1 <= k <= n else None for p in "AB" for k in reversed(range(9))})
+            init = [init[(w - 512 + (2 << n)) // 2] if w >= 512 - (2 << n) and w % 2 == 0 else 0 for w in range(512)]
+        out[name] = dict(init=init, clk=clocks.pop(), width=wide, depth=1 << n,
                          pins={**pins, "WE": bitname(con["PORT_W_WR_EN"][0])}, data=[bitname(b) for b in con["PORT_R_RD_DATA"]])
     return out
 

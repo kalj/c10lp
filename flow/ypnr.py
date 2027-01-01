@@ -192,9 +192,14 @@ def clock_block(design: dict, les: dict, sinks=()) -> str:
 ROM_NAME = "altsyncram:u|altsyncram_lqt:auto_generated|q_a"
 
 
-def ram_name(width: int) -> str:
-    """Quartus's name of a RAM's read data; it depends on the width (read from builds of ramp:sdpnWx512, W = 1 to 9)"""
-    return f"altsyncram:u|altsyncram_{' 2468acegi'[width]}5d1:auto_generated|q_b"
+RAM_NAMES = {512: "25d1 45d1 65d1 85d1 a5d1 c5d1 e5d1 g5d1 i5d1", 256: "a5d1 c5d1 e5d1 g5d1 i5d1 k5d1 m5d1 o5d1 q5d1",
+             128: "45d1 65d1 85d1 a5d1 c5d1 e5d1 g5d1 i5d1 k5d1", 64: "02d1 22d1 42d1 62d1 82d1 a2d1 c2d1 e2d1 g2d1",
+             32: "k1d1 m1d1 o1d1 q1d1 s1d1 u1d1 02d1 22d1 42d1", 16: "m1d1 o1d1 q1d1 s1d1 u1d1 02d1 22d1 42d1 62d1"}
+
+
+def ram_name(width: int, depth: int = 512) -> str:
+    """Quartus's name of a RAM's read data; it depends on the size (read from builds of ramp:sdpnWxD, W = 1 to 9)"""
+    return f"altsyncram:u|altsyncram_{RAM_NAMES[depth].split()[width - 1]}:auto_generated|q_b"
 
 
 
@@ -241,9 +246,11 @@ def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str,
         q = [v(n) if n else f"rom_q{k}" for k, n in enumerate(rom["data"][:wide])]
         if any(not n for n in rom["data"][:wide]):
             L.append("  wire " + ", ".join(x for x, n in zip(q, rom["data"]) if not n) + ";")
-        bus = {p: "{" + ", ".join(v(rom["pins"][f"{p}{k}"]) for k in reversed(range(wide if p == "D" else 9))) + "}" for p in "ABD"}
-        L.append(f"""  altsyncram #(.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA"), .width_b({wide}), .widthad_b(9), .numwords_b(512),
-    .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0"), .width_a({wide}), .widthad_a(9), .numwords_a(512), .lpm_type("altsyncram"),
+        deep = rom.get("depth", 512)                     # fewer than 512: as in ramp:sdpnWxD, the block's address pins 1 and up
+        na, first = deep.bit_length() - 1, int(deep < 512)
+        bus = {p: "{" + ", ".join(v(rom["pins"][f"{p}{k}"]) for k in reversed(range(wide) if p == "D" else range(first, first + na))) + "}" for p in "ABD"}
+        L.append(f"""  altsyncram #(.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA"), .width_b({wide}), .widthad_b({na}), .numwords_b({deep}),
+    .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0"), .width_a({wide}), .widthad_a({na}), .numwords_a({deep}), .lpm_type("altsyncram"),
     .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"), .init_file("rom.mif"), .intended_device_family("Cyclone 10 LP")) u (
     .clock0({v(clk)}), .address_a({bus["A"]}), .wren_a({v(rom["pins"]["WE"])}), .data_a({bus["D"]}), .address_b({bus["B"]}),
     .q_b({{{", ".join(reversed(q))}}}));""")
@@ -358,7 +365,7 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
         aliases.update({f"po[{k}]": q for k, q in enumerate(mul["y"]) if q})   # M10: the multiplier's outputs
     if rom:
         # the ROM's data nets go by Quartus's names in the .rcf (npnr2asm.py); the LUT inputs match by signal
-        aliases.update({f"{ram_name(rom.get('width', 9)) if rom.get('pins') else ROM_NAME}[{k}]": q for k, q in enumerate(rom["data"]) if q})
+        aliases.update({f"{ram_name(rom.get('width', 9), rom.get('depth', 512)) if rom.get('pins') else ROM_NAME}[{k}]": q for k, q in enumerate(rom["data"]) if q})
     a = asm.assemble(top, rcf, les, None, None, dw, insts=design, aliases=aliases)
     # #73: the output path as a feature (OUT_LE's measured path, or a pin-library path's D5 block-input line)
     a.outpath_feature = (("OUTPATH", "OUT_LE") if not outpath else
@@ -378,7 +385,7 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"), rom, mul)
     if rom:
         import xdev
-        open(os.path.join(OUT, f"ypnr_{top}.mif"), "w").write(xdev.rom_mif(rom["init"], rom.get("width", 9)))
+        open(os.path.join(OUT, f"ypnr_{top}.mif"), "w").write(xdev.rom_mif(rom["init"] if rom.get("depth", 512) == 512 else rom["init"][512 - 2 * rom["depth"]::2], rom.get("width", 9)))
     elif os.path.exists(os.path.join(OUT, f"ypnr_{top}.mif")):
         os.remove(os.path.join(OUT, f"ypnr_{top}.mif"))
     with open(os.path.join(OUT, f"ypnr_{top}_locs.qsf"), "w") as f:

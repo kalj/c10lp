@@ -253,8 +253,8 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
             # data pins of a narrower RAM: undefined here, so a design that reads such a bit can't be proven
             at = {}
             for pin in [f"{c}{k}" for c in "ABD" for k in range(9)] + ["WE"]:
-                if pin[0] == "D" and pin in b["pins"] and b["pins"][pin] is None:
-                    at[pin] = None
+                if pin in b["pins"] and b["pins"][pin] is None:          # an address pin (16 to 256 words, m9kdecode.decode_ram): 0 reads 0, the top ones 1
+                    at[pin] = None if pin[0] == "D" else "1'b0" if pin[1] == "0" else "1'b1"
                     continue
                 at[pin] = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['pins'].get(pin)}")
                 if at[pin] is None:
@@ -420,6 +420,7 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
              Which of them refuse the design: source_refused().
     Source registers without a starting value count as 0, what the device gives them."""
     import eqproof
+    import srcrom
     models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
               "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
     cells = {c["type"] for c in json.load(open(net or f"out/{top}.json"))["modules"][top]["cells"].values()}
@@ -429,8 +430,8 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     if "C10LP_M9K_ROM" in cells:
         models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
     load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
-            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; "
-            f"splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
+            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; "
+            f"{srcrom.MODEL_X if 'C10LP_M9K_RAM' in cells else ''}flatten; memory -nomap; memory_map; opt_clean; splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
 
     def run(cmd, limit=limit, load=None):
         try:
@@ -548,6 +549,8 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
                     late |= p.returncode is None
                     if p.returncode == 0:
                         return True, f"memory contents compared, arrays cut out; {how}", p
+                    if loose := re.search(r"^undriven: (.*)$", p.stderr or "", re.M):
+                        return False, Reason("undriven", f"it reads a signal that nothing drives ({loose[1][:200]})"), p
                 # SERV's register file in a RAM (#106): 7 of 302 points are open at depth 1, none at depth 3
                 deep = ("equiv_make / equiv_induct, registers paired by name and the pairing proven, all at once, depth 4", eqproof.commands(4, joint=True))
                 done, out = _removed(load, (joint, deep, two), limit, limit)

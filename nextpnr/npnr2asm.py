@@ -116,7 +116,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
         # #106, in development (C10LP_RAM106=1): a RAM's configuration and its 28 input pins' codes (out/m9kram_ports.json)
         import m9kblock as MB
         site, table = f"X{sx}_Y{sy}", json.load(open(os.path.join(OUT, "m9kram_ports.json")))
-        on, off = MB.block_cells(site, (18, 512), [0] * 512, "BUF", "dual old")
+        on, off = MB.block_cells(site, *(((18, 512), [0] * 512) if next(iter(sd["rams"].values()))["depth"] == 512 else (MB.X36, [0] * 256)), "BUF", "dual old")
         code = {MB.cell(site, tuple(o)) for o in table["write enable"]}
         at = {pin: re.match(r"LOCAL_INTERCONNECT_X\d+_Y\d+_N0_I(\d+)$", path[-1])[1] for _x, _y, pin, path in rom_addr}
         (ram,) = sd["rams"].values()
@@ -294,7 +294,7 @@ def main() -> int:
             rom_at[(int(mm[1]), int(mm[2]))] = f"{ypnr.ROM_NAME}[0]"
         if c["type"] == "M9K_RAM":
             mm = re.match(r"X(\d+)Y(\d+)/RAM$", c["attributes"]["NEXTPNR_BEL"])
-            rom_at[(int(mm[1]), int(mm[2]))] = ypnr.ram_name(next(iter(sd['rams'].values()))['width']) + "[0]"
+            rom_at[(int(mm[1]), int(mm[2]))] = ypnr.ram_name(*(next(iter(sd['rams'].values()))[k_] for k_ in ('width', 'depth'))) + "[0]"
     rom_addr = []
     dsp_at = {}                                         # M10: multiplier sites
     for name, c in mod["cells"].items():
@@ -392,7 +392,7 @@ def main() -> int:
                 if re.match(r"X\d+Y\d+/PIN_\w+$", root or ""):      # straight from an input pin
                     path = trim_pad(path)
                     rname[name] = f"{in_port[name]}~input"
-                pin, node_ = wm[1], ypnr.ram_name(next(iter(sd['rams'].values()))['width'])
+                pin, node_ = wm[1], ypnr.ram_name(*(next(iter(sd['rams'].values()))[k_] for k_ in ('width', 'depth')))
                 rom_addr.append((int(m[1]), int(m[2]), pin, path))
                 port, k = {"W": ("PORTAWE", 0), "A": (f"PORTAADDR[{pin[1]}]", 0), "B": (f"PORTBADDR[{pin[1]}]", 0), "D": ("PORTADATAIN[0]", pin[1])}[pin[0]]
                 blocks[name].append((path + ([f"M4K_LEFT_CONTROL_INPUT_X{m[1]}_Y{m[2]}_N0_I11"] if pin == "WE" else []), f"\tdest = ( {node_}[{k}], {port} );"))
@@ -448,7 +448,7 @@ def main() -> int:
         (r_,) = (sd.get("rams") or sd["roms"]).values()
         for k, q in enumerate(r_["data"]):
             if q in blocks:
-                rname[q] = (ypnr.ram_name(r_["width"]) if sd.get("rams") else ypnr.ROM_NAME) + f"[{k}]"
+                rname[q] = (ypnr.ram_name(r_["width"], r_["depth"]) if sd.get("rams") else ypnr.ROM_NAME) + f"[{k}]"
     # (M10: the product nets keep our names; the check netlist assigns them from the mac_out's outputs)
     # .rcf text with labels and branch points, as router.py writes it
     text = []
@@ -486,7 +486,7 @@ def main() -> int:
     rom = None
     if rom_at and sd.get("rams"):
         (r_,) = sd["rams"].values()
-        rom = dict(site=next(iter(rom_at)), init=r_["init"], data=[q if q in blocks else None for q in r_["data"]], pins=r_["pins"], width=r_["width"])
+        rom = dict(site=next(iter(rom_at)), init=r_["init"], data=[q if q in blocks else None for q in r_["data"]], pins=r_["pins"], width=r_["width"], depth=r_["depth"])
     elif rom_at:
         (r_,) = sd["roms"].values()
         used_ = {v for d in design.values() for v in d["inputs"].values()}

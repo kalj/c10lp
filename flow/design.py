@@ -69,7 +69,8 @@ def unsupported_rom(src: str, top: str) -> str | None:
 
 def unsupported_ram(src: str, top: str) -> str | None:
     """#106, in development (C10LP_RAM106=1): why the design's one written memory can't be a RAM block (None: it can).  Every input pin must be a
-    signal, except the top data pins when nothing reads those bits.  ROMs beside it become logic (-logic-cost-rom 0): a design has one memory block."""
+    signal, except the spare address bits of a memory of 16 to 256 words, and the top data pins when nothing reads those bits.
+    ROMs beside it become logic (-logic-cost-rom 0): a design has one memory block."""
     pre = os.path.join(OUT, f"{top}_ram.json")
     p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {src}; hierarchy -top {top}; proc; opt; memory -nomap; "
                         f"memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
@@ -83,6 +84,10 @@ def unsupported_ram(src: str, top: str) -> str | None:
     con, wide = blocks[0]["connections"], ynet.ram_width(blocks[0], mod)
     tied = [f"{p}[{k}]" for p in ("PORT_R_ADDR", "PORT_W_ADDR", "PORT_W_WR_DATA", "PORT_W_WR_EN") for k, b in enumerate(con[p])
             if isinstance(b, str) and not (p == "PORT_W_WR_DATA" and k >= wide)]
+    bits = max([k + 1 for p in ("PORT_R_ADDR", "PORT_W_ADDR") for k, b in enumerate(con[p]) if b != "0"], default=0)
+    if bits < 4:
+        return f"{1 << bits} words: too few"
+    tied = [t for t in tied if "ADDR" not in t or int(t[t.index("[") + 1:-1]) < bits]          # the top address bits of a memory of fewer than 512 words
     return f"constant pins: {', '.join(tied)}" if tied else None
 
 

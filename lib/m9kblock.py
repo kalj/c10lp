@@ -51,6 +51,9 @@ MODES = {
     "single new": (frozenset({(-1, 0)}), frozenset({(-8, -30), (-7, -30)})),
     "dual old": (frozenset({(-13, -29), (-2, -51)}), frozenset({(-11, -30), (-8, -30), (-7, -30), (-3, -64), (-2, -64), (-1, -11)})),
     "dual any": (frozenset({(-13, -29), (-9, -32), (-2, -51)}), frozenset({(-11, -30), (-8, -30), (-7, -30), (-1, -11)}))}
+# The same for a block of 256 words or fewer: Quartus takes the 36x256 layout (1 Jan: 45 builds of 1-9 bits x 16-256 words at 3 sites, and the
+# worker's 288, results/bench/ram-narrow/).  Address bit k of the memory is on pin k + 1; pin 0 and the pins above aren't connected.
+X36_MODES = {"rom": MODES["rom"], "dual old": (frozenset({(-13, -29), (-3, -10)}), frozenset({(-8, -30), (-7, -30), (-1, -64)}))}
 
 
 def config(layout: tuple[int, int] | None, clock: str | None = None, mode: str = "rom") -> frozenset:
@@ -59,12 +62,12 @@ def config(layout: tuple[int, int] | None, clock: str | None = None, mode: str =
         return EMPTY
     s = (EMPTY - set(CLK_CELLS) - USED_CLEAR) | CLOCK[clock] | USED_SET
     if layout == X36:
-        return (s - X36_CLEAR) | X36_SET
+        return ((s - X36_CLEAR) | X36_SET) - X36_MODES[mode][1] | X36_MODES[mode][0]
     return (s | {NOT_X36, WIDTH[layout]}) - MODES[mode][1] | MODES[mode][0]
 
 
 NAMED = EMPTY | USED_SET | set(CLK_CELLS) | X36_SET | {NOT_X36} | set(WIDTH.values())
-RAM_NAMED = NAMED.union(*(a | b for a, b in MODES.values()))
+RAM_NAMED = NAMED.union(*(a | b for a, b in (*MODES.values(), *X36_MODES.values())))
 
 
 def _site(site: str) -> tuple[int, int]:
@@ -118,10 +121,10 @@ def read(rbf: bytes, site: str, owned=frozenset(), ram: bool = False) -> dict:
         if clock is None:
             problems.append("both clock select cells are set: no measured clock source")
     named, mode = NAMED, "rom"
-    if ram and used and layout != X36:                   # the mode whose cells fit; none does: judged as a ROM, which names what is off
+    if ram and used:                   # the mode whose cells fit; none does: judged as a ROM, which names what is off
         named = RAM_NAMED
         cells = named - set(CLK_CELLS)
-        mode = next((m for m in MODES if on & cells == config(layout, "BUF", m) & cells), "rom")
+        mode = next((m for m in (X36_MODES if layout == X36 else MODES) if on & cells == config(layout, "BUF", m) & cells), "rom")
     want = config(layout, clock or "BUF", mode) | (set(CLK_CELLS) if used and clock is None else set())
     for o in sorted(named):
         if (o in on) != (o in want) and not (len(codes) > 1 and o in WIDTH.values()):
@@ -164,6 +167,14 @@ def features(site: str, layout: tuple[int, int], words: list[int]) -> list[str]:
 # the buffers a 512x9 block's data leaves through: data bit k at M4K_BUFFER I(first + k).  Port A for a ROM (and a single-port RAM), port B for
 # a RAM with a read port of its own (#106, 1 Jan: all 34,614 uses in Quartus's builds; our first RAM design used port A's and was wrong)
 FIRST_BUFFER = {"rom": 0, "ram": 18}
+
+
+def words512(words: list[int]) -> list[int]:
+    """The contents of a 36x256 block that uses data pins 0-8 only, as 512 words of 9 bits with address pin 0 at 0: word i is word 2i (the same
+    cells), the odd words are 0."""
+    if any(w >> 9 for w in words):
+        raise ValueError("m9kblock: contents in columns 9-35")
+    return [v for w in words for v in (w, 0)]
 
 
 def block_cells(site: str, layout: tuple[int, int], words: list[int], clock: str, mode: str = "rom") -> tuple[set, set]:

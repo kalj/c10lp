@@ -127,7 +127,7 @@ def strict_ram_site(design: dict, rams: dict):
             design[f"rx{k}"] = dict(mask=0xAAAA, inputs={"DATAA": q}, net=f"ramexit_{k}", registered=False, q=None, src=f"ramexit_{k}")
             exits[f"rx{k}"] = here["near"][str(k)]
     for pin, a in ram["pins"].items():
-        if a is None:                                    # a data pin of a narrower RAM (ynet.ram_width): left unconnected, as Quartus does
+        if a is None:                                    # a data or address pin that a smaller RAM doesn't need (ynet.rams): left unconnected, as Quartus does
             continue
         if a.startswith("1'b"):
             raise SystemExit(f"RAM pin {pin} is constant: not supported")
