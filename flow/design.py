@@ -68,10 +68,11 @@ def unsupported_rom(src: str, top: str) -> str | None:
 
 
 def unsupported_ram(src: str, top: str) -> str | None:
-    """#106, in development (C10LP_RAM106=1): why the design's one memory can't be a RAM block (None: it can).  Every input pin must be a signal."""
+    """#106, in development (C10LP_RAM106=1): why the design's one written memory can't be a RAM block (None: it can).  Every input pin must be a
+    signal.  ROMs beside it become logic (-logic-cost-rom 0): a design has one memory block."""
     pre = os.path.join(OUT, f"{top}_ram.json")
     p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {src}; hierarchy -top {top}; proc; opt; memory -nomap; "
-                        f"memory_libmap -lib yosys/c10lp_m9kram.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
+                        f"memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
     if p.returncode:
         return "Yosys can't map its memories to blocks"
     blocks = [c for c in json.load(open(pre))["modules"][top]["cells"].values() if c["type"] == "C10LP_M9K_RAM"]
@@ -169,7 +170,7 @@ def main() -> int:
         if why is None:
             is_ram = True
             rom = "read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "")
-            mem = f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9kram.txt; opt; "
+            mem = f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; opt; "
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
     cells = json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
     high = any(c["type"] == "dffeas" and c["parameters"].get("power_up") == "high" for c in cells)

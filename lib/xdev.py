@@ -774,25 +774,30 @@ endmodule
         # sdpold, sdpany (simple dual port: writes at w, reads at a; old data / don't care).  The clock B is on the global pin E2.
         # sdpoldq: sdpold with each read bit taken by a register of its own, placed from SEED too (to 12 columns away, mostly in the block's
         # row), so that what follows the block's output buffer differs from build to build (benny, 1 Jan: in the others it never does).
+        # sdpnWxD: sdpold with a block of W bits (1-9) by D words (a power of two to 512); the pins it doesn't need aren't connected.
         mode = job.design.split(":")[1]
+        nw, nd = (int(v) for v in mode[4:].split("x")) if mode.startswith("sdpn") else (9, 512)
+        na = nd.bit_length() - 1
         extra, ports = {
             "rom": ('.operation_mode("ROM")', ".address_a(a), .q_a(q)"),
             "spold": ('.operation_mode("SINGLE_PORT"), .read_during_write_mode_port_a("OLD_DATA")', ".address_a(a), .q_a(q), .wren_a(we), .data_a(d)"),
             "spnew": ('.operation_mode("SINGLE_PORT"), .read_during_write_mode_port_a("NEW_DATA_NO_NBE_READ")',
                       ".address_a(a), .q_a(q), .wren_a(we), .data_a(d)"),
             "sdpold": ('.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA")', ""),
-            "sdpany": ('.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("DONT_CARE")', "")}[mode if mode != "sdpoldq" else "sdpold"]
+            "sdpany": ('.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("DONT_CARE")', "")}["sdpold" if mode == "sdpoldq" or mode.startswith("sdpn") else mode]
         if mode.startswith("sdp"):
-            extra += ', .width_b(9), .widthad_b(9), .numwords_b(512), .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0")'
+            extra += f', .width_b({nw}), .widthad_b({na}), .numwords_b({nd}), .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0")'
             ports = ".address_a(w), .wren_a(we), .data_a(d), .address_b(a), .q_b(q)"
+            if mode.startswith("sdpn"):
+                ports = f".address_a(w[{na - 1}:0]), .wren_a(we), .data_a(d[{nw - 1}:0]), .address_b(a[{na - 1}:0]), .q_b(q)"
         return f"""module fuzz_top(input wire A, B, C, D, output wire Q);
   (* keep *) reg [8:0] a = 0;
   (* keep *) reg [8:0] w = 0;
   (* keep *) reg [8:0] d = 0;
   (* keep *) reg we = 0;
   always @(posedge B) {{we, d, w, a}} <= {{d, w, a, A}};
-  wire [8:0] q;
-  altsyncram #({extra}, .width_a(9), .widthad_a(9), .numwords_a(512), .lpm_type("altsyncram"), .ram_block_type("M9K"),
+  wire [{nw - 1}:0] q;
+  altsyncram #({extra}, .width_a({nw}), .widthad_a({na}), .numwords_a({nd}), .lpm_type("altsyncram"), .ram_block_type("M9K"),
     .outdata_reg_a("UNREGISTERED"), .init_file("rom.mif"), .intended_device_family("{fam}")) u (.clock0(B), {ports});
 """ + ("""  (* keep *) reg [8:0] s = 0;
   always @(posedge B) s <= q;
@@ -1554,6 +1559,9 @@ def extra_files(job) -> dict[str, str]:
     if job.design.startswith("ram:"):
         return {"rom.mif": rom_mif(rom_words(job.design.split(":")[2]))}
     if job.design.startswith("ramp:"):
+        if (mode := job.design.split(":")[1]).startswith("sdpn"):
+            w, d = (int(v) for v in mode[4:].split("x"))
+            return {"rom.mif": rom_mif(rom_words("r7", w, d), w)}
         return {"rom.mif": rom_mif(rom_words("r7"))}
     if job.design.startswith("rr:"):
         return {"rom.mif": rom_mif(rom_words("zero"))}
