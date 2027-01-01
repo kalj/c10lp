@@ -178,3 +178,46 @@ Its file (`x13_entry_candidates.json.gz` at 1b9de11) had the same format as `../
   - The ROM entry pooled by y mod 4 over 28 rows. Y9, Y10 and Y11 are three different y mod 4.
 - **Third cell / surviving cells:** these hit the LI_X14 switches of I19, I20, I22 and I24, and most LI_X26 ones at X25. They are out as the stop rule says.
 - Per buffer, the destinations Quartus uses with their (measurement / test) uses and verdicts: `out_short.txt`.
+
+## Out of the block at all 56 positions (1 Jan 02:40): still not enough
+
+This replaces the Y9-Y11 result above in `x13_out_candidates.json.gz` and `x25_out_candidates.json.gz`: all 28 positions per column.
+
+**Builds:** ramp:sdpold at the 50 other positions (X13 and X25, every row except Y9-Y11), seeds 200-259: 3,000 builds, 0 failed. Added to everything before.
+
+**Chain** (`scripts/outall.sh`):
+1. ramout_codes.py: 606 hops, control A pass.
+2. m9kown.py.
+3. **Tycho's two checks on the windows** (`scripts/ramout_check.py`, per hop in `out_check.json`):
+   - (1) the code lies in one 4-frame x 2-row mux block with the ROM entry's codes into the same wire. With fewer than 2 such codes, the same wire at the other column is added, frames shifted by 668. The ROM codes are trusted, so one is enough.
+   - (2) where the ROM has another source into the very same wire, the codes differ.
+   - 290 of 606 hops pass both; the rest are out and listed, with the reason.
+4. ramoutentry (out entry).
+5. `scripts/rampool_out4.py`: pool3 MODE out with **the ROM's class key (y mod 4)** and the int fix.
+   - Classes pool 3-7 sites. Controls: every control comes back (X13 61/61, X25 33/33).
+   - Tycho checked in his sdpold builds that the R4 three columns left has the same track at every row with the same y mod 4.
+
+**Result:** X13 **26 in**, X25 **13 in**. No position has two switches in for every buffer I18..I26. Per position and buffer: `out_cover.txt`.
+
+| X13 | hops |
+|---|---|
+| in | 26 |
+| out: third cell | 127 |
+| out: ROM-window check (no block: no ROM input 48, ROM inputs not in one block 27) | 75 |
+| out: class too small to pool | 46 |
+| out: surviving cells | 26 |
+| thin | 17 |
+| out: held claim | 9 |
+| out: < 3 test uses | 2 |
+
+- X25: in 13, third cell 120, class too small 83, ROM-window checks 38, surviving cells 18, held 5, thin 1.
+- Tycho's example X13_Y9 I24 -> R4_X10_Y9 I28, code (781,86,5) + (782,87,5), is in: pooled over 5 sites, both checks pass.
+
+**Why so many third cells: the fixed ramp design.** In every ramp build the read data takes the same path onward, so the onward hop's cells travel with the buffer's switch.
+- Example: X13_Y9 I18 -> R4_X10_Y9 I30. Its "third cell" (456,92,5) is set in 157/157 test uses and 0/318 builds with the wire undriven.
+  - In all 157 uses the wire goes on to LI_X12_Y9 I37.
+  - The released table gives (456,92,5) to R4_X11_Y9 I31 -> LI_X12_Y9 I37, i.e. the onward hop.
+- Every third cell is a table cell of another switch: X13 in 46 of the 127 third-cell outs, X25 in 99 of 120.
+- The others are mostly several cells at a time (up to ~20), in the fixed logic that takes the data (LI destinations).
+- These stay out, as the stop rule says.
+- More builds of the same design won't separate them. That needs builds where the onward path of each read bit varies.
