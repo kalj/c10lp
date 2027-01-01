@@ -32,6 +32,10 @@ with tempfile.TemporaryDirectory() as td:
         x = f"{{r, {low}'d0}}" if low else "r"
         bodies[name] = (f"reg [{h}:0] r = 0; wire [11:0] x = {x}; wire [11:0] s = {expr}; always @(posedge K) begin r <= A ? s[11:{low}] : {{r[{h - 1}:0], B}}; Q <= ^r ^ C; end", want)
     bodies["<"] = ("reg [9:0] r = 0; always @(posedge K) begin r <= {r[8:0], B}; Q <= ({r, 2'b00} < 12'd1236) ^ C; end", None)
+    # the constant sums are read too, behind a register that Yosys can't see through (PicoRV32's next program counter)
+    for k, e in (("read_p4", "x + 4"), ("read_p5", "x + 5"), ("read_m4", "x - 4")):
+        bodies[k] = (f"reg [9:0] r = 0; reg [11:0] o = 0; wire [11:0] x = {{r, 2'd0}}; wire [11:0] s = {e}; always @(posedge K) begin r <= A ? s[11:2] : {{r[8:0], B}}; "
+                     "o <= C ? s : {o[10:0], D}; Q <= ^o; end", 2)
     for name, (body, want) in bodies.items():
         v, net = synth(name, body)
         n = ynet.drop_idle(net, "t")

@@ -131,8 +131,11 @@ def chains(luts: dict, regs: dict, ports: dict) -> tuple[list, set]:
 PASS_LES = (13, 15)                                        # LEs whose output buffers have few certified exits (#100)
 
 
+LUT_IN = {("C10LP_ALU", "A"), ("C10LP_ALU", "B"), *(("cyclone10lp_lcell_comb", f"data{x}") for x in "abcd")}
+
+
 def drop_idle(path: str, top: str) -> int:
-    """#96: a carry chain's first elements that have constant inputs and a sum nothing reads (the low bits of a program counter + 4) are left out; the
+    """#96: a carry chain's first elements that have constant inputs (the low bits of a program counter + 4) are left out; the
     next element starts the chain, with the constant carry folded into its mask.  In Yosys's netlist itself, as pass_carry(), so the source check
     sees it.  Besides the LEs, this avoids a form in which Quartus counts the carry's alternating polarity otherwise than flow/asm.py (the same
     function, but every mask of the chain differs: PicoRV32, 1 Jan 2027).  -> the number of elements left out."""
@@ -156,11 +159,17 @@ def drop_idle(path: str, top: str) -> int:
             con = c["connections"]
             a, b = con["A"][0], con["B"][0]
             s_, co = con["S"][0], con["CO"][0]
-            if a not in ("0", "1") or b not in ("0", "1") or s_ in pins or co in pins or used.get(s_) or len(used.get(co, ())) != 1 or used[co][0][1] != "CI":
+            if a not in ("0", "1") or b not in ("0", "1") or s_ in pins or co in pins or len(used.get(co, ())) != 1 or used[co][0][1] != "CI":
                 break
             nxt = used[co][0][0]
             if cells[nxt]["type"] != "C10LP_ALU":
                 break
+            # its sum is a constant too, which Yosys couldn't see: the LUTs that read it get the constant (read() folds it into their masks)
+            reads = used.get(s_, [])
+            if any((cells[k]["type"], q) not in LUT_IN for k, q in reads):
+                break
+            for k, q in reads:
+                cells[k]["connections"][q] = [str(int(c["parameters"]["MASK"], 2) >> (8 | int(a) | int(b) << 1) & 1)]
             v = int(c["parameters"]["MASK"], 2) >> (int(a) | int(b) << 1) & 1      # a chain start's mask doesn't depend on its carry-in
             m = int(cells[nxt]["parameters"]["MASK"], 2)
             cells[nxt]["parameters"]["MASK"] = format(sum((m >> (i & ~4 | v << 2) & 1) << i for i in range(16)), "016b")
