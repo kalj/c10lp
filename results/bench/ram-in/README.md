@@ -8,6 +8,54 @@
 - Even seeds measure, odd seeds test.
 - Bitstreams and the lists of their set bits stay on benny.
 
+## X13 with three-cell write-enable codes (1 Jan 02:10)
+
+`x13_entry_candidates.json.gz` now has this result. It replaces the 00:22 X13 file: same procedure, plus the write-enable rule below. X25 keeps its 00:22 file until its top-up is done.
+
+**Write enable** (LOCAL_INTERCONNECT -> M4K_LEFT_CONTROL_INPUT I11), Tycho 1 Jan:
+- Every measured WE code at a site contains one common cell, the WE **selection cell**. It is (-7,-31) relative to the block: "write enable" in out/m9kram_ports.json on research/106-ram.
+  - X13_Y9 (510,121,5), Y10 (510,191,5), Y11 (510,10,4); X25 the same cells in frame 1178.
+  - Found as the cell most WE codes of the site share: 25-28 per site.
+- For a WE-group line (16 18 20 22 25 26 29 31 33 35 54 58 62 66 74 76 79 83), the switch's code is **three cells**: the selection cell, plus the line's row and group cells in I11's multiplexer.
+- `scripts/raminhold3.py` takes, for LI -> I11 only, 3-cell codes that contain the site's selection cell; all three cells are the code. Switches into lines keep the 2-cell rule.
+  - Codes of 4+ cells stay out (X13/X25 WE group: 5 with 4 cells, 1 with 7).
+  - The one-cell-plus-selection lines (not in the WE group) stay in the file as before; they are not usable.
+- **Dual K = test builds with no route into I11 at all, for all three cells** (as for every switch: the multiplexer's output undriven).
+  - The row and group cells are I11's own multiplexer cells, so other lines in the same row or group set them.
+  - Checked at X13_Y10 (301 test builds):
+    - with only the line undriven (K 173-247 per line), the group cell reads set in 51-101 builds and the row cell in 7-16;
+    - with I11 undriven, all three cells read 0.
+  - A first run with "line undriven" for the row and group cells dual-failed all 95 three-cell codes. It was stopped and is not counted.
+  - K with I11 undriven is about 1,500 per site (test builds of all six sites).
+- **Sweep and dual:** 149 WE codes pass (95 three-cell), 14 too few.
+  - 1 three-cell sweep flag, left out and listed: LI_X25_Y10 I49 -> I11 (6 test uses, dual 0.07%).
+- `scripts/rampool3.py`: rampool2 plus controls on 3-cell classes too, and RAM_COL (one column's builds).
+
+**Builds:** the earlier 3,160, plus the WE-only top-up (`scripts/weplan.py` / `weplan2.py`, chain [line, I11]) read when this run started.
+- X13: 884 planned, stopped at about 600 to drop lines outside the WE group; then a 168-build WE-group top-up.
+- X25: 523 WE-group builds.
+- Codes from all even-seed builds (3,918 input hops; controls pass). The pooled test uses the 2,277 X13 builds.
+
+**X13 result:**
+
+| verdict | hops |
+|---|---|
+| LOCAL_INTERCONNECT: in | **416** |
+| M4K_LEFT_CONTROL_INPUT (WE): in | **51** (39 three-cell) |
+| LI out: class too small to pool | 1,239 |
+| LI out: held (claim untested) | 46 |
+| LI out: a code cell is supported in another hop's code | 1 |
+| LI thin | 237 |
+| WE out: class too small to pool | 74 |
+| WE thin | 24 |
+
+- **Three-cell WE in at all three rows:** lines 18, 22, 31, 33, 35, 74, 76, 79, 83 (9 of 18). Lines 16, 20, 54 and 66 are in at two rows; lines 25, 26, 29 and 58 at one.
+  - E.g. line 18: uses (measurement, test) Y9 36/26, Y10 25/25, Y11 25/14.
+  - Line 74: Y9 20/20, Y10 27/25, Y11 24/19.
+- The 12 two-cell WE "in" are one-cell-plus-selection lines (not in the WE group; not usable).
+- Classes: 258 pooled, all with equal codes and no surviving cell; controls 258/258 back on all four (3-cell classes included).
+- 0 classes with codes differing between rows. Claims: 143 no evidence, 2 supported, 3 contradicted.
+
 ## Step C over everything (1 Jan 00:22): X13 and X25, ramp + forced builds
 
 This replaces the X13-only result of 1b9de11, which is kept below for the record.
