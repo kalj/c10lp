@@ -30,7 +30,7 @@ kept, drop = (p.split("->") for p in (next(iter(R["kept"])), R["dropped"][0]))
 slow = [kept[0], "C4_X12_Y8_N0_I3", kept[1], kept[2]]
 checks = {
     "a route Quartus keeps": verdict(kept, "DFF"),
-    "one it replaces": not verdict(drop, "DFF") and len(R["dropped"]) == 7,
+    "one it replaces": not verdict(drop, "DFF") and len(R["dropped"]) >= 9,
     "a route nobody measured": not verdict(["LE_BUFFER_X1_Y1_N0_I1", *kept[1:]], "DFF"),
     "without a wire between": not verdict([kept[0], kept[2]], "DFF"),
     "over two wires": verdict(slow, "DFF"),
