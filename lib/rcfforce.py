@@ -83,6 +83,9 @@ class Project:
                 raise SystemExit(f"{job.name}: build failed")
         self.rbf = lambda: open(self._rbf_path(), "rb").read()
         if not os.path.exists(os.path.join(self.work, "base.rcf")):
+            if not os.path.exists(os.path.join(self.work, "output_files", "fuzz.fit.summary")):
+                # a run stopped during the first compile leaves this; going on gave Quartus's "Run Fitter ..." from a later tool (1 Jan 2027, #56)
+                raise SystemExit(f"{self.work}: half-built (no fitter report: an earlier run was stopped, or is still building it); remove the folder and run again")
             cached = xdev.load(os.path.join(HERE, "out"), job.name)
             if cached is not None and cached != self.rbf():
                 raise SystemExit(f"{job.name}: rebuilt RBF differs from the cached one")
