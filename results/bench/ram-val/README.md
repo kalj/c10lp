@@ -38,3 +38,23 @@ Of the 1,814 released switches, **499 appear in at least one identical design** 
 | not alone | 480 | 76 | 66 |
 
 Switch names and counts: `switch_uses_b1.json` (from each identical design's RCF, consecutive labels).
+
+## X13_Y11 "Routing design failed" (54): which pins (Tycho, 1 Jan 06:20)
+
+nextpnr names no unroutable net (Router1 stops after 600 arc routes), so each of the 54 was rerun (`unrt.sh`: seed 1, romval's
+first region box(X13_Y11) = 5,7,21,15, the saved cell regions, `--debug`) and the routes per net after "Routing.." counted. 51 failed
+again, 3 routed this time (left out). A pin counts as contested when its `ramentry_<pin>` net was routed >= 5 times (each is one arc).
+
+| pin | contested in (of 51) | most-rerouted net of the design | routes summed |
+|---|---|---|---|
+| B0 | 48 | 6 | 2,361 |
+| D0 | 48 | 13 | 2,710 |
+| D1 | 48 | 9 | 2,632 |
+| D2 | 47 | 8 | 2,481 |
+| D3 | 45 | 3 | 2,306 |
+| D8 | 48 | 6 | 2,476 |
+| WE | 44 | 5 | 2,295 |
+| any A pin | 1-4 each | 0 | 11-60 each |
+
+All seven tight pins fight in nearly every failure, and no other pin does; D0 and D1 are the worst. One design's most-rerouted net was
+a logic net. Per-design counts of the entry nets: `unrt_routes_per_pin.json`.
