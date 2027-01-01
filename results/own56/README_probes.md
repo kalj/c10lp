@@ -20,3 +20,11 @@ Records here are cut to counts and verdicts (no codes, observations or cell list
   - plannable with r3-288's planner: 192/200
   - plannable with C10LP_FUZZ_ROUTED_FILE: 200/200
   - plannable with C10LP_FUZZ_TRANSLATE: 200/200
+
+## rel64/: the 64 released switches (own56/released64.json) + the #60 control
+- Worktree c10lp-rel64 at master 86261969, default table (no ENTRY56); sdecode: 602,727 strict switches.
+- Command: `tiersample.py --farspan 4 --hops hops65.json --keys 65 --builds 10 --controls 4 --pack 5 --workers 8 --seed 107101`. No planner option.
+- Result: 63 of 64 **confirmed** with far cells refuted. 0 contradicted.
+- LE_BUFFER_X24_Y4_N0_I16->C4_X23_Y5_N0_I6 is "far side not measured": 10 honoured builds, but only 1 usable control.
+- The #60 control gave its expected verdict.
+- Usable controls per switch: 4 for 31, 3 for 28, 2 for 5, 1 for 1.
