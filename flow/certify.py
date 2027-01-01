@@ -404,6 +404,10 @@ class Strict:
             # an entry of switches measured at their own position in the corpus and checked on builds held out (#74)
             self.heldout.update((load(f"{_nm}_keys.json") or {}).get("heldout", {}))
             for k_, e_ in _ek.items():
+                if _nm == "entry56" and k_ not in self.csol:
+                    # #56 (1 Jan 2027): a key only this entry has counts at the entry's own positions, not wherever Quartus is seen to
+                    # use the switch: 27 switches cut for lack of evidence and 297 that never were in the entry came back that way
+                    self.exists[k_] = set()
                 self.csol.setdefault(k_, e_)
                 if self.exists is not None:
                     self.exists.setdefault(k_, set()).update(tuple(p_) for p_ in e_.get("die_positions_routed", ()))
