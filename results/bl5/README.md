@@ -8,7 +8,8 @@ examples_check PASS. Same driver as bl4, jobs lowered to 14 + 6 (was 20 + 10) to
 | wd: 1000 whole-die from 202000 | 1000 | 1000 (100%) | 1000/1000 | 1000/1000 | 0 |
 | big: 200 from 204000, SV_MAXREG=120 | 200 | 195 (97%) | 195/195 | 195/195 | 0 |
 
-Not certified (big, 5): all "nextpnr hit the 900 s safety timeout", all after 4 tries. MemAvailable min 13 GB.
+Not certified (big, 5): each timed out in both regions it tried (causes ["timeout", "timeout"]; rd204014, rd204074, rd204086,
+rd204122, rd204146). MemAvailable min 13 GB.
 Files: `strictval_goald_benny_bl_wd20270101b.json.gz`, `..._big20270101b.json.gz`, `summary.txt`, `logs/` (all from bl5b).
 
 **The first attempt (04:11, files without "b") is not a result.** Its memory guard stopped it after 30 s (MemAvailable 7 GB beside
