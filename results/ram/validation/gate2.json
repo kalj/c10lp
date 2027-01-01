@@ -1,0 +1,202 @@
+{
+"rv835100": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+140,
+140
+],
+"identical": true,
+"seconds": 165,
+"site": "X13_Y11",
+"source": "proven, contents compared",
+"width": 9,
+"words": 16
+},
+"rv835101": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+104,
+104
+],
+"identical": true,
+"seconds": 15,
+"site": "X25_Y9",
+"source": "proven, contents compared",
+"width": 9,
+"words": 16
+},
+"rv835102": {
+"certified": false,
+"identical": null,
+"seconds": 1,
+"site": "X25_Y10",
+"source": "none",
+"why": "FAILED: netlist",
+"width": 9,
+"words": 32
+},
+"rv835103": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+156,
+156
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y11",
+"source": "proven, contents compared",
+"width": 9,
+"words": 128
+},
+"rv835104": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+159,
+159
+],
+"identical": true,
+"seconds": 16,
+"site": "X13_Y9",
+"source": "proven, contents compared",
+"width": 9,
+"words": 128
+},
+"rv835105": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+137,
+137
+],
+"identical": true,
+"seconds": 17,
+"site": "X13_Y10",
+"source": "proven, contents compared",
+"width": 9,
+"words": 64
+},
+"rv835106": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+140,
+140
+],
+"identical": true,
+"seconds": 37,
+"site": "X13_Y11",
+"source": "proven, contents compared",
+"width": 9,
+"words": 64
+},
+"rv835107": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+138,
+138
+],
+"identical": true,
+"seconds": 16,
+"site": "X25_Y9",
+"source": "proven, contents compared",
+"width": 9,
+"words": 128
+},
+"rv835108": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+110,
+110
+],
+"identical": true,
+"seconds": 17,
+"site": "X25_Y10",
+"source": "proven, contents compared",
+"width": 9,
+"words": 16
+},
+"rv835109": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+121,
+121
+],
+"identical": true,
+"seconds": 24,
+"site": "X25_Y11",
+"source": "proven, contents compared",
+"width": 9,
+"words": 128
+},
+"rv835110": {
+"certified": false,
+"identical": null,
+"seconds": 1,
+"site": "X13_Y9",
+"source": "none",
+"why": "FAILED: netlist",
+"width": 9,
+"words": 16
+},
+"rv835111": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+120,
+120
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y10",
+"source": "proven, contents compared",
+"width": 9,
+"words": 32
+}
+}

@@ -1,0 +1,306 @@
+{
+"rv831000": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+127,
+127
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y9",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831001": {
+"certified": false,
+"identical": null,
+"seconds": 3,
+"site": "X13_Y10",
+"source": "none",
+"why": "1 warning, 1 error",
+"width": 9
+},
+"rv831002": {
+"certified": false,
+"identical": null,
+"seconds": 475,
+"site": "X13_Y11",
+"source": "none",
+"why": "1 warning, 1 error",
+"width": 9
+},
+"rv831003": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+144,
+144
+],
+"identical": true,
+"seconds": 28,
+"site": "X25_Y9",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831004": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+141,
+141
+],
+"identical": true,
+"seconds": 21,
+"site": "X25_Y10",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831005": {
+"certified": false,
+"identical": null,
+"seconds": 4,
+"site": "X25_Y11",
+"source": "none",
+"why": "0 warnings, 2 errors",
+"width": 9
+},
+"rv831006": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+160,
+160
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y9",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831007": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+144,
+144
+],
+"identical": true,
+"seconds": 38,
+"site": "X13_Y10",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831008": {
+"certified": false,
+"identical": null,
+"seconds": 465,
+"site": "X13_Y11",
+"source": "none",
+"why": "1 warning, 1 error",
+"width": 9
+},
+"rv831009": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+161,
+161
+],
+"identical": true,
+"seconds": 32,
+"site": "X25_Y9",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831010": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+148,
+148
+],
+"identical": true,
+"seconds": 20,
+"site": "X25_Y10",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831011": {
+"certified": false,
+"identical": null,
+"seconds": 9,
+"site": "X25_Y11",
+"source": "none",
+"why": "round 0: net n27 fails, no pin-fed end to narrow: next region 1,1,33,17 | 0 warnings, 2 errors",
+"width": 9
+},
+"rv831012": {
+"certified": false,
+"identical": null,
+"seconds": 11,
+"site": "X13_Y9",
+"source": "none",
+"why": "round 0: net n21 fails, no pin-fed end to narrow: next region 1,1,21,15 | round 1: net n31 fails and no pin-fed end has another LAB to go to ({'riD5': 'X11Y9/LE7_LUT', 'r_le8': 'X11Y8/LE13_FF', 'le8':",
+"width": 9
+},
+"rv831013": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+169,
+169
+],
+"identical": true,
+"seconds": 20,
+"site": "X13_Y10",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831014": {
+"certified": false,
+"identical": null,
+"seconds": 3,
+"site": "X13_Y11",
+"source": "none",
+"why": "1 warning, 1 error",
+"width": 9
+},
+"rv831015": {
+"certified": false,
+"identical": null,
+"seconds": 5,
+"site": "X25_Y9",
+"source": "none",
+"why": "0 warnings, 2 errors",
+"width": 9
+},
+"rv831016": {
+"certified": false,
+"identical": null,
+"seconds": 10,
+"site": "X25_Y10",
+"source": "none",
+"why": "round 0: net n28 fails, no pin-fed end to narrow: next region 1,1,33,16 | round 1: net n22 fails and no pin-fed end has another LAB to go to ({'riB1': 'X23Y10/LE10_LUT', 'r_le16': 'X23Y10/LE12_FF', 'l",
+"width": 9
+},
+"rv831017": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+140,
+140
+],
+"identical": true,
+"seconds": 22,
+"site": "X25_Y11",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831018": {
+"certified": false,
+"identical": null,
+"seconds": 8,
+"site": "X13_Y9",
+"source": "none",
+"why": "round 0: net n60 fails, no pin-fed end to narrow: next region 1,1,21,15 | 0 warnings, 2 errors",
+"width": 9
+},
+"rv831019": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+159,
+159
+],
+"identical": true,
+"seconds": 55,
+"site": "X13_Y10",
+"source": "proven, contents compared",
+"width": 9
+},
+"rv831020": {
+"certified": false,
+"identical": null,
+"seconds": 6,
+"site": "X13_Y11",
+"source": "none",
+"why": "round 1: net n26 fails and no pin-fed end has another LAB to go to ({'riB6': 'X11Y10/LE1_LUT', 'r_le13': 'X11Y10/LE8_FF', 'le13': 'X11Y9/LE6_LUT'})",
+"width": 9
+},
+"rv831021": {
+"certified": false,
+"identical": null,
+"seconds": 10,
+"site": "X25_Y9",
+"source": "none",
+"why": "round 0: net n21 fails, no pin-fed end to narrow: next region 1,1,33,15 | round 1: net n21 fails and no pin-fed end has another LAB to go to ({'riD8': 'X24Y9/LE2_LUT', 'r_le7': 'X23Y8/LE9_FF', 'le7': ",
+"width": 9
+},
+"rv831022": {
+"certified": false,
+"identical": null,
+"seconds": 1,
+"site": "X25_Y10",
+"source": "none",
+"why": "FAILED: netlist",
+"width": 9
+},
+"rv831023": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+126,
+126
+],
+"identical": true,
+"seconds": 23,
+"site": "X25_Y11",
+"source": "proven, contents compared",
+"width": 9
+}
+}

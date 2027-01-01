@@ -1,0 +1,14 @@
+{
+ "ramall": {
+  "sha256": "20b10ef39fc42904",
+  "kind": "ram",
+  "wrong bits": {
+   "contents from the configuration": [],
+   "the old word, read on the writing edge": [],
+   "the new contents": [],
+   "contents after a new load": []
+  },
+  "control, bits that differ between old and new": 2273,
+  "pass": true
+ }
+}

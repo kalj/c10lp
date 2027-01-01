@@ -1,0 +1,178 @@
+{
+"rv810000": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+120,
+120
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y9",
+"source": "proven, contents compared"
+},
+"rv810001": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+122,
+122
+],
+"identical": true,
+"seconds": 21,
+"site": "X13_Y10",
+"source": "proven, contents compared"
+},
+"rv810002": {
+"certified": false,
+"identical": null,
+"seconds": 568,
+"site": "X13_Y11",
+"source": "none",
+"why": "1 warning, 1 error"
+},
+"rv810003": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+122,
+122
+],
+"identical": true,
+"seconds": 31,
+"site": "X25_Y9",
+"source": "proven, contents compared"
+},
+"rv810004": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+121,
+121
+],
+"identical": true,
+"seconds": 18,
+"site": "X25_Y10",
+"source": "proven, contents compared"
+},
+"rv810005": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+124,
+124
+],
+"identical": true,
+"seconds": 19,
+"site": "X25_Y11",
+"source": "proven, contents compared"
+},
+"rv810006": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+120,
+120
+],
+"identical": true,
+"seconds": 18,
+"site": "X13_Y9",
+"source": "proven, contents compared"
+},
+"rv810007": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+121,
+121
+],
+"identical": true,
+"seconds": 52,
+"site": "X13_Y10",
+"source": "proven, contents compared"
+},
+"rv810008": {
+"certified": false,
+"identical": null,
+"seconds": 540,
+"site": "X13_Y11",
+"source": "none",
+"why": "1 warning, 1 error"
+},
+"rv810009": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+122,
+122
+],
+"identical": true,
+"seconds": 20,
+"site": "X25_Y9",
+"source": "proven, contents compared"
+},
+"rv810010": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+123,
+123
+],
+"identical": true,
+"seconds": 19,
+"site": "X25_Y10",
+"source": "proven, contents compared"
+},
+"rv810011": {
+"certified": true,
+"contents_control": [
+true,
+true,
+true
+],
+"honoured": [
+121,
+121
+],
+"identical": true,
+"seconds": 23,
+"site": "X25_Y11",
+"source": "proven, contents compared"
+}
+}
