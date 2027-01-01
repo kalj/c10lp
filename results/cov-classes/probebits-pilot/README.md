@@ -16,6 +16,7 @@ Two independent runs, A and B (seeds 113801/113802), in the master 1895d23 workt
 - 8 honoured / 4 controls: 366 of 367 PIPs give the full-run answer in 5 of 5 subsets (1,834 of 1,835 subsets). The one changed subset is a hidden certified PIP (R4_X7_Y3_N0_I7->LOCAL_INTERCONNECT_X8_Y3_N0_I33, 4 of 5). Of r3-288's 20 wrong: 0 changed.
 - 6 / 4: also 1,834 of 1,835, with the one change in a gap PIP (R4_X27_Y12_N0_I10->C4_X29_Y8_N0_I19, 4 of 5). Hidden certified and r3-288's wrong: 0 changed.
 - 4 / 2: 324 of 367 in 5 of 5 (1,783 of 1,835). 8 of the 50 hidden and 2 of the 20 wrong change in at least one subset.
+- Every changed subset answer is "plus more", none "missing": 8/4 1 (hidden), 6/4 1 (gap), 4/2 52 (39 gap, 8 hidden, 5 wrong). By construction fewer builds can only add bits (AND over fewer honoured builds, OR over fewer controls); a bit could only go missing through the rule that it must be unexplained in at least one honoured build, and that did not happen.
 - Plan: 8 honoured / 4 controls as the cheap probe for each position.
 
 ## Time (extrapolated, not measured)
