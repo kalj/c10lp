@@ -42,6 +42,7 @@ DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10L
 
 
 ROM_DEFAULT = "1"          # #106: ROMs in the M9K blocks, on by default in goal D since 2026-12-31 (Karl); C10LP_ENTRY106=0 turns them off
+RAM_DEFAULT = "1"          # #106: and RAMs (C10LP_RAM106=0 turns them off)
 
 
 def rom_on(env: dict | None = None) -> bool:
@@ -51,9 +52,9 @@ def rom_on(env: dict | None = None) -> bool:
 
 
 def ram_on(env: dict | None = None) -> bool:
-    """Are RAMs in the M9K blocks supported (C10LP_RAM106=1; in development, off by default: Karl's decision, #106)?  Needs the ROM's entry."""
+    """Are RAMs in the M9K blocks supported (C10LP_RAM106; goal D only)?  Needs the ROM's entry.  The one place that knows the default."""
     env = os.environ if env is None else env
-    return rom_on(env) and env.get("C10LP_RAM106") == "1"
+    return rom_on(env) and (env.get("C10LP_RAM106") or RAM_DEFAULT) == "1"
 
 
 def ram_held(env=None) -> frozenset:

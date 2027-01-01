@@ -249,7 +249,7 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
     for site, b in sorted(blocks.items()):
         nm = "rom_" + site[1:].replace("_Y", "_")
         pins = []
-        if b.get("kind") == "ram":                       # #106, C10LP_RAM106=1 (in development): every input is connected (m9kdecode.decode_ram), except the
+        if b.get("kind") == "ram":                       # #106: every input is connected (m9kdecode.decode_ram), except the
             # data pins of a narrower RAM: undefined here, so a design that reads such a bit can't be proven
             at = {}
             for pin in [f"{c}{k}" for c in "ABD" for k in range(9)] + ["WE"]:

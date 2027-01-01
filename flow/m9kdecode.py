@@ -116,7 +116,7 @@ def decode(rbf: bytes, explained, rowclocks, ports: dict | None = None, proven: 
 
 
 def ram_on() -> bool:
-    """C10LP_RAM106=1: RAMs in M9K blocks (#106, in development; needs Karl's decision before it is ever a default)"""
+    """RAMs in M9K blocks (#106; C10LP_RAM106=0 turns them off)"""
     return tablefp.ram_on()
 
 
@@ -173,7 +173,7 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
 
 
 def ram_ports(rbf: bytes, site: str, table: dict | None = None, small: bool = False) -> tuple[dict, set, list]:
-    """({pin: line}, the cells of their codes, problems) of a 512x9 RAM's inputs (#106, in development): A0-A8 the write address, B0-B8 the
+    """({pin: line}, the cells of their codes, problems) of a 512x9 RAM's inputs (#106): A0-A8 the write address, B0-B8 the
     read address, D0-D8 the data, WE.  Every pin must read exactly one line's code, no line may serve two pins, and no cell of the pins'
     codes may be set beyond the ones read.  The codes: out/m9kram_ports.json (two cells each; lines not in it are never accepted).
     `small`: address pin 0, and the top ones of both ports alike, None (at least 4 address bits: no smaller memory was measured).

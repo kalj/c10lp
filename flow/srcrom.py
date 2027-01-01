@@ -12,7 +12,7 @@ cycles.  If the data were equal until then, the addresses are equal in that cycl
 the data.  The step from power-up is included (flow/eqproof.py).
 A ROM of the netlist without a counterpart: no comparison (Unpaired), and the design is refused.
 
-A RAM (cell C10LP_M9K_RAM, #106, in development) the same way, with its write port: what it holds in a cycle follows from the contents at
+A RAM (cell C10LP_M9K_RAM, #106) the same way, with its write port: what it holds in a cycle follows from the contents at
 power-up (compared here), the clock (compared here) and the writes of earlier cycles.  So the write enables, and the write address and the data
 while a write is enabled, are outputs of both sides too, proven equal for all read data.  By the same induction over the cycles the contents, and
 so the read data, stay equal.  Only blocks of 512 words of 1 to 9 bits, one write and one read port, every address input a signal; a read of the

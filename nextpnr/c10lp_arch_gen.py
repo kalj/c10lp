@@ -672,7 +672,7 @@ def main() -> int:
             m9k_outputs(t, bel, sx, sy, ms["outputs"], "Q")
         print(f"  M9K, strict: {len(msites)} ROM sites, certified switches only", flush=True)
         if tablefp.ram_on():
-            # #106, in development (C10LP_RAM106=1): the same blocks as 512x9 RAMs, a second bel in the site's tile (a design has one block):
+            # #106: the same blocks as 512x9 RAMs, a second bel in the site's tile (a design has one block):
             # write address A, read address B, data D, write enable WE, from the block's own lines; read data from port B's buffers
             rsites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].items() if x_["ready"] and s_ in msites}
             held = tablefp.ram_held()

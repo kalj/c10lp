@@ -51,6 +51,7 @@ FEW, MANY = 4, 16
 
 LIBS = {"ram": "memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; ", "rom": "memory_libmap -lib yosys/c10lp_m9k.txt; "}
 CELLS = {"ram": "C10LP_M9K_RAM", "rom": "C10LP_M9K_ROM"}
+NO_MEMORY = "it has no memory"
 
 
 def mapped(src: str, top: str, kinds: tuple):
@@ -71,11 +72,13 @@ def positions(kind: str) -> set:
 
 
 def unsupported(src: str, top: str, *kinds) -> str | None:
-    """Why a strict build can't put the design's memories into memory blocks (None: it can): ROMs ("rom"), written memories ("ram", #106, in
-    development, C10LP_RAM106=1), or both in one design."""
+    """Why a strict build can't put the design's memories into memory blocks (None: it can): ROMs ("rom"), written memories ("ram", #106),
+    or both in one design."""
     blocks, mod = mapped(src, top, kinds)
     if blocks is None:
         return "Yosys can't map its memories to blocks"
+    if not any(c["type"] in CELLS.values() or c["type"].startswith("$mem") for c in mod["cells"].values()):
+        return NO_MEMORY
     free = set()
     for k in kinds:                                      # RAMs first, as the placement does
         what = {"rom": "memory", "ram": "RAM"}[k]
@@ -185,7 +188,7 @@ def main() -> int:
     base = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
     syn = f"{base} -run :map_ffs"                        # up to the register mapping
     if os.environ.get("C10LP_CARRY", "1") != "0":
-        # F1 (#98), in development: adders / counters / comparisons onto carry chains (yosys/c10lp_alu_map.v, proven by
+        # F1 (#98): adders / counters / comparisons onto carry chains (yosys/c10lp_alu_map.v, proven by
         # tests/test_alu_map.py); the later stages refuse carry cells until they support them (ynet.pack)
         rom = (rom or "") + "read_verilog -lib yosys/c10lp_alu_bb.v; "
         syn = f"{base} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; {base} -run map_ffram:map_ffs"
@@ -197,13 +200,14 @@ def main() -> int:
         syn = f"{syn}; dffunmap -ce-only"
     is_ram = False
     if both:
-        print("NOTE: the memories go to RAM and ROM blocks (in development)")
+        print("NOTE: the memories go to RAM and ROM blocks")
         is_ram = is_rom = True
         rom = "read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "").replace("read_verilog -lib yosys/c10lp_m9k_bb.v; ", "")
         mem = f"hierarchy -top {top}; proc; opt; memory -nomap; {LIBS['ram']}{LIBS['rom']}opt; "
     elif not hard and not is_rom and tablefp.ram_on():
         why = unsupported(src, top, "ram")
-        print(f"NOTE: {'the memory goes to a RAM block (in development)' if why is None else f'no RAM block: {why}'}")
+        if why != NO_MEMORY:
+            print(f"NOTE: {'the memory goes to a RAM block' if why is None else f'no RAM block: {why}'}")
         if why is None:
             is_ram = True
             rom = "read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "")

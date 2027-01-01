@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""#106, RAM (in development, C10LP_RAM106=1): the switches into the block that only a RAM uses, and what a 512x9 RAM may use at each position.
+"""#106, RAM: the switches into the block that only a RAM uses, and what a 512x9 RAM may use at each position.
 
   m9kramentry.py CANDIDATES.json.gz [...] [--switches STRICT_SWITCHES.json]
      -> out/entry106ram_codes.json, out/entry106ram_keys.json, docs/goal_d/existence_m9kram.json.gz, out/m9kram_strict.json
