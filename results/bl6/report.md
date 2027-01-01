@@ -17,3 +17,15 @@ item because the local r3-226 file was gone). `C10LP_GOALD=1`; sdecode build, th
   certified: R4_X11_Y1_N0_I24->R4_X7_Y1_N0_I24 [280, 69] [3225, 3225, 3305]
   certified: R4_X11_Y1_N0_I24->R4_X7_Y1_N0_I24 [283, 68] [3225, 3225, 3305]
 ```
+
+## The two certified ties (hop R4_X11_Y1_N0_I24->R4_X7_Y1_N0_I24), checked on the full index (161,911 builds, 1 Jan 09:25)
+
+- The hop is used in 3,305 builds; both cells are set in 3,225, every one of them with the hop; never one cell alone, never without the hop.
+- The 3,225 are exactly the builds that continue with the next hop R4_X7_Y1_N0_I24->C4_X6_Y0_N0_I21 (3,225 of 3,225); the 80 builds
+  that use the hop without that next hop have both cells clear (80 of 80). The next hop never occurs without the hop in the index
+  (the wire R4_X7_Y1_N0_I24 has 6 other drivers, 640 uses, none continuing to C4_X6_Y0_N0_I21).
+- So the cells are not in the hop's code (clear in 80 uses of it); they go with the next hop, whose multiplexer is at X7 where the
+  cells are (Tycho: the hop's own code is at X11). The next hop is not certified ("not measured"), so no certified switch uses them.
+- owntie looks near the named position of the target wire; for a leftward R4 that is the far end, so a tie there can belong to the
+  next hop out of that wire, not to the hop into it.
+- Scripts: `cohops.py`, `nexthop.py` (counts and hop names only).
