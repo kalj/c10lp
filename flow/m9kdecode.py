@@ -167,6 +167,8 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
     wide = next((k for k in range(36 if big else 9) if pins.get(f"D{k}", 0) is None), 36 if big else 9)
     if any(w >> wide for w in words):
         bad.append(f"contents above the {wide} data pins")
+    if not big:                                          # the data pins above a 512x9 block's: checked above, not part of it
+        pins = {p: ln for p, ln in pins.items() if p[0] != "D" or int(p[1:]) < 9}
     seen = ram_evidence()["ports"].get(site, {})
     out["blocks"][site] = {"kind": "ram", "words": words, "pins": pins, "trial": new, **({"wide": True} if big else {}),
                            "new ports": sorted(p for p, ln in pins.items() if ln is not None and ln not in seen.get(p, []))}

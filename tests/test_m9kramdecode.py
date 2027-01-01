@@ -33,6 +33,7 @@ def write(on, off=(), buf=base):
 
 
 T = json.load(open(os.path.join(HERE, "out", "m9kram_ports.json")))
+T["ports"] = {p: c for p, c in T["ports"].items() if p[0] != "D" or int(p[1:]) < 9}                # a 512x9 block's pins
 rnd = random.Random(1063)
 D.ram_evidence = lambda: {"sites": [], "ports": {}}            # as without evidence, whatever out/entry106ram_seen.json has
 for site, rc in (("X25_Y10", (21, 10)), ("X13_Y15", (13, 15))):

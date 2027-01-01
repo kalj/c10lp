@@ -38,7 +38,6 @@ def main() -> int:
     import m9ksites as MS
     import switchmodel
     import wireblock
-    FIRST = m9kblock.FIRST_BUFFER["ram"]
     a, table = sys.argv[1:], os.path.join(OUT, "strict_switches_goald.json")
     if "--switches" in a:
         i = a.index("--switches")
@@ -46,6 +45,7 @@ def main() -> int:
         del a[i:i + 2]
     load = lambda f: json.load(open(os.path.join(OUT, f)))  # noqa: E731
     model, ports, rom, romsites = switchmodel.Model(), load("m9kram_ports.json"), load("entry106_codes.json"), load("m9k_strict.json")["sites"]
+    WIDTH = 1 + max(int(p[1:]) for p in ports["ports"] if p[0] == "D")            # 9, or 36 with the wide pins in the table
     take, left, we, alone = {}, collections.Counter(), collections.defaultdict(set), []
     released = [tuple(h.split("->")) for h in json.load(open(table)) if "->" in h]
     blocks = wireblock.Blocks({(u, v): rom.get(f"{u}->{v}") or model.bits(u, v) for u, v in released if wireblock.WIRE.match(v)})
@@ -55,7 +55,7 @@ def main() -> int:
         if e.get("verdict") == "out" and str(e.get("reason")).startswith("ROM-window check") \
                 and all(x["result"] == "contradicted" for x in e.get("claims by other hops' measured codes") or []):
             e = {**e, "verdict": "in"}                   # every other condition is tested again below
-        r = "another control input or output" if not (m or w or q and 0 <= int(q[2]) - FIRST < 9) else entrym9k.why_not(h, e, model)
+        r = "another control input or output" if not (m or w or q and m9kblock.data_bit("ram", int(q[2])) < WIDTH) else entrym9k.why_not(h, e, model)
         if not r and h in rom and norm(rom[h]) != norm(e["class code"]):
             raise SystemExit(f"{h}: another code than in the ROM entry")
         if not r and w:
@@ -86,8 +86,8 @@ def main() -> int:
     for h in switches - entry:
         fw[h.split("->")[0]].append(h.split("->")[1])
     for h in sorted(entry):
-        if (m := OUTS.match(h)) and 0 <= int(m[2]) - FIRST < 9 and ((v := h.split("->")[1]) in dst or v.startswith("LOCAL_")):
-            outs[m[1]][int(m[2]) - FIRST].append(v)
+        if (m := OUTS.match(h)) and m9kblock.data_bit("ram", int(m[2])) < WIDTH and ((v := h.split("->")[1]) in dst or v.startswith("LOCAL_")):
+            outs[m[1]][m9kblock.data_bit("ram", int(m[2]))].append(v)
     bw, lines = collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(list))
     for h in switches - entry:
         bw[h.split("->")[1]].append(h.split("->")[0])
@@ -99,11 +99,16 @@ def main() -> int:
         pins = {p: sorted(int(ln) for ln in c if int(ln) in lines[s] and (p != "WE" or int(ln) in we[s])) for p, c in ports["ports"].items()}
         from_ = {p: MS.les_reaching(bw, [u for ln in c for u in lines[s][ln]]) for p, c in pins.items()}
         drive = MS.les_reaching(bw, [u for p, c in pins.items() if not from_[p] for ln in c for u in lines[s][ln]], 999, 99999)
-        missing = ([] if MS.match(pins) else ["pins"]) + ([] if romsites.get(s, {}).get("ready") else ["not a ROM position"]) \
+        narrow = {p: c for p, c in pins.items() if p[0] != "D" or int(p[1:]) < 9}
+        # #96: the widest RAM of up to 256 words (256x36, address pins 1-8) whose pins get a line each and whose read data all have a way out
+        wide = max((w for w in range(10, WIDTH + 1) if all(outs[s][k] for k in range(w))
+                    and MS.match({p: c for p, c in pins.items() if p not in ("A0", "B0") and (p[0] != "D" or int(p[1:]) < w)})), default=9)
+        pins = {p: c for p, c in pins.items() if p[0] != "D" or int(p[1:]) < max(wide, 9)}
+        missing = ([] if MS.match(narrow) else ["pins"]) + ([] if romsites.get(s, {}).get("ready") else ["not a ROM position"]) \
             + [f"q{k}" for k in range(9) if not outs[s][k]]
-        near = {k: MS.labs_reached(fw, outs[s][k], les=les) for k in range(9) if outs[s][k]}
+        near = {k: MS.labs_reached(fw, outs[s][k], les=les) for k in range(wide) if outs[s][k]}
         sites[s] = {"ready": not missing, "missing": missing, "pins": pins, "lines": {ln: lines[s][ln] for ln in sorted({x for c in pins.values() for x in c})},
-                    "outputs": {k: [FIRST + k, outs[s][k]] for k in range(9)}, "near": {k: n for k, n in near.items() if n},
+                    "wide": wide, "outputs": {k: [m9kblock.buffer_of("ram", k), outs[s][k]] for k in range(wide)}, "near": {k: n for k, n in near.items() if n},
                     "from": {p: n for p, n in from_.items() if n}, "drive": drive or []}
     if not take or not sites:
         raise SystemExit(f"m9kramentry: {len(take)} switches, {len(sites)} positions with a write enable; left out: {dict(left.most_common())}")

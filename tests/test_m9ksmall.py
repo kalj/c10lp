@@ -21,6 +21,7 @@ import m9kproof as P  # noqa: E402
 
 ok, base = True, open(os.path.join(HERE, "out", "lo_quartus_0000.rbf"), "rb").read()
 T, rnd = json.load(open(os.path.join(HERE, "out", "m9kram_ports.json"))), random.Random(1066)
+T["ports"] = {p: c for p, c in T["ports"].items() if p[0] != "D" or int(p[1:]) < 9}                # not the pins of a RAM wider than 9 bits
 
 
 def check(name, cond, info=""):
