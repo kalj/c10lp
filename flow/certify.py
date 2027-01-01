@@ -779,6 +779,7 @@ def we_hold(top: str, hops, netlist: str | None = None) -> list:
     """#106 (Kepler, 1 Jan 2027): a RAM's write enable driven by a register over a route so short that Quartus would replace it ("internal hold time
     guarantees").  Its timing model shows no failure there, so nothing else would tell.  Such a route passes over one wire only if Quartus kept exactly
     that one (out/m9kram_we_routes.json), and never without a wire; over two or more it does (500 in finished builds, none replaced; the fastest 0.321 ns).
+    So do the 24 nearest two-wire routes our tables allow, forced alone (0.400 to 0.475 ns).  Condition: register and block on the one global clock.
     A LUT before the write enable: no case (610 paths, the smallest slack 0.407 ns).  Returns entries for strict()'s `missing`."""
     import json as _j
     ends = [(u, v) for u, v in hops if v.startswith("M4K_LEFT_CONTROL_INPUT_") and v.endswith("_I11")]
