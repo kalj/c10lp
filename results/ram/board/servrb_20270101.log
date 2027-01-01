@@ -1,0 +1,7 @@
+servrb (787642277edd01a4): gate PASS, identical to Quartus's build with our routing except the RCF-mode bit
+  control: D5 low
+  load 1: 12 of 12 words right, 0 equal to the model with one pin setting changed: d4325f04 944b65d2 3e327c02 006fd393 f96e8d0f c9babc00 7b4c7ab5 112df450 c937826f b6625bdb 0b15d8be ad02397f
+  load 2: 12 of 12 words right, 0 equal to the model with one pin setting changed: d4325f04 944b65d2 3e327c02 006fd393 f96e8d0f c9babc00 7b4c7ab5 112df450 c937826f b6625bdb 0b15d8be ad02397f
+  reset by the pins: 4 of 4 words right, 0 equal to the model with one pin setting changed: d4325f04 944b65d2 3e327c02 006fd393
+  control: D5 low
+PASS (40 s)
