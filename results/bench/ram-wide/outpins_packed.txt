@@ -1,0 +1,8 @@
+68868 ('all read', 'logical rule I(18+k mod 36)', True)
+68868 ('all read', "packed rule I(18+k' mod 36)", True)
+10767 ('unread', 'logical rule I(18+k mod 36)', False)
+921 ('unread', 'logical rule I(18+k mod 36)', True)
+11688 ('unread', "packed rule I(18+k' mod 36)", True)
+[]
+names ('all read', 36) {'altsyncram_q8d1': 68868}
+names ('unread', 24) {'altsyncram_q8d1': 11688}
