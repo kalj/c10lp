@@ -1,0 +1,48 @@
+{
+ "drivers": 797,
+ "kinds": {
+  "LE_BUFFER->R4": 570,
+  "R4->R4": 102,
+  "C4->R4": 97,
+  "C16->R4": 14,
+  "R24->R4": 14
+ },
+ "drivers_with_4plus_uses": 741,
+ "drivers_with_stable_nonempty_set": 310,
+ "stable_set_size": {
+  "0": 431,
+  "1": 30,
+  "2": 9,
+  "3": 5,
+  "4": 250,
+  "5": 10,
+  "6": 5,
+  "7": 1
+ },
+ "classes": {
+  "2 agree": 32,
+  "3+ agree": 42,
+  "1 position": 72,
+  "disagree": 7
+ },
+ "classes_total": 153,
+ "stable_drivers_hidden_bit_possible": 64,
+ "stable_drivers_clean": 246,
+ "agreeing_classes_by_hidden": {
+  "2 agree, clean": 30,
+  "3+ agree, clean": 29,
+  "3+ agree, hidden bit possible": 13,
+  "2 agree, hidden bit possible": 2
+ },
+ "control": {
+  "known code plus more": 33,
+  "nothing: known bits background or none": 40,
+  "exactly the known code": 27
+ },
+ "control_n": 100,
+ "gap_pips_total": 552407,
+ "gap_pips_in_agreeing_classes": {
+  "2 agree": 191,
+  "3+ agree": 248
+ }
+}
