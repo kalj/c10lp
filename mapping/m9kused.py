@@ -46,7 +46,7 @@ def ram(a: list, tops: set) -> int:
             left.append(f"{t}: the files in out/ aren't those of the record, or hold no RAM that decodes")
             continue
         sites.update(here)
-        sw.update(x for h in d["result"]["switches"] if (x := "->".join(h)) in entry)
+        sw.update(x for h in d["result"]["switches"] if all(isinstance(n, str) for n in h) and (x := "->".join(h)) in entry)
         pc.update((s, k, ln) for s, p in pins.items() for k, ln in p[0].items())
     print(f"{len(tops) - len(left)} identical RAM designs, {len(left)} left out {left[:3]}; positions {dict(sites)}; "
           f"{len(sw)} of {len(entry)} RAM entry switches used, {len(pc)} port codes")
