@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# #106: an M9K as a 512 x 9 RAM with one write and one read port on one clock (in development, off by default).  A read of the word being
+# written returns the old data: what "if (we) mem[wa] <= d;  q <= mem[ra];" means, and Quartus's OLD_DATA mode of the block.  One write enable
+# for the whole word.  Left as cell C10LP_M9K_RAM (yosys/c10lp_m9kram_bb.v).
+ram block \C10LP_M9K_RAM {
+	abits 9;
+	width 9;
+	cost 2;
+	init any;
+	port sr "R" {
+		clock posedge "C";
+	}
+	port sw "W" {
+		clock posedge "C";
+		wrtrans "R" old;
+	}
+}

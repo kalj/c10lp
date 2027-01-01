@@ -49,22 +49,72 @@ ONLY_INIT0 = "dfflegalize -cell $_DFFE_PN0P_ 0"
 FEW, MANY = 4, 16
 
 
-def unsupported_rom(src: str, top: str) -> str | None:
-    """Why a strict build can't put the design's ROMs into memory blocks (None: it can): one block a design, and only its top address pins
-    may be constant (#110)."""
-    pre = os.path.join(OUT, f"{top}_rom.json")
-    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog {src}; hierarchy -top {top}; proc; opt; memory -nomap; "
-                        f"memory_libmap -lib yosys/c10lp_m9k.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
+LIBS = {"ram": "memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; ", "rom": "memory_libmap -lib yosys/c10lp_m9k.txt; "}
+CELLS = {"ram": "C10LP_M9K_RAM", "rom": "C10LP_M9K_ROM"}
+NO_MEMORY = "it has no memory"
+
+
+def mapped(src: str, top: str, kinds: tuple):
+    """({kind: the blocks that synthesis makes of the design's memories with these libraries, in this order}, the module); None: Yosys can't"""
+    pre = os.path.join(OUT, f"{top}_{'_'.join(kinds)}.json")
+    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {src}; hierarchy -top {top}; "
+                        f"proc; opt; memory -nomap; {''.join(LIBS[k] for k in kinds)}opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
     if p.returncode:
+        return None, None
+    mod = json.load(open(pre))["modules"][top]
+    return {k: [c for c in mod["cells"].values() if c["type"] == CELLS[k]] for k in kinds}, mod
+
+
+def positions(kind: str) -> set:
+    """where a strict build may put a block"""
+    ready = {s for s, x in json.load(open(os.path.join(OUT, f"m9k{'ram' if kind == 'ram' else ''}_strict.json")))["sites"].items() if x["ready"]}
+    return ready & set(json.load(open(os.path.join(OUT, "entry106_seen.json")))["sites"]) if kind == "rom" else ready
+
+
+def unsupported(src: str, top: str, *kinds) -> str | None:
+    """Why a strict build can't put the design's memories into memory blocks (None: it can): ROMs ("rom"), written memories ("ram", #106),
+    or both in one design."""
+    blocks, mod = mapped(src, top, kinds)
+    if blocks is None:
         return "Yosys can't map its memories to blocks"
-    blocks = [c for c in json.load(open(pre))["modules"][top]["cells"].values() if c["type"] == "C10LP_M9K_ROM"]
-    if len(blocks) != 1:
-        return f"{len(blocks)} memory blocks needed, one per design is supported" if blocks else "no memory of it fits a memory block"
-    tied = [k for k, b in enumerate(blocks[0]["connections"]["PORT_R_ADDR"]) if isinstance(b, str)]
+    if not any(c["type"] in CELLS.values() or c["type"].startswith("$mem") for c in mod["cells"].values()):
+        return NO_MEMORY
+    free = set()
+    for k in kinds:                                      # RAMs first, as the placement does
+        what = {"rom": "memory", "ram": "RAM"}[k]
+        if not blocks[k]:
+            return f"no memory of it fits a {what} block"
+        of = collections.Counter(re.sub(r"\.\d+\.\d+$", "", n) for n, c in mod["cells"].items() if c["type"] == CELLS[k])          # <memory>.<i>.<j>
+        if big := {m: n for m, n in of.items() if n > 1}:                      # the proof against the source pairs a block with a memory
+            return f"{max(big.values())} memory blocks needed for one memory ({min(big)}), one is supported"
+        free |= positions(k)
+        need, room = sum(len(blocks[x]) for x in kinds[:kinds.index(k) + 1]), len(free)
+        if need > room:
+            return f"{need} memory blocks needed, there are {room} supported positions"
+    return next((why for k in kinds for b in blocks[k] if (why := unsupported_ram_block(b, mod) if k == "ram" else unsupported_rom_block(b))), None)
+
+
+def unsupported_rom_block(block: dict) -> str | None:
+    """Only its top address pins may be constant (#110)"""
+    tied = [k for k, b in enumerate(block["connections"]["PORT_R_ADDR"]) if isinstance(b, str)]
     if tied != list(range(9 - len(tied), 9)):
         return f"address bits {tied} are constant, only the top ones may be: #110"
-    one = [k for k in tied if blocks[0]["connections"]["PORT_R_ADDR"][k] != "0"]          # the netlist step refuses these (Kepler, #106)
+    one = [k for k in tied if block["connections"]["PORT_R_ADDR"][k] != "0"]          # the netlist step refuses these (Kepler, #106)
     return f"address bits {one} are constant and not 0" if one else None
+
+
+def unsupported_ram_block(block: dict, mod: dict) -> str | None:
+    """Every input pin must be a signal, except the spare address bits of a memory of 16 to 256 words, and the top data pins when nothing reads
+    those bits."""
+    import ynet
+    con, wide = block["connections"], ynet.ram_width(block, mod)
+    tied = [f"{p}[{k}]" for p in ("PORT_R_ADDR", "PORT_W_ADDR", "PORT_W_WR_DATA", "PORT_W_WR_EN") for k, b in enumerate(con[p])
+            if isinstance(b, str) and not (p == "PORT_W_WR_DATA" and k >= wide)]
+    bits = max([k + 1 for p in ("PORT_R_ADDR", "PORT_W_ADDR") for k, b in enumerate(con[p]) if b != "0"], default=0)
+    if bits < 4:
+        return f"{1 << bits} words: too few"
+    tied = [t for t in tied if "ADDR" not in t or int(t[t.index("[") + 1:-1]) < bits]          # the top address bits of a memory of fewer than 512 words
+    return f"constant pins: {', '.join(tied)}" if tied else None
 
 
 def small_enables(cells):
@@ -124,7 +174,8 @@ def main() -> int:
     rom_ok = hard or tablefp.rom_on()
     is_rom = "$readmem" in open(src).read() and rom_ok
     why_logic = "the M9K and the embedded multiplier aren't certified yet: goal F" if not tablefp.rom_on() else "not certified as a hard block: goal F"
-    if is_rom and not hard and (why := unsupported_rom(src, top)):
+    both = not hard and tablefp.ram_on() and unsupported(src, top, "ram", "rom") is None
+    if is_rom and not hard and not both and (why := unsupported(src, top, "rom")):
         is_rom, why_logic = False, why                   # built as logic, as every ROM was before the default changed
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
@@ -137,7 +188,7 @@ def main() -> int:
     base = f"synth_intel -family cyclone10lp -nodsp -nobram -top {top}"
     syn = f"{base} -run :map_ffs"                        # up to the register mapping
     if os.environ.get("C10LP_CARRY", "1") != "0":
-        # F1 (#98), in development: adders / counters / comparisons onto carry chains (yosys/c10lp_alu_map.v, proven by
+        # F1 (#98): adders / counters / comparisons onto carry chains (yosys/c10lp_alu_map.v, proven by
         # tests/test_alu_map.py); the later stages refuse carry cells until they support them (ynet.pack)
         rom = (rom or "") + "read_verilog -lib yosys/c10lp_alu_bb.v; "
         syn = f"{base} -run begin:map_ffram; alumacc; techmap -map yosys/c10lp_alu_map.v; {base} -run map_ffram:map_ffs"
@@ -147,6 +198,20 @@ def main() -> int:
         # enable reaches a LAB's control mux strictly in very few LABs (one in the measured area for pin B): all 39
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
         syn = f"{syn}; dffunmap -ce-only"
+    is_ram = False
+    if both:
+        print("NOTE: the memories go to RAM and ROM blocks")
+        is_ram = is_rom = True
+        rom = "read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "").replace("read_verilog -lib yosys/c10lp_m9k_bb.v; ", "")
+        mem = f"hierarchy -top {top}; proc; opt; memory -nomap; {LIBS['ram']}{LIBS['rom']}opt; "
+    elif not hard and not is_rom and tablefp.ram_on():
+        why = unsupported(src, top, "ram")
+        if why != NO_MEMORY:
+            print(f"NOTE: {'the memory goes to a RAM block' if why is None else f'no RAM block: {why}'}")
+        if why is None:
+            is_ram = True
+            rom = "read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "")
+            mem = f"hierarchy -top {top}; proc; opt; memory -nomap; {LIBS['ram']}opt; "
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
     cells = json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
     high = any(c["type"] == "dffeas" and c["parameters"].get("power_up") == "high" for c in cells)
@@ -156,6 +221,12 @@ def main() -> int:
         step = (ONLY_INIT0 if high else ONLY_INIT0 + "1") + (f" -mince {FEW + 1}" if small >= MANY else "")
         run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {step}; {base} -run map_ffs:; write_json out/{top}.json"],
             "Yosys (" + "; ".join(["registers that start at 1, stored inverted"] * high + [f"{small} clock enables of at most {FEW} registers, as logic"] * (small >= MANY)) + ")")
+    if is_ram:
+        import ynet
+        if n := ynet.pack_unread(os.path.join(OUT, f"{top}.json"), top):
+            print(f"RAM: {n} data bits that nothing reads are left out, as Quartus does")
+            # what only fed those bits goes too: Quartus removes it, a counter's top bits for instance (2 of the first 15 random designs)
+            run(["yosys", "-q", "-p", f"read_json out/{top}.json; opt_clean; write_json out/{top}.json"], "Yosys (logic that only fed them)")
     if not hard and not is_rom:
         # #93 (Kepler): what a memory / multiply costs as logic, from the netlist (a quick pre-pass, ~0.02 s; catches
         # inferred memories a look at the source would miss): sizes, and the LEs the synthesised design uses
@@ -165,7 +236,8 @@ def main() -> int:
         if os.path.exists(pre):
             bits = lambda v: int(v, 2) if isinstance(v, str) else int(v)
             cells = json.load(open(pre))["modules"][top]["cells"].values()
-            mems = [f"{bits(c['parameters']['SIZE'])} x {bits(c['parameters']['WIDTH'])}" for c in cells if c["type"].startswith("$mem")]
+            mems = [f"{bits(c['parameters']['SIZE'])} x {bits(c['parameters']['WIDTH'])}" for c in cells if c["type"].startswith("$mem")
+                    and not (is_ram and bits(c["parameters"].get("WR_PORTS", 0)))]          # the written one is in the RAM block
             muls = [f"{bits(c['parameters']['A_WIDTH'])} x {bits(c['parameters']['B_WIDTH'])}" for c in cells if c["type"] == "$mul"]
             if mems or muls:
                 les = sum(1 for c in json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
@@ -190,6 +262,8 @@ def main() -> int:
             raise SystemExit("FAILED: enables as logic: not proven equivalent to the normal synthesis")
         print("enables as logic: netlist proven equivalent to the normal synthesis (Yosys equiv, registers by name)")
     import ynet as _yp
+    if "--strict" in sys.argv and os.environ.get("C10LP_CARRY", "1") != "0" and (n_idle := _yp.drop_idle(os.path.join(OUT, f"{top}.json"), top)):
+        print(f"carry chains: {n_idle} LE(s) with constant inputs at their starts left out (#96)")
     n_pass, passing, plain = 0, False, open(os.path.join(OUT, f"{top}.json")).read()
     if "--strict" in sys.argv and os.environ.get("C10LP_CARRY", "1") != "0" and os.environ.get("C10LP_CARRY_PASS", "1") != "0":
         passing = True
@@ -198,7 +272,7 @@ def main() -> int:
             print(f"carry chains: {n_pass} LE(s) only pass the carry on, where a sum has few certified ways out (LE13 / LE15, #100)")
     # a design with a ROM: if it doesn't route, further M9K sites, first with the M9K on the fabric, then in the
     # library mode (c10lp_netlist.py C10LP_ROM_SKIP / C10LP_M9K_GENERAL; as mapping/designcheck.py)
-    tries = [(g, k) for g in (("1", "0") if hard else ("1",)) for k in range(int(os.environ.get("C10LP_ROM_TRIES", "6")))] if is_rom else [("1", 0)]
+    tries = [(g, k) for g in (("1", "0") if hard else ("1",)) for k in range(int(os.environ.get("C10LP_ROM_TRIES", "6")))] if is_rom or is_ram else [("1", 0)]
     out = None
     strict = "--strict" in sys.argv
     # the chip database must have been built from the current tables and with the current goal-D flag (issue #15)
@@ -343,15 +417,19 @@ def main() -> int:
                     _uses.setdefault(_net, []).append(_k)
             _outs = {n for k_, v_ in _p.items() if _d.get(k_) == "output" for n in v_}
             # validated (Kepler, #47, 2026-12-15): the LUT output is the design output (to the pin through an LE buffer;
-            # 44 / 44 pattern designs identical). Still refused: a LUT output read by other logic (the local-line branch
-            # of the fix has never met a Quartus comparison; today's packer never produces it)
-            _bad = [k_ for k_, dd in _des.items() if dd.get("registered") and _uses.get(dd["net"])]
+            # 44 / 44 pattern designs identical); and, in the design as built, the ways out of the LE that designs identical to Quartus's
+            # show (flow/twoout.py).  Before 1 Jan 2027 only the packed design was looked at, where the LUTs in front of a RAM are missing
+            import twoout
             _ok = [k_ for k_, dd in _des.items() if dd.get("registered") and not _uses.get(dd["net"]) and dd["net"] in _outs]
             if _ok:
                 print(f"NOTE: a registered LE's LUT output is the design output ({', '.join(_ok[:4])}): the validated form of #47")
+            _found = twoout.cells(os.path.join(OUT, f"npnr_{top}_side.json"), os.path.join(OUT, f"npnr_{top}_routed.json"))
+            _bad = twoout.refused(_found)
+            if _found:
+                print(f"{len(_found)} LEs hand out both outputs")
             if _bad and os.environ.get("C10LP_REGCOMB_TEST") != "1":
-                why.append(f"a registered LE's combinational output read by other logic ({', '.join(_bad[:4])}): a form of "
-                           f"issue #47 never validated against Quartus")
+                why.append("a registered LE's combinational output leaves it by " + "; ".join(f"{' and '.join(w) or 'no known way'} ({k_})" for k_, w in list(_bad.items())[:4])
+                           + ": a form of issue #47 never seen in a design identical to Quartus's")
         except (Exception, SystemExit) as _ex:           # noqa: BLE001  (fail closed if the check can't run; a
             # SystemExit too: ynet.pack's refusal ended the run before the file was renamed .refused)
             why.append(f"the registered-LE output check failed to run: {_ex}")
@@ -369,6 +447,8 @@ def main() -> int:
     if "--no-check" in sys.argv and strict:
         # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
         # validation, not what makes it safe
+        if is_ram and os.environ.get("C10LP_RAM_TRIAL") == "1":
+            print("NOTE: a RAM trial (C10LP_RAM_TRIAL=1): not loadable without a same-run Quartus comparison (#106)")
         if "SOURCE EQUIVALENT" not in e.stdout:            # Kepler, #108: the netlist proof alone is not the same claim; since #113 it is refused
             raise SystemExit("design.py: no proof against the source, and yet not refused: a fault of the flow")
         print(f"-> {rbf}: certified by construction and independently checked (decode, proof) against the source; not cross-checked "

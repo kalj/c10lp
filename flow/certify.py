@@ -403,6 +403,10 @@ class Strict:
         self.edge_only_seen = os.environ.get("C10LP_ENTRY74_SEEN") == "1"
         # #106 (Kepler): the same for the M9K entry
         self.m9k_seen = frozenset(load("entry106_seen.json")["seen"]) if "entry106" in S.entries() else frozenset()
+        import tablefp
+        if tablefp.ram_on() and os.path.exists(os.path.join(HERE, "out", "entry106ram_seen.json")):
+            self.m9k_seen |= frozenset(load("entry106ram_seen.json")["seen"])
+        self.ram_held = tablefp.ram_held()
         if "entry74" in S.entries():
             self.edge, self.edge_seen = frozenset(load("entry74_keys.json")["heldout"]), frozenset(load("entry74_seen.json")["seen"])
         _own = Strict.entry_positions() if S.entries() else {}
@@ -594,6 +598,8 @@ class Strict:
         """"rule", "measured here", "measured for its class", or a reason it isn't (starting with "not")."""
         if self.edge_only_seen and f"{u}->{v}" in self.edge and f"{u}->{v}" not in self.edge_seen:
             return "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)"        # whatever other evidence it has
+        if f"{u}->{v}" in self.ram_held:
+            return "not: a RAM switch no identical design has used, with no released input on its wire to compare (#106)"
         import muxanalyse as MA
         if cells is None:
             cells = self.m.bits(u, v)
@@ -751,7 +757,7 @@ def strict(top: str, m: S.Model | None = None) -> dict:
     m = m or S.Model()
     st = Strict(m)
     g = grade(top, m)
-    out = collections.Counter()
+    out, hops = collections.Counter(), {}
     missing = []
     for (u, v), tag in g["hops"].items():
         # the pin path library ("iolib") proves a path exists (Quartus routed it), not the bits of its hops: those are
@@ -766,6 +772,7 @@ def strict(top: str, m: S.Model | None = None) -> dict:
             cells_ = g["cells"].get((u, v))
         r = st.status(u, v, cells_, tag)
         out["unmeasured" if r == "not measured" else r] += 1
+        hops[u, v] = r
         if r.startswith("not"):
             missing.append((u, v, tag if r == "not measured" else r))
     # a LUT input tied to a constant (a register fed by a constant: a pass-through LUT on 1'b1 / 1'b0): its encoding
@@ -777,7 +784,76 @@ def strict(top: str, m: S.Model | None = None) -> dict:
             for port, src in (d.get("inputs") or {}).items():
                 if isinstance(src, str) and src.startswith(("1'b", "1\'b")):
                     missing.append((f"{inst}.{port}", src, "LUT input tied to a constant (encoding not measured)"))
-    return {"certified": not missing, "counts": out, "missing": missing}
+    missing += we_hold(top, g["hops"])
+    return {"certified": not missing, "counts": out, "missing": missing, "carried": carried(hops, Strict.validated() | st.m9k_seen, own_probe())}
+
+
+def we_hold(top: str, hops, netlist: str | None = None) -> list:
+    """#106 (Kepler, 1 Jan 2027): a RAM's write enable driven by a register over a route so short that Quartus would replace it ("internal hold time
+    guarantees").  Its timing model shows no failure there, so nothing else would tell.  Such a route passes over one wire only if Quartus kept exactly
+    that one (out/m9kram_we_routes.json), and never without a wire; over two or more it does (500 in finished builds, none replaced; the fastest 0.321 ns).
+    So do the 24 nearest two-wire routes our tables allow, forced alone (0.400 to 0.475 ns).  Condition: register and block on the one global clock.
+    A LUT before the write enable: no case (610 paths, the smallest slack 0.407 ns); a pin is treated as a register.  Each route is matched with the RAM
+    the netlist puts at its block: without one, or without its write enable, the route is refused (a check that finds nothing to look at must not
+    pass), and so is a route into any other control input of a block.  Returns entries for strict()'s `missing`."""
+    import json as _j
+    import re as _re
+    ends, bad = [], []
+    for u, v in hops:
+        m = _re.fullmatch(r"M\w*_CONTROL_INPUT_(X\d+)_(Y\d+)_N\d+_I(\d+)", v)
+        if m and m[3] == "11":
+            ends.append((u, v, m[1] + m[2]))
+        elif m or "_CONTROL_INPUT_" in v:
+            bad.append((u, v, "not: a memory block's control input other than the write enable's (#106)"))
+    if not ends:
+        return bad
+    p = netlist or os.path.join(HERE, "out", f"npnr_{top}.json")
+    if not os.path.exists(p):
+        return bad + [(u, v, "not: the write enable's driver isn't known (no netlist)") for u, v, _ in ends]
+    cells = next(iter(_j.load(open(p))["modules"].values()))["cells"].values()
+    drv = {b: c["type"] for c in cells for q, bs in c["connections"].items() if c["port_directions"].get(q) == "output" for b in bs}
+    we = {}                                                  # block -> the write enable's driver, of the RAMs in the netlist
+    for c in cells:
+        pos, bits = c.get("attributes", {}).get("BEL", "").partition("/")[0], c["connections"].get("WE", ())
+        if c["type"] == "M9K_RAM" and pos and len(bits) == 1 and isinstance(bits[0], int):
+            we[pos] = "two RAMs" if pos in we else drv.get(bits[0], "a pin")
+    kept = _j.load(open(os.path.join(HERE, "out", "m9kram_we_routes.json")))["kept"]
+    up = {v: u for u, v in hops}
+    for line, ctl, pos in ends:
+        if pos not in we or we[pos] == "two RAMs":
+            bad.append((line, ctl, "not: the netlist shows no single RAM with a write enable at this block (hold time, #106)"))
+            continue
+        if we[pos] == "LUT4":
+            continue
+        path = [line]
+        while path[0] in up and not path[0].startswith("LE_BUFFER") and len(path) < 50:
+            path.insert(0, up[path[0]])
+        if not path[0].startswith("LE_BUFFER") or len(path) < 3 or len(path) == 3 and "->".join(path) not in kept:
+            bad.append((path[-2] if len(path) > 1 else line, line, "not: too fast a route to a RAM's write enable, or one not measured (hold time, #106)"))
+    return bad
+
+
+def own_probe() -> set:
+    """Switches a probe confirmed at their own position: out/position_confirmed.json, and docs/goal_d/probed_own.json.gz (#56), which only this note reads."""
+    import gzip
+    import json as _j
+    p = os.path.join(HERE, "docs", "goal_d", "probed_own.json.gz")
+    return set(Strict.position_confirmed()) | (set(_j.load(gzip.open(p))["confirmed"]) if os.path.exists(p) else set())
+
+
+def carried(hops: dict, identical, probed) -> list:
+    """Of a certified design's switches {(u, v): status}, those without evidence at their own position (Kepler, #56 and #106, 1 Jan 2027): used in no
+    design identical to Quartus's build, confirmed by no probe there, and not measured there either: the code comes from a rule, or from the same
+    kind of switch elsewhere.  Plus a memory block's switches that no identical design has used, whatever their measurement."""
+    return sorted(f"{u}->{v}" for (u, v), r in hops.items() if f"{u}->{v}" not in identical and f"{u}->{v}" not in probed and not r.startswith("not")
+                  and (r.startswith(("rule", "solved for its class", "measured for its class", "measured (pooled corner)")) or "not yet used in an identical design" in r and "sweep, dual;" in r))
+
+
+def carried_note(names: list, show: int = 12) -> str:
+    if not names:
+        return "evidence: every switch was used in a design identical to Quartus's build, or measured at its own position"
+    return (f"NOTE: {len(names)} switches have no evidence at their own position (a rule, or a code measured elsewhere), or belong to a memory block and "
+            f"no identical design has used them: {', '.join(names[:show])}" + (f" ... and {len(names) - show} more" if len(names) > show else ""))
 
 
 CLEAR_FANOUT_WARN = 2      # registers on one async clear (issue #38: Quartus promoted such a clear to a global network
@@ -826,6 +902,12 @@ UNBLOCK = {
     "not measured": _H_NOCODE,
     "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)": "certified without C10LP_ENTRY74_SEEN=1, which allows only the edge switches used in a design identical to Quartus's",
     "not priced": _H_NOCODE,
+    "not: a memory block's control input other than the write enable's (#106)": "not supported yet: a RAM may use only its write enable; drop the clock enable, clear or byte enables",
+    "not: the netlist shows no single RAM with a write enable at this block (hold time, #106)": "certify with the design's own routed netlist: the block can't be matched with one RAM of it",
+    "not: too fast a route to a RAM's write enable, or one not measured (hold time, #106)": "place the write enable's register further away or through a LUT; "
+    "or the route forced in a Quartus build and kept there (out/m9kram_we_routes.json)",
+    "not: the write enable's driver isn't known (no netlist)": "the design's own out/npnr_<top>.json next to the routes (build it with flow/design.py)",
+    "not: a RAM switch no identical design has used, with no released input on its wire to compare (#106)": "certified once a design identical to Quartus's has used it (validation: C10LP_RAM_UNSEEN=1)",
     "not: Quartus refuses it in forced routes and never routes it (d1_excluded.json, #54)": _H_REFUSED,
     "not: refused by Quartus in a cross-check (hopfix.json)": _H_REFUSED,
     "not: long wire -> R24 / C16, not yet validated (#80: the extra R24 cell's rule is unknown)": _H_LONG,
@@ -864,6 +946,7 @@ def main() -> int:
         if len(r["missing"]) > 20:
             print(f"  ... and {len(r['missing']) - 20} more")
         if r["certified"]:
+            print(carried_note(r["carried"]))
             for w in clear_warnings(sys.argv[2]):
                 print(w)                                 # (a NOTE when the netlist is missing; design.py shows both)
         if r["certified"] and os.environ.get("C10LP_RIM_RULE") == "0":

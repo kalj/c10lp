@@ -30,6 +30,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 import lutpos  # noqa: E402
+import m9ksites  # noqa: E402
 import router  # noqa: E402
 import routemap as R  # noqa: E402
 import switchmodel as S  # noqa: E402
@@ -631,6 +632,24 @@ def main() -> int:
     # a certified way in or out, and nothing but those switches (out/m9k_strict.json, mapping/m9ksites.py); all 9 data
     # bits.  No library paths: each switch joins a wire the fabric already has
     if STRICT and tablefp.rom_on():
+        def m9k_outputs(t, bel, sx, sy, outputs, name):
+            for k, (_buf, vs) in outputs.items():
+                t.create_wire(f"{name}{k}", "M9K_DATA")
+                t.add_bel_pin(bel, f"Q[{k}]", f"{name}{k}", PinType.OUTPUT)
+                for v in vs:
+                    mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", v)
+                    if mm:
+                        lx, ly, kl = map(int, mm.groups())
+                        if (lx, ly) not in labs:
+                            continue
+                        w = f"IL_{lx}_{ly}_{kl}"
+                        if ((sx, sy), w) not in il[(lx, ly, kl)]:
+                            il[(lx, ly, kl)].append(((sx, sy), w))
+                    else:
+                        w = f"PW_{v}"
+                        pw[v].add((sx, sy))
+                    pips[(sx, sy)].add((f"{name}{k}", w))
+
         msites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x_["ready"]}
         for site, ms in msites.items():
             sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
@@ -650,23 +669,35 @@ def main() -> int:
                 t.create_wire(f"A{j}", "M9K_ADDR")
                 t.add_bel_pin(bel, f"A[{j}]", f"A{j}", PinType.INPUT)
                 pips[(sx, sy)] |= {(f"ML{ln}", f"A{j}") for ln in lns}
-            for k, (_buf, vs) in ms["outputs"].items():
-                t.create_wire(f"Q{k}", "M9K_DATA")
-                t.add_bel_pin(bel, f"Q[{k}]", f"Q{k}", PinType.OUTPUT)
-                for v in vs:
-                    mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", v)
-                    if mm:
-                        lx, ly, kl = map(int, mm.groups())
-                        if (lx, ly) not in labs:
-                            continue
-                        w = f"IL_{lx}_{ly}_{kl}"
-                        if ((sx, sy), w) not in il[(lx, ly, kl)]:
-                            il[(lx, ly, kl)].append(((sx, sy), w))
-                    else:
-                        w = f"PW_{v}"
-                        pw[v].add((sx, sy))
-                    pips[(sx, sy)].add((f"Q{k}", w))
+            m9k_outputs(t, bel, sx, sy, ms["outputs"], "Q")
         print(f"  M9K, strict: {len(msites)} ROM sites, certified switches only", flush=True)
+        if tablefp.ram_on():
+            # #106: the same blocks as 512x9 RAMs, a second bel in the site's tile (a design has one block):
+            # write address A, read address B, data D, write enable WE, from the block's own lines; read data from port B's buffers
+            rsites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].items() if x_["ready"] and s_ in msites}
+            held = tablefp.ram_held()
+            for site, ms in rsites.items():
+                line, buf = f"LOCAL_INTERCONNECT_{site}_N0_I", f"M4K_BUFFER_{site}_N0_I"
+                ctl = f"M4K_LEFT_CONTROL_INPUT_{site}_N0_I11"
+                ms = dict(ms, lines={ln: [u for u in us if f"{u}->{line}{ln}" not in held] for ln, us in ms["lines"].items()},
+                          pins={p: [ln for ln in lns if p != "WE" or f"{line}{ln}->{ctl}" not in held and m9ksites.we_line_ok(site, ln)] for p, lns in ms["pins"].items()},
+                          outputs={k: [b, [v for v in vs if f"{buf}{b}->{v}" not in held]] for k, (b, vs) in ms["outputs"].items()})
+                sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
+                t = tiles[(sx, sy)]
+                bel = t.create_bel("RAM", "M9K_RAM", z=1)
+                t.add_bel_pin(bel, "CLK", "M9K_CLK", PinType.INPUT)
+                for ln, us in ms["lines"].items():
+                    if ln not in msites[site]["lines"]:
+                        t.create_wire(f"ML{ln}", "M9K_LINE")
+                    for u in us:
+                        pw[u].add((sx, sy))
+                        pips[(sx, sy)].add((f"PW_{u}", f"ML{ln}"))
+                for pin, lns in ms["pins"].items():
+                    t.create_wire(f"RAM_{pin}", "M9K_ADDR")
+                    t.add_bel_pin(bel, pin if pin == "WE" else f"{pin[0]}[{pin[1]}]", f"RAM_{pin}", PinType.INPUT)
+                    pips[(sx, sy)] |= {(f"ML{ln}", f"RAM_{pin}") for ln in lns}
+                m9k_outputs(t, bel, sx, sy, ms["outputs"], "RQ")       # port B's buffers, not the ROM's
+            print(f"  M9K, strict: {len(rsites)} RAM sites", flush=True)
     # M10: embedded multipliers (columns X18 / X34, a site per row): operand pins A0..17 / B0..17 from the column's
     # own lines DL<l> through the port mux (dsp_port.json), learnt taps from R4 / C4 (dsp_taps.json) and output
     # selects Q0..3 -> R4 / C4 (dsp_drv.json), over PW_ wires joined to those nodes, as the M9K's general access
@@ -729,7 +760,13 @@ def main() -> int:
                         | {f"PW_{nd}" for nd, pads in pw.items() if pad in pads}):
             t.create_wire(w, "IO_PATH")
         for s_, d_ in sorted(pips[pad]):
-            t.create_pip(s_, d_, timing_class=pip_class(s_, d_))
+            # C10LP_PREFER, validation only, as for the LABs below: a switch into a RAM block's line (benny's pilot: never priced here)
+            # They have no delay otherwise, so with a list the listed ones get a quarter of a LAB line's, and the others
+            # 20 times it: with the full delay for the others, 6 RAMs used 1 of 334 listed switches
+            tc = pip_class(s_, d_)
+            if PREFER and d_.startswith("ML") and s_.startswith("PW_"):
+                tc = "LOCAL_INTERCONNECT" + ("_P" if f"{s_[3:]}->LOCAL_INTERCONNECT_X{pad[0]}_Y{pad[1]}_N0_I{d_[2:]}" in PREFER else "_X")
+            t.create_pip(s_, d_, timing_class=tc)
     # PW wires that join a database node (R4, C4, LE buffer: added to those nodes below) or span pad tiles
     pw_extra = collections.defaultdict(list)            # node name -> [NodeWire] to add
     for nd, pads in pw.items():
@@ -852,6 +889,7 @@ def main() -> int:
         ch.timing.set_pip_class("DEFAULT", c, TimingValue(v))
         if PREFER:
             ch.timing.set_pip_class("DEFAULT", c + "_P", TimingValue(max(1, v // 4)))
+            ch.timing.set_pip_class("DEFAULT", c + "_X", TimingValue(20 * v))
     lut = ch.timing.add_cell_variant("DEFAULT", "LUT4")
     for i in range(4):
         lut.add_comb_arc(f"I[{i}]", "F", TimingValue(0))   # the arc's delay sits on the LUT_IN<i> pseudo-pip

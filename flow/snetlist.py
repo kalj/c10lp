@@ -100,6 +100,7 @@ def reg_names(top: str) -> dict:
 
 def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, decoded=None) -> str:
     import lutpos
+    import m9kblock
     import sdecode as SD
     r = None
     if decoded and os.path.exists(decoded):
@@ -136,8 +137,10 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         if m and m[1] == "LE_BUFFER":
             b = int(m[5])
             return le_sig(int(m[2]), int(m[3]), 2 * (b // 2), b % 2)
-        if m and m[1] == "M4K_BUFFER" and f"X{m[2]}_Y{m[3]}" in blocks and int(m[5]) < 9:
-            return f"rom_{m[2]}_{m[3]}_q[{m[5]}]"
+        if m and m[1] == "M4K_BUFFER" and (b := blocks.get(f"X{m[2]}_Y{m[3]}")):
+            bit = int(m[5]) - m9kblock.FIRST_BUFFER[b.get("kind", "rom")]
+            if 0 <= bit < 9:                             # another port's buffer: not traced, a problem
+                return f"rom_{m[2]}_{m[3]}_q[{bit}]"
         for nd in (w,) + tuple(seen):
             if nd in pin_of and pin_of[nd] in PINS:
                 return PINS[pin_of[nd]]
@@ -246,6 +249,21 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
     for site, b in sorted(blocks.items()):
         nm = "rom_" + site[1:].replace("_Y", "_")
         pins = []
+        if b.get("kind") == "ram":                       # #106: every input is connected (m9kdecode.decode_ram), except the
+            # data pins of a narrower RAM: undefined here, so a design that reads such a bit can't be proven
+            at = {}
+            for pin in [f"{c}{k}" for c in "ABD" for k in range(9)] + ["WE"]:
+                if pin in b["pins"] and b["pins"][pin] is None:          # an address pin (16 to 256 words, m9kdecode.decode_ram): 0 reads 0, the top ones 1
+                    at[pin] = None if pin[0] == "D" else "1'b0" if pin[1] == "0" else "1'b1"
+                    continue
+                at[pin] = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['pins'].get(pin)}")
+                if at[pin] is None:
+                    problems.append(f"M9K {site} pin {pin}: source not traced")
+            bus = lambda c: "{" + ", ".join(at[f"{c}{k}"] or "1'bx" for k in reversed(range(9))) + "}"  # noqa: E731
+            init, unknown = sum(w << (9 * a) for a, w in enumerate(b["words"])), "1'bx"
+            roms.append(f"  wire [8:0] {nm}_q;\n  C10LP_M9K_RAM #(.INIT(4608'h{init:x})) {nm} (.CLK_C(K), .PORT_R_CLK(K), .PORT_W_CLK(K), .PORT_R_ADDR({bus('B')}), "
+                        f".PORT_R_RD_DATA({nm}_q), .PORT_W_ADDR({bus('A')}), .PORT_W_WR_EN({at['WE'] or unknown}), .PORT_W_WR_DATA({bus('D')}));")
+            continue
         for k in range(9):
             if k in b["address"] and b["address"][k] is None:
                 pins.append("1'b1")                      # unconnected (flow/m9kdecode.py): reads 1
@@ -339,8 +357,8 @@ def prove(top: str, path: str):
     so states unreachable from all-zero are not compared.  tests/test_proof_controls.py: a mutated LUT mask and a mutated register enable must
     stay unproven at every stage (Kepler on #88)."""
     import eqproof
-    if "C10LP_M9K_ROM" in open(path).read() or any(
-            c["type"] == "C10LP_M9K_ROM" for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
+    if "C10LP_M9K_R" in open(path).read() or any(
+            c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM") for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
         return prove_roms(top, path)
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
@@ -360,7 +378,7 @@ def prove_roms(top: str, path: str):
     """prove() for a design with M9K ROMs (#106): the blocks are cut out of both sides, contents compared here, clock and
     address proven equal (flow/m9kproof.py).  Same models and register pairing as above."""
     import m9kproof
-    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
+    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v yosys/c10lp_m9kram_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
               "read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
     mods = []
     with tempfile.TemporaryDirectory() as td:
@@ -402,14 +420,18 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
              Which of them refuse the design: source_refused().
     Source registers without a starting value count as 0, what the device gives them."""
     import eqproof
+    import srcrom
     models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
               "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
-    rom = "C10LP_M9K_ROM" in open(net or f"out/{top}.json").read()
-    if rom:
+    cells = {c["type"] for c in json.load(open(net or f"out/{top}.json"))["modules"][top]["cells"].values()}
+    rom = bool(cells & {"C10LP_M9K_ROM", "C10LP_M9K_RAM"})
+    if "C10LP_M9K_RAM" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9kram_sim.v; "
+    if "C10LP_M9K_ROM" in cells:
         models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
     load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
-            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; "
-            f"splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
+            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; "
+            f"{srcrom.MODEL_X if 'C10LP_M9K_RAM' in cells else ''}flatten; memory -nomap; memory_map; opt_clean; splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
 
     def run(cmd, limit=limit, load=None):
         try:
@@ -442,26 +464,11 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
             return True, how, p
         if loose := re.search(r"^undriven: (.*)$", p.stderr or "", re.M):
             return False, Reason("undriven", f"it reads a signal that nothing drives ({loose[1][:200]})"), p
-    # registers that synthesis removed (a constant, or a copy of another): what each is, by a simulation, as further points to prove
     def without_gone(quiet, ways):
-        """(how, run) of a proof with those points, or None"""
         nonlocal late
-        with tempfile.TemporaryDirectory() as td:
-            try:
-                gone = eqproof.pairs_by_simulation(load, "K", removed=True, quiet=quiet, timeout=compare if quiet else limit)
-                more = eqproof.with_hints(load, gone, os.path.join(td, "hints.json"), timeout=limit) if gone else ""
-            except (subprocess.SubprocessError, KeyError, StopIteration):
-                return None
-            for how, cmd in ways if gone else ():
-                try:
-                    p = eqproof.run(more, cmd, timeout=limit)
-                except subprocess.TimeoutExpired:
-                    late = True
-                    continue
-                if p.returncode == 0:
-                    n = sum(1 for _, b in gone if b)
-                    return how + (f"; {n} registers that synthesis removed, proven constant, or equal to another or its inverse" if n else ""), p
-        return None
+        done, out = _removed(load, ways, limit, compare if quiet else limit, quiet)
+        late |= out
+        return done
     if done := without_gone(False, (joint, two)):
         return True, *done
     p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
@@ -502,6 +509,29 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
                   else Reason("failed", "proof attempted and failed; " + seen)), p
 
 
+def _removed(load: str, ways, limit: int, sim_limit: int, quiet: bool = False) -> tuple:
+    """Registers that synthesis removed (a constant, or a copy of another): what each is, by a simulation, as further points to prove.
+    ((how, run) of a proof with those points, or None; did a step run out of time?)"""
+    import eqproof
+    late = False
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            gone = eqproof.pairs_by_simulation(load, "K", removed=True, quiet=quiet, timeout=sim_limit)
+            more = eqproof.with_hints(load, gone, os.path.join(td, "hints.json"), timeout=limit) if gone else ""
+        except (subprocess.SubprocessError, KeyError, StopIteration):
+            return None, late
+        for how, cmd in ways if gone else ():
+            try:
+                p = eqproof.run(more, cmd, timeout=limit)
+            except subprocess.TimeoutExpired:
+                late = True
+                continue
+            if p.returncode == 0:
+                n = sum(1 for _, b in gone if b)
+                return (how + (f"; {n} registers that synthesis removed, proven constant, or equal to another or its inverse" if n else ""), p), late
+    return None, late
+
+
 def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> tuple:
     """prove_source() of a netlist with ROM blocks, their arrays cut out of both sides (flow/srcrom.py): (True, how, run), (False, ..) if a
     block's contents are no source memory's, else (None, Reason "failed" or "timeout", run)."""
@@ -514,13 +544,29 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
             for load, last in srcrom.loads(models, src, top, net, td, limit):
                 ways += 1
                 two, joint, ten, miter = _methods(eqproof)
-                for how, cmd in (two, joint, ten, miter) if last else (two, joint):
+                for how, cmd in (two, joint):
                     p = run(cmd, load=load)
                     late |= p.returncode is None
                     if p.returncode == 0:
                         return True, f"memory contents compared, arrays cut out; {how}", p
+                    if loose := re.search(r"^undriven: (.*)$", p.stderr or "", re.M):
+                        return False, Reason("undriven", f"it reads a signal that nothing drives ({loose[1][:200]})"), p
+                # SERV's register file in a RAM (#106): 7 of 302 points are open at depth 1, none at depth 3
+                deep = ("equiv_make / equiv_induct, registers paired by name and the pairing proven, all at once, depth 4", eqproof.commands(4, joint=True))
+                # then what those registers are after many cycles of quiet inputs, as in prove_source(): SERV's board program with its registers in a
+                # RAM needs that and depth 4 (#96)
+                for quiet in (False, True):
+                    done, out = _removed(load, (joint, deep, two), limit, max(limit, 300) if quiet else limit, quiet)
+                    late |= out
+                    if done:
+                        return True, f"memory contents compared, arrays cut out; {done[0]}", done[1]
                 if not last:
                     continue
+                for how, cmd in (ten, miter):
+                    p = run(cmd, load=load)
+                    late |= p.returncode is None
+                    if p.returncode == 0:
+                        return True, f"memory contents compared, arrays cut out; {how}", p
                 try:
                     pairs = eqproof.pairs_by_simulation(load, "K", timeout=limit)
                 except (subprocess.SubprocessError, KeyError, StopIteration):

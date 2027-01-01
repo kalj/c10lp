@@ -115,10 +115,10 @@ def fresh_template(top: str):
     """The --fresh template's name (by a hash of netlist, placement and settings: the oracle caches its Quartus
     project by template name) and its extra settings.  Also used by the board tests' gate."""
     import hashlib
-    mif = os.path.join(OUT, f"ypnr_{top}.mif")               # M8: a ROM's contents
+    import ypnr
     h = hashlib.sha1((open(os.path.join(OUT, f"ypnr_{top}.v")).read()
                       + open(os.path.join(OUT, f"ypnr_{top}_locs.qsf")).read() + CHECK_QSF
-                      + (open(mif).read() if os.path.exists(mif) else "")).encode()).hexdigest()[:8]
+                      + "".join(open(f).read() for _n, f in ypnr.mifs(top))).encode()).hexdigest()[:8]
     return f"ycheck_{top}_{h}", CHECK_QSF
 
 
@@ -163,8 +163,9 @@ def main() -> int:
             f"// ypnr.py output for {top} (ycheck --fresh): our packed netlist, placement in locs.qsf.\n"
             + open(os.path.join(OUT, f"ypnr_{top}.v")).read())
         shutil.copy(os.path.join(OUT, f"ypnr_{top}_locs.qsf"), os.path.join(d, "locs.qsf"))
-        if os.path.exists(os.path.join(OUT, f"ypnr_{top}.mif")):
-            shutil.copy(os.path.join(OUT, f"ypnr_{top}.mif"), os.path.join(d, "rom.mif"))
+        import ypnr
+        for name, f in ypnr.mifs(top):
+            shutil.copy(f, os.path.join(d, name))
         open(os.path.join(d, "extra.qsf"), "w").write(open(os.path.join(HERE, "templates", "yblink", "extra.qsf")).read()
                                                      + extra)
     pr = F.Project(tpatch.job(tpl, [m for _, m in xdev.tpl_luts(tpl)]), E.ROOT)

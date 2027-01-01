@@ -42,12 +42,29 @@ DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10L
 
 
 ROM_DEFAULT = "1"          # #106: ROMs in the M9K blocks, on by default in goal D since 2026-12-31 (Karl); C10LP_ENTRY106=0 turns them off
+RAM_DEFAULT = "1"          # #106: and RAMs (C10LP_RAM106=0 turns them off)
 
 
 def rom_on(env: dict | None = None) -> bool:
     """Are ROMs in the M9K blocks supported (C10LP_ENTRY106; goal D only)?  The one place that knows the default."""
     env = os.environ if env is None else env
     return env.get("C10LP_GOALD") == "1" and (env.get("C10LP_ENTRY106") or ROM_DEFAULT) == "1"
+
+
+def ram_on(env: dict | None = None) -> bool:
+    """Are RAMs in the M9K blocks supported (C10LP_RAM106; goal D only)?  Needs the ROM's entry.  The one place that knows the default."""
+    env = os.environ if env is None else env
+    return rom_on(env) and (env.get("C10LP_RAM106") or RAM_DEFAULT) == "1"
+
+
+def ram_held(env=None) -> frozenset:
+    """#106 (Kepler, 1 Jan 2027): the RAM entry's switches that no design identical to Quartus's build has used and whose wire has no released input to
+    compare the code with.  Neither certified nor in the router's database, unless C10LP_RAM_UNSEEN=1 (validation, compared with Quartus's build)."""
+    if not ram_on(env) or (os.environ if env is None else env).get("C10LP_RAM_UNSEEN") == "1":
+        return frozenset()
+    keys = json.load(open(os.path.join(OUT, "entry106ram_keys.json")))
+    p = os.path.join(OUT, "entry106ram_seen.json")
+    return frozenset(keys["alone"]) - frozenset(json.load(open(p))["seen"] if os.path.exists(p) else ())
 
 
 def settings(env=None) -> dict:
@@ -74,6 +91,10 @@ def settings(env=None) -> dict:
             s["C10LP_ENTRY74_SEEN"] = "1"
         if rom_on(env):                                              # #106: listed only when on
             s["C10LP_ENTRY106"] = "1"
+        if ram_on(env):
+            s["C10LP_RAM106"] = "1"
+            if env.get("C10LP_RAM_UNSEEN") == "1":                   # validation only: ram_held()'s switches too, to get their evidence
+                s["C10LP_RAM_UNSEEN"] = "1"
     if env.get("C10LP_CARRY", "1") == "0":
         s["C10LP_CARRY"] = "0"                                   # F1 (#98): carry chains on by default since 2026-12-30 (Karl); listed only when off
     if env.get("C10LP_CARRY_LONG") == "1":
@@ -152,6 +173,11 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
             names += ["entry74_codes.json", "entry74_keys.json", "entry74_seen.json", "entry74_base.json"]
         if rom_on(env):                                            # #106: ROMs in the M9K blocks
             names += ["entry106_codes.json", "entry106_keys.json", "entry106_seen.json", "m9k_strict.json"]
+        if ram_on(env):                                            # #106: and RAMs
+            names += ["entry106ram_codes.json", "entry106ram_keys.json", "m9kram_ports.json", "m9kram_strict.json"]
+            if os.path.exists(os.path.join(OUT, "entry106ram_seen.json")):     # where a RAM is accepted; no file: nowhere
+                names.append("entry106ram_seen.json")
+            names.append("m9kram_we_routes.json")           # the write enable's routes that Quartus keeps (certify.we_hold)
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
     if settings(env).get("C10LP_CARRY") != "0":

@@ -10,7 +10,14 @@ array) stays in both sides as registers, so its clock, enable, clear and startin
 Why that is enough: in the netlist every data bit passes the block's register, so its address in a cycle depends only on data of earlier
 cycles.  If the data were equal until then, the addresses are equal in that cycle (proven for all data), and with equal contents so is
 the data.  The step from power-up is included (flow/eqproof.py).
-A ROM of the netlist without a counterpart: no comparison (Unpaired), and the design is refused."""
+A ROM of the netlist without a counterpart: no comparison (Unpaired), and the design is refused.
+
+A RAM (cell C10LP_M9K_RAM, #106) the same way, with its write port: what it holds in a cycle follows from the contents at
+power-up (compared here), the clock (compared here) and the writes of earlier cycles.  So the write enables, and the write address and the data
+while a write is enabled, are outputs of both sides too, proven equal for all read data.  By the same induction over the cycles the contents, and
+so the read data, stay equal.  Only blocks of 512 words of 1 to 9 bits, one write and one read port, every address input a signal; a read of the
+word being written gives the old data, and what the source wants instead stays in as logic around the array.  A bit of the words whose output nothing reads is taken out of the array first,
+on each side by itself (read_columns()): it is written from its own input and read at its own output only, so it can't matter."""
 from __future__ import annotations
 
 import copy
@@ -20,6 +27,9 @@ import os
 import subprocess
 
 READ = "hierarchy -top {top}; proc; flatten; opt_clean; memory_dff; memory_collect; memory_nordff; opt_clean; "
+# The model of the RAM block (yosys/c10lp_m9kram_sim.v) has an x of Yosys's own: the write address and data in a cycle without a write.
+# Taken out there, and only there, so that eqproof.undriven() finds no x but the design's.
+MODEL_X = "opt_expr -mux_undef *C10LP_M9K_RAM*; "
 
 
 class Unpaired(ValueError):
@@ -61,6 +71,112 @@ def arrays(mod: dict) -> dict:
             cols = tuple("".join(init[w * width + k] if 0 <= w < size else "0" for w in words) for k in range(width))
             out[n, r] = cols, tuple(addr[k] for k in var), tuple(data)
     return out
+
+
+def read_columns(mod: dict) -> dict:
+    """The module with the written arrays narrowed to the data bits something reads."""
+    mod = copy.deepcopy(mod)
+    used = {b for x in mod["ports"].values() for b in x["bits"]}
+    for c in mod["cells"].values():
+        used |= {b for p, bits in c["connections"].items() if (c["type"], p) != ("$mem_v2", "RD_DATA") for b in bits}
+    for c in mod["cells"].values():
+        p, con = c["parameters"], c["connections"]
+        if c["type"] != "$mem_v2" or [_num(p[k]) for k in ("WR_PORTS", "RD_PORTS")] != [1, 1]:
+            continue
+        w, size = _num(p["WIDTH"]), _num(p["SIZE"])
+        keep = [k for k in range(w) if con["RD_DATA"][k] in used]
+        if not keep or len(keep) == w or set(p["INIT"]) - set("01xz") or len(p["INIT"]) > w * size:
+            continue
+        init = p["INIT"].rjust(w * size, "x")[::-1]      # bit 0 first
+        p["INIT"] = "".join(init[w * a + k] for a in range(size) for k in keep)[::-1]
+        p["WIDTH"] = f"{len(keep):032b}"
+        for port in ("RD_DATA", "WR_DATA", "WR_EN"):
+            con[port] = [con[port][k] for k in keep]
+        for k_ in ("RD_ARST_VALUE", "RD_SRST_VALUE", "RD_INIT_VALUE"):          # of the read register, which is outside (RD_CLK_ENABLE 0)
+            if k_ in p:
+                p[k_] = "x" * len(keep)
+    return mod
+
+
+def deepen(mod: dict) -> dict:
+    """The module with each written array of 2, 4, .. 256 words, all its addresses in range, as one of 512 words whose spare address bits are 0:
+    the added words can be neither written nor read, so nothing changes."""
+    mod = copy.deepcopy(mod)
+    for c in mod["cells"].values():
+        p, con = c["parameters"], c["connections"]
+        if c["type"] != "$mem_v2" or [_num(p[k]) for k in ("WR_PORTS", "RD_PORTS", "OFFSET")] != [1, 1, 0]:
+            continue
+        bits, width = _num(p["ABITS"]), _num(p["WIDTH"])
+        if not 1 <= bits < 9 or _num(p["SIZE"]) != 1 << bits or len(p["INIT"]) > width << bits:
+            continue
+        p["INIT"] = p["INIT"].rjust(width << bits, "x").rjust(512 * width, "0")
+        p["ABITS"], p["SIZE"] = f"{9:032b}", f"{512:032b}"
+        for port in ("RD_ADDR", "WR_ADDR"):
+            con[port] = con[port] + ["0"] * (9 - bits)
+    return mod
+
+
+def rams(mod: dict) -> dict:
+    """{cell: what must be the same on both sides, exactly} of the arrays that are written.  One that isn't of the block's form is left out:
+    in the source it stays in as logic, in the netlist it is an error (loads())."""
+    clocks = {b: n for n, x in mod["ports"].items() if x["direction"] == "input" for b in x["bits"]}
+    out = {}
+    for n, c in mod["cells"].items():
+        p, con = c["parameters"], c["connections"]
+        if c["type"] != "$mem_v2" or not _num(p["WR_PORTS"]):
+            continue
+        form = [_num(p[k]) for k in ("WR_PORTS", "RD_PORTS", "ABITS", "WIDTH", "SIZE", "OFFSET", "WR_CLK_ENABLE", "RD_CLK_ENABLE")]
+        wide = form[3]
+        if form != [1, 1, 9, wide, 512, 0, 1, 0] or not 1 <= wide <= 9 or con["WR_CLK"][0] not in clocks:
+            continue
+        if any(b in ("x", "z") for port in ("RD_ADDR", "WR_ADDR") for b in con[port]) or any(isinstance(b, str) for b in con["RD_DATA"]) or len(set(con["RD_DATA"])) != wide:
+            continue
+        init = p["INIT"]
+        if set(init) - set("01xz") or len(init) > 512 * wide:
+            raise Unpaired(f"{n}: contents that aren't a bit string of the array's size")
+        out[n] = (wide, init.rjust(512 * wide, "x").replace("x", "0").replace("z", "0"), clocks[con["WR_CLK"][0]], _num(p["WR_CLK_POLARITY"]))
+    return out
+
+
+def cut_rams(mod: dict, order: list, side: str) -> dict:
+    """The module with the RAMs `order` replaced by ports: ram<i>_d the read data (input); ram<i>_a the read address, ram<i>_we the write
+    enable of each bit, ram<i>_wa and ram<i>_wd the write address and data, 0 while no write is enabled (outputs).  `side` is in the names of
+    the cells that do that: with one name on both sides their inputs would be compared too, also in cycles without a write."""
+    mod = copy.deepcopy(mod)
+    mod.get("attributes", {}).pop("top", None)
+    used = [b for x in (*mod["ports"].values(), *mod["netnames"].values()) for b in x["bits"]]
+    used += [b for c in mod["cells"].values() for bits in c["connections"].values() for b in bits]
+    free = itertools.count(max(b for b in used if not isinstance(b, str)) + 1)
+
+    def cell(name, kind, **ports):
+        y = [next(free) for _ in range(ports.pop("width"))]
+        par = {f"{p}_{k}": f"{v:032b}" for p, bits in ports.items() for k, v in (("WIDTH", len(bits)), ("SIGNED", 0))}
+        mod["cells"][name] = {"hide_name": 0, "type": kind, "parameters": {**par, "Y_WIDTH": f"{len(y):032b}"}, "attributes": {},
+                              "port_directions": {**{p: "input" for p in ports}, "Y": "output"}, "connections": {**ports, "Y": y}}
+        return y
+    for i, n in enumerate(order):
+        con = mod["cells"].pop(n)["connections"]
+        we = con["WR_EN"]
+        some = cell(f"ram{i}_some_{side}", "$reduce_or", A=we, width=1)
+        new = {f"ram{i}_d": ("input", con["RD_DATA"]), f"ram{i}_a": ("output", con["RD_ADDR"]), f"ram{i}_we": ("output", we),
+               f"ram{i}_wa": ("output", cell(f"ram{i}_and_a_{side}", "$and", A=con["WR_ADDR"], B=some * 9, width=9)),
+               f"ram{i}_wd": ("output", cell(f"ram{i}_and_d_{side}", "$and", A=con["WR_DATA"], B=we, width=len(we)))}
+        for name, (d, bits) in new.items():
+            if name in mod["ports"] or name in mod["netnames"]:
+                raise Unpaired(f"the design already has a net named {name}")
+            mod["ports"][name] = {"direction": d, "bits": list(bits)}
+            mod["netnames"][name] = {"hide_name": 0, "bits": list(bits), "attributes": {}}
+    return mod
+
+
+def ram_pairings(gold: dict, gate: dict, limit: int = 12):
+    """Every RAM of the netlist with one of the source that has the same contents at power-up and the same clock."""
+    keys = sorted(gate)
+    fits = [[g for g in sorted(gold) if gold[g] == gate[t]] for t in keys]
+    for t, f in zip(keys, fits):
+        if not f:
+            raise Unpaired(f"the memory block {t} matches no 512-word memory of the source (contents at power-up, clock, form)")
+    yield from itertools.islice((list(zip(w, keys)) for w in itertools.product(*fits) if len(set(w)) == len(w)), limit)
 
 
 def _same(cols: tuple) -> tuple:
@@ -124,15 +240,36 @@ def loads(models: str, src: str, top: str, net: str, td: str, timeout: int):
     """For every pairing: (Yosys commands that leave the modules gold (source) and gate (netlist), their ROM arrays cut out; is it the
     last form of this pairing?).  Two forms: with all internal names, and without_constant_names()."""
     mods = {}
+    kinds = [c["type"] for c in json.load(open(net))["modules"][top]["cells"].values()]
+    # the registers bit by bit, so that the ones behind an unread data bit go
+    bitwise = "splitcells; opt_clean; " if "C10LP_M9K_RAM" in kinds else ""
+    read_ = lambda side: READ.format(top=top).replace("proc; ", "proc; " + MODEL_X, 1 if side == "gate" and bitwise else 0)  # noqa: E731
     for side, read in (("gold", f"read_verilog -overwrite {src}"), ("gate", f"read_json {net}; {models}")):
         f = os.path.join(td, f"{side}.json")
-        p = subprocess.run(["yosys", "-q", "-p", f"{models if side == 'gold' else ''}{read}; {READ.format(top=top)}write_json {f}"],
+        p = subprocess.run(["yosys", "-q", "-p", f"{models if side == 'gold' else ''}{read}; {read_(side)}{bitwise}write_json {f}"],
                            capture_output=True, text=True, timeout=timeout)
         if p.returncode:
             raise Unpaired("Yosys can't read the " + ("source: " if side == "gold" else "netlist: ") + p.stderr.strip()[-200:])
         mods[side] = json.load(open(f))["modules"][top]
     found = {s: arrays(m) for s, m in mods.items()}
-    blocks = sum(c["type"] == "C10LP_M9K_ROM" for c in json.load(open(net))["modules"][top]["cells"].values())
+    if n_rams := kinds.count("C10LP_M9K_RAM"):
+        mods = {s: deepen(read_columns(m)) for s, m in mods.items()}
+        held = {s: rams(m) for s, m in mods.items()}
+        written = sum(c["type"] == "$mem_v2" and _num(c["parameters"]["WR_PORTS"]) > 0 for c in mods["gate"]["cells"].values())
+        if not len(held["gate"]) == written == n_rams:
+            raise Unpaired(f"{n_rams} RAM blocks in the netlist, {len(held['gate'])} of {written} written arrays have the block's form")
+        if len(found["gate"]) != kinds.count("C10LP_M9K_ROM"):
+            raise Unpaired(f"{kinds.count('C10LP_M9K_ROM')} ROM blocks in the netlist, {len(found['gate'])} arrays found")
+        both = itertools.product(pairings(found["gold"], found["gate"]) if found["gate"] else [[]], list(ram_pairings(held["gold"], held["gate"])))
+        for i, (ro, way) in enumerate(itertools.islice(both, 12)):
+            gold, gate = (cut(mods[s], [x[k] for x in ro], found[s]) if ro else mods[s] for k, s in enumerate(("gold", "gate")))
+            gold, gate = cut_rams(gold, [g for g, _ in way], "gold"), cut_rams(gate, [t for _, t in way], "gate")
+            for last, side in ((False, gate), (True, without_constant_names(gate))):
+                f = os.path.join(td, f"pair{i}{'n' * last}.json")
+                json.dump({"modules": {"gold": gold, "gate": side}}, open(f, "w"))
+                yield f"read_json {f}; memory -nomap; memory_map; opt_clean; splitnets; ", last
+        return
+    blocks = kinds.count("C10LP_M9K_ROM")
     if len(found["gate"]) != blocks:
         raise Unpaired(f"{blocks} memory blocks in the netlist, {len(found['gate'])} arrays found")
     for i, way in enumerate(pairings(found["gold"], found["gate"])):

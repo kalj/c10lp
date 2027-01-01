@@ -19,6 +19,7 @@ out/ypnr_TOP.{rcf,rbf,v} and out/ypnr_TOP_locs.qsf (for flow/ycheck.py --fresh).
 from __future__ import annotations
 
 import collections
+import functools
 import json
 import os
 import re
@@ -52,6 +53,10 @@ def node(x: int, y: int, w: str):
     m = re.match(r"Q(\d)$", w)                           # M8: an M9K tile's data output / own lines
     if m:                                                # (M10: in the multiplier columns X18 / X34 its DSP_BUFFER)
         return f"DSP_BUFFER_X{x}_Y{y}_N0_I{m[1]}" if x in (18, 34) else f"M4K_BUFFER_X{x}_Y{y}_N0_I{m[1]}"
+    m = re.match(r"RQ(\d)$", w)                          # #106: a RAM's read data, port B's buffers
+    if m:
+        import m9kblock
+        return f"M4K_BUFFER_X{x}_Y{y}_N0_I{m9kblock.FIRST_BUFFER['ram'] + int(m[1])}"
     m = re.match(r"DL(\d+)$", w)                         # M10: a multiplier column's own lines
     if m:
         return f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{m[1]}"
@@ -108,6 +113,24 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
             raise SystemExit(f"M9K X{sx}Y{sy}: no cell at ({f}, {r})")
         cells_v[c] = v
     fixed = json.load(open(os.path.join(OUT, "m9k_fixed.json")))
+    if sd.get("rams"):
+        # #106: a RAM's configuration and its 28 input pins' codes (out/m9kram_ports.json)
+        import m9kblock as MB
+        site, table = f"X{sx}_Y{sy}", json.load(open(os.path.join(OUT, "m9kram_ports.json")))
+        on, off = MB.block_cells(site, *(((18, 512), [0] * 512) if next(iter(sd["rams"].values()))["depth"] == 512 else (MB.X36, [0] * 256)), "BUF", "dual old")
+        code = {MB.cell(site, tuple(o)) for o in table["write enable"]}
+        at = {pin: re.match(r"LOCAL_INTERCONNECT_X\d+_Y\d+_N0_I(\d+)$", path[-1])[1] for _x, _y, pin, path in rom_addr}
+        (ram,) = sd["rams"].values()
+        if sorted(at) != sorted(p for p, a in ram["pins"].items() if a is not None) or set(ram["pins"]) != set(table["ports"]) or len(set(at.values())) != len(at):
+            raise SystemExit(f"M9K {site}: not every input pin of the RAM on a line of its own: {at}")
+        for pin, ln in at.items():
+            if ln not in table["ports"][pin]:
+                raise SystemExit(f"M9K {site}: pin {pin} from line {ln}: no port code")
+            code |= {MB.cell(site, tuple(o)) for o in table["ports"][pin][ln]}
+        cells_v.update({c: 1 for c in on} | {c: 0 for c in off - code} | {c: 1 for c in code})
+        for f, r, v in fixed["clk_global"]:
+            put(f, r, v)
+        return cells_v, [(sx, sy, f"\tdest = ( {rname}, CLK0 );")], m9k_contents(sx, sy, sd)
     if os.environ.get("C10LP_STRICT") == "1" and tablefp.rom_on():
         # #106, strict mode: the switches come from the model like any other; here only the block's own cells: its
         # configuration (lib/m9kblock.py: 512x9, global clock) and each address pin's port code (out/m9k_strict.json)
@@ -163,9 +186,14 @@ def m9k_contents(sx: int, sy: int, sd: dict):
     import lutpatch
     import m9kpatch
     import rbfgeom
-    (rom,) = sd["roms"].values()
+    if sd.get("rams"):                                   # every bit: it can be read after a write to another address, too
+        (ram,) = sd["rams"].values()
+        rom, rbits = dict(ram, addr=[]), list(range(9))
+    else:
+        (rom,) = sd["roms"].values()
     used = {q for q in rom["data"]} & {v for d in sd["design"].values() for v in d["inputs"].values()}
-    rbits = [k for k, q in enumerate(rom["data"]) if q in used]
+    if not sd.get("rams"):
+        rbits = [k for k, q in enumerate(rom["data"]) if q in used]
     site = f"X{sx}_Y{sy}"
 
     def post(data: bytes) -> bytes:
@@ -260,11 +288,20 @@ def main() -> int:
             m = re.match(r"X(\d+)Y(\d+)/LE(\d+)_LUT$", c["attributes"]["NEXTPNR_BEL"])
             les[name] = (int(m[1]), int(m[2]), 2 * int(m[3]))
     net_of_bit = {n["bits"][0]: name for name, n in mod["netnames"].items() if n["bits"]}
-    rom_at = {}                                         # M8: M9K site -> the ROM's .rcf name
+    rom_at, mems = {}, {}                               # M8: M9K site -> the ROM's .rcf name; -> (roms or rams, name, its record)
+    order = [(kind, n_) for kind in ("rams", "roms") for n_ in sd.get(kind) or {}]      # block k of the check netlist
     for name, c in mod["cells"].items():
-        if c["type"] == "M9K_ROM":
-            mm = re.match(r"X(\d+)Y(\d+)/ROM$", c["attributes"]["NEXTPNR_BEL"])
-            rom_at[(int(mm[1]), int(mm[2]))] = "altsyncram:u|altsyncram_lqt:auto_generated|q_a[0]"
+        if c["type"] in ("M9K_ROM", "M9K_RAM"):
+            mm = re.match(r"X(\d+)Y(\d+)/(ROM|RAM)$", c["attributes"]["NEXTPNR_BEL"])
+            at_, kind, n_ = (int(mm[1]), int(mm[2])), mm[3].lower() + "s", name[4:]                  # cells rom_<name>, ram_<name>
+            if at_ in mems:
+                raise SystemExit(f"two memories at M9K X{at_[0]}_Y{at_[1]}")
+            r_ = sd[kind][n_]
+            mems[at_] = kind, n_, r_
+            k_ = order.index((kind, n_))
+            rom_at[at_] = (ypnr.ram_name(r_["width"], r_["depth"], k_) if kind == "rams" else ypnr.rom_name(k_)) + "[0]"
+    if len(mems) != len(order):
+        raise SystemExit(f"{len(order)} memories, {len(mems)} placed")
     rom_addr = []
     dsp_at = {}                                         # M10: multiplier sites
     for name, c in mod["cells"].items():
@@ -350,6 +387,24 @@ def main() -> int:
                 blocks[name].append((path, f"\tdest = ( o[0], DATA{dm[1]}[{dm[2]}] );"))
                 nroutes += 1
                 continue
+            wm = re.match(r"RAM_(WE|[ABD]\d)$", m[3]) if m else None
+            if wm:
+                # #106: a RAM's input: the route ends at the block's own line; the write enable's goes on to its control input
+                path, w, root = [], parent[wire], None
+                while w is not None:
+                    if not TW.match(w) and (not path or path[-1] != w):
+                        path.append(w)
+                    root, w = w, parent.get(w)
+                path.reverse()
+                if re.match(r"X\d+Y\d+/PIN_\w+$", root or ""):      # straight from an input pin
+                    path = trim_pad(path)
+                    rname[name] = f"{in_port[name]}~input"
+                pin, node_ = wm[1], rom_at[int(m[1]), int(m[2])][:-3]
+                rom_addr.append((int(m[1]), int(m[2]), pin, path))
+                port, k = {"W": ("PORTAWE", 0), "A": (f"PORTAADDR[{pin[1]}]", 0), "B": (f"PORTBADDR[{pin[1]}]", 0), "D": ("PORTADATAIN[0]", pin[1])}[pin[0]]
+                blocks[name].append((path + ([f"M4K_LEFT_CONTROL_INPUT_X{m[1]}_Y{m[2]}_N0_I11"] if pin == "WE" else []), f"\tdest = ( {node_}[{k}], {port} );"))
+                nroutes += 1
+                continue
             am = re.match(r"A(\d)$", m[3]) if m else None
             if am and (int(m[1]), int(m[2])) in rom_at:
                 # M8: an M9K address port: the route ends at the M9K's own line, then its address mux
@@ -396,11 +451,10 @@ def main() -> int:
                 pass                                    # own register feedback: hard-wired, nothing to route
             else:
                 raise SystemExit(f"net {name}: unexpected path {path} into {inst} I{inp}")
-    if rom_at:
-        (r_,) = sd["roms"].values()
+    for at_, (_kind, _n, r_) in mems.items():
         for k, q in enumerate(r_["data"]):
             if q in blocks:
-                rname[q] = f"altsyncram:u|altsyncram_lqt:auto_generated|q_a[{k}]"
+                rname[q] = rom_at[at_][:-3] + f"[{k}]"
     # (M10: the product nets keep our names; the check netlist assigns them from the mac_out's outputs)
     # .rcf text with labels and branch points, as router.py writes it
     text = []
@@ -427,7 +481,16 @@ def main() -> int:
     rcf = "\n".join(text) + "\n"
     dw = json.load(open(os.path.join(OUT, "limux_dw.json")))
     rom_data = [p for s_, bl in blocks.items() for p, _d in bl if p and p[0].startswith("M4K_BUFFER")]
-    cells_v, sinks, post = m9k_cells(rom_at, rom_addr, sd, rom_data)
+    cells_v, sinks, posts = {}, [], []
+    for at_, (kind, n_, r_) in mems.items():             # each block by itself
+        one = dict(sd, rams={}, roms={}) | {kind: {n_: r_}}
+        cells_, sink_, post_ = m9k_cells({at_: rom_at[at_]}, [x for x in rom_addr if x[:2] == at_], one, rom_data)
+        if any(cells_v.get(c_, v_) != v_ for c_, v_ in cells_.items()):
+            raise SystemExit(f"M9K X{at_[0]}_Y{at_[1]}: a cell that another block needs at the other value")
+        cells_v.update(cells_)
+        sinks += sink_
+        posts.append(post_)
+    post = (lambda data: functools.reduce(lambda d_, f_: f_(d_), posts, data)) if posts else None
     mul = None
     if dsp_at:
         cells_v.update(dsp_cells(dsp_at, dsp_in, [p for s_, bl in blocks.items() for p, _d in bl
@@ -436,11 +499,12 @@ def main() -> int:
         used_ = {v for d in design.values() for v in d["inputs"].values()}
         mul = dict(site=next(iter(dsp_at)), a=mu_["a"], b=mu_["b"], y=[q if q in used_ else None for q in mu_["y"]])
     rom = None
-    if rom_at:
-        (r_,) = sd["roms"].values()
-        used_ = {v for d in design.values() for v in d["inputs"].values()}
-        rom = dict(site=next(iter(rom_at)), init=r_["init"], data=[q if q in used_ else None for q in r_["data"]],
-                   addr=[a_ if not a_.startswith("1'b") else None for a_ in r_["addr"]])
+    used_ = {v for d in design.values() for v in d["inputs"].values()}
+    for at_, (kind, n_, r_) in sorted(mems.items(), key=lambda x: order.index(x[1][:2])):
+        rom = rom or []
+        rom.append(dict(site=at_, init=r_["init"], data=[q if q in blocks else None for q in r_["data"]], pins=r_["pins"], width=r_["width"], depth=r_["depth"])
+                   if kind == "rams" else
+                   dict(site=at_, init=r_["init"], data=[q if q in used_ else None for q in r_["data"]], addr=[a_ if not a_.startswith("1'b") else None for a_ in r_["addr"]]))
     a = ypnr.emit(top, design, les, rcf, sd["ports"], sd["dirs"], set(sd["clocks"]), sd["out_net"], dw,
                   outpath=outpath, extra=extra, cells_v=cells_v, clock_sinks=sinks, post=post, rom=rom, mul=mul)
     print(f"{len(les)} LEs from nextpnr, {nroutes} LUT-input routes; not modelled: {dict(a.unknown)} -> out/ypnr_{top}.rbf")

@@ -86,8 +86,8 @@ def read(path: str, top: str):
             luts[name] = dict(mask=mask, inputs=ins, out=conn["S"],
                               arith=dict(cin=None if start or ci in (None, "1'b0", "1'b1") else ci,
                                          cout=conn.get("CO"), start=start))
-        elif c["type"] == "C10LP_M9K_ROM":
-            continue                                       # M8: an M9K ROM (yosys/c10lp_m9k.txt), read by roms()
+        elif c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM"):
+            continue                                       # M8: an M9K ROM (yosys/c10lp_m9k.txt), read by roms(); a RAM (#106), by rams()
         elif c["type"] == "C10LP_MUL18":
             continue                                       # M10: an embedded multiplier (c10lp_mul_map.v), muls()
         else:
@@ -129,6 +129,58 @@ def chains(luts: dict, regs: dict, ports: dict) -> tuple[list, set]:
 
 
 PASS_LES = (13, 15)                                        # LEs whose output buffers have few certified exits (#100)
+
+
+LUT_IN = {("C10LP_ALU", "A"), ("C10LP_ALU", "B"), *(("cyclone10lp_lcell_comb", f"data{x}") for x in "abcd")}
+
+
+def drop_idle(path: str, top: str) -> int:
+    """#96: a carry chain's first elements that have constant inputs (the low bits of a program counter + 4) are left out; the
+    next element starts the chain, with the constant carry folded into its mask.  In Yosys's netlist itself, as pass_carry(), so the source check
+    sees it.  Besides the LEs, this avoids a form in which Quartus counts the carry's alternating polarity otherwise than flow/asm.py (the same
+    function, but every mask of the chain differs: PicoRV32, 1 Jan 2027).  -> the number of elements left out."""
+    net = json.load(open(path))
+    mod = net["modules"][top]
+    cells = mod["cells"]
+    alus = {n: c for n, c in cells.items() if c["type"] == "C10LP_ALU"}
+    if not alus:
+        return 0
+    used = {}                                            # {net bit: readers}
+    for n, c in cells.items():
+        for q, bs in c["connections"].items():
+            if c["port_directions"][q] == "input":
+                for b in bs:
+                    used.setdefault(b, []).append((n, q))
+    pins = {b for p in mod["ports"].values() if p["direction"] == "output" for b in p["bits"]}
+    gone = 0
+    for n in [n for n, c in alus.items() if int(c["parameters"]["CHAIN_START"], 2)]:
+        while True:
+            c = cells[n]
+            con = c["connections"]
+            a, b = con["A"][0], con["B"][0]
+            s_, co = con["S"][0], con["CO"][0]
+            if a not in ("0", "1") or b not in ("0", "1") or s_ in pins or co in pins or len(used.get(co, ())) != 1 or used[co][0][1] != "CI":
+                break
+            nxt = used[co][0][0]
+            if cells[nxt]["type"] != "C10LP_ALU":
+                break
+            # its sum is a constant too, which Yosys couldn't see: the LUTs that read it get the constant (read() folds it into their masks)
+            reads = used.get(s_, [])
+            if any((cells[k]["type"], q) not in LUT_IN for k, q in reads):
+                break
+            for k, q in reads:
+                cells[k]["connections"][q] = [str(int(c["parameters"]["MASK"], 2) >> (8 | int(a) | int(b) << 1) & 1)]
+            v = int(c["parameters"]["MASK"], 2) >> (int(a) | int(b) << 1) & 1      # a chain start's mask doesn't depend on its carry-in
+            m = int(cells[nxt]["parameters"]["MASK"], 2)
+            cells[nxt]["parameters"]["MASK"] = format(sum((m >> (i & ~4 | v << 2) & 1) << i for i in range(16)), "016b")
+            cells[nxt]["parameters"]["CHAIN_START"] = format(1, "032b")
+            cells[nxt]["connections"]["CI"] = ["0"]
+            del cells[n]
+            gone += 1
+            n = nxt
+    if gone:
+        json.dump(net, open(path, "w"), indent=1)
+    return gone
 
 
 def pass_carry(path: str, top: str, max_len: int = 48, skip_output: bool = False) -> int:
@@ -224,6 +276,78 @@ def roms(path: str, top: str) -> dict:
         con = c["connections"]
         out[name] = dict(init=words, addr=[bitname(b) for b in con["PORT_R_ADDR"]],
                          clk=bitname(con["PORT_R_CLK"][0]), data=[bitname(b) for b in con["PORT_R_RD_DATA"]])
+    return out
+
+
+def _readers(mod: dict, cell: dict) -> set:
+    """every net bit that a port or a cell names, `cell`'s own read data left out"""
+    used = {b for p in mod["ports"].values() for b in p["bits"]}
+    return used | {b for c in mod["cells"].values() for p, bits in c["connections"].items() if c is not cell or p != "PORT_R_RD_DATA" for b in bits}
+
+
+def pack_unread(path: str, top: str) -> int:
+    """Rewrite the netlist at `path`: a RAM's data bits that nothing reads are taken out and the others move down, as Quartus does (#96, benny's 480
+    builds with 12 of 36 bits unread); otherwise its build of our netlist has other columns.  The proof against the source runs on the result.
+    Returns the number of bits taken out."""
+    d, n = json.load(open(path)), 0
+    mod = d["modules"][top]
+    for c in mod["cells"].values():
+        if c["type"] not in ("C10LP_M9K_RAM", "C10LP_M9K_RAMW"):
+            continue
+        con, used = c["connections"], _readers(mod, c)
+        q, w = con["PORT_R_RD_DATA"], con["PORT_W_WR_DATA"]
+        keep = [k for k, b in enumerate(q) if b in used]
+        out = [k for k in range(len(q)) if k not in keep]
+        live = [k for k in out if not isinstance(w[k], str)]
+        if not keep or not live and keep == list(range(len(keep))):
+            continue
+        words = (256 if len(q) == 36 else 512)
+        init = c["parameters"]["INIT"].rjust(len(q) * words, "x")[::-1]           # bit 0 first
+        c["parameters"]["INIT"] = "".join("".join(init[len(q) * a + k] for k in keep) + "x" * len(out) for a in range(words))[::-1]
+        con["PORT_R_RD_DATA"], con["PORT_W_WR_DATA"] = [q[k] for k in keep + out], [w[k] for k in keep] + ["x"] * len(out)
+        n += len(out)
+    if n:
+        json.dump(d, open(path, "w"))
+    return n
+
+
+def ram_width(cell: dict, mod: dict) -> int:
+    """How many data pins of a C10LP_M9K_RAM cell the design needs, counted from pin 0: above them every data input is constant or undefined and
+    nothing reads the output, so those columns of the block can't matter (#106)."""
+    d, q = (cell["connections"][p] for p in ("PORT_W_WR_DATA", "PORT_R_RD_DATA"))
+    used = _readers(mod, cell)
+    w = 9
+    while w > 1 and isinstance(d[w - 1], str) and q[w - 1] not in used:
+        w -= 1
+    return w
+
+
+def rams(path: str, top: str) -> dict:
+    """#106: the netlist's M9K RAMs (one write port, one read port): {name: {"init": 512 words of 9 bits (x = 0), "clk": net, "pins": {"A0".."A8"
+    the write address, "B0".."B8" the read address, "D0".."D8" the data, "WE"}: nets or 1'b0 / 1'b1, "data": [9 nets], "width": data pins
+    used, "depth": words}}.  Pins and words are the block's: with fewer than 512 words some address pins are None.  One clock, or stop.  A data pin above the width is None, its column of the contents 0."""
+    out = {}
+    mod = json.load(open(path))["modules"][top]
+    for name, c in mod["cells"].items():
+        if c["type"] != "C10LP_M9K_RAM":
+            continue
+        con, bits = c["connections"], [int(b) for b in reversed(c["parameters"]["INIT"].replace("x", "0"))]
+        clocks = {bitname(con[p][0]) for p in ("CLK_C", "PORT_R_CLK", "PORT_W_CLK")}
+        if len(clocks) != 1:
+            raise SystemExit(f"{name}: a RAM with more than one clock ({', '.join(sorted(clocks))}) isn't supported")
+        wide = ram_width(c, mod)
+        pins = {f"{p}{k}": None if p == "D" and k >= wide else bitname(b)
+                for p, port in (("A", "PORT_W_ADDR"), ("B", "PORT_R_ADDR"), ("D", "PORT_W_WR_DATA")) for k, b in enumerate(con[port])}
+        init = [sum(bits[9 * w + k] << k for k in range(wide)) for w in range(512)]
+        # a memory of 256 words or fewer, its top address bits 0: the block's other layout (lib/m9kblock.py X36_MODES)
+        n = max([k + 1 for p in "AB" for k in range(9) if pins[f"{p}{k}"] != "1'b0"], default=0)
+        if n < 9:
+            if n < 4:
+                raise SystemExit(f"{name}: a RAM of {1 << n} words: 16 is the fewest supported")
+            pins.update({f"{p}{k}": pins[f"{p}{k - 1}"] if 1 <= k <= n else None for p in "AB" for k in reversed(range(9))})
+            init = [init[(w - 512 + (2 << n)) // 2] if w >= 512 - (2 << n) and w % 2 == 0 else 0 for w in range(512)]
+        out[name] = dict(init=init, clk=clocks.pop(), width=wide, depth=1 << n,
+                         pins={**pins, "WE": bitname(con["PORT_W_WR_EN"][0])}, data=[bitname(b) for b in con["PORT_R_RD_DATA"]])
     return out
 
 

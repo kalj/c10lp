@@ -186,3 +186,12 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def we_line_ok(site: str, ln) -> bool:
+    """May a RAM's write enable use this line?  Not line 18 at X13 (#106, 1 January 2027).  Quartus refuses a route of ours from a register to the write
+    enable whose interconnect is below about 0.25 ns at the fast corner (message 170086, "internal hold"): dropped at up to 0.228, kept from 0.248; all nine
+    dropped ones took this line.  Its own timing analysis shows a positive hold slack there (about 0.23 ns), so this avoids a fitter's margin, not a
+    known failure.  The next fastest measured route, at X25, is at 0.284 ns.  The name alone doesn't decide (the same wires are kept under more load), so the line
+    is left out whatever drives it.  results/hold on the results branch."""
+    return not (site.startswith("X13_") and int(ln) == 18)

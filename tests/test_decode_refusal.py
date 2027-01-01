@@ -24,7 +24,7 @@ def check(name, cond, info=""):
 
 
 def decode(path, **env):
-    e = {k: v for k, v in os.environ.items() if not k.startswith("C10LP_") or k == "C10LP_ENTRY106"}     # the entry's cache is its own
+    e = {k: v for k, v in os.environ.items() if not k.startswith("C10LP_") or k in ("C10LP_ENTRY106", "C10LP_RAM106")}     # the entry's cache is its own
     return subprocess.run([sys.executable, "flow/sdecode.py", path], cwd=HERE, capture_output=True, text=True, env=dict(e, C10LP_GOALD="1", **env))
 
 

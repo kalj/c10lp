@@ -23,6 +23,7 @@ block at all 56 sites and clear in 1,500 of 1,500 ROM builds of every layout (th
 Offsets: (frame - F[X], plane-unrolled byte position - ROW[Y]'s)."""
 from __future__ import annotations
 
+import functools
 import lutpos
 import m9kpatch
 
@@ -42,15 +43,31 @@ WIDTH = {(1, 8192): (-1, -9), (2, 4096): (-2, -9), (4, 2048): (-3, -9), (9, 1024
 X36 = (36, 256)
 
 
-def config(layout: tuple[int, int] | None, clock: str | None = None) -> frozenset:
-    """The offsets set in a block's configuration: unused (None) or a ROM of the layout with its clock from `clock`."""
+# What a 512x9 block's mode changes against the ROM: (set, clear) (#106; mapping/m9kram.py, 30 builds a mode at 6 sites, 2026-12-31).
+# single: one address for reads and writes; dual: port A writes, port B reads; old / new / any: what a read of the word being written gives
+MODES = {
+    "rom": (frozenset(), frozenset()),
+    "single old": (frozenset(), frozenset({(-8, -30), (-7, -30)})),
+    "single new": (frozenset({(-1, 0)}), frozenset({(-8, -30), (-7, -30)})),
+    "dual old": (frozenset({(-13, -29), (-2, -51)}), frozenset({(-11, -30), (-8, -30), (-7, -30), (-3, -64), (-2, -64), (-1, -11)})),
+    "dual any": (frozenset({(-13, -29), (-9, -32), (-2, -51)}), frozenset({(-11, -30), (-8, -30), (-7, -30), (-1, -11)}))}
+# The same for a block of 256 words or fewer: Quartus takes the 36x256 layout (1 Jan: 45 builds of 1-9 bits x 16-256 words at 3 sites, and the
+# worker's 288, results/bench/ram-narrow/).  Address bit k of the memory is on pin k + 1; pin 0 and the pins above aren't connected.
+X36_MODES = {"rom": MODES["rom"], "dual old": (frozenset({(-13, -29), (-3, -10)}), frozenset({(-8, -30), (-7, -30), (-1, -64)}))}
+
+
+def config(layout: tuple[int, int] | None, clock: str | None = None, mode: str = "rom") -> frozenset:
+    """The offsets set in a block's configuration: unused (None) or the layout with its clock from `clock`, a ROM or (512x9) a RAM mode."""
     if layout is None:
         return EMPTY
     s = (EMPTY - set(CLK_CELLS) - USED_CLEAR) | CLOCK[clock] | USED_SET
-    return (s - X36_CLEAR) | X36_SET if layout == X36 else s | {NOT_X36, WIDTH[layout]}
+    if layout == X36:
+        return ((s - X36_CLEAR) | X36_SET) - X36_MODES[mode][1] | X36_MODES[mode][0]
+    return (s | {NOT_X36, WIDTH[layout]}) - MODES[mode][1] | MODES[mode][0]
 
 
 NAMED = EMPTY | USED_SET | set(CLK_CELLS) | X36_SET | {NOT_X36} | set(WIDTH.values())
+RAM_NAMED = NAMED.union(*(a | b for a, b in (*MODES.values(), *X36_MODES.values())))
 
 
 def _site(site: str) -> tuple[int, int]:
@@ -63,6 +80,7 @@ def _origin(y: int) -> int:
     return low + lutpos.PLANE_START[plane]
 
 
+@functools.lru_cache(maxsize=None)                     # read only: every caller shares the dict
 def _positions(y: int) -> dict:
     """{unrolled offset: (byte, plane)} of the row's band.  Where a byte position exists in two planes (the planes
     overlap by the checksum bytes) the one below the checksum is the stored bit."""
@@ -81,8 +99,9 @@ def is_set(rbf: bytes, c) -> bool:
     return bool(rbf[HDR + c[0] * FB + c[1]] >> c[2] & 1)
 
 
-def read(rbf: bytes, site: str, owned=frozenset()) -> dict:
-    """{"used", "layout": (w, d) or None, "clock": "BUF" / "I0" / "I1" or None, "words", "unknown": [cells], "owned": n, "problems": [texts]}"""
+def read(rbf: bytes, site: str, owned=frozenset(), ram: bool = False) -> dict:
+    """ram: the RAM modes too ("mode" in the answer); without it every block is held to the ROM's configuration.
+    {"used", "layout": (w, d) or None, "clock": "BUF" / "I0" / "I1" or None, "words", "unknown": [cells], "owned": n, "problems": [texts]}"""
     x, y = _site(site)
     f0, pos = m9kpatch.F[x], _positions(y)
     at = {(f - f0, u): (f, b, p) for f in range(f0 + FIRST, END[x]) for u, (b, p) in pos.items()}
@@ -101,8 +120,13 @@ def read(rbf: bytes, site: str, owned=frozenset()) -> dict:
         clock = next((k for k, v in CLOCK.items() if v == on & set(CLK_CELLS)), None)
         if clock is None:
             problems.append("both clock select cells are set: no measured clock source")
-    want = config(layout, clock or "BUF") | (set(CLK_CELLS) if used and clock is None else set())
-    for o in sorted(NAMED):
+    named, mode = NAMED, "rom"
+    if ram and used:                   # the mode whose cells fit; none does: judged as a ROM, which names what is off
+        named = RAM_NAMED
+        cells = named - set(CLK_CELLS)
+        mode = next((m for m in (X36_MODES if layout == X36 else MODES) if on & cells == config(layout, "BUF", m) & cells), "rom")
+    want = config(layout, clock or "BUF", mode) | (set(CLK_CELLS) if used and clock is None else set())
+    for o in sorted(named):
         if (o in on) != (o in want) and not (len(codes) > 1 and o in WIDTH.values()):
             problems.append(f"config bit {o} is {'set' if o in on else 'clear'}, "
                             f"{'clear' if o in on else 'set'} expected for {layout or 'an unused block'}")
@@ -119,10 +143,10 @@ def read(rbf: bytes, site: str, owned=frozenset()) -> dict:
     spare = sorted(on & array - addressed)
     if spare:
         problems.append(f"{len(spare)} array cells set that the layout doesn't address: {spare[:3]}")
-    unknown = sorted(on - array - NAMED - own)
+    unknown = sorted(on - array - named - own)
     if unknown:
         problems.append(f"{len(unknown)} set bits without a name: {unknown[:3]}")
-    return {"used": used, "layout": layout, "clock": clock, "words": words, "unknown": [at[o] for o in unknown],
+    return {"used": used, "mode": mode if used else None, "layout": layout, "clock": clock, "words": words, "unknown": [at[o] for o in unknown],
             "owned": len(on & own), "problems": problems}
 
 
@@ -140,10 +164,23 @@ def features(site: str, layout: tuple[int, int], words: list[int]) -> list[str]:
     return [f"{m}.MODE.ROM", f"{m}.PORT_A.WIDTH.X{w}", f"{m}.PORT_A.DEPTH.D{d}", f"{m}.INIT[9215:0] = 9216'h{init:X}"]
 
 
-def block_cells(site: str, layout: tuple[int, int], words: list[int], clock: str) -> tuple[set, set]:
-    """(set, clear): the cells a ROM changes from the empty design, with its clock select, without its routes."""
+# the buffers a 512x9 block's data leaves through: data bit k at M4K_BUFFER I(first + k).  Port A for a ROM (and a single-port RAM), port B for
+# a RAM with a read port of its own (#106, 1 Jan: all 34,614 uses in Quartus's builds; our first RAM design used port A's and was wrong)
+FIRST_BUFFER = {"rom": 0, "ram": 18}
+
+
+def words512(words: list[int]) -> list[int]:
+    """The contents of a 36x256 block that uses data pins 0-8 only, as 512 words of 9 bits with address pin 0 at 0: word i is word 2i (the same
+    cells), the odd words are 0."""
+    if any(w >> 9 for w in words):
+        raise ValueError("m9kblock: contents in columns 9-35")
+    return [v for w in words for v in (w, 0)]
+
+
+def block_cells(site: str, layout: tuple[int, int], words: list[int], clock: str, mode: str = "rom") -> tuple[set, set]:
+    """(set, clear): the cells a ROM (or a RAM of this mode, MODES) changes from the empty design, with its clock select, without its routes."""
     w, _d = layout
-    want = config((18, 512) if layout == (9, 512) else layout, clock)
+    want = config((18, 512) if layout == (9, 512) else layout, clock, mode)
     on = {cell(site, o) for o in want - EMPTY}
     on |= {m9kpatch.cell(site, a, b, layout) for a, v in enumerate(words) for b in range(w) if v >> b & 1}
     return on, {cell(site, o) for o in EMPTY - want}

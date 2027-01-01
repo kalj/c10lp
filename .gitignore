@@ -63,6 +63,12 @@ out/*
 !out/entry106_codes.json
 !out/entry106_keys.json
 !out/entry106_seen.json
+# the RAM part of the M9K entry (#106, in development): the positions and codes seen in designs identical to Quartus's
+!out/entry106ram_seen.json
+!out/m9kram_we_routes.json
+!out/entry106ram_codes.json
+!out/entry106ram_keys.json
+!out/m9kram_strict.json
 !out/entry56_codes.json
 !out/entry56_keys.json
 !out/entry71/chunk01.json
@@ -228,6 +234,7 @@ out/*
 !out/m9k_strict.json
 !out/m9k_taps.json
 !out/m9kpaths.json
+!out/m9kram_ports.json
 !out/measured_class.json
 !out/measured_class_hold.json
 !out/measured_classsolve.json

@@ -11,7 +11,15 @@ address before it.  With equal contents, and equal outputs up to a step, equal c
 for every value of the free inputs) give equal outputs after it.  The first outputs, before any clock edge, are free,
 so nothing is assumed about them beyond both sides being the same block.  "Up to a step" includes the first steps from
 power-up, all registers 0: flow/eqproof.py.
-This is for a ROM.  In a RAM a data bit unread on one port can be read on another, so comparing only the read bits would be wrong."""
+A RAM (cell C10LP_M9K_RAM, one write and one read port, one clock) is cut out the same way, and more strictly:
+  - starting contents: all 512 words in all nine bits, whether read or not; an x bit counts as 0 here too;
+  - its write address, write data (all nine bits) and write enable are outputs to be proven equal, like the clocks and the read address.
+Its state is the contents and the output register.  Both are equal at power-up, and equal inputs at a clock edge change them equally,
+so the argument above holds: equal outputs up to a step and equal inputs at that step give equal state and outputs after it.
+Which data a read of the word being written gives isn't part of the proof: it is the block's mode, and the decoder has to
+name the cell C10LP_M9K_RAM only for the mode that cell describes (old data).  Constant pins of a RAM are compared as they are.
+Data bit k goes in at pin k, is kept in column k and comes out at pin k, nowhere else.  So a bit that
+the synthesised netlist leaves without a data signal, and that nothing reads on either side, can't matter, and is left out (narrow())."""
 from __future__ import annotations
 
 import copy
@@ -25,7 +33,11 @@ import tempfile
 import eqproof
 
 ROM = "C10LP_M9K_ROM"
+RAM = "C10LP_M9K_RAM"
 PINS = {"PORT_R_CLK": 1, "PORT_R_ADDR": 9, "PORT_R_RD_DATA": 9}
+RAM_PINS = {**PINS, "CLK_C": 1, "PORT_W_CLK": 1, "PORT_W_ADDR": 9, "PORT_W_WR_EN": 1, "PORT_W_WR_DATA": 9}
+SHORT = {"PORT_R_CLK": "clk", "PORT_R_ADDR": "addr", "PORT_R_RD_DATA": "q", "CLK_C": "clkc", "PORT_W_CLK": "wclk", "PORT_W_ADDR": "waddr",
+         "PORT_W_WR_EN": "we", "PORT_W_WR_DATA": "d"}
 
 
 def _init(cell: dict) -> str:
@@ -58,7 +70,27 @@ def roms(mod: dict) -> dict:
                 raise ValueError(f"m9kproof: {n}: not the ROM cell's pins and parameters")
             rd, v = _read_bits(mod, n), _init(c)          # v: bit 4607 first; word w bit k = v[4607 - (9 * w + k)]
             out[n] = rd, "".join(x if (4607 - i) % 9 in rd else "0" for i, x in enumerate(v))
+        elif c["type"] == RAM:
+            if {p: len(b) for p, b in c["connections"].items()} != RAM_PINS or set(c["parameters"]) != {"INIT"}:
+                raise ValueError(f"m9kproof: {n}: not the RAM cell's pins and parameters")
+            _read_bits(mod, n)                            # its data pins: nine separate nets
+            out[n] = "RAM", _init(c)                      # never equal to a ROM's entry, so the two kinds are never paired
     return out
+
+
+def narrow(gold: dict, gate: dict) -> tuple[dict, dict]:
+    """RAMs narrower than the block: the data bits whose input is constant or undefined and whose output nothing reads, with contents and input at 0.
+    Each RAM of each side by itself: what such a bit holds can't be seen, so its side stays the same function."""
+    gold, gate = copy.deepcopy(gold), copy.deepcopy(gate)
+    for m in (gold, gate):
+        roms(m)                                          # the cells' pins and parameters checked
+        for n in [n for n, c in m["cells"].items() if c["type"] == RAM]:
+            c, v = m["cells"][n], _init(m["cells"][n])
+            d = c["connections"]["PORT_W_WR_DATA"]
+            free = {k for k in range(9) if isinstance(d[k], str)} - set(_read_bits(m, n))
+            c["parameters"]["INIT"] = "".join("0" if (4607 - i) % 9 in free else x for i, x in enumerate(v))
+            c["connections"]["PORT_W_WR_DATA"] = ["0" if k in free else b for k, b in enumerate(d)]
+    return gold, gate
 
 
 def constant_pins(mod: dict) -> dict:
@@ -76,6 +108,17 @@ def constant_pins(mod: dict) -> dict:
                 word = lambda w: v[4608 - 9 * (w + 1):4608 - 9 * w]  # noqa: E731
                 c["parameters"]["INIT"] = "".join(word(w & ~mask | val) if w & mask == mask else "0" * 9 for w in reversed(range(512)))
                 c["connections"]["PORT_R_ADDR"] = ["1" if k in const else b for k, b in enumerate(a)]
+        elif c["type"] == RAM:
+            # both ports constant on the same pins, with the same values: the other pins, in order, become the lowest ones, the constants 0
+            r, w = (c["connections"][p] for p in ("PORT_R_ADDR", "PORT_W_ADDR"))
+            const = {k: b for k, b in enumerate(r) if isinstance(b, str)}
+            if const and const == {k: b for k, b in enumerate(w) if isinstance(b, str)} and not set(const.values()) - {"0", "1"} and len(r) == len(w) == 9:
+                v, free = _init(c), [k for k in range(9) if k not in const]
+                base = sum(1 << k for k, b in const.items() if b == "1")
+                at = [base + sum(1 << k for i, k in enumerate(free) if a >> i & 1) for a in range(1 << len(free))]
+                c["parameters"]["INIT"] = "0" * 9 * (512 - len(at)) + "".join(v[4608 - 9 * (a + 1):4608 - 9 * a] for a in reversed(at))
+                for p, bits in (("PORT_R_ADDR", r), ("PORT_W_ADDR", w)):
+                    c["connections"][p] = [bits[k] for k in free] + ["0"] * len(const)
     return mod
 
 
@@ -102,8 +145,8 @@ def cut(mod: dict, order: list[str]) -> dict:
         raise ValueError("m9kproof: the order must name every ROM once")
     for i, n in enumerate(order):
         con = mod["cells"].pop(n)["connections"]
-        for pin, nm, d in (("PORT_R_CLK", "clk", "output"), ("PORT_R_ADDR", "addr", "output"), ("PORT_R_RD_DATA", "q", "input")):
-            p = f"m9k{i}_{nm}"
+        for pin in con:                                  # roms() has checked that they are exactly the known ones
+            p, d = f"m9k{i}_{SHORT[pin]}", "input" if pin == "PORT_R_RD_DATA" else "output"
             if p in mod["ports"] or p in mod["netnames"]:
                 raise ValueError(f"m9kproof: the design already has a net named {p}")
             mod["ports"][p] = {"direction": d, "bits": con[pin]}
@@ -111,24 +154,26 @@ def cut(mod: dict, order: list[str]) -> dict:
     return mod
 
 
-PROVE = ("equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq {k}; equiv_induct -seq {k}; "
+PROVE = ("equiv_make gold gate equiv; hierarchy -top equiv; async2sync; {simple}equiv_induct -seq {k}; "
          "equiv_status -assert")                         # the induction step; its base case is eqproof.base(k)
+# (depth, all points at once: without equiv_simple, eqproof.commands()); SERV with its registers in a RAM needs the second kind
+STEPS = ((2, False), (1, True), (4, True), (10, False))
 
 
 def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
     """Two modules (Yosys JSON, same ports) -> (proven, how or why not).  `load`: Yosys commands that read the
     simulation models of the other cells.  Raises if Yosys ends in anything but a proof or unproven points."""
-    gold, gate = constant_pins(gold), constant_pins(gate)
+    gold, gate = narrow(constant_pins(gold), constant_pins(gate))
     a, b = roms(gold), roms(gate)
     last = f"contents: {len(a)} ROMs against {len(b)}, no pairing with equal contents"
     for way in pairings(a, b):
         with tempfile.TemporaryDirectory() as td:
             f = os.path.join(td, "pair.json")
             json.dump({"modules": {"gold": cut(gold, [g for g, _ in way]), "gate": cut(gate, [t for _, t in way])}}, open(f, "w"))
-            for k in (2, 10):
+            for k, joint in STEPS:
                 start = f"read_json {f}; {load} hierarchy; proc; flatten; opt_clean; "
                 flat = os.path.join(td, "flat.json")
-                cmd = f"{start}write_json {flat}; " + PROVE.format(k=k)
+                cmd = f"{start}write_json {flat}; " + PROVE.format(k=k, simple="" if joint else f"equiv_simple -seq {k}; ")
                 p = subprocess.run(["yosys", "-p", cmd], capture_output=True, text=True)
                 m = re.findall(r"Of those cells (\d+) are proven and (\d+) are unproven", p.stdout)
                 if not m or (p.returncode != 0) != (int(m[-1][1]) > 0):
@@ -142,7 +187,7 @@ def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
                         return False, f"undriven: {loose}"
                     b = subprocess.run(["yosys", "-p", start + eqproof.base(k)], capture_output=True, text=True)
                     if b.returncode == 0:
-                        return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}"
+                        return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}{', all at once' if joint else ''}"
                     if "proof did fail" not in b.stderr + b.stdout:
                         raise RuntimeError("m9kproof: Yosys did not finish the base case: " + (b.stderr.strip() or b.stdout[-300:])[-300:])
                     last = f"the two sides differ within {k} cycles of power-up"

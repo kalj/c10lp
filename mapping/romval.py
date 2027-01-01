@@ -9,7 +9,13 @@ Design i sits at the (SEED0 + i)-th ready site (out/m9k_strict.json), so consecu
 contents, address source (counter, counter with a pin, shift register), and a readout in which every data bit is read and has a
 place of its own, so that any swapped or missing bit changes the function (a rotation by 3 or 6 would leave bits unread: Quartus
 drops those and packs the others onto other pins, so its build can't be compared).  A certified design that differs although Quartus
-followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared"."""
+followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared".
+RV_RAM=1 (with C10LP_RAM106=1, in development): a 512x9 RAM instead, at the positions of out/m9kram_strict.json: random contents, write address,
+read address, data and write enable, with reads of the word being written.  RV_COMB=1 too: the inputs come straight from LUTs, adders and
+pins instead of registers.  RV_SHALLOW=1 too: 16 to 256 words.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused).
+RV_GATED=1: a RAM only at positions in out/entry106ram_seen.json, as a user gets it (without it: a trial, which collects that evidence).
+RV_MULTI=1 (for ROMs, or for RAMs with RV_RAM=1): 2 or 3 such memories in one design, each fed by the one before; in a third of the designs two of them
+have the same contents.  RV_UNREAD=1 (with RV_RAM=1): one or more data bits of each RAM are read by nothing.  RV_MIX=1 (with RV_RAM=1): the first a RAM, the last a ROM.  The first goes to the design's position, the others to the ones nearest to it."""
 import collections
 import concurrent.futures as cf
 import json
@@ -22,7 +28,8 @@ import time
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "out")
-RES = os.environ.get("RV_RES", os.path.join(OUT, "romval.json"))
+RAM = os.environ.get("RV_RAM") == "1"
+RES = os.environ.get("RV_RES", os.path.join(OUT, "ramval.json" if RAM else "romval.json"))
 
 
 def partial(rnd: random.Random) -> tuple:
@@ -51,6 +58,78 @@ endmodule
 """
 
 
+def ram_source(top: str, rnd: random.Random) -> str:
+    """A RAM whose 28 inputs are 28 different signals, the readout as in source().  With `near` the read address follows the write address, so
+    that words are read while and soon after they are written."""
+    wa = rnd.choice(["wa + 1", "wa + {8'd0, A}", "{wa[7:0], ~(wa[8] ^ wa[4])}"])
+    near = rnd.random() < 0.5
+    ra = "wa" if near else rnd.choice(["ra + 1", "ra + {8'd0, B}", "{ra[7:0], ~(ra[8] ^ ra[4] ^ B)}"])
+    d = rnd.choice(["{d[7:0], ~(d[8] ^ d[4] ^ B)}", "{d[7:0], d[8] ^ s[3] ^ C}", "d + {8'd0, C}"])
+    we = rnd.choice(["C", "C ^ D", "~we", "d[2]"])
+    rot, t1, t2 = rnd.choice([1, 2, 4, 5, 7, 8]), *rnd.sample(range(9), 2)
+    mix = rnd.choice(["^ q", "+ q"])
+    w = rnd.randint(1, 8) if os.environ.get("RV_NARROW") == "1" else 9          # (no draw without RV_NARROW: the 9-bit designs stay as they were)
+    deep = rnd.choice([16, 32, 64, 128, 256]) if os.environ.get("RV_SHALLOW") == "1" else 512
+    cut = "" if deep == 512 else f"[{deep.bit_length() - 2}:0]"
+    wide = "q" if w == 9 else f"{{{9 - w}'d0, q}}"
+    if os.environ.get("RV_UNREAD") == "1" and w > 1:     # some data bits are read by nothing (Quartus leaves them out of the block, ynet.pack_unread)
+        gone = rnd.sample(range(w), rnd.randint(1, w - 1))
+        wide = "{" + ", ".join(["1'b0"] * (9 - w) + ["1'b0" if k in gone else f"q[{k}]" for k in range(w - 1, -1, -1)]) + "}"
+    comb = os.environ.get("RV_COMB") == "1"
+    nets = {k: k for k in ("wa", "ra", "d", "we")}
+    if comb:                                            # each input group: its register, the register's next value, or a sum nothing else reads
+        nets = {k: rnd.choice([k, f"{k}_n", f"{k}_n"] + ([f"{k}_s"] if k != "we" else [])) for k in nets}
+        pin = {k: rnd.sample(range(9), 1)[0] if k != "we" and rnd.random() < 0.4 else None for k in nets}
+    wires = "" if not comb else "".join(
+        f"  wire [8:0] {k}_n = {e};\n  wire [8:0] {k}_s = {k} + {o};\n  wire [8:0] {k}_u = "
+        + (nets[k] if pin[k] is None else "{" + ", ".join("D" if b == pin[k] else f"{nets[k]}[{b}]" for b in range(8, -1, -1)) + "}") + ";\n"
+        for k, e, o in (("wa", wa, "s"), ("ra", ra, "d"), ("d", d, "ra"))) + f"  wire we_n = {we};\n"
+    use = {k: f"{k}_u" if comb and k != "we" else nets[k] for k in nets}
+    return f"""module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
+  reg [{w - 1}:0] mem [0:{deep - 1}];
+  initial $readmemh("out/{top}.hex", mem);
+  reg [8:0] wa = {"1" if near else "0"};
+  reg [8:0] ra = 0;
+  reg [8:0] d = 0;
+  reg we = 0;
+  reg [{w - 1}:0] q;
+  reg [8:0] s = 0;
+{wires}  always @(posedge K) begin
+    wa <= {wa};
+    ra <= {ra};
+    d <= {d};
+    we <= {we};
+    if ({use["we"]}) mem[{use["wa"]}{cut}] <= {use["d"]}{'' if w == 9 else f'[{w - 1}:0]'};
+    q <= mem[{use["ra"]}{cut}];
+    s <= {{s[{8 - rot}:0], s[8:{9 - rot}]}} {mix.replace("q", wide)};
+    Q <= s[{t1}] {rnd.choice(['&', '|', '^'])} {rnd.choice(['', '~'])}s[{t2}];
+  end
+endmodule
+"""
+
+
+def several(top: str, rnd: random.Random) -> list:
+    """RV_MULTI=1: writes the design; [(words, width, kind) of each memory].  Two alike: the same module, so the same size and contents."""
+    n = rnd.choice([2, 2, 3])
+    alike, src, mems = rnd.random() < 1 / 3, [], []
+    for i in range(n):
+        ram = RAM and not (os.environ.get("RV_MIX") == "1" and (i == n - 1 or i and not alike and rnd.random() < 0.5))
+        src.append(ram_source(f"{top}_{i}", rnd) if ram else source(f"{top}_{i}", rnd))
+        d, w = (1 + int(x) for x in re.search(r"reg \[(\d+):0\] mem \[0:(\d+)\]", src[i]).groups()[::-1])
+        mems.append((d, w, "ram" if ram else "rom"))
+        open(os.path.join(OUT, f"{top}_{i}.hex"), "w").write("\n".join(f"{rnd.randrange(1 << w):03x}" for _ in range(d)) + "\n")
+    use = [0 if alike and i == 1 else i for i in range(n)]
+    con = "\n".join(f"  {top}_{k} m{i} (K, {', '.join(rnd.sample('ABC', 3))}, {f'q[{i - 1}]' if i else 'D'}, q[{i}]);" for i, k in enumerate(use))
+    open(os.path.join(OUT, f"{top}.v"), "w").write("".join(s for i, s in enumerate(src) if i in use) + f"""
+module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
+  wire [{n - 1}:0] q;
+{con}
+  always @(posedge K) Q <= ^q;
+endmodule
+""")
+    return [mems[k] for k in use]
+
+
 def box(site: str) -> str:
     x, y = map(int, re.findall(r"\d+", site))
     clip = lambda x0, y0, x1, y1: f"{max(1, x0)},{max(1, y0)},{min(40, x1)},{min(28, y1)}"  # noqa: E731
@@ -69,8 +148,8 @@ def contents_control(top: str, site: str, words: int, rnd: random.Random) -> lis
     mine = open(os.path.join(OUT, f"ypnr_{top}.rbf"), "rb").read()
     g, seen = rbfgeom.infer(q), []
     for _ in range(3):
-        # an address input that isn't connected reads 1: a ROM of fewer words is at the top of the block
-        f, by, b = m9kpatch.cell(site, 512 - words + rnd.randrange(words), rnd.randrange(9))
+        # a ROM of fewer words is at the top of the block (an address input that is not connected reads 1), a RAM at every other word there
+        f, by, b = m9kpatch.cell(site, rnd.choice(range(512 - 2 * words, 512, 2)) if RAM and words < 512 else 512 - words + rnd.randrange(words), rnd.randrange(9))
         x, o = bytearray(mine), g.preamble + f * g.frame + by
         x[o] ^= 1 << b
         lutpatch.patch_crc(x, g)
@@ -86,10 +165,18 @@ def one(site: str, seed: int) -> dict:
     size, addr = partial(rnd) if os.environ.get("RV_PARTIAL") == "1" else (512, "a")
     words = [rnd.randrange(512) for _ in range(size)]
     open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words) + "\n")
-    open(os.path.join(OUT, f"{top}.v"), "w").write(source(top, rnd, size, addr))
+    open(os.path.join(OUT, f"{top}.v"), "w").write(ram_source(top, rnd) if RAM else source(top, rnd, size, addr))
     rec = {"site": site, "certified": False, "identical": None, **({"words": size, "address": addr} if addr != "a" else {})}
+    if os.environ.get("RV_MULTI") == "1":
+        rec["memories"] = several(top, rnd)
+        size = 512                                       # the contents control flips cells of the block at `site`, whatever it holds
+    elif RAM:
+        size = 1 + int(re.search(r"mem \[0:(\d+)\]", open(os.path.join(OUT, f"{top}.v")).read())[1])
+        rec["words"] = size
+        open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words[:size]) + "\n")
+        rec["width"] = int(re.search(r"reg \[(\d+):0\] mem", open(os.path.join(OUT, f"{top}.v")).read())[1]) + 1
     env = dict(os.environ, C10LP_ROM_SITE=site, C10LP_ROM_TRIES="1", C10LP_REGIONS=box(site), C10LP_OUT_REGION="4,5,8,8", NPNR_PAR="2",
-               C10LP_SEEDS="4", C10LP_ROUNDS="4")
+               C10LP_SEEDS="4", C10LP_ROUNDS="4", **({"C10LP_RAM_TRIAL": "1"} if RAM and os.environ.get("RV_GATED") != "1" else {}))
 
     def run(*cmd):
         try:
@@ -126,7 +213,9 @@ def main() -> int:
     import tablefp
     if not tablefp.rom_on():
         raise SystemExit("romval: set C10LP_GOALD=1 and C10LP_ENTRY106=1")
-    ready = [s for s, x in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x["ready"]]
+    if RAM and (not tablefp.ram_on() or os.environ.get("RV_PARTIAL") == "1"):
+        raise SystemExit("romval: RV_RAM=1 needs C10LP_RAM106=1, and no RV_PARTIAL")
+    ready = [s for s, x in json.load(open(os.path.join(OUT, "m9kram_strict.json" if RAM else "m9k_strict.json")))["sites"].items() if x["ready"]]
     got = json.load(open(RES)) if os.path.exists(RES) else {}
     with cf.ThreadPoolExecutor(jobs) as ex:
         todo = {ex.submit(one, ready[s % len(ready)], s): s for s in range(s0, s0 + n) if f"rv{s}" not in got}
