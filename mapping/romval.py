@@ -15,7 +15,7 @@ read address, data and write enable, with reads of the word being written.  RV_C
 pins instead of registers.  RV_SHALLOW=1 too: 16 to 256 words.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused).
 RV_GATED=1: a RAM only at positions in out/entry106ram_seen.json, as a user gets it (without it: a trial, which collects that evidence).
 RV_MULTI=1 (for ROMs, or for RAMs with RV_RAM=1): 2 or 3 such memories in one design, each fed by the one before; in a third of the designs two of them
-have the same contents.  RV_MIX=1 (with RV_RAM=1): the first a RAM, the last a ROM.  The first goes to the design's position, the others to the ones nearest to it."""
+have the same contents.  RV_UNREAD=1 (with RV_RAM=1): one or more data bits of each RAM are read by nothing.  RV_MIX=1 (with RV_RAM=1): the first a RAM, the last a ROM.  The first goes to the design's position, the others to the ones nearest to it."""
 import collections
 import concurrent.futures as cf
 import json
@@ -72,6 +72,9 @@ def ram_source(top: str, rnd: random.Random) -> str:
     deep = rnd.choice([16, 32, 64, 128, 256]) if os.environ.get("RV_SHALLOW") == "1" else 512
     cut = "" if deep == 512 else f"[{deep.bit_length() - 2}:0]"
     wide = "q" if w == 9 else f"{{{9 - w}'d0, q}}"
+    if os.environ.get("RV_UNREAD") == "1" and w > 1:     # some data bits are read by nothing (Quartus leaves them out of the block, ynet.pack_unread)
+        gone = rnd.sample(range(w), rnd.randint(1, w - 1))
+        wide = "{" + ", ".join(["1'b0"] * (9 - w) + ["1'b0" if k in gone else f"q[{k}]" for k in range(w - 1, -1, -1)]) + "}"
     comb = os.environ.get("RV_COMB") == "1"
     nets = {k: k for k in ("wa", "ra", "d", "we")}
     if comb:                                            # each input group: its register, the register's next value, or a sum nothing else reads
