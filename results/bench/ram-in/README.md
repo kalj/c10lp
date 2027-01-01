@@ -312,3 +312,64 @@ of seeds 5000-8019 (`conv3.py`: even seeds measure, odd seeds hold out). 3,580 X
   ready lines, and no pin needs a LUT (the pushed file: WE 3, B0/D0/D1 7, seven pins through a LUT).
 - Not yet the default: `x13_entry_candidates.json.gz` is unchanged, so every table load stays as it was until Tycho swaps it.
   The 100-design comparison (same X13_Y11 seeds, old vs c5 file) runs now.
+
+## For review: ready lines per input pin and position, pushed X13 file vs c5 (1 Jan 10:40)
+
+What the numbers are: `mapping/m9kramentry.py` (at e9893b6) loads the entry and out candidate files, checks every switch against the
+released table, and writes out/m9kram_strict.json. Per position, `pins` lists for each block input pin (A0-A8 write address, B0-B8
+read address, D0-D8 data, WE write enable) the block lines that may drive it: a line counts when its switch into the pin is in, and
+the line itself can be driven from an LE output over certified switches. "(LUT)" = m9kramentry's `from`: the pin can only be
+reached through a LUT in the LAB next to it. "ready" = every pin can have a line of its own at the same time, every data bit has a way
+out, and the position is ready for a ROM.
+
+Both columns come from the same load (the pushed X25 entry and both out files, --switches c10lp-bl5/out/strict_switches_goald.json);
+only the X13 entry file differs: `x13_entry_candidates.json.gz` (old) or `x13_entry_candidates_c5.json.gz` (c5). The X25 positions
+don't depend on it (same in both; a difference would be shown as "(old n)"). Made by `ready_table.py`.
+
+| pin | X13_Y9 old | X13_Y9 c5 | X13_Y10 old | X13_Y10 c5 | X13_Y11 old | X13_Y11 c5 | X25_Y9 | X25_Y10 | X25_Y11 |
+|---|---|---|---|---|---|---|---|---|---|
+| A0 | 11 | 12 | 11 | 11 | 11 | 15 | 11 | 10 | 10 |
+| A1 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| A2 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| A3 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| A4 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| A5 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| A6 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| A7 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| A8 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| B0 | 12 | 12 | 8 | 8 | 7 (LUT) | 13 | 9 | 9 | 9 |
+| B1 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| B2 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| B3 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| B4 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| B5 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| B6 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| B7 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| B8 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| D0 | 12 | 12 | 8 | 8 | 7 (LUT) | 14 | 9 | 9 | 9 |
+| D1 | 12 | 12 | 8 | 8 | 7 (LUT) | 14 | 9 | 9 | 9 |
+| D2 | 12 | 12 | 8 | 8 | 7 (LUT) | 14 | 9 | 9 | 9 |
+| D3 | 12 | 12 | 8 | 8 | 7 (LUT) | 14 | 9 | 9 | 9 |
+| D4 | 11 | 12 | 11 | 11 | 11 | 14 | 11 | 10 | 10 |
+| D5 | 11 | 12 | 11 | 11 | 11 | 15 | 11 | 10 | 10 |
+| D6 | 11 | 12 | 11 | 11 | 11 | 15 | 11 | 10 | 10 |
+| D7 | 11 | 12 | 11 | 11 | 11 | 14 | 11 | 10 | 10 |
+| D8 | 12 | 12 | 8 | 8 | 7 (LUT) | 14 | 9 | 9 | 9 |
+| WE | 11 | 11 | 6 | 6 | 3 (LUT) | 12 | 9 | 9 | 9 |
+| ready | True | True | True | True | True | True | True | True | True |
+| pins through a LUT | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+
+- A1-A8 and B1-B8 have 20 ready lines everywhere, both files (the ROM entry's lines).
+- The thin pins are A0, B0, D0-D8 and WE. With the old file X13_Y11 had WE 3, B0 / D0-D3 / D8 7, and those seven pins only through
+  a LUT. With c5 they have 12-15 and none needs a LUT. X13_Y9 gains one line on A0 and D4-D7; X13_Y10 doesn't change.
+- Weakest position with c5: X13_Y10 (WE 6; B0, D0-D3, D8 8), then X25_Y9-Y11 (9 each).
+
+### Old vs c5 on the same 100 X13_Y11 designs (e9893b6, nextpnr d569b76f)
+
+`x13cmp.py` (the first 100 seeds >= 845000 that romval puts at X13_Y11; 9x512 RAM, RV_RAM=1), in two worktrees that differ only in
+the X13 entry file (`setupcmp.sh`; `cmp.sh` runs both at once, --jobs 7 each, started 09:42 next to other runs):
+
+| | certified | identical | DIFFERENT | time |
+|---|---|---|---|---|
+| c5 (tables c8bda2e1dee94274) | 100 of 100 | 100 | 0 | mean 22 s per design; 621 s wall for all 100 |
+| old (tables 6ee0dc248b5b141c) | 5 of 5 done | 5 | 0 | 474-624 s per design; stopped after 5 done (09:54, Tycho), not counted as failures |
