@@ -1,0 +1,26 @@
+{
+ "R4_X10_Y5_N0_I19->C4_X11_Y1_N0_I49": {
+  "verdict": "driver's bits, shown",
+  "evidence": "both far bits set in all 53 builds driven by LE_BUFFER_X14_Y5_N0_I5 (10 honoured, 43 u-only, any target); off with C4_X13_Y4_N0_I13; bit 2 off with R4_X14_Y5_N0_I19"
+ },
+ "R4_X15_Y5_N0_I23->C4_X14_Y1_N0_I52": {
+  "verdict": "driver's bits, shown",
+  "evidence": "set in all 45 builds with LE_BUFFER_X19_Y5_N0_I11; both off with the R4 drivers (incl. 1 honoured build), bit 1 off with the C4 drivers"
+ },
+ "R4_X22_Y5_N0_I32->C4_X21_Y1_N0_I59": {
+  "verdict": "driver's bits, shown",
+  "evidence": "set in all builds with LE_BUFFER_X26_Y5_N0_I28; off with C16_X25_Y0_N0_I3 (incl. 4 honoured builds) and R4_X26_Y5_N0_I31"
+ },
+ "R4_X31_Y5_N0_I33->C4_X32_Y1_N0_I56": {
+  "verdict": "driver's bits, shown",
+  "evidence": "set in all builds with LE_BUFFER_X35_Y5_N0_I18; off with C4_X34_Y2_N0_I14 and R4_X34_Y5_N0_I9"
+ },
+ "R4_X26_Y5_N0_I15->C4_X28_Y1_N0_I59": {
+  "verdict": "driver's bits, shown",
+  "evidence": "set in all builds with LE_BUFFER_X26_Y5_N0_I28; off with C16_X25_Y0_N0_I3 (69 builds), C4_X25_Y4_N0_I6 and the certified R4_X22_Y5_N0_I14 / R4_X23_Y5_N0_I14"
+ },
+ "LE_BUFFER_X1_Y11_N0_I17->C4_X1_Y7_N0_I18": {
+  "verdict": "another PIP's bits, shown",
+  "evidence": "the pair is set in 68 of 68 w1-w3 builds routing R4_X0_Y11_N0_I99->LOCAL_INTERCONNECT_X1_Y11_N0_I33 (no feature bits in our model, not certified) and in 0 of the other 1,754"
+ }
+}

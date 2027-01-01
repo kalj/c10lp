@@ -1,0 +1,317 @@
+{
+ "note": "us978 driver-test verdict 'open: only one driver seen, and u has certified drivers' (w1-w3; o1-o3 added when done)",
+ "count": 36,
+ "pips": [
+  {
+   "pip": "R4_X35_Y20_N0_I9->LOCAL_INTERCONNECT_X38_Y20_N0_I34",
+   "chunk": "w1",
+   "drivers_seen": {
+    "LE_BUFFER_X35_Y20_N0_I11": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X14_Y5_N0_I4->C4_X15_Y1_N0_I51",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X14_Y5_N0_I7": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X14_Y5_N0_I2->C4_X14_Y1_N0_I49",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X14_Y5_N0_I5": "no feature bits",
+    "LE_BUFFER_X14_Y5_N0_I3": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X19_Y24_N0_I6->C4_X21_Y20_N0_I16",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y24_N0_I15": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X19_Y5_N0_I1->C4_X20_Y1_N0_I49",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y5_N0_I13": "no feature bits",
+    "LE_BUFFER_X19_Y5_N0_I11": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X1_Y5_N0_I30->C4_X1_Y1_N0_I57",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X4_Y5_N0_I23": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X20_Y5_N0_I28->C4_X19_Y1_N0_I56",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X23_Y5_N0_I23": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X14_Y19_N0_I6->C4_X15_Y15_N0_I16",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X14_Y19_N0_I15": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X19_Y5_N0_I7->C4_X20_Y1_N0_I53",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y5_N0_I11": "no feature bits",
+    "LE_BUFFER_X19_Y5_N0_I9": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X17_Y5_N0_I30->C4_X17_Y1_N0_I57",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X20_Y5_N0_I23": "no feature bits",
+    "C16_X20_Y0_N0_I0": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X19_Y5_N0_I6->C4_X21_Y1_N0_I52",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y5_N0_I16": "no feature bits",
+    "LE_BUFFER_X19_Y5_N0_I18": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X14_Y5_N0_I4->C4_X16_Y1_N0_I51",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X14_Y5_N0_I7": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X19_Y5_N0_I8->C4_X20_Y1_N0_I54",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y5_N0_I15": "no feature bits",
+    "C4_X18_Y5_N0_I6": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X14_Y5_N0_I15->C4_X16_Y1_N0_I59",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X14_Y5_N0_I28": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X14_Y25_N0_I5->C4_X15_Y26_N0_I4",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X14_Y25_N0_I15": "no feature bits",
+    "LE_BUFFER_X14_Y25_N0_I13": "no feature bits",
+    "R24_X3_Y25_N0_I0": "feature bits, not certified"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X19_Y15_N0_I15->LOCAL_INTERCONNECT_X19_Y15_N0_I37",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y15_N0_I28": "no feature bits",
+    "C16_X18_Y8_N0_I0": "feature bits, not certified"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X19_Y5_N0_I7->C4_X19_Y1_N0_I53",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y5_N0_I11": "no feature bits",
+    "LE_BUFFER_X19_Y5_N0_I9": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X19_Y5_N0_I7->C4_X21_Y1_N0_I53",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y5_N0_I11": "no feature bits",
+    "LE_BUFFER_X19_Y5_N0_I9": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X20_Y5_N0_I28->C4_X21_Y1_N0_I56",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X23_Y5_N0_I23": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X14_Y5_N0_I2->C4_X15_Y1_N0_I49",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X14_Y5_N0_I5": "no feature bits",
+    "LE_BUFFER_X14_Y5_N0_I3": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X19_Y19_N0_I10->C4_X21_Y15_N0_I19",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y19_N0_I11": "no feature bits",
+    "LE_BUFFER_X19_Y19_N0_I9": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X14_Y19_N0_I5->C4_X16_Y20_N0_I4",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X14_Y19_N0_I9": "no feature bits",
+    "LE_BUFFER_X14_Y19_N0_I7": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X19_Y9_N0_I9->LOCAL_INTERCONNECT_X23_Y9_N0_I22",
+   "chunk": "w2",
+   "drivers_seen": {
+    "LE_BUFFER_X19_Y9_N0_I20": "no feature bits",
+    "LE_BUFFER_X19_Y9_N0_I22": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X35_Y5_N0_I1->C4_X36_Y1_N0_I49",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X35_Y5_N0_I13": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X35_Y5_N0_I32->C4_X35_Y1_N0_I59",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X38_Y5_N0_I23": "no feature bits",
+    "C16_X38_Y0_N0_I3": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X23_Y5_N0_I32->C4_X22_Y1_N0_I59",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X26_Y5_N0_I23": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X24_Y5_N0_I28->C4_X23_Y1_N0_I56",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X27_Y5_N0_I23": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X33_Y5_N0_I30->C4_X33_Y1_N0_I57",
+   "chunk": "w3",
+   "drivers_seen": {
+    "C16_X36_Y0_N0_I0": "no feature bits",
+    "LE_BUFFER_X36_Y5_N0_I23": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X35_Y5_N0_I32->C4_X36_Y1_N0_I59",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X38_Y5_N0_I23": "no feature bits",
+    "C16_X38_Y0_N0_I3": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X26_Y19_N0_I7->C4_X28_Y15_N0_I17",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X26_Y19_N0_I18": "no feature bits",
+    "LE_BUFFER_X26_Y19_N0_I20": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X26_Y25_N0_I11->R4_X30_Y25_N0_I14",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X26_Y25_N0_I22": "no feature bits",
+    "LE_BUFFER_X26_Y25_N0_I24": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X23_Y5_N0_I32->C4_X23_Y1_N0_I59",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X26_Y5_N0_I23": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X26_Y5_N0_I8->C4_X27_Y1_N0_I54",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X26_Y5_N0_I20": "no feature bits",
+    "LE_BUFFER_X26_Y5_N0_I18": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 2
+  },
+  {
+   "pip": "R4_X26_Y5_N0_I4->C4_X26_Y1_N0_I51",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X26_Y5_N0_I7": "no feature bits",
+    "R4_X23_Y5_N0_I16": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X26_Y24_N0_I1->C4_X27_Y20_N0_I13",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X26_Y24_N0_I7": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  },
+  {
+   "pip": "R4_X26_Y5_N0_I4->C4_X27_Y1_N0_I51",
+   "chunk": "w3",
+   "drivers_seen": {
+    "LE_BUFFER_X26_Y5_N0_I7": "no feature bits",
+    "R4_X23_Y5_N0_I16": "no feature bits"
+   },
+   "certified_drivers_of_u_on_die": 1
+  }
+ ]
+}
