@@ -7,5 +7,9 @@ Issue 84, 1 January 2027. Both run from the root of a master checkout with C10LP
 - classread.py FILE (same FILE): judges a class from builds that already exist. In up to 24 uses of the class it compares the set cells at
   the multiplexer with the code, after taking away what the build's other routes explain. One use that disagrees rejects the class. Needs
   a corpus index (C10LP_INDEX) and out/; writes classread.json. classread_local.json.gz: the result on 40,055 builds (index of 11 December):
-  [class, {outcome: uses}, positions equal, designs, uncertified PIPs in the class].
+  [class, {outcome: uses}, positions equal, (ignore: was meant as designs, always 1 or 0), uncertified PIPs in the class]. The file also lists
+  the 617 probed classes (the first 617 entries, 8,421 gap PIPs); the summary on #84 leaves them out.
   Known hole: it looks only at cells of the multiplexer's own inputs, so a code that lacks a far cell passes (#102).
+- plant.py FILE: spoils the codes of the right classes (a cell missing, added, moved) and asks the reader. leftover.py FILE: a cell that is set and
+  unexplained at the same relative place in every use of a class means that its code is incomplete. gapstrict.py FILE: gap PIPs by that rule, by
+  builds and positions read (needs classread.json). Run all from the c10lp folder's checkout with results/ beside it, as classread.py.

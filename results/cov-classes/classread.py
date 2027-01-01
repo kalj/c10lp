@@ -70,7 +70,7 @@ def one(k):
             else: claim|=c
         if code&claim: res["shared"]+=1; continue
         if (rd-claim)-code: res["extra"]+=1; continue
-        res["equal, unpriced near" if near else "equal"]+=1; good.add((u,v)); gb.add(ix["names"][b].split("__")[0])
+        res["equal, unpriced near" if near else "equal"]+=1; good.add((u,v)); gb.add(b)
     return k,dict(res),len(good),len(gb)
 if __name__=="__main__":
     ks=[k for k in uses if k in tk]; gs=[k for k in uses if k in gk and k not in tk]
