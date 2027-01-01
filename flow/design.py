@@ -419,15 +419,19 @@ def main() -> int:
                     _uses.setdefault(_net, []).append(_k)
             _outs = {n for k_, v_ in _p.items() if _d.get(k_) == "output" for n in v_}
             # validated (Kepler, #47, 2026-12-15): the LUT output is the design output (to the pin through an LE buffer;
-            # 44 / 44 pattern designs identical). Still refused: a LUT output read by other logic (the local-line branch
-            # of the fix has never met a Quartus comparison; today's packer never produces it)
-            _bad = [k_ for k_, dd in _des.items() if dd.get("registered") and _uses.get(dd["net"])]
+            # 44 / 44 pattern designs identical); and, in the design as built, the ways out of the LE that designs identical to Quartus's
+            # show (flow/twoout.py).  Before 1 Jan 2027 only the packed design was looked at, where the LUTs in front of a RAM are missing
+            import twoout
             _ok = [k_ for k_, dd in _des.items() if dd.get("registered") and not _uses.get(dd["net"]) and dd["net"] in _outs]
             if _ok:
                 print(f"NOTE: a registered LE's LUT output is the design output ({', '.join(_ok[:4])}): the validated form of #47")
+            _found = twoout.cells(os.path.join(OUT, f"npnr_{top}_side.json"), os.path.join(OUT, f"npnr_{top}_routed.json"))
+            _bad = twoout.refused(_found)
+            if _found:
+                print(f"{len(_found)} LEs hand out both outputs")
             if _bad and os.environ.get("C10LP_REGCOMB_TEST") != "1":
-                why.append(f"a registered LE's combinational output read by other logic ({', '.join(_bad[:4])}): a form of "
-                           f"issue #47 never validated against Quartus")
+                why.append("a registered LE's combinational output leaves it by " + "; ".join(f"{' and '.join(w) or 'no known way'} ({k_})" for k_, w in list(_bad.items())[:4])
+                           + ": a form of issue #47 never seen in a design identical to Quartus's")
         except (Exception, SystemExit) as _ex:           # noqa: BLE001  (fail closed if the check can't run; a
             # SystemExit too: ynet.pack's refusal ended the run before the file was renamed .refused)
             why.append(f"the registered-LE output check failed to run: {_ex}")
