@@ -1,0 +1,130 @@
+{
+ "per width": {
+  "1": {
+   "designs": 23,
+   "certified": 22,
+   "certified, identical": 22,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 1
+  },
+  "2": {
+   "designs": 49,
+   "certified": 49,
+   "certified, identical": 49,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  },
+  "3": {
+   "designs": 35,
+   "certified": 35,
+   "certified, identical": 35,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  },
+  "4": {
+   "designs": 38,
+   "certified": 38,
+   "certified, identical": 38,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  },
+  "5": {
+   "designs": 42,
+   "certified": 41,
+   "certified, identical": 41,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 1
+  },
+  "6": {
+   "designs": 34,
+   "certified": 34,
+   "certified, identical": 34,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  },
+  "7": {
+   "designs": 45,
+   "certified": 43,
+   "certified, identical": 43,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 2
+  },
+  "8": {
+   "designs": 34,
+   "certified": 33,
+   "certified, identical": 33,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 1
+  }
+ },
+ "per position": {
+  "X13_Y10": {
+   "designs": 50,
+   "certified": 50,
+   "certified, identical": 50,
+   "identical designs using >= 1 released switch": 50
+  },
+  "X13_Y11": {
+   "designs": 50,
+   "refused (not certified)": 4,
+   "certified": 46,
+   "certified, identical": 46,
+   "identical designs using >= 1 released switch": 46
+  },
+  "X13_Y9": {
+   "designs": 50,
+   "certified": 49,
+   "certified, identical": 49,
+   "identical designs using >= 1 released switch": 49,
+   "refused (not certified)": 1
+  },
+  "X25_Y10": {
+   "designs": 50,
+   "certified": 50,
+   "certified, identical": 50,
+   "identical designs using >= 1 released switch": 50
+  },
+  "X25_Y11": {
+   "designs": 50,
+   "certified": 50,
+   "certified, identical": 50,
+   "identical designs using >= 1 released switch": 50
+  },
+  "X25_Y9": {
+   "designs": 50,
+   "certified": 50,
+   "certified, identical": 50,
+   "identical designs using >= 1 released switch": 50
+  }
+ },
+ "total": {
+  "designs": 300,
+  "certified": 295,
+  "certified, identical": 295,
+  "identical designs using >= 1 released switch": 295,
+  "refused (not certified)": 5
+ },
+ "refusal reasons": {
+  "nextpnr hit the 900 s safety timeout": 5
+ },
+ "released switches (1814)": {
+  "used in >= 1 identical design": 456,
+  "of them alone": 401,
+  "alone total": 1334,
+  "not alone total": 480,
+  "used >= 3 times": 373,
+  "alone used >= 3 times": 331,
+  "first identical design in this batch (not in BASE)": 22,
+  "first in this batch, of them alone": 19,
+  "BASE switches": 499
+ },
+ "certified, not compared": []
+}
