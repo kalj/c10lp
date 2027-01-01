@@ -138,8 +138,8 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
             b = int(m[5])
             return le_sig(int(m[2]), int(m[3]), 2 * (b // 2), b % 2)
         if m and m[1] == "M4K_BUFFER" and (b := blocks.get(f"X{m[2]}_Y{m[3]}")):
-            bit = int(m[5]) - m9kblock.FIRST_BUFFER[b.get("kind", "rom")]
-            if 0 <= bit < 9:                             # another port's buffer: not traced, a problem
+            bit = m9kblock.data_bit(b.get("kind", "rom"), int(m[5]))
+            if bit < (36 if b.get("wide") else 9):                             # another port's buffer: not traced, a problem
                 return f"rom_{m[2]}_{m[3]}_q[{bit}]"
         for nd in (w,) + tuple(seen):
             if nd in pin_of and pin_of[nd] in PINS:
@@ -252,13 +252,19 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         if b.get("kind") == "ram":                       # #106, C10LP_RAM106=1 (in development): every input is connected (m9kdecode.decode_ram), except the
             # data pins of a narrower RAM: undefined here, so a design that reads such a bit can't be proven
             at = {}
-            for pin in [f"{c}{k}" for c in "ABD" for k in range(9)] + ["WE"]:
+            for pin in [f"{c}{k}" for c in "ABD" for k in range(36 if c == "D" and b.get("wide") else 9)] + ["WE"]:
                 if pin in b["pins"] and b["pins"][pin] is None:          # an address pin (16 to 256 words, m9kdecode.decode_ram): 0 reads 0, the top ones 1
                     at[pin] = None if pin[0] == "D" else "1'b0" if pin[1] == "0" else "1'b1"
                     continue
                 at[pin] = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['pins'].get(pin)}")
                 if at[pin] is None:
                     problems.append(f"M9K {site} pin {pin}: source not traced")
+            if b.get("wide"):                                # #96: 256 x 36, its eight address bits on pins 1-8
+                bus = lambda c: "{" + ", ".join(at[f"{c}{k}"] or "1'bx" for k in (range(35, -1, -1) if c == "D" else range(8, 0, -1))) + "}"  # noqa: E731
+                init, unknown = sum(w << (36 * a) for a, w in enumerate(b["words"])), "1'bx"
+                roms.append(f"  wire [35:0] {nm}_q;\n  C10LP_M9K_RAMW #(.INIT(9216'h{init:x})) {nm} (.CLK_C(K), .PORT_R_CLK(K), .PORT_W_CLK(K), .PORT_R_ADDR({bus('B')}), "
+                            f".PORT_R_RD_DATA({nm}_q), .PORT_W_ADDR({bus('A')}), .PORT_W_WR_EN({at['WE'] or unknown}), .PORT_W_WR_DATA({bus('D')}));")
+                continue
             bus = lambda c: "{" + ", ".join(at[f"{c}{k}"] or "1'bx" for k in reversed(range(9))) + "}"  # noqa: E731
             init, unknown = sum(w << (9 * a) for a, w in enumerate(b["words"])), "1'bx"
             roms.append(f"  wire [8:0] {nm}_q;\n  C10LP_M9K_RAM #(.INIT(4608'h{init:x})) {nm} (.CLK_C(K), .PORT_R_CLK(K), .PORT_W_CLK(K), .PORT_R_ADDR({bus('B')}), "
@@ -358,7 +364,7 @@ def prove(top: str, path: str):
     stay unproven at every stage (Kepler on #88)."""
     import eqproof
     if "C10LP_M9K_R" in open(path).read() or any(
-            c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM") for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
+            c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM", "C10LP_M9K_RAMW") for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
         return prove_roms(top, path)
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
@@ -378,7 +384,7 @@ def prove_roms(top: str, path: str):
     """prove() for a design with M9K ROMs (#106): the blocks are cut out of both sides, contents compared here, clock and
     address proven equal (flow/m9kproof.py).  Same models and register pairing as above."""
     import m9kproof
-    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v yosys/c10lp_m9kram_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
+    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v yosys/c10lp_m9kram_bb.v yosys/c10lp_m9kramw_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
               "read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
     mods = []
     with tempfile.TemporaryDirectory() as td:

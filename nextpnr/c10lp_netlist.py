@@ -85,7 +85,8 @@ def strict_sites(design: dict, rams: dict, roms: dict):
                 design[f"m{i}_rb{k}"] = dict(mask=0xAAAA, inputs={"DATAA": a}, net=f"m{i}_block_{k}", registered=False, q=None, src=f"m{i}_block_{k}")
                 ins[k] = f"m{i}_block_{k}"
     for i, (kind, name, mem) in enumerate(mems):
-        ready = sorted((s for s in tables[kind] if s not in at.values()), key=lambda s: far(s, pos(next(iter(at.values()))) if at else (6, 6)))
+        wide = mem.get("width", 9) if kind == "ram" else 9        # #96: more than 9 bits only where those pins have a line and a way out
+        ready = sorted((s for s in tables[kind] if s not in at.values() and tables[kind][s].get("wide", 9) >= wide), key=lambda s: far(s, pos(next(iter(at.values()))) if at else (6, 6)))
         named, n = want[i] if i < len(want) else None, 0 if at else skip
         if named and named not in ready or n >= len(ready):
             raise SystemExit(f"no ready M9K site for {kind.upper()} {name}: {named or n} ({' '.join(ready)})")
@@ -327,7 +328,7 @@ def main() -> int:
     for name, r in rams.items():
         if r["clk"] != clk:
             raise SystemExit(f"{name}: the RAM's clock must be the design's clock")
-        conn = {"CLK": [bit(clk)], **{pin if pin == "WE" else f"{pin[0]}[{pin[1]}]": [bit(a)] for pin, a in r["pins"].items() if a is not None},
+        conn = {"CLK": [bit(clk)], **{pin if pin == "WE" else f"{pin[0]}[{pin[1:]}]": [bit(a)] for pin, a in r["pins"].items() if a is not None},
                 **{f"Q[{k}]": [bit(q)] for k, q in enumerate(r["data"]) if q in used}}
         cells[f"ram_{name}"] = dict(type="M9K_RAM", parameters={}, attributes={}, connections=conn,
                                     port_directions={k: "output" if k.startswith("Q") else "input" for k in conn})

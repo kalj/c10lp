@@ -86,7 +86,7 @@ def read(path: str, top: str):
             luts[name] = dict(mask=mask, inputs=ins, out=conn["S"],
                               arith=dict(cin=None if start or ci in (None, "1'b0", "1'b1") else ci,
                                          cout=conn.get("CO"), start=start))
-        elif c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM"):
+        elif c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM", "C10LP_M9K_RAMW"):
             continue                                       # M8: an M9K ROM (yosys/c10lp_m9k.txt), read by roms(); a RAM (#106), by rams()
         elif c["type"] == "C10LP_MUL18":
             continue                                       # M10: an embedded multiplier (c10lp_mul_map.v), muls()
@@ -260,11 +260,11 @@ def pack_unread(path: str, top: str) -> int:
 
 
 def ram_width(cell: dict, mod: dict) -> int:
-    """How many data pins of a C10LP_M9K_RAM cell the design needs, counted from pin 0: above them every data input is constant or undefined and
+    """How many data pins of a C10LP_M9K_RAM (or RAMW, 36 bits) cell the design needs, counted from pin 0: above them every data input is constant or undefined and
     nothing reads the output, so those columns of the block can't matter (#106)."""
     d, q = (cell["connections"][p] for p in ("PORT_W_WR_DATA", "PORT_R_RD_DATA"))
     used = _readers(mod, cell)
-    w = 9
+    w = len(d)
     while w > 1 and isinstance(d[w - 1], str) and q[w - 1] not in used:
         w -= 1
     return w
@@ -274,11 +274,14 @@ def rams(path: str, top: str) -> dict:
     """#106: the netlist's M9K RAMs (one write port, one read port): {name: {"init": 512 words of 9 bits (x = 0), "clk": net, "pins": {"A0".."A8"
     the write address, "B0".."B8" the read address, "D0".."D8" the data, "WE"}: nets or 1'b0 / 1'b1, "data": [9 nets], "width": data pins
     used, "depth": words}}.  Pins and words are the block's: with fewer than 512 words some address pins are None.  One clock, or stop.  A data pin above the width is None, its column of the contents 0."""
+    # C10LP_M9K_RAMW (#96): up to 36 data pins, "init" the 256 words of 36 bits as the block has them, "x36" true.
     out = {}
     mod = json.load(open(path))["modules"][top]
     for name, c in mod["cells"].items():
-        if c["type"] != "C10LP_M9K_RAM":
+        if c["type"] not in ("C10LP_M9K_RAM", "C10LP_M9K_RAMW"):
             continue
+        big = c["type"] == "C10LP_M9K_RAMW"
+        full, na = (36, 8) if big else (9, 9)
         con, bits = c["connections"], [int(b) for b in reversed(c["parameters"]["INIT"].replace("x", "0"))]
         clocks = {bitname(con[p][0]) for p in ("CLK_C", "PORT_R_CLK", "PORT_W_CLK")}
         if len(clocks) != 1:
@@ -286,15 +289,17 @@ def rams(path: str, top: str) -> dict:
         wide = ram_width(c, mod)
         pins = {f"{p}{k}": None if p == "D" and k >= wide else bitname(b)
                 for p, port in (("A", "PORT_W_ADDR"), ("B", "PORT_R_ADDR"), ("D", "PORT_W_WR_DATA")) for k, b in enumerate(con[port])}
-        init = [sum(bits[9 * w + k] << k for k in range(wide)) for w in range(512)]
+        bits += [0] * (full * (1 << na) - len(bits))
+        init = [sum(bits[full * w + k] << k for k in range(wide)) for w in range(1 << na)]
         # a memory of 256 words or fewer, its top address bits 0: the block's other layout (lib/m9kblock.py X36_MODES)
-        n = max([k + 1 for p in "AB" for k in range(9) if pins[f"{p}{k}"] != "1'b0"], default=0)
+        n = max([k + 1 for p in "AB" for k in range(na) if pins[f"{p}{k}"] != "1'b0"], default=0)
         if n < 9:
             if n < 4:
                 raise SystemExit(f"{name}: a RAM of {1 << n} words: 16 is the fewest supported")
             pins.update({f"{p}{k}": pins[f"{p}{k - 1}"] if 1 <= k <= n else None for p in "AB" for k in reversed(range(9))})
-            init = [init[(w - 512 + (2 << n)) // 2] if w >= 512 - (2 << n) and w % 2 == 0 else 0 for w in range(512)]
-        out[name] = dict(init=init, clk=clocks.pop(), width=wide, depth=1 << n,
+            init = [init[w - 256 + (1 << n)] if w >= 256 - (1 << n) else 0 for w in range(256)] if big else \
+                [init[(w - 512 + (2 << n)) // 2] if w >= 512 - (2 << n) and w % 2 == 0 else 0 for w in range(512)]
+        out[name] = dict(init=init, clk=clocks.pop(), width=wide, depth=1 << n, x36=big,
                          pins={**pins, "WE": bitname(con["PORT_W_WR_EN"][0])}, data=[bitname(b) for b in con["PORT_R_RD_DATA"]])
     return out
 
@@ -302,7 +307,7 @@ def rams(path: str, top: str) -> dict:
 def block_reads(path: str, top: str) -> set:
     """The nets that memory blocks and multipliers read (their clocks left out), for pack()."""
     return {bitname(b) for c in json.load(open(path))["modules"][top]["cells"].values()
-            if c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM", "C10LP_MUL18")
+            if c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM", "C10LP_M9K_RAMW", "C10LP_MUL18")
             for p, bits in c["connections"].items() if p not in ("PORT_R_RD_DATA", "Y") and "CLK" not in p for b in bits if isinstance(b, int)}
 
 

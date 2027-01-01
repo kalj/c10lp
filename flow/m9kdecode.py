@@ -125,11 +125,11 @@ def ram_evidence() -> dict:
     return json.load(open(p)) if os.path.exists(p) else {"sites": [], "ports": {}}
 
 
-def ram_sites(small: bool = False) -> set:
+def ram_sites(small: bool = False, wide: bool = False) -> set:
     """The positions with a RAM design identical to Quartus's build (out/entry106ram_seen.json; no file: none), for 512 words and for fewer
     (`small`, "sites of 16-256 words") apart: the layouts differ, and one of our first small RAMs' cells was missing (1 Jan).  Without one a RAM is refused: the
     source proof can't find an error that the flow and this decoder share about the block (#106, 1 Jan: the read data's buffers)."""
-    return set(ram_evidence().get("sites of 16-256 words" if small else "sites", []))
+    return set(ram_evidence().get("sites of 10-36 bits" if wide else "sites of 16-256 words" if small else "sites", []))
 
 
 def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: dict | None = None) -> None:
@@ -141,7 +141,8 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
     are given as 512 words, pin 0 reading 0 and the others 1 (where Quartus puts them); words no address reaches must be 0."""
     small = m9kblock.read(rbf, site, ram=True)["layout"] == m9kblock.X36
     pins, mine, bad = ram_ports(rbf, site, table, small)
-    new = site not in ram_sites(small)
+    big = small and any(ln is not None for p, ln in pins.items() if p[0] == "D" and int(p[1:]) > 8)            # #96: 10 to 36 bits
+    new = site not in (ram_sites(wide=True) if big else ram_sites(small))
     if new and os.environ.get("C10LP_RAM_TRIAL") != "1":  # =1: to collect the first evidence; the file is marked (flow/sdecode.py)
         bad.append("no certified RAM identical to Quartus's build at this position yet")
     r = m9kblock.read(rbf, site, owned=mine | set(explained), ram=True)
@@ -149,7 +150,11 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
     if r["mode"] != "dual old":
         bad.append(f"RAM mode {r['mode']}: not supported")
     words = r["words"]
-    if small and not any(w >> 9 for w in words):
+    if big:
+        depth = 1 << sum(pins.get(f"A{k}") is not None for k in range(1, 9))
+        if any(words[:256 - depth]):
+            bad.append(f"contents outside the {depth} words the address pins reach")
+    elif small and not any(w >> 9 for w in words):
         words = m9kblock.words512(words)
         depth = 1 << sum(pins.get(f"A{k}") is not None for k in range(1, 9))
         if any(words[:512 - 2 * depth]):
@@ -159,11 +164,11 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
     clk, (x, y) = clock_cell(site), m9kblock._site(site)
     if r["clock"] != "BUF" or not m9kblock.is_set(rbf, clk) or (REGION[x], y) not in rowclocks:
         bad.append("the block isn't clocked from the global clock")
-    wide = next((k for k in range(9) if pins.get(f"D{k}", 0) is None), 9)
+    wide = next((k for k in range(36 if big else 9) if pins.get(f"D{k}", 0) is None), 36 if big else 9)
     if any(w >> wide for w in words):
         bad.append(f"contents above the {wide} data pins")
     seen = ram_evidence()["ports"].get(site, {})
-    out["blocks"][site] = {"kind": "ram", "words": words, "pins": pins, "trial": new,
+    out["blocks"][site] = {"kind": "ram", "words": words, "pins": pins, "trial": new, **({"wide": True} if big else {}),
                            "new ports": sorted(p for p, ln in pins.items() if ln is not None and ln not in seen.get(p, []))}
     out["problems"] += [f"M9K {site}: {b}" for b in bad]
     if r["layout"] in ((18, 512), m9kblock.X36) and r["clock"]:
@@ -192,7 +197,7 @@ def ram_ports(rbf: bytes, site: str, table: dict | None = None, small: bool = Fa
             mine |= cells[hit[0]]
         else:
             bad.append(f"pin {pin}: {'no line' if not hit else f'lines {hit}'} decoded")
-    k = 8
+    k = max(int(p[1:]) for p in t["ports"] if p[0] == "D")
     while k and f"pin D{k}: no line decoded" in bad:
         bad.remove(f"pin D{k}: no line decoded")
         pins[f"D{k}"] = None
@@ -205,6 +210,8 @@ def ram_ports(rbf: bytes, site: str, table: dict | None = None, small: bool = Fa
         else:
             bad = [b for b in bad if b not in {f"pin {p}: no line decoded" for p in spare}]
             pins.update(dict.fromkeys(spare))
+    if not small and (high := [p for p, ln in pins.items() if ln is not None and p[0] == "D" and int(p[1:]) > 8]):
+        bad.append(f"data pins {high} of a 512x9 block read a line")
     lines = [ln for ln in pins.values() if ln is not None]
     if len(set(lines)) != len(lines):
         bad.append("one line decoded for two pins")

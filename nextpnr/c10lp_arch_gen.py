@@ -687,7 +687,7 @@ def main() -> int:
                         pips[(sx, sy)].add((f"PW_{u}", f"ML{ln}"))
                 for pin, lns in ms["pins"].items():
                     t.create_wire(f"RAM_{pin}", "M9K_ADDR")
-                    t.add_bel_pin(bel, pin if pin == "WE" else f"{pin[0]}[{pin[1]}]", f"RAM_{pin}", PinType.INPUT)
+                    t.add_bel_pin(bel, pin if pin == "WE" else f"{pin[0]}[{pin[1:]}]", f"RAM_{pin}", PinType.INPUT)
                     pips[(sx, sy)] |= {(f"ML{ln}", f"RAM_{pin}") for ln in lns}
                 m9k_outputs(t, bel, sx, sy, ms["outputs"], "RQ")       # port B's buffers, not the ROM's
             print(f"  M9K, strict: {len(rsites)} RAM sites", flush=True)

@@ -169,6 +169,16 @@ def features(site: str, layout: tuple[int, int], words: list[int]) -> list[str]:
 FIRST_BUFFER = {"rom": 0, "ram": 18}
 
 
+def data_bit(kind: str, buffer: int) -> int:
+    """The data bit that leaves through M4K_BUFFER I(buffer), of 9 for a ROM, 36 for a RAM (a 256x36 one reads bits 18-35 through port A's
+    buffers; #96, benny's 66 builds of 10 widths, 1 Jan).  Outside the block's width: not a data bit (the caller checks)."""
+    return (buffer - FIRST_BUFFER[kind]) % 36
+
+
+def buffer_of(kind: str, bit: int) -> int:
+    return (bit + FIRST_BUFFER[kind]) % 36
+
+
 def words512(words: list[int]) -> list[int]:
     """The contents of a 36x256 block that uses data pins 0-8 only, as 512 words of 9 bits with address pin 0 at 0: word i is word 2i (the same
     cells), the odd words are 0."""
