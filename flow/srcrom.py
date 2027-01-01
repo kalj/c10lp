@@ -148,6 +148,69 @@ def deepen(mod: dict) -> dict:
     return mod
 
 
+def early_reads(mod: dict) -> dict:
+    """The module (the source's) with each written array that is read at a registered address read one cycle earlier, as the block does it: the
+    block has that register inside.  With A the address register, N its next value and M the contents, the data in the next cycle is
+    M_next[A_next] = (the bit is written now at the address N) ? the data being written : M[N].  So: the array is read at N, the written
+    bit goes round it, and a register holds the result.  At power-up that register holds the word at A's starting value.
+    Only for a read whose address bits are constants and registers ($dff) on the write port's clock, and whose data isn't
+    registered already; any other stays as it is (PicoRV32's register file, #96)."""
+    mod = copy.deepcopy(mod)
+    used = [b for x in (*mod["ports"].values(), *mod["netnames"].values()) for b in x["bits"]]
+    used += [b for c in mod["cells"].values() for bits in c["connections"].values() for b in bits]
+    free = itertools.count(max((b for b in used if not isinstance(b, str)), default=1) + 1)
+    start = {b: v for x in mod["netnames"].values() if "init" in x.get("attributes", {})
+             for b, v in zip(x["bits"], reversed(str(x["attributes"]["init"])))}
+    flop, readers = {}, {}
+    for c in mod["cells"].values():
+        if c["type"] == "$dff":
+            con = c["connections"]
+            flop |= {q: (d, con["CLK"][0], _num(c["parameters"]["CLK_POLARITY"])) for q, d in zip(con["Q"], con["D"])}
+        for port, bits in c["connections"].items():
+            if c["port_directions"][port] == "input":
+                for b in bits:
+                    readers.setdefault(b, set()).add((c["type"], port))
+    for x in mod["ports"].values():
+        if x["direction"] != "input":
+            for b in x["bits"]:
+                readers.setdefault(b, set()).add(("port", ""))
+
+    def cell(name, kind, width, **ports):
+        y = [next(free) for _ in range(width)]
+        par = {"WIDTH": f"{width:032b}"} if kind == "$mux" else \
+            {**{f"{q}_{k}": f"{v:032b}" for q, bits in ports.items() for k, v in (("WIDTH", len(bits)), ("SIGNED", 0))}, "Y_WIDTH": f"{width:032b}"}
+        mod["cells"][name] = {"hide_name": 0, "type": kind, "parameters": par, "attributes": {},
+                              "port_directions": {**{q: "input" for q in ports}, "Y": "output"}, "connections": {**ports, "Y": y}}
+        return y
+    for n, c in list(mod["cells"].items()):
+        p, con = c["parameters"], c["connections"]
+        if c["type"] != "$mem_v2" or [_num(p[k]) for k in ("WR_PORTS", "RD_PORTS", "OFFSET", "WR_CLK_ENABLE", "RD_CLK_ENABLE")] != [1, 1, 0, 1, 0]:
+            continue
+        addr, data, edge = con["RD_ADDR"], con["RD_DATA"], (con["WR_CLK"][0], _num(p["WR_CLK_POLARITY"]))
+        regs = [b for b in addr if not isinstance(b, str)]
+        if not regs or any(b not in flop or flop[b][1:] != edge for b in regs) or set(b for b in addr if isinstance(b, str)) - {"0", "1"}:
+            continue
+        if any(isinstance(b, str) for b in data) or all(readers.get(b, set()) <= {("$dff", "D")} for b in data):
+            continue
+        width, size = _num(p["WIDTH"]), _num(p["SIZE"])
+        if size != 1 << _num(p["ABITS"]) or len(p["INIT"]) > width * size:
+            continue
+        zero = lambda v: "1" if v == "1" else "0"  # noqa: E731
+        first = sum(1 << k for k, b in enumerate(addr) if zero(b if isinstance(b, str) else start.get(b)) == "1")
+        word = "".join(map(zero, p["INIT"].rjust(width * size, "x")[::-1][first * width:(first + 1) * width]))      # bit 0 first
+        near = [b if isinstance(b, str) else flop[b][0] for b in addr]
+        raw = [next(free) for _ in data]
+        con["RD_ADDR"], con["RD_DATA"] = near, raw
+        hit = cell(f"{n}_same_address", "$eq", 1, A=near, B=list(con["WR_ADDR"]))
+        go = cell(f"{n}_write_through", "$and", width, A=list(con["WR_EN"]), B=hit * width)
+        nxt = [cell(f"{n}_round_{k}", "$mux", 1, A=[raw[k]], B=[con["WR_DATA"][k]], S=[go[k]])[0] for k in range(width)]
+        mod["cells"][f"{n}_read_register"] = {
+            "hide_name": 0, "type": "$dff", "parameters": {"CLK_POLARITY": f"{edge[1]:032b}", "WIDTH": f"{width:032b}"}, "attributes": {},
+            "port_directions": {"CLK": "input", "D": "input", "Q": "output"}, "connections": {"CLK": [edge[0]], "D": nxt, "Q": list(data)}}
+        mod["netnames"][f"{n}_read_register_q"] = {"hide_name": 0, "bits": list(data), "attributes": {"init": word[::-1]}}
+    return mod
+
+
 def rams(mod: dict) -> dict:
     """{cell: what must be the same on both sides, exactly} of the arrays that are written.  One that isn't of the block's form is left out:
     in the source it stays in as logic, in the netlist it is an error (loads())."""
@@ -268,9 +331,10 @@ def without_constant_names(mod: dict) -> dict:
     return mod
 
 
-def loads(models: str, src: str, top: str, net: str, td: str, timeout: int):
+def loads(models: str, src: str, top: str, net: str, td: str, timeout: int, early: bool = False):
     """For every pairing: (Yosys commands that leave the modules gold (source) and gate (netlist), their ROM arrays cut out; is it the
-    last form of this pairing?).  Two forms: with all internal names, and without_constant_names()."""
+    last form of this pairing?).  Two forms: with all internal names, and without_constant_names().
+    early: early_reads() on the source, for the joint proof only (#96): the usual one closes more often without it (tests/test_srcram.py)."""
     mods = {}
     kinds = [c["type"] for c in json.load(open(net))["modules"][top]["cells"].values()]
     # the registers bit by bit, so that the ones behind an unread data bit go
@@ -286,7 +350,7 @@ def loads(models: str, src: str, top: str, net: str, td: str, timeout: int):
         mods[side] = json.load(open(f))["modules"][top]
     found = {s: arrays(m) for s, m in mods.items()}
     if n_rams:
-        mods = {s: deepen(read_columns(copies(m))) for s, m in mods.items()}
+        mods = {s: deepen(read_columns(early_reads(copies(m)) if early and s == "gold" else copies(m))) for s, m in mods.items()}
         held = {s: rams(m) for s, m in mods.items()}
         written = sum(c["type"] == "$mem_v2" and _num(c["parameters"]["WR_PORTS"]) > 0 for c in mods["gate"]["cells"].values())
         if not len(held["gate"]) == written == n_rams:
