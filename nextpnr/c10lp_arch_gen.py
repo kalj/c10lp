@@ -760,8 +760,12 @@ def main() -> int:
             t.create_wire(w, "IO_PATH")
         for s_, d_ in sorted(pips[pad]):
             # C10LP_PREFER, validation only, as for the LABs below: a switch into a RAM block's line (benny's pilot: never priced here)
-            low = d_.startswith("ML") and s_.startswith("PW_") and f"{s_[3:]}->LOCAL_INTERCONNECT_X{pad[0]}_Y{pad[1]}_N0_I{d_[2:]}" in PREFER
-            t.create_pip(s_, d_, timing_class=pip_class(s_, d_) + ("_P" if low else ""))
+            # They have no delay otherwise, so with a list the listed ones get a quarter of a LAB line's, and the others
+            # 20 times it: with the full delay for the others, 6 RAMs used 1 of 334 listed switches
+            tc = pip_class(s_, d_)
+            if PREFER and d_.startswith("ML") and s_.startswith("PW_"):
+                tc = "LOCAL_INTERCONNECT" + ("_P" if f"{s_[3:]}->LOCAL_INTERCONNECT_X{pad[0]}_Y{pad[1]}_N0_I{d_[2:]}" in PREFER else "_X")
+            t.create_pip(s_, d_, timing_class=tc)
     # PW wires that join a database node (R4, C4, LE buffer: added to those nodes below) or span pad tiles
     pw_extra = collections.defaultdict(list)            # node name -> [NodeWire] to add
     for nd, pads in pw.items():
@@ -884,6 +888,7 @@ def main() -> int:
         ch.timing.set_pip_class("DEFAULT", c, TimingValue(v))
         if PREFER:
             ch.timing.set_pip_class("DEFAULT", c + "_P", TimingValue(max(1, v // 4)))
+            ch.timing.set_pip_class("DEFAULT", c + "_X", TimingValue(20 * v))
     lut = ch.timing.add_cell_variant("DEFAULT", "LUT4")
     for i in range(4):
         lut.add_comb_arc(f"I[{i}]", "F", TimingValue(0))   # the arc's delay sits on the LUT_IN<i> pseudo-pip
