@@ -1,0 +1,9 @@
+2027-01-01 10:05:59 nextpnr-bl7 built: ee1851ea4d63ea74 (c54af70 + route-caps + placer-region, uarch 6a62d09b)
+2027-01-01 10:05:59 worktree c10lp-bl7 at 6a62d09b, 5056 inputs from copy.txt; NEXTPNR_DIR=/home/kalle/claude-c10lp-workdir/nextpnr-bl7
+2027-01-01 10:09:28 sdecode: 602727 strict switches (602220 LAB pips, 507 more from pin paths) -> /home/kalle/claude-c10lp-workdir/c10lp-bl
+2027-01-01 10:10:17 strict-db done: chipdb bdfb60ec219e69b1, tables 871be2858361113a, .fp 871be2858361113a
+2027-01-01 10:15:13 examples_check rc=0: examples (goald): PASS
+2027-01-01 10:15:13 tables 871be2858361113a; start wd PGID 209709 (1000 from 206000, --jobs 14), big PGID 209710 (200 from 208000, SV_MAXREG=120, --jobs 6); timeout 4 h each
+2027-01-01 11:42:36 wd rc=0: 1000 fresh designs: 1000 certified (100%, C2); decompiled and proven equivalent 1000/1000 (C5); Quartus cross-check bit-identical 1000/1000; false certificates 0 (C4)
+2027-01-01 11:42:36 big rc=0: 200 fresh designs: 194 certified (97%, C2); decompiled and proven equivalent 194/194 (C5); Quartus cross-check bit-identical 194/194; false certificates 0 (C4)
+2027-01-01 11:42:36 MemAvailable min 34 GB
