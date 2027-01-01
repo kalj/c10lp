@@ -49,45 +49,60 @@ ONLY_INIT0 = "dfflegalize -cell $_DFFE_PN0P_ 0"
 FEW, MANY = 4, 16
 
 
-def unsupported_rom(src: str, top: str) -> str | None:
-    """Why a strict build can't put the design's ROMs into memory blocks (None: it can): one block a design, and only its top address pins
-    may be constant (#110)."""
-    pre = os.path.join(OUT, f"{top}_rom.json")
-    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog {src}; hierarchy -top {top}; proc; opt; memory -nomap; "
-                        f"memory_libmap -lib yosys/c10lp_m9k.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
-    if p.returncode:
-        return "Yosys can't map its memories to blocks"
-    blocks = [c for c in json.load(open(pre))["modules"][top]["cells"].values() if c["type"] == "C10LP_M9K_ROM"]
-    sites = len(json.load(open(os.path.join(OUT, "entry106_seen.json")))["sites"])
-    if not 1 <= len(blocks) <= sites:
-        return f"{len(blocks)} memory blocks needed, there are {sites} supported positions" if blocks else "no memory of it fits a memory block"
-    for b_ in blocks:
-        tied = [k for k, b in enumerate(b_["connections"]["PORT_R_ADDR"]) if isinstance(b, str)]
-        if tied != list(range(9 - len(tied), 9)):
-            return f"address bits {tied} are constant, only the top ones may be: #110"
-        if one := [k for k in tied if b_["connections"]["PORT_R_ADDR"][k] != "0"]:         # the netlist step refuses these (Kepler, #106)
-            return f"address bits {one} are constant and not 0"
-    return None
+LIBS = {"ram": "memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; ", "rom": "memory_libmap -lib yosys/c10lp_m9k.txt; "}
+CELLS = {"ram": "C10LP_M9K_RAM", "rom": "C10LP_M9K_ROM"}
 
 
-def unsupported_ram(src: str, top: str) -> str | None:
-    """#106, in development (C10LP_RAM106=1): why the design's written memories can't be RAM blocks (None: they can).  Every input pin must be a
-    signal, except the spare address bits of a memory of 16 to 256 words, and the top data pins when nothing reads those bits.
-    ROMs beside them become logic (-logic-cost-rom 0)."""
-    pre = os.path.join(OUT, f"{top}_ram.json")
-    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {src}; hierarchy -top {top}; proc; opt; memory -nomap; "
-                        f"memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
+def mapped(src: str, top: str, kinds: tuple):
+    """({kind: the blocks that synthesis makes of the design's memories with these libraries, in this order}, the module); None: Yosys can't"""
+    pre = os.path.join(OUT, f"{top}_{'_'.join(kinds)}.json")
+    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {src}; hierarchy -top {top}; "
+                        f"proc; opt; memory -nomap; {''.join(LIBS[k] for k in kinds)}opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
     if p.returncode:
-        return "Yosys can't map its memories to blocks"
+        return None, None
     mod = json.load(open(pre))["modules"][top]
-    blocks = [c for c in mod["cells"].values() if c["type"] == "C10LP_M9K_RAM"]
-    sites = sum(bool(x["ready"]) for x in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].values())
-    if not 1 <= len(blocks) <= sites:
-        return f"{len(blocks)} memory blocks needed, there are {sites} supported positions" if blocks else "no memory of it fits a RAM block"
-    return next((why for b in blocks if (why := unsupported_ram_block(b, mod))), None)
+    return {k: [c for c in mod["cells"].values() if c["type"] == CELLS[k]] for k in kinds}, mod
+
+
+def positions(kind: str) -> set:
+    """where a strict build may put a block"""
+    ready = {s for s, x in json.load(open(os.path.join(OUT, f"m9k{'ram' if kind == 'ram' else ''}_strict.json")))["sites"].items() if x["ready"]}
+    return ready & set(json.load(open(os.path.join(OUT, "entry106_seen.json")))["sites"]) if kind == "rom" else ready
+
+
+def unsupported(src: str, top: str, *kinds) -> str | None:
+    """Why a strict build can't put the design's memories into memory blocks (None: it can): ROMs ("rom"), written memories ("ram", #106, in
+    development, C10LP_RAM106=1), or both in one design."""
+    blocks, mod = mapped(src, top, kinds)
+    if blocks is None:
+        return "Yosys can't map its memories to blocks"
+    free = set()
+    for k in kinds:                                      # RAMs first, as the placement does
+        what = {"rom": "memory", "ram": "RAM"}[k]
+        if not blocks[k]:
+            return f"no memory of it fits a {what} block"
+        of = collections.Counter(re.sub(r"\.\d+\.\d+$", "", n) for n, c in mod["cells"].items() if c["type"] == CELLS[k])          # <memory>.<i>.<j>
+        if big := {m: n for m, n in of.items() if n > 1}:                      # the proof against the source pairs a block with a memory
+            return f"{max(big.values())} memory blocks needed for one memory ({min(big)}), one is supported"
+        free |= positions(k)
+        need, room = sum(len(blocks[x]) for x in kinds[:kinds.index(k) + 1]), len(free)
+        if need > room:
+            return f"{need} memory blocks needed, there are {room} supported positions"
+    return next((why for k in kinds for b in blocks[k] if (why := unsupported_ram_block(b, mod) if k == "ram" else unsupported_rom_block(b))), None)
+
+
+def unsupported_rom_block(block: dict) -> str | None:
+    """Only its top address pins may be constant (#110)"""
+    tied = [k for k, b in enumerate(block["connections"]["PORT_R_ADDR"]) if isinstance(b, str)]
+    if tied != list(range(9 - len(tied), 9)):
+        return f"address bits {tied} are constant, only the top ones may be: #110"
+    one = [k for k in tied if block["connections"]["PORT_R_ADDR"][k] != "0"]          # the netlist step refuses these (Kepler, #106)
+    return f"address bits {one} are constant and not 0" if one else None
 
 
 def unsupported_ram_block(block: dict, mod: dict) -> str | None:
+    """Every input pin must be a signal, except the spare address bits of a memory of 16 to 256 words, and the top data pins when nothing reads
+    those bits."""
     import ynet
     con, wide = block["connections"], ynet.ram_width(block, mod)
     tied = [f"{p}[{k}]" for p in ("PORT_R_ADDR", "PORT_W_ADDR", "PORT_W_WR_DATA", "PORT_W_WR_EN") for k, b in enumerate(con[p])
@@ -156,7 +171,8 @@ def main() -> int:
     rom_ok = hard or tablefp.rom_on()
     is_rom = "$readmem" in open(src).read() and rom_ok
     why_logic = "the M9K and the embedded multiplier aren't certified yet: goal F" if not tablefp.rom_on() else "not certified as a hard block: goal F"
-    if is_rom and not hard and (why := unsupported_rom(src, top)):
+    both = not hard and tablefp.ram_on() and unsupported(src, top, "ram", "rom") is None
+    if is_rom and not hard and not both and (why := unsupported(src, top, "rom")):
         is_rom, why_logic = False, why                   # built as logic, as every ROM was before the default changed
     rom = ("read_verilog -lib yosys/c10lp_m9k_bb.v; " if is_rom else "")
     mem = (f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -lib yosys/c10lp_m9k.txt; " if rom else "")
@@ -180,13 +196,18 @@ def main() -> int:
         # refused bigger designs of big15a used an enable, and every one of 416 without certified (2026-12-10)
         syn = f"{syn}; dffunmap -ce-only"
     is_ram = False
-    if not hard and not is_rom and tablefp.ram_on():
-        why = unsupported_ram(src, top)
+    if both:
+        print("NOTE: the memories go to RAM and ROM blocks (in development)")
+        is_ram = is_rom = True
+        rom = "read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "").replace("read_verilog -lib yosys/c10lp_m9k_bb.v; ", "")
+        mem = f"hierarchy -top {top}; proc; opt; memory -nomap; {LIBS['ram']}{LIBS['rom']}opt; "
+    elif not hard and not is_rom and tablefp.ram_on():
+        why = unsupported(src, top, "ram")
         print(f"NOTE: {'the memory goes to a RAM block (in development)' if why is None else f'no RAM block: {why}'}")
         if why is None:
             is_ram = True
             rom = "read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "")
-            mem = f"hierarchy -top {top}; proc; opt; memory -nomap; memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; opt; "
+            mem = f"hierarchy -top {top}; proc; opt; memory -nomap; {LIBS['ram']}opt; "
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
     cells = json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
     high = any(c["type"] == "dffeas" and c["parameters"].get("power_up") == "high" for c in cells)

@@ -15,7 +15,7 @@ read address, data and write enable, with reads of the word being written.  RV_C
 pins instead of registers.  RV_SHALLOW=1 too: 16 to 256 words.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused).
 RV_GATED=1: a RAM only at positions in out/entry106ram_seen.json, as a user gets it (without it: a trial, which collects that evidence).
 RV_MULTI=1 (for ROMs, or for RAMs with RV_RAM=1): 2 or 3 such memories in one design, each fed by the one before; in a third of the designs two of them
-have the same contents.  The first goes to the design's position, the others to the ones nearest to it."""
+have the same contents.  RV_MIX=1 (with RV_RAM=1): the first a RAM, the last a ROM.  The first goes to the design's position, the others to the ones nearest to it."""
 import collections
 import concurrent.futures as cf
 import json
@@ -106,13 +106,14 @@ endmodule
 
 
 def several(top: str, rnd: random.Random) -> list:
-    """RV_MULTI=1: writes the design; [(words, width) of each memory].  Two alike: the same module, so the same size and contents."""
+    """RV_MULTI=1: writes the design; [(words, width, kind) of each memory].  Two alike: the same module, so the same size and contents."""
     n = rnd.choice([2, 2, 3])
     alike, src, mems = rnd.random() < 1 / 3, [], []
     for i in range(n):
-        src.append(ram_source(f"{top}_{i}", rnd) if RAM else source(f"{top}_{i}", rnd))
+        ram = RAM and not (os.environ.get("RV_MIX") == "1" and (i == n - 1 or i and not alike and rnd.random() < 0.5))
+        src.append(ram_source(f"{top}_{i}", rnd) if ram else source(f"{top}_{i}", rnd))
         d, w = (1 + int(x) for x in re.search(r"reg \[(\d+):0\] mem \[0:(\d+)\]", src[i]).groups()[::-1])
-        mems.append((d, w))
+        mems.append((d, w, "ram" if ram else "rom"))
         open(os.path.join(OUT, f"{top}_{i}.hex"), "w").write("\n".join(f"{rnd.randrange(1 << w):03x}" for _ in range(d)) + "\n")
     use = [0 if alike and i == 1 else i for i in range(n)]
     con = "\n".join(f"  {top}_{k} m{i} (K, {', '.join(rnd.sample('ABC', 3))}, {f'q[{i - 1}]' if i else 'D'}, q[{i}]);" for i, k in enumerate(use))

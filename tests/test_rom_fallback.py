@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as td:
         open(f"{td}/{name}.hex", "w").write("\n".join(f"{(k * 2654435761 >> 7) & (1 << w) - 1:x}" for k in range(words)) + "\n")
     for what, want, kw in (
             ("one ROM of 32 words", None, dict(w=8, n=31, adr="a[4:0]", f="small")),
-            ("two ROMs", "2 memory blocks", dict(w=8, n=31, adr="a[4:0]", f="small", two=True)),
+            ("two ROMs", None, dict(w=8, n=31, adr="a[4:0]", f="small", two=True)),
             ("1024 words", "2 memory blocks", dict(w=8, n=1023, adr="a", f="big")),
             ("18 bits wide", "2 memory blocks", dict(w=17, n=31, adr="a[4:0]", f="wide")),
             ("a constant lowest address bit", "address bits [0", dict(w=8, n=31, adr="{a[3:0], 1'b0}", f="small")),
@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as td:
         f = os.path.join(td, "t.v")
         open(f, "w").write(HEAD.format(t="tromfall", w=kw["w"], n=kw["n"], adr=kw["adr"], two=f'initial $readmemh("{td}/{kw["f"]}.hex", m); ' + two,
                                        read="q <= n[a[4:0] ^ 5];" if two else ""))
-        got = design.unsupported_rom(f, "tromfall")
+        got = design.unsupported(f, "tromfall", "rom")
         good = got is None if want is None else bool(got) and got.startswith(want)
         ok &= good
         print(f"{'ok:  ' if good else 'FAIL:'} {what}: {got or 'a memory block'}")

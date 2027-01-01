@@ -256,11 +256,14 @@ def loads(models: str, src: str, top: str, net: str, td: str, timeout: int):
         mods = {s: deepen(read_columns(m)) for s, m in mods.items()}
         held = {s: rams(m) for s, m in mods.items()}
         written = sum(c["type"] == "$mem_v2" and _num(c["parameters"]["WR_PORTS"]) > 0 for c in mods["gate"]["cells"].values())
-        if "C10LP_M9K_ROM" in kinds or not len(held["gate"]) == written == n_rams:
-            raise Unpaired(f"{n_rams} RAM blocks in the netlist, {len(held['gate'])} of {written} written arrays have the block's form"
-                           + (", and a ROM block beside them" if "C10LP_M9K_ROM" in kinds else ""))
-        for i, way in enumerate(ram_pairings(held["gold"], held["gate"])):
-            gold, gate = cut_rams(mods["gold"], [g for g, _ in way], "gold"), cut_rams(mods["gate"], [t for _, t in way], "gate")
+        if not len(held["gate"]) == written == n_rams:
+            raise Unpaired(f"{n_rams} RAM blocks in the netlist, {len(held['gate'])} of {written} written arrays have the block's form")
+        if len(found["gate"]) != kinds.count("C10LP_M9K_ROM"):
+            raise Unpaired(f"{kinds.count('C10LP_M9K_ROM')} ROM blocks in the netlist, {len(found['gate'])} arrays found")
+        both = itertools.product(pairings(found["gold"], found["gate"]) if found["gate"] else [[]], list(ram_pairings(held["gold"], held["gate"])))
+        for i, (ro, way) in enumerate(itertools.islice(both, 12)):
+            gold, gate = (cut(mods[s], [x[k] for x in ro], found[s]) if ro else mods[s] for k, s in enumerate(("gold", "gate")))
+            gold, gate = cut_rams(gold, [g for g, _ in way], "gold"), cut_rams(gate, [t for _, t in way], "gate")
             for last, side in ((False, gate), (True, without_constant_names(gate))):
                 f = os.path.join(td, f"pair{i}{'n' * last}.json")
                 json.dump({"modules": {"gold": gold, "gate": side}}, open(f, "w"))
