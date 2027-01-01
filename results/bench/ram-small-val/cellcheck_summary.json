@@ -1,0 +1,45 @@
+{
+ "narrow builds (D < 512)": {
+  "builds": 288,
+  "per site": {
+   "X13_Y10": 48,
+   "X13_Y11": 48,
+   "X13_Y9": 48,
+   "X25_Y10": 48,
+   "X25_Y11": 48,
+   "X25_Y9": 48
+  },
+  "sizes": {
+   "8x128": 36,
+   "8x256": 36,
+   "8x32": 36,
+   "8x64": 36,
+   "9x128": 36,
+   "9x256": 36,
+   "9x32": 36,
+   "9x64": 36
+  },
+  "(-3, -10) set": 288,
+  "(-3, -10) clear": 0,
+  "read(ram=True) layout": {
+   "(36, 256)": 288
+  },
+  "mode": {
+   "dual old": 288
+  },
+  "read(ram=True) config-bit problems": 0,
+  "read(ram=True) builds with only 'set bits without a name' (no routes passed as owned)": 288,
+  "unnamed offsets set in >= 90% of a site's builds, per site (count)": {
+   "X13_Y10": 1,
+   "X13_Y11": 8,
+   "X13_Y9": 1,
+   "X25_Y10": 11,
+   "X25_Y11": 1,
+   "X25_Y9": 1
+  }
+ },
+ "512-word builds": {
+  "builds": 1836,
+  "(-3, -10) clear": 1836
+ }
+}

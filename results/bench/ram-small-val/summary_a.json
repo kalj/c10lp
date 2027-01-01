@@ -1,0 +1,140 @@
+{
+ "per words": {
+  "16": {
+   "designs": 52,
+   "certified, identical": 52,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  },
+  "32": {
+   "designs": 62,
+   "certified, identical": 60,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 2
+  },
+  "64": {
+   "designs": 62,
+   "certified, identical": 62,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  },
+  "128": {
+   "designs": 65,
+   "certified, identical": 64,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 1
+  },
+  "256": {
+   "designs": 59,
+   "certified, identical": 59,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 0
+  }
+ },
+ "per width": {
+  "9": {
+   "designs": 300,
+   "certified": 297,
+   "certified, identical": 297,
+   "certified, DIFFER": 0,
+   "certified, not compared": 0,
+   "refused": 3
+  }
+ },
+ "per position": {
+  "X13_Y10": {
+   "designs": 50,
+   "certified": 50,
+   "certified, identical": 50,
+   "identical designs using >= 1 released switch": 50
+  },
+  "X13_Y11": {
+   "designs": 50,
+   "certified": 48,
+   "certified, identical": 48,
+   "identical designs using >= 1 released switch": 48,
+   "refused, other": 2
+  },
+  "X13_Y9": {
+   "designs": 50,
+   "certified": 50,
+   "certified, identical": 50,
+   "identical designs using >= 1 released switch": 50
+  },
+  "X25_Y10": {
+   "designs": 50,
+   "certified": 50,
+   "certified, identical": 50,
+   "identical designs using >= 1 released switch": 50
+  },
+  "X25_Y11": {
+   "designs": 50,
+   "certified": 49,
+   "certified, identical": 49,
+   "identical designs using >= 1 released switch": 49,
+   "refused, other": 1
+  },
+  "X25_Y9": {
+   "designs": 50,
+   "certified": 50,
+   "certified, identical": 50,
+   "identical designs using >= 1 released switch": 50
+  }
+ },
+ "total": {
+  "designs": 300,
+  "certified": 297,
+  "certified, identical": 297,
+  "identical designs using >= 1 released switch": 297,
+  "refused, other": 3
+ },
+ "refusal reasons": {
+  "nextpnr: Routing design failed (1 warning, 1 error)": 2,
+  "nextpnr hit the 900 s safety timeout": 1
+ },
+ "per input group source (regenerated from the seed)": {
+  "d: register": {
+   "designs": 300,
+   "certified, identical": 297,
+   "refused, other": 3
+  },
+  "ra: register": {
+   "designs": 300,
+   "certified, identical": 297,
+   "refused, other": 3
+  },
+  "wa: register": {
+   "designs": 300,
+   "certified, identical": 297,
+   "refused, other": 3
+  },
+  "we: register": {
+   "designs": 300,
+   "certified, identical": 297,
+   "refused, other": 3
+  }
+ },
+ "constant pins": {},
+ "released switches (1814)": {
+  "used in >= 1 identical design": 474,
+  "of them alone": 400,
+  "alone total": 1334,
+  "not alone total": 480,
+  "used >= 3 times": 380,
+  "first identical design in this batch (not in BASE)": 4,
+  "first in this batch, of them alone": 3,
+  "BASE switches": 559,
+  "BASE files": [
+   "ram-val/switch_uses_b1.json",
+   "ram-narrow-val/switch_uses_b1.json",
+   "ram-comb-val/switch_uses_b1.json",
+   "ram-comb-val/switch_uses_narrow_b1.json"
+  ]
+ },
+ "certified, not compared": []
+}
