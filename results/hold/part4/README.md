@@ -15,4 +15,5 @@ All 880 are the same:
 - K is on PIN_E2 with `GLOBAL_SIGNAL "GLOBAL CLOCK"`, and AUTO_GLOBAL_REGISTER_CONTROLS is OFF.
 - K~input (IOIBUF_X0_Y14_N1) feeds K~inputclkctrl: CLKBUF_IN X0Y14, CLK_BUFFER X0Y14, then CLKBUF_OUT, on the global clock network.
 - From there the clock goes to every register's CLK port and to the RAM block's **CLK0** port.
-- The clock nets were left to Quartus's own routing in every project. Only the WE branch was constrained.
+- The clock routes were as in each base design: they come with Quartus's back-annotated RCF, so they were constrained to its own earlier routing. Only the WE branch was changed.
+- When the WE register was moved, its old clock branch (to the register's previous location) gave an RCF error. Quartus rerouted that one branch, still from the same global clock buffer.
