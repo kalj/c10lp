@@ -353,12 +353,15 @@ def main() -> int:
             am = re.match(r"A(\d)$", m[3]) if m else None
             if am and (int(m[1]), int(m[2])) in rom_at:
                 # M8: an M9K address port: the route ends at the M9K's own line, then its address mux
-                path, w = [], parent[wire]
+                path, w, root = [], parent[wire], None
                 while w is not None:
                     if not TW.match(w) and (not path or path[-1] != w):
                         path.append(w)
-                    w = parent.get(w)
+                    root, w = w, parent.get(w)
                 path.reverse()
+                if re.match(r"X\d+Y\d+/PIN_\w+$", root or ""):      # straight from an input pin
+                    path = trim_pad(path)
+                    rname[name] = f"{in_port[name]}~input"
                 rom_addr.append((int(m[1]), int(m[2]), int(am[1]), path))
                 blocks[name].append((path, f"\tdest = ( {rom_at[(int(m[1]), int(m[2]))]}, PORTAADDR[{am[1]}] );"))
                 nroutes += 1

@@ -124,7 +124,7 @@ def main() -> int:
     carry = os.environ.get("C10LP_CARRY", "1") != "0"
     if carry:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
-    design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
+    design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports, blocks=ynet.block_reads(path, top))
     roms = ynet.roms(path, top)
     rom_site, rom_exits, rom_steer = strict_rom_site(design, roms) if strict_rom() else (None, {}, {})
     chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
