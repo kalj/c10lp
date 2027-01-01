@@ -13,3 +13,5 @@ Issue 84, 1 January 2027. Both run from the root of a master checkout with C10LP
 - plant.py FILE: spoils the codes of the right classes (a cell missing, added, moved) and asks the reader. leftover.py FILE: a cell that is set and
   unexplained at the same relative place in every use of a class means that its code is incomplete. gapstrict.py FILE: gap PIPs by that rule, by
   builds and positions read (needs classread.json). Run all from the c10lp folder's checkout with results/ beside it, as classread.py.
+- oddpos.py FILE: switches whose code is right at 10 times as many positions as it is wrong, and those wrong positions. oddpos_local.json: the 95 found
+  on 40,055 builds: [[from, to], right switches in the same class, certified]. It also checks every certified switch used there (159,718, none lacks a cell).
