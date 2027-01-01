@@ -133,9 +133,13 @@ def strict_rom_site(design: dict, rom: dict, here: dict, tag: str, steered: dict
     return exits, steer
 
 
+SHARED = 200
+
+
 def torn(design: dict, a: str, here: dict, steered: dict) -> bool:
-    """Is net a's driver placed for another block already (steered), where it can't reach this one's lines?"""
-    return any(i in steered and not [x for x in steered[i] if x in here["drive"]] for i, d in design.items() if (d["q"] if d["registered"] else d["net"]) == a)
+    """Is net a's driver placed for another block already (steered), with fewer than SHARED LEs that suit both?  (42 for the blocks at X13_Y11 and
+    X25_Y11: the placer found no legal place there for five registers with a clock enable, PicoRV32, #96)"""
+    return any(i in steered and len([x for x in steered[i] if x in here["drive"]]) < SHARED for i, d in design.items() if (d["q"] if d["registered"] else d["net"]) == a)
 
 
 def strict_ram_site(design: dict, ram: dict, here: dict, tag: str, steered: dict):
@@ -537,6 +541,10 @@ def main() -> int:
                 cells[f"{kind}_{rname}"]["attributes"]["BEL"] = f"{site.replace('_', '')}/{kind.upper()}"
                 print(f"{kind.upper()} {rname} at M9K {site} (strict)", flush=True)
             print(f"{len(rom_exits)} pass-through LUTs at the memories", flush=True)
+            for i, les in rom_exits.items():             # one place only: fixed, or the placer fills it with something else first (#96, PicoRV32)
+                if len(les) == 1 and len(les[0]) == 3 and i in cells and "BEL" not in cells[i]["attributes"]:
+                    cells[i]["attributes"]["BEL"] = f"X{les[0][0]}Y{les[0][1]}/LE{les[0][2]}_LUT"
+                    regions.pop(i, None)
         elif roms:
             # M8: the ROM's site, from the M9K path library (m9kpaths.json): its address routes start at LE buffers
             # of certain LABs and its data routes end at lines of others, so the cells driving the address must sit
@@ -705,6 +713,14 @@ def main() -> int:
                         regions[root] = fit
                     del starts[root]
             regions["_starts"] = starts
+        if os.environ.get("C10LP_STRICT") == "1" and os.environ.get("C10LP_TWO", "1") == "1":
+            import twobuf                                # #96: an LE that hands out both its outputs goes where both buffers lead somewhere
+            read = {b for c in cells.values() for q, bs in c["connections"].items() if c["port_directions"][q] == "input" for b in bs}
+            two = [i for i, d in design.items() if d["registered"] and i not in chain_pos and bits.get(d["net"]) in read and bits.get(d["q"]) in read
+                   and sum(bits[d["net"]] in c["connections"].get(q, []) for c in cells.values() for q in c["connections"] if c["port_directions"][q] == "input") > 1]
+            if two:
+                regions["_two"] = {"cells": two, "weak": twobuf.weak()}
+                print(f"{len(two)} LEs hand out both outputs: kept to LEs whose two buffers both lead somewhere", flush=True)
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},

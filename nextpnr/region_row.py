@@ -49,9 +49,15 @@ chain = set(per.pop("_chain", []))
 ALL_LES = list(range(16))
 starts = per.pop("_starts", {})          # #100: {a chain's start: the LEs it may start at}, so that no sum sits at LE13 / LE15
 bad = {tuple(l) for l in avoid["labs"]}
+two = per.pop("_two", {"cells": [], "weak": {}})         # #96: LEs that need both output buffers, and the LEs without two good ones
+weak = {(*map(int, k.split(",")), n) for k, ns in two["weak"].items() for n in ns}
 for c in avoid["cells"]:
     if c not in per:
         per[c] = [[x, y] for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if (x, y) not in bad]
+for c in two["cells"]:
+    if c in per:
+        fit = [[e[0], e[1], n] for e in per[c] for n in ([e[2]] if len(e) == 3 else LES) if (e[0], e[1], n) not in weak]
+        per[c] = fit or per[c]
 names = {}
 for i, (c, labs) in enumerate(sorted(per.items())):
     names[c] = f"c10lp_cell{i}"
@@ -78,10 +84,17 @@ if starts and STRICT:
         for x in range(x0, x1 + 1):
             for y in range(y0, y1 + 1):
                 add_lab(r, x, y, les)
+if two["cells"]:
+    ctx.createRectangularRegion("c10lp_two_region", 0, 29, 0, 29)
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            add_lab("c10lp_two_region", x, y, [n for n in LES if (x, y, n) not in weak])
 for name, cell in ctx.cells:
     if cell.type in ("LUT4", "DFF"):
         own = name[2:] if name.startswith("r_") else name
         dflt = "c10lp_chain_region" if (own in chain and STRICT) else "c10lp_region"
         if own in starts and STRICT:
             dflt = f"c10lp_start_{starts[own][-1]}"
+        if own in two["cells"]:
+            dflt = "c10lp_two_region"
         ctx.constrainCellToRegion(name, names.get(own, dflt))
