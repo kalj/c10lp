@@ -1,0 +1,79 @@
+builds read per mode (route files):
+  codes step (measure halves A, gA, fA) {'sdpoldq': 1680, 'sdpold': 2400, 'sdpold forced': 1440} total 5520
+  pool X13 (route files matching -X13_Y*) {'sdpoldq': 1680, 'sdpold': 2400, 'sdpold forced': 1545} total 5625
+  pool X25 (route files matching -X25_Y*) {'sdpoldq': 1680, 'sdpold': 2400, 'sdpold forced': 1150} total 5230
+
+X13 Y9-Y11 buffers with fewer than 2 in: every destination seen, with uses and verdict
+ X13_Y9 I19: 1 in
+    R4_X10_Y9_N0_I21             uses [211, 202]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    R4_X10_Y9_N0_I19             uses [140, 118]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    LOCAL_INTERCONNECT_X14_Y9_N0_I31 uses [104, 133]  in
+    R4_X14_Y9_N0_I16             uses [12, 6]  thin
+ X13_Y9 I20: 0 in
+    R4_X10_Y9_N0_I32             uses [257, 215]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    LOCAL_INTERCONNECT_X14_Y9_N0_I27 uses [101, 125]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+    R4_X10_Y9_N0_I31             uses [92, 96]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    R4_X14_Y9_N0_I12             uses [17, 25]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+ X13_Y9 I21: 1 in
+    R4_X10_Y9_N0_I18             uses [199, 174]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    R4_X10_Y9_N0_I27             uses [155, 146]  out: held: a claim by another hop's code is untested
+    LOCAL_INTERCONNECT_X14_Y9_N0_I19 uses [99, 130]  in
+    R4_X14_Y9_N0_I9              uses [10, 6]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+ X13_Y9 I22: 1 in
+    R4_X10_Y9_N0_I24             uses [340, 306]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    LOCAL_INTERCONNECT_X14_Y9_N0_I23 uses [73, 99]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+    R4_X14_Y9_N0_I10             uses [43, 49]  in
+    R4_X10_Y9_N0_I33             uses [12, 7]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+ X13_Y9 I25: 1 in
+    LOCAL_INTERCONNECT_X14_Y9_N0_I21 uses [103, 131]  in
+    R4_X10_Y9_N0_I23             uses [28, 30]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+ X13_Y9 I26: 1 in
+    LOCAL_INTERCONNECT_X12_Y9_N0_I12 uses [328, 292]  out: ROM-window check: no block (the other inputs don't fit one block)
+    R4_X13_Y9_N0_I14             uses [97, 127]  in
+    R4_X9_Y9_N0_I27              uses [36, 28]  out: ROM-window check: fail: a cell outside the mux block
+ X13_Y10 I18: 1 in
+    R4_X10_Y10_N0_I27            uses [248, 185]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    LOCAL_INTERCONNECT_X14_Y10_N0_I25 uses [117, 98]  in
+    R4_X10_Y10_N0_I32            uses [94, 82]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+    R4_X14_Y10_N0_I9             uses [11, 9]  thin
+ X13_Y10 I20: 1 in
+    R4_X10_Y10_N0_I29            uses [334, 260]  out: ROM-window check: no block (the other inputs don't fit one block)
+    LOCAL_INTERCONNECT_X14_Y10_N0_I27 uses [112, 94]  in
+    R4_X14_Y10_N0_I15            uses [15, 13]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    R4_X10_Y10_N0_I30            uses [12, 14]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+ X13_Y10 I21: 1 in
+    R4_X10_Y10_N0_I23            uses [171, 144]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    R4_X10_Y10_N0_I20            uses [175, 126]  in
+    LOCAL_INTERCONNECT_X14_Y10_N0_I19 uses [79, 72]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+    R4_X14_Y10_N0_I1             uses [38, 24]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+ X13_Y10 I25: 0 in
+    R4_X10_Y10_N0_I26            uses [314, 242]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    LOCAL_INTERCONNECT_X14_Y10_N0_I21 uses [115, 98]  out: third cell (out as a 2-cell code)
+    R4_X10_Y10_N0_I24            uses [28, 29]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+ X13_Y11 I18: 1 in
+    R4_X10_Y11_N0_I33            uses [255, 212]  out: ROM-window check: no block (the other inputs don't fit one block)
+    LOCAL_INTERCONNECT_X14_Y11_N0_I25 uses [120, 87]  out: third cell (out as a 2-cell code)
+    R4_X10_Y11_N0_I24            uses [60, 43]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+    R4_X10_Y11_N0_I28            uses [12, 14]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+    R4_X14_Y11_N0_I10            uses [15, 10]  in
+ X13_Y11 I19: 1 in
+    R4_X10_Y11_N0_I22            uses [299, 252]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    LOCAL_INTERCONNECT_X14_Y11_N0_I31 uses [123, 84]  in
+    R4_X10_Y11_N0_I19            uses [28, 16]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+ X13_Y11 I21: 0 in
+    R4_X10_Y11_N0_I25            uses [241, 197]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    R4_X10_Y11_N0_I18            uses [81, 76]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    LOCAL_INTERCONNECT_X14_Y11_N0_I19 uses [91, 60]  out: third cell (out as a 2-cell code)
+    R4_X14_Y11_N0_I8             uses [43, 31]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+ X13_Y11 I23: 1 in
+    R4_X10_Y11_N0_I20            uses [316, 256]  in
+    LOCAL_INTERCONNECT_X14_Y11_N0_I16 uses [98, 57]  out: class too small to pool (< 3 sites or < 10 other-site uses)
+    R4_X14_Y11_N0_I2             uses [43, 42]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+ X13_Y11 I25: 1 in
+    R4_X10_Y11_N0_I23            uses [299, 247]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+    LOCAL_INTERCONNECT_X14_Y11_N0_I21 uses [125, 85]  in
+    R4_X10_Y11_N0_I21            uses [22, 18]  out: ROM-window check: no block (no ROM input into this wire or its other-column twin)
+ X13_Y11 I26: 1 in
+    LOCAL_INTERCONNECT_X12_Y11_N0_I12 uses [311, 253]  out: ROM-window check: no block (the other inputs don't fit one block)
+    R4_X13_Y11_N0_I15            uses [128, 92]  in
+    R4_X9_Y11_N0_I28             uses [18, 14]  out: ROM-window check: fail: a cell outside the mux block

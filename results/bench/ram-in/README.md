@@ -8,6 +8,50 @@
 - Even seeds measure, odd seeds test.
 - Bitstreams and the lists of their set bits stay on benny.
 
+## RAM outputs with a varied onward path (sdpoldq, 1 Jan 04:20)
+
+**Why:** in the ramp design each read bit always went on the same way, so a switch's third cell (the onward hop's cell) was set in every use and the switch stayed out. Tycho's `ramp:sdpoldq:SITE:SEED` mode (research/106-ram 0294b86) gives each read bit q[i] its own register s[i], placed from the seed.
+
+**Builds:** 3,360 sdpoldq builds, all 56 positions × seeds 1000-1059, 0 failed (`scripts/ramp2.py`, `conv2.py`, `aq.sh`, `aq2.sh`).
+- The first 180 builds, X13 Y9-Y11, were checked before going on. Of the 24 third-cell outs there, 20 are used in them, and all 20 have their third cells clear in some use.
+- Tycho's example: X13_Y9 I18 -> R4_X10_Y9 I30 goes on to C4_X10_Y10, R4_X6_Y9 and R4_X7_Y9, never LI_X12_Y9 I37, and (456,92,5) is clear in all 4 uses.
+
+**Chain:** the same as the 56-position run, over the old and new builds together (`scripts/outallq.sh`, `finalq.py`). Same rules, stop rule, class key (y mod 4) and checks 1 and 2; nothing relaxed.
+
+**Builds read per mode** (the route pattern `ramp-(\w+?)-` counts sdpoldq):
+
+| step | sdpold | sdpoldq | sdpold forced | total |
+|---|---|---|---|---|
+| codes (measurement halves) | 2,400 | 1,680 | 1,440 | 5,520 |
+| pool X13 | 2,400 | 1,680 | 1,545 | 5,625 |
+| pool X25 | 2,400 | 1,680 | 1,150 | 5,230 |
+
+**Chain steps:**
+- Codes: 2,997 switches measured; controls A and B pass. Ownership: 1,338 two-cell codes.
+- Checks 1 + 2: 586 of 1,338 ok.
+- Pool controls: every class back on all four variants (X13 115 classes, X25 106).
+
+**Results, after checks 1 + 2** (`x13_out_candidates.json.gz`, `x25_out_candidates.json.gz`; `out_cover.txt` per position):
+
+| | X13 | X25 |
+|---|---|---|
+| **in** | **207** (26 before) | **196** (13 before) |
+| out: third cell | 25 (127 before) | 19 (120 before) |
+| out: check 1 (no block / cell outside the block) | 327 | 320 |
+| out: class too small to pool | 36 | 43 |
+| out: held | 13 | 7 |
+| thin | 72 | 73 |
+
+- **Still no position has 2 or more in for every buffer I18..I26** (X13 0 of 28, X25 0 of 28).
+- The main reason is now check 1: many main outputs go into R4 wires with no ROM input into the wire or its other-column twin, so there is no block to check against.
+- X13 Y9-Y11 short buffers, every destination with its uses and reason: `out_short_x13_y9_11.txt`.
+
+**Recheck of every "in" switch** (Tycho's item 3; `scripts/recheck.py`, `recheck_all.json`):
+- Scope: the four files, inputs (x13/x25_entry_candidates) and outputs (these), 1,329 "in" switches.
+- Sweep and dual computed over all 10,855 builds: sdpold 4,800, sdpoldq 3,360, forced 2,695.
+- **Worse verdicts: 0.**
+- Control: C4_X12_Y8 I18 -> LI_X13_Y9 I65 (out, see the note above) fed in as "in" is caught, with dual k = 7 of 10,704.
+
 ## X25 with three-cell write-enable codes (1 Jan 03:05)
 
 `x25_entry_candidates.json.gz` now has this result: same procedure and write-enable rule as X13 below.

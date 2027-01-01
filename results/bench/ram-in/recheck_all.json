@@ -1,0 +1,12061 @@
+{
+"_what": "ram106-run/recheck.py (Tycho 1 Jan): every \"in\" switch of the four RAM files (x13/x25 entry = inputs, x13/x25 out = outputs),\nsweep and dual over ALL builds now on disk (ramp sdpold + sdpoldq, forced, top-up; both halves).\nsweep: every code cell set in every use; dual: per cell, builds where the destination is undriven (no route into it at\nall) with the cell set, baseline-set cells excepted; a worse verdict = sweep flag or any dual > 0.\n  recheck.py X13_ENTRY X25_ENTRY X13_OUT X25_OUT OUT.json",
+"builds read per mode": {
+"sdpold": 4800,
+"sdpoldq": 3360,
+"sdpold forced": 2695
+},
+"worse": [],
+"switches": {
+"C4_X12_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I51": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10695
+},
+"C4_X12_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I58": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10535
+},
+"C4_X12_Y10_N0_I23->LOCAL_INTERCONNECT_X13_Y10_N0_I78": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10669
+},
+"C4_X12_Y11_N0_I19->LOCAL_INTERCONNECT_X13_Y11_N0_I68": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10621
+},
+"C4_X12_Y6_N0_I11->LOCAL_INTERCONNECT_X13_Y9_N0_I76": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10639
+},
+"C4_X12_Y6_N0_I9->LOCAL_INTERCONNECT_X13_Y9_N0_I26": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10504
+},
+"C4_X12_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y9_N0_I51": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10663
+},
+"C4_X12_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I24": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10694
+},
+"C4_X12_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I68": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10607
+},
+"C4_X12_Y9_N0_I23->LOCAL_INTERCONNECT_X13_Y9_N0_I78": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10648
+},
+"C4_X13_Y10_N0_I12->LOCAL_INTERCONNECT_X13_Y10_N0_I0": {
+"uses": 43,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10418
+},
+"C4_X13_Y10_N0_I12->LOCAL_INTERCONNECT_X13_Y10_N0_I40": {
+"uses": 106,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10350
+},
+"C4_X13_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I41": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10293
+},
+"C4_X13_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I42": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"C4_X13_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y11_N0_I41": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10333
+},
+"C4_X13_Y10_N0_I14->LOCAL_INTERCONNECT_X13_Y10_N0_I3": {
+"uses": 99,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10184
+},
+"C4_X13_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I4": {
+"uses": 108,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10202
+},
+"C4_X13_Y10_N0_I16->LOCAL_INTERCONNECT_X13_Y10_N0_I5": {
+"uses": 50,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10226
+},
+"C4_X13_Y10_N0_I16->LOCAL_INTERCONNECT_X13_Y10_N0_I6": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10259
+},
+"C4_X13_Y10_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I7": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10306
+},
+"C4_X13_Y10_N0_I18->LOCAL_INTERCONNECT_X13_Y10_N0_I9": {
+"uses": 136,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"C4_X13_Y10_N0_I20->LOCAL_INTERCONNECT_X13_Y10_N0_I11": {
+"uses": 104,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10165
+},
+"C4_X13_Y10_N0_I20->LOCAL_INTERCONNECT_X13_Y11_N0_I11": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10181
+},
+"C4_X13_Y10_N0_I21->LOCAL_INTERCONNECT_X13_Y10_N0_I12": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10219
+},
+"C4_X13_Y10_N0_I22->LOCAL_INTERCONNECT_X13_Y10_N0_I44": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10292
+},
+"C4_X13_Y10_N0_I22->LOCAL_INTERCONNECT_X13_Y11_N0_I44": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10381
+},
+"C4_X13_Y10_N0_I22->LOCAL_INTERCONNECT_X13_Y11_N0_I45": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10384
+},
+"C4_X13_Y10_N0_I23->LOCAL_INTERCONNECT_X13_Y10_N0_I47": {
+"uses": 126,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10307
+},
+"C4_X13_Y10_N0_I23->LOCAL_INTERCONNECT_X13_Y11_N0_I47": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"C4_X13_Y10_N0_I8->LOCAL_INTERCONNECT_X13_Y11_N0_I4": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10207
+},
+"C4_X13_Y11_N0_I12->LOCAL_INTERCONNECT_X13_Y11_N0_I0": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"C4_X13_Y11_N0_I12->LOCAL_INTERCONNECT_X13_Y11_N0_I40": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10397
+},
+"C4_X13_Y11_N0_I13->LOCAL_INTERCONNECT_X13_Y11_N0_I41": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10333
+},
+"C4_X13_Y11_N0_I13->LOCAL_INTERCONNECT_X13_Y11_N0_I42": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10345
+},
+"C4_X13_Y11_N0_I14->LOCAL_INTERCONNECT_X13_Y11_N0_I3": {
+"uses": 72,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10215
+},
+"C4_X13_Y11_N0_I15->LOCAL_INTERCONNECT_X13_Y11_N0_I4": {
+"uses": 88,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10207
+},
+"C4_X13_Y11_N0_I16->LOCAL_INTERCONNECT_X13_Y11_N0_I6": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"C4_X13_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I9": {
+"uses": 91,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10264
+},
+"C4_X13_Y11_N0_I20->LOCAL_INTERCONNECT_X13_Y11_N0_I11": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10181
+},
+"C4_X13_Y11_N0_I21->LOCAL_INTERCONNECT_X13_Y11_N0_I12": {
+"uses": 97,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"C4_X13_Y11_N0_I23->LOCAL_INTERCONNECT_X13_Y11_N0_I47": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"C4_X13_Y6_N0_I1->LOCAL_INTERCONNECT_X13_Y9_N0_I41": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10267
+},
+"C4_X13_Y6_N0_I10->LOCAL_INTERCONNECT_X13_Y9_N0_I44": {
+"uses": 166,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10259
+},
+"C4_X13_Y6_N0_I11->LOCAL_INTERCONNECT_X13_Y9_N0_I46": {
+"uses": 105,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10263
+},
+"C4_X13_Y6_N0_I2->LOCAL_INTERCONNECT_X13_Y9_N0_I2": {
+"uses": 142,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10171
+},
+"C4_X13_Y6_N0_I7->LOCAL_INTERCONNECT_X13_Y9_N0_I10": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10125
+},
+"C4_X13_Y6_N0_I8->LOCAL_INTERCONNECT_X13_Y9_N0_I11": {
+"uses": 139,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10086
+},
+"C4_X13_Y6_N0_I9->LOCAL_INTERCONNECT_X13_Y9_N0_I12": {
+"uses": 135,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10138
+},
+"C4_X13_Y7_N0_I0->LOCAL_INTERCONNECT_X13_Y9_N0_I38": {
+"uses": 121,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10305
+},
+"C4_X13_Y7_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I41": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10293
+},
+"C4_X13_Y7_N0_I1->LOCAL_INTERCONNECT_X13_Y9_N0_I40": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10352
+},
+"C4_X13_Y7_N0_I1->LOCAL_INTERCONNECT_X13_Y9_N0_I41": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10267
+},
+"C4_X13_Y7_N0_I10->LOCAL_INTERCONNECT_X13_Y10_N0_I44": {
+"uses": 164,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10292
+},
+"C4_X13_Y7_N0_I10->LOCAL_INTERCONNECT_X13_Y9_N0_I13": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10483
+},
+"C4_X13_Y7_N0_I10->LOCAL_INTERCONNECT_X13_Y9_N0_I43": {
+"uses": 101,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10322
+},
+"C4_X13_Y7_N0_I11->LOCAL_INTERCONNECT_X13_Y10_N0_I46": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10398
+},
+"C4_X13_Y7_N0_I11->LOCAL_INTERCONNECT_X13_Y9_N0_I46": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10263
+},
+"C4_X13_Y7_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I11": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10086
+},
+"C4_X13_Y7_N0_I2->LOCAL_INTERCONNECT_X13_Y10_N0_I2": {
+"uses": 113,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10235
+},
+"C4_X13_Y7_N0_I2->LOCAL_INTERCONNECT_X13_Y9_N0_I2": {
+"uses": 88,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10171
+},
+"C4_X13_Y7_N0_I5->LOCAL_INTERCONNECT_X13_Y9_N0_I6": {
+"uses": 84,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"C4_X13_Y7_N0_I7->LOCAL_INTERCONNECT_X13_Y10_N0_I10": {
+"uses": 112,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10162
+},
+"C4_X13_Y7_N0_I8->LOCAL_INTERCONNECT_X13_Y10_N0_I11": {
+"uses": 125,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10165
+},
+"C4_X13_Y7_N0_I8->LOCAL_INTERCONNECT_X13_Y9_N0_I11": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10086
+},
+"C4_X13_Y7_N0_I9->LOCAL_INTERCONNECT_X13_Y10_N0_I12": {
+"uses": 137,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10219
+},
+"C4_X13_Y8_N0_I0->LOCAL_INTERCONNECT_X13_Y10_N0_I38": {
+"uses": 83,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10285
+},
+"C4_X13_Y8_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I40": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10350
+},
+"C4_X13_Y8_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I41": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10293
+},
+"C4_X13_Y8_N0_I1->LOCAL_INTERCONNECT_X13_Y11_N0_I41": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10333
+},
+"C4_X13_Y8_N0_I10->LOCAL_INTERCONNECT_X13_Y10_N0_I13": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10509
+},
+"C4_X13_Y8_N0_I10->LOCAL_INTERCONNECT_X13_Y10_N0_I43": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10366
+},
+"C4_X13_Y8_N0_I10->LOCAL_INTERCONNECT_X13_Y11_N0_I44": {
+"uses": 112,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10381
+},
+"C4_X13_Y8_N0_I11->LOCAL_INTERCONNECT_X13_Y10_N0_I46": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10398
+},
+"C4_X13_Y8_N0_I11->LOCAL_INTERCONNECT_X13_Y11_N0_I46": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10366
+},
+"C4_X13_Y8_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I11": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10165
+},
+"C4_X13_Y8_N0_I17->LOCAL_INTERCONNECT_X13_Y9_N0_I7": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10197
+},
+"C4_X13_Y8_N0_I2->LOCAL_INTERCONNECT_X13_Y10_N0_I2": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10235
+},
+"C4_X13_Y8_N0_I2->LOCAL_INTERCONNECT_X13_Y11_N0_I2": {
+"uses": 113,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10240
+},
+"C4_X13_Y8_N0_I20->LOCAL_INTERCONNECT_X13_Y9_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10086
+},
+"C4_X13_Y8_N0_I22->LOCAL_INTERCONNECT_X13_Y9_N0_I45": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10361
+},
+"C4_X13_Y8_N0_I23->LOCAL_INTERCONNECT_X13_Y9_N0_I47": {
+"uses": 97,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10204
+},
+"C4_X13_Y8_N0_I5->LOCAL_INTERCONNECT_X13_Y10_N0_I6": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10259
+},
+"C4_X13_Y8_N0_I7->LOCAL_INTERCONNECT_X13_Y11_N0_I10": {
+"uses": 113,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10193
+},
+"C4_X13_Y8_N0_I8->LOCAL_INTERCONNECT_X13_Y10_N0_I11": {
+"uses": 85,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10165
+},
+"C4_X13_Y8_N0_I8->LOCAL_INTERCONNECT_X13_Y11_N0_I11": {
+"uses": 113,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10181
+},
+"C4_X13_Y8_N0_I8->LOCAL_INTERCONNECT_X13_Y9_N0_I4": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10117
+},
+"C4_X13_Y8_N0_I9->LOCAL_INTERCONNECT_X13_Y11_N0_I12": {
+"uses": 143,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"C4_X13_Y9_N0_I0->LOCAL_INTERCONNECT_X13_Y11_N0_I38": {
+"uses": 102,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"C4_X13_Y9_N0_I1->LOCAL_INTERCONNECT_X13_Y11_N0_I41": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10333
+},
+"C4_X13_Y9_N0_I10->LOCAL_INTERCONNECT_X13_Y11_N0_I13": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10515
+},
+"C4_X13_Y9_N0_I10->LOCAL_INTERCONNECT_X13_Y11_N0_I43": {
+"uses": 133,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10376
+},
+"C4_X13_Y9_N0_I11->LOCAL_INTERCONNECT_X13_Y11_N0_I46": {
+"uses": 106,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10366
+},
+"C4_X13_Y9_N0_I12->LOCAL_INTERCONNECT_X13_Y9_N0_I0": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10405
+},
+"C4_X13_Y9_N0_I12->LOCAL_INTERCONNECT_X13_Y9_N0_I40": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10352
+},
+"C4_X13_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I41": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10293
+},
+"C4_X13_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y9_N0_I41": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10267
+},
+"C4_X13_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y9_N0_I42": {
+"uses": 112,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10260
+},
+"C4_X13_Y9_N0_I14->LOCAL_INTERCONNECT_X13_Y9_N0_I3": {
+"uses": 110,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10135
+},
+"C4_X13_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y11_N0_I11": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10181
+},
+"C4_X13_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I4": {
+"uses": 106,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10117
+},
+"C4_X13_Y9_N0_I16->LOCAL_INTERCONNECT_X13_Y9_N0_I5": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10163
+},
+"C4_X13_Y9_N0_I16->LOCAL_INTERCONNECT_X13_Y9_N0_I6": {
+"uses": 83,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"C4_X13_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y10_N0_I7": {
+"uses": 87,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10255
+},
+"C4_X13_Y9_N0_I18->LOCAL_INTERCONNECT_X13_Y9_N0_I9": {
+"uses": 115,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10158
+},
+"C4_X13_Y9_N0_I2->LOCAL_INTERCONNECT_X13_Y11_N0_I2": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10240
+},
+"C4_X13_Y9_N0_I20->LOCAL_INTERCONNECT_X13_Y10_N0_I11": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10165
+},
+"C4_X13_Y9_N0_I20->LOCAL_INTERCONNECT_X13_Y9_N0_I11": {
+"uses": 104,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10086
+},
+"C4_X13_Y9_N0_I21->LOCAL_INTERCONNECT_X13_Y9_N0_I12": {
+"uses": 96,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10138
+},
+"C4_X13_Y9_N0_I22->LOCAL_INTERCONNECT_X13_Y10_N0_I44": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10292
+},
+"C4_X13_Y9_N0_I22->LOCAL_INTERCONNECT_X13_Y10_N0_I45": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10337
+},
+"C4_X13_Y9_N0_I22->LOCAL_INTERCONNECT_X13_Y9_N0_I44": {
+"uses": 50,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10259
+},
+"C4_X13_Y9_N0_I23->LOCAL_INTERCONNECT_X13_Y10_N0_I47": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10307
+},
+"C4_X13_Y9_N0_I23->LOCAL_INTERCONNECT_X13_Y9_N0_I47": {
+"uses": 127,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10204
+},
+"C4_X13_Y9_N0_I5->LOCAL_INTERCONNECT_X13_Y11_N0_I6": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"C4_X13_Y9_N0_I8->LOCAL_INTERCONNECT_X13_Y10_N0_I4": {
+"uses": 53,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10202
+},
+"C4_X13_Y9_N0_I8->LOCAL_INTERCONNECT_X13_Y11_N0_I11": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10181
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I16->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I18->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I20->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I22->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I31->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I33->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I35->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I54->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I68->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I74->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I76->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I79->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y10_N0_I83->M4K_LEFT_CONTROL_INPUT_X13_Y10_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10028
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I18->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I22->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I31->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I33->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I35->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I66->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I68->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I71->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I73->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I74->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I76->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I79->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y11_N0_I83->M4K_LEFT_CONTROL_INPUT_X13_Y11_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10057
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I16->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I18->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I20->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I22->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I25->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I26->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I29->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I31->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I33->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I35->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I49->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I53->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I54->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I56->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I58->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I65->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I66->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I68->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I71->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I73->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I74->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I76->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I78->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I79->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"LOCAL_INTERCONNECT_X13_Y9_N0_I83->M4K_LEFT_CONTROL_INPUT_X13_Y9_N0_I11": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 9958
+},
+"R4_X10_Y10_N0_I0->LOCAL_INTERCONNECT_X13_Y10_N0_I0": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10418
+},
+"R4_X10_Y10_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I1": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10516
+},
+"R4_X10_Y10_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I41": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10293
+},
+"R4_X10_Y10_N0_I14->LOCAL_INTERCONNECT_X13_Y10_N0_I13": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10509
+},
+"R4_X10_Y10_N0_I14->LOCAL_INTERCONNECT_X13_Y10_N0_I44": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10292
+},
+"R4_X10_Y10_N0_I14->LOCAL_INTERCONNECT_X13_Y10_N0_I45": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10337
+},
+"R4_X10_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I46": {
+"uses": 104,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10398
+},
+"R4_X10_Y10_N0_I3->LOCAL_INTERCONNECT_X13_Y10_N0_I3": {
+"uses": 93,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10184
+},
+"R4_X10_Y10_N0_I5->LOCAL_INTERCONNECT_X13_Y10_N0_I5": {
+"uses": 86,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10226
+},
+"R4_X10_Y10_N0_I7->LOCAL_INTERCONNECT_X13_Y10_N0_I7": {
+"uses": 108,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10255
+},
+"R4_X10_Y10_N0_I9->LOCAL_INTERCONNECT_X13_Y10_N0_I9": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"R4_X10_Y11_N0_I0->LOCAL_INTERCONNECT_X13_Y11_N0_I0": {
+"uses": 43,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"R4_X10_Y11_N0_I1->LOCAL_INTERCONNECT_X13_Y11_N0_I1": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10484
+},
+"R4_X10_Y11_N0_I1->LOCAL_INTERCONNECT_X13_Y11_N0_I41": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10333
+},
+"R4_X10_Y11_N0_I10->LOCAL_INTERCONNECT_X13_Y11_N0_I10": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10193
+},
+"R4_X10_Y11_N0_I14->LOCAL_INTERCONNECT_X13_Y11_N0_I45": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10384
+},
+"R4_X10_Y11_N0_I15->LOCAL_INTERCONNECT_X13_Y11_N0_I46": {
+"uses": 120,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10366
+},
+"R4_X10_Y11_N0_I3->LOCAL_INTERCONNECT_X13_Y11_N0_I3": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10215
+},
+"R4_X10_Y11_N0_I5->LOCAL_INTERCONNECT_X13_Y11_N0_I5": {
+"uses": 88,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10179
+},
+"R4_X10_Y11_N0_I7->LOCAL_INTERCONNECT_X13_Y11_N0_I7": {
+"uses": 74,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10306
+},
+"R4_X10_Y11_N0_I9->LOCAL_INTERCONNECT_X13_Y11_N0_I9": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10264
+},
+"R4_X10_Y9_N0_I0->LOCAL_INTERCONNECT_X13_Y9_N0_I0": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10405
+},
+"R4_X10_Y9_N0_I1->LOCAL_INTERCONNECT_X13_Y9_N0_I1": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10423
+},
+"R4_X10_Y9_N0_I1->LOCAL_INTERCONNECT_X13_Y9_N0_I41": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10267
+},
+"R4_X10_Y9_N0_I10->LOCAL_INTERCONNECT_X13_Y9_N0_I10": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10125
+},
+"R4_X10_Y9_N0_I14->LOCAL_INTERCONNECT_X13_Y9_N0_I13": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10483
+},
+"R4_X10_Y9_N0_I14->LOCAL_INTERCONNECT_X13_Y9_N0_I43": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10322
+},
+"R4_X10_Y9_N0_I14->LOCAL_INTERCONNECT_X13_Y9_N0_I45": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10361
+},
+"R4_X10_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I46": {
+"uses": 190,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10263
+},
+"R4_X10_Y9_N0_I2->LOCAL_INTERCONNECT_X13_Y9_N0_I52": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10549
+},
+"R4_X10_Y9_N0_I3->LOCAL_INTERCONNECT_X13_Y9_N0_I3": {
+"uses": 112,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10135
+},
+"R4_X10_Y9_N0_I5->LOCAL_INTERCONNECT_X13_Y9_N0_I5": {
+"uses": 85,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10163
+},
+"R4_X10_Y9_N0_I7->LOCAL_INTERCONNECT_X13_Y9_N0_I7": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10197
+},
+"R4_X10_Y9_N0_I9->LOCAL_INTERCONNECT_X13_Y9_N0_I9": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10158
+},
+"R4_X11_Y10_N0_I0->LOCAL_INTERCONNECT_X13_Y10_N0_I39": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10370
+},
+"R4_X11_Y10_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I42": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X11_Y10_N0_I10->LOCAL_INTERCONNECT_X13_Y10_N0_I10": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10162
+},
+"R4_X11_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I12": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10219
+},
+"R4_X11_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I73": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10700
+},
+"R4_X11_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I14": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10475
+},
+"R4_X11_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I46": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10398
+},
+"R4_X11_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I47": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10307
+},
+"R4_X11_Y10_N0_I17->LOCAL_INTERCONNECT_X13_Y10_N0_I38": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10285
+},
+"R4_X11_Y10_N0_I17->LOCAL_INTERCONNECT_X13_Y10_N0_I48": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10704
+},
+"R4_X11_Y10_N0_I18->LOCAL_INTERCONNECT_X13_Y10_N0_I40": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10350
+},
+"R4_X11_Y10_N0_I19->LOCAL_INTERCONNECT_X13_Y10_N0_I42": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X11_Y10_N0_I2->LOCAL_INTERCONNECT_X13_Y10_N0_I52": {
+"uses": 96,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10572
+},
+"R4_X11_Y10_N0_I20->LOCAL_INTERCONNECT_X13_Y10_N0_I54": {
+"uses": 102,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10493
+},
+"R4_X11_Y10_N0_I23->LOCAL_INTERCONNECT_X13_Y10_N0_I20": {
+"uses": 87,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10561
+},
+"R4_X11_Y10_N0_I27->LOCAL_INTERCONNECT_X13_Y10_N0_I68": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10625
+},
+"R4_X11_Y10_N0_I30->LOCAL_INTERCONNECT_X13_Y10_N0_I43": {
+"uses": 53,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10366
+},
+"R4_X11_Y10_N0_I30->LOCAL_INTERCONNECT_X13_Y10_N0_I74": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10642
+},
+"R4_X11_Y10_N0_I32->LOCAL_INTERCONNECT_X13_Y10_N0_I14": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10475
+},
+"R4_X11_Y10_N0_I32->LOCAL_INTERCONNECT_X13_Y10_N0_I29": {
+"uses": 74,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10597
+},
+"R4_X11_Y10_N0_I32->LOCAL_INTERCONNECT_X13_Y10_N0_I78": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10669
+},
+"R4_X11_Y10_N0_I4->LOCAL_INTERCONNECT_X13_Y10_N0_I4": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10202
+},
+"R4_X11_Y10_N0_I5->LOCAL_INTERCONNECT_X13_Y10_N0_I5": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10226
+},
+"R4_X11_Y10_N0_I6->LOCAL_INTERCONNECT_X13_Y10_N0_I6": {
+"uses": 74,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10259
+},
+"R4_X11_Y10_N0_I8->LOCAL_INTERCONNECT_X13_Y10_N0_I8": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10272
+},
+"R4_X11_Y10_N0_I9->LOCAL_INTERCONNECT_X13_Y10_N0_I9": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"R4_X11_Y11_N0_I0->LOCAL_INTERCONNECT_X13_Y11_N0_I39": {
+"uses": 75,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10401
+},
+"R4_X11_Y11_N0_I10->LOCAL_INTERCONNECT_X13_Y11_N0_I10": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10193
+},
+"R4_X11_Y11_N0_I13->LOCAL_INTERCONNECT_X13_Y11_N0_I12": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"R4_X11_Y11_N0_I15->LOCAL_INTERCONNECT_X13_Y11_N0_I14": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10439
+},
+"R4_X11_Y11_N0_I15->LOCAL_INTERCONNECT_X13_Y11_N0_I46": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10366
+},
+"R4_X11_Y11_N0_I15->LOCAL_INTERCONNECT_X13_Y11_N0_I47": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X11_Y11_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I0": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"R4_X11_Y11_N0_I19->LOCAL_INTERCONNECT_X13_Y11_N0_I42": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10345
+},
+"R4_X11_Y11_N0_I2->LOCAL_INTERCONNECT_X13_Y11_N0_I2": {
+"uses": 102,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10240
+},
+"R4_X11_Y11_N0_I2->LOCAL_INTERCONNECT_X13_Y11_N0_I52": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10603
+},
+"R4_X11_Y11_N0_I21->LOCAL_INTERCONNECT_X13_Y11_N0_I56": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10709
+},
+"R4_X11_Y11_N0_I23->LOCAL_INTERCONNECT_X13_Y11_N0_I20": {
+"uses": 100,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10526
+},
+"R4_X11_Y11_N0_I30->LOCAL_INTERCONNECT_X13_Y11_N0_I43": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10376
+},
+"R4_X11_Y11_N0_I32->LOCAL_INTERCONNECT_X13_Y11_N0_I14": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10439
+},
+"R4_X11_Y11_N0_I4->LOCAL_INTERCONNECT_X13_Y11_N0_I4": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10207
+},
+"R4_X11_Y11_N0_I5->LOCAL_INTERCONNECT_X13_Y11_N0_I5": {
+"uses": 83,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10179
+},
+"R4_X11_Y11_N0_I6->LOCAL_INTERCONNECT_X13_Y11_N0_I6": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"R4_X11_Y11_N0_I8->LOCAL_INTERCONNECT_X13_Y11_N0_I8": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10253
+},
+"R4_X11_Y11_N0_I9->LOCAL_INTERCONNECT_X13_Y11_N0_I9": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10264
+},
+"R4_X11_Y9_N0_I0->LOCAL_INTERCONNECT_X13_Y9_N0_I39": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X11_Y9_N0_I10->LOCAL_INTERCONNECT_X13_Y9_N0_I10": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10125
+},
+"R4_X11_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y9_N0_I12": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10138
+},
+"R4_X11_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y9_N0_I73": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10661
+},
+"R4_X11_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I14": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10424
+},
+"R4_X11_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I46": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10263
+},
+"R4_X11_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I47": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10204
+},
+"R4_X11_Y9_N0_I16->LOCAL_INTERCONNECT_X13_Y9_N0_I54": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10476
+},
+"R4_X11_Y9_N0_I16->LOCAL_INTERCONNECT_X13_Y9_N0_I55": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10646
+},
+"R4_X11_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y9_N0_I38": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10305
+},
+"R4_X11_Y9_N0_I18->LOCAL_INTERCONNECT_X13_Y9_N0_I40": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10352
+},
+"R4_X11_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I2": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10171
+},
+"R4_X11_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I42": {
+"uses": 53,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10260
+},
+"R4_X11_Y9_N0_I2->LOCAL_INTERCONNECT_X13_Y9_N0_I2": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10171
+},
+"R4_X11_Y9_N0_I2->LOCAL_INTERCONNECT_X13_Y9_N0_I52": {
+"uses": 90,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10549
+},
+"R4_X11_Y9_N0_I20->LOCAL_INTERCONNECT_X13_Y9_N0_I54": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10476
+},
+"R4_X11_Y9_N0_I23->LOCAL_INTERCONNECT_X13_Y9_N0_I20": {
+"uses": 96,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10544
+},
+"R4_X11_Y9_N0_I24->LOCAL_INTERCONNECT_X13_Y9_N0_I62": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10543
+},
+"R4_X11_Y9_N0_I27->LOCAL_INTERCONNECT_X13_Y9_N0_I68": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10607
+},
+"R4_X11_Y9_N0_I30->LOCAL_INTERCONNECT_X13_Y9_N0_I27": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10567
+},
+"R4_X11_Y9_N0_I30->LOCAL_INTERCONNECT_X13_Y9_N0_I43": {
+"uses": 72,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10322
+},
+"R4_X11_Y9_N0_I30->LOCAL_INTERCONNECT_X13_Y9_N0_I74": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10605
+},
+"R4_X11_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I14": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10424
+},
+"R4_X11_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I29": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10622
+},
+"R4_X11_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I47": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10204
+},
+"R4_X11_Y9_N0_I33->LOCAL_INTERCONNECT_X13_Y9_N0_I71": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10612
+},
+"R4_X11_Y9_N0_I4->LOCAL_INTERCONNECT_X13_Y9_N0_I4": {
+"uses": 96,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10117
+},
+"R4_X11_Y9_N0_I4->LOCAL_INTERCONNECT_X13_Y9_N0_I56": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10643
+},
+"R4_X11_Y9_N0_I4->LOCAL_INTERCONNECT_X13_Y9_N0_I57": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10667
+},
+"R4_X11_Y9_N0_I5->LOCAL_INTERCONNECT_X13_Y9_N0_I5": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10163
+},
+"R4_X11_Y9_N0_I6->LOCAL_INTERCONNECT_X13_Y9_N0_I6": {
+"uses": 81,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"R4_X11_Y9_N0_I7->LOCAL_INTERCONNECT_X13_Y9_N0_I33": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10741
+},
+"R4_X11_Y9_N0_I8->LOCAL_INTERCONNECT_X13_Y9_N0_I8": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"R4_X11_Y9_N0_I9->LOCAL_INTERCONNECT_X13_Y9_N0_I9": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10158
+},
+"R4_X12_Y10_N0_I0->LOCAL_INTERCONNECT_X13_Y10_N0_I0": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10418
+},
+"R4_X12_Y10_N0_I0->LOCAL_INTERCONNECT_X13_Y10_N0_I39": {
+"uses": 115,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10370
+},
+"R4_X12_Y10_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I1": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10516
+},
+"R4_X12_Y10_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I41": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10293
+},
+"R4_X12_Y10_N0_I1->LOCAL_INTERCONNECT_X13_Y10_N0_I42": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X12_Y10_N0_I11->LOCAL_INTERCONNECT_X13_Y10_N0_I11": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10165
+},
+"R4_X12_Y10_N0_I12->LOCAL_INTERCONNECT_X13_Y10_N0_I71": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10639
+},
+"R4_X12_Y10_N0_I12->LOCAL_INTERCONNECT_X13_Y10_N0_I72": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10704
+},
+"R4_X12_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I12": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10219
+},
+"R4_X12_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I74": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10642
+},
+"R4_X12_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I46": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10398
+},
+"R4_X12_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I78": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10669
+},
+"R4_X12_Y10_N0_I17->LOCAL_INTERCONNECT_X13_Y10_N0_I38": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10285
+},
+"R4_X12_Y10_N0_I17->LOCAL_INTERCONNECT_X13_Y10_N0_I39": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10370
+},
+"R4_X12_Y10_N0_I18->LOCAL_INTERCONNECT_X13_Y10_N0_I40": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10350
+},
+"R4_X12_Y10_N0_I21->LOCAL_INTERCONNECT_X13_Y10_N0_I4": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10202
+},
+"R4_X12_Y10_N0_I21->LOCAL_INTERCONNECT_X13_Y10_N0_I56": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10666
+},
+"R4_X12_Y10_N0_I21->LOCAL_INTERCONNECT_X13_Y10_N0_I57": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10698
+},
+"R4_X12_Y10_N0_I23->LOCAL_INTERCONNECT_X13_Y10_N0_I60": {
+"uses": 50,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10742
+},
+"R4_X12_Y10_N0_I3->LOCAL_INTERCONNECT_X13_Y10_N0_I3": {
+"uses": 89,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10184
+},
+"R4_X12_Y10_N0_I3->LOCAL_INTERCONNECT_X13_Y10_N0_I31": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10720
+},
+"R4_X12_Y10_N0_I31->LOCAL_INTERCONNECT_X13_Y10_N0_I45": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10337
+},
+"R4_X12_Y10_N0_I32->LOCAL_INTERCONNECT_X13_Y10_N0_I46": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10398
+},
+"R4_X12_Y10_N0_I32->LOCAL_INTERCONNECT_X13_Y10_N0_I47": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10307
+},
+"R4_X12_Y10_N0_I32->LOCAL_INTERCONNECT_X13_Y10_N0_I77": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10724
+},
+"R4_X12_Y10_N0_I7->LOCAL_INTERCONNECT_X13_Y10_N0_I7": {
+"uses": 50,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10255
+},
+"R4_X12_Y10_N0_I8->LOCAL_INTERCONNECT_X13_Y10_N0_I8": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10272
+},
+"R4_X12_Y11_N0_I0->LOCAL_INTERCONNECT_X13_Y11_N0_I0": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"R4_X12_Y11_N0_I0->LOCAL_INTERCONNECT_X13_Y11_N0_I39": {
+"uses": 94,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10401
+},
+"R4_X12_Y11_N0_I1->LOCAL_INTERCONNECT_X13_Y11_N0_I1": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10484
+},
+"R4_X12_Y11_N0_I1->LOCAL_INTERCONNECT_X13_Y11_N0_I41": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10333
+},
+"R4_X12_Y11_N0_I1->LOCAL_INTERCONNECT_X13_Y11_N0_I42": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10345
+},
+"R4_X12_Y11_N0_I11->LOCAL_INTERCONNECT_X13_Y11_N0_I11": {
+"uses": 85,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10181
+},
+"R4_X12_Y11_N0_I12->LOCAL_INTERCONNECT_X13_Y11_N0_I71": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10659
+},
+"R4_X12_Y11_N0_I13->LOCAL_INTERCONNECT_X13_Y11_N0_I12": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"R4_X12_Y11_N0_I15->LOCAL_INTERCONNECT_X13_Y11_N0_I46": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10366
+},
+"R4_X12_Y11_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I38": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X12_Y11_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I39": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10401
+},
+"R4_X12_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I1": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10484
+},
+"R4_X12_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I40": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10397
+},
+"R4_X12_Y11_N0_I19->LOCAL_INTERCONNECT_X13_Y11_N0_I53": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10641
+},
+"R4_X12_Y11_N0_I2->LOCAL_INTERCONNECT_X13_Y11_N0_I53": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10641
+},
+"R4_X12_Y11_N0_I21->LOCAL_INTERCONNECT_X13_Y11_N0_I4": {
+"uses": 43,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10207
+},
+"R4_X12_Y11_N0_I21->LOCAL_INTERCONNECT_X13_Y11_N0_I56": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10709
+},
+"R4_X12_Y11_N0_I29->LOCAL_INTERCONNECT_X13_Y11_N0_I26": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10556
+},
+"R4_X12_Y11_N0_I3->LOCAL_INTERCONNECT_X13_Y11_N0_I3": {
+"uses": 97,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10215
+},
+"R4_X12_Y11_N0_I31->LOCAL_INTERCONNECT_X13_Y11_N0_I45": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10384
+},
+"R4_X12_Y11_N0_I7->LOCAL_INTERCONNECT_X13_Y11_N0_I7": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10306
+},
+"R4_X12_Y11_N0_I8->LOCAL_INTERCONNECT_X13_Y11_N0_I8": {
+"uses": 80,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10253
+},
+"R4_X12_Y9_N0_I0->LOCAL_INTERCONNECT_X13_Y9_N0_I0": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10405
+},
+"R4_X12_Y9_N0_I0->LOCAL_INTERCONNECT_X13_Y9_N0_I39": {
+"uses": 120,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X12_Y9_N0_I1->LOCAL_INTERCONNECT_X13_Y9_N0_I1": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10423
+},
+"R4_X12_Y9_N0_I1->LOCAL_INTERCONNECT_X13_Y9_N0_I41": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10267
+},
+"R4_X12_Y9_N0_I1->LOCAL_INTERCONNECT_X13_Y9_N0_I42": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10260
+},
+"R4_X12_Y9_N0_I11->LOCAL_INTERCONNECT_X13_Y9_N0_I11": {
+"uses": 90,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10086
+},
+"R4_X12_Y9_N0_I11->LOCAL_INTERCONNECT_X13_Y9_N0_I70": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10541
+},
+"R4_X12_Y9_N0_I12->LOCAL_INTERCONNECT_X13_Y9_N0_I71": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10612
+},
+"R4_X12_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y9_N0_I12": {
+"uses": 107,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10138
+},
+"R4_X12_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y9_N0_I74": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10605
+},
+"R4_X12_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I46": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10263
+},
+"R4_X12_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I78": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10648
+},
+"R4_X12_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y9_N0_I38": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10305
+},
+"R4_X12_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y9_N0_I39": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X12_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y9_N0_I49": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10640
+},
+"R4_X12_Y9_N0_I18->LOCAL_INTERCONNECT_X13_Y9_N0_I0": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10405
+},
+"R4_X12_Y9_N0_I18->LOCAL_INTERCONNECT_X13_Y9_N0_I1": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10423
+},
+"R4_X12_Y9_N0_I18->LOCAL_INTERCONNECT_X13_Y9_N0_I40": {
+"uses": 43,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10352
+},
+"R4_X12_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I53": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10629
+},
+"R4_X12_Y9_N0_I2->LOCAL_INTERCONNECT_X13_Y9_N0_I53": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10629
+},
+"R4_X12_Y9_N0_I20->LOCAL_INTERCONNECT_X13_Y9_N0_I54": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10476
+},
+"R4_X12_Y9_N0_I21->LOCAL_INTERCONNECT_X13_Y9_N0_I4": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10117
+},
+"R4_X12_Y9_N0_I23->LOCAL_INTERCONNECT_X13_Y9_N0_I20": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10544
+},
+"R4_X12_Y9_N0_I29->LOCAL_INTERCONNECT_X13_Y9_N0_I26": {
+"uses": 100,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10504
+},
+"R4_X12_Y9_N0_I29->LOCAL_INTERCONNECT_X13_Y9_N0_I72": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10687
+},
+"R4_X12_Y9_N0_I3->LOCAL_INTERCONNECT_X13_Y9_N0_I3": {
+"uses": 105,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10135
+},
+"R4_X12_Y9_N0_I3->LOCAL_INTERCONNECT_X13_Y9_N0_I31": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10703
+},
+"R4_X12_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I14": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10424
+},
+"R4_X12_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I45": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10361
+},
+"R4_X12_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I47": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10204
+},
+"R4_X12_Y9_N0_I4->LOCAL_INTERCONNECT_X13_Y9_N0_I57": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10667
+},
+"R4_X12_Y9_N0_I5->LOCAL_INTERCONNECT_X13_Y9_N0_I59": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10703
+},
+"R4_X12_Y9_N0_I7->LOCAL_INTERCONNECT_X13_Y9_N0_I7": {
+"uses": 94,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10197
+},
+"R4_X12_Y9_N0_I8->LOCAL_INTERCONNECT_X13_Y9_N0_I8": {
+"uses": 128,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"R4_X13_Y10_N0_I0->LOCAL_INTERCONNECT_X13_Y10_N0_I38": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10285
+},
+"R4_X13_Y10_N0_I17->LOCAL_INTERCONNECT_X13_Y10_N0_I48": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10704
+},
+"R4_X13_Y10_N0_I18->LOCAL_INTERCONNECT_X13_Y10_N0_I40": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10350
+},
+"R4_X13_Y10_N0_I19->LOCAL_INTERCONNECT_X13_Y10_N0_I42": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X13_Y10_N0_I19->LOCAL_INTERCONNECT_X13_Y10_N0_I52": {
+"uses": 105,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10572
+},
+"R4_X13_Y10_N0_I20->LOCAL_INTERCONNECT_X13_Y10_N0_I54": {
+"uses": 126,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10493
+},
+"R4_X13_Y10_N0_I21->LOCAL_INTERCONNECT_X13_Y10_N0_I18": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10567
+},
+"R4_X13_Y10_N0_I22->LOCAL_INTERCONNECT_X13_Y10_N0_I58": {
+"uses": 101,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10535
+},
+"R4_X13_Y10_N0_I23->LOCAL_INTERCONNECT_X13_Y10_N0_I20": {
+"uses": 90,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10561
+},
+"R4_X13_Y10_N0_I26->LOCAL_INTERCONNECT_X13_Y10_N0_I23": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10590
+},
+"R4_X13_Y10_N0_I27->LOCAL_INTERCONNECT_X13_Y10_N0_I68": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10625
+},
+"R4_X13_Y10_N0_I28->LOCAL_INTERCONNECT_X13_Y10_N0_I70": {
+"uses": 102,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10573
+},
+"R4_X13_Y10_N0_I29->LOCAL_INTERCONNECT_X13_Y10_N0_I72": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10704
+},
+"R4_X13_Y10_N0_I29->LOCAL_INTERCONNECT_X13_Y10_N0_I73": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10700
+},
+"R4_X13_Y10_N0_I30->LOCAL_INTERCONNECT_X13_Y10_N0_I43": {
+"uses": 101,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10366
+},
+"R4_X13_Y10_N0_I30->LOCAL_INTERCONNECT_X13_Y10_N0_I74": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10642
+},
+"R4_X13_Y10_N0_I31->LOCAL_INTERCONNECT_X13_Y10_N0_I13": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10509
+},
+"R4_X13_Y10_N0_I31->LOCAL_INTERCONNECT_X13_Y10_N0_I28": {
+"uses": 121,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10587
+},
+"R4_X13_Y10_N0_I31->LOCAL_INTERCONNECT_X13_Y10_N0_I45": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10337
+},
+"R4_X13_Y10_N0_I32->LOCAL_INTERCONNECT_X13_Y10_N0_I78": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10669
+},
+"R4_X13_Y10_N0_I8->LOCAL_INTERCONNECT_X13_Y10_N0_I8": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10272
+},
+"R4_X13_Y11_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I0": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"R4_X13_Y11_N0_I17->LOCAL_INTERCONNECT_X13_Y11_N0_I39": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10401
+},
+"R4_X13_Y11_N0_I18->LOCAL_INTERCONNECT_X13_Y11_N0_I40": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10397
+},
+"R4_X13_Y11_N0_I19->LOCAL_INTERCONNECT_X13_Y11_N0_I42": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10345
+},
+"R4_X13_Y11_N0_I19->LOCAL_INTERCONNECT_X13_Y11_N0_I52": {
+"uses": 85,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10603
+},
+"R4_X13_Y11_N0_I22->LOCAL_INTERCONNECT_X13_Y11_N0_I58": {
+"uses": 109,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10544
+},
+"R4_X13_Y11_N0_I23->LOCAL_INTERCONNECT_X13_Y11_N0_I20": {
+"uses": 127,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10526
+},
+"R4_X13_Y11_N0_I24->LOCAL_INTERCONNECT_X13_Y11_N0_I62": {
+"uses": 102,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10559
+},
+"R4_X13_Y11_N0_I26->LOCAL_INTERCONNECT_X13_Y11_N0_I23": {
+"uses": 89,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10601
+},
+"R4_X13_Y11_N0_I27->LOCAL_INTERCONNECT_X13_Y11_N0_I68": {
+"uses": 75,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10621
+},
+"R4_X13_Y11_N0_I28->LOCAL_INTERCONNECT_X13_Y11_N0_I70": {
+"uses": 110,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10579
+},
+"R4_X13_Y11_N0_I29->LOCAL_INTERCONNECT_X13_Y11_N0_I72": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10694
+},
+"R4_X13_Y11_N0_I30->LOCAL_INTERCONNECT_X13_Y11_N0_I43": {
+"uses": 80,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10376
+},
+"R4_X13_Y11_N0_I30->LOCAL_INTERCONNECT_X13_Y11_N0_I74": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10632
+},
+"R4_X13_Y11_N0_I31->LOCAL_INTERCONNECT_X13_Y11_N0_I13": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10515
+},
+"R4_X13_Y11_N0_I31->LOCAL_INTERCONNECT_X13_Y11_N0_I28": {
+"uses": 89,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10617
+},
+"R4_X13_Y11_N0_I31->LOCAL_INTERCONNECT_X13_Y11_N0_I45": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10384
+},
+"R4_X13_Y11_N0_I33->LOCAL_INTERCONNECT_X13_Y11_N0_I71": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10659
+},
+"R4_X13_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y9_N0_I39": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X13_Y9_N0_I17->LOCAL_INTERCONNECT_X13_Y9_N0_I48": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10711
+},
+"R4_X13_Y9_N0_I18->LOCAL_INTERCONNECT_X13_Y9_N0_I50": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10717
+},
+"R4_X13_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I42": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10260
+},
+"R4_X13_Y9_N0_I19->LOCAL_INTERCONNECT_X13_Y9_N0_I52": {
+"uses": 100,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10549
+},
+"R4_X13_Y9_N0_I20->LOCAL_INTERCONNECT_X13_Y9_N0_I54": {
+"uses": 139,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10476
+},
+"R4_X13_Y9_N0_I21->LOCAL_INTERCONNECT_X13_Y9_N0_I18": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10575
+},
+"R4_X13_Y9_N0_I22->LOCAL_INTERCONNECT_X13_Y9_N0_I58": {
+"uses": 93,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10537
+},
+"R4_X13_Y9_N0_I23->LOCAL_INTERCONNECT_X13_Y9_N0_I20": {
+"uses": 103,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10544
+},
+"R4_X13_Y9_N0_I24->LOCAL_INTERCONNECT_X13_Y9_N0_I62": {
+"uses": 105,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10543
+},
+"R4_X13_Y9_N0_I25->LOCAL_INTERCONNECT_X13_Y9_N0_I64": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10700
+},
+"R4_X13_Y9_N0_I26->LOCAL_INTERCONNECT_X13_Y9_N0_I23": {
+"uses": 103,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10581
+},
+"R4_X13_Y9_N0_I26->LOCAL_INTERCONNECT_X13_Y9_N0_I66": {
+"uses": 91,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10561
+},
+"R4_X13_Y9_N0_I27->LOCAL_INTERCONNECT_X13_Y9_N0_I68": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10607
+},
+"R4_X13_Y9_N0_I28->LOCAL_INTERCONNECT_X13_Y9_N0_I70": {
+"uses": 101,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10541
+},
+"R4_X13_Y9_N0_I29->LOCAL_INTERCONNECT_X13_Y9_N0_I72": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10687
+},
+"R4_X13_Y9_N0_I30->LOCAL_INTERCONNECT_X13_Y9_N0_I43": {
+"uses": 104,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10322
+},
+"R4_X13_Y9_N0_I30->LOCAL_INTERCONNECT_X13_Y9_N0_I74": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10605
+},
+"R4_X13_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I13": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10483
+},
+"R4_X13_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I28": {
+"uses": 110,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10592
+},
+"R4_X13_Y9_N0_I31->LOCAL_INTERCONNECT_X13_Y9_N0_I45": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10361
+},
+"R4_X13_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I47": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10204
+},
+"R4_X13_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I78": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10648
+},
+"R4_X13_Y9_N0_I33->LOCAL_INTERCONNECT_X13_Y9_N0_I71": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10612
+},
+"R4_X14_Y10_N0_I20->LOCAL_INTERCONNECT_X13_Y10_N0_I2": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10235
+},
+"R4_X14_Y10_N0_I23->LOCAL_INTERCONNECT_X13_Y10_N0_I6": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10259
+},
+"R4_X14_Y10_N0_I25->LOCAL_INTERCONNECT_X13_Y10_N0_I8": {
+"uses": 81,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10272
+},
+"R4_X14_Y10_N0_I32->LOCAL_INTERCONNECT_X13_Y10_N0_I14": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10475
+},
+"R4_X14_Y11_N0_I23->LOCAL_INTERCONNECT_X13_Y11_N0_I6": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"R4_X14_Y11_N0_I24->LOCAL_INTERCONNECT_X13_Y11_N0_I7": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10306
+},
+"R4_X14_Y11_N0_I25->LOCAL_INTERCONNECT_X13_Y11_N0_I8": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10253
+},
+"R4_X14_Y11_N0_I32->LOCAL_INTERCONNECT_X13_Y11_N0_I14": {
+"uses": 53,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10439
+},
+"R4_X14_Y9_N0_I20->LOCAL_INTERCONNECT_X13_Y9_N0_I2": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10171
+},
+"R4_X14_Y9_N0_I23->LOCAL_INTERCONNECT_X13_Y9_N0_I6": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"R4_X14_Y9_N0_I24->LOCAL_INTERCONNECT_X13_Y9_N0_I7": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10197
+},
+"R4_X14_Y9_N0_I25->LOCAL_INTERCONNECT_X13_Y9_N0_I8": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"R4_X14_Y9_N0_I32->LOCAL_INTERCONNECT_X13_Y9_N0_I14": {
+"uses": 98,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10424
+},
+"R4_X9_Y10_N0_I0->LOCAL_INTERCONNECT_X13_Y10_N0_I15": {
+"uses": 114,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10627
+},
+"R4_X9_Y10_N0_I13->LOCAL_INTERCONNECT_X13_Y10_N0_I27": {
+"uses": 100,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10577
+},
+"R4_X9_Y10_N0_I15->LOCAL_INTERCONNECT_X13_Y10_N0_I29": {
+"uses": 153,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10597
+},
+"R4_X9_Y10_N0_I16->LOCAL_INTERCONNECT_X13_Y10_N0_I18": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10567
+},
+"R4_X9_Y10_N0_I2->LOCAL_INTERCONNECT_X13_Y10_N0_I17": {
+"uses": 131,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10578
+},
+"R4_X9_Y10_N0_I3->LOCAL_INTERCONNECT_X13_Y10_N0_I18": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10567
+},
+"R4_X9_Y10_N0_I4->LOCAL_INTERCONNECT_X13_Y10_N0_I18": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10567
+},
+"R4_X9_Y10_N0_I4->LOCAL_INTERCONNECT_X13_Y10_N0_I19": {
+"uses": 114,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10527
+},
+"R4_X9_Y10_N0_I9->LOCAL_INTERCONNECT_X13_Y10_N0_I22": {
+"uses": 82,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10554
+},
+"R4_X9_Y10_N0_I9->LOCAL_INTERCONNECT_X13_Y10_N0_I23": {
+"uses": 91,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10590
+},
+"R4_X9_Y11_N0_I0->LOCAL_INTERCONNECT_X13_Y11_N0_I15": {
+"uses": 115,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10634
+},
+"R4_X9_Y11_N0_I11->LOCAL_INTERCONNECT_X13_Y11_N0_I24": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10736
+},
+"R4_X9_Y11_N0_I13->LOCAL_INTERCONNECT_X13_Y11_N0_I27": {
+"uses": 101,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10596
+},
+"R4_X9_Y11_N0_I16->LOCAL_INTERCONNECT_X13_Y11_N0_I18": {
+"uses": 53,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10604
+},
+"R4_X9_Y11_N0_I2->LOCAL_INTERCONNECT_X13_Y11_N0_I17": {
+"uses": 86,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10639
+},
+"R4_X9_Y11_N0_I3->LOCAL_INTERCONNECT_X13_Y11_N0_I18": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10604
+},
+"R4_X9_Y11_N0_I4->LOCAL_INTERCONNECT_X13_Y11_N0_I18": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10604
+},
+"R4_X9_Y11_N0_I4->LOCAL_INTERCONNECT_X13_Y11_N0_I19": {
+"uses": 103,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10533
+},
+"R4_X9_Y11_N0_I9->LOCAL_INTERCONNECT_X13_Y11_N0_I22": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10595
+},
+"R4_X9_Y9_N0_I0->LOCAL_INTERCONNECT_X13_Y9_N0_I15": {
+"uses": 105,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10647
+},
+"R4_X9_Y9_N0_I10->LOCAL_INTERCONNECT_X13_Y9_N0_I24": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10694
+},
+"R4_X9_Y9_N0_I13->LOCAL_INTERCONNECT_X13_Y9_N0_I27": {
+"uses": 108,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10567
+},
+"R4_X9_Y9_N0_I15->LOCAL_INTERCONNECT_X13_Y9_N0_I29": {
+"uses": 118,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10622
+},
+"R4_X9_Y9_N0_I16->LOCAL_INTERCONNECT_X13_Y9_N0_I18": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10575
+},
+"R4_X9_Y9_N0_I2->LOCAL_INTERCONNECT_X13_Y9_N0_I17": {
+"uses": 104,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10593
+},
+"R4_X9_Y9_N0_I3->LOCAL_INTERCONNECT_X13_Y9_N0_I18": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10575
+},
+"R4_X9_Y9_N0_I4->LOCAL_INTERCONNECT_X13_Y9_N0_I18": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10575
+},
+"R4_X9_Y9_N0_I9->LOCAL_INTERCONNECT_X13_Y9_N0_I23": {
+"uses": 106,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10581
+},
+"C4_X24_Y10_N0_I12->LOCAL_INTERCONNECT_X25_Y10_N0_I50": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10626
+},
+"C4_X24_Y10_N0_I13->LOCAL_INTERCONNECT_X25_Y11_N0_I17": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10678
+},
+"C4_X24_Y10_N0_I14->LOCAL_INTERCONNECT_X25_Y10_N0_I54": {
+"uses": 88,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10589
+},
+"C4_X24_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I57": {
+"uses": 43,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10687
+},
+"C4_X24_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I57": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10690
+},
+"C4_X24_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I58": {
+"uses": 84,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10606
+},
+"C4_X24_Y10_N0_I18->LOCAL_INTERCONNECT_X25_Y10_N0_I65": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10721
+},
+"C4_X24_Y10_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I67": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10724
+},
+"C4_X24_Y10_N0_I20->LOCAL_INTERCONNECT_X25_Y10_N0_I70": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10650
+},
+"C4_X24_Y10_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I70": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10641
+},
+"C4_X24_Y10_N0_I22->LOCAL_INTERCONNECT_X25_Y10_N0_I76": {
+"uses": 82,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10561
+},
+"C4_X24_Y11_N0_I12->LOCAL_INTERCONNECT_X25_Y11_N0_I50": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10663
+},
+"C4_X24_Y11_N0_I14->LOCAL_INTERCONNECT_X25_Y11_N0_I54": {
+"uses": 89,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10603
+},
+"C4_X24_Y11_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I57": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10690
+},
+"C4_X24_Y11_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I67": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10721
+},
+"C4_X24_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I70": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10641
+},
+"C4_X24_Y6_N0_I0->LOCAL_INTERCONNECT_X25_Y9_N0_I48": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10690
+},
+"C4_X24_Y6_N0_I11->LOCAL_INTERCONNECT_X25_Y9_N0_I28": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10677
+},
+"C4_X24_Y6_N0_I11->LOCAL_INTERCONNECT_X25_Y9_N0_I76": {
+"uses": 84,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10615
+},
+"C4_X24_Y6_N0_I2->LOCAL_INTERCONNECT_X25_Y9_N0_I53": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10655
+},
+"C4_X24_Y6_N0_I5->LOCAL_INTERCONNECT_X25_Y9_N0_I61": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10769
+},
+"C4_X24_Y6_N0_I7->LOCAL_INTERCONNECT_X25_Y9_N0_I66": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10591
+},
+"C4_X24_Y6_N0_I9->LOCAL_INTERCONNECT_X25_Y9_N0_I71": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10658
+},
+"C4_X24_Y7_N0_I0->LOCAL_INTERCONNECT_X25_Y10_N0_I48": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10736
+},
+"C4_X24_Y7_N0_I11->LOCAL_INTERCONNECT_X25_Y10_N0_I28": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10670
+},
+"C4_X24_Y7_N0_I11->LOCAL_INTERCONNECT_X25_Y10_N0_I76": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10561
+},
+"C4_X24_Y7_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I68": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10671
+},
+"C4_X24_Y7_N0_I3->LOCAL_INTERCONNECT_X25_Y10_N0_I56": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10645
+},
+"C4_X24_Y7_N0_I4->LOCAL_INTERCONNECT_X25_Y10_N0_I59": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10687
+},
+"C4_X24_Y7_N0_I7->LOCAL_INTERCONNECT_X25_Y10_N0_I66": {
+"uses": 75,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10581
+},
+"C4_X24_Y7_N0_I8->LOCAL_INTERCONNECT_X25_Y10_N0_I69": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10744
+},
+"C4_X24_Y8_N0_I11->LOCAL_INTERCONNECT_X25_Y11_N0_I28": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10691
+},
+"C4_X24_Y8_N0_I11->LOCAL_INTERCONNECT_X25_Y11_N0_I76": {
+"uses": 75,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10571
+},
+"C4_X24_Y8_N0_I13->LOCAL_INTERCONNECT_X25_Y9_N0_I17": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10652
+},
+"C4_X24_Y8_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I68": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10617
+},
+"C4_X24_Y8_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I58": {
+"uses": 74,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10585
+},
+"C4_X24_Y8_N0_I20->LOCAL_INTERCONNECT_X25_Y9_N0_I70": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10614
+},
+"C4_X24_Y8_N0_I7->LOCAL_INTERCONNECT_X25_Y11_N0_I66": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10601
+},
+"C4_X24_Y8_N0_I8->LOCAL_INTERCONNECT_X25_Y11_N0_I69": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10737
+},
+"C4_X24_Y8_N0_I9->LOCAL_INTERCONNECT_X25_Y11_N0_I71": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10694
+},
+"C4_X24_Y9_N0_I12->LOCAL_INTERCONNECT_X25_Y9_N0_I50": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10641
+},
+"C4_X24_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y10_N0_I17": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10656
+},
+"C4_X24_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y10_N0_I51": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10710
+},
+"C4_X24_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I68": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10617
+},
+"C4_X24_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I67": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10724
+},
+"C4_X24_Y9_N0_I20->LOCAL_INTERCONNECT_X25_Y10_N0_I70": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10650
+},
+"C4_X24_Y9_N0_I20->LOCAL_INTERCONNECT_X25_Y9_N0_I70": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10614
+},
+"C4_X24_Y9_N0_I23->LOCAL_INTERCONNECT_X25_Y9_N0_I78": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10682
+},
+"C4_X24_Y9_N0_I8->LOCAL_INTERCONNECT_X25_Y11_N0_I69": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10737
+},
+"C4_X25_Y10_N0_I12->LOCAL_INTERCONNECT_X25_Y10_N0_I40": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10432
+},
+"C4_X25_Y10_N0_I12->LOCAL_INTERCONNECT_X25_Y11_N0_I0": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10526
+},
+"C4_X25_Y10_N0_I13->LOCAL_INTERCONNECT_X25_Y10_N0_I41": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"C4_X25_Y10_N0_I13->LOCAL_INTERCONNECT_X25_Y11_N0_I1": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10542
+},
+"C4_X25_Y10_N0_I13->LOCAL_INTERCONNECT_X25_Y11_N0_I42": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10374
+},
+"C4_X25_Y10_N0_I14->LOCAL_INTERCONNECT_X25_Y10_N0_I3": {
+"uses": 109,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"C4_X25_Y10_N0_I14->LOCAL_INTERCONNECT_X25_Y11_N0_I3": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10298
+},
+"C4_X25_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I4": {
+"uses": 127,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10255
+},
+"C4_X25_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I4": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"C4_X25_Y10_N0_I16->LOCAL_INTERCONNECT_X25_Y10_N0_I6": {
+"uses": 81,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10299
+},
+"C4_X25_Y10_N0_I16->LOCAL_INTERCONNECT_X25_Y11_N0_I5": {
+"uses": 88,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10314
+},
+"C4_X25_Y10_N0_I17->LOCAL_INTERCONNECT_X25_Y11_N0_I7": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"C4_X25_Y10_N0_I18->LOCAL_INTERCONNECT_X25_Y10_N0_I9": {
+"uses": 114,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10242
+},
+"C4_X25_Y10_N0_I18->LOCAL_INTERCONNECT_X25_Y11_N0_I9": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"C4_X25_Y10_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I10": {
+"uses": 107,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10288
+},
+"C4_X25_Y10_N0_I23->LOCAL_INTERCONNECT_X25_Y10_N0_I47": {
+"uses": 122,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10327
+},
+"C4_X25_Y10_N0_I23->LOCAL_INTERCONNECT_X25_Y11_N0_I47": {
+"uses": 81,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10365
+},
+"C4_X25_Y11_N0_I12->LOCAL_INTERCONNECT_X25_Y11_N0_I40": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10502
+},
+"C4_X25_Y11_N0_I13->LOCAL_INTERCONNECT_X25_Y11_N0_I41": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10407
+},
+"C4_X25_Y11_N0_I14->LOCAL_INTERCONNECT_X25_Y11_N0_I3": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10298
+},
+"C4_X25_Y11_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I4": {
+"uses": 89,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"C4_X25_Y11_N0_I16->LOCAL_INTERCONNECT_X25_Y11_N0_I6": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10341
+},
+"C4_X25_Y11_N0_I18->LOCAL_INTERCONNECT_X25_Y11_N0_I9": {
+"uses": 84,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"C4_X25_Y11_N0_I23->LOCAL_INTERCONNECT_X25_Y11_N0_I47": {
+"uses": 86,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10365
+},
+"C4_X25_Y6_N0_I0->LOCAL_INTERCONNECT_X25_Y9_N0_I38": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"C4_X25_Y6_N0_I1->LOCAL_INTERCONNECT_X25_Y9_N0_I41": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10413
+},
+"C4_X25_Y6_N0_I10->LOCAL_INTERCONNECT_X25_Y9_N0_I43": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10395
+},
+"C4_X25_Y6_N0_I11->LOCAL_INTERCONNECT_X25_Y9_N0_I46": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10404
+},
+"C4_X25_Y6_N0_I7->LOCAL_INTERCONNECT_X25_Y9_N0_I9": {
+"uses": 109,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10300
+},
+"C4_X25_Y6_N0_I8->LOCAL_INTERCONNECT_X25_Y9_N0_I11": {
+"uses": 118,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10259
+},
+"C4_X25_Y6_N0_I9->LOCAL_INTERCONNECT_X25_Y9_N0_I12": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"C4_X25_Y7_N0_I0->LOCAL_INTERCONNECT_X25_Y10_N0_I38": {
+"uses": 109,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"C4_X25_Y7_N0_I1->LOCAL_INTERCONNECT_X25_Y10_N0_I41": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"C4_X25_Y7_N0_I1->LOCAL_INTERCONNECT_X25_Y9_N0_I41": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10413
+},
+"C4_X25_Y7_N0_I10->LOCAL_INTERCONNECT_X25_Y10_N0_I43": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10396
+},
+"C4_X25_Y7_N0_I10->LOCAL_INTERCONNECT_X25_Y9_N0_I13": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10575
+},
+"C4_X25_Y7_N0_I10->LOCAL_INTERCONNECT_X25_Y9_N0_I44": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10363
+},
+"C4_X25_Y7_N0_I11->LOCAL_INTERCONNECT_X25_Y10_N0_I46": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10409
+},
+"C4_X25_Y7_N0_I11->LOCAL_INTERCONNECT_X25_Y9_N0_I14": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10528
+},
+"C4_X25_Y7_N0_I11->LOCAL_INTERCONNECT_X25_Y9_N0_I46": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10404
+},
+"C4_X25_Y7_N0_I3->LOCAL_INTERCONNECT_X25_Y9_N0_I4": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"C4_X25_Y7_N0_I4->LOCAL_INTERCONNECT_X25_Y9_N0_I5": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10324
+},
+"C4_X25_Y7_N0_I5->LOCAL_INTERCONNECT_X25_Y9_N0_I6": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"C4_X25_Y7_N0_I6->LOCAL_INTERCONNECT_X25_Y9_N0_I8": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"C4_X25_Y7_N0_I7->LOCAL_INTERCONNECT_X25_Y10_N0_I9": {
+"uses": 103,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10242
+},
+"C4_X25_Y7_N0_I7->LOCAL_INTERCONNECT_X25_Y9_N0_I10": {
+"uses": 91,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10327
+},
+"C4_X25_Y7_N0_I8->LOCAL_INTERCONNECT_X25_Y10_N0_I11": {
+"uses": 97,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10262
+},
+"C4_X25_Y7_N0_I8->LOCAL_INTERCONNECT_X25_Y9_N0_I11": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10259
+},
+"C4_X25_Y7_N0_I9->LOCAL_INTERCONNECT_X25_Y10_N0_I12": {
+"uses": 116,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10291
+},
+"C4_X25_Y8_N0_I0->LOCAL_INTERCONNECT_X25_Y11_N0_I38": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10384
+},
+"C4_X25_Y8_N0_I1->LOCAL_INTERCONNECT_X25_Y10_N0_I41": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"C4_X25_Y8_N0_I1->LOCAL_INTERCONNECT_X25_Y11_N0_I41": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10407
+},
+"C4_X25_Y8_N0_I10->LOCAL_INTERCONNECT_X25_Y10_N0_I13": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10520
+},
+"C4_X25_Y8_N0_I10->LOCAL_INTERCONNECT_X25_Y10_N0_I43": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10396
+},
+"C4_X25_Y8_N0_I10->LOCAL_INTERCONNECT_X25_Y10_N0_I44": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10377
+},
+"C4_X25_Y8_N0_I10->LOCAL_INTERCONNECT_X25_Y11_N0_I43": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10403
+},
+"C4_X25_Y8_N0_I11->LOCAL_INTERCONNECT_X25_Y10_N0_I14": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10509
+},
+"C4_X25_Y8_N0_I11->LOCAL_INTERCONNECT_X25_Y10_N0_I46": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10409
+},
+"C4_X25_Y8_N0_I11->LOCAL_INTERCONNECT_X25_Y11_N0_I46": {
+"uses": 93,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"C4_X25_Y8_N0_I12->LOCAL_INTERCONNECT_X25_Y9_N0_I0": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10496
+},
+"C4_X25_Y8_N0_I13->LOCAL_INTERCONNECT_X25_Y9_N0_I1": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10554
+},
+"C4_X25_Y8_N0_I13->LOCAL_INTERCONNECT_X25_Y9_N0_I42": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"C4_X25_Y8_N0_I14->LOCAL_INTERCONNECT_X25_Y9_N0_I3": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10272
+},
+"C4_X25_Y8_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I4": {
+"uses": 98,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"C4_X25_Y8_N0_I16->LOCAL_INTERCONNECT_X25_Y9_N0_I5": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10324
+},
+"C4_X25_Y8_N0_I17->LOCAL_INTERCONNECT_X25_Y9_N0_I7": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10328
+},
+"C4_X25_Y8_N0_I18->LOCAL_INTERCONNECT_X25_Y9_N0_I9": {
+"uses": 80,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10300
+},
+"C4_X25_Y8_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I10": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10327
+},
+"C4_X25_Y8_N0_I2->LOCAL_INTERCONNECT_X25_Y10_N0_I2": {
+"uses": 72,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"C4_X25_Y8_N0_I23->LOCAL_INTERCONNECT_X25_Y9_N0_I47": {
+"uses": 116,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10328
+},
+"C4_X25_Y8_N0_I3->LOCAL_INTERCONNECT_X25_Y10_N0_I4": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10255
+},
+"C4_X25_Y8_N0_I4->LOCAL_INTERCONNECT_X25_Y10_N0_I5": {
+"uses": 75,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10277
+},
+"C4_X25_Y8_N0_I5->LOCAL_INTERCONNECT_X25_Y10_N0_I6": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10299
+},
+"C4_X25_Y8_N0_I6->LOCAL_INTERCONNECT_X25_Y10_N0_I8": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"C4_X25_Y8_N0_I7->LOCAL_INTERCONNECT_X25_Y10_N0_I10": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10284
+},
+"C4_X25_Y8_N0_I7->LOCAL_INTERCONNECT_X25_Y11_N0_I9": {
+"uses": 112,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"C4_X25_Y8_N0_I8->LOCAL_INTERCONNECT_X25_Y10_N0_I11": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10262
+},
+"C4_X25_Y8_N0_I8->LOCAL_INTERCONNECT_X25_Y11_N0_I11": {
+"uses": 107,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10281
+},
+"C4_X25_Y8_N0_I9->LOCAL_INTERCONNECT_X25_Y11_N0_I12": {
+"uses": 121,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"C4_X25_Y9_N0_I1->LOCAL_INTERCONNECT_X25_Y11_N0_I41": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10407
+},
+"C4_X25_Y9_N0_I10->LOCAL_INTERCONNECT_X25_Y11_N0_I43": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10403
+},
+"C4_X25_Y9_N0_I10->LOCAL_INTERCONNECT_X25_Y11_N0_I44": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10392
+},
+"C4_X25_Y9_N0_I11->LOCAL_INTERCONNECT_X25_Y11_N0_I14": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10504
+},
+"C4_X25_Y9_N0_I11->LOCAL_INTERCONNECT_X25_Y11_N0_I46": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"C4_X25_Y9_N0_I12->LOCAL_INTERCONNECT_X25_Y10_N0_I0": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10508
+},
+"C4_X25_Y9_N0_I12->LOCAL_INTERCONNECT_X25_Y9_N0_I40": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10452
+},
+"C4_X25_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y10_N0_I1": {
+"uses": 74,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10563
+},
+"C4_X25_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y10_N0_I42": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"C4_X25_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y9_N0_I41": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10413
+},
+"C4_X25_Y9_N0_I14->LOCAL_INTERCONNECT_X25_Y10_N0_I3": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"C4_X25_Y9_N0_I14->LOCAL_INTERCONNECT_X25_Y9_N0_I3": {
+"uses": 113,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10272
+},
+"C4_X25_Y9_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I4": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10255
+},
+"C4_X25_Y9_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I4": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"C4_X25_Y9_N0_I16->LOCAL_INTERCONNECT_X25_Y10_N0_I5": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10277
+},
+"C4_X25_Y9_N0_I16->LOCAL_INTERCONNECT_X25_Y9_N0_I6": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"C4_X25_Y9_N0_I17->LOCAL_INTERCONNECT_X25_Y10_N0_I7": {
+"uses": 119,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10323
+},
+"C4_X25_Y9_N0_I18->LOCAL_INTERCONNECT_X25_Y10_N0_I9": {
+"uses": 43,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10242
+},
+"C4_X25_Y9_N0_I18->LOCAL_INTERCONNECT_X25_Y9_N0_I9": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10300
+},
+"C4_X25_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I10": {
+"uses": 90,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10284
+},
+"C4_X25_Y9_N0_I2->LOCAL_INTERCONNECT_X25_Y11_N0_I2": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10320
+},
+"C4_X25_Y9_N0_I22->LOCAL_INTERCONNECT_X25_Y10_N0_I44": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10377
+},
+"C4_X25_Y9_N0_I23->LOCAL_INTERCONNECT_X25_Y10_N0_I47": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10327
+},
+"C4_X25_Y9_N0_I23->LOCAL_INTERCONNECT_X25_Y9_N0_I47": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10328
+},
+"C4_X25_Y9_N0_I3->LOCAL_INTERCONNECT_X25_Y11_N0_I4": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"C4_X25_Y9_N0_I4->LOCAL_INTERCONNECT_X25_Y11_N0_I5": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10314
+},
+"C4_X25_Y9_N0_I5->LOCAL_INTERCONNECT_X25_Y11_N0_I6": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10341
+},
+"C4_X25_Y9_N0_I6->LOCAL_INTERCONNECT_X25_Y11_N0_I8": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10369
+},
+"C4_X25_Y9_N0_I7->LOCAL_INTERCONNECT_X25_Y11_N0_I10": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10288
+},
+"C4_X25_Y9_N0_I8->LOCAL_INTERCONNECT_X25_Y11_N0_I11": {
+"uses": 74,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10281
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I16->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I18->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I20->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I22->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I25->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I26->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I29->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I31->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I33->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I35->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I53->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I54->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I56->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I62->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I66->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I68->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I76->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I79->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y10_N0_I83->M4K_LEFT_CONTROL_INPUT_X25_Y10_N0_I11": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10121
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I18->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I20->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I25->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I26->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I29->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I31->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I33->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I54->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I62->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I66->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I76->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I79->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y11_N0_I83->M4K_LEFT_CONTROL_INPUT_X25_Y11_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10158
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I16->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I18->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I20->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I22->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I25->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I26->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I29->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I31->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I33->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I35->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I54->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I56->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I58->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I62->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I66->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I71->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I74->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I76->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"LOCAL_INTERCONNECT_X25_Y9_N0_I83->M4K_LEFT_CONTROL_INPUT_X25_Y9_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0,
+0
+],
+"K": 10140
+},
+"R4_X21_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I29": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10763
+},
+"R4_X21_Y10_N0_I4->LOCAL_INTERCONNECT_X25_Y10_N0_I18": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10624
+},
+"R4_X21_Y11_N0_I4->LOCAL_INTERCONNECT_X25_Y11_N0_I18": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10630
+},
+"R4_X21_Y9_N0_I4->LOCAL_INTERCONNECT_X25_Y9_N0_I18": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10650
+},
+"R4_X22_Y10_N0_I0->LOCAL_INTERCONNECT_X25_Y10_N0_I39": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10417
+},
+"R4_X22_Y10_N0_I1->LOCAL_INTERCONNECT_X25_Y10_N0_I1": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10563
+},
+"R4_X22_Y10_N0_I1->LOCAL_INTERCONNECT_X25_Y10_N0_I41": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"R4_X22_Y10_N0_I1->LOCAL_INTERCONNECT_X25_Y10_N0_I42": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X22_Y10_N0_I11->LOCAL_INTERCONNECT_X25_Y10_N0_I25": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10622
+},
+"R4_X22_Y10_N0_I12->LOCAL_INTERCONNECT_X25_Y10_N0_I71": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10662
+},
+"R4_X22_Y10_N0_I13->LOCAL_INTERCONNECT_X25_Y10_N0_I27": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10622
+},
+"R4_X22_Y10_N0_I14->LOCAL_INTERCONNECT_X25_Y10_N0_I13": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10520
+},
+"R4_X22_Y10_N0_I14->LOCAL_INTERCONNECT_X25_Y10_N0_I44": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10377
+},
+"R4_X22_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I14": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10509
+},
+"R4_X22_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I47": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10327
+},
+"R4_X22_Y10_N0_I4->LOCAL_INTERCONNECT_X25_Y10_N0_I4": {
+"uses": 103,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10255
+},
+"R4_X22_Y10_N0_I5->LOCAL_INTERCONNECT_X25_Y10_N0_I5": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10277
+},
+"R4_X22_Y10_N0_I8->LOCAL_INTERCONNECT_X25_Y10_N0_I8": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"R4_X22_Y11_N0_I0->LOCAL_INTERCONNECT_X25_Y11_N0_I39": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10443
+},
+"R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X25_Y11_N0_I1": {
+"uses": 50,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10542
+},
+"R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X25_Y11_N0_I41": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10407
+},
+"R4_X22_Y11_N0_I1->LOCAL_INTERCONNECT_X25_Y11_N0_I42": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10374
+},
+"R4_X22_Y11_N0_I12->LOCAL_INTERCONNECT_X25_Y11_N0_I71": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10694
+},
+"R4_X22_Y11_N0_I13->LOCAL_INTERCONNECT_X25_Y11_N0_I27": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10657
+},
+"R4_X22_Y11_N0_I14->LOCAL_INTERCONNECT_X25_Y11_N0_I13": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10596
+},
+"R4_X22_Y11_N0_I14->LOCAL_INTERCONNECT_X25_Y11_N0_I44": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10392
+},
+"R4_X22_Y11_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I14": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10504
+},
+"R4_X22_Y11_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I47": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10365
+},
+"R4_X22_Y11_N0_I4->LOCAL_INTERCONNECT_X25_Y11_N0_I4": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"R4_X22_Y11_N0_I5->LOCAL_INTERCONNECT_X25_Y11_N0_I5": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10314
+},
+"R4_X22_Y11_N0_I8->LOCAL_INTERCONNECT_X25_Y11_N0_I8": {
+"uses": 109,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10369
+},
+"R4_X22_Y9_N0_I0->LOCAL_INTERCONNECT_X25_Y9_N0_I39": {
+"uses": 50,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10394
+},
+"R4_X22_Y9_N0_I1->LOCAL_INTERCONNECT_X25_Y9_N0_I1": {
+"uses": 53,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10554
+},
+"R4_X22_Y9_N0_I1->LOCAL_INTERCONNECT_X25_Y9_N0_I41": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10413
+},
+"R4_X22_Y9_N0_I1->LOCAL_INTERCONNECT_X25_Y9_N0_I42": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"R4_X22_Y9_N0_I11->LOCAL_INTERCONNECT_X25_Y9_N0_I25": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10619
+},
+"R4_X22_Y9_N0_I12->LOCAL_INTERCONNECT_X25_Y9_N0_I71": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10658
+},
+"R4_X22_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y9_N0_I27": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10629
+},
+"R4_X22_Y9_N0_I14->LOCAL_INTERCONNECT_X25_Y9_N0_I13": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10575
+},
+"R4_X22_Y9_N0_I14->LOCAL_INTERCONNECT_X25_Y9_N0_I43": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10395
+},
+"R4_X22_Y9_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I14": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10528
+},
+"R4_X22_Y9_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I47": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10328
+},
+"R4_X22_Y9_N0_I4->LOCAL_INTERCONNECT_X25_Y9_N0_I4": {
+"uses": 82,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"R4_X22_Y9_N0_I5->LOCAL_INTERCONNECT_X25_Y9_N0_I5": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10324
+},
+"R4_X22_Y9_N0_I8->LOCAL_INTERCONNECT_X25_Y9_N0_I8": {
+"uses": 166,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"R4_X23_Y10_N0_I0->LOCAL_INTERCONNECT_X25_Y10_N0_I38": {
+"uses": 72,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"R4_X23_Y10_N0_I1->LOCAL_INTERCONNECT_X25_Y10_N0_I41": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"R4_X23_Y10_N0_I10->LOCAL_INTERCONNECT_X25_Y10_N0_I10": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10284
+},
+"R4_X23_Y10_N0_I11->LOCAL_INTERCONNECT_X25_Y10_N0_I24": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10661
+},
+"R4_X23_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I14": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10509
+},
+"R4_X23_Y10_N0_I16->LOCAL_INTERCONNECT_X25_Y10_N0_I3": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"R4_X23_Y10_N0_I17->LOCAL_INTERCONNECT_X25_Y10_N0_I0": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10508
+},
+"R4_X23_Y10_N0_I17->LOCAL_INTERCONNECT_X25_Y10_N0_I38": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"R4_X23_Y10_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I42": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X23_Y10_N0_I20->LOCAL_INTERCONNECT_X25_Y10_N0_I54": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10589
+},
+"R4_X23_Y10_N0_I23->LOCAL_INTERCONNECT_X25_Y10_N0_I20": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10634
+},
+"R4_X23_Y10_N0_I26->LOCAL_INTERCONNECT_X25_Y10_N0_I23": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10638
+},
+"R4_X23_Y10_N0_I30->LOCAL_INTERCONNECT_X25_Y10_N0_I43": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10396
+},
+"R4_X23_Y10_N0_I31->LOCAL_INTERCONNECT_X25_Y10_N0_I45": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10412
+},
+"R4_X23_Y10_N0_I4->LOCAL_INTERCONNECT_X25_Y10_N0_I18": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10624
+},
+"R4_X23_Y10_N0_I4->LOCAL_INTERCONNECT_X25_Y10_N0_I4": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10255
+},
+"R4_X23_Y10_N0_I7->LOCAL_INTERCONNECT_X25_Y10_N0_I7": {
+"uses": 84,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10323
+},
+"R4_X23_Y10_N0_I8->LOCAL_INTERCONNECT_X25_Y10_N0_I8": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"R4_X23_Y11_N0_I0->LOCAL_INTERCONNECT_X25_Y11_N0_I38": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10384
+},
+"R4_X23_Y11_N0_I0->LOCAL_INTERCONNECT_X25_Y11_N0_I49": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10671
+},
+"R4_X23_Y11_N0_I1->LOCAL_INTERCONNECT_X25_Y11_N0_I41": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10407
+},
+"R4_X23_Y11_N0_I10->LOCAL_INTERCONNECT_X25_Y11_N0_I10": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10288
+},
+"R4_X23_Y11_N0_I11->LOCAL_INTERCONNECT_X25_Y11_N0_I24": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10634
+},
+"R4_X23_Y11_N0_I14->LOCAL_INTERCONNECT_X25_Y11_N0_I13": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10596
+},
+"R4_X23_Y11_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I14": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10504
+},
+"R4_X23_Y11_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I46": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"R4_X23_Y11_N0_I16->LOCAL_INTERCONNECT_X25_Y11_N0_I3": {
+"uses": 105,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10298
+},
+"R4_X23_Y11_N0_I17->LOCAL_INTERCONNECT_X25_Y11_N0_I0": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10526
+},
+"R4_X23_Y11_N0_I17->LOCAL_INTERCONNECT_X25_Y11_N0_I38": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10384
+},
+"R4_X23_Y11_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I42": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10374
+},
+"R4_X23_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I54": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10603
+},
+"R4_X23_Y11_N0_I23->LOCAL_INTERCONNECT_X25_Y11_N0_I20": {
+"uses": 80,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10627
+},
+"R4_X23_Y11_N0_I23->LOCAL_INTERCONNECT_X25_Y11_N0_I60": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10728
+},
+"R4_X23_Y11_N0_I26->LOCAL_INTERCONNECT_X25_Y11_N0_I23": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10683
+},
+"R4_X23_Y11_N0_I3->LOCAL_INTERCONNECT_X25_Y11_N0_I55": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10713
+},
+"R4_X23_Y11_N0_I30->LOCAL_INTERCONNECT_X25_Y11_N0_I43": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10403
+},
+"R4_X23_Y11_N0_I31->LOCAL_INTERCONNECT_X25_Y11_N0_I45": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10437
+},
+"R4_X23_Y11_N0_I4->LOCAL_INTERCONNECT_X25_Y11_N0_I18": {
+"uses": 81,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10630
+},
+"R4_X23_Y11_N0_I4->LOCAL_INTERCONNECT_X25_Y11_N0_I4": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"R4_X23_Y11_N0_I7->LOCAL_INTERCONNECT_X25_Y11_N0_I7": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"R4_X23_Y11_N0_I8->LOCAL_INTERCONNECT_X25_Y11_N0_I8": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10369
+},
+"R4_X23_Y9_N0_I0->LOCAL_INTERCONNECT_X25_Y9_N0_I38": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"R4_X23_Y9_N0_I0->LOCAL_INTERCONNECT_X25_Y9_N0_I49": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10658
+},
+"R4_X23_Y9_N0_I11->LOCAL_INTERCONNECT_X25_Y9_N0_I24": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10661
+},
+"R4_X23_Y9_N0_I14->LOCAL_INTERCONNECT_X25_Y9_N0_I13": {
+"uses": 53,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10575
+},
+"R4_X23_Y9_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I14": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10528
+},
+"R4_X23_Y9_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I46": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10404
+},
+"R4_X23_Y9_N0_I16->LOCAL_INTERCONNECT_X25_Y9_N0_I3": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10272
+},
+"R4_X23_Y9_N0_I17->LOCAL_INTERCONNECT_X25_Y9_N0_I0": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10496
+},
+"R4_X23_Y9_N0_I17->LOCAL_INTERCONNECT_X25_Y9_N0_I38": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"R4_X23_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I42": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"R4_X23_Y9_N0_I2->LOCAL_INTERCONNECT_X25_Y9_N0_I53": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10655
+},
+"R4_X23_Y9_N0_I20->LOCAL_INTERCONNECT_X25_Y9_N0_I54": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10568
+},
+"R4_X23_Y9_N0_I22->LOCAL_INTERCONNECT_X25_Y9_N0_I58": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10585
+},
+"R4_X23_Y9_N0_I23->LOCAL_INTERCONNECT_X25_Y9_N0_I20": {
+"uses": 80,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10611
+},
+"R4_X23_Y9_N0_I23->LOCAL_INTERCONNECT_X25_Y9_N0_I60": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10746
+},
+"R4_X23_Y9_N0_I26->LOCAL_INTERCONNECT_X25_Y9_N0_I23": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10660
+},
+"R4_X23_Y9_N0_I27->LOCAL_INTERCONNECT_X25_Y9_N0_I68": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10671
+},
+"R4_X23_Y9_N0_I30->LOCAL_INTERCONNECT_X25_Y9_N0_I43": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10395
+},
+"R4_X23_Y9_N0_I31->LOCAL_INTERCONNECT_X25_Y9_N0_I45": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10429
+},
+"R4_X23_Y9_N0_I4->LOCAL_INTERCONNECT_X25_Y9_N0_I18": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10650
+},
+"R4_X23_Y9_N0_I4->LOCAL_INTERCONNECT_X25_Y9_N0_I4": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"R4_X23_Y9_N0_I7->LOCAL_INTERCONNECT_X25_Y9_N0_I7": {
+"uses": 94,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10328
+},
+"R4_X23_Y9_N0_I8->LOCAL_INTERCONNECT_X25_Y9_N0_I8": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"R4_X24_Y10_N0_I0->LOCAL_INTERCONNECT_X25_Y10_N0_I0": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10508
+},
+"R4_X24_Y10_N0_I1->LOCAL_INTERCONNECT_X25_Y10_N0_I42": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X24_Y10_N0_I10->LOCAL_INTERCONNECT_X25_Y10_N0_I10": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10284
+},
+"R4_X24_Y10_N0_I13->LOCAL_INTERCONNECT_X25_Y10_N0_I12": {
+"uses": 102,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10291
+},
+"R4_X24_Y10_N0_I13->LOCAL_INTERCONNECT_X25_Y10_N0_I73": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10686
+},
+"R4_X24_Y10_N0_I14->LOCAL_INTERCONNECT_X25_Y10_N0_I45": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10412
+},
+"R4_X24_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I14": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10509
+},
+"R4_X24_Y10_N0_I15->LOCAL_INTERCONNECT_X25_Y10_N0_I46": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10409
+},
+"R4_X24_Y10_N0_I17->LOCAL_INTERCONNECT_X25_Y10_N0_I39": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10417
+},
+"R4_X24_Y10_N0_I18->LOCAL_INTERCONNECT_X25_Y10_N0_I40": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10432
+},
+"R4_X24_Y10_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I42": {
+"uses": 95,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X24_Y10_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I52": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10639
+},
+"R4_X24_Y10_N0_I2->LOCAL_INTERCONNECT_X25_Y10_N0_I2": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"R4_X24_Y10_N0_I2->LOCAL_INTERCONNECT_X25_Y10_N0_I53": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10635
+},
+"R4_X24_Y10_N0_I23->LOCAL_INTERCONNECT_X25_Y10_N0_I20": {
+"uses": 76,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10634
+},
+"R4_X24_Y10_N0_I26->LOCAL_INTERCONNECT_X25_Y10_N0_I23": {
+"uses": 81,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10638
+},
+"R4_X24_Y10_N0_I27->LOCAL_INTERCONNECT_X25_Y10_N0_I68": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10617
+},
+"R4_X24_Y10_N0_I28->LOCAL_INTERCONNECT_X25_Y10_N0_I25": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10622
+},
+"R4_X24_Y10_N0_I29->LOCAL_INTERCONNECT_X25_Y10_N0_I72": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10619
+},
+"R4_X24_Y10_N0_I3->LOCAL_INTERCONNECT_X25_Y10_N0_I55": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10680
+},
+"R4_X24_Y10_N0_I30->LOCAL_INTERCONNECT_X25_Y10_N0_I43": {
+"uses": 97,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10396
+},
+"R4_X24_Y10_N0_I30->LOCAL_INTERCONNECT_X25_Y10_N0_I74": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10573
+},
+"R4_X24_Y10_N0_I32->LOCAL_INTERCONNECT_X25_Y10_N0_I46": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10409
+},
+"R4_X24_Y10_N0_I5->LOCAL_INTERCONNECT_X25_Y10_N0_I5": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10277
+},
+"R4_X24_Y10_N0_I6->LOCAL_INTERCONNECT_X25_Y10_N0_I6": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10299
+},
+"R4_X24_Y10_N0_I7->LOCAL_INTERCONNECT_X25_Y10_N0_I7": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10323
+},
+"R4_X24_Y10_N0_I9->LOCAL_INTERCONNECT_X25_Y10_N0_I9": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10242
+},
+"R4_X24_Y11_N0_I0->LOCAL_INTERCONNECT_X25_Y11_N0_I0": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10526
+},
+"R4_X24_Y11_N0_I1->LOCAL_INTERCONNECT_X25_Y11_N0_I42": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10374
+},
+"R4_X24_Y11_N0_I10->LOCAL_INTERCONNECT_X25_Y11_N0_I10": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10288
+},
+"R4_X24_Y11_N0_I13->LOCAL_INTERCONNECT_X25_Y11_N0_I12": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X24_Y11_N0_I14->LOCAL_INTERCONNECT_X25_Y11_N0_I45": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10437
+},
+"R4_X24_Y11_N0_I15->LOCAL_INTERCONNECT_X25_Y11_N0_I14": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10504
+},
+"R4_X24_Y11_N0_I17->LOCAL_INTERCONNECT_X25_Y11_N0_I39": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10443
+},
+"R4_X24_Y11_N0_I18->LOCAL_INTERCONNECT_X25_Y11_N0_I40": {
+"uses": 44,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10502
+},
+"R4_X24_Y11_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I42": {
+"uses": 88,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10374
+},
+"R4_X24_Y11_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I52": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10645
+},
+"R4_X24_Y11_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I53": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10668
+},
+"R4_X24_Y11_N0_I2->LOCAL_INTERCONNECT_X25_Y11_N0_I2": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10320
+},
+"R4_X24_Y11_N0_I21->LOCAL_INTERCONNECT_X25_Y11_N0_I56": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10678
+},
+"R4_X24_Y11_N0_I23->LOCAL_INTERCONNECT_X25_Y11_N0_I20": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10627
+},
+"R4_X24_Y11_N0_I26->LOCAL_INTERCONNECT_X25_Y11_N0_I23": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10683
+},
+"R4_X24_Y11_N0_I28->LOCAL_INTERCONNECT_X25_Y11_N0_I25": {
+"uses": 87,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10607
+},
+"R4_X24_Y11_N0_I29->LOCAL_INTERCONNECT_X25_Y11_N0_I72": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10638
+},
+"R4_X24_Y11_N0_I30->LOCAL_INTERCONNECT_X25_Y11_N0_I43": {
+"uses": 113,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10403
+},
+"R4_X24_Y11_N0_I30->LOCAL_INTERCONNECT_X25_Y11_N0_I74": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10632
+},
+"R4_X24_Y11_N0_I32->LOCAL_INTERCONNECT_X25_Y11_N0_I46": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"R4_X24_Y11_N0_I5->LOCAL_INTERCONNECT_X25_Y11_N0_I5": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10314
+},
+"R4_X24_Y11_N0_I7->LOCAL_INTERCONNECT_X25_Y11_N0_I7": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10382
+},
+"R4_X24_Y11_N0_I9->LOCAL_INTERCONNECT_X25_Y11_N0_I9": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"R4_X24_Y9_N0_I0->LOCAL_INTERCONNECT_X25_Y9_N0_I0": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10496
+},
+"R4_X24_Y9_N0_I1->LOCAL_INTERCONNECT_X25_Y9_N0_I42": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"R4_X24_Y9_N0_I10->LOCAL_INTERCONNECT_X25_Y9_N0_I10": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10327
+},
+"R4_X24_Y9_N0_I12->LOCAL_INTERCONNECT_X25_Y9_N0_I71": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10658
+},
+"R4_X24_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y9_N0_I12": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"R4_X24_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y9_N0_I73": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10675
+},
+"R4_X24_Y9_N0_I14->LOCAL_INTERCONNECT_X25_Y9_N0_I45": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10429
+},
+"R4_X24_Y9_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I14": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10528
+},
+"R4_X24_Y9_N0_I15->LOCAL_INTERCONNECT_X25_Y9_N0_I46": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10404
+},
+"R4_X24_Y9_N0_I17->LOCAL_INTERCONNECT_X25_Y9_N0_I39": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10394
+},
+"R4_X24_Y9_N0_I18->LOCAL_INTERCONNECT_X25_Y9_N0_I40": {
+"uses": 43,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10452
+},
+"R4_X24_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I42": {
+"uses": 96,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"R4_X24_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I52": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10652
+},
+"R4_X24_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I53": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10655
+},
+"R4_X24_Y9_N0_I2->LOCAL_INTERCONNECT_X25_Y9_N0_I2": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10330
+},
+"R4_X24_Y9_N0_I23->LOCAL_INTERCONNECT_X25_Y9_N0_I20": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10611
+},
+"R4_X24_Y9_N0_I26->LOCAL_INTERCONNECT_X25_Y9_N0_I23": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10660
+},
+"R4_X24_Y9_N0_I28->LOCAL_INTERCONNECT_X25_Y9_N0_I25": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10619
+},
+"R4_X24_Y9_N0_I29->LOCAL_INTERCONNECT_X25_Y9_N0_I72": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10626
+},
+"R4_X24_Y9_N0_I30->LOCAL_INTERCONNECT_X25_Y9_N0_I43": {
+"uses": 97,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10395
+},
+"R4_X24_Y9_N0_I30->LOCAL_INTERCONNECT_X25_Y9_N0_I74": {
+"uses": 75,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10594
+},
+"R4_X24_Y9_N0_I31->LOCAL_INTERCONNECT_X25_Y9_N0_I45": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10429
+},
+"R4_X24_Y9_N0_I32->LOCAL_INTERCONNECT_X25_Y9_N0_I46": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10404
+},
+"R4_X24_Y9_N0_I5->LOCAL_INTERCONNECT_X25_Y9_N0_I5": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10324
+},
+"R4_X24_Y9_N0_I6->LOCAL_INTERCONNECT_X25_Y9_N0_I6": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X24_Y9_N0_I7->LOCAL_INTERCONNECT_X25_Y9_N0_I7": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10328
+},
+"R4_X24_Y9_N0_I9->LOCAL_INTERCONNECT_X25_Y9_N0_I9": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10300
+},
+"R4_X25_Y10_N0_I14->LOCAL_INTERCONNECT_X25_Y10_N0_I44": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10377
+},
+"R4_X25_Y10_N0_I17->LOCAL_INTERCONNECT_X25_Y10_N0_I39": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10417
+},
+"R4_X25_Y10_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I2": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"R4_X25_Y10_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I42": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10357
+},
+"R4_X25_Y10_N0_I19->LOCAL_INTERCONNECT_X25_Y10_N0_I52": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10639
+},
+"R4_X25_Y10_N0_I20->LOCAL_INTERCONNECT_X25_Y10_N0_I17": {
+"uses": 72,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10656
+},
+"R4_X25_Y10_N0_I20->LOCAL_INTERCONNECT_X25_Y10_N0_I2": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10351
+},
+"R4_X25_Y10_N0_I20->LOCAL_INTERCONNECT_X25_Y10_N0_I54": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10589
+},
+"R4_X25_Y10_N0_I22->LOCAL_INTERCONNECT_X25_Y10_N0_I19": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10619
+},
+"R4_X25_Y10_N0_I29->LOCAL_INTERCONNECT_X25_Y10_N0_I26": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10622
+},
+"R4_X25_Y10_N0_I3->LOCAL_INTERCONNECT_X25_Y10_N0_I3": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10257
+},
+"R4_X25_Y10_N0_I30->LOCAL_INTERCONNECT_X25_Y10_N0_I27": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10622
+},
+"R4_X25_Y10_N0_I30->LOCAL_INTERCONNECT_X25_Y10_N0_I43": {
+"uses": 90,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10396
+},
+"R4_X25_Y10_N0_I31->LOCAL_INTERCONNECT_X25_Y10_N0_I45": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10412
+},
+"R4_X25_Y10_N0_I32->LOCAL_INTERCONNECT_X25_Y10_N0_I46": {
+"uses": 43,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10409
+},
+"R4_X25_Y10_N0_I32->LOCAL_INTERCONNECT_X25_Y10_N0_I47": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10327
+},
+"R4_X25_Y11_N0_I11->LOCAL_INTERCONNECT_X25_Y11_N0_I11": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10281
+},
+"R4_X25_Y11_N0_I13->LOCAL_INTERCONNECT_X25_Y11_N0_I12": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10316
+},
+"R4_X25_Y11_N0_I17->LOCAL_INTERCONNECT_X25_Y11_N0_I0": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10526
+},
+"R4_X25_Y11_N0_I17->LOCAL_INTERCONNECT_X25_Y11_N0_I39": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10443
+},
+"R4_X25_Y11_N0_I18->LOCAL_INTERCONNECT_X25_Y11_N0_I49": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10671
+},
+"R4_X25_Y11_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I2": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10320
+},
+"R4_X25_Y11_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I42": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10374
+},
+"R4_X25_Y11_N0_I19->LOCAL_INTERCONNECT_X25_Y11_N0_I52": {
+"uses": 77,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10645
+},
+"R4_X25_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I17": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10678
+},
+"R4_X25_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I2": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10320
+},
+"R4_X25_Y11_N0_I20->LOCAL_INTERCONNECT_X25_Y11_N0_I54": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10603
+},
+"R4_X25_Y11_N0_I22->LOCAL_INTERCONNECT_X25_Y11_N0_I19": {
+"uses": 74,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10638
+},
+"R4_X25_Y11_N0_I29->LOCAL_INTERCONNECT_X25_Y11_N0_I26": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10642
+},
+"R4_X25_Y11_N0_I30->LOCAL_INTERCONNECT_X25_Y11_N0_I27": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10657
+},
+"R4_X25_Y11_N0_I30->LOCAL_INTERCONNECT_X25_Y11_N0_I43": {
+"uses": 75,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10403
+},
+"R4_X25_Y11_N0_I32->LOCAL_INTERCONNECT_X25_Y11_N0_I46": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10426
+},
+"R4_X25_Y11_N0_I32->LOCAL_INTERCONNECT_X25_Y11_N0_I47": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10365
+},
+"R4_X25_Y11_N0_I9->LOCAL_INTERCONNECT_X25_Y11_N0_I9": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10308
+},
+"R4_X25_Y9_N0_I13->LOCAL_INTERCONNECT_X25_Y9_N0_I12": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"R4_X25_Y9_N0_I17->LOCAL_INTERCONNECT_X25_Y9_N0_I0": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10496
+},
+"R4_X25_Y9_N0_I17->LOCAL_INTERCONNECT_X25_Y9_N0_I39": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10394
+},
+"R4_X25_Y9_N0_I18->LOCAL_INTERCONNECT_X25_Y9_N0_I40": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10452
+},
+"R4_X25_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I2": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10330
+},
+"R4_X25_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I42": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10360
+},
+"R4_X25_Y9_N0_I19->LOCAL_INTERCONNECT_X25_Y9_N0_I52": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10652
+},
+"R4_X25_Y9_N0_I20->LOCAL_INTERCONNECT_X25_Y9_N0_I17": {
+"uses": 79,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10652
+},
+"R4_X25_Y9_N0_I20->LOCAL_INTERCONNECT_X25_Y9_N0_I2": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10330
+},
+"R4_X25_Y9_N0_I20->LOCAL_INTERCONNECT_X25_Y9_N0_I54": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10568
+},
+"R4_X25_Y9_N0_I21->LOCAL_INTERCONNECT_X25_Y9_N0_I57": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10712
+},
+"R4_X25_Y9_N0_I22->LOCAL_INTERCONNECT_X25_Y9_N0_I19": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10630
+},
+"R4_X25_Y9_N0_I29->LOCAL_INTERCONNECT_X25_Y9_N0_I26": {
+"uses": 83,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10630
+},
+"R4_X25_Y9_N0_I30->LOCAL_INTERCONNECT_X25_Y9_N0_I27": {
+"uses": 78,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10629
+},
+"R4_X25_Y9_N0_I30->LOCAL_INTERCONNECT_X25_Y9_N0_I43": {
+"uses": 98,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10395
+},
+"R4_X25_Y9_N0_I30->LOCAL_INTERCONNECT_X25_Y9_N0_I74": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10594
+},
+"R4_X25_Y9_N0_I32->LOCAL_INTERCONNECT_X25_Y9_N0_I46": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10404
+},
+"R4_X25_Y9_N0_I32->LOCAL_INTERCONNECT_X25_Y9_N0_I47": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10328
+},
+"R4_X25_Y9_N0_I9->LOCAL_INTERCONNECT_X25_Y9_N0_I9": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10300
+},
+"R4_X26_Y11_N0_I17->LOCAL_INTERCONNECT_X25_Y11_N0_I0": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10526
+},
+"R4_X26_Y11_N0_I21->LOCAL_INTERCONNECT_X25_Y11_N0_I4": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10289
+},
+"R4_X26_Y11_N0_I31->LOCAL_INTERCONNECT_X25_Y11_N0_I14": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10504
+},
+"R4_X26_Y11_N0_I32->LOCAL_INTERCONNECT_X25_Y11_N0_I14": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10504
+},
+"R4_X26_Y9_N0_I17->LOCAL_INTERCONNECT_X25_Y9_N0_I0": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10496
+},
+"R4_X26_Y9_N0_I18->LOCAL_INTERCONNECT_X25_Y9_N0_I1": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10554
+},
+"R4_X26_Y9_N0_I31->LOCAL_INTERCONNECT_X25_Y9_N0_I14": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10528
+},
+"M4K_BUFFER_X13_Y10_N0_I18->LOCAL_INTERCONNECT_X14_Y10_N0_I25": {
+"uses": 215,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10590
+},
+"M4K_BUFFER_X13_Y10_N0_I19->LOCAL_INTERCONNECT_X14_Y10_N0_I31": {
+"uses": 214,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10632
+},
+"M4K_BUFFER_X13_Y10_N0_I19->R4_X10_Y10_N0_I22": {
+"uses": 123,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10670
+},
+"M4K_BUFFER_X13_Y10_N0_I19->R4_X14_Y10_N0_I16": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10803
+},
+"M4K_BUFFER_X13_Y10_N0_I20->LOCAL_INTERCONNECT_X14_Y10_N0_I27": {
+"uses": 206,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10640
+},
+"M4K_BUFFER_X13_Y10_N0_I21->R4_X10_Y10_N0_I20": {
+"uses": 301,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10516
+},
+"M4K_BUFFER_X13_Y10_N0_I22->LOCAL_INTERCONNECT_X14_Y10_N0_I23": {
+"uses": 215,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10599
+},
+"M4K_BUFFER_X13_Y10_N0_I22->R4_X14_Y10_N0_I6": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X13_Y10_N0_I23->R4_X10_Y10_N0_I19": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10759
+},
+"M4K_BUFFER_X13_Y10_N0_I23->R4_X14_Y10_N0_I0": {
+"uses": 162,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10675
+},
+"M4K_BUFFER_X13_Y10_N0_I24->R4_X10_Y10_N0_I31": {
+"uses": 600,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10236
+},
+"M4K_BUFFER_X13_Y10_N0_I24->R4_X14_Y10_N0_I14": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X13_Y10_N0_I26->R4_X13_Y10_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10768
+},
+"M4K_BUFFER_X13_Y10_N0_I26->R4_X13_Y10_N0_I12": {
+"uses": 217,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10592
+},
+"M4K_BUFFER_X13_Y11_N0_I18->R4_X14_Y11_N0_I10": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10771
+},
+"M4K_BUFFER_X13_Y11_N0_I19->LOCAL_INTERCONNECT_X14_Y11_N0_I31": {
+"uses": 207,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10631
+},
+"M4K_BUFFER_X13_Y11_N0_I20->LOCAL_INTERCONNECT_X14_Y11_N0_I27": {
+"uses": 209,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10635
+},
+"M4K_BUFFER_X13_Y11_N0_I20->R4_X10_Y11_N0_I32": {
+"uses": 274,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10550
+},
+"M4K_BUFFER_X13_Y11_N0_I22->LOCAL_INTERCONNECT_X14_Y11_N0_I23": {
+"uses": 210,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10627
+},
+"M4K_BUFFER_X13_Y11_N0_I22->R4_X10_Y11_N0_I27": {
+"uses": 572,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10253
+},
+"M4K_BUFFER_X13_Y11_N0_I23->R4_X10_Y11_N0_I20": {
+"uses": 572,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10263
+},
+"M4K_BUFFER_X13_Y11_N0_I24->R4_X10_Y11_N0_I29": {
+"uses": 576,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10252
+},
+"M4K_BUFFER_X13_Y11_N0_I24->R4_X14_Y11_N0_I12": {
+"uses": 125,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10687
+},
+"M4K_BUFFER_X13_Y11_N0_I25->LOCAL_INTERCONNECT_X14_Y11_N0_I21": {
+"uses": 210,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10633
+},
+"M4K_BUFFER_X13_Y11_N0_I26->R4_X13_Y11_N0_I15": {
+"uses": 220,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10597
+},
+"M4K_BUFFER_X13_Y12_N0_I18->R4_X14_Y12_N0_I9": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10808
+},
+"M4K_BUFFER_X13_Y12_N0_I19->R4_X10_Y12_N0_I18": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10791
+},
+"M4K_BUFFER_X13_Y12_N0_I19->R4_X10_Y12_N0_I21": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10791
+},
+"M4K_BUFFER_X13_Y12_N0_I22->R4_X14_Y12_N0_I6": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10789
+},
+"M4K_BUFFER_X13_Y12_N0_I24->R4_X10_Y12_N0_I31": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10770
+},
+"M4K_BUFFER_X13_Y12_N0_I26->R4_X13_Y12_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X13_Y13_N0_I18->R4_X10_Y13_N0_I30": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X13_Y13_N0_I18->R4_X14_Y13_N0_I14": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10802
+},
+"M4K_BUFFER_X13_Y13_N0_I19->LOCAL_INTERCONNECT_X14_Y13_N0_I31": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10823
+},
+"M4K_BUFFER_X13_Y13_N0_I22->R4_X14_Y13_N0_I10": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10796
+},
+"M4K_BUFFER_X13_Y13_N0_I23->R4_X10_Y13_N0_I20": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10753
+},
+"M4K_BUFFER_X13_Y13_N0_I23->R4_X14_Y13_N0_I2": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10781
+},
+"M4K_BUFFER_X13_Y13_N0_I24->R4_X10_Y13_N0_I28": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X13_Y13_N0_I25->LOCAL_INTERCONNECT_X14_Y13_N0_I21": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10790
+},
+"M4K_BUFFER_X13_Y13_N0_I25->R4_X14_Y13_N0_I5": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10803
+},
+"M4K_BUFFER_X13_Y14_N0_I19->LOCAL_INTERCONNECT_X14_Y14_N0_I31": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10824
+},
+"M4K_BUFFER_X13_Y14_N0_I19->R4_X10_Y14_N0_I22": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10780
+},
+"M4K_BUFFER_X13_Y14_N0_I21->R4_X10_Y14_N0_I20": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X13_Y14_N0_I24->R4_X10_Y14_N0_I31": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X13_Y14_N0_I26->R4_X13_Y14_N0_I11": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10799
+},
+"M4K_BUFFER_X13_Y14_N0_I26->R4_X13_Y14_N0_I12": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10801
+},
+"M4K_BUFFER_X13_Y15_N0_I18->R4_X10_Y15_N0_I33": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10793
+},
+"M4K_BUFFER_X13_Y15_N0_I19->R4_X14_Y15_N0_I3": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X13_Y15_N0_I20->LOCAL_INTERCONNECT_X14_Y15_N0_I27": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10827
+},
+"M4K_BUFFER_X13_Y15_N0_I20->R4_X10_Y15_N0_I32": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10818
+},
+"M4K_BUFFER_X13_Y15_N0_I22->R4_X10_Y15_N0_I27": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X13_Y15_N0_I23->R4_X10_Y15_N0_I20": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10790
+},
+"M4K_BUFFER_X13_Y15_N0_I24->R4_X10_Y15_N0_I29": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10795
+},
+"M4K_BUFFER_X13_Y15_N0_I26->R4_X13_Y15_N0_I13": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10811
+},
+"M4K_BUFFER_X13_Y15_N0_I26->R4_X13_Y15_N0_I15": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10812
+},
+"M4K_BUFFER_X13_Y16_N0_I18->R4_X14_Y16_N0_I9": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X13_Y16_N0_I19->R4_X10_Y16_N0_I18": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X13_Y16_N0_I19->R4_X10_Y16_N0_I21": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10804
+},
+"M4K_BUFFER_X13_Y16_N0_I21->R4_X14_Y16_N0_I10": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X13_Y16_N0_I22->R4_X14_Y16_N0_I6": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10801
+},
+"M4K_BUFFER_X13_Y16_N0_I23->R4_X10_Y16_N0_I19": {
+"uses": 50,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10789
+},
+"M4K_BUFFER_X13_Y16_N0_I24->R4_X10_Y16_N0_I31": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10797
+},
+"M4K_BUFFER_X13_Y16_N0_I26->R4_X13_Y16_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10820
+},
+"M4K_BUFFER_X13_Y17_N0_I18->R4_X10_Y17_N0_I30": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10818
+},
+"M4K_BUFFER_X13_Y17_N0_I18->R4_X14_Y17_N0_I14": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X13_Y17_N0_I22->R4_X14_Y17_N0_I10": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10791
+},
+"M4K_BUFFER_X13_Y17_N0_I23->R4_X10_Y17_N0_I20": {
+"uses": 52,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X13_Y17_N0_I23->R4_X14_Y17_N0_I2": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10799
+},
+"M4K_BUFFER_X13_Y17_N0_I24->R4_X10_Y17_N0_I28": {
+"uses": 47,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10795
+},
+"M4K_BUFFER_X13_Y17_N0_I25->R4_X14_Y17_N0_I5": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X13_Y17_N0_I26->R4_X13_Y17_N0_I11": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10810
+},
+"M4K_BUFFER_X13_Y17_N0_I26->R4_X13_Y17_N0_I14": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10827
+},
+"M4K_BUFFER_X13_Y18_N0_I19->R4_X10_Y18_N0_I22": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X13_Y18_N0_I21->R4_X10_Y18_N0_I20": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10799
+},
+"M4K_BUFFER_X13_Y18_N0_I22->R4_X14_Y18_N0_I6": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X13_Y18_N0_I23->R4_X10_Y18_N0_I19": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10792
+},
+"M4K_BUFFER_X13_Y18_N0_I26->R4_X13_Y18_N0_I11": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10817
+},
+"M4K_BUFFER_X13_Y18_N0_I26->R4_X13_Y18_N0_I12": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10821
+},
+"M4K_BUFFER_X13_Y19_N0_I18->R4_X14_Y19_N0_I10": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X13_Y19_N0_I19->R4_X14_Y19_N0_I3": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10820
+},
+"M4K_BUFFER_X13_Y19_N0_I20->R4_X10_Y19_N0_I32": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10822
+},
+"M4K_BUFFER_X13_Y19_N0_I22->R4_X10_Y19_N0_I27": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X13_Y19_N0_I23->R4_X10_Y19_N0_I20": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10794
+},
+"M4K_BUFFER_X13_Y19_N0_I23->R4_X14_Y19_N0_I2": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10801
+},
+"M4K_BUFFER_X13_Y19_N0_I26->R4_X13_Y19_N0_I13": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10824
+},
+"M4K_BUFFER_X13_Y19_N0_I26->R4_X13_Y19_N0_I15": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X13_Y1_N0_I18->R4_X10_Y1_N0_I30": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10820
+},
+"M4K_BUFFER_X13_Y1_N0_I18->R4_X14_Y1_N0_I14": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10830
+},
+"M4K_BUFFER_X13_Y1_N0_I22->R4_X14_Y1_N0_I10": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X13_Y1_N0_I23->R4_X10_Y1_N0_I20": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10778
+},
+"M4K_BUFFER_X13_Y1_N0_I23->R4_X14_Y1_N0_I2": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10799
+},
+"M4K_BUFFER_X13_Y1_N0_I24->R4_X10_Y1_N0_I28": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10775
+},
+"M4K_BUFFER_X13_Y1_N0_I24->R4_X14_Y1_N0_I13": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10817
+},
+"M4K_BUFFER_X13_Y20_N0_I19->R4_X10_Y20_N0_I18": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X13_Y20_N0_I19->R4_X10_Y20_N0_I21": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10804
+},
+"M4K_BUFFER_X13_Y20_N0_I20->R4_X14_Y20_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10802
+},
+"M4K_BUFFER_X13_Y20_N0_I21->R4_X14_Y20_N0_I10": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10817
+},
+"M4K_BUFFER_X13_Y20_N0_I23->R4_X10_Y20_N0_I19": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10821
+},
+"M4K_BUFFER_X13_Y20_N0_I24->R4_X10_Y20_N0_I31": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10777
+},
+"M4K_BUFFER_X13_Y20_N0_I26->R4_X13_Y20_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X13_Y21_N0_I18->LOCAL_INTERCONNECT_X14_Y21_N0_I25": {
+"uses": 20,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X13_Y21_N0_I18->R4_X10_Y21_N0_I30": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10812
+},
+"M4K_BUFFER_X13_Y21_N0_I18->R4_X14_Y21_N0_I14": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10823
+},
+"M4K_BUFFER_X13_Y21_N0_I21->LOCAL_INTERCONNECT_X14_Y21_N0_I19": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X13_Y21_N0_I23->R4_X10_Y21_N0_I20": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10768
+},
+"M4K_BUFFER_X13_Y21_N0_I23->R4_X14_Y21_N0_I2": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10808
+},
+"M4K_BUFFER_X13_Y21_N0_I24->R4_X10_Y21_N0_I28": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10793
+},
+"M4K_BUFFER_X13_Y21_N0_I25->R4_X14_Y21_N0_I5": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10818
+},
+"M4K_BUFFER_X13_Y21_N0_I26->R4_X13_Y21_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X13_Y22_N0_I19->R4_X14_Y22_N0_I16": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10810
+},
+"M4K_BUFFER_X13_Y22_N0_I20->LOCAL_INTERCONNECT_X14_Y22_N0_I27": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10831
+},
+"M4K_BUFFER_X13_Y22_N0_I21->R4_X10_Y22_N0_I20": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10800
+},
+"M4K_BUFFER_X13_Y22_N0_I22->LOCAL_INTERCONNECT_X14_Y22_N0_I23": {
+"uses": 20,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10826
+},
+"M4K_BUFFER_X13_Y22_N0_I23->R4_X10_Y22_N0_I19": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10822
+},
+"M4K_BUFFER_X13_Y22_N0_I24->R4_X10_Y22_N0_I31": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X13_Y22_N0_I26->R4_X13_Y22_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X13_Y22_N0_I26->R4_X13_Y22_N0_I12": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10817
+},
+"M4K_BUFFER_X13_Y23_N0_I18->R4_X14_Y23_N0_I10": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10812
+},
+"M4K_BUFFER_X13_Y23_N0_I20->R4_X10_Y23_N0_I32": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10821
+},
+"M4K_BUFFER_X13_Y23_N0_I22->R4_X10_Y23_N0_I27": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10776
+},
+"M4K_BUFFER_X13_Y23_N0_I23->R4_X10_Y23_N0_I20": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X13_Y23_N0_I23->R4_X14_Y23_N0_I2": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X13_Y23_N0_I26->R4_X13_Y23_N0_I15": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10825
+},
+"M4K_BUFFER_X13_Y24_N0_I18->LOCAL_INTERCONNECT_X14_Y24_N0_I25": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X13_Y24_N0_I19->LOCAL_INTERCONNECT_X14_Y24_N0_I31": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10826
+},
+"M4K_BUFFER_X13_Y24_N0_I19->R4_X10_Y24_N0_I18": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10808
+},
+"M4K_BUFFER_X13_Y24_N0_I19->R4_X10_Y24_N0_I21": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X13_Y24_N0_I20->R4_X14_Y24_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10793
+},
+"M4K_BUFFER_X13_Y24_N0_I22->R4_X14_Y24_N0_I6": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10819
+},
+"M4K_BUFFER_X13_Y24_N0_I23->R4_X10_Y24_N0_I19": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10811
+},
+"M4K_BUFFER_X13_Y24_N0_I24->R4_X10_Y24_N0_I31": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X13_Y24_N0_I26->R4_X13_Y24_N0_I11": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10820
+},
+"M4K_BUFFER_X13_Y25_N0_I18->R4_X10_Y25_N0_I30": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X13_Y25_N0_I18->R4_X14_Y25_N0_I14": {
+"uses": 20,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10823
+},
+"M4K_BUFFER_X13_Y25_N0_I22->R4_X14_Y25_N0_I10": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10825
+},
+"M4K_BUFFER_X13_Y25_N0_I23->R4_X10_Y25_N0_I20": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10767
+},
+"M4K_BUFFER_X13_Y25_N0_I23->R4_X14_Y25_N0_I2": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X13_Y25_N0_I24->R4_X10_Y25_N0_I28": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10790
+},
+"M4K_BUFFER_X13_Y25_N0_I26->R4_X13_Y25_N0_I11": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X13_Y26_N0_I19->LOCAL_INTERCONNECT_X14_Y26_N0_I31": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10830
+},
+"M4K_BUFFER_X13_Y26_N0_I19->R4_X10_Y26_N0_I22": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X13_Y26_N0_I21->R4_X10_Y26_N0_I20": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10794
+},
+"M4K_BUFFER_X13_Y26_N0_I23->R4_X10_Y26_N0_I19": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10823
+},
+"M4K_BUFFER_X13_Y26_N0_I24->R4_X10_Y26_N0_I31": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X13_Y26_N0_I26->R4_X13_Y26_N0_I11": {
+"uses": 20,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10825
+},
+"M4K_BUFFER_X13_Y27_N0_I18->R4_X10_Y27_N0_I33": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10798
+},
+"M4K_BUFFER_X13_Y27_N0_I19->LOCAL_INTERCONNECT_X14_Y27_N0_I31": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10827
+},
+"M4K_BUFFER_X13_Y27_N0_I20->LOCAL_INTERCONNECT_X14_Y27_N0_I27": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10828
+},
+"M4K_BUFFER_X13_Y27_N0_I20->R4_X10_Y27_N0_I32": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10825
+},
+"M4K_BUFFER_X13_Y27_N0_I22->LOCAL_INTERCONNECT_X14_Y27_N0_I23": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10827
+},
+"M4K_BUFFER_X13_Y27_N0_I22->R4_X10_Y27_N0_I27": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10782
+},
+"M4K_BUFFER_X13_Y27_N0_I23->R4_X10_Y27_N0_I20": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10794
+},
+"M4K_BUFFER_X13_Y27_N0_I23->R4_X14_Y27_N0_I2": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10810
+},
+"M4K_BUFFER_X13_Y27_N0_I26->R4_X13_Y27_N0_I15": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10816
+},
+"M4K_BUFFER_X13_Y28_N0_I18->R4_X14_Y28_N0_I9": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X13_Y28_N0_I19->R4_X10_Y28_N0_I18": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10819
+},
+"M4K_BUFFER_X13_Y28_N0_I19->R4_X10_Y28_N0_I21": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10802
+},
+"M4K_BUFFER_X13_Y28_N0_I20->R4_X14_Y28_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X13_Y28_N0_I21->R4_X14_Y28_N0_I10": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X13_Y28_N0_I24->R4_X10_Y28_N0_I31": {
+"uses": 75,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10780
+},
+"M4K_BUFFER_X13_Y28_N0_I26->R4_X13_Y28_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X13_Y2_N0_I18->LOCAL_INTERCONNECT_X14_Y2_N0_I25": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10801
+},
+"M4K_BUFFER_X13_Y2_N0_I19->R4_X10_Y2_N0_I22": {
+"uses": 46,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10792
+},
+"M4K_BUFFER_X13_Y2_N0_I21->R4_X10_Y2_N0_I20": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10808
+},
+"M4K_BUFFER_X13_Y2_N0_I23->R4_X10_Y2_N0_I19": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X13_Y2_N0_I24->R4_X10_Y2_N0_I31": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10777
+},
+"M4K_BUFFER_X13_Y3_N0_I18->R4_X14_Y3_N0_I10": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10779
+},
+"M4K_BUFFER_X13_Y3_N0_I20->R4_X10_Y3_N0_I32": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10798
+},
+"M4K_BUFFER_X13_Y3_N0_I22->R4_X10_Y3_N0_I27": {
+"uses": 86,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10751
+},
+"M4K_BUFFER_X13_Y3_N0_I23->R4_X10_Y3_N0_I20": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X13_Y4_N0_I19->R4_X10_Y4_N0_I21": {
+"uses": 49,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10780
+},
+"M4K_BUFFER_X13_Y4_N0_I21->R4_X14_Y4_N0_I10": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10812
+},
+"M4K_BUFFER_X13_Y4_N0_I22->R4_X14_Y4_N0_I6": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10828
+},
+"M4K_BUFFER_X13_Y4_N0_I24->R4_X10_Y4_N0_I31": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X13_Y4_N0_I26->R4_X13_Y4_N0_I11": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X13_Y5_N0_I18->R4_X10_Y5_N0_I30": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10812
+},
+"M4K_BUFFER_X13_Y5_N0_I18->R4_X14_Y5_N0_I14": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10818
+},
+"M4K_BUFFER_X13_Y5_N0_I23->R4_X10_Y5_N0_I20": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10757
+},
+"M4K_BUFFER_X13_Y5_N0_I23->R4_X14_Y5_N0_I2": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10798
+},
+"M4K_BUFFER_X13_Y5_N0_I24->R4_X10_Y5_N0_I28": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X13_Y6_N0_I19->R4_X10_Y6_N0_I22": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10800
+},
+"M4K_BUFFER_X13_Y6_N0_I21->R4_X10_Y6_N0_I20": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10779
+},
+"M4K_BUFFER_X13_Y6_N0_I22->R4_X14_Y6_N0_I6": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10817
+},
+"M4K_BUFFER_X13_Y6_N0_I23->R4_X10_Y6_N0_I19": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X13_Y6_N0_I24->R4_X10_Y6_N0_I31": {
+"uses": 72,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10766
+},
+"M4K_BUFFER_X13_Y7_N0_I20->R4_X10_Y7_N0_I32": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10823
+},
+"M4K_BUFFER_X13_Y7_N0_I22->R4_X10_Y7_N0_I27": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10765
+},
+"M4K_BUFFER_X13_Y7_N0_I23->R4_X10_Y7_N0_I20": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10782
+},
+"M4K_BUFFER_X13_Y7_N0_I26->R4_X13_Y7_N0_I15": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10802
+},
+"M4K_BUFFER_X13_Y8_N0_I18->R4_X14_Y8_N0_I9": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10798
+},
+"M4K_BUFFER_X13_Y8_N0_I19->R4_X10_Y8_N0_I18": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10792
+},
+"M4K_BUFFER_X13_Y8_N0_I19->R4_X10_Y8_N0_I21": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10780
+},
+"M4K_BUFFER_X13_Y8_N0_I22->R4_X14_Y8_N0_I6": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10821
+},
+"M4K_BUFFER_X13_Y8_N0_I24->R4_X10_Y8_N0_I31": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X13_Y8_N0_I26->R4_X13_Y8_N0_I11": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10794
+},
+"M4K_BUFFER_X13_Y9_N0_I18->LOCAL_INTERCONNECT_X14_Y9_N0_I25": {
+"uses": 236,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10585
+},
+"M4K_BUFFER_X13_Y9_N0_I18->R4_X10_Y9_N0_I30": {
+"uses": 325,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10469
+},
+"M4K_BUFFER_X13_Y9_N0_I18->R4_X14_Y9_N0_I14": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X13_Y9_N0_I19->LOCAL_INTERCONNECT_X14_Y9_N0_I31": {
+"uses": 237,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10607
+},
+"M4K_BUFFER_X13_Y9_N0_I21->LOCAL_INTERCONNECT_X14_Y9_N0_I19": {
+"uses": 229,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10589
+},
+"M4K_BUFFER_X13_Y9_N0_I22->R4_X14_Y9_N0_I10": {
+"uses": 92,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10715
+},
+"M4K_BUFFER_X13_Y9_N0_I23->R4_X10_Y9_N0_I20": {
+"uses": 636,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10170
+},
+"M4K_BUFFER_X13_Y9_N0_I23->R4_X14_Y9_N0_I2": {
+"uses": 189,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10648
+},
+"M4K_BUFFER_X13_Y9_N0_I24->LOCAL_INTERCONNECT_X14_Y9_N0_I29": {
+"uses": 236,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10591
+},
+"M4K_BUFFER_X13_Y9_N0_I24->R4_X10_Y9_N0_I28": {
+"uses": 646,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10176
+},
+"M4K_BUFFER_X13_Y9_N0_I25->LOCAL_INTERCONNECT_X14_Y9_N0_I21": {
+"uses": 234,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10582
+},
+"M4K_BUFFER_X13_Y9_N0_I26->R4_X13_Y9_N0_I14": {
+"uses": 224,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10541
+},
+"M4K_BUFFER_X25_Y10_N0_I18->LOCAL_INTERCONNECT_X26_Y10_N0_I25": {
+"uses": 156,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10677
+},
+"M4K_BUFFER_X25_Y10_N0_I19->LOCAL_INTERCONNECT_X26_Y10_N0_I31": {
+"uses": 155,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10688
+},
+"M4K_BUFFER_X25_Y10_N0_I19->R4_X22_Y10_N0_I22": {
+"uses": 83,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10734
+},
+"M4K_BUFFER_X25_Y10_N0_I19->R4_X26_Y10_N0_I16": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X25_Y10_N0_I20->R4_X22_Y10_N0_I29": {
+"uses": 550,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10268
+},
+"M4K_BUFFER_X25_Y10_N0_I20->R4_X26_Y10_N0_I15": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10777
+},
+"M4K_BUFFER_X25_Y10_N0_I21->R4_X22_Y10_N0_I20": {
+"uses": 320,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10524
+},
+"M4K_BUFFER_X25_Y10_N0_I21->R4_X26_Y10_N0_I7": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10733
+},
+"M4K_BUFFER_X25_Y10_N0_I22->R4_X26_Y10_N0_I6": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10785
+},
+"M4K_BUFFER_X25_Y10_N0_I23->R4_X22_Y10_N0_I19": {
+"uses": 546,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10288
+},
+"M4K_BUFFER_X25_Y10_N0_I24->R4_X22_Y10_N0_I31": {
+"uses": 566,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10261
+},
+"M4K_BUFFER_X25_Y10_N0_I26->R4_X25_Y10_N0_I12": {
+"uses": 160,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10644
+},
+"M4K_BUFFER_X25_Y11_N0_I18->R4_X26_Y11_N0_I10": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10758
+},
+"M4K_BUFFER_X25_Y11_N0_I19->R4_X26_Y11_N0_I3": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10789
+},
+"M4K_BUFFER_X25_Y11_N0_I20->R4_X22_Y11_N0_I32": {
+"uses": 263,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10571
+},
+"M4K_BUFFER_X25_Y11_N0_I22->R4_X22_Y11_N0_I27": {
+"uses": 507,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10338
+},
+"M4K_BUFFER_X25_Y11_N0_I23->R4_X22_Y11_N0_I20": {
+"uses": 512,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10318
+},
+"M4K_BUFFER_X25_Y11_N0_I23->R4_X26_Y11_N0_I2": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X25_Y11_N0_I24->R4_X22_Y11_N0_I29": {
+"uses": 540,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10303
+},
+"M4K_BUFFER_X25_Y11_N0_I26->R4_X25_Y11_N0_I13": {
+"uses": 152,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10642
+},
+"M4K_BUFFER_X25_Y12_N0_I18->R4_X26_Y12_N0_I9": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10770
+},
+"M4K_BUFFER_X25_Y12_N0_I19->LOCAL_INTERCONNECT_X26_Y12_N0_I31": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10824
+},
+"M4K_BUFFER_X25_Y12_N0_I19->R4_X22_Y12_N0_I18": {
+"uses": 54,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10760
+},
+"M4K_BUFFER_X25_Y12_N0_I22->R4_X26_Y12_N0_I6": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10783
+},
+"M4K_BUFFER_X25_Y12_N0_I23->R4_X22_Y12_N0_I19": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10786
+},
+"M4K_BUFFER_X25_Y12_N0_I24->R4_X22_Y12_N0_I31": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10782
+},
+"M4K_BUFFER_X25_Y12_N0_I26->R4_X25_Y12_N0_I13": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10775
+},
+"M4K_BUFFER_X25_Y13_N0_I18->R4_X26_Y13_N0_I14": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X25_Y13_N0_I22->R4_X26_Y13_N0_I10": {
+"uses": 39,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10794
+},
+"M4K_BUFFER_X25_Y13_N0_I23->R4_X22_Y13_N0_I20": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10767
+},
+"M4K_BUFFER_X25_Y13_N0_I24->R4_X22_Y13_N0_I28": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10775
+},
+"M4K_BUFFER_X25_Y13_N0_I25->R4_X26_Y13_N0_I5": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10800
+},
+"M4K_BUFFER_X25_Y14_N0_I19->R4_X26_Y14_N0_I16": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10811
+},
+"M4K_BUFFER_X25_Y14_N0_I20->R4_X26_Y14_N0_I15": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X25_Y14_N0_I21->R4_X22_Y14_N0_I20": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X25_Y14_N0_I21->R4_X26_Y14_N0_I7": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10773
+},
+"M4K_BUFFER_X25_Y14_N0_I22->R4_X26_Y14_N0_I6": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10794
+},
+"M4K_BUFFER_X25_Y14_N0_I23->R4_X22_Y14_N0_I19": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10768
+},
+"M4K_BUFFER_X25_Y14_N0_I23->R4_X26_Y14_N0_I0": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10808
+},
+"M4K_BUFFER_X25_Y14_N0_I24->R4_X22_Y14_N0_I31": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10764
+},
+"M4K_BUFFER_X25_Y14_N0_I26->R4_X25_Y14_N0_I12": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10792
+},
+"M4K_BUFFER_X25_Y15_N0_I20->R4_X22_Y15_N0_I32": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X25_Y15_N0_I22->R4_X22_Y15_N0_I27": {
+"uses": 72,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10770
+},
+"M4K_BUFFER_X25_Y15_N0_I23->R4_X22_Y15_N0_I20": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X25_Y15_N0_I23->R4_X26_Y15_N0_I2": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10797
+},
+"M4K_BUFFER_X25_Y15_N0_I24->R4_X22_Y15_N0_I29": {
+"uses": 81,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10768
+},
+"M4K_BUFFER_X25_Y15_N0_I26->R4_X25_Y15_N0_I13": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X25_Y16_N0_I18->R4_X26_Y16_N0_I9": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10783
+},
+"M4K_BUFFER_X25_Y16_N0_I19->R4_X22_Y16_N0_I18": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10778
+},
+"M4K_BUFFER_X25_Y16_N0_I22->R4_X26_Y16_N0_I6": {
+"uses": 38,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10778
+},
+"M4K_BUFFER_X25_Y16_N0_I23->R4_X22_Y16_N0_I19": {
+"uses": 62,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X25_Y16_N0_I24->R4_X22_Y16_N0_I31": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10772
+},
+"M4K_BUFFER_X25_Y17_N0_I18->R4_X26_Y17_N0_I14": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10793
+},
+"M4K_BUFFER_X25_Y17_N0_I22->R4_X26_Y17_N0_I10": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10789
+},
+"M4K_BUFFER_X25_Y17_N0_I23->R4_X22_Y17_N0_I20": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10779
+},
+"M4K_BUFFER_X25_Y17_N0_I24->R4_X22_Y17_N0_I28": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10777
+},
+"M4K_BUFFER_X25_Y17_N0_I25->R4_X26_Y17_N0_I5": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10810
+},
+"M4K_BUFFER_X25_Y17_N0_I26->R4_X25_Y17_N0_I14": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10800
+},
+"M4K_BUFFER_X25_Y18_N0_I19->R4_X26_Y18_N0_I16": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10801
+},
+"M4K_BUFFER_X25_Y18_N0_I20->R4_X22_Y18_N0_I29": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10783
+},
+"M4K_BUFFER_X25_Y18_N0_I21->R4_X22_Y18_N0_I20": {
+"uses": 51,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X25_Y18_N0_I22->R4_X26_Y18_N0_I6": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10800
+},
+"M4K_BUFFER_X25_Y18_N0_I23->R4_X22_Y18_N0_I19": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10779
+},
+"M4K_BUFFER_X25_Y18_N0_I23->R4_X26_Y18_N0_I0": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X25_Y18_N0_I26->R4_X25_Y18_N0_I12": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10802
+},
+"M4K_BUFFER_X25_Y19_N0_I20->R4_X22_Y19_N0_I32": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10819
+},
+"M4K_BUFFER_X25_Y19_N0_I22->R4_X22_Y19_N0_I27": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X25_Y19_N0_I23->R4_X22_Y19_N0_I20": {
+"uses": 45,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10795
+},
+"M4K_BUFFER_X25_Y19_N0_I23->R4_X26_Y19_N0_I2": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10819
+},
+"M4K_BUFFER_X25_Y19_N0_I26->R4_X25_Y19_N0_I13": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X25_Y1_N0_I18->R4_X26_Y1_N0_I14": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10819
+},
+"M4K_BUFFER_X25_Y1_N0_I20->R4_X26_Y1_N0_I12": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10802
+},
+"M4K_BUFFER_X25_Y1_N0_I23->R4_X22_Y1_N0_I20": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10776
+},
+"M4K_BUFFER_X25_Y1_N0_I23->R4_X26_Y1_N0_I2": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X25_Y1_N0_I24->R4_X22_Y1_N0_I28": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10781
+},
+"M4K_BUFFER_X25_Y1_N0_I24->R4_X26_Y1_N0_I13": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10783
+},
+"M4K_BUFFER_X25_Y1_N0_I25->R4_X26_Y1_N0_I5": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X25_Y1_N0_I26->R4_X25_Y1_N0_I14": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10813
+},
+"M4K_BUFFER_X25_Y20_N0_I19->R4_X22_Y20_N0_I18": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10774
+},
+"M4K_BUFFER_X25_Y20_N0_I20->R4_X26_Y20_N0_I11": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10783
+},
+"M4K_BUFFER_X25_Y20_N0_I21->R4_X26_Y20_N0_I3": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10813
+},
+"M4K_BUFFER_X25_Y20_N0_I22->R4_X26_Y20_N0_I6": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10810
+},
+"M4K_BUFFER_X25_Y20_N0_I23->R4_X22_Y20_N0_I19": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10782
+},
+"M4K_BUFFER_X25_Y20_N0_I24->R4_X22_Y20_N0_I31": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10772
+},
+"M4K_BUFFER_X25_Y21_N0_I18->R4_X26_Y21_N0_I14": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X25_Y21_N0_I22->R4_X26_Y21_N0_I10": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10804
+},
+"M4K_BUFFER_X25_Y21_N0_I23->R4_X22_Y21_N0_I20": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10779
+},
+"M4K_BUFFER_X25_Y21_N0_I24->R4_X22_Y21_N0_I28": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10789
+},
+"M4K_BUFFER_X25_Y21_N0_I25->R4_X26_Y21_N0_I5": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X25_Y21_N0_I26->R4_X25_Y21_N0_I14": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10803
+},
+"M4K_BUFFER_X25_Y22_N0_I18->LOCAL_INTERCONNECT_X26_Y22_N0_I25": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10824
+},
+"M4K_BUFFER_X25_Y22_N0_I18->R4_X22_Y22_N0_I28": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10826
+},
+"M4K_BUFFER_X25_Y22_N0_I19->LOCAL_INTERCONNECT_X26_Y22_N0_I31": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10828
+},
+"M4K_BUFFER_X25_Y22_N0_I19->R4_X26_Y22_N0_I16": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10816
+},
+"M4K_BUFFER_X25_Y22_N0_I20->R4_X26_Y22_N0_I15": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X25_Y22_N0_I21->R4_X22_Y22_N0_I20": {
+"uses": 40,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10810
+},
+"M4K_BUFFER_X25_Y22_N0_I23->R4_X22_Y22_N0_I19": {
+"uses": 53,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X25_Y22_N0_I23->R4_X26_Y22_N0_I0": {
+"uses": 36,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10811
+},
+"M4K_BUFFER_X25_Y22_N0_I24->R4_X22_Y22_N0_I31": {
+"uses": 58,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10791
+},
+"M4K_BUFFER_X25_Y22_N0_I26->R4_X25_Y22_N0_I11": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X25_Y22_N0_I26->R4_X25_Y22_N0_I12": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10800
+},
+"M4K_BUFFER_X25_Y23_N0_I18->R4_X26_Y23_N0_I10": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X25_Y23_N0_I19->R4_X26_Y23_N0_I3": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10812
+},
+"M4K_BUFFER_X25_Y23_N0_I20->R4_X22_Y23_N0_I32": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10818
+},
+"M4K_BUFFER_X25_Y23_N0_I22->R4_X22_Y23_N0_I27": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X25_Y23_N0_I23->R4_X22_Y23_N0_I20": {
+"uses": 55,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10786
+},
+"M4K_BUFFER_X25_Y23_N0_I23->R4_X26_Y23_N0_I2": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X25_Y23_N0_I26->R4_X25_Y23_N0_I13": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10811
+},
+"M4K_BUFFER_X25_Y24_N0_I18->R4_X26_Y24_N0_I9": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10804
+},
+"M4K_BUFFER_X25_Y24_N0_I19->R4_X22_Y24_N0_I18": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10785
+},
+"M4K_BUFFER_X25_Y24_N0_I19->R4_X26_Y24_N0_I16": {
+"uses": 20,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10821
+},
+"M4K_BUFFER_X25_Y24_N0_I20->R4_X26_Y24_N0_I11": {
+"uses": 22,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X25_Y24_N0_I21->R4_X26_Y24_N0_I3": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X25_Y24_N0_I22->R4_X26_Y24_N0_I6": {
+"uses": 34,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10810
+},
+"M4K_BUFFER_X25_Y24_N0_I23->R4_X22_Y24_N0_I19": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10779
+},
+"M4K_BUFFER_X25_Y24_N0_I24->R4_X22_Y24_N0_I31": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10778
+},
+"M4K_BUFFER_X25_Y24_N0_I25->R4_X26_Y24_N0_I7": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10811
+},
+"M4K_BUFFER_X25_Y24_N0_I26->R4_X25_Y24_N0_I13": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X25_Y25_N0_I18->R4_X26_Y25_N0_I14": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10816
+},
+"M4K_BUFFER_X25_Y25_N0_I22->R4_X26_Y25_N0_I10": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X25_Y25_N0_I23->R4_X22_Y25_N0_I20": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10779
+},
+"M4K_BUFFER_X25_Y25_N0_I24->R4_X22_Y25_N0_I28": {
+"uses": 65,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10783
+},
+"M4K_BUFFER_X25_Y25_N0_I25->R4_X26_Y25_N0_I5": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10823
+},
+"M4K_BUFFER_X25_Y26_N0_I19->R4_X22_Y26_N0_I22": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10819
+},
+"M4K_BUFFER_X25_Y26_N0_I20->R4_X22_Y26_N0_I29": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10789
+},
+"M4K_BUFFER_X25_Y26_N0_I21->R4_X22_Y26_N0_I20": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X25_Y26_N0_I21->R4_X26_Y26_N0_I7": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10775
+},
+"M4K_BUFFER_X25_Y26_N0_I22->R4_X26_Y26_N0_I6": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10813
+},
+"M4K_BUFFER_X25_Y26_N0_I23->R4_X22_Y26_N0_I19": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10778
+},
+"M4K_BUFFER_X25_Y26_N0_I23->R4_X26_Y26_N0_I0": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10823
+},
+"M4K_BUFFER_X25_Y26_N0_I24->R4_X22_Y26_N0_I31": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10778
+},
+"M4K_BUFFER_X25_Y27_N0_I18->R4_X26_Y27_N0_I10": {
+"uses": 37,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10801
+},
+"M4K_BUFFER_X25_Y27_N0_I19->R4_X26_Y27_N0_I3": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10818
+},
+"M4K_BUFFER_X25_Y27_N0_I20->R4_X22_Y27_N0_I32": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10824
+},
+"M4K_BUFFER_X25_Y27_N0_I22->R4_X22_Y27_N0_I27": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X25_Y27_N0_I23->R4_X22_Y27_N0_I20": {
+"uses": 56,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X25_Y27_N0_I23->R4_X26_Y27_N0_I2": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10814
+},
+"M4K_BUFFER_X25_Y27_N0_I24->R4_X26_Y27_N0_I12": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10816
+},
+"M4K_BUFFER_X25_Y27_N0_I26->R4_X25_Y27_N0_I13": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X25_Y28_N0_I18->R4_X26_Y28_N0_I9": {
+"uses": 28,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X25_Y28_N0_I19->R4_X22_Y28_N0_I18": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10785
+},
+"M4K_BUFFER_X25_Y28_N0_I20->R4_X26_Y28_N0_I11": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X25_Y28_N0_I22->R4_X26_Y28_N0_I6": {
+"uses": 35,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10801
+},
+"M4K_BUFFER_X25_Y28_N0_I23->R4_X22_Y28_N0_I19": {
+"uses": 57,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10782
+},
+"M4K_BUFFER_X25_Y28_N0_I24->R4_X22_Y28_N0_I31": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10785
+},
+"M4K_BUFFER_X25_Y28_N0_I25->R4_X26_Y28_N0_I7": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10809
+},
+"M4K_BUFFER_X25_Y28_N0_I26->R4_X25_Y28_N0_I13": {
+"uses": 31,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10802
+},
+"M4K_BUFFER_X25_Y2_N0_I19->R4_X22_Y2_N0_I22": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10815
+},
+"M4K_BUFFER_X25_Y2_N0_I20->R4_X26_Y2_N0_I15": {
+"uses": 23,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10805
+},
+"M4K_BUFFER_X25_Y2_N0_I21->R4_X22_Y2_N0_I20": {
+"uses": 42,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10811
+},
+"M4K_BUFFER_X25_Y2_N0_I21->R4_X26_Y2_N0_I7": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X25_Y2_N0_I23->R4_X22_Y2_N0_I19": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X25_Y2_N0_I24->R4_X22_Y2_N0_I31": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10778
+},
+"M4K_BUFFER_X25_Y2_N0_I26->R4_X25_Y2_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10800
+},
+"M4K_BUFFER_X25_Y2_N0_I26->R4_X25_Y2_N0_I12": {
+"uses": 21,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10817
+},
+"M4K_BUFFER_X25_Y3_N0_I20->R4_X22_Y3_N0_I32": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10817
+},
+"M4K_BUFFER_X25_Y3_N0_I22->R4_X22_Y3_N0_I27": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10784
+},
+"M4K_BUFFER_X25_Y3_N0_I23->R4_X22_Y3_N0_I20": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10781
+},
+"M4K_BUFFER_X25_Y3_N0_I26->R4_X25_Y3_N0_I13": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10811
+},
+"M4K_BUFFER_X25_Y4_N0_I19->R4_X22_Y4_N0_I18": {
+"uses": 73,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10751
+},
+"M4K_BUFFER_X25_Y4_N0_I22->R4_X26_Y4_N0_I6": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10812
+},
+"M4K_BUFFER_X25_Y4_N0_I23->R4_X22_Y4_N0_I19": {
+"uses": 64,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10786
+},
+"M4K_BUFFER_X25_Y4_N0_I24->R4_X22_Y4_N0_I31": {
+"uses": 66,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10778
+},
+"M4K_BUFFER_X25_Y4_N0_I26->R4_X25_Y4_N0_I11": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10806
+},
+"M4K_BUFFER_X25_Y5_N0_I18->R4_X26_Y5_N0_I14": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X25_Y5_N0_I22->R4_X26_Y5_N0_I10": {
+"uses": 41,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10799
+},
+"M4K_BUFFER_X25_Y5_N0_I23->R4_X22_Y5_N0_I20": {
+"uses": 63,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10775
+},
+"M4K_BUFFER_X25_Y5_N0_I23->R4_X26_Y5_N0_I2": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X25_Y5_N0_I24->R4_X22_Y5_N0_I28": {
+"uses": 67,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10777
+},
+"M4K_BUFFER_X25_Y6_N0_I19->R4_X22_Y6_N0_I22": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10802
+},
+"M4K_BUFFER_X25_Y6_N0_I20->R4_X22_Y6_N0_I29": {
+"uses": 61,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10780
+},
+"M4K_BUFFER_X25_Y6_N0_I20->R4_X26_Y6_N0_I15": {
+"uses": 27,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10779
+},
+"M4K_BUFFER_X25_Y6_N0_I21->R4_X22_Y6_N0_I20": {
+"uses": 48,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10804
+},
+"M4K_BUFFER_X25_Y6_N0_I22->R4_X26_Y6_N0_I6": {
+"uses": 29,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10788
+},
+"M4K_BUFFER_X25_Y6_N0_I23->R4_X22_Y6_N0_I19": {
+"uses": 69,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10776
+},
+"M4K_BUFFER_X25_Y6_N0_I24->R4_X22_Y6_N0_I31": {
+"uses": 71,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10756
+},
+"M4K_BUFFER_X25_Y7_N0_I18->R4_X26_Y7_N0_I10": {
+"uses": 33,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10775
+},
+"M4K_BUFFER_X25_Y7_N0_I20->R4_X22_Y7_N0_I32": {
+"uses": 30,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10800
+},
+"M4K_BUFFER_X25_Y7_N0_I22->R4_X22_Y7_N0_I27": {
+"uses": 70,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10769
+},
+"M4K_BUFFER_X25_Y7_N0_I23->R4_X22_Y7_N0_I20": {
+"uses": 59,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10777
+},
+"M4K_BUFFER_X25_Y7_N0_I23->R4_X26_Y7_N0_I2": {
+"uses": 32,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10783
+},
+"M4K_BUFFER_X25_Y7_N0_I26->R4_X25_Y7_N0_I13": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10807
+},
+"M4K_BUFFER_X25_Y8_N0_I18->R4_X26_Y8_N0_I9": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10795
+},
+"M4K_BUFFER_X25_Y8_N0_I19->R4_X22_Y8_N0_I18": {
+"uses": 68,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10755
+},
+"M4K_BUFFER_X25_Y8_N0_I21->R4_X26_Y8_N0_I3": {
+"uses": 26,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X25_Y8_N0_I23->R4_X22_Y8_N0_I19": {
+"uses": 60,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10781
+},
+"M4K_BUFFER_X25_Y8_N0_I24->R4_X22_Y8_N0_I31": {
+"uses": 72,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10764
+},
+"M4K_BUFFER_X25_Y8_N0_I26->R4_X25_Y8_N0_I13": {
+"uses": 25,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10787
+},
+"M4K_BUFFER_X25_Y9_N0_I18->LOCAL_INTERCONNECT_X26_Y9_N0_I25": {
+"uses": 160,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10678
+},
+"M4K_BUFFER_X25_Y9_N0_I18->R4_X26_Y9_N0_I14": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10791
+},
+"M4K_BUFFER_X25_Y9_N0_I22->R4_X26_Y9_N0_I10": {
+"uses": 162,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10660
+},
+"M4K_BUFFER_X25_Y9_N0_I23->R4_X22_Y9_N0_I20": {
+"uses": 530,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10302
+},
+"M4K_BUFFER_X25_Y9_N0_I24->LOCAL_INTERCONNECT_X26_Y9_N0_I29": {
+"uses": 155,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10675
+},
+"M4K_BUFFER_X25_Y9_N0_I24->R4_X22_Y9_N0_I28": {
+"uses": 547,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10297
+},
+"M4K_BUFFER_X25_Y9_N0_I26->R4_X25_Y9_N0_I11": {
+"uses": 24,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10757
+},
+"M4K_BUFFER_X25_Y9_N0_I26->R4_X25_Y9_N0_I14": {
+"uses": 155,
+"sweep": "pass",
+"dual k per cell": [
+0,
+0
+],
+"K": 10619
+}
+}
+}
