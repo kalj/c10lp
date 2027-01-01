@@ -1,0 +1,239 @@
+{
+ "verdicts": {
+  "confirmed": 6733,
+  "far side undecided": 8,
+  "far side not measured": 3
+ },
+ "by_group": {
+  "rim": {
+   "confirmed": 779,
+   "far side undecided": 2,
+   "far side not measured": 2
+  },
+  "next": {
+   "confirmed": 2193,
+   "far side undecided": 2
+  },
+  "hole": {
+   "confirmed": 87,
+   "far side undecided": 1
+  },
+  "interior": {
+   "confirmed": 3674,
+   "far side undecided": 3,
+   "far side not measured": 1
+  }
+ },
+ "by_tycho_cut": {
+  "Tycho's cut": {
+   "confirmed": 946,
+   "far side undecided": 2,
+   "far side not measured": 2
+  },
+  "inside": {
+   "confirmed": 5787,
+   "far side undecided": 6,
+   "far side not measured": 1
+  }
+ },
+ "far": {
+  "far cells not with the hop (refuted)": 6131,
+  "far cell set with the hop and in every control (u's, not the hop's)": 602,
+  "far cell in every honoured build and in some, not all, controls: undecided": 8,
+  "far side not measured (fewer than 2 controls)": 3
+ },
+ "honoured": {
+  "5": 2,
+  "6": 4,
+  "7": 11,
+  "8": 119,
+  "9": 960,
+  "10": 5648
+ },
+ "control": {
+  "code cell not set / far cell set in every honoured build, in no control: the cod": 15
+ },
+ "chunks": {
+  "chunk01": {
+   "switches": 459,
+   "seed": "107201",
+   "wall": "1:12:47",
+   "builds": 1288
+  },
+  "chunk02": {
+   "switches": 458,
+   "seed": "107202",
+   "wall": "1:14:41",
+   "builds": 1286
+  },
+  "chunk03": {
+   "switches": 458,
+   "seed": "107203",
+   "wall": "1:16:07",
+   "builds": 1286
+  },
+  "chunk04": {
+   "switches": 458,
+   "seed": "107204",
+   "wall": "57:47.06",
+   "builds": 1286
+  },
+  "chunk05": {
+   "switches": 458,
+   "seed": "107205",
+   "wall": "58:20.36",
+   "builds": 1285
+  },
+  "chunk06": {
+   "switches": 458,
+   "seed": "107206",
+   "wall": "1:00:34",
+   "builds": 1286
+  },
+  "chunk07": {
+   "switches": 458,
+   "seed": "107207",
+   "wall": "1:01:42",
+   "builds": 1286
+  },
+  "chunk08": {
+   "switches": 443,
+   "seed": "107208",
+   "wall": "1:03:02",
+   "builds": 1244
+  },
+  "chunk09": {
+   "switches": 442,
+   "seed": "107209",
+   "wall": "1:01:46",
+   "builds": 1241
+  },
+  "chunk10": {
+   "switches": 442,
+   "seed": "107210",
+   "wall": "57:54.23",
+   "builds": 1241
+  },
+  "chunk11": {
+   "switches": 442,
+   "seed": "107211",
+   "wall": "59:36.80",
+   "builds": 1241
+  },
+  "chunk12": {
+   "switches": 442,
+   "seed": "107212",
+   "wall": "1:00:35",
+   "builds": 1241
+  },
+  "chunk13": {
+   "switches": 442,
+   "seed": "107213",
+   "wall": "56:11.09",
+   "builds": 1241
+  },
+  "chunk14": {
+   "switches": 442,
+   "seed": "107214",
+   "wall": "56:25.55",
+   "builds": 1241
+  },
+  "chunk15": {
+   "switches": 442,
+   "seed": "107215",
+   "wall": "46:15.02",
+   "builds": 1235
+  }
+ },
+ "odd": {
+  "R4_X25_Y16_N0_I28->C4_X27_Y12_N0_I20": {
+   "chunk": "chunk02",
+   "verdict": "far side undecided",
+   "far": "far cell in every honoured build and in some, not all, controls: undecided",
+   "honoured": 10,
+   "controls": 4,
+   "group": "next"
+  },
+  "R4_X2_Y2_N0_I14->C4_X3_Y3_N0_I10": {
+   "chunk": "chunk04",
+   "verdict": "far side undecided",
+   "far": "far cell in every honoured build and in some, not all, controls: undecided",
+   "honoured": 10,
+   "controls": 4,
+   "group": "rim"
+  },
+  "R4_X10_Y21_N0_I28->C4_X11_Y17_N0_I20": {
+   "chunk": "chunk06",
+   "verdict": "far side undecided",
+   "far": "far cell in every honoured build and in some, not all, controls: undecided",
+   "honoured": 10,
+   "controls": 4,
+   "group": "hole"
+  },
+  "R4_X35_Y28_N0_I6->C4_X37_Y24_N0_I16": {
+   "chunk": "chunk06",
+   "verdict": "far side undecided",
+   "far": "far cell in every honoured build and in some, not all, controls: undecided",
+   "honoured": 10,
+   "controls": 4,
+   "group": "rim"
+  },
+  "R4_X25_Y28_N0_I25->C4_X27_Y24_N0_I18": {
+   "chunk": "chunk06",
+   "verdict": "far side not measured",
+   "far": "far side not measured (fewer than 2 controls)",
+   "honoured": 10,
+   "controls": 1,
+   "group": "rim"
+  },
+  "R4_X25_Y16_N0_I28->C4_X25_Y12_N0_I20": {
+   "chunk": "chunk06",
+   "verdict": "far side undecided",
+   "far": "far cell in every honoured build and in some, not all, controls: undecided",
+   "honoured": 10,
+   "controls": 3,
+   "group": "next"
+  },
+  "R4_X39_Y9_N0_I6->C4_X39_Y5_N0_I16": {
+   "chunk": "chunk07",
+   "verdict": "far side not measured",
+   "far": "far side not measured (fewer than 2 controls)",
+   "honoured": 10,
+   "controls": 1,
+   "group": "rim"
+  },
+  "R4_X15_Y22_N0_I25->C4_X16_Y23_N0_I6": {
+   "chunk": "chunk09",
+   "verdict": "far side undecided",
+   "far": "far cell in every honoured build and in some, not all, controls: undecided",
+   "honoured": 10,
+   "controls": 4,
+   "group": "interior"
+  },
+  "R4_X22_Y13_N0_I28->C4_X23_Y9_N0_I20": {
+   "chunk": "chunk10",
+   "verdict": "far side undecided",
+   "far": "far cell in every honoured build and in some, not all, controls: undecided",
+   "honoured": 9,
+   "controls": 4,
+   "group": "interior"
+  },
+  "R4_X30_Y19_N0_I1->C4_X31_Y15_N0_I13": {
+   "chunk": "chunk14",
+   "verdict": "far side not measured",
+   "far": "far side not measured (fewer than 2 controls)",
+   "honoured": 9,
+   "controls": 1,
+   "group": "interior"
+  },
+  "R4_X16_Y3_N0_I17->C4_X15_Y4_N0_I0": {
+   "chunk": "chunk14",
+   "verdict": "far side undecided",
+   "far": "far cell in every honoured build and in some, not all, controls: undecided",
+   "honoured": 9,
+   "controls": 4,
+   "group": "interior"
+  }
+ },
+ "builds_total": 18928
+}
