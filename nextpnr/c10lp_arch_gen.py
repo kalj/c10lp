@@ -30,6 +30,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 import lutpos  # noqa: E402
+import m9ksites  # noqa: E402
 import router  # noqa: E402
 import routemap as R  # noqa: E402
 import switchmodel as S  # noqa: E402
@@ -679,7 +680,7 @@ def main() -> int:
                 line, buf = f"LOCAL_INTERCONNECT_{site}_N0_I", f"M4K_BUFFER_{site}_N0_I"
                 ctl = f"M4K_LEFT_CONTROL_INPUT_{site}_N0_I11"
                 ms = dict(ms, lines={ln: [u for u in us if f"{u}->{line}{ln}" not in held] for ln, us in ms["lines"].items()},
-                          pins={p: [ln for ln in lns if p != "WE" or f"{line}{ln}->{ctl}" not in held] for p, lns in ms["pins"].items()},
+                          pins={p: [ln for ln in lns if p != "WE" or f"{line}{ln}->{ctl}" not in held and m9ksites.we_line_ok(site, ln)] for p, lns in ms["pins"].items()},
                           outputs={k: [b, [v for v in vs if f"{buf}{b}->{v}" not in held]] for k, (b, vs) in ms["outputs"].items()})
                 sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
                 t = tiles[(sx, sy)]

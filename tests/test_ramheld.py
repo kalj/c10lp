@@ -33,12 +33,14 @@ routable = []
 for s, x in json.load(open("out/m9kram_strict.json"))["sites"].items():
     way = {ln: any(f"{u}->{line(s, ln)}" not in held for u in us) for ln, us in x["lines"].items()}
     we = f"M4K_LEFT_CONTROL_INPUT_{s}_N0_I11"
-    routable.append(bool(m9ksites.match({p: [ln for ln in c if way[str(ln)] and (p != "WE" or f"{line(s, ln)}->{we}" not in held)] for p, c in x["pins"].items()})))
+    routable.append(bool(m9ksites.match({p: [ln for ln in c if way[str(ln)] and (p != "WE" or f"{line(s, ln)}->{we}" not in held and m9ksites.we_line_ok(s, ln))] for p, c in x["pins"].items()})))
 checks = {
     "no held switch is certified": held and not ok["0"] & held,
     "nothing seen is held": not held & seen,
     "exactly the held ones come with C10LP_RAM_UNSEEN=1": ok["1"] - ok["0"] == held and not ok["0"] - ok["1"],
     "every pin keeps a line of its own": all(routable) and len(routable) == 6,
+    "the write enable's fastest line is left out, at X13 only": [s for s in ("X13_Y9", "X13_Y10", "X13_Y11", "X25_Y9") if not m9ksites.we_line_ok(s, 18)]
+                                                               == ["X13_Y9", "X13_Y10", "X13_Y11"] and m9ksites.we_line_ok("X13_Y9", "20"),
     "the setting is in the fingerprint": tablefp.fingerprint({**os.environ, "C10LP_RAM_UNSEEN": "1"}) != tablefp.fingerprint({**os.environ}),
     "without RAM nothing is held": not tablefp.ram_held({"C10LP_GOALD": "1"})}
 print(f"{len(codes)} RAM switches, {len(held)} held, {len(ok['0'])} certified")
