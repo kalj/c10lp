@@ -1,0 +1,55 @@
+{
+ "note": "Addendum to predictions.json (e28eab9f, unchanged): the left-over rule rerun with hidden cells (set in out/lo_quartus_0000.rbf, invisible in every indexed build) counted as 'may be set'; an offset hidden at every use read says nothing -> 'unknown (hidden)'. Only switches whose left-over verdict changes are listed. 7 switches in 7 classes, all 'clean' -> 'unknown (hidden)'; the 25 'left-over' switches unchanged. Written before any cov-a build.",
+ "changed": 7,
+ "switches": {
+  "LE_BUFFER_X16_Y26_N0_I24->R4_X12_Y26_N0_I27": {
+   "cls": "LE_BUFFER|24|4|0|R4|27|X12y2+spine",
+   "leftover_before": "clean",
+   "leftover_hidden": "unknown (hidden)",
+   "prediction_before": "accepted",
+   "prediction_hidden": "accepted (left-over unknown)"
+  },
+  "LE_BUFFER_X28_Y18_N0_I7->R4_X24_Y18_N0_I18": {
+   "cls": "LE_BUFFER|7|4|0|R4|18|X24y2",
+   "leftover_before": "clean",
+   "leftover_hidden": "unknown (hidden)",
+   "prediction_before": "accepted",
+   "prediction_hidden": "accepted (left-over unknown)"
+  },
+  "LE_BUFFER_X28_Y22_N0_I22->R4_X24_Y22_N0_I33": {
+   "cls": "LE_BUFFER|22|4|0|R4|33|X24y2",
+   "leftover_before": "clean",
+   "leftover_hidden": "unknown (hidden)",
+   "prediction_before": "accepted",
+   "prediction_hidden": "accepted (left-over unknown)"
+  },
+  "LE_BUFFER_X28_Y23_N0_I11->R4_X24_Y23_N0_I18": {
+   "cls": "LE_BUFFER|11|4|0|R4|18|X24y3",
+   "leftover_before": "clean",
+   "leftover_hidden": "unknown (hidden)",
+   "prediction_before": "accepted",
+   "prediction_hidden": "accepted (left-over unknown)"
+  },
+  "LE_BUFFER_X28_Y4_N0_I11->R4_X24_Y4_N0_I23": {
+   "cls": "LE_BUFFER|11|4|0|R4|23|X24y0",
+   "leftover_before": "clean",
+   "leftover_hidden": "unknown (hidden)",
+   "prediction_before": "accepted",
+   "prediction_hidden": "accepted (left-over unknown)"
+  },
+  "LE_BUFFER_X29_Y21_N0_I24->R4_X25_Y21_N0_I27": {
+   "cls": "LE_BUFFER|24|4|0|R4|27|N25y1",
+   "leftover_before": "clean",
+   "leftover_hidden": "unknown (hidden)",
+   "prediction_before": "accepted",
+   "prediction_hidden": "accepted (left-over unknown)"
+  },
+  "LE_BUFFER_X29_Y5_N0_I3->R4_X25_Y5_N0_I19": {
+   "cls": "LE_BUFFER|3|4|0|R4|19|N25y1",
+   "leftover_before": "clean",
+   "leftover_hidden": "unknown (hidden)",
+   "prediction_before": "accepted",
+   "prediction_hidden": "accepted (left-over unknown)"
+  }
+ }
+}
