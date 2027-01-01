@@ -1,0 +1,58 @@
+{
+ "note": "The 6 #56-entry PIPs with an unrefuted u's reading outside us602/open135 (odd8_driver.json). Probes: six-run, c10lp-own56 with #56's env, u forced through its certified drivers (open135's fdrv.py), 8 honoured + 4 controls each (R4_X2_Y11_N0_I6: 16 + 8 with the top-up). Per build: the driver's feature bits, the PIP's bits, and the far bits from the record that gave the u's reading (off / explained by another routed PIP / unexplained). Names and counts only.",
+ "R4_X35_Y28_N0_I6->C4_X37_Y24_N0_I16": {
+  "driver": "R4_X31_Y28_N0_I7 (certified)",
+  "driver_bits_set": "12/12",
+  "far_unexplained_set": "0 of 8 honoured, 0 of 4 controls",
+  "verdict": "clean: off with another driver",
+  "entry": "stays, replaces the old reading"
+ },
+ "C4_X13_Y7_N0_I0->C4_X13_Y11_N0_I0": {
+  "driver": "C4_X13_Y3_N0_I0 (pass 0), C4_X13_Y4_N0_I0 (pass 1), both certified in #56's table",
+  "driver_bits_set": "12/12",
+  "far_unexplained_set": "0 of 8 honoured, 0 of 4 controls",
+  "verdict": "clean: off with another driver (2 drivers)",
+  "entry": "stays, replaces the old reading"
+ },
+ "C4_X40_Y23_N0_I15->R4_X37_Y26_N0_I33": {
+  "driver": "LE_BUFFER_X40_Y27_N0_I10 (pass 0), LE_BUFFER_X40_Y27_N0_I12 (pass 1), both certified",
+  "driver_bits_set": "12/12",
+  "far_unexplained_set": "9 of 12 (5 PIP builds, 4 controls, with both drivers); off in 3 (2 PIP builds, one per driver, and 1 control)",
+  "verdict": "clean: the far bits are off in two builds with the PIP, one per driver, so neither the PIP nor either driver needs them",
+  "likely_owner": "C16_X40_Y9_N0_I0->R24_X17_Y24_N0_I0 (no feature bits; its net C16_X40_Y9 -> R24_X17_Y24 -> C4_X29_Y25 -> LOCAL_INTERCONNECT_X30_Y28 is routed in 9 of the 9 builds with the far bits set and in 0 of the 3 without; the whole net moves together; the bits lie in X40's frames, where only this PIP of the net starts)",
+  "entry": "stays, replaces the old reading"
+ },
+ "R4_X2_Y11_N0_I6->C4_X3_Y12_N0_I5": {
+  "driver": "LE_BUFFER_X1_Y11_N0_I14 (certified; the only driver with feature bits)",
+  "driver_bits_set": "24/24",
+  "far_unexplained_set": "15 of 24, exactly the 15 that route R4_X0_Y11_N0_I99->LOCAL_INTERCONNECT_X1_Y11_N0_I33 (no feature bits); off in all 9 builds without it (7 with the PIP, 2 controls)",
+  "verdict": "driver fine; the far bits are another PIP's, shown",
+  "entry": "stays, replaces the old reading"
+ },
+ "R4_X3_Y4_N0_I9->C4_X5_Y5_N0_I7": {
+  "driver": "LE_BUFFER_X2_Y4_N0_I10 (certified; the only driver with feature bits)",
+  "driver_bits_set": "12/12",
+  "far_unexplained_set": "0 of 12; set in 7, all explained by C4_X2_Y1_N0_I6->LOCAL_INTERCONNECT_X2_Y4_N0_I1 (coded, routed in those builds)",
+  "verdict": "driver fine; the far bits are another PIP's, shown",
+  "entry": "stays, replaces the old reading"
+ },
+ "R4_X15_Y2_N0_I9->C4_X15_Y3_N0_I7": {
+  "driver": "LE_BUFFER_X14_Y2_N0_I17 (certified; the only driver with feature bits)",
+  "driver_bits_set": "12/12",
+  "far_unexplained_set": "5 of 12, exactly the 5 that route C4_X14_Y0_N0_I19->LOCAL_INTERCONNECT_X14_Y2_N0_I10 (no feature bits); off in the 7 without it",
+  "verdict": "driver fine; the far bits are another PIP's, shown",
+  "entry": "stays, replaces the old reading"
+ },
+ "summary": {
+  "clean_or_driver_fine": 6,
+  "open": 0,
+  "undecided": 0,
+  "to_guard": 0,
+  "withdrawn": 0,
+  "candidates_for_feature_bits": [
+   "R4_X0_Y11_N0_I99->LOCAL_INTERCONNECT_X1_Y11_N0_I33",
+   "C4_X14_Y0_N0_I19->LOCAL_INTERCONNECT_X14_Y2_N0_I10",
+   "C16_X40_Y9_N0_I0->R24_X17_Y24_N0_I0 (likely)"
+  ]
+ }
+}
