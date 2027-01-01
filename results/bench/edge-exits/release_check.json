@@ -1,0 +1,302 @@
+{
+ "_about": "#84: 24 fresh designs (SV_GEN=5, seeds 552000-552023, six boxes over row Y20) on research/84-release96 81c02d6, default settings, rim rule on",
+ "designs": {
+  "rd552000": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "routing: congestion",
+    "certified"
+   ],
+   "used of the 96": []
+  },
+  "rd552001": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "routing: no path",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552002": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "certified"
+   ],
+   "used of the 96": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I16->R4_X6_Y20_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I7->C4_X5_Y21_N0_I3",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I13->C4_X6_Y21_N0_I5",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2",
+    "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I4"
+   ]
+  },
+  "rd552003": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "certified"
+   ],
+   "used of the 96": [
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I24->C4_X5_Y21_N0_I9",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1"
+   ]
+  },
+  "rd552004": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "routing: no path",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552005": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "certified"
+   ],
+   "used of the 96": []
+  },
+  "rd552006": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "routing: congestion",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552007": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "routing: no path",
+    "routing: congestion",
+    "routing: no path",
+    "certified"
+   ],
+   "used of the 96": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I1->C4_X4_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I0",
+    "LE_BUFFER_X6_Y20_N0_I10->C4_X6_Y21_N0_I3",
+    "LE_BUFFER_X6_Y20_N0_I22->C4_X5_Y21_N0_I8",
+    "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I2"
+   ]
+  },
+  "rd552008": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "timeout",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552009": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "placement",
+    "timeout",
+    "placement",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552010": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "routing: congestion",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552011": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "timeout",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552012": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "placement",
+    "timeout",
+    "routing: no path",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552013": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "placement",
+    "routing: congestion",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552014": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "timeout",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552015": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "routing: no path",
+    "certified"
+   ],
+   "used of the 96": [
+    "LE_BUFFER_X5_Y20_N0_I16->C4_X4_Y21_N0_I6",
+    "LE_BUFFER_X5_Y20_N0_I22->C4_X4_Y21_N0_I8",
+    "LE_BUFFER_X5_Y20_N0_I5->C4_X4_Y21_N0_I2",
+    "LE_BUFFER_X6_Y20_N0_I16->C4_X5_Y21_N0_I6",
+    "LE_BUFFER_X6_Y20_N0_I22->C4_X5_Y21_N0_I8",
+    "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I2"
+   ]
+  },
+  "rd552016": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "routing: no path",
+    "timeout",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552017": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "routing: congestion",
+    "routing: congestion",
+    "routing: no path",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552018": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "placement",
+    "certified"
+   ],
+   "used of the 96": [
+    "LE_BUFFER_X10_Y20_N0_I22->C4_X9_Y16_N0_I20",
+    "LE_BUFFER_X6_Y20_N0_I5->C4_X5_Y21_N0_I2",
+    "LE_BUFFER_X7_Y20_N0_I1->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I9->C4_X6_Y21_N0_I4",
+    "LE_BUFFER_X8_Y20_N0_I15->C4_X7_Y21_N0_I5",
+    "LE_BUFFER_X8_Y20_N0_I22->C4_X7_Y21_N0_I8",
+    "LE_BUFFER_X8_Y20_N0_I7->C4_X7_Y21_N0_I2",
+    "LE_BUFFER_X8_Y20_N0_I9->C4_X7_Y21_N0_I3",
+    "LE_BUFFER_X9_Y20_N0_I1->C4_X8_Y21_N0_I1",
+    "LE_BUFFER_X9_Y20_N0_I5->C4_X8_Y21_N0_I2"
+   ]
+  },
+  "rd552019": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "placement",
+    "timeout",
+    "routing: no path",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552020": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "placement",
+    "timeout",
+    "routing: no path",
+    "certified"
+   ],
+   "used of the 96": [
+    "LE_BUFFER_X4_Y20_N0_I1->C4_X3_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I15->C4_X3_Y21_N0_I5",
+    "LE_BUFFER_X4_Y20_N0_I5->C4_X3_Y21_N0_I2",
+    "LE_BUFFER_X5_Y20_N0_I15->C4_X4_Y21_N0_I5",
+    "LE_BUFFER_X5_Y20_N0_I9->C4_X4_Y21_N0_I4",
+    "LE_BUFFER_X6_Y20_N0_I1->C4_X5_Y21_N0_I1",
+    "LE_BUFFER_X6_Y20_N0_I5->R4_X6_Y20_N0_I4"
+   ]
+  },
+  "rd552021": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "routing: no path",
+    "certified"
+   ],
+   "used of the 96": [
+    "LE_BUFFER_X3_Y20_N0_I1->C4_X2_Y21_N0_I1",
+    "LE_BUFFER_X4_Y20_N0_I20->C4_X3_Y21_N0_I7",
+    "LE_BUFFER_X4_Y20_N0_I9->C4_X3_Y21_N0_I4",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I1",
+    "LE_BUFFER_X7_Y20_N0_I5->C4_X6_Y21_N0_I2",
+    "LE_BUFFER_X9_Y20_N0_I16->C4_X8_Y21_N0_I6"
+   ]
+  },
+  "rd552022": {
+   "certified": "False",
+   "identical": "None",
+   "causes": [
+    "placement",
+    "timeout",
+    "placement",
+    "routing: congestion",
+    "timeout"
+   ],
+   "used of the 96": []
+  },
+  "rd552023": {
+   "certified": "True",
+   "identical": "True",
+   "causes": [
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "other: FAILED: netlist",
+    "certified"
+   ],
+   "used of the 96": []
+  }
+ }
+}
