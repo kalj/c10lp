@@ -1,0 +1,1290 @@
+[
+{
+"group": "X13_Y9:54:one",
+"route": [
+"LE_BUFFER:X10Y9S0I6",
+"R4:X11Y9S0I16",
+"LOCAL_INTERCONNECT:X13Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.313,
+"slack": 0.318,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:33:one",
+"route": [
+"LE_BUFFER:X11Y11S0I17",
+"R4:X12Y11S0I7",
+"LOCAL_INTERCONNECT:X13Y11S0I33",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.321,
+"slack": 0.326,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:31:one",
+"route": [
+"LE_BUFFER:X11Y9S0I6",
+"R4:X12Y9S0I3",
+"LOCAL_INTERCONNECT:X13Y9S0I31",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "ILLEGAL 170090",
+"ic": 0.315,
+"slack": 0.319,
+"alone": false,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:26:one",
+"route": [
+"LE_BUFFER:X12Y5S0I23",
+"C4:X12Y6S0I9",
+"LOCAL_INTERCONNECT:X13Y9S0I26",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.419,
+"slack": 0.412,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:26:one",
+"route": [
+"LE_BUFFER:X12Y5S0I25",
+"C4:X12Y6S0I9",
+"LOCAL_INTERCONNECT:X13Y9S0I26",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.42,
+"slack": 0.413,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:76:one",
+"route": [
+"LE_BUFFER:X12Y5S0I29",
+"C4:X12Y6S0I11",
+"LOCAL_INTERCONNECT:X13Y9S0I76",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.41,
+"slack": 0.403,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:66:one",
+"route": [
+"LE_BUFFER:X12Y7S0I17",
+"C4:X12Y8S0I7",
+"LOCAL_INTERCONNECT:X13Y11S0I66",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.424,
+"slack": 0.415,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:66:one",
+"route": [
+"LE_BUFFER:X12Y7S0I19",
+"C4:X12Y8S0I7",
+"LOCAL_INTERCONNECT:X13Y11S0I66",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.417,
+"slack": 0.408,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:26:one",
+"route": [
+"LE_BUFFER:X12Y7S0I23",
+"C4:X12Y8S0I9",
+"LOCAL_INTERCONNECT:X13Y11S0I26",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.418,
+"slack": 0.409,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:26:one",
+"route": [
+"LE_BUFFER:X12Y7S0I25",
+"C4:X12Y8S0I9",
+"LOCAL_INTERCONNECT:X13Y11S0I26",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.406,
+"slack": 0.397,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:76:one",
+"route": [
+"LE_BUFFER:X12Y7S0I29",
+"C4:X12Y8S0I11",
+"LOCAL_INTERCONNECT:X13Y11S0I76",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.425,
+"slack": 0.416,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:76:one",
+"route": [
+"LE_BUFFER:X12Y8S0I29",
+"C4:X12Y9S0I11",
+"LOCAL_INTERCONNECT:X13Y11S0I76",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.424,
+"slack": 0.417,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:22:one",
+"route": [
+"LE_BUFFER:X14Y11S0I12",
+"R4:X11Y11S0I25",
+"LOCAL_INTERCONNECT:X13Y11S0I22",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.31,
+"slack": 0.313,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:22:one",
+"route": [
+"LE_BUFFER:X14Y11S0I14",
+"R4:X11Y11S0I25",
+"LOCAL_INTERCONNECT:X13Y11S0I22",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.317,
+"slack": 0.32,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:25:one",
+"route": [
+"LE_BUFFER:X14Y11S0I17",
+"R4:X11Y11S0I28",
+"LOCAL_INTERCONNECT:X13Y11S0I25",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.321,
+"slack": 0.324,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:25:one",
+"route": [
+"LE_BUFFER:X14Y11S0I19",
+"R4:X11Y11S0I28",
+"LOCAL_INTERCONNECT:X13Y11S0I25",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.309,
+"slack": 0.312,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:25:one",
+"route": [
+"LE_BUFFER:X14Y11S0I21",
+"R4:X11Y11S0I33",
+"LOCAL_INTERCONNECT:X13Y11S0I25",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.309,
+"slack": 0.312,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:25:one",
+"route": [
+"LE_BUFFER:X14Y11S0I23",
+"R4:X11Y11S0I33",
+"LOCAL_INTERCONNECT:X13Y11S0I25",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.305,
+"slack": 0.308,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:58:one",
+"route": [
+"LE_BUFFER:X15Y11S0I12",
+"R4:X12Y11S0I22",
+"LOCAL_INTERCONNECT:X13Y11S0I58",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.32,
+"slack": 0.323,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:58:one",
+"route": [
+"LE_BUFFER:X15Y11S0I14",
+"R4:X12Y11S0I22",
+"LOCAL_INTERCONNECT:X13Y11S0I58",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.323,
+"slack": 0.326,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:20:one",
+"route": [
+"LE_BUFFER:X15Y11S0I14",
+"R4:X12Y11S0I23",
+"LOCAL_INTERCONNECT:X13Y11S0I20",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.317,
+"slack": 0.32,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:76:one",
+"route": [
+"LE_BUFFER:X15Y11S0I25",
+"R4:X12Y11S0I31",
+"LOCAL_INTERCONNECT:X13Y11S0I76",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.315,
+"slack": 0.318,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:76:one",
+"route": [
+"LE_BUFFER:X15Y11S0I27",
+"R4:X12Y11S0I31",
+"LOCAL_INTERCONNECT:X13Y11S0I76",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.324,
+"slack": 0.327,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:20:one",
+"route": [
+"LE_BUFFER:X15Y9S0I14",
+"R4:X12Y9S0I23",
+"LOCAL_INTERCONNECT:X13Y9S0I20",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.308,
+"slack": 0.5,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:54:one",
+"route": [
+"LE_BUFFER:X15Y9S0I2",
+"R4:X12Y9S0I20",
+"LOCAL_INTERCONNECT:X13Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.321,
+"slack": 0.324,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:26:one",
+"route": [
+"LE_BUFFER:X15Y9S0I29",
+"R4:X12Y9S0I29",
+"LOCAL_INTERCONNECT:X13Y9S0I26",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.308,
+"slack": 0.311,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:26:one",
+"route": [
+"LE_BUFFER:X15Y9S0I31",
+"R4:X12Y9S0I29",
+"LOCAL_INTERCONNECT:X13Y9S0I26",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.306,
+"slack": 0.309,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y10:20:one",
+"route": [
+"LE_BUFFER:X16Y10S0I14",
+"R4:X13Y10S0I23",
+"LOCAL_INTERCONNECT:X13Y10S0I20",
+"M4K_LEFT_CONTROL_INPUT:X13Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.298,
+"slack": 0.301,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y10:74:one",
+"route": [
+"LE_BUFFER:X16Y10S0I23",
+"R4:X13Y10S0I30",
+"LOCAL_INTERCONNECT:X13Y10S0I74",
+"M4K_LEFT_CONTROL_INPUT:X13Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.291,
+"slack": 0.294,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y10:74:one",
+"route": [
+"LE_BUFFER:X16Y10S0I25",
+"R4:X13Y10S0I30",
+"LOCAL_INTERCONNECT:X13Y10S0I74",
+"M4K_LEFT_CONTROL_INPUT:X13Y10S0I11"
+],
+"outcome": "ILLEGAL 170090",
+"ic": 0.308,
+"slack": 0.311,
+"alone": false,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:20:one",
+"route": [
+"LE_BUFFER:X16Y11S0I10",
+"R4:X13Y11S0I23",
+"LOCAL_INTERCONNECT:X13Y11S0I20",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.296,
+"slack": 0.299,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:20:one",
+"route": [
+"LE_BUFFER:X16Y11S0I12",
+"R4:X13Y11S0I23",
+"LOCAL_INTERCONNECT:X13Y11S0I20",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.3,
+"slack": 0.303,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:26:one",
+"route": [
+"LE_BUFFER:X16Y11S0I25",
+"R4:X13Y11S0I29",
+"LOCAL_INTERCONNECT:X13Y11S0I26",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.296,
+"slack": 0.3,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:26:one",
+"route": [
+"LE_BUFFER:X16Y11S0I27",
+"R4:X13Y11S0I29",
+"LOCAL_INTERCONNECT:X13Y11S0I26",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.309,
+"slack": 0.312,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:58:one",
+"route": [
+"LE_BUFFER:X16Y11S0I4",
+"R4:X13Y11S0I22",
+"LOCAL_INTERCONNECT:X13Y11S0I58",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.297,
+"slack": 0.3,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:54:one",
+"route": [
+"LE_BUFFER:X16Y9S0I10",
+"R4:X13Y9S0I20",
+"LOCAL_INTERCONNECT:X13Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.291,
+"slack": 0.294,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:20:one",
+"route": [
+"LE_BUFFER:X16Y9S0I10",
+"R4:X13Y9S0I23",
+"LOCAL_INTERCONNECT:X13Y9S0I20",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.294,
+"slack": 0.297,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:20:one",
+"route": [
+"LE_BUFFER:X16Y9S0I12",
+"R4:X13Y9S0I23",
+"LOCAL_INTERCONNECT:X13Y9S0I20",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.301,
+"slack": 0.304,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:58:one",
+"route": [
+"LE_BUFFER:X16Y9S0I14",
+"R4:X13Y9S0I22",
+"LOCAL_INTERCONNECT:X13Y9S0I58",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.296,
+"slack": 0.299,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:54:one",
+"route": [
+"LE_BUFFER:X16Y9S0I8",
+"R4:X13Y9S0I20",
+"LOCAL_INTERCONNECT:X13Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.299,
+"slack": 0.302,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:18:one",
+"route": [
+"LE_BUFFER:X20Y9S0I4",
+"R4:X21Y9S0I4",
+"LOCAL_INTERCONNECT:X25Y9S0I18",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.304,
+"slack": 0.292,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:25:one",
+"route": [
+"LE_BUFFER:X21Y9S0I25",
+"R4:X22Y9S0I11",
+"LOCAL_INTERCONNECT:X25Y9S0I25",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.3,
+"slack": 0.303,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:18:one",
+"route": [
+"LE_BUFFER:X22Y9S0I6",
+"R4:X23Y9S0I4",
+"LOCAL_INTERCONNECT:X25Y9S0I18",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.291,
+"slack": 0.294,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:18:one",
+"route": [
+"LE_BUFFER:X23Y11S0I7",
+"R4:X23Y11S0I4",
+"LOCAL_INTERCONNECT:X25Y11S0I18",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.301,
+"slack": 0.493,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:58:one",
+"route": [
+"LE_BUFFER:X24Y12S0I10",
+"C4:X24Y8S0I15",
+"LOCAL_INTERCONNECT:X25Y9S0I58",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "ILLEGAL 170090",
+"ic": 0.436,
+"slack": 0.442,
+"alone": false,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:58:one",
+"route": [
+"LE_BUFFER:X24Y12S0I8",
+"C4:X24Y8S0I15",
+"LOCAL_INTERCONNECT:X25Y9S0I58",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.31,
+"slack": 0.316,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:58:one",
+"route": [
+"LE_BUFFER:X24Y14S0I10",
+"C4:X24Y10S0I15",
+"LOCAL_INTERCONNECT:X25Y11S0I58",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.32,
+"slack": 0.324,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:76:one",
+"route": [
+"LE_BUFFER:X24Y14S0I29",
+"C4:X24Y10S0I22",
+"LOCAL_INTERCONNECT:X25Y10S0I76",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.314,
+"slack": 0.319,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:54:one",
+"route": [
+"LE_BUFFER:X24Y14S0I6",
+"C4:X24Y10S0I14",
+"LOCAL_INTERCONNECT:X25Y10S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.325,
+"slack": 0.33,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:54:one",
+"route": [
+"LE_BUFFER:X24Y14S0I8",
+"C4:X24Y10S0I14",
+"LOCAL_INTERCONNECT:X25Y10S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.308,
+"slack": 0.313,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:58:one",
+"route": [
+"LE_BUFFER:X24Y14S0I8",
+"C4:X24Y10S0I15",
+"LOCAL_INTERCONNECT:X25Y11S0I58",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.319,
+"slack": 0.323,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:54:one",
+"route": [
+"LE_BUFFER:X24Y15S0I6",
+"C4:X24Y11S0I14",
+"LOCAL_INTERCONNECT:X25Y11S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.321,
+"slack": 0.308,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:54:one",
+"route": [
+"LE_BUFFER:X24Y15S0I8",
+"C4:X24Y11S0I14",
+"LOCAL_INTERCONNECT:X25Y11S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.32,
+"slack": 0.307,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:76:one",
+"route": [
+"LE_BUFFER:X24Y5S0I29",
+"C4:X24Y6S0I11",
+"LOCAL_INTERCONNECT:X25Y9S0I76",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.312,
+"slack": 0.31,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:66:one",
+"route": [
+"LE_BUFFER:X24Y6S0I17",
+"C4:X24Y7S0I7",
+"LOCAL_INTERCONNECT:X25Y10S0I66",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.315,
+"slack": 0.497,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:66:one",
+"route": [
+"LE_BUFFER:X24Y6S0I19",
+"C4:X24Y7S0I7",
+"LOCAL_INTERCONNECT:X25Y10S0I66",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.314,
+"slack": 0.307,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:76:one",
+"route": [
+"LE_BUFFER:X24Y6S0I29",
+"C4:X24Y7S0I11",
+"LOCAL_INTERCONNECT:X25Y10S0I76",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.327,
+"slack": 0.32,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:76:one",
+"route": [
+"LE_BUFFER:X24Y7S0I29",
+"C4:X24Y8S0I11",
+"LOCAL_INTERCONNECT:X25Y11S0I76",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.323,
+"slack": 0.318,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:20:one",
+"route": [
+"LE_BUFFER:X26Y10S0I14",
+"R4:X23Y10S0I23",
+"LOCAL_INTERCONNECT:X25Y10S0I20",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.294,
+"slack": 0.294,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:20:one",
+"route": [
+"LE_BUFFER:X27Y10S0I12",
+"R4:X24Y10S0I23",
+"LOCAL_INTERCONNECT:X25Y10S0I20",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.294,
+"slack": 0.293,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:25:one",
+"route": [
+"LE_BUFFER:X27Y10S0I17",
+"R4:X24Y10S0I28",
+"LOCAL_INTERCONNECT:X25Y10S0I25",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.292,
+"slack": 0.291,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y10:25:one",
+"route": [
+"LE_BUFFER:X27Y10S0I19",
+"R4:X24Y10S0I28",
+"LOCAL_INTERCONNECT:X25Y10S0I25",
+"M4K_LEFT_CONTROL_INPUT:X25Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.291,
+"slack": 0.29,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:25:one",
+"route": [
+"LE_BUFFER:X27Y11S0I29",
+"R4:X24Y11S0I28",
+"LOCAL_INTERCONNECT:X25Y11S0I25",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.305,
+"slack": 0.304,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:25:one",
+"route": [
+"LE_BUFFER:X27Y11S0I31",
+"R4:X24Y11S0I28",
+"LOCAL_INTERCONNECT:X25Y11S0I25",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.291,
+"slack": 0.29,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:74:one",
+"route": [
+"LE_BUFFER:X27Y9S0I25",
+"R4:X24Y9S0I30",
+"LOCAL_INTERCONNECT:X25Y9S0I74",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.299,
+"slack": 0.299,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:54:one",
+"route": [
+"LE_BUFFER:X28Y11S0I10",
+"R4:X25Y11S0I20",
+"LOCAL_INTERCONNECT:X25Y11S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "ILLEGAL 170090",
+"ic": 0.31,
+"slack": 0.309,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:26:one",
+"route": [
+"LE_BUFFER:X28Y11S0I25",
+"R4:X25Y11S0I29",
+"LOCAL_INTERCONNECT:X25Y11S0I26",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.294,
+"slack": 0.293,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:26:one",
+"route": [
+"LE_BUFFER:X28Y11S0I27",
+"R4:X25Y11S0I29",
+"LOCAL_INTERCONNECT:X25Y11S0I26",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "ILLEGAL 170090",
+"ic": 0.293,
+"slack": 0.292,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y11:54:one",
+"route": [
+"LE_BUFFER:X28Y11S0I8",
+"R4:X25Y11S0I20",
+"LOCAL_INTERCONNECT:X25Y11S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "ILLEGAL 170090",
+"ic": 0.298,
+"slack": 0.297,
+"alone": false,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:54:one",
+"route": [
+"LE_BUFFER:X28Y9S0I10",
+"R4:X25Y9S0I20",
+"LOCAL_INTERCONNECT:X25Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "ILLEGAL 170090",
+"ic": 0.308,
+"slack": 0.307,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:26:one",
+"route": [
+"LE_BUFFER:X28Y9S0I27",
+"R4:X25Y9S0I29",
+"LOCAL_INTERCONNECT:X25Y9S0I26",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.293,
+"slack": 0.292,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:26:one",
+"route": [
+"LE_BUFFER:X28Y9S0I29",
+"R4:X25Y9S0I29",
+"LOCAL_INTERCONNECT:X25Y9S0I26",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.304,
+"slack": 0.303,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X25_Y9:54:one",
+"route": [
+"LE_BUFFER:X28Y9S0I8",
+"R4:X25Y9S0I20",
+"LOCAL_INTERCONNECT:X25Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "ILLEGAL 170090",
+"ic": 0.296,
+"slack": 0.295,
+"alone": false,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:29:one",
+"route": [
+"LE_BUFFER:X8Y9S0I31",
+"R4:X9Y9S0I15",
+"LOCAL_INTERCONNECT:X13Y9S0I29",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "DROPPED",
+"ic": 0.422,
+"slack": 0.428,
+"alone": false,
+"attempt": "first base"
+},
+{
+"group": "X13_Y11:25:one",
+"route": [
+"LE_BUFFER:X9Y11S0I25",
+"R4:X10Y11S0I11",
+"LOCAL_INTERCONNECT:X13Y11S0I25",
+"M4K_LEFT_CONTROL_INPUT:X13Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.316,
+"slack": 0.322,
+"alone": true,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:29:one",
+"route": [
+"LE_BUFFER:X9Y9S0I30",
+"R4:X9Y9S0I15",
+"LOCAL_INTERCONNECT:X13Y9S0I29",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "DROPPED",
+"ic": 0.325,
+"slack": 0.331,
+"alone": false,
+"attempt": "first base"
+},
+{
+"group": "X13_Y9:31:one",
+"route": [
+"LE_BUFFER:X11Y9S0I6",
+"R4:X12Y9S0I3",
+"LOCAL_INTERCONNECT:X13Y9S0I31",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.334,
+"slack": 0.338,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X13_Y9:31:one",
+"route": [
+"LE_BUFFER:X11Y9S0I6",
+"R4:X12Y9S0I3",
+"LOCAL_INTERCONNECT:X13Y9S0I31",
+"M4K_LEFT_CONTROL_INPUT:X13Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.33,
+"slack": 0.334,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X13_Y10:74:one",
+"route": [
+"LE_BUFFER:X16Y10S0I25",
+"R4:X13Y10S0I30",
+"LOCAL_INTERCONNECT:X13Y10S0I74",
+"M4K_LEFT_CONTROL_INPUT:X13Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.292,
+"slack": 0.295,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X13_Y10:74:one",
+"route": [
+"LE_BUFFER:X16Y10S0I25",
+"R4:X13Y10S0I30",
+"LOCAL_INTERCONNECT:X13Y10S0I74",
+"M4K_LEFT_CONTROL_INPUT:X13Y10S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.297,
+"slack": 0.3,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y9:58:one",
+"route": [
+"LE_BUFFER:X24Y12S0I10",
+"C4:X24Y8S0I15",
+"LOCAL_INTERCONNECT:X25Y9S0I58",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.311,
+"slack": 0.317,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y9:58:one",
+"route": [
+"LE_BUFFER:X24Y12S0I10",
+"C4:X24Y8S0I15",
+"LOCAL_INTERCONNECT:X25Y9S0I58",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.306,
+"slack": 0.312,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y11:54:one",
+"route": [
+"LE_BUFFER:X28Y11S0I10",
+"R4:X25Y11S0I20",
+"LOCAL_INTERCONNECT:X25Y11S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.297,
+"slack": 0.296,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y11:54:one",
+"route": [
+"LE_BUFFER:X28Y11S0I10",
+"R4:X25Y11S0I20",
+"LOCAL_INTERCONNECT:X25Y11S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.29,
+"slack": 0.289,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y11:26:one",
+"route": [
+"LE_BUFFER:X28Y11S0I27",
+"R4:X25Y11S0I29",
+"LOCAL_INTERCONNECT:X25Y11S0I26",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.294,
+"slack": 0.293,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y11:26:one",
+"route": [
+"LE_BUFFER:X28Y11S0I27",
+"R4:X25Y11S0I29",
+"LOCAL_INTERCONNECT:X25Y11S0I26",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.298,
+"slack": 0.297,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y11:54:one",
+"route": [
+"LE_BUFFER:X28Y11S0I8",
+"R4:X25Y11S0I20",
+"LOCAL_INTERCONNECT:X25Y11S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.296,
+"slack": 0.295,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y11:54:one",
+"route": [
+"LE_BUFFER:X28Y11S0I8",
+"R4:X25Y11S0I20",
+"LOCAL_INTERCONNECT:X25Y11S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y11S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.29,
+"slack": 0.289,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y9:54:one",
+"route": [
+"LE_BUFFER:X28Y9S0I10",
+"R4:X25Y9S0I20",
+"LOCAL_INTERCONNECT:X25Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.298,
+"slack": 0.297,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y9:54:one",
+"route": [
+"LE_BUFFER:X28Y9S0I10",
+"R4:X25Y9S0I20",
+"LOCAL_INTERCONNECT:X25Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.29,
+"slack": 0.289,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y9:54:one",
+"route": [
+"LE_BUFFER:X28Y9S0I8",
+"R4:X25Y9S0I20",
+"LOCAL_INTERCONNECT:X25Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.303,
+"slack": 0.302,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+},
+{
+"group": "X25_Y9:54:one",
+"route": [
+"LE_BUFFER:X28Y9S0I8",
+"R4:X25Y9S0I20",
+"LOCAL_INTERCONNECT:X25Y9S0I54",
+"M4K_LEFT_CONTROL_INPUT:X25Y9S0I11"
+],
+"outcome": "KEPT",
+"ic": 0.29,
+"slack": 0.289,
+"alone": true,
+"attempt": "retry on a base whose RCF doesn't use the wires"
+}
+]
