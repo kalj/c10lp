@@ -242,3 +242,8 @@ This replaces the Y9-Y11 result above in `x13_out_candidates.json.gz` and `x25_o
 - The others are mostly several cells at a time (up to ~20), in the fixed logic that takes the data (LI destinations).
 - These stay out, as the stop rule says.
 - More builds of the same design won't separate them. That needs builds where the onward path of each read bit varies.
+
+**Note (1 Jan 03:15):** the X25 WE run's sweep/dual (all builds) found one LI switch with dual > 0: C4_X12_Y8 I18 -> LI_X13_Y9 I65, code (496,71,4) + (498,112,5), dual 1/2,090.
+- Its cell (496,71,4) reads set without the switch in c10_016__ramp-sdpold-X13_Y11-s4249__vidor.
+- It was already out in the X13 file ("a code cell is supported in another hop's code"); the new evidence is recorded on it.
+- Its class (dx -1, dy -1) has no other row in the file. No "in" switch changes.
