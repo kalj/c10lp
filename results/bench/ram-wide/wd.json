@@ -1,0 +1,107 @@
+{
+ "config": {
+  "10x256": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "- unnamed": 54,
+    "+ unnamed": 29
+   }
+  },
+  "16x256": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 124,
+    "- unnamed": 46
+   }
+  },
+  "18x256": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 179,
+    "- unnamed": 68
+   }
+  },
+  "18x32": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 191,
+    "- unnamed": 136
+   }
+  },
+  "20x256": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 175,
+    "- unnamed": 41
+   }
+  },
+  "32x256": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 501,
+    "- unnamed": 70
+   }
+  },
+  "36x256": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 520,
+    "- unnamed": 75
+   }
+  },
+  "32x32": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 494,
+    "- unnamed": 131
+   }
+  },
+  "36x32": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 545,
+    "- unnamed": 124
+   }
+  },
+  "32x16": {
+   "in all 6 builds": {},
+   "in some builds only": {
+    "+ unnamed": 504,
+    "- unnamed": 143
+   }
+  }
+ },
+ "flips": {
+  "note": "first pass, whole bitstream with the frames' CRC bytes: superseded by we.json",
+  "10x256": {
+   "MISS": 20
+  },
+  "16x256": {
+   "MISS": 20
+  },
+  "18x256": {
+   "MISS": 20
+  },
+  "18x32": {
+   "MISS": 20
+  },
+  "20x256": {
+   "MISS": 20
+  },
+  "32x256": {
+   "MISS": 20
+  },
+  "36x256": {
+   "MISS": 20
+  },
+  "32x32": {
+   "MISS": 20
+  },
+  "36x32": {
+   "MISS": 20
+  },
+  "32x16": {
+   "MISS": 20
+  }
+ }
+}

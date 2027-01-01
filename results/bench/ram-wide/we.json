@@ -1,0 +1,82 @@
+{
+ "10x256": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 8,
+  "bits >= 9": 1,
+  "misses": []
+ },
+ "16x256": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 12,
+  "bits >= 9": 4,
+  "misses": []
+ },
+ "18x256": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 14,
+  "bits >= 9": 7,
+  "misses": []
+ },
+ "18x32": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 13,
+  "bits >= 9": 4,
+  "misses": []
+ },
+ "20x256": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 12,
+  "bits >= 9": 6,
+  "misses": []
+ },
+ "32x256": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 14,
+  "bits >= 9": 10,
+  "misses": []
+ },
+ "36x256": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 14,
+  "bits >= 9": 10,
+  "misses": []
+ },
+ "32x32": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 14,
+  "bits >= 9": 9,
+  "misses": []
+ },
+ "36x32": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 15,
+  "bits >= 9": 10,
+  "misses": []
+ },
+ "32x16": {
+  "counts": {
+   "exactly the predicted cell": 20
+  },
+  "bits covered": 15,
+  "bits >= 9": 11,
+  "misses": []
+ }
+}
