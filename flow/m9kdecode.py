@@ -129,7 +129,9 @@ def ram_sites() -> set:
 
 def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: dict | None = None) -> None:
     """decode() for one block that isn't a ROM: adds it to `out`.  Accepted: a 512x9 RAM, port A writing and port B reading, old data on a read
-    of the word being written (the one mode the cell C10LP_M9K_RAM describes), every input connected, the global clock."""
+    of the word being written (the one mode the cell C10LP_M9K_RAM describes), every input connected, the global clock.
+    A narrower RAM is one whose data pins above the width show no code; their columns must be 0, and the netlist gets them undefined: if a
+    design reads one of those bits, the proof refuses it."""
     pins, mine, bad = ram_ports(rbf, site, table)
     new = site not in ram_sites()
     if new and os.environ.get("C10LP_RAM_TRIAL") != "1":  # =1: to collect the first evidence; the file is marked (flow/sdecode.py)
@@ -143,6 +145,9 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
     clk, (x, y) = clock_cell(site), m9kblock._site(site)
     if r["clock"] != "BUF" or not m9kblock.is_set(rbf, clk) or (REGION[x], y) not in rowclocks:
         bad.append("the block isn't clocked from the global clock")
+    wide = next((k for k in range(9) if pins.get(f"D{k}", 0) is None), 9)
+    if any(w >> wide for w in r["words"]):
+        bad.append(f"contents above the {wide} data pins")
     out["blocks"][site] = {"kind": "ram", "words": r["words"], "pins": pins, "trial": new}
     out["problems"] += [f"M9K {site}: {b}" for b in bad]
     if r["layout"] == (18, 512) and r["clock"]:
@@ -154,7 +159,8 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
 def ram_ports(rbf: bytes, site: str, table: dict | None = None) -> tuple[dict, set, list]:
     """({pin: line}, the cells of their codes, problems) of a 512x9 RAM's inputs (#106, in development): A0-A8 the write address, B0-B8 the
     read address, D0-D8 the data, WE.  Every pin must read exactly one line's code, no line may serve two pins, and no cell of the pins'
-    codes may be set beyond the ones read.  The codes: out/m9kram_ports.json (two cells each; lines not in it are never accepted)."""
+    codes may be set beyond the ones read.  The codes: out/m9kram_ports.json (two cells each; lines not in it are never accepted).
+    Data pins from the top down (never D0) may be unconnected, None: no line's code, and by the last rule no single cell of one."""
     t = table or json.load(open(os.path.join(OUT, "m9kram_ports.json")))
     at = lambda o: m9kblock.cell(site, tuple(o))  # noqa: E731
     pins, mine, bad, every = {}, {at(o) for o in t["write enable"]}, [], set()
@@ -169,7 +175,13 @@ def ram_ports(rbf: bytes, site: str, table: dict | None = None) -> tuple[dict, s
             mine |= cells[hit[0]]
         else:
             bad.append(f"pin {pin}: {'no line' if not hit else f'lines {hit}'} decoded")
-    if len(set(pins.values())) != len(pins):
+    k = 8
+    while k and f"pin D{k}: no line decoded" in bad:
+        bad.remove(f"pin D{k}: no line decoded")
+        pins[f"D{k}"] = None
+        k -= 1
+    lines = [ln for ln in pins.values() if ln is not None]
+    if len(set(lines)) != len(lines):
         bad.append("one line decoded for two pins")
     extra = sorted(c for c in every - mine if m9kblock.is_set(rbf, c))
     if extra:

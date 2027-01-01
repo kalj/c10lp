@@ -116,5 +116,30 @@ refused("two data pins of the read port swapped", lambda c, m: swap("PORT_R_RD_D
 refused("two data pins tied together", lambda c, _m: c["connections"]["PORT_R_RD_DATA"].__setitem__(8, c["connections"]["PORT_R_RD_DATA"][2]))
 refused("a ROM with the same contents instead", rom)
 refused("a pin missing", lambda c, _m: c["connections"].pop("PORT_W_WR_EN"))
+# a RAM of 8 bits: bit 8 has no data input in the synthesised netlist (gold), and the bitstream's side leaves it undefined
+both = [copy.deepcopy(gold), copy.deepcopy(gate)]
+for m, n, v in ((both[0], gname, "x"), (both[1], name, "x")):
+    m["cells"][n]["connections"]["PORT_W_WR_DATA"][8] = v
+good, how = P.prove(*both)
+check(f"8 bits wide: proven ({how})", good, how)
+m = copy.deepcopy(both[1])
+flip(300, 8)(m["cells"][name], m)
+check("8 bits wide: contents in the column nothing reads don't matter", P.prove(both[0], m)[0])
+gate = both[1]
+gold_9, gold = gold, both[0]
+for what, change in (("8 bits wide: a starting bit that is read", flip(300, 7)), ("8 bits wide: a used data pin undefined", tie("PORT_W_WR_DATA", 7, "x")),
+                     ("8 bits wide: two used data pins swapped", swap("PORT_W_WR_DATA", 0, 7)), ("8 bits wide: a used data pin on the unused one's place", swap("PORT_W_WR_DATA", 7, 8))):
+    refused(what, change)
+
+
+def read8(m, n):
+    """the output register reads bit 8 in place of bit 0"""
+    q = m["cells"][n]["connections"]["PORT_R_RD_DATA"]
+    q[0], q[8] = q[8], q[0]
+
+
+refused("8 bits wide: the undefined bit is read", lambda c, m: read8(m, name))
+gold = gold_9
+refused("an undefined data pin where the netlist has a signal", lambda c, _m: None)
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

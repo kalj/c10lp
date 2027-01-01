@@ -17,7 +17,9 @@ A RAM (cell C10LP_M9K_RAM, one write and one read port, one clock) is cut out th
 Its state is the contents and the output register.  Both are equal at power-up, and equal inputs at a clock edge change them equally,
 so the argument above holds: equal outputs up to a step and equal inputs at that step give equal state and outputs after it.
 Which data a read of the word being written gives isn't part of the proof: it is the block's mode, and the decoder has to
-name the cell C10LP_M9K_RAM only for the mode that cell describes (old data).  Constant pins of a RAM are compared as they are."""
+name the cell C10LP_M9K_RAM only for the mode that cell describes (old data).  Constant pins of a RAM are compared as they are.
+Data bit k goes in at pin k, is kept in column k and comes out at pin k, nowhere else.  So a bit that
+the synthesised netlist leaves without a data signal, and that nothing reads on either side, can't matter, and is left out (narrow())."""
 from __future__ import annotations
 
 import copy
@@ -76,6 +78,23 @@ def roms(mod: dict) -> dict:
     return out
 
 
+def narrow(gold: dict, gate: dict) -> tuple[dict, dict]:
+    """A RAM narrower than the block: the data bits whose input is constant or undefined in gold, and whose output nothing reads on either side,
+    with contents and input at 0 on both sides.  Only with one RAM a side, so that there is no doubt which belongs to which."""
+    pair = [[n for n, c in m["cells"].items() if c["type"] == RAM] for m in (gold, gate)]
+    if [len(p) for p in pair] != [1, 1]:
+        return gold, gate
+    gold, gate = copy.deepcopy(gold), copy.deepcopy(gate)
+    roms(gold), roms(gate)                               # the cells' pins and parameters checked
+    d = gold["cells"][pair[0][0]]["connections"]["PORT_W_WR_DATA"]
+    free = {k for k in range(9) if isinstance(d[k], str)} - set(_read_bits(gold, pair[0][0])) - set(_read_bits(gate, pair[1][0]))
+    for m, (n,) in zip((gold, gate), pair):
+        c, v = m["cells"][n], _init(m["cells"][n])
+        c["parameters"]["INIT"] = "".join("0" if (4607 - i) % 9 in free else x for i, x in enumerate(v))
+        c["connections"]["PORT_W_WR_DATA"] = ["0" if k in free else b for k, b in enumerate(c["connections"]["PORT_W_WR_DATA"])]
+    return gold, gate
+
+
 def constant_pins(mod: dict) -> dict:
     """The module with every constant address pin at 1: the word read then is moved to where that address points, and the words
     no address reaches are 0.  (The same function; an unconnected pin of the block reads 1, so the bitstream's side has them at 1.)"""
@@ -126,24 +145,26 @@ def cut(mod: dict, order: list[str]) -> dict:
     return mod
 
 
-PROVE = ("equiv_make gold gate equiv; hierarchy -top equiv; async2sync; equiv_simple -seq {k}; equiv_induct -seq {k}; "
+PROVE = ("equiv_make gold gate equiv; hierarchy -top equiv; async2sync; {simple}equiv_induct -seq {k}; "
          "equiv_status -assert")                         # the induction step; its base case is eqproof.base(k)
+# (depth, all points at once: without equiv_simple, eqproof.commands()); SERV with its registers in a RAM needs the second kind
+STEPS = ((2, False), (1, True), (4, True), (10, False))
 
 
 def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
     """Two modules (Yosys JSON, same ports) -> (proven, how or why not).  `load`: Yosys commands that read the
     simulation models of the other cells.  Raises if Yosys ends in anything but a proof or unproven points."""
-    gold, gate = constant_pins(gold), constant_pins(gate)
+    gold, gate = narrow(constant_pins(gold), constant_pins(gate))
     a, b = roms(gold), roms(gate)
     last = f"contents: {len(a)} ROMs against {len(b)}, no pairing with equal contents"
     for way in pairings(a, b):
         with tempfile.TemporaryDirectory() as td:
             f = os.path.join(td, "pair.json")
             json.dump({"modules": {"gold": cut(gold, [g for g, _ in way]), "gate": cut(gate, [t for _, t in way])}}, open(f, "w"))
-            for k in (2, 10):
+            for k, joint in STEPS:
                 start = f"read_json {f}; {load} hierarchy; proc; flatten; opt_clean; "
                 flat = os.path.join(td, "flat.json")
-                cmd = f"{start}write_json {flat}; " + PROVE.format(k=k)
+                cmd = f"{start}write_json {flat}; " + PROVE.format(k=k, simple="" if joint else f"equiv_simple -seq {k}; ")
                 p = subprocess.run(["yosys", "-p", cmd], capture_output=True, text=True)
                 m = re.findall(r"Of those cells (\d+) are proven and (\d+) are unproven", p.stdout)
                 if not m or (p.returncode != 0) != (int(m[-1][1]) > 0):
@@ -155,7 +176,7 @@ def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
                         return False, f"clock: {bad}"
                     b = subprocess.run(["yosys", "-p", start + eqproof.base(k)], capture_output=True, text=True)
                     if b.returncode == 0:
-                        return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}"
+                        return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}{', all at once' if joint else ''}"
                     if "proof did fail" not in b.stderr + b.stdout:
                         raise RuntimeError("m9kproof: Yosys did not finish the base case: " + (b.stderr.strip() or b.stdout[-300:])[-300:])
                     last = f"the two sides differ within {k} cycles of power-up"

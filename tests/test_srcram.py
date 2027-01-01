@@ -24,6 +24,8 @@ CASES = {
     "new data (a bypass around the block)": REGS + "always @(posedge K) begin if (we) m[wa] <= d; q <= we && wa == ra ? d : m[ra]; end",
     "read enable": REGS + "always @(posedge K) begin if (we) m[wa] <= d; if (D) q <= m[ra]; end",
     "the read data written back": REGS + "always @(posedge K) begin if (we) m[wa] <= q ^ d; q <= m[ra]; end",
+    "2 bits wide": REGS.replace("d[8] ^ d[4]", "d[8] ^ d[4] ^ q[1]").replace("^q;", "^q[1:0];") + "reg [1:0] n [0:511]; initial $readmemh(\"HEX\", n); "
+    "always @(posedge K) begin if (we) n[wa] <= d[1:0]; q <= {7'd0, n[ra]}; end",
 }
 SY = "synth_intel -family cyclone10lp -nodsp -nobram -top t"     # as in flow/design.py
 ok = True
@@ -39,9 +41,9 @@ with tempfile.TemporaryDirectory() as td:
     v, net, bad, hx = (os.path.join(td, x) for x in ("t.v", "t.json", "bad.json", "t.hex"))
     for what, body in CASES.items():
         rnd = random.Random(what)
-        open(hx, "w").write("\n".join(f"{rnd.randrange(512):x}" for _ in range(512)) + "\n")
+        open(hx, "w").write("\n".join(f"{rnd.randrange(4 if 'wide' in what else 512):x}" for _ in range(512)) + "\n")
         open(v, "w").write("module t(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q); initial Q = 0; "
-                           f"reg [8:0] m [0:511]; initial $readmemh(\"{hx}\", m); {body} endmodule\n")
+                           f"reg [8:0] m [0:511]; initial $readmemh(\"{hx}\", m); {body.replace('HEX', hx)} endmodule\n")
         subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {v}; hierarchy -top t; proc; opt; memory -nomap; "
                         f"memory_libmap -lib yosys/c10lp_m9kram.txt; opt; read_verilog -lib yosys/c10lp_alu_bb.v; {SY} -run begin:map_ffram; alumacc; "
                         f"techmap -map yosys/c10lp_alu_map.v; {SY} -run map_ffram:; write_json {net}"], check=True, capture_output=True)
@@ -57,7 +59,7 @@ with tempfile.TemporaryDirectory() as td:
         def changed(name):
             wrong[name] = copy.deepcopy(d)
             return wrong[name]["modules"]["t"]["cells"][ram[0]]
-        for i in (0, 4607, rnd.randrange(4608)):
+        for i in (4607, 0, rnd.randrange(4608)):
             par = changed(f"starting bit {i} wrong")["parameters"]
             s = par["INIT"].rjust(4608, "0")
             par["INIT"] = s[:i] + ("0" if s[i] == "1" else "1") + s[i + 1:]
@@ -77,7 +79,7 @@ with tempfile.TemporaryDirectory() as td:
             wrong[name]["modules"]["t"]["cells"]["fault"] = {"hide_name": 0, "type": kind, "parameters": {}, "attributes": {}, "connections": {**ports, out: [10 ** 6]},
                                                              "port_directions": {**{p: "input" for p in ports}, out: "output"}}
         if what != "old data" and "--all" not in sys.argv:
-            wrong = {w: wrong[w] for w in ("starting bit 0 wrong", "write a cycle late")}
+            wrong = {w: wrong[w] for w in ("starting bit 4607 wrong", "write a cycle late")}
         for w, x in wrong.items():
             json.dump(x, open(bad, "w"))
             t0 = time.time()

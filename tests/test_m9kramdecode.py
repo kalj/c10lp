@@ -81,6 +81,23 @@ for site, rc in (("X25_Y10", (21, 10)), ("X13_Y15", (13, 15))):
     check(f"{site}: {a} and {b} on one line refused", decode(write(*block(at={**pins, b: pins[a]})))["problems"])
     spare = next(ln for ln in T["ports"]["D3"] if int(ln) != pins["D3"])
     check(f"{site}: a second line on one pin refused", decode(write({B.cell(site, tuple(o)) for o in T["ports"]["D3"][spare]}, (), good))["problems"])
+    for w in (8, 2, 1):                                  # a narrower RAM: the upper data pins without a code, their columns 0
+        full, words = words, [x & (1 << w) - 1 for x in words]
+        some = {p: ln for p, ln in pins.items() if p[0] != "D" or int(p[1]) < w}
+        on, off = block(at=some)
+        narrow = write(on, off)
+        r = decode(narrow)
+        check(f"{site}: {w} bits wide, no problem", not r["problems"] and r["blocks"][site]["pins"] == {**some, **{f"D{k}": None for k in range(w, 9)}}, r["problems"][:3])
+        words = [x | (1 << w if a == 77 else 0) for a, x in enumerate(words)]
+        check(f"{site}: {w} bits wide, a 1 above them refused", decode(write(*block(at=some)))["problems"])
+        words = [x & (1 << w) - 1 for x in words]
+        stray = [B.cell(site, tuple(c)) for o in T["ports"]["D8"].values() for c in o if B.cell(site, tuple(c)) not in on]
+        silent = [c for c in stray if not decode(write({c}, (), narrow))["problems"]]
+        check(f"{site}: {w} bits wide, each of {len(stray)} single cells of pin D8's codes noticed", not silent, silent[:3])
+        for gone in ("D0", "A3", "B8", "WE"):
+            check(f"{site}: {w} bits wide, {gone} without a code refused", decode(write(*block(at={p: ln for p, ln in some.items() if p != gone})))["problems"])
+        words = full
+    check(f"{site}: D4 alone without a code refused", decode(write(*block(at={p: ln for p, ln in pins.items() if p != "D4"})))["problems"])
     os.environ["C10LP_RAM106"] = "0"
     check(f"{site}: with RAM off, refused", decode(good)["problems"])
     os.environ["C10LP_RAM106"] = "1"

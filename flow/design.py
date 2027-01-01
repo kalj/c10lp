@@ -69,17 +69,20 @@ def unsupported_rom(src: str, top: str) -> str | None:
 
 def unsupported_ram(src: str, top: str) -> str | None:
     """#106, in development (C10LP_RAM106=1): why the design's one written memory can't be a RAM block (None: it can).  Every input pin must be a
-    signal.  ROMs beside it become logic (-logic-cost-rom 0): a design has one memory block."""
+    signal, except the top data pins when nothing reads those bits.  ROMs beside it become logic (-logic-cost-rom 0): a design has one memory block."""
     pre = os.path.join(OUT, f"{top}_ram.json")
     p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {src}; hierarchy -top {top}; proc; opt; memory -nomap; "
                         f"memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
     if p.returncode:
         return "Yosys can't map its memories to blocks"
-    blocks = [c for c in json.load(open(pre))["modules"][top]["cells"].values() if c["type"] == "C10LP_M9K_RAM"]
+    mod = json.load(open(pre))["modules"][top]
+    blocks = [c for c in mod["cells"].values() if c["type"] == "C10LP_M9K_RAM"]
     if len(blocks) != 1:
         return f"{len(blocks)} memory blocks needed, one per design is supported" if blocks else "no memory of it fits a RAM block"
-    con = blocks[0]["connections"]
-    tied = [f"{p}[{k}]" for p in ("PORT_R_ADDR", "PORT_W_ADDR", "PORT_W_WR_DATA", "PORT_W_WR_EN") for k, b in enumerate(con[p]) if isinstance(b, str)]
+    import ynet
+    con, wide = blocks[0]["connections"], ynet.ram_width(blocks[0], mod)
+    tied = [f"{p}[{k}]" for p in ("PORT_R_ADDR", "PORT_W_ADDR", "PORT_W_WR_DATA", "PORT_W_WR_EN") for k, b in enumerate(con[p])
+            if isinstance(b, str) and not (p == "PORT_W_WR_DATA" and k >= wide)]
     return f"constant pins: {', '.join(tied)}" if tied else None
 
 
@@ -189,7 +192,8 @@ def main() -> int:
         if os.path.exists(pre):
             bits = lambda v: int(v, 2) if isinstance(v, str) else int(v)
             cells = json.load(open(pre))["modules"][top]["cells"].values()
-            mems = [f"{bits(c['parameters']['SIZE'])} x {bits(c['parameters']['WIDTH'])}" for c in cells if c["type"].startswith("$mem")]
+            mems = [f"{bits(c['parameters']['SIZE'])} x {bits(c['parameters']['WIDTH'])}" for c in cells if c["type"].startswith("$mem")
+                    and not (is_ram and bits(c["parameters"].get("WR_PORTS", 0)))]          # the written one is in the RAM block
             muls = [f"{bits(c['parameters']['A_WIDTH'])} x {bits(c['parameters']['B_WIDTH'])}" for c in cells if c["type"] == "$mul"]
             if mems or muls:
                 les = sum(1 for c in json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()

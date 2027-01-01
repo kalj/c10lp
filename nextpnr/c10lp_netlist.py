@@ -127,6 +127,8 @@ def strict_ram_site(design: dict, rams: dict):
             design[f"rx{k}"] = dict(mask=0xAAAA, inputs={"DATAA": q}, net=f"ramexit_{k}", registered=False, q=None, src=f"ramexit_{k}")
             exits[f"rx{k}"] = here["near"][str(k)]
     for pin, a in ram["pins"].items():
+        if a is None:                                    # a data pin of a narrower RAM (ynet.ram_width): left unconnected, as Quartus does
+            continue
         if a.startswith("1'b"):
             raise SystemExit(f"RAM pin {pin} is constant: not supported")
         twice = list(ram["pins"].values()).count(a) > 1
@@ -158,7 +160,7 @@ def main() -> int:
     carry = os.environ.get("C10LP_CARRY", "1") != "0"
     if carry:
         ynet.chains(luts, regs, ports)                   # F1 (#98): stops on a broken chain or a read carry-out
-    design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports)
+    design, clocks = ynet.pack(luts, regs, carry=carry, ports=ports, blocks=ynet.block_reads(path, top))
     roms = ynet.roms(path, top)
     rams = ynet.rams(path, top)
     if rams and (roms or not (strict_rom() and tablefp.ram_on())):
@@ -303,7 +305,7 @@ def main() -> int:
     for name, r in rams.items():
         if r["clk"] != clk:
             raise SystemExit(f"{name}: the RAM's clock must be the design's clock")
-        conn = {"CLK": [bit(clk)], **{pin if pin == "WE" else f"{pin[0]}[{pin[1]}]": [bit(a)] for pin, a in r["pins"].items()},
+        conn = {"CLK": [bit(clk)], **{pin if pin == "WE" else f"{pin[0]}[{pin[1]}]": [bit(a)] for pin, a in r["pins"].items() if a is not None},
                 **{f"Q[{k}]": [bit(q)] for k, q in enumerate(r["data"]) if q in used}}
         cells[f"ram_{name}"] = dict(type="M9K_RAM", parameters={}, attributes={}, connections=conn,
                                     port_directions={k: "output" if k.startswith("Q") else "input" for k in conn})

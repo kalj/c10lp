@@ -227,24 +227,49 @@ def roms(path: str, top: str) -> dict:
     return out
 
 
+def ram_width(cell: dict, mod: dict) -> int:
+    """How many data pins of a C10LP_M9K_RAM cell the design needs, counted from pin 0: above them every data input is constant or undefined and
+    nothing reads the output, so those columns of the block can't matter (#106)."""
+    d, q = (cell["connections"][p] for p in ("PORT_W_WR_DATA", "PORT_R_RD_DATA"))
+    used = {b for p in mod["ports"].values() for b in p["bits"]}
+    used |= {b for c in mod["cells"].values() for p, bits in c["connections"].items() if c is not cell or p != "PORT_R_RD_DATA" for b in bits}
+    w = 9
+    while w > 1 and isinstance(d[w - 1], str) and q[w - 1] not in used:
+        w -= 1
+    return w
+
+
 def rams(path: str, top: str) -> dict:
     """#106: the netlist's M9K RAMs (one write port, one read port): {name: {"init": 512 words of 9 bits (x = 0), "clk": net, "pins": {"A0".."A8"
-    the write address, "B0".."B8" the read address, "D0".."D8" the data, "WE"}: nets or 1'b0 / 1'b1, "data": [9 nets]}}.  One clock, or stop."""
+    the write address, "B0".."B8" the read address, "D0".."D8" the data, "WE"}: nets or 1'b0 / 1'b1, "data": [9 nets], "width": data pins
+    used}}.  One clock, or stop.  A data pin above the width is None, its column of the contents 0."""
     out = {}
-    for name, c in json.load(open(path))["modules"][top]["cells"].items():
+    mod = json.load(open(path))["modules"][top]
+    for name, c in mod["cells"].items():
         if c["type"] != "C10LP_M9K_RAM":
             continue
         con, bits = c["connections"], [int(b) for b in reversed(c["parameters"]["INIT"].replace("x", "0"))]
         clocks = {bitname(con[p][0]) for p in ("CLK_C", "PORT_R_CLK", "PORT_W_CLK")}
         if len(clocks) != 1:
             raise SystemExit(f"{name}: a RAM with more than one clock ({', '.join(sorted(clocks))}) isn't supported")
-        pins = {f"{p}{k}": bitname(b) for p, port in (("A", "PORT_W_ADDR"), ("B", "PORT_R_ADDR"), ("D", "PORT_W_WR_DATA")) for k, b in enumerate(con[port])}
-        out[name] = dict(init=[sum(bits[9 * w + k] << k for k in range(9)) for w in range(512)], clk=clocks.pop(),
+        wide = ram_width(c, mod)
+        pins = {f"{p}{k}": None if p == "D" and k >= wide else bitname(b)
+                for p, port in (("A", "PORT_W_ADDR"), ("B", "PORT_R_ADDR"), ("D", "PORT_W_WR_DATA")) for k, b in enumerate(con[port])}
+        out[name] = dict(init=[sum(bits[9 * w + k] << k for k in range(wide)) for w in range(512)], clk=clocks.pop(), width=wide,
                          pins={**pins, "WE": bitname(con["PORT_W_WR_EN"][0])}, data=[bitname(b) for b in con["PORT_R_RD_DATA"]])
     return out
 
 
-def pack(luts: dict, regs: dict, carry: bool = False, ports: dict | None = None):
+def block_reads(path: str, top: str) -> set:
+    """The nets that memory blocks and multipliers read (their clocks left out), for pack()."""
+    return {bitname(b) for c in json.load(open(path))["modules"][top]["cells"].values()
+            if c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM", "C10LP_MUL18")
+            for p, bits in c["connections"].items() if p not in ("PORT_R_RD_DATA", "Y") and "CLK" not in p for b in bits if isinstance(b, int)}
+
+
+def pack(luts: dict, regs: dict, carry: bool = False, ports: dict | None = None, blocks: set = frozenset()):
+    """blocks: block_reads().  Without them a carry chain's sum that only a memory's address reads was built without its sum half (SERV with its
+    registers in a RAM, 1 Jan: the proof refused it)."""
     # F1 (#98): arithmetic LEs (carry chains) only where the caller supports them; elsewhere stop, so a chain is never
     # built as plain LUTs (its carry-in would be lost)
     if not carry:
@@ -264,6 +289,8 @@ def pack(luts: dict, regs: dict, carry: bool = False, ports: dict | None = None)
         luts, regs = dict(luts), {k: dict(v) for k, v in regs.items()}
         for n, L in sorted(ar.items()):
             co = L["arith"]["cout"]
+            if co and co in blocks:
+                raise SystemExit(f"{n}: its carry-out feeds a memory block or multiplier directly: not supported yet")
             if not co or co not in read:
                 continue
             if co in nxt_ci:
@@ -279,14 +306,14 @@ def pack(luts: dict, regs: dict, carry: bool = False, ports: dict | None = None)
             luts[f"{n}$cout"] = dict(mask=0xF000, inputs={}, out=new, arith=dict(cin=co, cout=None, start=False))
         # an arithmetic LE whose sum nobody reads (a comparison's chain): Quartus stores only its carry half, the sum
         # half 0 (docs/RESULTS.md "Arithmetic mode"); marked so the assembler writes it that way (cmp8: bit-identical)
-        read2 = {v for L in luts.values() for v in L["inputs"].values()} | {r["d"] for r in regs.values()} \
+        read2 = blocks | {v for L in luts.values() for v in L["inputs"].values()} | {r["d"] for r in regs.values()} \
             | {v for r in regs.values() for k, v in r.items() if k in ("ena", "clrn", "sclr")}
         # (only with the ports known: a sum driving an output pin is read; without them nothing is marked)
         port_bits = {b for bits in ports.values() for b in bits} if ports is not None else None
         for n in [n for n, L in luts.items() if port_bits is not None and L.get("arith") and L["out"] not in read2
                   and L["out"] not in port_bits and not n.endswith("$cout")]:
             luts[n] = dict(luts[n], arith=dict(luts[n]["arith"], sum_unused=True))
-    loads = collections.Counter()
+    loads = collections.Counter(blocks)
     for l in luts.values():
         for v in l["inputs"].values():
             loads[v] += 1

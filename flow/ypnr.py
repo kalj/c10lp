@@ -189,7 +189,14 @@ def clock_block(design: dict, les: dict, sinks=()) -> str:
 
 
 # Quartus's names of the block's output nets (the ending depends on the block's parameters: those in write_netlist)
-ROM_NAME, RAM_NAME = "altsyncram:u|altsyncram_lqt:auto_generated|q_a", "altsyncram:u|altsyncram_i5d1:auto_generated|q_b"
+ROM_NAME = "altsyncram:u|altsyncram_lqt:auto_generated|q_a"
+
+
+def ram_name(width: int) -> str:
+    """Quartus's name of a RAM's read data; it depends on the width (read from builds of ramp:sdpnWx512, W = 1 to 9)"""
+    return f"altsyncram:u|altsyncram_{' 2468acegi'[width]}5d1:auto_generated|q_b"
+
+
 
 
 def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str, rom=None, mul=None):
@@ -230,12 +237,13 @@ def write_netlist(design: dict, ports: dict, dirs: dict, clocks: set, path: str,
                      f" .prn(1'b1), .sclr({v(d.get('sclr', "1'b0"))}), .aload(1'b0), .asdata(1'b0), .sload(1'b0));")
     if rom and rom.get("pins"):
         # #106: a RAM as the corpus's ramp:sdpold: design has it (write port a, read port b, old data)
-        q = [v(n) if n else f"rom_q{k}" for k, n in enumerate(rom["data"])]
-        if any(not n for n in rom["data"]):
+        wide = rom.get("width", 9)                       # fewer than 9: the block's upper data pins stay unconnected, as in ramp:sdpnWx512
+        q = [v(n) if n else f"rom_q{k}" for k, n in enumerate(rom["data"][:wide])]
+        if any(not n for n in rom["data"][:wide]):
             L.append("  wire " + ", ".join(x for x, n in zip(q, rom["data"]) if not n) + ";")
-        bus = {p: "{" + ", ".join(v(rom["pins"][f"{p}{k}"]) for k in reversed(range(9))) + "}" for p in "ABD"}
-        L.append(f"""  altsyncram #(.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA"), .width_b(9), .widthad_b(9), .numwords_b(512),
-    .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0"), .width_a(9), .widthad_a(9), .numwords_a(512), .lpm_type("altsyncram"),
+        bus = {p: "{" + ", ".join(v(rom["pins"][f"{p}{k}"]) for k in reversed(range(wide if p == "D" else 9))) + "}" for p in "ABD"}
+        L.append(f"""  altsyncram #(.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA"), .width_b({wide}), .widthad_b(9), .numwords_b(512),
+    .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0"), .width_a({wide}), .widthad_a(9), .numwords_a(512), .lpm_type("altsyncram"),
     .ram_block_type("M9K"), .outdata_reg_a("UNREGISTERED"), .init_file("rom.mif"), .intended_device_family("Cyclone 10 LP")) u (
     .clock0({v(clk)}), .address_a({bus["A"]}), .wren_a({v(rom["pins"]["WE"])}), .data_a({bus["D"]}), .address_b({bus["B"]}),
     .q_b({{{", ".join(reversed(q))}}}));""")
@@ -350,7 +358,7 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
         aliases.update({f"po[{k}]": q for k, q in enumerate(mul["y"]) if q})   # M10: the multiplier's outputs
     if rom:
         # the ROM's data nets go by Quartus's names in the .rcf (npnr2asm.py); the LUT inputs match by signal
-        aliases.update({f"{RAM_NAME if rom.get('pins') else ROM_NAME}[{k}]": q for k, q in enumerate(rom["data"]) if q})
+        aliases.update({f"{ram_name(rom.get('width', 9)) if rom.get('pins') else ROM_NAME}[{k}]": q for k, q in enumerate(rom["data"]) if q})
     a = asm.assemble(top, rcf, les, None, None, dw, insts=design, aliases=aliases)
     # #73: the output path as a feature (OUT_LE's measured path, or a pin-library path's D5 block-input line)
     a.outpath_feature = (("OUTPATH", "OUT_LE") if not outpath else
@@ -370,7 +378,7 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     write_netlist(design, ports, dirs, clocks, os.path.join(OUT, f"ypnr_{top}.v"), rom, mul)
     if rom:
         import xdev
-        open(os.path.join(OUT, f"ypnr_{top}.mif"), "w").write(xdev.rom_mif(rom["init"]))
+        open(os.path.join(OUT, f"ypnr_{top}.mif"), "w").write(xdev.rom_mif(rom["init"], rom.get("width", 9)))
     elif os.path.exists(os.path.join(OUT, f"ypnr_{top}.mif")):
         os.remove(os.path.join(OUT, f"ypnr_{top}.mif"))
     with open(os.path.join(OUT, f"ypnr_{top}_locs.qsf"), "w") as f:

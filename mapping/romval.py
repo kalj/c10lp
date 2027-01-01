@@ -11,7 +11,7 @@ place of its own, so that any swapped or missing bit changes the function (a rot
 drops those and packs the others onto other pins, so its build can't be compared).  A certified design that differs although Quartus
 followed every branch of our routing is a false certificate: exit code 1.  With a branch not honoured it is "not compared".
 RV_RAM=1 (with C10LP_RAM106=1, in development): a 512x9 RAM instead, at the positions of out/m9kram_strict.json: random contents, write address,
-read address, data and write enable, with reads of the word being written."""
+read address, data and write enable, with reads of the word being written.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused)."""
 import collections
 import concurrent.futures as cf
 import json
@@ -63,23 +63,26 @@ def ram_source(top: str, rnd: random.Random) -> str:
     d = rnd.choice(["{d[7:0], ~(d[8] ^ d[4] ^ B)}", "{d[7:0], d[8] ^ s[3] ^ C}", "d + {8'd0, C}"])
     we = rnd.choice(["C", "C ^ D", "~we", "d[2]"])
     rot, t1, t2 = rnd.choice([1, 2, 4, 5, 7, 8]), *rnd.sample(range(9), 2)
+    mix = rnd.choice(["^ q", "+ q"])
+    w = rnd.randint(1, 8) if os.environ.get("RV_NARROW") == "1" else 9          # (no draw without RV_NARROW: the 9-bit designs stay as they were)
+    wide = "q" if w == 9 else f"{{{9 - w}'d0, q}}"
     return f"""module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
-  reg [8:0] mem [0:511];
+  reg [{w - 1}:0] mem [0:511];
   initial $readmemh("out/{top}.hex", mem);
   reg [8:0] wa = {"1" if near else "0"};
   reg [8:0] ra = 0;
   reg [8:0] d = 0;
   reg we = 0;
-  reg [8:0] q;
+  reg [{w - 1}:0] q;
   reg [8:0] s = 0;
   always @(posedge K) begin
     wa <= {wa};
     ra <= {ra};
     d <= {d};
     we <= {we};
-    if (we) mem[wa] <= d;
+    if (we) mem[wa] <= d{'' if w == 9 else f'[{w - 1}:0]'};
     q <= mem[ra];
-    s <= {{s[{8 - rot}:0], s[8:{9 - rot}]}} {rnd.choice(["^ q", "+ q"])};
+    s <= {{s[{8 - rot}:0], s[8:{9 - rot}]}} {mix.replace("q", wide)};
     Q <= s[{t1}] {rnd.choice(['&', '|', '^'])} {rnd.choice(['', '~'])}s[{t2}];
   end
 endmodule
@@ -123,6 +126,8 @@ def one(site: str, seed: int) -> dict:
     open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words) + "\n")
     open(os.path.join(OUT, f"{top}.v"), "w").write(ram_source(top, rnd) if RAM else source(top, rnd, size, addr))
     rec = {"site": site, "certified": False, "identical": None, **({"words": size, "address": addr} if addr != "a" else {})}
+    if RAM:
+        rec["width"] = int(re.search(r"reg \[(\d+):0\] mem", open(os.path.join(OUT, f"{top}.v")).read())[1]) + 1
     env = dict(os.environ, C10LP_ROM_SITE=site, C10LP_ROM_TRIES="1", C10LP_REGIONS=box(site), C10LP_OUT_REGION="4,5,8,8", NPNR_PAR="2",
                C10LP_SEEDS="4", C10LP_ROUNDS="4", **({"C10LP_RAM_TRIAL": "1"} if RAM else {}))
 

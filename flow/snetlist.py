@@ -249,9 +249,13 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
     for site, b in sorted(blocks.items()):
         nm = "rom_" + site[1:].replace("_Y", "_")
         pins = []
-        if b.get("kind") == "ram":                       # #106, C10LP_RAM106=1 (in development): every input is connected (m9kdecode.decode_ram)
+        if b.get("kind") == "ram":                       # #106, C10LP_RAM106=1 (in development): every input is connected (m9kdecode.decode_ram), except the
+            # data pins of a narrower RAM: undefined here, so a design that reads such a bit can't be proven
             at = {}
             for pin in [f"{c}{k}" for c in "ABD" for k in range(9)] + ["WE"]:
+                if pin[0] == "D" and pin in b["pins"] and b["pins"][pin] is None:
+                    at[pin] = None
+                    continue
                 at[pin] = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['pins'].get(pin)}")
                 if at[pin] is None:
                     problems.append(f"M9K {site} pin {pin}: source not traced")
@@ -457,26 +461,11 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         late |= p.returncode is None
         if p.returncode == 0:
             return True, how, p
-    # registers that synthesis removed (a constant, or a copy of another): what each is, by a simulation, as further points to prove
     def without_gone(quiet, ways):
-        """(how, run) of a proof with those points, or None"""
         nonlocal late
-        with tempfile.TemporaryDirectory() as td:
-            try:
-                gone = eqproof.pairs_by_simulation(load, "K", removed=True, quiet=quiet, timeout=compare if quiet else limit)
-                more = eqproof.with_hints(load, gone, os.path.join(td, "hints.json"), timeout=limit) if gone else ""
-            except (subprocess.SubprocessError, KeyError, StopIteration):
-                return None
-            for how, cmd in ways if gone else ():
-                try:
-                    p = eqproof.run(more, cmd, timeout=limit)
-                except subprocess.TimeoutExpired:
-                    late = True
-                    continue
-                if p.returncode == 0:
-                    n = sum(1 for _, b in gone if b)
-                    return how + (f"; {n} registers that synthesis removed, proven constant, or equal to another or its inverse" if n else ""), p
-        return None
+        done, out = _removed(load, ways, limit, compare if quiet else limit, quiet)
+        late |= out
+        return done
     if done := without_gone(False, (joint, two)):
         return True, *done
     p = run("miter -equiv -flatten -make_outputs gold gate miter; hierarchy -top miter; async2sync; "
@@ -517,6 +506,29 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
                   else Reason("failed", "proof attempted and failed; " + seen)), p
 
 
+def _removed(load: str, ways, limit: int, sim_limit: int, quiet: bool = False) -> tuple:
+    """Registers that synthesis removed (a constant, or a copy of another): what each is, by a simulation, as further points to prove.
+    ((how, run) of a proof with those points, or None; did a step run out of time?)"""
+    import eqproof
+    late = False
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            gone = eqproof.pairs_by_simulation(load, "K", removed=True, quiet=quiet, timeout=sim_limit)
+            more = eqproof.with_hints(load, gone, os.path.join(td, "hints.json"), timeout=limit) if gone else ""
+        except (subprocess.SubprocessError, KeyError, StopIteration):
+            return None, late
+        for how, cmd in ways if gone else ():
+            try:
+                p = eqproof.run(more, cmd, timeout=limit)
+            except subprocess.TimeoutExpired:
+                late = True
+                continue
+            if p.returncode == 0:
+                n = sum(1 for _, b in gone if b)
+                return (how + (f"; {n} registers that synthesis removed, proven constant, or equal to another or its inverse" if n else ""), p), late
+    return None, late
+
+
 def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> tuple:
     """prove_source() of a netlist with ROM blocks, their arrays cut out of both sides (flow/srcrom.py): (True, how, run), (False, ..) if a
     block's contents are no source memory's, else (None, Reason "failed" or "timeout", run)."""
@@ -529,13 +541,24 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
             for load, last in srcrom.loads(models, src, top, net, td, limit):
                 ways += 1
                 two, joint, ten, miter = _methods(eqproof)
-                for how, cmd in (two, joint, ten, miter) if last else (two, joint):
+                for how, cmd in (two, joint):
                     p = run(cmd, load=load)
                     late |= p.returncode is None
                     if p.returncode == 0:
                         return True, f"memory contents compared, arrays cut out; {how}", p
+                # SERV's register file in a RAM (#106): 7 of 302 points are open at depth 1, none at depth 3
+                deep = ("equiv_make / equiv_induct, registers paired by name and the pairing proven, all at once, depth 4", eqproof.commands(4, joint=True))
+                done, out = _removed(load, (joint, deep, two), limit, limit)
+                late |= out
+                if done:
+                    return True, f"memory contents compared, arrays cut out; {done[0]}", done[1]
                 if not last:
                     continue
+                for how, cmd in (ten, miter):
+                    p = run(cmd, load=load)
+                    late |= p.returncode is None
+                    if p.returncode == 0:
+                        return True, f"memory contents compared, arrays cut out; {how}", p
                 try:
                     pairs = eqproof.pairs_by_simulation(load, "K", timeout=limit)
                 except (subprocess.SubprocessError, KeyError, StopIteration):
