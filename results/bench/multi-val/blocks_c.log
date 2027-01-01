@@ -1,0 +1,31 @@
+rv872011 memories 2 ['rom', 'rom'] | quartus [('X25_Y21', '18x512', 'rom', 1), ('X25_Y22', '18x512', 'rom', 1)] | ypnr same
+rv872019 memories 2 ['rom', 'rom'] | quartus [('X13_Y6', '18x512', 'rom', 1), ('X13_Y7', '18x512', 'rom', 1)] | ypnr same
+rv872021 memories 3 ['rom', 'rom', 'rom'] | quartus [('X13_Y8', '18x512', 'rom', 1), ('X13_Y9', '18x512', 'rom', 1), ('X13_Y10', '18x512', 'rom', 1)] | ypnr same
+rv872029 memories 2 ['rom', 'rom'] | quartus [('X13_Y19', '18x512', 'rom', 1), ('X13_Y20', '18x512', 'rom', 1)] | ypnr same
+rv872037 memories 3 ['rom', 'rom', 'rom'] | quartus [('X25_Y6', '18x512', 'rom', 1), ('X25_Y7', '18x512', 'rom', 1), ('X25_Y9', '18x512', 'rom', 1)] | ypnr same
+rv872042 memories 2 ['rom', 'rom'] | quartus [('X25_Y14', '18x512', 'rom', 1), ('X25_Y15', '18x512', 'rom', 1)] | ypnr same
+rv872059 memories 2 ['rom', 'rom'] | quartus [('X13_Y10', '18x512', 'rom', 1), ('X13_Y11', '18x512', 'rom', 1)] | ypnr same
+rv872062 memories 3 ['rom', 'rom', 'rom'] | quartus [('X13_Y12', '18x512', 'rom', 1), ('X13_Y14', '18x512', 'rom', 1), ('X13_Y15', '18x512', 'rom', 1)] | ypnr same
+rv872077 memories 2 ['rom', 'rom'] | quartus [('X25_Y10', '18x512', 'rom', 1), ('X25_Y11', '18x512', 'rom', 1)] | ypnr same
+rv872090 memories 2 ['rom', 'rom'] | quartus [('X13_Y3', '18x512', 'rom', 1), ('X13_Y5', '18x512', 'rom', 1)] | ypnr same
+rv872107 memories 3 ['rom', 'rom', 'rom'] | quartus [('X13_Y23', '18x512', 'rom', 1), ('X13_Y24', '18x512', 'rom', 1), ('X13_Y25', '18x512', 'rom', 1)] | ypnr same
+rv872120 memories 3 ['rom', 'rom', 'rom'] | quartus [('X25_Y17', '18x512', 'rom', 1), ('X25_Y18', '18x512', 'rom', 1), ('X25_Y19', '18x512', 'rom', 1)] | ypnr same
+rv872122 memories 2 ['rom', 'rom'] | quartus [('X25_Y21', '18x512', 'rom', 1), ('X25_Y22', '18x512', 'rom', 1)] | ypnr same
+rv872137 memories 3 ['rom', 'rom', 'rom'] | quartus [('X13_Y14', '18x512', 'rom', 1), ('X13_Y15', '18x512', 'rom', 1), ('X13_Y16', '18x512', 'rom', 1)] | ypnr same
+rv872146 memories 2 ['rom', 'rom'] | quartus [('X13_Y25', '18x512', 'rom', 1), ('X13_Y26', '18x512', 'rom', 1)] | ypnr same
+rv872158 memories 2 ['rom', 'rom'] | quartus [('X25_Y21', '18x512', 'rom', 1), ('X25_Y22', '18x512', 'rom', 1)] | ypnr same
+rv872167 memories 2 ['rom', 'rom'] | quartus [('X13_Y6', '18x512', 'rom', 1), ('X13_Y7', '18x512', 'rom', 1)] | ypnr same
+rv872174 memories 3 ['rom', 'rom', 'rom'] | quartus [('X13_Y14', '18x512', 'rom', 1), ('X13_Y15', '18x512', 'rom', 1), ('X13_Y16', '18x512', 'rom', 1)] | ypnr same
+rv872179 memories 2 ['rom', 'rom'] | quartus [('X13_Y22', '18x512', 'rom', 1), ('X13_Y23', '18x512', 'rom', 1)] | ypnr same
+rv872188 memories 2 ['rom', 'rom'] | quartus [('X25_Y10', '18x512', 'rom', 1), ('X25_Y11', '18x512', 'rom', 1)] | ypnr same
+rv872194 memories 2 ['rom', 'rom'] | quartus [('X25_Y18', '18x512', 'rom', 1), ('X25_Y19', '18x512', 'rom', 1)] | ypnr same
+rv872196 memories 2 ['rom', 'rom'] | quartus [('X25_Y21', '18x512', 'rom', 1), ('X25_Y22', '18x512', 'rom', 1)] | ypnr same
+rv872199 memories 2 ['rom', 'rom'] | quartus [('X25_Y25', '18x512', 'rom', 1), ('X25_Y26', '18x512', 'rom', 1)] | ypnr same
+rv872203 memories 2 ['rom', 'rom'] | quartus [('X13_Y5', '18x512', 'rom', 1), ('X13_Y6', '18x512', 'rom', 1)] | ypnr same
+rv872206 memories 2 ['rom', 'rom'] | quartus [('X13_Y9', '18x512', 'rom', 1), ('X13_Y10', '18x512', 'rom', 1)] | ypnr same
+rv872255 memories 2 ['rom', 'rom'] | quartus [('X13_Y23', '18x512', 'rom', 1), ('X13_Y24', '18x512', 'rom', 1)] | ypnr same
+rv872258 memories 3 ['rom', 'rom', 'rom'] | quartus [('X25_Y2', '18x512', 'rom', 1), ('X25_Y6', '18x512', 'rom', 1), ('X25_Y7', '18x512', 'rom', 1)] | ypnr same
+rv872261 memories 2 ['rom', 'rom'] | quartus [('X25_Y9', '18x512', 'rom', 1), ('X25_Y10', '18x512', 'rom', 1)] | ypnr same
+rv872273 memories 3 ['rom', 'rom', 'rom'] | quartus [('X25_Y25', '18x512', 'rom', 1), ('X25_Y26', '18x512', 'rom', 1), ('X25_Y27', '18x512', 'rom', 1)] | ypnr same
+rv872276 memories 2 ['rom', 'rom'] | quartus [('X13_Y5', '18x512', 'rom', 1), ('X13_Y6', '18x512', 'rom', 1)] | ypnr same
+{'count = memories': 30, 'quartus = ypnr blocks': 30}

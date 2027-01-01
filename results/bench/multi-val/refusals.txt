@@ -1,0 +1,24 @@
+a 39 refused:
+   38 FAILED: netlist
+   1 FAILED: nextpnr place / route, assemble
+b 37 refused:
+   24 FAILED: netlist
+   10 leaves X: round N: net nN fails; mN_rxN leaves XNYN (N LABs left) | round N: net nN fails; mN_rxN leaves XNYN (N LABs le
+   2 leaves X: round N: net nN fails; the place-only run can't place mN_rxN: its LAB set widened to the region N,N,N,N | roun
+   1 FAILED: nextpnr place / route, assemble
+a netlist causes:
+   38 RAM pin DN is constant: not supported
+b netlist causes:
+   24 RAM pin DN is constant: not supported
+c 23 refused:
+   14 N warning, N error
+   4 round N: net nN fails; mN_rxN leaves XNYN (N LABs left) | round N: net nN fails; mN_rxN leaves XNYN (N LABs left)
+   2 FAILED: nextpnr place / route, assemble
+   2 round N: net nN fails; rxN leaves XNYN (N LABs left) | round N: net nN fails; rxN leaves XNYN (N LABs left) | round N: n
+   1 round N: net mN_romexit_N fails, no pin-fed end to narrow: next region N,N,N,N | N warning, N error
+  memories per design: [(2, 209), (3, 91)]
+c 23 refused:
+   14 N warning, N error
+   6 a register leaves its region (LAB set widened, no legal place)
+   2 nextpnr place / route failed
+   1 ROM exit net fails, no pin-fed end to narrow; nextpnr routing failed in the widened region

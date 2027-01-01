@@ -1,0 +1,9 @@
+2027-01-01 11:16:07 start 9 from 860000 --jobs 14, RV_RES=out/multi_sanity.json (RV_RAM=1 RV_MIX= RV_NARROW=1 RV_SHALLOW= RV_COMB=)
+2027-01-01 11:18:07 romval rc=0: 9 designs, 9 certified, 9 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 11:18:07 sanity: ok 9 9 9
+2027-01-01 11:18:07 start 300 from 870000 --jobs 14, RV_RES=out/multi_a.json (RV_RAM=1 RV_MIX= RV_NARROW=1 RV_SHALLOW= RV_COMB=1)
+2027-01-01 11:39:50 romval rc=0: 300 designs, 261 certified, 261 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 11:39:50 start 300 from 871000 --jobs 14, RV_RES=out/multi_b.json (RV_RAM=1 RV_MIX=1 RV_NARROW=1 RV_SHALLOW=1 RV_COMB=1)
+2027-01-01 11:52:51 romval rc=0: 300 designs, 263 certified, 263 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 11:52:51 start 300 from 872000 --jobs 14, RV_RES=out/multi_c.json (RV_RAM= RV_MIX= RV_NARROW= RV_SHALLOW= RV_COMB=)
+2027-01-01 12:24:33 romval rc=0: 300 designs, 277 certified, 277 identical, 0 not compared, 0 false certificates []; sites with an identical design: 37 of 37

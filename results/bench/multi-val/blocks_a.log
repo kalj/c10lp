@@ -1,0 +1,31 @@
+rv870014 memories 2 ['ram', 'ram'] | quartus [('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870033 memories 2 ['ram', 'ram'] | quartus [('X25_Y9', '18x512', 'dual old', 1), ('X25_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870039 memories 3 ['ram', 'ram', 'ram'] | quartus [('X25_Y9', '18x512', 'dual old', 1), ('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870048 memories 2 ['ram', 'ram'] | quartus [('X13_Y9', '18x512', 'dual old', 1), ('X13_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870059 memories 2 ['ram', 'ram'] | quartus [('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870060 memories 2 ['ram', 'ram'] | quartus [('X13_Y9', '18x512', 'dual old', 1), ('X13_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870063 memories 2 ['ram', 'ram'] | quartus [('X25_Y9', '18x512', 'dual old', 1), ('X25_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870080 memories 2 ['ram', 'ram'] | quartus [('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870085 memories 2 ['ram', 'ram'] | quartus [('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870091 memories 2 ['ram', 'ram'] | quartus [('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870109 memories 2 ['ram', 'ram'] | quartus [('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870117 memories 2 ['ram', 'ram'] | quartus [('X25_Y9', '18x512', 'dual old', 1), ('X25_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870118 memories 2 ['ram', 'ram'] | quartus [('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870122 memories 3 ['ram', 'ram', 'ram'] | quartus [('X13_Y9', '18x512', 'dual old', 1), ('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870123 memories 2 ['ram', 'ram'] | quartus [('X25_Y9', '18x512', 'dual old', 1), ('X25_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870129 memories 2 ['ram', 'ram'] | quartus [('X25_Y9', '18x512', 'dual old', 1), ('X25_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870130 memories 2 ['ram', 'ram'] | quartus [('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870131 memories 2 ['ram', 'ram'] | quartus [('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870146 memories 2 ['ram', 'ram'] | quartus [('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870163 memories 2 ['ram', 'ram'] | quartus [('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870187 memories 3 ['ram', 'ram', 'ram'] | quartus [('X13_Y9', '18x512', 'dual old', 1), ('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870189 memories 3 ['ram', 'ram', 'ram'] | quartus [('X25_Y9', '18x512', 'dual old', 1), ('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870196 memories 2 ['ram', 'ram'] | quartus [('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870203 memories 2 ['ram', 'ram'] | quartus [('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870239 memories 2 ['ram', 'ram'] | quartus [('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870240 memories 2 ['ram', 'ram'] | quartus [('X13_Y9', '18x512', 'dual old', 1), ('X13_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870264 memories 2 ['ram', 'ram'] | quartus [('X13_Y9', '18x512', 'dual old', 1), ('X13_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870276 memories 2 ['ram', 'ram'] | quartus [('X13_Y9', '18x512', 'dual old', 1), ('X13_Y10', '18x512', 'dual old', 1)] | ypnr same
+rv870287 memories 3 ['ram', 'ram', 'ram'] | quartus [('X25_Y9', '18x512', 'dual old', 1), ('X25_Y10', '18x512', 'dual old', 1), ('X25_Y11', '18x512', 'dual old', 1)] | ypnr same
+rv870296 memories 2 ['ram', 'ram'] | quartus [('X13_Y10', '18x512', 'dual old', 1), ('X13_Y11', '18x512', 'dual old', 1)] | ypnr same
+{'count = memories': 30, 'quartus = ypnr blocks': 30}
