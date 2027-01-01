@@ -56,7 +56,8 @@ def ram(a: list, tops: set) -> int:
         except FileNotFoundError as e:
             left.append(f"{t}: no {os.path.basename(e.filename)}")
             continue
-        here = {s for s in ready if m9kblock.read(mine, s, ram=True)["used"]}
+        # a ROM beside the RAMs (told apart as the decoder does, by its mode) has an evidence table of its own
+        here = {s for s in ready if (r := m9kblock.read(mine, s, ram=True))["used"] and r["mode"] != "rom"}
         small = {s: m9kblock.read(mine, s, ram=True)["layout"] == m9kblock.X36 for s in here}
         pins = {s: m9kdecode.ram_ports(mine, s, small=small[s]) for s in here}
         if ycheck.whole_file(mine, q) or d["sha256"] != hashlib.sha256(mine).hexdigest() or not here or any(p[2] for p in pins.values()):
