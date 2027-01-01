@@ -28,7 +28,12 @@ Research track (#56 entry, worktree c10lp-own56). Counts, PIP names and driver n
   - These are R4_X15_Y14_N0_I22->C4_X15_Y10_N0_I15, R4_X25_Y28_N0_I28->C4_X27_Y24_N0_I20, R4_X10_Y13_N0_I24->C4_X11_Y9_N0_I17 and R4_X31_Y14_N0_I26->C4_X32_Y15_N0_I7.
 - R4_X35_Y28_N0_I9->C4_X36_Y24_N0_I18 stays undecided.
   - Its driver LE_BUFFER_X35_Y28_N0_I13 had 2 of the 3 far bits off in 1 of its 4 u-only builds; the other 9 builds of that driver have them set.
-  - It is the only exception to the all-or-nothing pattern seen.
+  - It was the only exception to the all-or-nothing pattern seen. It is explained (records only: all 15 #56 chunks, 18,928 builds, and us602 s2):
+    - Only far bit 1 goes with u's driver. It is set in every build where an LE_BUFFER drives u (I11 and I13, 23 builds, any target of u). It is off with the C4 drivers and R4_X32_Y28_N0_I22, and on with R4_X32_Y28_N0_I5.
+    - Far bits 2 and 3 are a pair that doesn't go with u at all. They are set in 772 of 772 #56 builds that route R24_X26_Y24_N0_I0->C4_X34_Y25_N0_I7, and in 0 of the other 18,128. Of all routed PIPs, that one matches best; the next scores 0.85.
+    - In us602 s2 that PIP happened to be routed in all 10 honoured builds, so the pair looked like part of the u's reading. In the odd build it wasn't routed.
+    - So one "u's" reading can mix two things: a driver's bit and the bits of another PIP with no feature bits that is often routed alongside.
+    - None of u's drivers named here is certified on master, and R24_X26_Y24_N0_I0->C4_X34_Y25_N0_I7 is neither certified nor has feature bits in our model. Nothing released is affected.
 
 ## Driver test (the 584 with a u's reading)
 Per build of the stream: the driver of u, and whether the far bits are set. Bits that another routed PIP's feature bits explain in that build are not counted.
@@ -49,5 +54,8 @@ Per build of the stream: the driver of u, and whether the far bits are set. Bits
 - 120 of the 584 had a build in which another driver set only some of the far bits. This fits two-bit mux selections that share one bit.
   - Their verdict is from the bits being off.
 - The 135 "open" need a probe that forces u through a certified driver.
+
+## Candidate (not probed)
+- R24_X26_Y24_N0_I0->C4_X34_Y25_N0_I7: 2 bits set in 772 of 772 #56 builds that route it and in 0 of 18,128 others. It has no feature bits in our model and is not on master. A candidate for feature bits; not probed now (Tycho, 1 Jan).
 
 Files: summary.json (counts), pips.json (per PIP: probe verdict, far class, controls, targets, drivers with category and whether the far bits are set in all, none, some (partial), or explained).
