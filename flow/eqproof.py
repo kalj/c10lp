@@ -44,9 +44,25 @@ def one_clock(mods: dict) -> str | None:
     return f"registers on {len(seen)} clocks: {', '.join(sorted(seen))}" if len(seen) > 1 else None
 
 
+def undriven(mod: dict) -> str | None:
+    """None, or an input of a cell or an output port of this module (Yosys JSON) that nothing drives, or that is the constant x or z.  The
+    proof takes such an input as 0 (Kepler, #118); what the chip reads there is for the flow and the silicon to say: an unconnected
+    address pin of a memory block reads 1.  Names that nothing reads don't matter."""
+    ports = list(mod["ports"].items())
+    cells = [(n, c, p, bits) for n, c in mod["cells"].items() for p, bits in c["connections"].items()]
+    driven = {b for _, p in ports if p["direction"] != "output" for b in p["bits"]} | {
+        b for _, c, p, bits in cells if c["port_directions"][p] != "input" for b in bits}
+    read = [(f"{n}.{p}", b) for n, c, p, bits in cells if c["port_directions"][p] == "input" for b in bits]
+    for where, b in read + [(n, b) for n, p in ports if p["direction"] == "output" for b in p["bits"]]:
+        if b not in driven and b not in ("0", "1"):
+            return f"{where} reads {b if isinstance(b, str) else next((n for n, x in mod['netnames'].items() if b in x['bits']), 'a net')}"
+    return None
+
+
 def run(load: str, cmd: str, **kw) -> subprocess.CompletedProcess:
     """yosys -q on `load` (leaves the modules gold and gate, processed and flat) and the proof `cmd`; returncode 1 also if the
-    clocks don't pass one_clock()."""
+    clocks don't pass one_clock(), or gate, the circuit to be built, reads something undriven().  Gold may: an x in the source means that any
+    value will do, and gate has chosen 0."""
     with tempfile.TemporaryDirectory() as td:
         f = os.path.join(td, "loaded.json")
         p = subprocess.run(["yosys", "-q", "-p", f"{load.rstrip().rstrip(';')}; write_json {f}; {cmd}"], capture_output=True, text=True, **kw)
@@ -56,6 +72,8 @@ def run(load: str, cmd: str, **kw) -> subprocess.CompletedProcess:
             bad = f"not flat, cells of type {', '.join(left)}" if left else one_clock({n: mods[n] for n in ("gold", "gate")})
             if bad:
                 return subprocess.CompletedProcess(p.args, 1, p.stdout, p.stderr + f"clock: {bad}\n")
+            if loose := undriven(mods["gate"]):
+                return subprocess.CompletedProcess(p.args, 1, p.stdout, p.stderr + f"undriven: {loose}\n")
         return p
 
 

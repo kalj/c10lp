@@ -114,5 +114,23 @@ for what, src, hint in (("a sticky flag after 40,000 cycles", "reg f = 0; always
     check(f"a false hint is refused: {what}", hinted(src, hint) is False)
 check("registers that start at 1 on both sides, or at 0 on both: pass", starts("high", "high") and starts("low", "low") and starts("low", "dontcare"))
 check("a register that starts at 1 on one side only: refused", not starts("high", "low") and not starts("low", "high"))
+
+
+def reads(gate: str, gold: str = "q <= A; assign Q = q;") -> bool:
+    """Is this netlist, which may read something that nothing drives, proven equal to the source?"""
+    text = "".join(f"module {n}(input K, input A, input B, output Q); reg q = 0; {'wire u; ' if 'u' in body else ''}always @(posedge K) {body} endmodule\n"
+                   for n, body in (("gold", gold), ("gate", gate)))
+    with tempfile.NamedTemporaryFile("w", suffix=".v") as f:
+        f.write(text)
+        f.flush()
+        got = {E.run(f"read_verilog {f.name}; proc; opt_clean; splitnets; ", cmd).returncode == 0 for cmd in (at_once, E.commands(2), E.commands(10))}
+    return got.pop() if len(got) == 1 else None
+
+
+# Kepler (#118): the proof takes what nothing drives as 0, the chip may not
+for body in ("q <= A; assign Q = q ^ (u & B);", "q <= A ^ u;  assign Q = q;", "q <= A; assign Q = q ^ (1'bx & B);", "q <= A ^ 1'bz; assign Q = q;", "q <= A; assign Q = u;"):
+    check(f"a netlist that reads something undriven is refused: {body}", reads(body) is False)
+check("the same netlist without it passes, also with a name that nothing reads", reads("q <= A; assign Q = q;") is True and reads("q <= A; assign Q = q; (* keep *) wire unread;") is True)
+check("an x in the source, for which the netlist has chosen 0, passes", reads("q <= A; assign Q = q;", "q <= A; assign Q = q ^ (1'bx & B);") is True)
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

@@ -440,6 +440,8 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         late |= p.returncode is None
         if p.returncode == 0:
             return True, how, p
+        if loose := re.search(r"^undriven: (.*)$", p.stderr or "", re.M):
+            return False, Reason("undriven", f"it reads a signal that nothing drives ({loose[1][:200]})"), p
     # registers that synthesis removed (a constant, or a copy of another): what each is, by a simulation, as further points to prove
     def without_gone(quiet, ways):
         """(how, run) of a proof with those points, or None"""

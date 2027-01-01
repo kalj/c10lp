@@ -135,9 +135,11 @@ def prove(gold: dict, gate: dict, load: str = "") -> tuple[bool, str]:
                     raise RuntimeError("m9kproof: Yosys did not finish the proof: " + (p.stderr.strip() or p.stdout[-300:])[-300:])
                 last = f"{m[-1][1]} points unproven"
                 if p.returncode == 0:
-                    bad = eqproof.one_clock({n: m_ for n, m_ in json.load(open(flat))["modules"].items() if n in ("gold", "gate")})
-                    if bad:
+                    mods = {n: m_ for n, m_ in json.load(open(flat))["modules"].items() if n in ("gold", "gate")}
+                    if bad := eqproof.one_clock(mods):
                         return False, f"clock: {bad}"
+                    if loose := eqproof.undriven(mods["gate"]):
+                        return False, f"undriven: {loose}"
                     b = subprocess.run(["yosys", "-p", start + eqproof.base(k)], capture_output=True, text=True)
                     if b.returncode == 0:
                         return True, f"{len(way)} ROMs with equal contents, {m[-1][0]} points proven, depth {k}"
