@@ -1,0 +1,7279 @@
+{
+ "note": "Predictions for the 501 undecided switches' classes (cov-a), written before cov-a step 1 ran. Full corpus index on benny (161,911 builds, 20 Dec; none of cov-a's builds). classread.py + gapstrict.py from results fe35f24, serial. prediction = rejected if the reader rejects or the left-over rule finds a left-over cell; accepted = read equal and not left-over; no reading = no uses or model has no code. leftover_applies: the left-over rule could be judged with 8+ builds.",
+ "counts": {
+  "accepted | builds 4-7": 99,
+  "accepted | builds 8+": 182,
+  "accepted | builds <4": 77,
+  "no reading | builds <4": 118,
+  "rejected | builds 8+": 25
+ },
+ "switches": {
+  "C4_X10_Y24_N0_I11->R4_X11_Y26_N0_I12": {
+   "cls": "C4|11|-1|-2|R4|12|x3y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X14_Y22_N0_I6->R4_X15_Y22_N0_I11": {
+   "cls": "C4|6|-1|0|R4|11|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X17_Y22_N0_I3->R4_X14_Y22_N0_I23": {
+   "cls": "C4|3|3|0|R4|23|X14y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 2,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X18_Y24_N0_I11->R4_X19_Y25_N0_I16": {
+   "cls": "C4|11|-1|-1|R4|16|X19y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X19_Y26_N0_I0->R4_X20_Y26_N0_I11": {
+   "cls": "C4|0|-1|0|R4|11|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X20_Y5_N0_I1->R4_X21_Y8_N0_I2": {
+   "cls": "C4|1|-1|-3|R4|2|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 2,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X20_Y9_N0_I13->C4_X20_Y8_N0_I23": {
+   "cls": "C4|13|0|1|C4|23|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X21_Y11_N0_I11->R4_X22_Y11_N0_I4": {
+   "cls": "C4|11|-1|0|R4|4|x6y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X21_Y19_N0_I18->R4_X22_Y22_N0_I2": {
+   "cls": "C4|18|-1|-3|R4|2|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X21_Y20_N0_I0->R4_X22_Y22_N0_I2": {
+   "cls": "C4|0|-1|-2|R4|2|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 3,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X21_Y4_N0_I11->R4_X22_Y4_N0_I12": {
+   "cls": "C4|11|-1|0|R4|12|x6y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X24_Y25_N0_I0->R4_X21_Y25_N0_I24": {
+   "cls": "C4|0|3|0|R4|24|x5y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X24_Y4_N0_I9->R4_X21_Y6_N0_I30": {
+   "cls": "C4|9|3|-2|R4|30|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 6,
+   "uses_read": {
+    "no code": 17,
+    "equal, unpriced near": 7
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X24_Y8_N0_I11->R4_X25_Y8_N0_I10": {
+   "cls": "C4|11|-1|0|R4|10|N25y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X25_Y19_N0_I0->R4_X26_Y21_N0_I1": {
+   "cls": "C4|0|-1|-2|R4|1|X26y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 16,
+    "no code": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X25_Y5_N0_I9->R4_X26_Y5_N0_I1": {
+   "cls": "C4|9|-1|0|R4|1|X26y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 19,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 19,
+    "no code": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y14_N0_I8->R4_X28_Y15_N0_I16": {
+   "cls": "C4|8|-1|-1|R4|16|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y15_N0_I11->R4_X28_Y18_N0_I13": {
+   "cls": "C4|11|-1|-3|R4|13|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 5,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y17_N0_I5->R4_X28_Y18_N0_I16": {
+   "cls": "C4|5|-1|-1|R4|16|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 10,
+   "positions": 9,
+   "uses_read": {
+    "no code": 14,
+    "equal, unpriced near": 10
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y18_N0_I2->R4_X28_Y21_N0_I3": {
+   "cls": "C4|2|-1|-3|R4|3|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 9,
+   "uses_read": {
+    "equal, unpriced near": 12,
+    "no code": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y21_N0_I5->R4_X28_Y22_N0_I16": {
+   "cls": "C4|5|-1|-1|R4|16|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 10,
+   "positions": 9,
+   "uses_read": {
+    "no code": 14,
+    "equal, unpriced near": 10
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y26_N0_I9->R4_X28_Y26_N0_I9": {
+   "cls": "C4|9|-1|0|R4|9|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y3_N0_I1->R4_X28_Y3_N0_I16": {
+   "cls": "C4|1|-1|0|R4|16|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y5_N0_I11->R4_X28_Y8_N0_I11": {
+   "cls": "C4|11|-1|-3|R4|11|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X27_Y6_N0_I11->R4_X28_Y6_N0_I1": {
+   "cls": "C4|11|-1|0|R4|1|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 13,
+   "positions": 10,
+   "uses_read": {
+    "equal, unpriced near": 13,
+    "no code": 11
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X27_Y9_N0_I11->R4_X28_Y12_N0_I11": {
+   "cls": "C4|11|-1|-3|R4|11|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X28_Y11_N0_I8->R4_X29_Y12_N0_I5": {
+   "cls": "C4|8|-1|-1|R4|5|X29y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X29_Y6_N0_I0->R4_X26_Y6_N0_I28": {
+   "cls": "C4|0|3|0|R4|28|X26y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 15,
+   "positions": 2,
+   "uses_read": {
+    "no code": 9,
+    "equal, unpriced near": 15
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X30_Y11_N0_I11->R4_X31_Y14_N0_I15": {
+   "cls": "C4|11|-1|-3|R4|15|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X30_Y18_N0_I9->R4_X31_Y18_N0_I10": {
+   "cls": "C4|9|-1|0|R4|10|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X30_Y23_N0_I2->R4_X31_Y25_N0_I3": {
+   "cls": "C4|2|-1|-2|R4|3|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X30_Y23_N0_I3->R4_X31_Y24_N0_I16": {
+   "cls": "C4|3|-1|-1|R4|16|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 22,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 22,
+    "no code": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X30_Y23_N0_I3->R4_X31_Y25_N0_I4": {
+   "cls": "C4|3|-1|-2|R4|4|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 23,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 23,
+    "no code": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X30_Y24_N0_I10->R4_X31_Y24_N0_I9": {
+   "cls": "C4|10|-1|0|R4|9|x7y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X31_Y20_N0_I3->R4_X32_Y23_N0_I16": {
+   "cls": "C4|3|-1|-3|R4|16|x0y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X31_Y21_N0_I5->R4_X32_Y21_N0_I5": {
+   "cls": "C4|5|-1|0|R4|5|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 17,
+   "positions": 12,
+   "uses_read": {
+    "equal, unpriced near": 17,
+    "no code": 7
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y10_N0_I8->R4_X36_Y10_N0_I10": {
+   "cls": "C4|8|-1|0|R4|10|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 4,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y10_N0_I8->R4_X36_Y11_N0_I16": {
+   "cls": "C4|8|-1|-1|R4|16|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y10_N0_I8->R4_X36_Y11_N0_I3": {
+   "cls": "C4|8|-1|-1|R4|3|x4y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X35_Y11_N0_I11->R4_X36_Y12_N0_I8": {
+   "cls": "C4|11|-1|-1|R4|8|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 22,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y12_N0_I6->R4_X36_Y12_N0_I14": {
+   "cls": "C4|6|-1|0|R4|14|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X35_Y14_N0_I9->R4_X36_Y17_N0_I11": {
+   "cls": "C4|9|-1|-3|R4|11|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y15_N0_I11->R4_X36_Y16_N0_I8": {
+   "cls": "C4|11|-1|-1|R4|8|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 22,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y16_N0_I6->R4_X36_Y16_N0_I14": {
+   "cls": "C4|6|-1|0|R4|14|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X35_Y16_N0_I7->R4_X36_Y16_N0_I8": {
+   "cls": "C4|7|-1|0|R4|8|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 19,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y18_N0_I8->R4_X36_Y19_N0_I16": {
+   "cls": "C4|8|-1|-1|R4|16|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y22_N0_I8->R4_X36_Y23_N0_I3": {
+   "cls": "C4|8|-1|-1|R4|3|x4y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X35_Y23_N0_I11->R4_X36_Y26_N0_I13": {
+   "cls": "C4|11|-1|-3|R4|13|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 5,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y2_N0_I12->R4_X36_Y5_N0_I12": {
+   "cls": "C4|12|-1|-3|R4|12|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 22,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y2_N0_I9->R4_X36_Y5_N0_I11": {
+   "cls": "C4|9|-1|-3|R4|11|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y3_N0_I4->R4_X36_Y6_N0_I10": {
+   "cls": "C4|4|-1|-3|R4|10|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 5,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y3_N0_I8->R4_X36_Y4_N0_I4": {
+   "cls": "C4|8|-1|-1|R4|4|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 11,
+   "uses_read": {
+    "equal, unpriced near": 12,
+    "no code": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y4_N0_I2->R4_X36_Y4_N0_I15": {
+   "cls": "C4|2|-1|0|R4|15|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y6_N0_I12->R4_X36_Y9_N0_I12": {
+   "cls": "C4|12|-1|-3|R4|12|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 22,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y7_N0_I11->R4_X36_Y9_N0_I12": {
+   "cls": "C4|11|-1|-2|R4|12|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X35_Y7_N0_I8->R4_X36_Y8_N0_I4": {
+   "cls": "C4|8|-1|-1|R4|4|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 11,
+   "uses_read": {
+    "equal, unpriced near": 12,
+    "no code": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y7_N0_I8->R4_X36_Y8_N0_I7": {
+   "cls": "C4|8|-1|-1|R4|7|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "equal, unpriced near": 4,
+    "no code": 20
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X35_Y8_N0_I6->R4_X36_Y8_N0_I14": {
+   "cls": "C4|6|-1|0|R4|14|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X36_Y10_N0_I10->R4_X37_Y12_N0_I13": {
+   "cls": "C4|10|-1|-2|R4|13|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 3,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y11_N0_I8->R4_X37_Y13_N0_I9": {
+   "cls": "C4|8|-1|-2|R4|9|x5y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X36_Y13_N0_I11->R4_X37_Y14_N0_I15": {
+   "cls": "C4|11|-1|-1|R4|15|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y14_N0_I5->R4_X37_Y14_N0_I5": {
+   "cls": "C4|5|-1|0|R4|5|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "equal, unpriced near": 6,
+    "no code": 18
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y15_N0_I2->R4_X37_Y17_N0_I4": {
+   "cls": "C4|2|-1|-2|R4|4|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 9,
+   "positions": 5,
+   "uses_read": {
+    "equal, unpriced near": 9,
+    "no code": 15
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y16_N0_I3->R4_X37_Y19_N0_I4": {
+   "cls": "C4|3|-1|-3|R4|4|x5y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 11,
+   "positions": 5,
+   "uses_read": {
+    "no code": 13,
+    "equal, unpriced near": 11
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y21_N0_I9->R4_X37_Y21_N0_I2": {
+   "cls": "C4|9|-1|0|R4|2|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 2,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y22_N0_I10->R4_X37_Y24_N0_I13": {
+   "cls": "C4|10|-1|-2|R4|13|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 3,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y22_N0_I13->R4_X37_Y25_N0_I15": {
+   "cls": "C4|13|-1|-3|R4|15|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "equal, unpriced near": 6,
+    "no code": 18
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y25_N0_I11->R4_X37_Y26_N0_I15": {
+   "cls": "C4|11|-1|-1|R4|15|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y25_N0_I8->R4_X37_Y25_N0_I10": {
+   "cls": "C4|8|-1|0|R4|10|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y3_N0_I12->R4_X37_Y5_N0_I12": {
+   "cls": "C4|12|-1|-2|R4|12|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y4_N0_I8->R4_X37_Y5_N0_I10": {
+   "cls": "C4|8|-1|-1|R4|10|x5y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X36_Y6_N0_I2->R4_X37_Y6_N0_I10": {
+   "cls": "C4|2|-1|0|R4|10|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y6_N0_I9->R4_X37_Y7_N0_I14": {
+   "cls": "C4|9|-1|-1|R4|14|x5y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X36_Y7_N0_I12->R4_X37_Y9_N0_I12": {
+   "cls": "C4|12|-1|-2|R4|12|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X36_Y8_N0_I8->R4_X37_Y9_N0_I16": {
+   "cls": "C4|8|-1|-1|R4|16|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 15,
+   "positions": 5,
+   "uses_read": {
+    "equal, unpriced near": 15,
+    "no code": 9
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y10_N0_I9->R4_X38_Y10_N0_I12": {
+   "cls": "C4|9|-1|0|R4|12|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y11_N0_I3->R4_X38_Y12_N0_I16": {
+   "cls": "C4|3|-1|-1|R4|16|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y12_N0_I10->R4_X38_Y13_N0_I0": {
+   "cls": "C4|10|-1|-1|R4|0|x6y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X37_Y12_N0_I5->R4_X38_Y12_N0_I16": {
+   "cls": "C4|5|-1|0|R4|16|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 5,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y13_N0_I10->R4_X34_Y13_N0_I30": {
+   "cls": "C4|10|3|0|R4|30|N34y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X37_Y13_N0_I5->R4_X38_Y13_N0_I16": {
+   "cls": "C4|5|-1|0|R4|16|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 17,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y14_N0_I0->R4_X38_Y14_N0_I15": {
+   "cls": "C4|0|-1|0|R4|15|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y15_N0_I1->R4_X38_Y18_N0_I0": {
+   "cls": "C4|1|-1|-3|R4|0|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 4,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y15_N0_I8->R4_X38_Y16_N0_I10": {
+   "cls": "C4|8|-1|-1|R4|10|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 4,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y16_N0_I10->R4_X38_Y17_N0_I0": {
+   "cls": "C4|10|-1|-1|R4|0|x6y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X37_Y16_N0_I10->R4_X38_Y18_N0_I15": {
+   "cls": "C4|10|-1|-2|R4|15|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 2,
+    "no code": 22
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y18_N0_I0->R4_X38_Y18_N0_I15": {
+   "cls": "C4|0|-1|0|R4|15|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y18_N0_I11->R4_X38_Y21_N0_I15": {
+   "cls": "C4|11|-1|-3|R4|15|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y19_N0_I3->R4_X38_Y21_N0_I16": {
+   "cls": "C4|3|-1|-2|R4|16|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 14,
+   "positions": 9,
+   "uses_read": {
+    "equal, unpriced near": 14,
+    "no code": 10
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y19_N0_I8->R4_X38_Y20_N0_I10": {
+   "cls": "C4|8|-1|-1|R4|10|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 4,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y21_N0_I10->R4_X34_Y21_N0_I30": {
+   "cls": "C4|10|3|0|R4|30|N34y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X37_Y21_N0_I7->R4_X38_Y21_N0_I15": {
+   "cls": "C4|7|-1|0|R4|15|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 3,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y21_N0_I9->R4_X38_Y21_N0_I1": {
+   "cls": "C4|9|-1|0|R4|1|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y22_N0_I10->R4_X38_Y22_N0_I2": {
+   "cls": "C4|10|-1|0|R4|2|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y22_N0_I13->R4_X38_Y24_N0_I12": {
+   "cls": "C4|13|-1|-2|R4|12|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y25_N0_I7->R4_X38_Y25_N0_I15": {
+   "cls": "C4|7|-1|0|R4|15|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 3,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y25_N0_I9->R4_X38_Y25_N0_I1": {
+   "cls": "C4|9|-1|0|R4|1|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y25_N0_I9->R4_X38_Y26_N0_I13": {
+   "cls": "C4|9|-1|-1|R4|13|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 13,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y3_N0_I1->R4_X38_Y3_N0_I5": {
+   "cls": "C4|1|-1|0|R4|5|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 17,
+   "positions": 9,
+   "uses_read": {
+    "no code": 7,
+    "equal, unpriced near": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y4_N0_I2->R4_X38_Y6_N0_I3": {
+   "cls": "C4|2|-1|-2|R4|3|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 12,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y6_N0_I9->R4_X38_Y6_N0_I12": {
+   "cls": "C4|9|-1|0|R4|12|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y8_N0_I10->R4_X38_Y8_N0_I3": {
+   "cls": "C4|10|-1|0|R4|3|x6y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X37_Y8_N0_I10->R4_X38_Y9_N0_I0": {
+   "cls": "C4|10|-1|-1|R4|0|x6y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X37_Y8_N0_I5->R4_X38_Y8_N0_I16": {
+   "cls": "C4|5|-1|0|R4|16|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 5,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X37_Y9_N0_I5->R4_X38_Y9_N0_I16": {
+   "cls": "C4|5|-1|0|R4|16|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 17,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X38_Y10_N0_I9->R4_X39_Y11_N0_I15": {
+   "cls": "C4|9|-1|-1|R4|15|X39y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X38_Y11_N0_I9->R4_X39_Y11_N0_I15": {
+   "cls": "C4|9|-1|0|R4|15|X39y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X38_Y21_N0_I0->C4_X38_Y25_N0_I0": {
+   "cls": "C4|0|0|-4|C4|0|x6y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X39_Y16_N0_I9->R4_X36_Y16_N0_I32": {
+   "cls": "C4|9|3|0|R4|32|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X39_Y18_N0_I11->R4_X36_Y18_N0_I18": {
+   "cls": "C4|11|3|0|R4|18|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 3,
+    "no code": 21
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X39_Y21_N0_I21->R4_X36_Y24_N0_I17": {
+   "cls": "C4|21|3|-3|R4|17|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X39_Y22_N0_I9->R4_X36_Y22_N0_I26": {
+   "cls": "C4|9|3|0|R4|26|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "equal, unpriced near": 5,
+    "no code": 19
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X39_Y23_N0_I8->R4_X36_Y25_N0_I31": {
+   "cls": "C4|8|3|-2|R4|31|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X39_Y26_N0_I9->R4_X36_Y26_N0_I26": {
+   "cls": "C4|9|3|0|R4|26|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "equal, unpriced near": 5,
+    "no code": 19
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X39_Y7_N0_I11->R4_X36_Y7_N0_I22": {
+   "cls": "C4|11|3|0|R4|22|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X3_Y0_N0_I26->R4_X4_Y1_N0_I0": {
+   "cls": "C4|26|-1|-1|R4|0|x4Y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X3_Y22_N0_I9->R4_X4_Y25_N0_I11": {
+   "cls": "C4|9|-1|-3|R4|11|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X3_Y26_N0_I0->R4_X4_Y26_N0_I11": {
+   "cls": "C4|0|-1|0|R4|11|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X3_Y5_N0_I11->R4_X4_Y5_N0_I11": {
+   "cls": "C4|11|-1|0|R4|11|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X3_Y9_N0_I0->R4_X4_Y9_N0_I14": {
+   "cls": "C4|0|-1|0|R4|14|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y0_N0_I35->R4_X37_Y1_N0_I33": {
+   "cls": "C4|35|3|-1|R4|33|x5Y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X40_Y10_N0_I9->R4_X37_Y13_N0_I27": {
+   "cls": "C4|9|3|-3|R4|27|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 8,
+   "uses_read": {
+    "equal, unpriced near": 16,
+    "no code": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y13_N0_I10->R4_X37_Y14_N0_I19": {
+   "cls": "C4|10|3|-1|R4|19|x5y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X40_Y13_N0_I8->R4_X37_Y14_N0_I27": {
+   "cls": "C4|8|3|-1|R4|27|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y14_N0_I6->R4_X37_Y14_N0_I26": {
+   "cls": "C4|6|3|0|R4|26|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 4,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y17_N0_I11->R4_X37_Y17_N0_I33": {
+   "cls": "C4|11|3|0|R4|33|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y1_N0_I51->R4_X37_Y1_N0_I20": {
+   "cls": "C4|51|3|0|R4|20|x5Y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X40_Y1_N0_I56->R4_X37_Y1_N0_I33": {
+   "cls": "C4|56|3|0|R4|33|x5Y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X40_Y2_N0_I0->R4_X37_Y2_N0_I30": {
+   "cls": "C4|0|3|0|R4|30|x5Y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X40_Y4_N0_I4->R4_X37_Y4_N0_I25": {
+   "cls": "C4|4|3|0|R4|25|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 9,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 9,
+    "no code": 15
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y4_N0_I4->R4_X37_Y6_N0_I18": {
+   "cls": "C4|4|3|-2|R4|18|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 6,
+   "uses_read": {
+    "no code": 12,
+    "equal, unpriced near": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y5_N0_I1->R4_X37_Y5_N0_I23": {
+   "cls": "C4|1|3|0|R4|23|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 12,
+    "no code": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y5_N0_I8->R4_X37_Y5_N0_I23": {
+   "cls": "C4|8|3|0|R4|23|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y5_N0_I8->R4_X37_Y6_N0_I27": {
+   "cls": "C4|8|3|-1|R4|27|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y6_N0_I10->R4_X37_Y9_N0_I32": {
+   "cls": "C4|10|3|-3|R4|32|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y7_N0_I15->R4_X37_Y10_N0_I33": {
+   "cls": "C4|15|3|-3|R4|33|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y9_N0_I1->R4_X37_Y9_N0_I23": {
+   "cls": "C4|1|3|0|R4|23|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 12,
+    "no code": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y9_N0_I10->R4_X37_Y10_N0_I19": {
+   "cls": "C4|10|3|-1|R4|19|x5y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "C4_X40_Y9_N0_I8->R4_X37_Y10_N0_I27": {
+   "cls": "C4|8|3|-1|R4|27|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X40_Y9_N0_I8->R4_X37_Y9_N0_I23": {
+   "cls": "C4|8|3|0|R4|23|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X4_Y22_N0_I22->R4_X5_Y24_N0_I11": {
+   "cls": "C4|22|-1|-2|R4|11|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X6_Y23_N0_I2->R4_X7_Y26_N0_I3": {
+   "cls": "C4|2|-1|-3|R4|3|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 5,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X7_Y11_N0_I13->R4_X4_Y12_N0_I22": {
+   "cls": "C4|13|3|-1|R4|22|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 5,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X7_Y3_N0_I11->R4_X8_Y4_N0_I8": {
+   "cls": "C4|11|-1|-1|R4|8|x0y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X7_Y3_N0_I20->R4_X4_Y6_N0_I21": {
+   "cls": "C4|20|3|-3|R4|21|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X7_Y4_N0_I18->R4_X4_Y5_N0_I26": {
+   "cls": "C4|18|3|-1|R4|26|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X7_Y5_N0_I11->R4_X4_Y5_N0_I28": {
+   "cls": "C4|11|3|0|R4|28|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 11,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X7_Y6_N0_I0->R4_X4_Y6_N0_I27": {
+   "cls": "C4|0|3|0|R4|27|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 8,
+   "uses_read": {
+    "equal, unpriced near": 16,
+    "no code": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X7_Y7_N0_I0->R4_X4_Y10_N0_I17": {
+   "cls": "C4|0|3|-3|R4|17|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "C4_X7_Y8_N0_I20->R4_X4_Y9_N0_I24": {
+   "cls": "C4|20|3|-1|R4|24|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 4,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X10_Y12_N0_I26->R4_X10_Y12_N0_I11": {
+   "cls": "LE_BUFFER|26|0|0|R4|11|x2y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X15_Y22_N0_I16->R4_X15_Y22_N0_I9": {
+   "cls": "LE_BUFFER|16|0|0|R4|9|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 2,
+    "no code": 22
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X15_Y24_N0_I18->R4_X15_Y24_N0_I8": {
+   "cls": "LE_BUFFER|18|0|0|R4|8|x7y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X15_Y25_N0_I1->R4_X15_Y26_N0_I12": {
+   "cls": "LE_BUFFER|1|0|-1|R4|12|x7y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X15_Y5_N0_I15->R4_X15_Y5_N0_I5": {
+   "cls": "LE_BUFFER|15|0|0|R4|5|x7y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X16_Y13_N0_I22->R4_X16_Y13_N0_I11": {
+   "cls": "LE_BUFFER|22|0|0|R4|11|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 2,
+    "no code": 22
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X16_Y13_N0_I26->R4_X16_Y13_N0_I13": {
+   "cls": "LE_BUFFER|26|0|0|R4|13|x0y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X16_Y18_N0_I30->R4_X16_Y17_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 9,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X16_Y19_N0_I15->R4_X12_Y19_N0_I23": {
+   "cls": "LE_BUFFER|15|4|0|R4|23|X12y3+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 2,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X16_Y21_N0_I22->R4_X16_Y21_N0_I11": {
+   "cls": "LE_BUFFER|22|0|0|R4|11|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 2,
+    "no code": 22
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X16_Y22_N0_I30->R4_X16_Y21_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 9,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X16_Y26_N0_I24->R4_X12_Y26_N0_I27": {
+   "cls": "LE_BUFFER|24|4|0|R4|27|X12y2+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "clean",
+   "leftover_builds": 24,
+   "prediction": "accepted",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X16_Y3_N0_I9->R4_X16_Y3_N0_I16": {
+   "cls": "LE_BUFFER|9|0|0|R4|16|x0y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X16_Y5_N0_I5->R4_X12_Y5_N0_I19": {
+   "cls": "LE_BUFFER|5|4|0|R4|19|X12y1+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 2,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X16_Y7_N0_I7->R4_X12_Y7_N0_I21": {
+   "cls": "LE_BUFFER|7|4|0|R4|21|X12y3+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 16,
+    "no code": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X17_Y10_N0_I31->R4_X14_Y9_N0_I20": {
+   "cls": "LE_BUFFER|31|3|1|R4|20|X14y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X17_Y13_N0_I30->R4_X17_Y12_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|X17y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 23,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 23,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X17_Y8_N0_I7->R4_X13_Y8_N0_I22": {
+   "cls": "LE_BUFFER|7|4|0|R4|22|N13y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 2,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X17_Y9_N0_I30->R4_X17_Y8_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|X17y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 23,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 23,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X20_Y11_N0_I30->R4_X20_Y10_N0_I2": {
+   "cls": "LE_BUFFER|30|0|1|R4|2|x4y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X20_Y18_N0_I30->R4_X20_Y17_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 10,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X20_Y23_N0_I30->R4_X20_Y22_N0_I2": {
+   "cls": "LE_BUFFER|30|0|1|R4|2|x4y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X20_Y24_N0_I4->C4_X20_Y20_N0_I12": {
+   "cls": "LE_BUFFER|4|0|4|C4|12|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X21_Y18_N0_I30->R4_X21_Y17_N0_I2": {
+   "cls": "LE_BUFFER|30|0|1|R4|2|x5y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X21_Y25_N0_I12->C4_X21_Y21_N0_I15": {
+   "cls": "LE_BUFFER|12|0|4|C4|15|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 12,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X21_Y25_N0_I24->R4_X21_Y25_N0_I14": {
+   "cls": "LE_BUFFER|24|0|0|R4|14|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 3,
+   "uses_read": {
+    "no code": 17,
+    "equal, unpriced near": 7
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X21_Y8_N0_I26->R4_X21_Y8_N0_I13": {
+   "cls": "LE_BUFFER|26|0|0|R4|13|x5y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X21_Y9_N0_I26->R4_X21_Y9_N0_I11": {
+   "cls": "LE_BUFFER|26|0|0|R4|11|x5y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y10_N0_I7->R4_X22_Y10_N0_I3": {
+   "cls": "LE_BUFFER|7|0|0|R4|3|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y11_N0_I18->R4_X18_Y11_N0_I27": {
+   "cls": "LE_BUFFER|18|4|0|R4|27|N18y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X22_Y14_N0_I30->R4_X22_Y13_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|x6y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y17_N0_I1->R4_X22_Y17_N0_I1": {
+   "cls": "LE_BUFFER|1|0|0|R4|1|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 4,
+    "no code": 20
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y18_N0_I20->R4_X18_Y18_N0_I25": {
+   "cls": "LE_BUFFER|20|4|0|R4|25|N18y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 1,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y18_N0_I30->R4_X22_Y17_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|x6y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y21_N0_I22->R4_X22_Y21_N0_I11": {
+   "cls": "LE_BUFFER|22|0|0|R4|11|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y25_N0_I20->R4_X18_Y25_N0_I33": {
+   "cls": "LE_BUFFER|20|4|0|R4|33|N18y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 1,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y25_N0_I22->R4_X18_Y25_N0_I26": {
+   "cls": "LE_BUFFER|22|4|0|R4|26|N18y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X22_Y25_N0_I24->R4_X22_Y25_N0_I12": {
+   "cls": "LE_BUFFER|24|0|0|R4|12|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y25_N0_I3->R4_X22_Y25_N0_I1": {
+   "cls": "LE_BUFFER|3|0|0|R4|1|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X22_Y6_N0_I11->R4_X18_Y6_N0_I23": {
+   "cls": "LE_BUFFER|11|4|0|R4|23|N18y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X23_Y25_N0_I24->R4_X23_Y25_N0_I15": {
+   "cls": "LE_BUFFER|24|0|0|R4|15|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 3,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X23_Y4_N0_I22->R4_X19_Y4_N0_I26": {
+   "cls": "LE_BUFFER|22|4|0|R4|26|X19y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X23_Y7_N0_I20->R4_X19_Y7_N0_I26": {
+   "cls": "LE_BUFFER|20|4|0|R4|26|X19y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 16,
+    "no code": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X24_Y23_N0_I7->R4_X20_Y23_N0_I21": {
+   "cls": "LE_BUFFER|7|4|0|R4|21|x4y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X24_Y25_N0_I28->R4_X20_Y25_N0_I32": {
+   "cls": "LE_BUFFER|28|4|0|R4|32|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 11,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X26_Y18_N0_I30->R4_X26_Y17_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|X26y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X27_Y19_N0_I6->R4_X28_Y19_N0_I16": {
+   "cls": "LE_BUFFER|6|-1|0|R4|16|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X28_Y14_N0_I11->R4_X24_Y14_N0_I23": {
+   "cls": "LE_BUFFER|11|4|0|R4|23|X24y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 16,
+    "no code": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X28_Y15_N0_I20->R4_X24_Y15_N0_I33": {
+   "cls": "LE_BUFFER|20|4|0|R4|33|X24y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 16,
+    "no code": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X28_Y18_N0_I11->R4_X24_Y18_N0_I23": {
+   "cls": "LE_BUFFER|11|4|0|R4|23|X24y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 16,
+    "no code": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X28_Y18_N0_I30->R4_X28_Y17_N0_I1": {
+   "cls": "LE_BUFFER|30|0|1|R4|1|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 10,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X28_Y18_N0_I7->R4_X24_Y18_N0_I18": {
+   "cls": "LE_BUFFER|7|4|0|R4|18|X24y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "clean",
+   "leftover_builds": 24,
+   "prediction": "accepted",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X28_Y22_N0_I22->R4_X24_Y22_N0_I33": {
+   "cls": "LE_BUFFER|22|4|0|R4|33|X24y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "clean",
+   "leftover_builds": 24,
+   "prediction": "accepted",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X28_Y23_N0_I11->R4_X24_Y23_N0_I18": {
+   "cls": "LE_BUFFER|11|4|0|R4|18|X24y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "clean",
+   "leftover_builds": 24,
+   "prediction": "accepted",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X28_Y4_N0_I1->R4_X28_Y5_N0_I12": {
+   "cls": "LE_BUFFER|1|0|-1|R4|12|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X28_Y4_N0_I11->R4_X24_Y4_N0_I23": {
+   "cls": "LE_BUFFER|11|4|0|R4|23|X24y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "clean",
+   "leftover_builds": 24,
+   "prediction": "accepted",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X29_Y21_N0_I24->R4_X25_Y21_N0_I27": {
+   "cls": "LE_BUFFER|24|4|0|R4|27|N25y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "clean",
+   "leftover_builds": 24,
+   "prediction": "accepted",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X29_Y26_N0_I15->R4_X25_Y26_N0_I23": {
+   "cls": "LE_BUFFER|15|4|0|R4|23|N25y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 3,
+   "uses_read": {
+    "no code": 12,
+    "equal, unpriced near": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X29_Y5_N0_I3->R4_X25_Y5_N0_I19": {
+   "cls": "LE_BUFFER|3|4|0|R4|19|N25y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "clean",
+   "leftover_builds": 24,
+   "prediction": "accepted",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X29_Y8_N0_I22->R4_X25_Y8_N0_I24": {
+   "cls": "LE_BUFFER|22|4|0|R4|24|N25y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X31_Y13_N0_I12->C4_X31_Y9_N0_I15": {
+   "cls": "LE_BUFFER|12|0|4|C4|15|x7y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X31_Y17_N0_I12->C4_X31_Y13_N0_I15": {
+   "cls": "LE_BUFFER|12|0|4|C4|15|x7y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X31_Y5_N0_I1->R4_X31_Y6_N0_I12": {
+   "cls": "LE_BUFFER|1|0|-1|R4|12|x7y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X32_Y10_N0_I9->R4_X28_Y10_N0_I20": {
+   "cls": "LE_BUFFER|9|4|0|R4|20|x4y2+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 1,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X32_Y4_N0_I11->R4_X28_Y4_N0_I23": {
+   "cls": "LE_BUFFER|11|4|0|R4|23|x4y0+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X33_Y10_N0_I11->R4_X29_Y10_N0_I18": {
+   "cls": "LE_BUFFER|11|4|0|R4|18|X29y2+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X33_Y10_N0_I24->R4_X29_Y10_N0_I30": {
+   "cls": "LE_BUFFER|24|4|0|R4|30|X29y2+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X33_Y25_N0_I15->R4_X29_Y25_N0_I22": {
+   "cls": "LE_BUFFER|15|4|0|R4|22|X29y1+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 1,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X33_Y5_N0_I9->R4_X29_Y5_N0_I20": {
+   "cls": "LE_BUFFER|9|4|0|R4|20|X29y1+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X37_Y10_N0_I22->R4_X33_Y10_N0_I26": {
+   "cls": "LE_BUFFER|22|4|0|R4|26|X33y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X37_Y14_N0_I9->R4_X33_Y14_N0_I27": {
+   "cls": "LE_BUFFER|9|4|0|R4|27|X33y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X37_Y17_N0_I11->R4_X33_Y17_N0_I23": {
+   "cls": "LE_BUFFER|11|4|0|R4|23|X33y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X37_Y17_N0_I20->R4_X33_Y17_N0_I26": {
+   "cls": "LE_BUFFER|20|4|0|R4|26|X33y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X37_Y18_N0_I11->R4_X33_Y18_N0_I18": {
+   "cls": "LE_BUFFER|11|4|0|R4|18|X33y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X37_Y20_N0_I11->R4_X33_Y20_N0_I25": {
+   "cls": "LE_BUFFER|11|4|0|R4|25|X33y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X37_Y21_N0_I15->R4_X33_Y21_N0_I22": {
+   "cls": "LE_BUFFER|15|4|0|R4|22|X33y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 1,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X37_Y25_N0_I11->R4_X33_Y25_N0_I23": {
+   "cls": "LE_BUFFER|11|4|0|R4|23|X33y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X37_Y26_N0_I9->R4_X33_Y26_N0_I27": {
+   "cls": "LE_BUFFER|9|4|0|R4|27|X33y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X37_Y4_N0_I1->R4_X37_Y5_N0_I15": {
+   "cls": "LE_BUFFER|1|0|-1|R4|15|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X37_Y5_N0_I5->R4_X33_Y5_N0_I21": {
+   "cls": "LE_BUFFER|5|4|0|R4|21|X33y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X38_Y11_N0_I18->R4_X34_Y11_N0_I27": {
+   "cls": "LE_BUFFER|18|4|0|R4|27|N34y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X38_Y17_N0_I4->R4_X35_Y17_N0_I19": {
+   "cls": "LE_BUFFER|4|3|0|R4|19|X35y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X38_Y21_N0_I22->R4_X34_Y21_N0_I26": {
+   "cls": "LE_BUFFER|22|4|0|R4|26|N34y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 2,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X38_Y21_N0_I4->R4_X35_Y21_N0_I19": {
+   "cls": "LE_BUFFER|4|3|0|R4|19|X35y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X38_Y22_N0_I15->R4_X34_Y22_N0_I24": {
+   "cls": "LE_BUFFER|15|4|0|R4|24|N34y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X38_Y7_N0_I18->R4_X34_Y7_N0_I27": {
+   "cls": "LE_BUFFER|18|4|0|R4|27|N34y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X39_Y26_N0_I4->R4_X36_Y26_N0_I19": {
+   "cls": "LE_BUFFER|4|3|0|R4|19|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X39_Y26_N0_I5->R4_X35_Y26_N0_I19": {
+   "cls": "LE_BUFFER|5|4|0|R4|19|X35y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "left-over",
+   "leftover_builds": 24,
+   "prediction": "rejected",
+   "leftover_applies": true
+  },
+  "LE_BUFFER_X40_Y12_N0_I20->R4_X36_Y12_N0_I25": {
+   "cls": "LE_BUFFER|20|4|0|R4|25|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 14,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X40_Y13_N0_I11->R4_X36_Y13_N0_I25": {
+   "cls": "LE_BUFFER|11|4|0|R4|25|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X40_Y20_N0_I4->R4_X37_Y20_N0_I17": {
+   "cls": "LE_BUFFER|4|3|0|R4|17|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X40_Y21_N0_I3->R4_X36_Y21_N0_I17": {
+   "cls": "LE_BUFFER|3|4|0|R4|17|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X40_Y24_N0_I1->R4_X36_Y24_N0_I17": {
+   "cls": "LE_BUFFER|1|4|0|R4|17|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X40_Y26_N0_I20->R4_X36_Y26_N0_I26": {
+   "cls": "LE_BUFFER|20|4|0|R4|26|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X40_Y8_N0_I1->R4_X36_Y8_N0_I17": {
+   "cls": "LE_BUFFER|1|4|0|R4|17|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X4_Y25_N0_I22->R4_X4_Y25_N0_I11": {
+   "cls": "LE_BUFFER|22|0|0|R4|11|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X4_Y8_N0_I15->R4_X4_Y8_N0_I5": {
+   "cls": "LE_BUFFER|15|0|0|R4|5|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 13,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 13,
+    "no code": 11
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X4_Y8_N0_I7->R4_X4_Y8_N0_I4": {
+   "cls": "LE_BUFFER|7|0|0|R4|4|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 13,
+   "positions": 7,
+   "uses_read": {
+    "equal, unpriced near": 13,
+    "no code": 11
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X4_Y9_N0_I18->R4_X4_Y9_N0_I14": {
+   "cls": "LE_BUFFER|18|0|0|R4|14|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X5_Y26_N0_I7->R4_X5_Y26_N0_I4": {
+   "cls": "LE_BUFFER|7|0|0|R4|4|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 1,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X6_Y26_N0_I1->R4_X6_Y26_N0_I2": {
+   "cls": "LE_BUFFER|1|0|0|R4|2|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X6_Y26_N0_I3->R4_X6_Y26_N0_I0": {
+   "cls": "LE_BUFFER|3|0|0|R4|0|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X7_Y13_N0_I4->C4_X7_Y9_N0_I12": {
+   "cls": "LE_BUFFER|4|0|4|C4|12|x7y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X8_Y25_N0_I22->R4_X8_Y25_N0_I11": {
+   "cls": "LE_BUFFER|22|0|0|R4|11|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 2,
+    "no code": 22
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X8_Y3_N0_I7->R4_X8_Y3_N0_I16": {
+   "cls": "LE_BUFFER|7|0|0|R4|16|x0y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X8_Y3_N0_I9->R4_X8_Y3_N0_I16": {
+   "cls": "LE_BUFFER|9|0|0|R4|16|x0y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X8_Y6_N0_I15->R4_X8_Y6_N0_I5": {
+   "cls": "LE_BUFFER|15|0|0|R4|5|x0y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 1,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X8_Y6_N0_I24->R4_X4_Y6_N0_I27": {
+   "cls": "LE_BUFFER|24|4|0|R4|27|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "LE_BUFFER_X8_Y7_N0_I9->R4_X8_Y7_N0_I16": {
+   "cls": "LE_BUFFER|9|0|0|R4|16|x0y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X10_Y21_N0_I14->C4_X11_Y22_N0_I10": {
+   "cls": "R4|14|-1|-1|C4|10|x3y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X10_Y4_N0_I0->C4_X11_Y5_N0_I0": {
+   "cls": "R4|0|-1|-1|C4|0|x3y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X11_Y12_N0_I6->C4_X11_Y8_N0_I16": {
+   "cls": "R4|6|0|4|C4|16|x3y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X11_Y22_N0_I5->C4_X11_Y23_N0_I4": {
+   "cls": "R4|5|0|-1|C4|4|x3y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X11_Y9_N0_I15->C4_X11_Y5_N0_I23": {
+   "cls": "R4|15|0|4|C4|23|x3y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X12_Y24_N0_I2->C4_X11_Y25_N0_I2": {
+   "cls": "R4|2|1|-1|C4|2|x3y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X12_Y25_N0_I13->C4_X11_Y21_N0_I21": {
+   "cls": "R4|13|1|4|C4|21|x3y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X12_Y4_N0_I10->C4_X11_Y5_N0_I7": {
+   "cls": "R4|10|1|-1|C4|7|x3y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X13_Y14_N0_I0->C4_X13_Y15_N0_I0": {
+   "cls": "R4|0|0|-1|C4|0|N13y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X13_Y22_N0_I13->C4_X15_Y23_N0_I10": {
+   "cls": "R4|13|-2|-1|C4|10|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X13_Y22_N0_I6->C4_X15_Y18_N0_I16": {
+   "cls": "R4|6|-2|4|C4|16|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X13_Y25_N0_I8->C4_X14_Y26_N0_I6": {
+   "cls": "R4|8|-1|-1|C4|6|X14y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 18,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 18,
+    "no code": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X13_Y26_N0_I6->C4_X15_Y22_N0_I16": {
+   "cls": "R4|6|-2|4|C4|16|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X13_Y4_N0_I7->R4_X16_Y4_N0_I8": {
+   "cls": "R4|7|-3|0|R4|8|x0y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 9,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 9,
+    "no code": 15
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X14_Y6_N0_I9->C4_X15_Y7_N0_I7": {
+   "cls": "R4|9|-1|-1|C4|7|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 22,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X15_Y15_N0_I6->C4_X14_Y11_N0_I17": {
+   "cls": "R4|6|1|4|C4|17|X14y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 16,
+   "positions": 4,
+   "uses_read": {
+    "no code": 8,
+    "equal, unpriced near": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X15_Y24_N0_I17->C4_X15_Y25_N0_I0": {
+   "cls": "R4|17|0|-1|C4|0|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 22,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X15_Y25_N0_I9->C4_X14_Y26_N0_I6": {
+   "cls": "R4|9|1|-1|C4|6|X14y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 20,
+   "positions": 5,
+   "uses_read": {
+    "equal, unpriced near": 20,
+    "no code": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X15_Y3_N0_I3->R4_X12_Y3_N0_I27": {
+   "cls": "R4|3|3|0|R4|27|X12y3+spine+sp",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X15_Y8_N0_I13->R4_X18_Y8_N0_I11": {
+   "cls": "R4|13|-3|0|R4|11|N18y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X16_Y15_N0_I10->C4_X15_Y16_N0_I7": {
+   "cls": "R4|10|1|-1|C4|7|x7y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X16_Y23_N0_I5->C4_X15_Y19_N0_I16": {
+   "cls": "R4|5|1|4|C4|16|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X16_Y25_N0_I13->C4_X15_Y21_N0_I21": {
+   "cls": "R4|13|1|4|C4|21|x7y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X16_Y5_N0_I12->C4_X15_Y6_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 6,
+    "no code": 18
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X17_Y22_N0_I20->R4_X20_Y22_N0_I1": {
+   "cls": "R4|20|-3|0|R4|1|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X17_Y23_N0_I10->C4_X16_Y19_N0_I19": {
+   "cls": "R4|10|1|4|C4|19|x0y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X17_Y6_N0_I5->C4_X16_Y7_N0_I4": {
+   "cls": "R4|5|1|-1|C4|4|x0y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 5,
+    "no code": 19
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X19_Y18_N0_I9->C4_X20_Y14_N0_I18": {
+   "cls": "R4|9|-1|4|C4|18|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X19_Y21_N0_I9->C4_X20_Y17_N0_I18": {
+   "cls": "R4|9|-1|4|C4|18|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X19_Y22_N0_I9->C4_X20_Y18_N0_I18": {
+   "cls": "R4|9|-1|4|C4|18|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X19_Y25_N0_I2->R4_X22_Y25_N0_I0": {
+   "cls": "R4|2|-3|0|R4|0|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X19_Y28_N0_I2->C4_X20_Y24_N0_I13": {
+   "cls": "R4|2|-1|4|C4|13|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X19_Y6_N0_I13->R4_X23_Y6_N0_I13": {
+   "cls": "R4|13|-4|0|R4|13|x7y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y10_N0_I6->R4_X4_Y10_N0_I5": {
+   "cls": "R4|6|-3|0|R4|5|x4y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y12_N0_I6->R4_X5_Y12_N0_I4": {
+   "cls": "R4|6|-4|0|R4|4|x5y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y24_N0_I6->R4_X5_Y24_N0_I4": {
+   "cls": "R4|6|-4|0|R4|4|x5y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y24_N0_I7->R4_X4_Y24_N0_I8": {
+   "cls": "R4|7|-3|0|R4|8|x4y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y25_N0_I33->R4_X4_Y25_N0_I11": {
+   "cls": "R4|33|-3|0|R4|11|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y25_N0_I7->R4_X4_Y25_N0_I6": {
+   "cls": "R4|7|-3|0|R4|6|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X1_Y25_N0_I8->R4_X5_Y25_N0_I8": {
+   "cls": "R4|8|-4|0|R4|8|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X1_Y26_N0_I12->R4_X4_Y26_N0_I14": {
+   "cls": "R4|12|-3|0|R4|14|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X1_Y26_N0_I13->R4_X4_Y26_N0_I11": {
+   "cls": "R4|13|-3|0|R4|11|x4y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y4_N0_I6->R4_X5_Y4_N0_I4": {
+   "cls": "R4|6|-4|0|R4|4|x5y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y5_N0_I2->R4_X5_Y5_N0_I4": {
+   "cls": "R4|2|-4|0|R4|4|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 17,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X1_Y5_N0_I33->R4_X4_Y5_N0_I11": {
+   "cls": "R4|33|-3|0|R4|11|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y5_N0_I8->R4_X5_Y5_N0_I8": {
+   "cls": "R4|8|-4|0|R4|8|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X1_Y6_N0_I13->R4_X5_Y6_N0_I12": {
+   "cls": "R4|13|-4|0|R4|12|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X1_Y6_N0_I6->R4_X4_Y6_N0_I5": {
+   "cls": "R4|6|-3|0|R4|5|x4y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y8_N0_I6->R4_X5_Y8_N0_I4": {
+   "cls": "R4|6|-4|0|R4|4|x5y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X1_Y8_N0_I8->C4_X3_Y9_N0_I6": {
+   "cls": "R4|8|-2|-1|C4|6|x3y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X20_Y22_N0_I0->C4_X20_Y23_N0_I0": {
+   "cls": "R4|0|0|-1|C4|0|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X20_Y24_N0_I2->C4_X20_Y20_N0_I13": {
+   "cls": "R4|2|0|4|C4|13|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X20_Y8_N0_I2->C4_X20_Y4_N0_I13": {
+   "cls": "R4|2|0|4|C4|13|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y10_N0_I12->C4_X20_Y6_N0_I20": {
+   "cls": "R4|12|1|4|C4|20|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y11_N0_I9->C4_X22_Y7_N0_I18": {
+   "cls": "R4|9|-1|4|C4|18|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 2,
+    "no code": 22
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y12_N0_I13->C4_X22_Y13_N0_I10": {
+   "cls": "R4|13|-1|-1|C4|10|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y16_N0_I12->C4_X20_Y17_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 19,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y17_N0_I9->C4_X20_Y13_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X21_Y18_N0_I1->C4_X20_Y19_N0_I1": {
+   "cls": "R4|1|1|-1|C4|1|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 18,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y18_N0_I9->C4_X20_Y14_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 14,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y20_N0_I4->C4_X20_Y21_N0_I4": {
+   "cls": "R4|4|1|-1|C4|4|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y25_N0_I12->C4_X20_Y21_N0_I20": {
+   "cls": "R4|12|1|4|C4|20|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X21_Y26_N0_I9->C4_X20_Y22_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 14,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y8_N0_I12->C4_X20_Y9_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 19,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X21_Y9_N0_I2->C4_X20_Y5_N0_I13": {
+   "cls": "R4|2|1|4|C4|13|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 5,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X22_Y18_N0_I9->R4_X19_Y18_N0_I27": {
+   "cls": "R4|9|3|0|R4|27|X19y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X22_Y23_N0_I6->C4_X22_Y19_N0_I16": {
+   "cls": "R4|6|0|4|C4|16|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X22_Y7_N0_I0->C4_X23_Y8_N0_I0": {
+   "cls": "R4|0|-1|-1|C4|0|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X22_Y7_N0_I6->C4_X23_Y3_N0_I17": {
+   "cls": "R4|6|-1|4|C4|17|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 9,
+   "positions": 7,
+   "uses_read": {
+    "no code": 15,
+    "equal, unpriced near": 9
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X23_Y13_N0_I10->C4_X22_Y9_N0_I19": {
+   "cls": "R4|10|1|4|C4|19|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 8,
+   "uses_read": {
+    "equal, unpriced near": 12,
+    "no code": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X23_Y20_N0_I13->C4_X22_Y21_N0_I10": {
+   "cls": "R4|13|1|-1|C4|10|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 3,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X23_Y4_N0_I12->C4_X22_Y5_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 4,
+    "no code": 20
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X23_Y7_N0_I11->C4_X23_Y3_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 4,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X24_Y11_N0_I12->C4_X23_Y12_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 18,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X24_Y25_N0_I9->C4_X23_Y26_N0_I6": {
+   "cls": "R4|9|1|-1|C4|6|x7y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X24_Y27_N0_I7->C4_X23_Y23_N0_I17": {
+   "cls": "R4|7|1|4|C4|17|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X24_Y7_N0_I12->C4_X23_Y8_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 18,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X24_Y8_N0_I10->C4_X23_Y4_N0_I19": {
+   "cls": "R4|10|1|4|C4|19|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 5,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X24_Y8_N0_I10->C4_X23_Y9_N0_I7": {
+   "cls": "R4|10|1|-1|C4|7|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 9,
+   "positions": 8,
+   "uses_read": {
+    "equal, unpriced near": 9,
+    "no code": 15
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X25_Y22_N0_I13->C4_X27_Y23_N0_I10": {
+   "cls": "R4|13|-2|-1|C4|10|x3y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 14,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X25_Y22_N0_I4->C4_X26_Y23_N0_I4": {
+   "cls": "R4|4|-1|-1|C4|4|X26y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 13,
+   "positions": 3,
+   "uses_read": {
+    "equal, unpriced near": 13,
+    "no code": 11
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X25_Y22_N0_I6->C4_X27_Y18_N0_I16": {
+   "cls": "R4|6|-2|4|C4|16|x3y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X25_Y26_N0_I6->C4_X27_Y22_N0_I16": {
+   "cls": "R4|6|-2|4|C4|16|x3y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X26_Y15_N0_I0->C4_X27_Y11_N0_I12": {
+   "cls": "R4|0|-1|4|C4|12|x3y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 4,
+    "no code": 20
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X26_Y16_N0_I4->C4_X27_Y17_N0_I4": {
+   "cls": "R4|4|-1|-1|C4|4|x3y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X27_Y17_N0_I11->C4_X27_Y13_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|x3y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X28_Y11_N0_I1->C4_X27_Y7_N0_I13": {
+   "cls": "R4|1|1|4|C4|13|x3y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X28_Y13_N0_I11->C4_X28_Y9_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "no code": 17,
+    "equal, unpriced near": 7
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X28_Y15_N0_I9->C4_X27_Y11_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x3y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X28_Y19_N0_I9->C4_X27_Y15_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x3y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X28_Y21_N0_I11->C4_X28_Y17_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "no code": 17,
+    "equal, unpriced near": 7
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X28_Y22_N0_I1->C4_X27_Y18_N0_I13": {
+   "cls": "R4|1|1|4|C4|13|x3y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 1,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X28_Y23_N0_I9->C4_X27_Y19_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x3y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X28_Y25_N0_I13->C4_X27_Y26_N0_I10": {
+   "cls": "R4|13|1|-1|C4|10|x3y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X28_Y25_N0_I4->C4_X27_Y21_N0_I15": {
+   "cls": "R4|4|1|4|C4|15|x3y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X29_Y12_N0_I12->C4_X28_Y13_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 19,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X29_Y12_N0_I2->C4_X28_Y8_N0_I13": {
+   "cls": "R4|2|1|4|C4|13|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X29_Y17_N0_I11->C4_X28_Y13_N0_I19": {
+   "cls": "R4|11|1|4|C4|19|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 14,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X29_Y18_N0_I6->C4_X30_Y14_N0_I17": {
+   "cls": "R4|6|-1|4|C4|17|x6y2+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 6,
+    "no code": 18
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X29_Y21_N0_I11->C4_X29_Y17_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|X29y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X29_Y25_N0_I11->C4_X29_Y21_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|X29y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X29_Y28_N0_I0->C4_X28_Y24_N0_I12": {
+   "cls": "R4|0|1|4|C4|12|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 17,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X29_Y5_N0_I11->R4_X32_Y5_N0_I10": {
+   "cls": "R4|11|-3|0|R4|10|x0y1+spine",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 10,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 10,
+    "no code": 14
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X29_Y8_N0_I10->C4_X28_Y4_N0_I19": {
+   "cls": "R4|10|1|4|C4|19|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 4,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X29_Y9_N0_I11->C4_X29_Y5_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|X29y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X29_Y9_N0_I9->C4_X28_Y5_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X2_Y11_N0_I24->C4_X3_Y7_N0_I17": {
+   "cls": "R4|24|-1|4|C4|17|x3y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X2_Y12_N0_I33->R4_X5_Y12_N0_I11": {
+   "cls": "R4|33|-3|0|R4|11|x5y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X2_Y25_N0_I6->C4_X3_Y21_N0_I17": {
+   "cls": "R4|6|-1|4|C4|17|x3y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 4,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X2_Y25_N0_I7->R4_X5_Y25_N0_I7": {
+   "cls": "R4|7|-3|0|R4|7|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 4,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X2_Y8_N0_I7->C4_X4_Y4_N0_I17": {
+   "cls": "R4|7|-2|4|C4|17|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y10_N0_I1->C4_X31_Y6_N0_I13": {
+   "cls": "R4|1|-1|4|C4|13|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y12_N0_I9->C4_X31_Y13_N0_I7": {
+   "cls": "R4|9|-1|-1|C4|7|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y13_N0_I0->C4_X32_Y14_N0_I0": {
+   "cls": "R4|0|-2|-1|C4|0|x0y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X30_Y16_N0_I11->C4_X31_Y12_N0_I19": {
+   "cls": "R4|11|-1|4|C4|19|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 9,
+   "positions": 8,
+   "uses_read": {
+    "no code": 15,
+    "equal, unpriced near": 9
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y16_N0_I6->C4_X31_Y12_N0_I17": {
+   "cls": "R4|6|-1|4|C4|17|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y19_N0_I0->C4_X31_Y20_N0_I0": {
+   "cls": "R4|0|-1|-1|C4|0|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y20_N0_I14->C4_X31_Y21_N0_I10": {
+   "cls": "R4|14|-1|-1|C4|10|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 5,
+   "uses_read": {
+    "equal, unpriced near": 6,
+    "no code": 18
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y21_N0_I6->C4_X31_Y17_N0_I17": {
+   "cls": "R4|6|-1|4|C4|17|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 6,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y23_N0_I6->C4_X30_Y19_N0_I16": {
+   "cls": "R4|6|0|4|C4|16|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y24_N0_I9->C4_X32_Y25_N0_I7": {
+   "cls": "R4|9|-2|-1|C4|7|x0y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X30_Y3_N0_I0->C4_X31_Y4_N0_I0": {
+   "cls": "R4|0|-1|-1|C4|0|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X30_Y7_N0_I0->C4_X31_Y8_N0_I0": {
+   "cls": "R4|0|-1|-1|C4|0|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X31_Y10_N0_I3->R4_X28_Y10_N0_I20": {
+   "cls": "R4|3|3|0|R4|20|x4y2+spine+sp",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 20
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X31_Y15_N0_I10->R4_X28_Y15_N0_I33": {
+   "cls": "R4|10|3|0|R4|33|x4y3+spine+sp",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 1,
+   "uses_read": {
+    "no code": 14,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X31_Y15_N0_I11->C4_X32_Y11_N0_I19": {
+   "cls": "R4|11|-1|4|C4|19|x0y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X31_Y19_N0_I10->C4_X30_Y15_N0_I19": {
+   "cls": "R4|10|1|4|C4|19|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 2,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X31_Y19_N0_I10->R4_X28_Y19_N0_I33": {
+   "cls": "R4|10|3|0|R4|33|x4y3+spine+sp",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 1,
+   "uses_read": {
+    "no code": 14,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X31_Y24_N0_I9->C4_X30_Y20_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X31_Y9_N0_I10->C4_X30_Y5_N0_I19": {
+   "cls": "R4|10|1|4|C4|19|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 8,
+   "uses_read": {
+    "equal, unpriced near": 12,
+    "no code": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X31_Y9_N0_I11->C4_X31_Y5_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y10_N0_I8->R4_X36_Y10_N0_I8": {
+   "cls": "R4|8|-4|0|R4|8|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 12,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y16_N0_I10->C4_X31_Y17_N0_I7": {
+   "cls": "R4|10|1|-1|C4|7|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 9,
+   "positions": 8,
+   "uses_read": {
+    "equal, unpriced near": 9,
+    "no code": 15
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y16_N0_I7->C4_X31_Y12_N0_I17": {
+   "cls": "R4|7|1|4|C4|17|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y17_N0_I9->C4_X32_Y18_N0_I7": {
+   "cls": "R4|9|0|-1|C4|7|x0y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 10,
+   "positions": 5,
+   "uses_read": {
+    "equal, unpriced near": 10,
+    "no code": 14
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y19_N0_I7->C4_X31_Y15_N0_I17": {
+   "cls": "R4|7|1|4|C4|17|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y20_N0_I14->C4_X31_Y21_N0_I10": {
+   "cls": "R4|14|1|-1|C4|10|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 4,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y22_N0_I1->C4_X31_Y18_N0_I13": {
+   "cls": "R4|1|1|4|C4|13|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y23_N0_I7->C4_X31_Y19_N0_I17": {
+   "cls": "R4|7|1|4|C4|17|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y25_N0_I11->C4_X32_Y21_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y26_N0_I1->C4_X31_Y22_N0_I13": {
+   "cls": "R4|1|1|4|C4|13|x7y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y7_N0_I4->C4_X31_Y3_N0_I15": {
+   "cls": "R4|4|1|4|C4|15|x7y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X32_Y7_N0_I6->C4_X32_Y3_N0_I16": {
+   "cls": "R4|6|0|4|C4|16|x0y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X32_Y7_N0_I7->C4_X31_Y3_N0_I17": {
+   "cls": "R4|7|1|4|C4|17|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y8_N0_I10->C4_X31_Y4_N0_I19": {
+   "cls": "R4|10|1|4|C4|19|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 5,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X32_Y8_N0_I7->C4_X31_Y4_N0_I17": {
+   "cls": "R4|7|1|4|C4|17|x7y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 6,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y11_N0_I14->C4_X32_Y12_N0_I10": {
+   "cls": "R4|14|1|-1|C4|10|x0y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X33_Y11_N0_I5->C4_X32_Y12_N0_I4": {
+   "cls": "R4|5|1|-1|C4|4|x0y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y11_N0_I5->C4_X35_Y7_N0_I16": {
+   "cls": "R4|5|-2|4|C4|16|X35y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X33_Y13_N0_I33->R4_X36_Y13_N0_I11": {
+   "cls": "R4|33|-3|0|R4|11|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X33_Y14_N0_I1->C4_X32_Y10_N0_I13": {
+   "cls": "R4|1|1|4|C4|13|x0y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 12,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y15_N0_I4->R4_X36_Y15_N0_I3": {
+   "cls": "R4|4|-3|0|R4|3|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y16_N0_I1->C4_X32_Y17_N0_I1": {
+   "cls": "R4|1|1|-1|C4|1|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 2,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y16_N0_I4->C4_X32_Y17_N0_I4": {
+   "cls": "R4|4|1|-1|C4|4|x0y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 1,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y18_N0_I12->C4_X32_Y19_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x0y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 1,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y20_N0_I5->R4_X36_Y20_N0_I1": {
+   "cls": "R4|5|-3|0|R4|1|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y21_N0_I33->R4_X36_Y21_N0_I11": {
+   "cls": "R4|33|-3|0|R4|11|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X33_Y22_N0_I12->C4_X32_Y23_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x0y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 1,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y22_N0_I12->R4_X36_Y22_N0_I14": {
+   "cls": "R4|12|-3|0|R4|14|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y23_N0_I10->C4_X32_Y19_N0_I19": {
+   "cls": "R4|10|1|4|C4|19|x0y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y25_N0_I33->R4_X36_Y25_N0_I11": {
+   "cls": "R4|33|-3|0|R4|11|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X33_Y26_N0_I12->R4_X36_Y26_N0_I14": {
+   "cls": "R4|12|-3|0|R4|14|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y3_N0_I6->R4_X36_Y3_N0_I5": {
+   "cls": "R4|6|-3|0|R4|5|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y6_N0_I12->R4_X36_Y6_N0_I14": {
+   "cls": "R4|12|-3|0|R4|14|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 16,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X33_Y8_N0_I1->C4_X32_Y4_N0_I13": {
+   "cls": "R4|1|1|4|C4|13|x0y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y10_N0_I10->C4_X36_Y6_N0_I19": {
+   "cls": "R4|10|-2|4|C4|19|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 17,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y11_N0_I6->R4_X38_Y11_N0_I4": {
+   "cls": "R4|6|-4|0|R4|4|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 10,
+   "positions": 6,
+   "uses_read": {
+    "no code": 14,
+    "equal, unpriced near": 10
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y13_N0_I8->R4_X37_Y13_N0_I8": {
+   "cls": "R4|8|-3|0|R4|8|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y14_N0_I10->C4_X36_Y10_N0_I19": {
+   "cls": "R4|10|-2|4|C4|19|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 17,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y16_N0_I5->C4_X36_Y12_N0_I16": {
+   "cls": "R4|5|-2|4|C4|16|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y17_N0_I7->R4_X37_Y17_N0_I7": {
+   "cls": "R4|7|-3|0|R4|7|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 4,
+   "uses_read": {
+    "no code": 16,
+    "equal, unpriced near": 8
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y23_N0_I5->C4_X36_Y19_N0_I16": {
+   "cls": "R4|5|-2|4|C4|16|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y24_N0_I10->C4_X36_Y25_N0_I7": {
+   "cls": "R4|10|-2|-1|C4|7|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X34_Y26_N0_I11->R4_X37_Y26_N0_I14": {
+   "cls": "R4|11|-3|0|R4|14|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y5_N0_I28->R4_X37_Y5_N0_I9": {
+   "cls": "R4|28|-3|0|R4|9|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 1,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y7_N0_I6->C4_X35_Y3_N0_I16": {
+   "cls": "R4|6|-1|4|C4|16|X35y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X34_Y7_N0_I6->C4_X36_Y3_N0_I16": {
+   "cls": "R4|6|-2|4|C4|16|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y8_N0_I27->R4_X37_Y8_N0_I7": {
+   "cls": "R4|27|-3|0|R4|7|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 4,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y8_N0_I6->C4_X36_Y4_N0_I16": {
+   "cls": "R4|6|-2|4|C4|16|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X34_Y9_N0_I4->R4_X37_Y9_N0_I10": {
+   "cls": "R4|4|-3|0|R4|10|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y10_N0_I10->C4_X36_Y6_N0_I19": {
+   "cls": "R4|10|-1|4|C4|19|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y10_N0_I5->C4_X37_Y6_N0_I16": {
+   "cls": "R4|5|-2|4|C4|16|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 12,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y18_N0_I2->R4_X38_Y18_N0_I3": {
+   "cls": "R4|2|-3|0|R4|3|x6y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 15,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y20_N0_I18->R4_X38_Y20_N0_I0": {
+   "cls": "R4|18|-3|0|R4|0|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y20_N0_I7->R4_X38_Y20_N0_I7": {
+   "cls": "R4|7|-3|0|R4|7|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y21_N0_I1->R4_X38_Y21_N0_I2": {
+   "cls": "R4|1|-3|0|R4|2|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y22_N0_I10->C4_X37_Y18_N0_I19": {
+   "cls": "R4|10|-2|4|C4|19|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 8,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 8,
+    "no code": 16
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y22_N0_I4->C4_X34_Y23_N0_I4": {
+   "cls": "R4|4|1|-1|C4|4|N34y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X35_Y23_N0_I1->C4_X36_Y19_N0_I13": {
+   "cls": "R4|1|-1|4|C4|13|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X35_Y9_N0_I6->C4_X36_Y5_N0_I16": {
+   "cls": "R4|6|-1|4|C4|16|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 18,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y12_N0_I1->C4_X36_Y8_N0_I13": {
+   "cls": "R4|1|0|4|C4|13|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y12_N0_I5->C4_X37_Y13_N0_I4": {
+   "cls": "R4|5|-1|-1|C4|4|x5y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "equal, unpriced near": 4,
+    "no code": 20
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y16_N0_I15->C4_X35_Y12_N0_I23": {
+   "cls": "R4|15|1|4|C4|23|X35y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 3,
+   "uses_read": {
+    "no code": 12,
+    "equal, unpriced near": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y16_N0_I15->C4_X36_Y12_N0_I23": {
+   "cls": "R4|15|0|4|C4|23|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y18_N0_I0->C4_X36_Y19_N0_I0": {
+   "cls": "R4|0|0|-1|C4|0|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y20_N0_I10->C4_X37_Y16_N0_I19": {
+   "cls": "R4|10|-1|4|C4|19|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 7,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 7,
+    "no code": 17
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y20_N0_I11->C4_X36_Y16_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 19,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y20_N0_I15->C4_X35_Y16_N0_I23": {
+   "cls": "R4|15|1|4|C4|23|X35y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 3,
+   "uses_read": {
+    "no code": 12,
+    "equal, unpriced near": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y25_N0_I11->C4_X36_Y26_N0_I8": {
+   "cls": "R4|11|0|-1|C4|8|x4y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X36_Y8_N0_I15->C4_X36_Y4_N0_I23": {
+   "cls": "R4|15|0|4|C4|23|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 2,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X36_Y9_N0_I9->C4_X36_Y10_N0_I7": {
+   "cls": "R4|9|0|-1|C4|7|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "equal, unpriced near": 6,
+    "no code": 18
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X37_Y12_N0_I9->C4_X36_Y8_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 17,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X37_Y13_N0_I11->C4_X37_Y14_N0_I8": {
+   "cls": "R4|11|0|-1|C4|8|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 2,
+    "no code": 22
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X37_Y16_N0_I4->C4_X36_Y17_N0_I4": {
+   "cls": "R4|4|1|-1|C4|4|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X37_Y17_N0_I1->C4_X36_Y18_N0_I1": {
+   "cls": "R4|1|1|-1|C4|1|x4y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X37_Y18_N0_I9->C4_X36_Y14_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 14,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X37_Y19_N0_I14->C4_X36_Y15_N0_I22": {
+   "cls": "R4|14|1|4|C4|22|x4y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X37_Y19_N0_I7->C4_X36_Y15_N0_I17": {
+   "cls": "R4|7|1|4|C4|17|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 3,
+   "uses_read": {
+    "equal, unpriced near": 5,
+    "no code": 19
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X37_Y21_N0_I11->C4_X36_Y22_N0_I8": {
+   "cls": "R4|11|1|-1|C4|8|x4y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X37_Y26_N0_I3->C4_X36_Y22_N0_I14": {
+   "cls": "R4|3|1|4|C4|14|x4y2",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X38_Y12_N0_I2->C4_X38_Y8_N0_I13": {
+   "cls": "R4|2|0|4|C4|13|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 20,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X38_Y15_N0_I6->C4_X38_Y11_N0_I16": {
+   "cls": "R4|6|0|4|C4|16|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X38_Y16_N0_I6->C4_X37_Y12_N0_I17": {
+   "cls": "R4|6|1|4|C4|17|x5y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X38_Y17_N0_I11->C4_X37_Y18_N0_I8": {
+   "cls": "R4|11|1|-1|C4|8|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 4,
+    "no code": 20
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X38_Y19_N0_I11->C4_X37_Y15_N0_I19": {
+   "cls": "R4|11|1|4|C4|19|x5y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 2,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X38_Y19_N0_I4->C4_X37_Y15_N0_I15": {
+   "cls": "R4|4|1|4|C4|15|x5y3",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X38_Y21_N0_I11->C4_X37_Y22_N0_I8": {
+   "cls": "R4|11|1|-1|C4|8|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 4,
+    "no code": 20
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X39_Y11_N0_I3->R4_X36_Y11_N0_I27": {
+   "cls": "R4|3|3|0|R4|27|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 13,
+   "positions": 4,
+   "uses_read": {
+    "equal, unpriced near": 13,
+    "no code": 11
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X39_Y16_N0_I11->C4_X38_Y12_N0_I19": {
+   "cls": "R4|11|1|4|C4|19|x6y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 5,
+   "uses_read": {
+    "no code": 19,
+    "equal, unpriced near": 5
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X39_Y16_N0_I2->C4_X39_Y12_N0_I13": {
+   "cls": "R4|2|0|4|C4|13|X39y0",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X39_Y19_N0_I11->C4_X38_Y15_N0_I19": {
+   "cls": "R4|11|1|4|C4|19|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 11,
+   "uses_read": {
+    "no code": 12,
+    "equal, unpriced near": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X39_Y19_N0_I9->C4_X38_Y15_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 1,
+   "positions": 1,
+   "uses_read": {
+    "no code": 23,
+    "equal, unpriced near": 1
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X39_Y23_N0_I11->C4_X38_Y19_N0_I19": {
+   "cls": "R4|11|1|4|C4|19|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 12,
+   "positions": 11,
+   "uses_read": {
+    "no code": 12,
+    "equal, unpriced near": 12
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X39_Y25_N0_I15->C4_X38_Y21_N0_I23": {
+   "cls": "R4|15|1|4|C4|23|x6y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X39_Y9_N0_I13->C4_X40_Y10_N0_I10": {
+   "cls": "R4|13|-1|-1|C4|10|X40y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 1,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X3_Y11_N0_I1->C4_X4_Y7_N0_I13": {
+   "cls": "R4|1|-1|4|C4|13|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X3_Y8_N0_I13->C4_X4_Y9_N0_I10": {
+   "cls": "R4|13|-1|-1|C4|10|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X40_Y10_N0_I3->R4_X37_Y10_N0_I27": {
+   "cls": "R4|3|3|0|R4|27|x5y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 3,
+    "no code": 21
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X4_Y4_N0_I14->C4_X5_Y5_N0_I10": {
+   "cls": "R4|14|-1|-1|C4|10|x5y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X4_Y8_N0_I1->C4_X4_Y4_N0_I13": {
+   "cls": "R4|1|0|4|C4|13|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 21,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X5_Y11_N0_I2->C4_X6_Y7_N0_I13": {
+   "cls": "R4|2|-1|4|C4|13|x6y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X5_Y24_N0_I2->C4_X4_Y25_N0_I2": {
+   "cls": "R4|2|1|-1|C4|2|x4y1",
+   "classread": "no reading",
+   "why": "model has no code",
+   "builds": 0,
+   "positions": 0,
+   "uses_read": {
+    "no code": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "no reading",
+   "leftover_applies": false
+  },
+  "R4_X5_Y28_N0_I9->C4_X4_Y24_N0_I18": {
+   "cls": "R4|9|1|4|C4|18|x4y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 17,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X5_Y2_N0_I13->C4_X4_Y3_N0_I10": {
+   "cls": "R4|13|1|-1|C4|10|x4y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "no code": 22,
+    "equal, unpriced near": 2
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X5_Y4_N0_I12->C4_X4_Y5_N0_I9": {
+   "cls": "R4|12|1|-1|C4|9|x4y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 19,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X5_Y6_N0_I6->R4_X8_Y6_N0_I5": {
+   "cls": "R4|6|-3|0|R4|5|x0y2",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 5,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 5,
+    "no code": 19
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X7_Y10_N0_I9->C4_X8_Y11_N0_I7": {
+   "cls": "R4|9|-1|-1|C4|7|x0y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 6,
+   "positions": 3,
+   "uses_read": {
+    "no code": 18,
+    "equal, unpriced near": 6
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X7_Y25_N0_I11->C4_X7_Y21_N0_I20": {
+   "cls": "R4|11|0|4|C4|20|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 4,
+   "positions": 3,
+   "uses_read": {
+    "no code": 20,
+    "equal, unpriced near": 4
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X8_Y24_N0_I9->C4_X7_Y25_N0_I6": {
+   "cls": "R4|9|1|-1|C4|6|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 24,
+   "positions": 19,
+   "uses_read": {
+    "equal, unpriced near": 24
+   },
+   "leftover": "not run",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X8_Y4_N0_I10->C4_X7_Y5_N0_I7": {
+   "cls": "R4|10|1|-1|C4|7|x7y1",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 9,
+   "positions": 8,
+   "uses_read": {
+    "equal, unpriced near": 9,
+    "no code": 15
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X8_Y6_N0_I11->C4_X7_Y7_N0_I8": {
+   "cls": "R4|11|1|-1|C4|8|x7y3",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 2,
+   "positions": 1,
+   "uses_read": {
+    "equal, unpriced near": 2,
+    "no code": 22
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  },
+  "R4_X9_Y3_N0_I1->C4_X8_Y4_N0_I1": {
+   "cls": "R4|1|1|-1|C4|1|x0y0",
+   "classread": "accepted",
+   "why": "read equal",
+   "builds": 3,
+   "positions": 1,
+   "uses_read": {
+    "no code": 21,
+    "equal, unpriced near": 3
+   },
+   "leftover": "positions differ in code",
+   "leftover_builds": 0,
+   "prediction": "accepted",
+   "leftover_applies": false
+  }
+ }
+}
