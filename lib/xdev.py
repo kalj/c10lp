@@ -772,6 +772,8 @@ endmodule
         # one shift register from pin A, placed from SEED around the site (qsf()); the same logic and places in every MODE, so only the
         # block's mode and its write inputs differ.  rom | spold, spnew (single port, address a, read during write: old / new data) |
         # sdpold, sdpany (simple dual port: writes at w, reads at a; old data / don't care).  The clock B is on the global pin E2.
+        # sdpoldq: sdpold with each read bit taken by a register of its own, placed from SEED too (to 12 columns away, mostly in the block's
+        # row), so that what follows the block's output buffer differs from build to build (benny, 1 Jan: in the others it never does).
         mode = job.design.split(":")[1]
         extra, ports = {
             "rom": ('.operation_mode("ROM")', ".address_a(a), .q_a(q)"),
@@ -779,7 +781,7 @@ endmodule
             "spnew": ('.operation_mode("SINGLE_PORT"), .read_during_write_mode_port_a("NEW_DATA_NO_NBE_READ")',
                       ".address_a(a), .q_a(q), .wren_a(we), .data_a(d)"),
             "sdpold": ('.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("OLD_DATA")', ""),
-            "sdpany": ('.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("DONT_CARE")', "")}[mode]
+            "sdpany": ('.operation_mode("DUAL_PORT"), .read_during_write_mode_mixed_ports("DONT_CARE")', "")}[mode if mode != "sdpoldq" else "sdpold"]
         if mode.startswith("sdp"):
             extra += ', .width_b(9), .widthad_b(9), .numwords_b(512), .outdata_reg_b("UNREGISTERED"), .address_reg_b("CLOCK0")'
             ports = ".address_a(w), .wren_a(we), .data_a(d), .address_b(a), .q_b(q)"
@@ -792,9 +794,13 @@ endmodule
   wire [8:0] q;
   altsyncram #({extra}, .width_a(9), .widthad_a(9), .numwords_a(512), .lpm_type("altsyncram"), .ram_block_type("M9K"),
     .outdata_reg_a("UNREGISTERED"), .init_file("rom.mif"), .intended_device_family("{fam}")) u (.clock0(B), {ports});
-  assign Q = ^q ^ we;
+""" + ("""  (* keep *) reg [8:0] s = 0;
+  always @(posedge B) s <= q;
+  assign Q = ^s ^ we;
 endmodule
-"""
+""" if mode == "sdpoldq" else """  assign Q = ^q ^ we;
+endmodule
+""")
     if job.design.startswith("rom2p:"):
         # rom2p:WxD:SITE:SPEC:SEED (#106 F2 phase 2): rom2 with its address counter a[i] and an enable LUT "en" (A ->
         # counter enable) placed in LABs drawn from SEED around the site (qsf()), so the block's address and control
@@ -1364,6 +1370,15 @@ def qsf(job: Job) -> str:
         L.append(f'set_location_assignment M9K_{site}_N0 -to "u"')
         for r, (x, y, n) in zip([f"{v}[{i}]" for v in "awd" for i in range(9)] + ["we"], slots):
             L.append(f'set_location_assignment FF_X{x}_Y{y}_N{2 * n + 1} -to "{r}"')
+        if _mode == "sdpoldq":                         # the read bits' registers: half in the block's row, the others to 4 rows away, to 12 columns away
+            pick, taken = _random.Random(f"ramp:q:{site}:{seed}"), set(slots)
+            labs = sorted(xy for xy in _real_labs() if abs(xy[0] - sx) <= 12 and abs(xy[1] - sy) <= 4)
+            row = [xy for xy in labs if xy[1] == sy]
+            for i in range(9):
+                while (at := (*pick.choice(row if row and pick.random() < .5 else labs), pick.randrange(16))) in taken:
+                    pass
+                taken.add(at)
+                L.append(f'set_location_assignment FF_X{at[0]}_Y{at[1]}_N{2 * at[2] + 1} -to "s[{i}]"')
         L.append("set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF")
         L = [x for x in L if "WEAK_PULL_UP_RESISTOR ON -to B" not in x]                     # E2 has no weak pull-up
     elif job.design.startswith("rom2p:"):
