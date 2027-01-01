@@ -1,0 +1,246 @@
+{
+ "rejudged": 13,
+ "control": "code cell not set / far cell set in every honoured build, in no control: the code lacks it",
+ "honour": [
+  5230,
+  5370,
+  97.4
+ ],
+ "unplanted_stored_to_pack": {
+  "confirmed -> confirmed": 573,
+  "confirmed -> far side undecided": 7,
+  "far side not measured -> confirmed": 3,
+  "far side undecided -> confirmed": 3,
+  "far side undecided -> far side undecided": 5
+ },
+ "planted": {
+  "extra": {
+   "contradicted": 74,
+   "far side undecided": 2
+  },
+  "far_missing": {
+   "possible extra cell": 74,
+   "too few honoured builds": 2
+  },
+  "missing": {
+   "possible extra cell": 75,
+   "far side undecided": 1
+  },
+  "moved": {
+   "contradicted": 75,
+   "far side undecided": 1
+  }
+ },
+ "undecided_to_confirmed": [
+  "R4_X35_Y28_N0_I6->C4_X37_Y24_N0_I16",
+  "R4_X16_Y3_N0_I17->C4_X15_Y4_N0_I0",
+  "R4_X39_Y9_N0_I6->C4_X39_Y5_N0_I16",
+  "R4_X25_Y28_N0_I25->C4_X27_Y24_N0_I18",
+  "R4_X15_Y22_N0_I25->C4_X16_Y23_N0_I6",
+  "R4_X30_Y19_N0_I1->C4_X31_Y15_N0_I13"
+ ],
+ "confirmed_to_contradicted": [],
+ "changes": {
+  "R4_X26_Y27_N0_I7->C4_X28_Y23_N0_I17": {
+   "stored": "confirmed",
+   "pack2": "far side undecided",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 3
+  },
+  "R4_X35_Y28_N0_I6->C4_X37_Y24_N0_I16": {
+   "stored": "far side undecided",
+   "pack2": "confirmed",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 4
+  },
+  "R4_X16_Y3_N0_I17->C4_X15_Y4_N0_I0": {
+   "stored": "far side undecided",
+   "pack2": "confirmed",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 4
+  },
+  "R4_X39_Y9_N0_I6->C4_X39_Y5_N0_I16": {
+   "stored": "far side not measured",
+   "pack2": "confirmed",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 4
+  },
+  "LE_BUFFER_X28_Y19_N0_I11->C4_X27_Y15_N0_I16": {
+   "stored": "confirmed",
+   "pack2": "far side undecided",
+   "tiersample": "far side undecided",
+   "honoured": 6,
+   "controls": 4
+  },
+  "R4_X10_Y4_N0_I25->C4_X11_Y5_N0_I6": {
+   "stored": "confirmed",
+   "pack2": "far side undecided",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 3
+  },
+  "R4_X25_Y28_N0_I25->C4_X27_Y24_N0_I18": {
+   "stored": "far side not measured",
+   "pack2": "confirmed",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 2
+  },
+  "R4_X15_Y22_N0_I25->C4_X16_Y23_N0_I6": {
+   "stored": "far side undecided",
+   "pack2": "confirmed",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 4
+  },
+  "R4_X23_Y12_N0_I17->C4_X23_Y13_N0_I0": {
+   "stored": "confirmed",
+   "pack2": "far side undecided",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 2
+  },
+  "R4_X30_Y19_N0_I1->C4_X31_Y15_N0_I13": {
+   "stored": "far side not measured",
+   "pack2": "confirmed",
+   "tiersample": "confirmed",
+   "honoured": 5,
+   "controls": 3
+  },
+  "R4_X21_Y20_N0_I28->C4_X23_Y16_N0_I20": {
+   "stored": "confirmed",
+   "pack2": "far side undecided",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 2
+  },
+  "R4_X31_Y14_N0_I26->C4_X32_Y15_N0_I7": {
+   "stored": "confirmed",
+   "pack2": "far side undecided",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 2
+  },
+  "R4_X31_Y16_N0_I22->C4_X30_Y12_N0_I15": {
+   "stored": "confirmed",
+   "pack2": "far side undecided",
+   "tiersample": "confirmed",
+   "honoured": 6,
+   "controls": 3
+  }
+ },
+ "odd": {
+  "R4_X35_Y28_N0_I6->C4_X37_Y24_N0_I16": {
+   "stored": "far side undecided",
+   "pack2": "confirmed",
+   "honoured": 6,
+   "controls": 4,
+   "far": "far cell set with the hop and in every control (u's, not the hop's)"
+  },
+  "R4_X25_Y16_N0_I28->C4_X27_Y12_N0_I20": {
+   "stored": "far side undecided",
+   "pack2": "far side undecided",
+   "honoured": 6,
+   "controls": 3,
+   "far": "u's call with < 4 controls: undecided (test rule)"
+  },
+  "R4_X22_Y13_N0_I28->C4_X23_Y9_N0_I20": {
+   "stored": "far side undecided",
+   "pack2": "far side undecided",
+   "honoured": 6,
+   "controls": 4,
+   "far": "far cell in every honoured build and in some, not all, controls: undecided"
+  },
+  "R4_X16_Y3_N0_I17->C4_X15_Y4_N0_I0": {
+   "stored": "far side undecided",
+   "pack2": "confirmed",
+   "honoured": 6,
+   "controls": 4,
+   "far": "far cells not with the hop (refuted)"
+  },
+  "R4_X25_Y28_N0_I25->C4_X27_Y24_N0_I18": {
+   "stored": "far side not measured",
+   "pack2": "confirmed",
+   "honoured": 6,
+   "controls": 2,
+   "far": "far cells not with the hop (refuted)"
+  },
+  "R4_X25_Y16_N0_I28->C4_X25_Y12_N0_I20": {
+   "stored": "far side undecided",
+   "pack2": "far side undecided",
+   "honoured": 5,
+   "controls": 3,
+   "far": "u's call with < 4 controls: undecided (test rule)"
+  },
+  "R4_X10_Y21_N0_I28->C4_X11_Y17_N0_I20": {
+   "stored": "far side undecided",
+   "pack2": "far side undecided",
+   "honoured": 6,
+   "controls": 3,
+   "far": "u's call with < 4 controls: undecided (test rule)"
+  },
+  "R4_X15_Y22_N0_I25->C4_X16_Y23_N0_I6": {
+   "stored": "far side undecided",
+   "pack2": "confirmed",
+   "honoured": 6,
+   "controls": 4,
+   "far": "far cell set with the hop and in every control (u's, not the hop's)"
+  },
+  "R4_X30_Y19_N0_I1->C4_X31_Y15_N0_I13": {
+   "stored": "far side not measured",
+   "pack2": "confirmed",
+   "honoured": 5,
+   "controls": 3,
+   "far": "far cells not with the hop (refuted)"
+  },
+  "R4_X2_Y2_N0_I14->C4_X3_Y3_N0_I10": {
+   "stored": "far side undecided",
+   "pack2": "far side undecided",
+   "honoured": 6,
+   "controls": 4,
+   "far": "far cell in every honoured build and in some, not all, controls: undecided"
+  },
+  "R4_X39_Y9_N0_I6->C4_X39_Y5_N0_I16": {
+   "stored": "far side not measured",
+   "pack2": "confirmed",
+   "honoured": 6,
+   "controls": 4,
+   "far": "far cells not with the hop (refuted)"
+  }
+ },
+ "group_B": {
+  "selection": {
+   "not_measured": 322,
+   "with_code": 211,
+   "in_group_A": 19,
+   "group_B": 192
+  },
+  "part1": {
+   "confirmed": 184,
+   "confirmed_far_refuted": 179,
+   "confirmed_far_us_ge4": 5,
+   "far side undecided": 5,
+   "far side not measured": 2,
+   "too few honoured builds": 1,
+   "honour": [
+    1114,
+    1152
+   ],
+   "builds": 129
+  },
+  "part2_10_8": {
+   "reprobed": 5,
+   "failures": 0,
+   "verdicts": {
+    "confirmed": 5
+   },
+   "far_reading_kept_us": 2,
+   "far_reading_now_refuted": 3,
+   "builds": 22
+  }
+ }
+}
