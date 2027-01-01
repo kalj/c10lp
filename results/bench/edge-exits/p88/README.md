@@ -20,8 +20,8 @@
 - p88_a is void: every design landed low in its tall box and used none of the 88. Its records are not included.
 - All certified designs of b-d were proven equivalent and are bit-identical to Quartus's build of the same placement and routing.
 
-**Result (b + d, `results.json`):**
-- **35 of the 88 used** in at least one identical design (222 identical designs), **7 of them in a single identical design** (marked).
+**Result (batches b-d, `results.json`):**
+- **35 of the 88 used** in at least one identical design (222 identical designs; 78 refused), **7 of them in a single identical design** (marked).
 - **53 unused, deferred** (Tycho 1 Jan: they stay held, rule "holds are temporary, defer").
   - Batch d, 114 identical designs at a quarter price with only the 56 preferred, added 3. Designs rarely need these switches.
 - Records: `res_p88_b/c/d.json.gz`, every design including the refused ones (switch names, no netlists, no bitstreams).
