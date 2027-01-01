@@ -1,0 +1,92 @@
+{
+ "keys": 370,
+ "selection": {
+  "gap": 300,
+  "hidden_certified": 50,
+  "r3288_wrong": 20,
+  "groups": "25 class keys x 4 positions (within the gap 300)"
+ },
+ "runs": {
+  "A": {
+   "seed": 113801,
+   "builds": 1332,
+   "start": "2027-01-01 23:21:51",
+   "end": "2027-01-02 00:11:38"
+  },
+  "B": {
+   "seed": 113802,
+   "builds": 1332,
+   "start": "2027-01-01 23:24:21",
+   "end": "2027-01-02 00:14:35"
+  },
+  "setting": "master 1895d23 worktree, #56 routed file, C10LP_FUZZ_VARY=1, --builds 12 --controls 6 --pack 5, dummy --pcodes (key-blind); judge pj.py: answer needs >= 10 honoured and >= 5 controls in a run"
+ },
+ "criteria": {
+  "1 hidden certified: 0 wrong (plus more counts as wrong)": {
+   "result": {
+    "exact": 50
+   },
+   "passed": true
+  },
+  "2 runs agree exactly for >= 95% of PIPs answering in both": {
+   "answering_both": 363,
+   "agree": 363,
+   "pct": 100.0,
+   "passed": true
+  },
+  "3 <= 1 group of 25 with an unexplained differing position": {
+   "result": {
+    "all same": 24,
+    "differ": 1
+   },
+   "differing_group": "C4|19|3|-2|R4|27|x7y2: rows and pair shape equal in all 4; relative to u's LAB 3 of 4 identical, C4_X34_Y24_N0_I19->R4_X31_Y26_N0_I27 10 frames apart; both runs agree on it; unexplained",
+   "passed": true
+  },
+  "4 swap control finds nothing beyond chance": {
+   "A": 0,
+   "B": 0,
+   "of": 740,
+   "chance": "not estimated separately; probebits' clean swap rerun found nothing in 200/200",
+   "passed": true
+  },
+  "5 yield and machine time": {
+   "answered_both": 363,
+   "of": 370,
+   "no_answer": 7,
+   "builds_per_run": 1332,
+   "wall_two_runs_parallel_min": 53,
+   "machine": "about half of benny's 32 threads alongside other work",
+   "wall_s_per_PIP_per_run": 8.6
+  },
+  "6 r3-288's 20 wrong: must not return the model's wrong bits": {
+   "result": {
+    "other": 20
+   },
+   "detail": "19: 1 bit found, 1 of the model's 2 (the model has 1 bit too many); LE_BUFFER_X30_Y22_N0_I24->R4_X26_Y22_N0_I28: 2 bits found, none of the model's 2",
+   "passed": true
+  }
+ },
+ "gap": {
+  "answered": 293,
+  "of": 300,
+  "by_kind": {
+   "C4->R4 answered": 118,
+   "C4->R4 no answer": 2,
+   "R4->C4 answered": 117,
+   "R4->LOCAL_INTERCONNECT answered": 29,
+   "R4->R4 answered": 29,
+   "R4->C4 no answer": 3,
+   "R4->LOCAL_INTERCONNECT no answer": 1,
+   "R4->R4 no answer": 1
+  },
+  "near_bits": {
+   "2": 142,
+   "1": 151
+  }
+ },
+ "coverage": {
+  "lacking_2_drivers_of_u": 1,
+  "lacking_3_next_pips_of_v": 55
+ },
+ "raw_builds": "kept on benny (c10lp-us978/out/pbpilot_A_builds, _B_builds, 688 MB each) until Tycho accepts"
+}
