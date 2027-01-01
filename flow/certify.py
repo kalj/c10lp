@@ -889,6 +889,8 @@ UNBLOCK = {
     "not measured": _H_NOCODE,
     "not: not yet used in an identical design (C10LP_ENTRY74_SEEN=1)": "certified without C10LP_ENTRY74_SEEN=1, which allows only the edge switches used in a design identical to Quartus's",
     "not priced": _H_NOCODE,
+    "not: a memory block's control input other than the write enable's (#106)": "not supported yet: a RAM may use only its write enable; drop the clock enable, clear or byte enables",
+    "not: the netlist shows no single RAM with a write enable at this block (hold time, #106)": "certify with the design's own routed netlist: the block can't be matched with one RAM of it",
     "not: too fast a route to a RAM's write enable, or one not measured (hold time, #106)": "place the write enable's register further away or through a LUT; "
     "or the route forced in a Quartus build and kept there (out/m9kram_we_routes.json)",
     "not: the write enable's driver isn't known (no netlist)": "the design's own out/npnr_<top>.json next to the routes (build it with flow/design.py)",
