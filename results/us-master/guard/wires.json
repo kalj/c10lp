@@ -1,0 +1,2514 @@
+{
+ "note": "Wires u under the release guard (driver test 'clean: u has no certified driver' in us602 / us978). Names and counts only; the far-bit positions stay with the worker in guard_u.json.",
+ "wires": {
+  "LE_BUFFER_X2_Y1_N0_I17": {
+   "pips": [
+    "LE_BUFFER_X2_Y1_N0_I17->R4_X3_Y1_N0_I6"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [],
+   "far_bits": 1
+  },
+  "R4_X10_Y11_N0_I19": {
+   "pips": [
+    "R4_X10_Y11_N0_I19->C4_X11_Y7_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y11_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y12_N0_I25": {
+   "pips": [
+    "R4_X10_Y12_N0_I25->C4_X11_Y13_N0_I6"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y12_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y13_N0_I19": {
+   "pips": [
+    "R4_X10_Y13_N0_I19->C4_X11_Y9_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y13_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y13_N0_I27": {
+   "pips": [
+    "R4_X10_Y13_N0_I27->C4_X11_Y9_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y13_N0_I9",
+    "R4_X14_Y13_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y13_N0_I28": {
+   "pips": [
+    "R4_X10_Y13_N0_I28->C4_X11_Y9_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X13_Y10_N0_I12",
+    "C4_X13_Y11_N0_I19",
+    "R4_X14_Y13_N0_I32"
+   ],
+   "far_bits": 1
+  },
+  "R4_X10_Y15_N0_I9": {
+   "pips": [
+    "R4_X10_Y15_N0_I9->C4_X11_Y16_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X10_Y15_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y21_N0_I24": {
+   "pips": [
+    "R4_X10_Y21_N0_I24->C4_X11_Y17_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y21_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y21_N0_I27": {
+   "pips": [
+    "R4_X10_Y21_N0_I27->C4_X11_Y17_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y21_N0_I9"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y23_N0_I29": {
+   "pips": [
+    "R4_X10_Y23_N0_I29->C4_X11_Y19_N0_I21"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X13_Y22_N0_I9",
+    "C4_X13_Y23_N0_I9",
+    "R4_X14_Y23_N0_I32"
+   ],
+   "far_bits": 1
+  },
+  "R4_X10_Y25_N0_I19": {
+   "pips": [
+    "R4_X10_Y25_N0_I19->C4_X11_Y21_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y25_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y25_N0_I21": {
+   "pips": [
+    "R4_X10_Y25_N0_I21->C4_X11_Y21_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y25_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y25_N0_I24": {
+   "pips": [
+    "R4_X10_Y25_N0_I24->C4_X11_Y21_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X13_Y23_N0_I12",
+    "LE_BUFFER_X14_Y25_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y25_N0_I27": {
+   "pips": [
+    "R4_X10_Y25_N0_I27->C4_X11_Y21_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y25_N0_I9"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y4_N0_I25": {
+   "pips": [
+    "R4_X10_Y4_N0_I25->C4_X11_Y5_N0_I6"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y4_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y5_N0_I27": {
+   "pips": [
+    "R4_X10_Y5_N0_I27->C4_X10_Y1_N0_I55"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y5_N0_I9",
+    "R4_X14_Y5_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y8_N0_I25": {
+   "pips": [
+    "R4_X10_Y8_N0_I25->C4_X11_Y9_N0_I6"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y8_N0_I13",
+    "R4_X14_Y8_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y9_N0_I19": {
+   "pips": [
+    "R4_X10_Y9_N0_I19->C4_X11_Y5_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y9_N0_I5",
+    "R4_X14_Y9_N0_I19"
+   ],
+   "far_bits": 2
+  },
+  "R4_X10_Y9_N0_I27": {
+   "pips": [
+    "R4_X10_Y9_N0_I27->C4_X11_Y5_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y9_N0_I9",
+    "R4_X14_Y9_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X13_Y10_N0_I16": {
+   "pips": [
+    "R4_X13_Y10_N0_I16->R4_X16_Y10_N0_I1"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X12_Y10_N0_I6",
+    "R4_X9_Y10_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X13_Y14_N0_I16": {
+   "pips": [
+    "R4_X13_Y14_N0_I16->R4_X16_Y14_N0_I1"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X12_Y14_N0_I6",
+    "R4_X9_Y14_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X13_Y22_N0_I16": {
+   "pips": [
+    "R4_X13_Y22_N0_I16->R4_X16_Y22_N0_I1"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X12_Y22_N0_I6",
+    "R4_X9_Y22_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X13_Y6_N0_I16": {
+   "pips": [
+    "R4_X13_Y6_N0_I16->R4_X16_Y6_N0_I1"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X12_Y6_N0_I6",
+    "R4_X9_Y6_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y10_N0_I10": {
+   "pips": [
+    "R4_X14_Y10_N0_I10->C4_X16_Y11_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y10_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y11_N0_I9": {
+   "pips": [
+    "R4_X14_Y11_N0_I9->C4_X15_Y12_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y11_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y12_N0_I8": {
+   "pips": [
+    "R4_X14_Y12_N0_I8->C4_X15_Y13_N0_I6",
+    "R4_X14_Y12_N0_I8->C4_X16_Y13_N0_I6"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y12_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y13_N0_I7": {
+   "pips": [
+    "R4_X14_Y13_N0_I7->C4_X15_Y9_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y13_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y15_N0_I9": {
+   "pips": [
+    "R4_X14_Y15_N0_I9->C4_X15_Y11_N0_I18",
+    "R4_X14_Y15_N0_I9->C4_X16_Y16_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y15_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y17_N0_I7": {
+   "pips": [
+    "R4_X14_Y17_N0_I7->C4_X15_Y13_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y17_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y18_N0_I10": {
+   "pips": [
+    "R4_X14_Y18_N0_I10->C4_X16_Y19_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y18_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y19_N0_I9": {
+   "pips": [
+    "R4_X14_Y19_N0_I9->C4_X15_Y20_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X13_Y16_N0_I13",
+    "LE_BUFFER_X14_Y19_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y23_N0_I9": {
+   "pips": [
+    "R4_X14_Y23_N0_I9->C4_X16_Y24_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y23_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y25_N0_I7": {
+   "pips": [
+    "R4_X14_Y25_N0_I7->C4_X15_Y21_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y25_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y27_N0_I6": {
+   "pips": [
+    "R4_X14_Y27_N0_I6->C4_X15_Y23_N0_I16"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X13_Y27_N0_I10",
+    "LE_BUFFER_X14_Y27_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y27_N0_I9": {
+   "pips": [
+    "R4_X14_Y27_N0_I9->C4_X15_Y23_N0_I18"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y27_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y3_N0_I0": {
+   "pips": [
+    "R4_X14_Y3_N0_I0->C4_X15_Y4_N0_I0"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y3_N0_I5",
+    "LE_BUFFER_X14_Y3_N0_I7"
+   ],
+   "far_bits": 1
+  },
+  "R4_X14_Y3_N0_I13": {
+   "pips": [
+    "R4_X14_Y3_N0_I13->C4_X16_Y4_N0_I10"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y3_N0_I24"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y3_N0_I9": {
+   "pips": [
+    "R4_X14_Y3_N0_I9->C4_X16_Y4_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y3_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X14_Y5_N0_I7": {
+   "pips": [
+    "R4_X14_Y5_N0_I7->C4_X16_Y1_N0_I53"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X14_Y5_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y11_N0_I17": {
+   "pips": [
+    "R4_X15_Y11_N0_I17->C4_X15_Y12_N0_I0",
+    "R4_X15_Y11_N0_I17->C4_X16_Y7_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y11_N0_I1",
+    "R4_X19_Y11_N0_I17"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y11_N0_I28": {
+   "pips": [
+    "R4_X15_Y11_N0_I28->C4_X16_Y7_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y11_N0_I18",
+    "R4_X19_Y11_N0_I26"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y11_N0_I33": {
+   "pips": [
+    "R4_X15_Y11_N0_I33->C4_X15_Y12_N0_I9"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y11_N0_I22",
+    "R4_X19_Y11_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y12_N0_I27": {
+   "pips": [
+    "R4_X15_Y12_N0_I27->C4_X16_Y8_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y12_N0_I9",
+    "R4_X18_Y12_N0_I21",
+    "R4_X19_Y12_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y14_N0_I21": {
+   "pips": [
+    "R4_X15_Y14_N0_I21->C4_X15_Y10_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y14_N0_I13",
+    "R4_X19_Y14_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y15_N0_I24": {
+   "pips": [
+    "R4_X15_Y15_N0_I24->C4_X16_Y11_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y15_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y15_N0_I28": {
+   "pips": [
+    "R4_X15_Y15_N0_I28->C4_X16_Y11_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y15_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y19_N0_I24": {
+   "pips": [
+    "R4_X15_Y19_N0_I24->C4_X16_Y15_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X18_Y17_N0_I20",
+    "LE_BUFFER_X19_Y19_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y20_N0_I24": {
+   "pips": [
+    "R4_X15_Y20_N0_I24->C4_X16_Y16_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X18_Y18_N0_I13",
+    "LE_BUFFER_X19_Y20_N0_I18",
+    "R4_X18_Y20_N0_I26",
+    "R4_X19_Y20_N0_I26"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y20_N0_I27": {
+   "pips": [
+    "R4_X15_Y20_N0_I27->C4_X16_Y16_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X18_Y19_N0_I3",
+    "LE_BUFFER_X19_Y20_N0_I9",
+    "R4_X18_Y20_N0_I21",
+    "R4_X19_Y20_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y21_N0_I33": {
+   "pips": [
+    "R4_X15_Y21_N0_I33->C4_X15_Y17_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y21_N0_I18",
+    "R4_X19_Y21_N0_I26"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y22_N0_I17": {
+   "pips": [
+    "R4_X15_Y22_N0_I17->C4_X15_Y18_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y22_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y22_N0_I21": {
+   "pips": [
+    "R4_X15_Y22_N0_I21->C4_X15_Y18_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y22_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y22_N0_I22": {
+   "pips": [
+    "R4_X15_Y22_N0_I22->C4_X15_Y18_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X18_Y22_N0_I11",
+    "LE_BUFFER_X19_Y22_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y22_N0_I26": {
+   "pips": [
+    "R4_X15_Y22_N0_I26->C4_X16_Y23_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y22_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y23_N0_I28": {
+   "pips": [
+    "R4_X15_Y23_N0_I28->C4_X16_Y19_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y23_N0_I18",
+    "R4_X19_Y23_N0_I26"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y24_N0_I27": {
+   "pips": [
+    "R4_X15_Y24_N0_I27->C4_X16_Y20_N0_I19"
+   ],
+   "sources": [
+    "us602",
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y24_N0_I9",
+    "R4_X18_Y24_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y25_N0_I33": {
+   "pips": [
+    "R4_X15_Y25_N0_I33->C4_X15_Y21_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y25_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y26_N0_I19": {
+   "pips": [
+    "R4_X15_Y26_N0_I19->C4_X16_Y22_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y26_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y26_N0_I21": {
+   "pips": [
+    "R4_X15_Y26_N0_I21->C4_X15_Y22_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y26_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y26_N0_I22": {
+   "pips": [
+    "R4_X15_Y26_N0_I22->C4_X15_Y22_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y26_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y27_N0_I28": {
+   "pips": [
+    "R4_X15_Y27_N0_I28->C4_X16_Y23_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y27_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y28_N0_I24": {
+   "pips": [
+    "R4_X15_Y28_N0_I24->C4_X16_Y24_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X18_Y28_N0_I0",
+    "LE_BUFFER_X19_Y28_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y3_N0_I17": {
+   "pips": [
+    "R4_X15_Y3_N0_I17->C4_X15_Y4_N0_I0"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y3_N0_I1",
+    "R4_X19_Y3_N0_I17"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y5_N0_I24": {
+   "pips": [
+    "R4_X15_Y5_N0_I24->C4_X14_Y1_N0_I53",
+    "R4_X15_Y5_N0_I24->C4_X16_Y1_N0_I53"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "C4_X18_Y4_N0_I17",
+    "C4_X18_Y5_N0_I6",
+    "LE_BUFFER_X19_Y5_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y5_N0_I33": {
+   "pips": [
+    "R4_X15_Y5_N0_I33->C4_X14_Y1_N0_I56"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y5_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y6_N0_I26": {
+   "pips": [
+    "R4_X15_Y6_N0_I26->C4_X16_Y7_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y6_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y7_N0_I17": {
+   "pips": [
+    "R4_X15_Y7_N0_I17->C4_X15_Y8_N0_I0"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y7_N0_I1"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y7_N0_I24": {
+   "pips": [
+    "R4_X15_Y7_N0_I24->C4_X16_Y3_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X18_Y5_N0_I20",
+    "LE_BUFFER_X19_Y7_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y7_N0_I28": {
+   "pips": [
+    "R4_X15_Y7_N0_I28->C4_X16_Y3_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y7_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y7_N0_I33": {
+   "pips": [
+    "R4_X15_Y7_N0_I33->C4_X15_Y8_N0_I9"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y7_N0_I22",
+    "R4_X19_Y7_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y8_N0_I17": {
+   "pips": [
+    "R4_X15_Y8_N0_I17->C4_X15_Y9_N0_I0"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y8_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y8_N0_I27": {
+   "pips": [
+    "R4_X15_Y8_N0_I27->C4_X16_Y4_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y8_N0_I9"
+   ],
+   "far_bits": 2
+  },
+  "R4_X15_Y9_N0_I17": {
+   "pips": [
+    "R4_X15_Y9_N0_I17->C4_X15_Y5_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y9_N0_I1",
+    "R4_X19_Y9_N0_I17"
+   ],
+   "far_bits": 2
+  },
+  "R4_X19_Y16_N0_I0": {
+   "pips": [
+    "R4_X19_Y16_N0_I0->C4_X20_Y12_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y16_N0_I5",
+    "LE_BUFFER_X19_Y16_N0_I7"
+   ],
+   "far_bits": 1
+  },
+  "R4_X19_Y6_N0_I0": {
+   "pips": [
+    "R4_X19_Y6_N0_I0->R4_X22_Y6_N0_I2"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y6_N0_I5",
+    "LE_BUFFER_X19_Y6_N0_I7"
+   ],
+   "far_bits": 1
+  },
+  "R4_X19_Y6_N0_I4": {
+   "pips": [
+    "R4_X19_Y6_N0_I4->R4_X22_Y6_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X19_Y6_N0_I13",
+    "LE_BUFFER_X19_Y6_N0_I15"
+   ],
+   "far_bits": 1
+  },
+  "R4_X1_Y10_N0_I16": {
+   "pips": [
+    "R4_X1_Y10_N0_I16->R4_X4_Y10_N0_I1"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X1_Y10_N0_I7",
+    "LE_BUFFER_X1_Y10_N0_I9"
+   ],
+   "far_bits": 1
+  },
+  "R4_X1_Y13_N0_I10": {
+   "pips": [
+    "R4_X1_Y13_N0_I10->C4_X3_Y9_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X1_Y13_N0_I11",
+    "LE_BUFFER_X1_Y13_N0_I9"
+   ],
+   "far_bits": 1
+  },
+  "R4_X22_Y10_N0_I21": {
+   "pips": [
+    "R4_X22_Y10_N0_I21->C4_X23_Y11_N0_I3",
+    "R4_X22_Y10_N0_I21->C4_X23_Y6_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y10_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y11_N0_I17": {
+   "pips": [
+    "R4_X22_Y11_N0_I17->C4_X23_Y12_N0_I0"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y11_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y11_N0_I19": {
+   "pips": [
+    "R4_X22_Y11_N0_I19->C4_X23_Y7_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y11_N0_I5",
+    "R4_X26_Y11_N0_I19"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y12_N0_I24": {
+   "pips": [
+    "R4_X22_Y12_N0_I24->C4_X23_Y8_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y10_N0_I6",
+    "LE_BUFFER_X26_Y12_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y12_N0_I25": {
+   "pips": [
+    "R4_X22_Y12_N0_I25->C4_X23_Y13_N0_I6"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y11_N0_I4",
+    "LE_BUFFER_X26_Y12_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y13_N0_I17": {
+   "pips": [
+    "R4_X22_Y13_N0_I17->C4_X23_Y9_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y13_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y13_N0_I18": {
+   "pips": [
+    "R4_X22_Y13_N0_I18->C4_X23_Y9_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y13_N0_I11"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y13_N0_I21": {
+   "pips": [
+    "R4_X22_Y13_N0_I21->C4_X23_Y9_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y12_N0_I11",
+    "LE_BUFFER_X26_Y13_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y13_N0_I24": {
+   "pips": [
+    "R4_X22_Y13_N0_I24->C4_X23_Y9_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y13_N0_I18",
+    "R4_X26_Y13_N0_I26"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y13_N0_I27": {
+   "pips": [
+    "R4_X22_Y13_N0_I27->C4_X23_Y9_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y12_N0_I8",
+    "LE_BUFFER_X26_Y13_N0_I9",
+    "R4_X26_Y13_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y13_N0_I32": {
+   "pips": [
+    "R4_X22_Y13_N0_I32->C4_X23_Y9_N0_I23"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y13_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y14_N0_I18": {
+   "pips": [
+    "R4_X22_Y14_N0_I18->C4_X23_Y10_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y14_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y15_N0_I24": {
+   "pips": [
+    "R4_X22_Y15_N0_I24->C4_X23_Y11_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y15_N0_I22",
+    "R4_X26_Y15_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y16_N0_I24": {
+   "pips": [
+    "R4_X22_Y16_N0_I24->C4_X23_Y12_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y16_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y16_N0_I29": {
+   "pips": [
+    "R4_X22_Y16_N0_I29->C4_X23_Y12_N0_I21"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y14_N0_I11",
+    "LE_BUFFER_X26_Y16_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y18_N0_I17": {
+   "pips": [
+    "R4_X22_Y18_N0_I17->C4_X23_Y14_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y18_N0_I1"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y18_N0_I18": {
+   "pips": [
+    "R4_X22_Y18_N0_I18->C4_X23_Y14_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y18_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y19_N0_I24": {
+   "pips": [
+    "R4_X22_Y19_N0_I24->C4_X23_Y15_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y19_N0_I22"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y19_N0_I26": {
+   "pips": [
+    "R4_X22_Y19_N0_I26->C4_X23_Y20_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y19_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y19_N0_I29": {
+   "pips": [
+    "R4_X22_Y19_N0_I29->C4_X23_Y15_N0_I21"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y18_N0_I9",
+    "C4_X25_Y19_N0_I9",
+    "R4_X26_Y19_N0_I32"
+   ],
+   "far_bits": 1
+  },
+  "R4_X22_Y20_N0_I29": {
+   "pips": [
+    "R4_X22_Y20_N0_I29->C4_X23_Y16_N0_I21"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y18_N0_I11",
+    "LE_BUFFER_X26_Y20_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y21_N0_I21": {
+   "pips": [
+    "R4_X22_Y21_N0_I21->C4_X23_Y17_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y21_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y21_N0_I24": {
+   "pips": [
+    "R4_X22_Y21_N0_I24->C4_X23_Y17_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y21_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y21_N0_I27": {
+   "pips": [
+    "R4_X22_Y21_N0_I27->C4_X23_Y17_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y21_N0_I9"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y22_N0_I21": {
+   "pips": [
+    "R4_X22_Y22_N0_I21->C4_X23_Y18_N0_I15",
+    "R4_X22_Y22_N0_I21->C4_X23_Y23_N0_I3"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y22_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y23_N0_I24": {
+   "pips": [
+    "R4_X22_Y23_N0_I24->C4_X23_Y19_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y23_N0_I22",
+    "R4_X25_Y23_N0_I28",
+    "R4_X26_Y23_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y23_N0_I26": {
+   "pips": [
+    "R4_X22_Y23_N0_I26->C4_X23_Y24_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y23_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y23_N0_I29": {
+   "pips": [
+    "R4_X22_Y23_N0_I29->C4_X23_Y19_N0_I21"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y22_N0_I9",
+    "C4_X25_Y23_N0_I9",
+    "R4_X26_Y23_N0_I32"
+   ],
+   "far_bits": 1
+  },
+  "R4_X22_Y24_N0_I24": {
+   "pips": [
+    "R4_X22_Y24_N0_I24->C4_X23_Y20_N0_I17"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y24_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y24_N0_I25": {
+   "pips": [
+    "R4_X22_Y24_N0_I25->C4_X23_Y25_N0_I6"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y24_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y24_N0_I29": {
+   "pips": [
+    "R4_X22_Y24_N0_I29->C4_X23_Y20_N0_I21"
+   ],
+   "sources": [
+    "us602",
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y24_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y25_N0_I19": {
+   "pips": [
+    "R4_X22_Y25_N0_I19->C4_X23_Y21_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y25_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y25_N0_I21": {
+   "pips": [
+    "R4_X22_Y25_N0_I21->C4_X23_Y21_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y25_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y25_N0_I24": {
+   "pips": [
+    "R4_X22_Y25_N0_I24->C4_X23_Y21_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y25_N0_I18",
+    "R4_X26_Y25_N0_I26"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y25_N0_I32": {
+   "pips": [
+    "R4_X22_Y25_N0_I32->C4_X23_Y21_N0_I23"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y23_N0_I11",
+    "LE_BUFFER_X26_Y25_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y26_N0_I21": {
+   "pips": [
+    "R4_X22_Y26_N0_I21->C4_X23_Y22_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y24_N0_I6",
+    "LE_BUFFER_X26_Y26_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y27_N0_I19": {
+   "pips": [
+    "R4_X22_Y27_N0_I19->C4_X23_Y23_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y27_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y28_N0_I24": {
+   "pips": [
+    "R4_X22_Y28_N0_I24->C4_X23_Y24_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y28_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y5_N0_I18": {
+   "pips": [
+    "R4_X22_Y5_N0_I18->C4_X22_Y1_N0_I48"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y5_N0_I11"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y5_N0_I19": {
+   "pips": [
+    "R4_X22_Y5_N0_I19->C4_X23_Y1_N0_I49",
+    "R4_X22_Y5_N0_I19->C4_X24_Y1_N0_I49"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y5_N0_I5",
+    "R4_X26_Y5_N0_I19"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y5_N0_I21": {
+   "pips": [
+    "R4_X22_Y5_N0_I21->C4_X22_Y1_N0_I51"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y2_N0_I19",
+    "LE_BUFFER_X26_Y5_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y5_N0_I23": {
+   "pips": [
+    "R4_X22_Y5_N0_I23->C4_X22_Y1_N0_I52",
+    "R4_X22_Y5_N0_I23->C4_X23_Y1_N0_I52"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y3_N0_I14",
+    "LE_BUFFER_X26_Y5_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y5_N0_I27": {
+   "pips": [
+    "R4_X22_Y5_N0_I27->C4_X22_Y1_N0_I55"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y5_N0_I9",
+    "R4_X26_Y5_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y6_N0_I21": {
+   "pips": [
+    "R4_X22_Y6_N0_I21->C4_X23_Y7_N0_I3"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y5_N0_I18",
+    "LE_BUFFER_X26_Y6_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y7_N0_I19": {
+   "pips": [
+    "R4_X22_Y7_N0_I19->C4_X23_Y3_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y7_N0_I5",
+    "R4_X26_Y7_N0_I19"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y8_N0_I17": {
+   "pips": [
+    "R4_X22_Y8_N0_I17->C4_X23_Y9_N0_I0"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y8_N0_I1"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y8_N0_I24": {
+   "pips": [
+    "R4_X22_Y8_N0_I24->C4_X23_Y4_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y8_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y8_N0_I29": {
+   "pips": [
+    "R4_X22_Y8_N0_I29->C4_X23_Y4_N0_I21"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y5_N0_I19",
+    "LE_BUFFER_X26_Y8_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y9_N0_I17": {
+   "pips": [
+    "R4_X22_Y9_N0_I17->C4_X23_Y5_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y9_N0_I3"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y9_N0_I19": {
+   "pips": [
+    "R4_X22_Y9_N0_I19->C4_X23_Y5_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y9_N0_I5",
+    "R4_X26_Y9_N0_I19"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y9_N0_I21": {
+   "pips": [
+    "R4_X22_Y9_N0_I21->C4_X23_Y5_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y9_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y9_N0_I24": {
+   "pips": [
+    "R4_X22_Y9_N0_I24->C4_X23_Y5_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y9_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y9_N0_I27": {
+   "pips": [
+    "R4_X22_Y9_N0_I27->C4_X23_Y5_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y9_N0_I9",
+    "R4_X26_Y9_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X22_Y9_N0_I32": {
+   "pips": [
+    "R4_X22_Y9_N0_I32->C4_X23_Y5_N0_I23"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y9_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X23_Y10_N0_I28": {
+   "pips": [
+    "R4_X23_Y10_N0_I28->C4_X23_Y6_N0_I20",
+    "R4_X23_Y10_N0_I28->R4_X20_Y10_N0_I33"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y10_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X23_Y14_N0_I28": {
+   "pips": [
+    "R4_X23_Y14_N0_I28->C4_X23_Y10_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y14_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X23_Y22_N0_I28": {
+   "pips": [
+    "R4_X23_Y22_N0_I28->C4_X23_Y18_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y22_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X23_Y26_N0_I28": {
+   "pips": [
+    "R4_X23_Y26_N0_I28->C4_X23_Y22_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y26_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X26_Y11_N0_I9": {
+   "pips": [
+    "R4_X26_Y11_N0_I9->C4_X27_Y12_N0_I7",
+    "R4_X26_Y11_N0_I9->C4_X27_Y7_N0_I18"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y8_N0_I13",
+    "LE_BUFFER_X26_Y11_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X26_Y15_N0_I9": {
+   "pips": [
+    "R4_X26_Y15_N0_I9->C4_X27_Y16_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y13_N0_I6",
+    "LE_BUFFER_X26_Y15_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X26_Y16_N0_I8": {
+   "pips": [
+    "R4_X26_Y16_N0_I8->C4_X27_Y17_N0_I6"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y16_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X26_Y27_N0_I28": {
+   "pips": [
+    "R4_X26_Y27_N0_I28->C4_X27_Y23_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X29_Y27_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X26_Y27_N0_I9": {
+   "pips": [
+    "R4_X26_Y27_N0_I9->C4_X27_Y23_N0_I18"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X25_Y24_N0_I13",
+    "C4_X25_Y25_N0_I6",
+    "LE_BUFFER_X26_Y27_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X26_Y6_N0_I10": {
+   "pips": [
+    "R4_X26_Y6_N0_I10->C4_X28_Y7_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X26_Y6_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y10_N0_I19": {
+   "pips": [
+    "R4_X31_Y10_N0_I19->C4_X32_Y6_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y10_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y10_N0_I21": {
+   "pips": [
+    "R4_X31_Y10_N0_I21->C4_X31_Y6_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y10_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y10_N0_I22": {
+   "pips": [
+    "R4_X31_Y10_N0_I22->C4_X31_Y6_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y10_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y11_N0_I17": {
+   "pips": [
+    "R4_X31_Y11_N0_I17->C4_X32_Y7_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y11_N0_I1"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y11_N0_I22": {
+   "pips": [
+    "R4_X31_Y11_N0_I22->C4_X30_Y7_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X34_Y9_N0_I12",
+    "C4_X34_Y9_N0_I5",
+    "LE_BUFFER_X35_Y11_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y11_N0_I24": {
+   "pips": [
+    "R4_X31_Y11_N0_I24->C4_X32_Y7_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y11_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y11_N0_I33": {
+   "pips": [
+    "R4_X31_Y11_N0_I33->C4_X31_Y7_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y11_N0_I22"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y12_N0_I27": {
+   "pips": [
+    "R4_X31_Y12_N0_I27->C4_X32_Y8_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y12_N0_I9"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y12_N0_I33": {
+   "pips": [
+    "R4_X31_Y12_N0_I33->C4_X31_Y8_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y12_N0_I20"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y14_N0_I21": {
+   "pips": [
+    "R4_X31_Y14_N0_I21->C4_X31_Y10_N0_I15",
+    "R4_X31_Y14_N0_I21->C4_X31_Y15_N0_I3"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y14_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y14_N0_I26": {
+   "pips": [
+    "R4_X31_Y14_N0_I26->C4_X32_Y15_N0_I7"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "C4_X34_Y13_N0_I18",
+    "LE_BUFFER_X35_Y14_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y15_N0_I17": {
+   "pips": [
+    "R4_X31_Y15_N0_I17->C4_X31_Y16_N0_I0"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y15_N0_I1",
+    "R4_X35_Y15_N0_I17"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y15_N0_I22": {
+   "pips": [
+    "R4_X31_Y15_N0_I22->C4_X30_Y11_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y15_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y15_N0_I24": {
+   "pips": [
+    "R4_X31_Y15_N0_I24->C4_X32_Y11_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y15_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y15_N0_I33": {
+   "pips": [
+    "R4_X31_Y15_N0_I33->C4_X31_Y11_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y15_N0_I22"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y16_N0_I27": {
+   "pips": [
+    "R4_X31_Y16_N0_I27->C4_X32_Y12_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y16_N0_I9"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y16_N0_I32": {
+   "pips": [
+    "R4_X31_Y16_N0_I32->C4_X32_Y12_N0_I23"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y16_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y18_N0_I19": {
+   "pips": [
+    "R4_X31_Y18_N0_I19->C4_X32_Y14_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y18_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y18_N0_I21": {
+   "pips": [
+    "R4_X31_Y18_N0_I21->C4_X31_Y14_N0_I15",
+    "R4_X31_Y18_N0_I21->C4_X31_Y19_N0_I3"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y18_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y18_N0_I26": {
+   "pips": [
+    "R4_X31_Y18_N0_I26->C4_X32_Y19_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y18_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y19_N0_I22": {
+   "pips": [
+    "R4_X31_Y19_N0_I22->C4_X30_Y15_N0_I15"
+   ],
+   "sources": [
+    "us602",
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y19_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y19_N0_I24": {
+   "pips": [
+    "R4_X31_Y19_N0_I24->C4_X32_Y15_N0_I17"
+   ],
+   "sources": [
+    "us602",
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y19_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y20_N0_I27": {
+   "pips": [
+    "R4_X31_Y20_N0_I27->C4_X32_Y16_N0_I19"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y20_N0_I9",
+    "R4_X34_Y20_N0_I21"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y20_N0_I33": {
+   "pips": [
+    "R4_X31_Y20_N0_I33->C4_X31_Y16_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y20_N0_I20"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y21_N0_I33": {
+   "pips": [
+    "R4_X31_Y21_N0_I33->C4_X31_Y17_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y21_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y22_N0_I21": {
+   "pips": [
+    "R4_X31_Y22_N0_I21->C4_X31_Y18_N0_I15",
+    "R4_X31_Y22_N0_I21->C4_X31_Y23_N0_I3"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y22_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y22_N0_I22": {
+   "pips": [
+    "R4_X31_Y22_N0_I22->C4_X31_Y18_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y22_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y22_N0_I26": {
+   "pips": [
+    "R4_X31_Y22_N0_I26->C4_X32_Y23_N0_I7"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y22_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y22_N0_I29": {
+   "pips": [
+    "R4_X31_Y22_N0_I29->C4_X30_Y23_N0_I9"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X34_Y19_N0_I13",
+    "C4_X34_Y20_N0_I17",
+    "R4_X35_Y22_N0_I32"
+   ],
+   "far_bits": 1
+  },
+  "R4_X31_Y23_N0_I17": {
+   "pips": [
+    "R4_X31_Y23_N0_I17->C4_X31_Y24_N0_I0"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y23_N0_I1"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y23_N0_I22": {
+   "pips": [
+    "R4_X31_Y23_N0_I22->C4_X30_Y19_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y23_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y23_N0_I24": {
+   "pips": [
+    "R4_X31_Y23_N0_I24->C4_X32_Y19_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y23_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y24_N0_I22": {
+   "pips": [
+    "R4_X31_Y24_N0_I22->C4_X30_Y20_N0_I15"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y24_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y24_N0_I27": {
+   "pips": [
+    "R4_X31_Y24_N0_I27->C4_X32_Y20_N0_I19"
+   ],
+   "sources": [
+    "us602",
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y24_N0_I9"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y24_N0_I33": {
+   "pips": [
+    "R4_X31_Y24_N0_I33->C4_X31_Y20_N0_I20"
+   ],
+   "sources": [
+    "us602",
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y24_N0_I20"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y25_N0_I21": {
+   "pips": [
+    "R4_X31_Y25_N0_I21->C4_X31_Y21_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y25_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y25_N0_I33": {
+   "pips": [
+    "R4_X31_Y25_N0_I33->C4_X31_Y21_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y25_N0_I18"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y26_N0_I19": {
+   "pips": [
+    "R4_X31_Y26_N0_I19->C4_X32_Y22_N0_I13"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y26_N0_I5"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y26_N0_I21": {
+   "pips": [
+    "R4_X31_Y26_N0_I21->C4_X31_Y22_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y26_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y27_N0_I22": {
+   "pips": [
+    "R4_X31_Y27_N0_I22->C4_X30_Y23_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y27_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y27_N0_I24": {
+   "pips": [
+    "R4_X31_Y27_N0_I24->C4_X32_Y23_N0_I17"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y27_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y28_N0_I22": {
+   "pips": [
+    "R4_X31_Y28_N0_I22->C4_X30_Y24_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y28_N0_I13",
+    "R4_X34_Y28_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y5_N0_I24": {
+   "pips": [
+    "R4_X31_Y5_N0_I24->C4_X30_Y1_N0_I53",
+    "R4_X31_Y5_N0_I24->C4_X32_Y1_N0_I53"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "C4_X34_Y3_N0_I14",
+    "LE_BUFFER_X35_Y5_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y5_N0_I27": {
+   "pips": [
+    "R4_X31_Y5_N0_I27->C4_X31_Y1_N0_I55"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y5_N0_I22"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y6_N0_I21": {
+   "pips": [
+    "R4_X31_Y6_N0_I21->C4_X31_Y7_N0_I3"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y6_N0_I13"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y6_N0_I29": {
+   "pips": [
+    "R4_X31_Y6_N0_I29->C4_X30_Y7_N0_I9"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "C4_X34_Y3_N0_I13",
+    "C4_X34_Y4_N0_I17",
+    "R4_X35_Y6_N0_I32"
+   ],
+   "far_bits": 1
+  },
+  "R4_X31_Y7_N0_I17": {
+   "pips": [
+    "R4_X31_Y7_N0_I17->C4_X32_Y3_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y7_N0_I1"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y7_N0_I22": {
+   "pips": [
+    "R4_X31_Y7_N0_I22->C4_X30_Y3_N0_I15"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y7_N0_I15"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y7_N0_I33": {
+   "pips": [
+    "R4_X31_Y7_N0_I33->C4_X31_Y3_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y7_N0_I22",
+    "R4_X35_Y7_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y8_N0_I32": {
+   "pips": [
+    "R4_X31_Y8_N0_I32->C4_X32_Y4_N0_I23"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y8_N0_I28"
+   ],
+   "far_bits": 2
+  },
+  "R4_X31_Y8_N0_I33": {
+   "pips": [
+    "R4_X31_Y8_N0_I33->C4_X31_Y4_N0_I20"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y8_N0_I20"
+   ],
+   "far_bits": 2
+  },
+  "R4_X32_Y5_N0_I28": {
+   "pips": [
+    "R4_X32_Y5_N0_I28->C4_X31_Y1_N0_I56"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y5_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X34_Y5_N0_I16": {
+   "pips": [
+    "R4_X34_Y5_N0_I16->C4_X35_Y1_N0_I50"
+   ],
+   "sources": [
+    "us978"
+   ],
+   "drivers_seen": [
+    "C4_X33_Y5_N0_I15",
+    "LE_BUFFER_X33_Y5_N0_I6"
+   ],
+   "far_bits": 2
+  },
+  "R4_X35_Y14_N0_I9": {
+   "pips": [
+    "R4_X35_Y14_N0_I9->C4_X36_Y10_N0_I18"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y14_N0_I16"
+   ],
+   "far_bits": 2
+  },
+  "R4_X35_Y28_N0_I0": {
+   "pips": [
+    "R4_X35_Y28_N0_I0->C4_X36_Y24_N0_I12"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X35_Y28_N0_I7"
+   ],
+   "far_bits": 2
+  },
+  "R4_X4_Y11_N0_I29": {
+   "pips": [
+    "R4_X4_Y11_N0_I29->C4_X3_Y7_N0_I21"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X7_Y11_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X6_Y25_N0_I29": {
+   "pips": [
+    "R4_X6_Y25_N0_I29->C4_X7_Y26_N0_I9"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X9_Y25_N0_I23"
+   ],
+   "far_bits": 2
+  },
+  "R4_X8_Y27_N0_I29": {
+   "pips": [
+    "R4_X8_Y27_N0_I29->C4_X7_Y23_N0_I21"
+   ],
+   "sources": [
+    "us602"
+   ],
+   "drivers_seen": [
+    "LE_BUFFER_X11_Y27_N0_I23"
+   ],
+   "far_bits": 2
+  }
+ }
+}
