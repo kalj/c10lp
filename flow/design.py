@@ -392,6 +392,8 @@ def main() -> int:
     if "--no-check" in sys.argv and strict:
         # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
         # validation, not what makes it safe
+        if is_ram and os.environ.get("C10LP_RAM_TRIAL") == "1":
+            print("NOTE: a RAM trial (C10LP_RAM_TRIAL=1): not loadable without a same-run Quartus comparison (#106)")
         if "SOURCE EQUIVALENT" not in e.stdout:            # Kepler, #108: the netlist proof alone is not the same claim; since #113 it is refused
             raise SystemExit("design.py: no proof against the source, and yet not refused: a fault of the flow")
         print(f"-> {rbf}: certified by construction and independently checked (decode, proof) against the source; not cross-checked "

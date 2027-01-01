@@ -120,10 +120,20 @@ def ram_on() -> bool:
     return tablefp.ram_on()
 
 
+def ram_sites() -> set:
+    """The positions with a RAM design identical to Quartus's build (out/entry106ram_seen.json; no file: none).  Without one a RAM is refused: the
+    source proof can't find an error that the flow and this decoder share about the block (#106, 1 Jan: the read data's buffers)."""
+    p = os.path.join(OUT, "entry106ram_seen.json")
+    return set(json.load(open(p))["sites"]) if os.path.exists(p) else set()
+
+
 def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: dict | None = None) -> None:
     """decode() for one block that isn't a ROM: adds it to `out`.  Accepted: a 512x9 RAM, port A writing and port B reading, old data on a read
     of the word being written (the one mode the cell C10LP_M9K_RAM describes), every input connected, the global clock."""
     pins, mine, bad = ram_ports(rbf, site, table)
+    new = site not in ram_sites()
+    if new and os.environ.get("C10LP_RAM_TRIAL") != "1":  # =1: to collect the first evidence; the file is marked (flow/sdecode.py)
+        bad.append("no certified RAM identical to Quartus's build at this position yet")
     r = m9kblock.read(rbf, site, owned=mine | set(explained), ram=True)
     bad += r["problems"]
     if r["mode"] != "dual old":
@@ -133,7 +143,7 @@ def decode_ram(rbf: bytes, site: str, explained, rowclocks, out: dict, table: di
     clk, (x, y) = clock_cell(site), m9kblock._site(site)
     if r["clock"] != "BUF" or not m9kblock.is_set(rbf, clk) or (REGION[x], y) not in rowclocks:
         bad.append("the block isn't clocked from the global clock")
-    out["blocks"][site] = {"kind": "ram", "words": r["words"], "pins": pins}
+    out["blocks"][site] = {"kind": "ram", "words": r["words"], "pins": pins, "trial": new}
     out["problems"] += [f"M9K {site}: {b}" for b in bad]
     if r["layout"] == (18, 512) and r["clock"]:
         on, off = m9kblock.block_cells(site, (18, 512), r["words"], r["clock"], r["mode"])

@@ -10,7 +10,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
-os.environ.update(C10LP_GOALD="1", C10LP_ENTRY106="1", C10LP_RAM106="1")
+os.environ.update(C10LP_GOALD="1", C10LP_ENTRY106="1", C10LP_RAM106="1", C10LP_RAM_TRIAL="1")
 import m9kblock as B  # noqa: E402
 import m9kdecode as D  # noqa: E402
 
@@ -62,7 +62,10 @@ for site, rc in (("X25_Y10", (21, 10)), ("X13_Y15", (13, 15))):
     on, off = block()
     good = write(on, off)
     r = decode(good)
-    check(f"{site}: contents and 28 lines, no problem", not r["problems"] and r["blocks"].get(site) == {"kind": "ram", "words": words, "pins": pins}, r["problems"][:3])
+    check(f"{site}: contents and 28 lines, no problem", not r["problems"] and r["blocks"].get(site) == {"kind": "ram", "words": words, "pins": pins, "trial": True}, r["problems"][:3])
+    os.environ["C10LP_RAM_TRIAL"] = "0"
+    check(f"{site}: without an identical design at the position, refused", any("no certified RAM identical" in p for p in decode(good)["problems"]))
+    os.environ["C10LP_RAM_TRIAL"] = "1"
     check(f"{site}: every cell written is accounted for", r["set"] == on and off <= r["clear"], (sorted(r["set"] ^ on)[:3], sorted(off - r["clear"])[:3]))
     array = {B.m9kpatch.cell(site, a, b, (9, 512)) for a in range(512) for b in range(9)}
     missed, cells = [], sorted((on | off) - array) + rnd.sample(sorted(array), 40)

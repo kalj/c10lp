@@ -124,7 +124,7 @@ def one(site: str, seed: int) -> dict:
     open(os.path.join(OUT, f"{top}.v"), "w").write(ram_source(top, rnd) if RAM else source(top, rnd, size, addr))
     rec = {"site": site, "certified": False, "identical": None, **({"words": size, "address": addr} if addr != "a" else {})}
     env = dict(os.environ, C10LP_ROM_SITE=site, C10LP_ROM_TRIES="1", C10LP_REGIONS=box(site), C10LP_OUT_REGION="4,5,8,8", NPNR_PAR="2",
-               C10LP_SEEDS="4", C10LP_ROUNDS="4")
+               C10LP_SEEDS="4", C10LP_ROUNDS="4", **({"C10LP_RAM_TRIAL": "1"} if RAM else {}))
 
     def run(*cmd):
         try:
