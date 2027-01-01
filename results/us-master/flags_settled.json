@@ -1,0 +1,23 @@
+{
+ "R4_X36_Y17_N0_I11->R4_X40_Y17_N0_I10": {
+  "verdict": "far bits off in an identical design, with the same driver",
+  "evidence": "Tycho's probe5603_95: driver LE_BUFFER_X35_Y17_N0_I25, v -> C4_X40_Y13_N0_I19 (certified); both far bits 0 in Quartus's and our file, the PIP's and its next PIP's feature bits 1 in both"
+ },
+ "R4_X37_Y4_N0_I3->R4_X40_Y4_N0_I4": {
+  "verdict": "next PIP's bits, shown",
+  "evidence": "repl3: v forced on per pass; far bit off in 4/4 honoured builds via C4_X40_Y5_N0_I3 (certified) and 4/4 via C4_X39_Y0_N0_I12, set in 4/4 via LOCAL_INTERCONNECT_X40_Y4_N0_I4 (no feature bits in the model)"
+ },
+ "LE_BUFFER_X40_Y21_N0_I9->R4_X40_Y21_N0_I16": {
+  "verdict": "next PIP's bits, shown",
+  "evidence": "repl3: both far bits off in 4/4 via C4_X40_Y17_N0_I14 and 4/4 via C4_X40_Y22_N0_I2 (both certified), set in 4/4 via LOCAL_INTERCONNECT_X40_Y21_N0_I3 (no feature bits in the model)"
+ },
+ "LE_BUFFER_X2_Y1_N0_I17->R4_X3_Y1_N0_I6": {
+  "verdict": "not the PIP's bit (goes with u's use / background)",
+  "evidence": "repl3: set in all 12 honoured builds over 3 certified next PIPs and in all 6 u-only builds; w1: set in 114 of 552 builds without u or v"
+ },
+ "_control R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20": {
+  "verdict": "the PIP's own bit (known missing from its feature bits), as expected",
+  "evidence": "repl3: set in 12/12 honoured builds over 7 different certified next PIPs, off in 6/6 u-only builds"
+ },
+ "_method": "repl3-run/fnext.py: tiersample unchanged; a local wrapper puts v's other successors into the planner's used set for the net through u->v, one next PIP per pass (3 passes, 4 builds + 2 controls each, master 1895d23 worktree, #56 routed file, farspan 4, seeds 113600-113602). At the rim v has 3 next PIPs in all (1 or 2 certified), so all 3 were used."
+}
