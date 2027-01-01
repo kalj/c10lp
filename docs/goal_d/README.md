@@ -21,6 +21,8 @@ builds (Project X-Ray / Prjtrellis practice, docs/DECISIONS.md 2026-12-11) and u
    solved differently (issue #32), equal codes into one mux, and keys rejected by the whole-window check or an
    evaluation half. Output: `out/measured_classsolve_accepted.json` (`accepted_by`, `heldout_uses_by`) and
    `out/mergesolved_conflicts.json`.
+   The released table: `mergesolved.py --release` (its inputs are recorded in the script); `--release --check` compares it with
+   the files in `out/` (#117, `tests/test_merge_release.py`).
 5. **Checks on Quartus's own bitstreams:** `mapping/wwcheck.py` (every set or cleared cell around an accepted switch
    explained by the strict decoder; failing keys rejected by the merge).
    `--goalc` runs the same check on goal C's class codes (line selects, drivers) with the goal-C decoder (issue #7);

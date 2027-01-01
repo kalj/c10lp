@@ -8,6 +8,7 @@ Quartus's own corpus only, C10LP_SOLVE_SOURCE=corpus; the worker from its fuzz b
 sources has had two independent tests (different kinds of specimens; the user's decision, 2026-12-13: the source counts,
 not the machine); a key from one source is provisional.
   mergesolved.py NAME=FILE [NAME=FILE ...] [--out NAME]   e.g. coordinator=out/classsolve_accepted_coordinator.json
+  mergesolved.py --release [--check]      the released table, from RELEASE's inputs; --check: compare with the files in out/, write nothing (#117)
 """
 import collections
 import json
@@ -21,9 +22,34 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # the data source behind each machine's table (the coordinator: C10LP_SOLVE_SOURCE=corpus)
 SOURCE = {"coordinator": "Quartus corpus", "worker": "fuzz", "worker_b": "fuzz"}
 
+# The released table's inputs (#117: they were recorded nowhere, and a merge without the last four lists gave 27 keys too many).  A new input or
+# list goes here, and tests/test_merge_release.py checks that they still give out/measured_classsolve_accepted.json, byte for byte.
+RELEASE = ("coordinator=out/classsolve_accepted_coordinator.json worker=out/classsolve_accepted_worker.json "
+           "--solved coordinator=out/measured_classsolve.json --solved worker=out/classsolve_worker.json --reject out/reject_manual.json "
+           "--reject out/wwcheck_report_prev.json --reject out/holdout_report_worker.json --reject out/holdout_report_coordinator.json "
+           "--reject out/tiersample106.json").split()
+
+
+def store(obj, path: str, check: bool, **fmt) -> bool:
+    """Write obj as JSON, or (check) say whether the file already is exactly that."""
+    text = json.dumps(obj, **fmt)
+    if check:
+        same = open(path).read() == text
+        print(f"{os.path.relpath(path, HERE)}: {'the same, byte for byte' if same else 'DIFFERENT'}")
+        return same
+    open(path, "w").write(text)
+    return True
+
+
 def main() -> int:
     tabs, reject, solved = {}, {}, {}
     args = sys.argv[1:]
+    check = "--check" in args
+    args = [a for a in args if a != "--check"]
+    if "--release" in args:
+        if len(args) > 1:
+            raise SystemExit("mergesolved: --release takes its inputs from RELEASE, no others")
+        args = list(RELEASE)
     out_name = "measured_classsolve_accepted.json"         # --out NAME: another table in out/ (the row-pooled keys,
     if "--out" in args:                                     # measured_classsolve_accepted_pooled.json, 2026-12-14)
         i = args.index("--out")
@@ -96,17 +122,17 @@ def main() -> int:
         if other:
             solve_conflict[k] = {"merged code": merged[k]["code"], "accepted_by": merged[k]["accepted_by"], "other solves": other}
             del merged[k]
-    json.dump({"equal codes (both out)": sorted(same), "subset codes (reported)": subset,
+    good = store({"equal codes (both out)": sorted(same), "subset codes (reported)": subset,
                "another machine solved a different code (held out, issue #32)": solve_conflict},
-              open(os.path.join(HERE, "out", "mergesolved_conflicts.json" if out_name == "measured_classsolve_accepted.json"
-                                else out_name.replace(".json", "_conflicts.json")), "w"), indent=0)
-    json.dump(merged, open(os.path.join(HERE, "out", out_name), "w"), separators=(",", ":"))
+                 os.path.join(HERE, "out", "mergesolved_conflicts.json" if out_name == "measured_classsolve_accepted.json"
+                              else out_name.replace(".json", "_conflicts.json")), check, indent=0)
+    good &= store(merged, os.path.join(HERE, "out", out_name), check, separators=(",", ":"))
     two = sum(1 for e in merged.values() if len(e["sources"]) >= 2)
     print(f"merged {len(merged)} keys: {two} accepted from two data sources (Quartus corpus + fuzz), {len(merged) - two} from one (provisional); "
           f"{dropped} dropped (the machines' codes differ), {rejected} rejected (failed the whole-window check or an evaluation half), "
           f"{len(same)} out (equal codes into one mux), {len(solve_conflict)} held out (another machine solved a different code), "
           f"{len(subset)} subset pairs reported (out/mergesolved_conflicts.json)")
-    return 0
+    return 0 if good else 1
 
 
 if __name__ == "__main__":
