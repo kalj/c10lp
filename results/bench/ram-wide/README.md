@@ -29,7 +29,7 @@ In all, 272 builds ran in 178 s, all OK. The analysis scripts are `wa.py` (fitte
 | what unconnected address pins read | 1. Contents of a 32-word memory sit at layout addresses 224+w, of a 16-word one at 240+w, in all 24 of 24 builds. For depth 256, word w is at address w |
 | contents, word w bit b | the 36x256 layout's cell (address w OR (256-D), column b). Cells outside W x D are 0, in 66 of 66 builds |
 | read data bit k -> buffer | M4K_BUFFER I(18+k) for k = 0-17, I(k-18) for k = 18-35, in 66 of 66 (as FIRST_BUFFER["ram"] = 18 for 9 bits) |
-| write enable | M4K_LEFT_CONTROL_INPUT I11 in 5 of 6 builds per size, I9 in 1 (the same build in every size) |
+| write enable | from the line through M4K_LEFT_CONTROL_INPUT I11 in 56 of 66 builds; I9 in 10, all X25_Y10 seed 9202 (10 of its 11 sizes) |
 
 **Contents control: 200 of 200 flips change exactly the predicted cell and nothing else outside the frames' CRC bytes.** That is 20 per size;
 72 of the flips are on bits 9-35. (`we.py`; `wd.py`'s first pass compared whole bitstreams, CRC bytes included, so it saw 8-26 bits per flip,
@@ -59,8 +59,7 @@ address ports are PORTAADDR[i] and PORTBADDR[i], and the write enable is PORTAWE
 - Each block has its own full write port (5 + 32 + 1 routed inputs) and one read port. The write data is duplicated: both blocks hold the
   whole memory (at 224+w, in 12 of 12 blocks).
 - Both blocks are 36x256 "dual old", with the same buffer rule as above.
-- The design doesn't place them. Quartus put them in the same column, 1-4 rows apart (X13_Y8/Y10, X13_Y3/Y8, X13_Y12/Y13, X25_Y4/Y6,
-  X25_Y5/Y8, X25_Y14/Y18).
-- The partner-placed registers took X13_Y9 or X25_Y10 out of reach, so neither build has a block at the site its seed names.
+- They are not placed: the qsf's block location names the instance `u`, which the inferred design doesn't have. Quartus put both in the
+  column of the seed's site, 1-5 rows apart (X13_Y8/Y10, X13_Y3/Y8, X13_Y12/Y13, X25_Y4/Y6, X25_Y5/Y8, X25_Y14/Y18), never at the site.
 
 So PicoRV32's register file is 2 blocks at 36x256 with bits 0-31, one per read port, both written together.
