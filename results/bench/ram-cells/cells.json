@@ -1,0 +1,228 @@
+{
+ "control (-3,-10) removed": false,
+ "positions": {
+  "X13_Y10 512x9 (18x512)": {
+   "builds": 466,
+   "sources": {
+    "c10lp-ram106 ramp sdpold": 300,
+    "c10lp-ram106 ramp sdpoldq": 60,
+    "c10lp-rn106 ramp sdpn9x512": 6,
+    "c10lp-ram106 romval ram-val": 100
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 29,
+   "set in none": 10697,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X13_Y10 36x256": {
+   "builds": 548,
+   "sources": {
+    "c10lp-rn106 ramp sdpn8x64": 6,
+    "c10lp-rn106 ramp sdpn9x256": 6,
+    "c10lp-rn106 ramp sdpn9x32": 6,
+    "c10lp-rn106 ramp sdpn9x128": 6,
+    "c10lp-rn106 ramp sdpn8x128": 6,
+    "c10lp-rn106 ramp sdpn8x256": 6,
+    "c10lp-rn106 ramp sdpn9x64": 6,
+    "c10lp-rn106 ramp sdpn8x32": 6,
+    "c10lp-rw106 ramp sdpw36": 400,
+    "c10lp-rs106 romval ram-small-val": 100
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 28,
+   "set in none": 9877,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X13_Y11 512x9 (18x512)": {
+   "builds": 3423,
+   "sources": {
+    "c10lp-ram106 ramp sdpold": 300,
+    "c10lp-ram106 ramp sdpoldq": 60,
+    "c10lp-rn106 ramp sdpold": 3020,
+    "c10lp-rn106 ramp sdpn9x512": 6,
+    "c10lp-ram106 romval ram-val": 37
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 29,
+   "set in none": 10418,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X13_Y11 36x256": {
+   "builds": 545,
+   "sources": {
+    "c10lp-rn106 ramp sdpn8x32": 6,
+    "c10lp-rn106 ramp sdpn9x64": 6,
+    "c10lp-rn106 ramp sdpn8x64": 6,
+    "c10lp-rn106 ramp sdpn9x256": 6,
+    "c10lp-rn106 ramp sdpn8x128": 6,
+    "c10lp-rn106 ramp sdpn8x256": 6,
+    "c10lp-rn106 ramp sdpn9x32": 6,
+    "c10lp-rn106 ramp sdpn9x128": 6,
+    "c10lp-rw106 ramp sdpw36": 400,
+    "c10lp-rs106 romval ram-small-val": 97
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 28,
+   "set in none": 9881,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X13_Y9 512x9 (18x512)": {
+   "builds": 469,
+   "sources": {
+    "c10lp-ram106 ramp sdpold": 300,
+    "c10lp-ram106 ramp sdpoldq": 60,
+    "c10lp-rn106 ramp sdpn9x512": 6,
+    "c10lp-rk106 ramp sdpn9x512": 3,
+    "c10lp-ram106 romval ram-val": 100
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 29,
+   "set in none": 10764,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X13_Y9 36x256": {
+   "builds": 784,
+   "sources": {
+    "c10lp-rn106 ramp sdpn9x32": 6,
+    "c10lp-rn106 ramp sdpn8x128": 6,
+    "c10lp-rn106 ramp sdpn8x32": 6,
+    "c10lp-rn106 ramp sdpn9x64": 6,
+    "c10lp-rn106 ramp sdpn9x128": 6,
+    "c10lp-rn106 ramp sdpn8x256": 6,
+    "c10lp-rn106 ramp sdpn9x256": 6,
+    "c10lp-rn106 ramp sdpn8x64": 6,
+    "c10lp-rk106 ramp sdpn9x32": 3,
+    "c10lp-rw106 ramp sdpw36": 400,
+    "c10lp-rw106 ramw": 233,
+    "c10lp-rs106 romval ram-small-val": 100
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 28,
+   "set in none": 9838,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X25_Y10 512x9 (18x512)": {
+   "builds": 469,
+   "sources": {
+    "c10lp-ram106 ramp sdpold": 300,
+    "c10lp-ram106 ramp sdpoldq": 60,
+    "c10lp-rn106 ramp sdpn9x512": 6,
+    "c10lp-rk106 ramp sdpn9x512": 3,
+    "c10lp-ram106 romval ram-val": 100
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 29,
+   "set in none": 10679,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X25_Y10 36x256": {
+   "builds": 581,
+   "sources": {
+    "c10lp-rn106 ramp sdpn8x256": 6,
+    "c10lp-rn106 ramp sdpn8x32": 6,
+    "c10lp-rn106 ramp sdpn9x128": 6,
+    "c10lp-rn106 ramp sdpn9x256": 6,
+    "c10lp-rn106 ramp sdpn9x32": 6,
+    "c10lp-rn106 ramp sdpn8x64": 6,
+    "c10lp-rn106 ramp sdpn8x128": 6,
+    "c10lp-rn106 ramp sdpn9x64": 6,
+    "c10lp-rk106 ramp sdpn9x32": 3,
+    "c10lp-rw106 ramp sdpw36": 400,
+    "c10lp-rw106 ramw": 33,
+    "c10lp-rs106 romval ram-small-val": 97
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 28,
+   "set in none": 9836,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X25_Y11 512x9 (18x512)": {
+   "builds": 466,
+   "sources": {
+    "c10lp-ram106 ramp sdpold": 300,
+    "c10lp-ram106 ramp sdpoldq": 60,
+    "c10lp-rn106 ramp sdpn9x512": 6,
+    "c10lp-ram106 romval ram-val": 100
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 29,
+   "set in none": 10772,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X25_Y11 36x256": {
+   "builds": 544,
+   "sources": {
+    "c10lp-rn106 ramp sdpn8x128": 6,
+    "c10lp-rn106 ramp sdpn8x256": 6,
+    "c10lp-rn106 ramp sdpn8x32": 6,
+    "c10lp-rn106 ramp sdpn9x256": 6,
+    "c10lp-rn106 ramp sdpn8x64": 6,
+    "c10lp-rn106 ramp sdpn9x64": 6,
+    "c10lp-rn106 ramp sdpn9x32": 6,
+    "c10lp-rn106 ramp sdpn9x128": 6,
+    "c10lp-rw106 ramp sdpw36": 400,
+    "c10lp-rs106 romval ram-small-val": 96
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 28,
+   "set in none": 9847,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X25_Y9 512x9 (18x512)": {
+   "builds": 466,
+   "sources": {
+    "c10lp-ram106 ramp sdpold": 300,
+    "c10lp-ram106 ramp sdpoldq": 60,
+    "c10lp-rn106 ramp sdpn9x512": 6,
+    "c10lp-ram106 romval ram-val": 100
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 29,
+   "set in none": 10703,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  },
+  "X25_Y9 36x256": {
+   "builds": 548,
+   "sources": {
+    "c10lp-rn106 ramp sdpn9x32": 6,
+    "c10lp-rn106 ramp sdpn8x64": 6,
+    "c10lp-rn106 ramp sdpn9x256": 6,
+    "c10lp-rn106 ramp sdpn9x64": 6,
+    "c10lp-rn106 ramp sdpn9x128": 6,
+    "c10lp-rn106 ramp sdpn8x256": 6,
+    "c10lp-rn106 ramp sdpn8x32": 6,
+    "c10lp-rn106 ramp sdpn8x128": 6,
+    "c10lp-rw106 ramp sdpw36": 400,
+    "c10lp-rs106 romval ram-small-val": 100
+   },
+   "band cells (no contents)": 11854,
+   "set in every build": 28,
+   "set in none": 9871,
+   "(i) always set, not named": {},
+   "(ii) table sets, not always set": {},
+   "(iii) table clears, set in some build": {}
+  }
+ }
+}
