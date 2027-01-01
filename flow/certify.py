@@ -396,6 +396,9 @@ class Strict:
         self.edge_only_seen = os.environ.get("C10LP_ENTRY74_SEEN") == "1"
         # #106 (Kepler): the same for the M9K entry
         self.m9k_seen = frozenset(load("entry106_seen.json")["seen"]) if "entry106" in S.entries() else frozenset()
+        import tablefp
+        if tablefp.ram_on() and os.path.exists(os.path.join(HERE, "out", "entry106ram_seen.json")):
+            self.m9k_seen |= frozenset(load("entry106ram_seen.json")["seen"])
         if "entry74" in S.entries():
             self.edge, self.edge_seen = frozenset(load("entry74_keys.json")["heldout"]), frozenset(load("entry74_seen.json")["seen"])
         for _nm in S.entries():

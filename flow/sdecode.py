@@ -567,7 +567,8 @@ def main() -> int:
         import pickle
         pickle.dump({"sha256": hashlib.sha256(data).hexdigest(), "result": r}, open(a[a.index("--save") + 1], "wb"))
     print(f"{len(r['switches'])} switches decoded, {len(r['ambiguous'])} ambiguous destinations; cells: {dict(r['cells'])}"
-          + "".join(f"; M9K {s}: a RAM, {sum(p is not None for p in b['pins'].values())} input pins (in development, #106)" + ("; A TRIAL (C10LP_RAM_TRIAL=1): "
+          + "".join(f"; M9K {s}: a RAM, {sum(p is not None for p in b['pins'].values())} input pins, {len(b['new ports'])} by a port code not yet used "
+                    "in an identical design (in development, #106)" + ("; A TRIAL (C10LP_RAM_TRIAL=1): "
                     "not loadable without a same-run Quartus comparison" if b["trial"] else "") if b.get("kind") == "ram" else
                     f"; M9K {s}: {sum(x is not None for x in b['address'].values())} address pins connected, "
                     f"{len(b['new ports'])} by a port code not yet used in an identical design" for s, b in r["m9k"].items()))
