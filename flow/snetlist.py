@@ -461,6 +461,8 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
         late |= p.returncode is None
         if p.returncode == 0:
             return True, how, p
+        if loose := re.search(r"^undriven: (.*)$", p.stderr or "", re.M):
+            return False, Reason("undriven", f"it reads a signal that nothing drives ({loose[1][:200]})"), p
     def without_gone(quiet, ways):
         nonlocal late
         done, out = _removed(load, ways, limit, compare if quiet else limit, quiet)
