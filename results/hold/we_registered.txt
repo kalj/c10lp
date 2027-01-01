@@ -1,0 +1,21 @@
+write-enable branches: 2976
+   ('other', 'one-R4', 'kept') 634
+   ('other', 'other route', 'kept') 578
+   ('register', 'one-R4', 'dropped') 1
+   ('register', 'one-R4', 'kept') 1263
+   ('register', 'other route', 'dropped') 1
+   ('register', 'other route', 'kept') 499
+registered one-R4 WE branches per block position and control input:
+   ('13_10', 'I11', 'kept') 152
+   ('13_10', 'I9', 'kept') 35
+   ('13_11', 'I11', 'kept') 61
+   ('13_11', 'I9', 'kept') 36
+   ('13_9', 'I11', 'kept') 185
+   ('13_9', 'I9', 'dropped') 1
+   ('13_9', 'I9', 'kept') 41
+   ('25_10', 'I11', 'kept') 182
+   ('25_10', 'I9', 'kept') 105
+   ('25_11', 'I11', 'kept') 209
+   ('25_11', 'I9', 'kept') 52
+   ('25_9', 'I11', 'kept') 166
+   ('25_9', 'I9', 'kept') 39
