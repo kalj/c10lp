@@ -161,6 +161,11 @@ def features(site: str, layout: tuple[int, int], words: list[int]) -> list[str]:
     return [f"{m}.MODE.ROM", f"{m}.PORT_A.WIDTH.X{w}", f"{m}.PORT_A.DEPTH.D{d}", f"{m}.INIT[9215:0] = 9216'h{init:X}"]
 
 
+# the buffers a 512x9 block's data leaves through: data bit k at M4K_BUFFER I(first + k).  Port A for a ROM (and a single-port RAM), port B for
+# a RAM with a read port of its own (#106, 1 Jan: all 34,614 uses in Quartus's builds; our first RAM design used port A's and was wrong)
+FIRST_BUFFER = {"rom": 0, "ram": 18}
+
+
 def block_cells(site: str, layout: tuple[int, int], words: list[int], clock: str, mode: str = "rom") -> tuple[set, set]:
     """(set, clear): the cells a ROM (or a RAM of this mode, MODES) changes from the empty design, with its clock select, without its routes."""
     w, _d = layout

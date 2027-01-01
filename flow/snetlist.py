@@ -100,6 +100,7 @@ def reg_names(top: str) -> dict:
 
 def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, decoded=None) -> str:
     import lutpos
+    import m9kblock
     import sdecode as SD
     r = None
     if decoded and os.path.exists(decoded):
@@ -136,8 +137,10 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         if m and m[1] == "LE_BUFFER":
             b = int(m[5])
             return le_sig(int(m[2]), int(m[3]), 2 * (b // 2), b % 2)
-        if m and m[1] == "M4K_BUFFER" and f"X{m[2]}_Y{m[3]}" in blocks and int(m[5]) < 9:
-            return f"rom_{m[2]}_{m[3]}_q[{m[5]}]"
+        if m and m[1] == "M4K_BUFFER" and (b := blocks.get(f"X{m[2]}_Y{m[3]}")):
+            bit = int(m[5]) - m9kblock.FIRST_BUFFER[b.get("kind", "rom")]
+            if 0 <= bit < 9:                             # another port's buffer: not traced, a problem
+                return f"rom_{m[2]}_{m[3]}_q[{bit}]"
         for nd in (w,) + tuple(seen):
             if nd in pin_of and pin_of[nd] in PINS:
                 return PINS[pin_of[nd]]

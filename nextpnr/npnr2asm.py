@@ -52,6 +52,10 @@ def node(x: int, y: int, w: str):
     m = re.match(r"Q(\d)$", w)                           # M8: an M9K tile's data output / own lines
     if m:                                                # (M10: in the multiplier columns X18 / X34 its DSP_BUFFER)
         return f"DSP_BUFFER_X{x}_Y{y}_N0_I{m[1]}" if x in (18, 34) else f"M4K_BUFFER_X{x}_Y{y}_N0_I{m[1]}"
+    m = re.match(r"RQ(\d)$", w)                          # #106: a RAM's read data, port B's buffers
+    if m:
+        import m9kblock
+        return f"M4K_BUFFER_X{x}_Y{y}_N0_I{m9kblock.FIRST_BUFFER['ram'] + int(m[1])}"
     m = re.match(r"DL(\d+)$", w)                         # M10: a multiplier column's own lines
     if m:
         return f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{m[1]}"

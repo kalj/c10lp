@@ -631,6 +631,24 @@ def main() -> int:
     # a certified way in or out, and nothing but those switches (out/m9k_strict.json, mapping/m9ksites.py); all 9 data
     # bits.  No library paths: each switch joins a wire the fabric already has
     if STRICT and tablefp.rom_on():
+        def m9k_outputs(t, bel, sx, sy, outputs, name):
+            for k, (_buf, vs) in outputs.items():
+                t.create_wire(f"{name}{k}", "M9K_DATA")
+                t.add_bel_pin(bel, f"Q[{k}]", f"{name}{k}", PinType.OUTPUT)
+                for v in vs:
+                    mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", v)
+                    if mm:
+                        lx, ly, kl = map(int, mm.groups())
+                        if (lx, ly) not in labs:
+                            continue
+                        w = f"IL_{lx}_{ly}_{kl}"
+                        if ((sx, sy), w) not in il[(lx, ly, kl)]:
+                            il[(lx, ly, kl)].append(((sx, sy), w))
+                    else:
+                        w = f"PW_{v}"
+                        pw[v].add((sx, sy))
+                    pips[(sx, sy)].add((f"{name}{k}", w))
+
         msites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9k_strict.json")))["sites"].items() if x_["ready"]}
         for site, ms in msites.items():
             sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
@@ -650,26 +668,11 @@ def main() -> int:
                 t.create_wire(f"A{j}", "M9K_ADDR")
                 t.add_bel_pin(bel, f"A[{j}]", f"A{j}", PinType.INPUT)
                 pips[(sx, sy)] |= {(f"ML{ln}", f"A{j}") for ln in lns}
-            for k, (_buf, vs) in ms["outputs"].items():
-                t.create_wire(f"Q{k}", "M9K_DATA")
-                t.add_bel_pin(bel, f"Q[{k}]", f"Q{k}", PinType.OUTPUT)
-                for v in vs:
-                    mm = re.match(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_N0_I(\d+)$", v)
-                    if mm:
-                        lx, ly, kl = map(int, mm.groups())
-                        if (lx, ly) not in labs:
-                            continue
-                        w = f"IL_{lx}_{ly}_{kl}"
-                        if ((sx, sy), w) not in il[(lx, ly, kl)]:
-                            il[(lx, ly, kl)].append(((sx, sy), w))
-                    else:
-                        w = f"PW_{v}"
-                        pw[v].add((sx, sy))
-                    pips[(sx, sy)].add((f"Q{k}", w))
+            m9k_outputs(t, bel, sx, sy, ms["outputs"], "Q")
         print(f"  M9K, strict: {len(msites)} ROM sites, certified switches only", flush=True)
         if tablefp.ram_on():
             # #106, in development (C10LP_RAM106=1): the same blocks as 512x9 RAMs, a second bel in the site's tile (a design has one block):
-            # write address A, read address B, data D, write enable WE, from the block's own lines; outputs as the ROM's
+            # write address A, read address B, data D, write enable WE, from the block's own lines; read data from port B's buffers
             rsites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].items() if x_["ready"] and s_ in msites}
             for site, ms in rsites.items():
                 sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
@@ -686,8 +689,7 @@ def main() -> int:
                     t.create_wire(f"RAM_{pin}", "M9K_ADDR")
                     t.add_bel_pin(bel, pin if pin == "WE" else f"{pin[0]}[{pin[1]}]", f"RAM_{pin}", PinType.INPUT)
                     pips[(sx, sy)] |= {(f"ML{ln}", f"RAM_{pin}") for ln in lns}
-                for k in range(9):
-                    t.add_bel_pin(bel, f"Q[{k}]", f"Q{k}", PinType.OUTPUT)
+                m9k_outputs(t, bel, sx, sy, ms["outputs"], "RQ")       # port B's buffers, not the ROM's
             print(f"  M9K, strict: {len(rsites)} RAM sites", flush=True)
     # M10: embedded multipliers (columns X18 / X34, a site per row): operand pins A0..17 / B0..17 from the column's
     # own lines DL<l> through the port mux (dsp_port.json), learnt taps from R4 / C4 (dsp_taps.json) and output

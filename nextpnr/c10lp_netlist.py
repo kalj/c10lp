@@ -129,8 +129,10 @@ def strict_ram_site(design: dict, rams: dict):
     for pin, a in ram["pins"].items():
         if a.startswith("1'b"):
             raise SystemExit(f"RAM pin {pin} is constant: not supported")
-        if a in ram["data"] or a not in {d["q"] if d["registered"] else d["net"] for d in design.values()} or here["from"].get(pin):
-            # from the block itself, from a pin of the chip, or where only a few LEs reach: through a LUT
+        twice = list(ram["pins"].values()).count(a) > 1
+        if twice or a in ram["data"] or a not in {d["q"] if d["registered"] else d["net"] for d in design.values()} or here["from"].get(pin):
+            # from the block itself, from a pin of the chip, or where only a few LEs reach: through a LUT.  So is a signal two inputs share
+            # (synthesis merges equal registers): each input needs a line of its own, the decoder accepts nothing else
             design[f"ri{pin}"] = dict(mask=0xAAAA, inputs={"DATAA": a}, net=f"ramentry_{pin}", registered=False, q=None, src=f"ramentry_{pin}")
             ram["pins"][pin], exits[f"ri{pin}"] = f"ramentry_{pin}", here["from"].get(pin) or here["drive"]
         elif here["drive"]:
