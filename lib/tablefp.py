@@ -176,6 +176,7 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
             names += ["entry106ram_codes.json", "entry106ram_keys.json", "m9kram_ports.json", "m9kram_strict.json"]
             if os.path.exists(os.path.join(OUT, "entry106ram_seen.json")):     # where a RAM is accepted; no file: nowhere
                 names.append("entry106ram_seen.json")
+            names.append("m9kram_we_routes.json")           # the write enable's routes that Quartus keeps (certify.we_hold)
     if settings(env)["C10LP_FULL_HOPSOLVE"] == "1":
         names.append("hopsolve.json")
     if settings(env).get("C10LP_CARRY") != "0":

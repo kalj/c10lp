@@ -771,7 +771,36 @@ def strict(top: str, m: S.Model | None = None) -> dict:
             for port, src in (d.get("inputs") or {}).items():
                 if isinstance(src, str) and src.startswith(("1'b", "1\'b")):
                     missing.append((f"{inst}.{port}", src, "LUT input tied to a constant (encoding not measured)"))
+    missing += we_hold(top, g["hops"])
     return {"certified": not missing, "counts": out, "missing": missing, "carried": carried(hops, Strict.validated() | st.m9k_seen, own_probe())}
+
+
+def we_hold(top: str, hops, netlist: str | None = None) -> list:
+    """#106 (Kepler, 1 Jan 2027): a RAM's write enable driven by a register over a route so short that Quartus would replace it ("internal hold time
+    guarantees").  Its timing model shows no failure there, so nothing else would tell.  Such a route passes over one wire only if Quartus kept exactly
+    that one (out/m9kram_we_routes.json), and never without a wire; over two or more it does (500 in finished builds, none replaced; the fastest 0.321 ns).
+    A LUT before the write enable: no case (610 paths, the smallest slack 0.407 ns).  Returns entries for strict()'s `missing`."""
+    import json as _j
+    ends = [(u, v) for u, v in hops if v.startswith("M4K_LEFT_CONTROL_INPUT_") and v.endswith("_I11")]
+    if not ends:
+        return []
+    p = netlist or os.path.join(HERE, "out", f"npnr_{top}.json")
+    if not os.path.exists(p):
+        return [(u, v, "not: the write enable's driver isn't known (no netlist)") for u, v in ends]
+    cells = next(iter(_j.load(open(p))["modules"].values()))["cells"].values()
+    drv = {b: c["type"] for c in cells for q, bs in c["connections"].items() if c["port_directions"].get(q) == "output" for b in bs}
+    if all(drv.get(b) == "LUT4" for c in cells if c["type"] == "M9K_RAM" for b in c["connections"].get("WE", ())):
+        return []
+    kept = _j.load(open(os.path.join(HERE, "out", "m9kram_we_routes.json")))["kept"]
+    up = {v: u for u, v in hops}
+    bad = []
+    for line, ctl in ends:
+        path = [line]
+        while path[0] in up and not path[0].startswith("LE_BUFFER") and len(path) < 50:
+            path.insert(0, up[path[0]])
+        if not path[0].startswith("LE_BUFFER") or len(path) < 3 or len(path) == 3 and "->".join(path) not in kept:
+            bad.append((path[-2] if len(path) > 1 else line, line, "not: too fast a route to a RAM's write enable, or one not measured (hold time, #106)"))
+    return bad
 
 
 def own_probe() -> set:
