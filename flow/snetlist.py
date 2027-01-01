@@ -424,14 +424,16 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
               "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
     cells = {c["type"] for c in json.load(open(net or f"out/{top}.json"))["modules"][top]["cells"].values()}
-    rom = bool(cells & {"C10LP_M9K_ROM", "C10LP_M9K_RAM"})
+    rom = bool(cells & {"C10LP_M9K_ROM", *srcrom.RAMS})
     if "C10LP_M9K_RAM" in cells:
         models += "read_verilog -overwrite yosys/c10lp_m9kram_sim.v; "
+    if "C10LP_M9K_RAMW" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9kramw_sim.v; "
     if "C10LP_M9K_ROM" in cells:
         models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
     load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
             f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; "
-            f"{srcrom.MODEL_X if 'C10LP_M9K_RAM' in cells else ''}flatten; memory -nomap; memory_map; opt_clean; splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
+            f"{srcrom.MODEL_X if cells & set(srcrom.RAMS) else ''}flatten; memory -nomap; memory_map; opt_clean; splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
 
     def run(cmd, limit=limit, load=None):
         try:
