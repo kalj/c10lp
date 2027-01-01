@@ -744,7 +744,7 @@ def strict(top: str, m: S.Model | None = None) -> dict:
     m = m or S.Model()
     st = Strict(m)
     g = grade(top, m)
-    out = collections.Counter()
+    out, hops = collections.Counter(), {}
     missing = []
     for (u, v), tag in g["hops"].items():
         # the pin path library ("iolib") proves a path exists (Quartus routed it), not the bits of its hops: those are
@@ -759,6 +759,7 @@ def strict(top: str, m: S.Model | None = None) -> dict:
             cells_ = g["cells"].get((u, v))
         r = st.status(u, v, cells_, tag)
         out["unmeasured" if r == "not measured" else r] += 1
+        hops[u, v] = r
         if r.startswith("not"):
             missing.append((u, v, tag if r == "not measured" else r))
     # a LUT input tied to a constant (a register fed by a constant: a pass-through LUT on 1'b1 / 1'b0): its encoding
@@ -770,7 +771,30 @@ def strict(top: str, m: S.Model | None = None) -> dict:
             for port, src in (d.get("inputs") or {}).items():
                 if isinstance(src, str) and src.startswith(("1'b", "1\'b")):
                     missing.append((f"{inst}.{port}", src, "LUT input tied to a constant (encoding not measured)"))
-    return {"certified": not missing, "counts": out, "missing": missing}
+    return {"certified": not missing, "counts": out, "missing": missing, "carried": carried(hops, Strict.validated() | st.m9k_seen, own_probe())}
+
+
+def own_probe() -> set:
+    """Switches a probe confirmed at their own position: out/position_confirmed.json, and docs/goal_d/probed_own.json.gz (#56), which only this note reads."""
+    import gzip
+    import json as _j
+    p = os.path.join(HERE, "docs", "goal_d", "probed_own.json.gz")
+    return set(Strict.position_confirmed()) | (set(_j.load(gzip.open(p))["confirmed"]) if os.path.exists(p) else set())
+
+
+def carried(hops: dict, identical, probed) -> list:
+    """Of a certified design's switches {(u, v): status}, those without evidence at their own position (Kepler, #56 and #106, 1 Jan 2027): used in no
+    design identical to Quartus's build, confirmed by no probe there, and not measured there either: the code comes from a rule, or from the same
+    kind of switch elsewhere.  Plus a memory block's switches that no identical design has used, whatever their measurement."""
+    return sorted(f"{u}->{v}" for (u, v), r in hops.items() if f"{u}->{v}" not in identical and f"{u}->{v}" not in probed and not r.startswith("not")
+                  and (r.startswith(("rule", "solved for its class", "measured for its class", "measured (pooled corner)")) or "not yet used in an identical design" in r and "sweep, dual;" in r))
+
+
+def carried_note(names: list, show: int = 12) -> str:
+    if not names:
+        return "evidence: every switch was used in a design identical to Quartus's build, or measured at its own position"
+    return (f"NOTE: {len(names)} switches have no evidence at their own position (a rule, or a code measured elsewhere), or belong to a memory block and "
+            f"no identical design has used them: {', '.join(names[:show])}" + (f" ... and {len(names) - show} more" if len(names) > show else ""))
 
 
 CLEAR_FANOUT_WARN = 2      # registers on one async clear (issue #38: Quartus promoted such a clear to a global network
@@ -858,6 +882,7 @@ def main() -> int:
         if len(r["missing"]) > 20:
             print(f"  ... and {len(r['missing']) - 20} more")
         if r["certified"]:
+            print(carried_note(r["carried"]))
             for w in clear_warnings(sys.argv[2]):
                 print(w)                                 # (a NOTE when the netlist is missing; design.py shows both)
         if r["certified"] and os.environ.get("C10LP_RIM_RULE") == "0":
