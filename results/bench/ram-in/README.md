@@ -146,3 +146,35 @@ The procedure is the one of `../../m9kroutes/in_entry/` on these builds. `script
 **Stop rule (Tycho):** a switch whose code differs between rows, or that reads set in a build that doesn't use it, is left out and listed, never repaired. At X13 neither occurs: no class has codes differing between rows, and no switch has a dual above 0.
 
 Its file (`x13_entry_candidates.json.gz` at 1b9de11) had the same format as `../../m9kroutes/in_entry/entry_candidates_v3.json.gz` (class code, sweep, dual, uses, witness builds, pooled far test with rates, verdict and reason per hop).
+
+## Out of the block: port B read data, M4K_BUFFER I18..I26 (1 Jan 02:50)
+
+**Why (Tycho):** a RAM's read data bit k leaves through M4K_BUFFER I(18+k) in all 34,614 uses of his 3,846 sdpold + 30 sdpany builds. A ROM uses I(k).
+
+**Procedure:** the ROM out entry's, on the RAM builds (ramp 200-499 + forced + top-up).
+- Even seeds measure (routes/A, gA, fA: 2,340 builds); odd seeds test (routes/B, gB, fB: 2,155 builds).
+1. **Codes:** `scripts/ramout_codes.py`, a copy of mapping/m9kcodes.py at ae005aa. Changes: .rbf files from several folders; only hops out of I18..I26.
+   - 72 of the 207 used hops had no measuring window: their destination has no known source in out/exists_hops. 70 are R4 wires three columns left of the block (R4_X10 / R4_X22), carrying 8,950 uses.
+   - For those, the window is the frames of the ROM entry's measured codes into wires of the same kind, column and row (m9k_codes_out_own), +-2, and **all bytes**. The ROM's bytes +-2 or +-10 missed them: e.g. X13_Y9 I24 -> R4_X10_Y9 I28 has its code at (781,86,5) (782,87,5), below the ROM's bytes.
+   - Such hops are marked "window" in the codes.
+   - Control A (undriven fake hop) PASS 5/5. Control B: no other source into the same destinations with a code, so 0/0.
+   - Then mapping/m9kown.py with table_20dfaa0. Result: 150 two-cell codes with >= 10 uses; 1 empty (I25 -> R4_X10_Y9 I22, 308 uses).
+2. **Sweep, site dual, all-site dual, far search:** `scripts/ramoutentry.py`, a copy of m9kh-run/outentry.py; the site tests as m9kholdout.py, inline.
+   - Class code = the site's own 2-cell code. All-site dual K >= 1,846.
+3. **Pooled far test, third cell, claims:** `scripts/rampool_out.py`, a copy of pool3.py MODE out with the int fix.
+   - Class key pooled over the rows (no y mod 4). The RAM output codes join the claims.
+4. **entry106:** the 10 entry106 switches out of I18..I26 at the six positions. 9 are used in these builds, **all 9 with the same code**. The 10th (X25_Y11 I19 -> R4_X26_Y11 I5) is not used here.
+
+**Result: not enough.** Tycho's bar is, at each X13 position, every buffer with >= 2 switches in, to different destinations. No buffer reaches it.
+
+| | in | out: class too small to pool | third cell | surviving cells | < 3 test uses |
+|---|---|---|---|---|---|
+| X13 | **15** | 52 | 6 | 6 | 1 |
+| X25 | **3** | 52 | 15 | 0 | 0 |
+
+- **X13 in:** each row has one switch per buffer I18, I21, I23, I25 (LI_X14, lines 25 19 16 21) and I26 (LI_X12 line 12). I19, I20, I22 and I24 have none.
+- **X25 in:** I26 -> LI_X24 line 12 at each row.
+- **Why the R4 switches can't pool:** the main R4 destination of a buffer is a different R4 track at each row. E.g. X13 I18 -> R4_X10 I30 at Y9, I27 at Y10, I33 at Y11. The class key holds the track index, so each class has one site.
+  - The ROM entry pooled by y mod 4 over 28 rows. Y9, Y10 and Y11 are three different y mod 4.
+- **Third cell / surviving cells:** these hit the LI_X14 switches of I19, I20, I22 and I24, and most LI_X26 ones at X25. They are out as the stop rule says.
+- Per buffer, the destinations Quartus uses with their (measurement / test) uses and verdicts: `out_short.txt`.
