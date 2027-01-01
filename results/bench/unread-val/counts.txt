@@ -1,0 +1,4 @@
+sanity 9 {'certified, identical': 9} memories per design {0: 9}
+a 200 {'certified, identical': 196, 'refused: netlist: RAM pin D constant: not supported': 4} memories per design {0: 200}
+b 200 {'certified, identical': 192, 'refused: netlist: RAM pin D constant: not supported': 8} memories per design {0: 200}
+c 200 {'certified, NOT COMPARED': 1, 'certified, identical': 189, 'refused: netlist: RAM pin D constant: not supported': 10} memories per design {2: 134, 3: 66}

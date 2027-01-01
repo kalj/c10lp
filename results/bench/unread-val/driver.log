@@ -1,0 +1,10 @@
+2027-01-01 12:25:44 start 9 from 880000 --jobs 14, RV_RES=out/unread_sanity.json (RV_UNREAD=1 RV_MULTI= RV_RAM=1 RV_MIX= RV_NARROW=1 RV_SHALLOW=1 RV_COMB=1)
+2027-01-01 12:26:44 romval rc=0: 9 designs, 9 certified, 9 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 12:26:44 sanity: ok 9 9 9
+2027-01-01 12:26:44 start 200 from 882000 --jobs 14, RV_RES=out/unread_a.json (RV_UNREAD=1 RV_MULTI= RV_RAM=1 RV_MIX= RV_NARROW=1 RV_SHALLOW= RV_COMB=1)
+2027-01-01 12:38:05 romval rc=0: 200 designs, 196 certified, 196 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 12:38:05 start 200 from 883000 --jobs 14, RV_RES=out/unread_b.json (RV_UNREAD=1 RV_MULTI= RV_RAM=1 RV_MIX= RV_NARROW=1 RV_SHALLOW=1 RV_COMB=1)
+2027-01-01 12:48:46 romval rc=0: 200 designs, 192 certified, 192 identical, 0 not compared, 0 false certificates []; sites with an identical design: 6 of 6
+2027-01-01 12:48:46 start 200 from 884000 --jobs 14, RV_RES=out/unread_c.json (RV_UNREAD=1 RV_MULTI=1 RV_RAM=1 RV_MIX= RV_NARROW=1 RV_SHALLOW=1 RV_COMB=1)
+2027-01-01 12:52:47 NOTCOMPARED: rv884035 X13_Y10: certified, not compared, 95 s core bits differing 7 (bits kept local);
+2027-01-01 13:03:27 romval rc=0: 200 designs, 190 certified, 189 identical, 1 not compared, 0 false certificates []; sites with an identical design: 6 of 6
