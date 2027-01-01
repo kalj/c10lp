@@ -753,7 +753,9 @@ def main() -> int:
                         | {f"PW_{nd}" for nd, pads in pw.items() if pad in pads}):
             t.create_wire(w, "IO_PATH")
         for s_, d_ in sorted(pips[pad]):
-            t.create_pip(s_, d_, timing_class=pip_class(s_, d_))
+            # C10LP_PREFER, validation only, as for the LABs below: a switch into a RAM block's line (benny's pilot: never priced here)
+            low = d_.startswith("ML") and s_.startswith("PW_") and f"{s_[3:]}->LOCAL_INTERCONNECT_X{pad[0]}_Y{pad[1]}_N0_I{d_[2:]}" in PREFER
+            t.create_pip(s_, d_, timing_class=pip_class(s_, d_) + ("_P" if low else ""))
     # PW wires that join a database node (R4, C4, LE buffer: added to those nodes below) or span pad tiles
     pw_extra = collections.defaultdict(list)            # node name -> [NodeWire] to add
     for nd, pads in pw.items():
