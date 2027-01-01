@@ -373,3 +373,24 @@ the X13 entry file (`setupcmp.sh`; `cmp.sh` runs both at once, --jobs 7 each, st
 |---|---|---|---|---|
 | c5 (tables c8bda2e1dee94274) | 100 of 100 | 100 | 0 | mean 22 s per design; 621 s wall for all 100 |
 | old (tables 6ee0dc248b5b141c) | 5 of 5 done | 5 | 0 | 474-624 s per design; stopped after 5 done (09:54, Tycho), not counted as failures |
+
+## Evidence table from the benchmark RAM designs: `entry106ram_seen_bench.json` (Kepler's review, Tycho 1 Jan 11:15)
+
+`mapping/m9kused.py --ram --table` from research/106-ram 6f63ecd9 (C10LP_GOALD=1 C10LP_RAM106=1), in a scratch copy (`git archive 6f63ecd9`
+with links to the designs' files; no checkout written to). It has the same form as out/entry106ram_seen.json on the branch.
+
+| batch | certified + identical | in the table |
+|---|---|---|
+| ram-val b1 (c10lp-ram106) | 536 | 536 |
+| ram-small-val a, b, sanity (c10lp-rs106) | 297 + 281 + 12 | 590 |
+| ram-narrow-val b1 + sanity | 295 + 12 | 0: files gone |
+| ram-comb-val 9-bit, narrow, sanity | 254 + 276 + 22 | 0: files gone |
+
+- **1,126 designs, 0 left out by m9kused** (each compared identical again, and its switches belong to its file).
+- 6 positions for 512 words (X13_Y11 37 designs, the others 99-100) and 6 for 16-256 words (96-100 each).
+- 547 of the 1,048 RAM entry switches are used (the committed table has 407), and 2,372 port codes.
+- **Missing: the 825 designs of ram-narrow-val and ram-comb-val.** Their worktrees (c10lp-rnv106, c10lp-rc106) were retired at 10:04 this
+  morning (retire.sh, after their results were pushed), and their ypnr_*, quartus_*_forced.rbf and decoded_*.pkl went with them. The records
+  are still in results/bench/ram-narrow-val and ram-comb-val. Getting these designs back needs a rebuild (romval, same seeds).
+- One table, not two joined with --merge: m9kused writes a table only when some design has 512 words, which ram-small-val's don't. So both
+  sets went into one scratch copy (their design names don't overlap).
