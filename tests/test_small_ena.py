@@ -48,8 +48,22 @@ with tempfile.TemporaryDirectory() as td:
             left = {str(x["connections"]["ena"]) for x in c.values() if x["type"] == "dffeas"} - {"['1']"}
             check(f"{words} words starting at {start}: no small enable left, the counter keeps its own", design.small_enables(c.values()) == 0 and len(left) == 1, left)
             r = S.prove_source(v, "t", net, limit=120)
-            # a memory that starts at 1 is stored inverted: with or without this step the proof can't pair its registers (#114)
-            check(f"{words} words starting at {start}: " + ("no difference from the source" if start else "equal to the source"), r[0] is not False if start else r[0] is True, r[:2])
+            check(f"{words} words starting at {start}: equal to the source", r[0] is True, r[:2])
+    # a memory with other contents than 0 (#114): each register that starts at 1 is stored inverted, and the proof pairs it with its inverse
+    begin = "for (k = 0; k < 16; k = k + 1) m[k] = 1;"
+    words = [(5 * i + i // 4) % 4 for i in range(16)]
+    text = lambda w: src(16, 1).replace(begin, "begin " + " ".join(f"m[{i}] = {x};" for i, x in enumerate(w)) + " end")  # noqa: E731
+    assert begin in src(16, 1) and len(set(words)) == 4
+    open(v, "w").write(text(words))
+    synth(f"{design.ONLY_INIT0}; ")
+    r = S.prove_source(v, "t", net, limit=120)
+    check("16 words with different contents: equal to the source", r[0] is True, r[:2])
+    for i, bit in ((0, 1), (9, 2)):
+        open(v, "w").write(text([x ^ bit if j == i else x for j, x in enumerate(words)]))
+        r = S.prove_source(v, "t", net, limit=120)
+        check(f"control, word {i} starts with another value in the source: not equal", r[0] is False, r[:2])
+    open(v, "w").write(src(32, 0))
+    synth(f"{design.ONLY_INIT0} -mince {design.FEW + 1}; ")
     d = json.load(open(net))
     hit = next(x for x in d["modules"]["t"]["cells"].values() if x["type"] == "cyclone10lp_lcell_comb" and len({str(b) for p, b in x["connections"].items() if p.startswith("data")} - {"['1']", "['0']"}) == 3)
     m = hit["parameters"]["lut_mask"]
