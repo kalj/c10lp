@@ -34,6 +34,7 @@ def write(on, off=(), buf=base):
 
 T = json.load(open(os.path.join(HERE, "out", "m9kram_ports.json")))
 rnd = random.Random(1063)
+D.ram_sites = lambda small=False: set()                   # as without evidence, whatever out/entry106ram_seen.json has
 for site, rc in (("X25_Y10", (21, 10)), ("X13_Y15", (13, 15))):
     D.SITES = [site]
     words = [rnd.randrange(512) for _ in range(512)]

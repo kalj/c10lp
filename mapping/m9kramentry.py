@@ -5,7 +5,7 @@
   m9kramentry.py CANDIDATES.json.gz [...] [--switches STRICT_SWITCHES.json]
      -> out/entry106ram_codes.json, out/entry106ram_keys.json, docs/goal_d/existence_m9kram.json.gz, out/m9kram_strict.json
 
-The candidates: benny, results/bench/ram-in/*_candidates.json.gz, held to the ROM entry's rules (entrym9k.why_not).  Every code into a wire or a
+The candidates: benny, results/bench/ram-in/ (x13_entry_candidates_c5, x25_entry, x13_out, x25_out), held to the ROM entry's rules (entrym9k.why_not).  Every code into a wire or a
 line is checked against the released table (mapping/wireblock.py), which replaces the files' "ROM-window check": that one compared with codes
 nobody had vetted.  A switch out for that reason only is judged again; one whose wire has no released input is listed under "alone".  Only switches into the
 block's lines, from a line to the write enable, and out of the read port's buffers are taken; one the ROM entry already has must have the same code.  A line may carry the write enable at a position only if its

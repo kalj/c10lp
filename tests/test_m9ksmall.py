@@ -90,7 +90,13 @@ for site, rc, depth in (("X25_Y10", (21, 10), 256), ("X13_Y15", (13, 15), 64), (
         check(f"{depth} words: contents out of reach refused", decode(write(*block(w=[1] + words[1:])))["problems"])
     check(f"{depth} words: contents in column 9 refused", decode(write(*block(w=words[:-1] + [words[-1] | 512])))["problems"])
     os.environ["C10LP_RAM_TRIAL"] = "0"
-    check(f"{depth} words: without an identical design of this layout, refused", any("no certified RAM identical" in p for p in decode(good)["problems"]))
+    real = D.ram_sites
+    for which, sites, want in (("without an identical design: refused", lambda small=False: set(), True),
+                               ("with one of 512 words only: refused", lambda small=False: set() if small else {site}, True),
+                               ("with one of this layout: accepted", lambda small=False: {site} if small else set(), False)):
+        D.ram_sites = sites
+        check(f"{depth} words: {which}", any("no certified RAM identical" in p for p in decode(good)["problems"]) == want)
+    D.ram_sites = real
     os.environ["C10LP_RAM_TRIAL"] = "1"
 
 SRC = """module d(input K, input A, input B, output Q);
