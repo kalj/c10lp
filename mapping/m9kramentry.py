@@ -5,7 +5,9 @@
   m9kramentry.py CANDIDATES.json.gz [...] [--switches STRICT_SWITCHES.json]
      -> out/entry106ram_codes.json, out/entry106ram_keys.json, docs/goal_d/existence_m9kram.json.gz, out/m9kram_strict.json
 
-The candidates: benny, results/bench/ram-in/*_entry_candidates.json.gz, held to the ROM entry's rules (entrym9k.why_not).  Only switches into the
+The candidates: benny, results/bench/ram-in/*_candidates.json.gz, held to the ROM entry's rules (entrym9k.why_not).  Every code into a wire or a
+line is checked against the released table (mapping/wireblock.py), which replaces the files' "ROM-window check": that one compared with codes
+nobody had vetted.  A switch out for that reason only is judged again; one whose wire has no released input is listed under "alone".  Only switches into the
 block's lines, from a line to the write enable, and out of the read port's buffers are taken; one the ROM entry already has must have the same code.  A line may carry the write enable at a position only if its
 switch into the block's control input passed there, too, with the code the assembler writes (out/m9kram_ports.json: the line's two cells and
 the one that selects the write enable).  Per position:
@@ -35,6 +37,7 @@ def main() -> int:
     import m9kblock
     import m9ksites as MS
     import switchmodel
+    import wireblock
     FIRST = m9kblock.FIRST_BUFFER["ram"]
     a, table = sys.argv[1:], os.path.join(OUT, "strict_switches_goald.json")
     if "--switches" in a:
@@ -43,10 +46,15 @@ def main() -> int:
         del a[i:i + 2]
     load = lambda f: json.load(open(os.path.join(OUT, f)))  # noqa: E731
     model, ports, rom, romsites = switchmodel.Model(), load("m9kram_ports.json"), load("entry106_codes.json"), load("m9k_strict.json")["sites"]
-    take, left, we = {}, collections.Counter(), collections.defaultdict(set)
+    take, left, we, alone = {}, collections.Counter(), collections.defaultdict(set), []
+    released = [tuple(h.split("->")) for h in json.load(open(table)) if "->" in h]
+    blocks = wireblock.Blocks({(u, v): rom.get(f"{u}->{v}") or model.bits(u, v) for u, v in released if wireblock.WIRE.match(v)})
     norm = lambda c: sorted(map(tuple, c))  # noqa: E731
     for h, e in (x for f in a for x in json.load(gzip.open(f, "rt"))["hops"].items()):
         m, w, q = LINE.match(h), WE.match(h), OUTS.match(h)
+        if e.get("verdict") == "out" and str(e.get("reason")).startswith("ROM-window check") \
+                and all(x["result"] == "contradicted" for x in e.get("claims by other hops' measured codes") or []):
+            e = {**e, "verdict": "in"}                   # every other condition is tested again below
         r = "another control input or output" if not (m or w or q and 0 <= int(q[2]) - FIRST < 9) else entrym9k.why_not(h, e, model)
         if not r and h in rom and norm(rom[h]) != norm(e["class code"]):
             raise SystemExit(f"{h}: another code than in the ROM entry")
@@ -56,6 +64,12 @@ def main() -> int:
                 r = "write enable: the line's own code is one cell, part of other lines' codes"
             elif norm(m9kblock.cell(w[1], tuple(c)) for c in code + ports["write enable"]) != norm(e["class code"]):
                 raise SystemExit(f"{h}: another code than out/m9kram_ports.json has")
+        if not r and not w:
+            ok, how = blocks.check(*h.split("->"), e["class code"])
+            if not ok:
+                r = how
+            elif how == wireblock.ALONE and h not in rom:
+                alone.append(h)
         if r:
             left[r] += 1
         elif w:
@@ -95,12 +109,12 @@ def main() -> int:
         raise SystemExit(f"m9kramentry: {len(take)} switches, {len(sites)} positions with a write enable; left out: {dict(left.most_common())}")
     about = "#106: RAM in the M9K blocks (in development, C10LP_RAM106=1): mapping/m9kramentry.py"
     json.dump({"_about": about, **{h: t["cells"] for h, t in sorted(take.items())}}, open(os.path.join(OUT, "entry106ram_codes.json"), "w"), indent=0)
-    json.dump({"_about": about, "keys": {}, "heldout": dict(sorted(take.items()))}, open(os.path.join(OUT, "entry106ram_keys.json"), "w"), indent=0)
+    json.dump({"_about": about, "keys": {}, "heldout": dict(sorted(take.items())), "alone": sorted(alone)}, open(os.path.join(OUT, "entry106ram_keys.json"), "w"), indent=0)
     json.dump({"_about": about, "sites": sites}, open(os.path.join(OUT, "m9kram_strict.json"), "w"), indent=0)
     with gzip.GzipFile(os.path.join(HERE, "docs", "goal_d", "existence_m9kram.json.gz"), "wb", mtime=0) as f:
         f.write(json.dumps({"_what": "Switches into the M9Ks' lines routed by Quartus in >= 10 measurement and >= 10 held-out RAM builds (#106; benny, "
                                      "results/bench/ram-in)", "exists": sorted(take), "refused": {}}).encode())
-    print(f"{len(take)} switches taken; left out: {dict(left.most_common())}")
+    print(f"{len(take)} switches taken, {len(alone)} of them into a wire with no released input; left out: {dict(left.most_common())}")
     for s, x in sites.items():
         print(s, "ready" if x["ready"] else f"not ready ({', '.join(x['missing'])})", "fewest lines:", sorted((len(c), p) for p, c in x["pins"].items())[:4], "through a LUT:", sorted(x["from"]))
     return 0
