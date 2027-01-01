@@ -1,0 +1,38 @@
+{
+ "pips": 602,
+ "control_each_stream": {
+  "s1": "code cell not set / far cell set in every honoured build, in no control: the code lacks it",
+  "s2": "code cell not set / far cell set in every honoured build, in no control: the code lacks it",
+  "s3": "code cell not set / far cell set in every honoured build, in no control: the code lacks it"
+ },
+ "probe": {
+  "confirmed / u's": 584,
+  "confirmed / far bits refuted": 13,
+  "far side undecided / undecided: driver's bits, shown": 4,
+  "far side undecided / undecided, leaves the #56 entry": 1
+ },
+ "driver_test": {
+  "clean: u has no certified driver": 193,
+  "clean: off with another driver": 253,
+  "open: only one driver seen, and u has certified drivers": 135,
+  "clean: the far bits are in a certified driver's feature bits": 3
+ },
+ "driver_test_partial_note": 120,
+ "usable_controls_ge4_and_targets_ge2": 584,
+ "far_bit_set_in_build_without_u_and_v": 0,
+ "part1": {
+  "u_bits": 1048,
+  "in_no_feature_bits": 954,
+  "drivers_of_those_bits": "all 797 have no feature bits (category a); none coded, none certified",
+  "multi_driver_bits": 292,
+  "driver_bit_pairs": {
+   "set_in_every_build": 1290,
+   "set_in_no_build": 1001
+  },
+  "never_set_with": {
+   "code_less": 856,
+   "coded_not_certified": 26,
+   "certified": 119
+  }
+ }
+}
