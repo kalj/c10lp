@@ -36,3 +36,5 @@ Per chunk two runs side by side: A (--nets 20 --pack 5), B (--nets 30 --pack 4),
   | hole (an end in or next to X1-10, Y14-20) | 85 (70 with a certified PIP into v) | 0 | 0 |
 - **Hole PIPs are reported apart, as not coverable for now**: 85 PIPs in 45 keys.
 - **v3 of check (b)** (code reading (a), see reuse-c4r4/README.md): only certified routed PIPs may explain. Judged on the audit PIPs beside v2; the count of PIPs whose verdict changes goes in the report.
+- **v3 frozen** (2 Jan ~06:10, before any of the round's answers are read): cconf3.py sha256 01da54bf = cconf2.py (v2, 1c59c868) with one change: routed PIPs explain box bits only if certified on master 1895d23. The fixed "covered" definition above uses v2; v3 is reported beside it, with the count of PIPs whose verdict differs.
+- The 2 development false rejections of v2 (C4->R4 reuse): each has 1 corpus build and 1 unexplained cell in the +1 ring with no routed PIP's model bits near it; one build routes an unpriced rim PIP out of v. Read as "needs a probe", not a flaw; no change to v2 or v3.
