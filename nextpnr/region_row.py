@@ -13,6 +13,14 @@ LES = [n for n in range(16) if not (STRICT and n in (13, 15))]
 
 
 _BELS = None
+# #115, trial, off by default: C10LP_POOR="N:file", file = {"x,y": [LAB input lines that the chip's middle reaches over certified PIPs, ...]}:
+# LABs with fewer than N stay empty, unless a cell has no other LAB
+_n, _f = (os.environ.get("C10LP_POOR") or ":").split(":", 1)
+POOR = {tuple(map(int, k.split(","))) for k, v in json.load(open(_f)).items() if v[0] < int(_n)} if STRICT and _f else set()
+
+
+def rich(labs):
+    return [e for e in labs if (e[0], e[1]) not in POOR] or labs
 
 
 def add_lab(region, x, y, les=LES):
@@ -36,7 +44,7 @@ if STRICT:
     ctx.createRectangularRegion("c10lp_region", 0, 29, 0, 29)
     for x in range(x0, x1 + 1):
         for y in range(y0, y1 + 1):
-            add_lab("c10lp_region", x, y)
+            (x, y) in POOR or add_lab("c10lp_region", x, y)
 else:
     ctx.createRectangularRegion("c10lp_region", x0, y0, x1, y1)
 per = json.load(open(os.environ["C10LP_CELL_REGIONS"])) if os.environ.get("C10LP_CELL_REGIONS") else {}
@@ -70,25 +78,25 @@ for i, (c, labs) in enumerate(sorted(per.items())):
     else:
         ctx.createRectangularRegion(names[c], labs[0][0], labs[0][1], labs[0][0], labs[0][1])
         rest = labs[1:]
-    for e in rest:
+    for e in rich(rest):
         add_lab(names[c], e[0], e[1], [e[2]] if len(e) == 3 else starts.get(c, ALL_LES if c in chain else LES))
 if chain and STRICT:
     ctx.createRectangularRegion("c10lp_chain_region", 0, 29, 0, 29)
     for x in range(x0, x1 + 1):
         for y in range(y0, y1 + 1):
-            add_lab("c10lp_chain_region", x, y, ALL_LES)
+            (x, y) in POOR or add_lab("c10lp_chain_region", x, y, ALL_LES)
 if starts and STRICT:
     for les in {tuple(v) for v in starts.values()}:
         r = f"c10lp_start_{les[-1]}"
         ctx.createRectangularRegion(r, 0, 29, 0, 29)
         for x in range(x0, x1 + 1):
             for y in range(y0, y1 + 1):
-                add_lab(r, x, y, les)
+                (x, y) in POOR or add_lab(r, x, y, les)
 if two["cells"]:
     ctx.createRectangularRegion("c10lp_two_region", 0, 29, 0, 29)
     for x in range(x0, x1 + 1):
         for y in range(y0, y1 + 1):
-            add_lab("c10lp_two_region", x, y, [n for n in LES if (x, y, n) not in weak])
+            (x, y) in POOR or add_lab("c10lp_two_region", x, y, [n for n in LES if (x, y, n) not in weak])
 for name, cell in ctx.cells:
     if cell.type in ("LUT4", "DFF"):
         own = name[2:] if name.startswith("r_") else name
