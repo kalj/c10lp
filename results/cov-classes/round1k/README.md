@@ -49,7 +49,7 @@ Per chunk two runs side by side: A (--nets 20 --pack 5), B (--nets 30 --pack 4),
   - the frozen version is the control: where its prediction differs from the tile version's, v3 must reject it. The report gives how many it rejects, accepts and can't decide. If it accepts many, the check can't tell the two apart and the confirmation is worth little.
 - Read so far: no v2 / v3 output (the four corpus checks were started at 12:38 and none had written output when this note was written).
 - Not part of this: no table entry and no certificate; the evidence rule is Karl's.
-- **Split by column gap (Tycho 2 Jan ~12:48), fixed 12:50 before any v3 output is read** (no corpus-check output existed at 12:47). The reuse tests never tested reuse across different column gaps: in every key the offset was the same at all positions. So the v3 chain on covt/ is reported in two groups:
+- **Split by column gap (Tycho 2 Jan ~12:48), fixed 12:48 before any v3 output is read** (no corpus-check output existed at 12:47). The reuse tests never tested reuse across different column gaps: in every key the offset was the same at all positions. So the v3 chain on covt/ is reported in two groups:
   - (a) PIPs with the same gap (C4's column frames to R4's column frames) as all their learning positions: 10,486 PIPs;
   - (b) PIPs with a gap that only some of their learning positions have: 5,282 PIPs (none has a gap that no learning position has).
   - For each: PIPs in, agree, undecidable, no box, rejected, covered. The stop rule above applies to (b) as well; the split only describes the result and loosens nothing.
