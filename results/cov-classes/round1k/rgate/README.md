@@ -24,5 +24,11 @@ Tycho: reusegate.py changed to 57c227d (sha256 c1dc56194ccce667): kind and place
   - a probe or check spoke against them 2,920: assoc.py cell(s) recorded (a cell set with the PIP in every corpus build, not explained; confirmed or not yet measured) 2,677; class key contradicted (#71 point 0, r3-226) 127; refused by Quartus in forced builds (#72 and RCF errors) 52; corpus check flags a cell owned by no code (#71, r3-242 / r3-244) 24; code outside its mux block (muxcheck) 22; shares a cell with the baseline's own D5 driver (#109) 12; only in the router's graph (#74) 5; a cell no code owns (#69 part B) 1.
   - held_class_keys (12 class keys) is not read by reusegate.py.
 
+## Filter at fa7c103 (Kepler's second review; Tycho 2 Jan ~15:38), pushed 15:41
+c10lp-rgate moved to fa7c103 (reusegate.py sha256 52b45e5513881e38) before the records run. Same record format; stricter content (full wire names, "on" a list, a build name once per PIP, two drivers and two continuations, every measured position itself placed, not held, not on a guarded wire; held class keys).
+- records2.py already gives full names, lists and one entry per build; a build without exactly one driver gets driver None, which fa7c103 refuses.
+- rcompare3.py (sha256 cf9b5c2e8f005d60) replaces rcompare2.py (never run): the same comparison against fa7c103, plus the PIPs and classes lost only to the rule on measured positions (refuse() with that one test switched off for the positions), how many of those classes offer another position that passes, and records with a build name twice.
+- Held class keys: out/assoc_hold.json "held_class_keys" (12 keys) are written as classsolve.key_of joined with "|", the same format as the round's class keys (certify.py stops if one matches no class). None of the 12 is a round class.
+
 ## Results
 To follow, after the round's tile v3.
