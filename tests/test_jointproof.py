@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""The joint proof (flow/jointproof.py, #96) on a small machine whose state is a number in the source and one register per state in the netlist, so that no
+register of one side equals one of the other.  The search must find a proof, and the check must refuse: a changed netlist (each of 9), a changed set of
+relations (each of 5), and circuits outside the one-clock model (each of 6)."""
+import copy
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(HERE)
+sys.path[:0] = ["flow", "lib"]
+import jointproof as J  # noqa: E402
+
+GOLD = """module gold(input K, input A, input B, output Q, output [1:0] P);
+  reg [1:0] s = 0; reg [1:0] n = 0;
+  always @(posedge K) begin
+    case (s) 0: if (A) s <= 1; 1: s <= B ? 2 : 0; 2: if (!A) s <= 3; 3: s <= 0; endcase
+    if (s == 2) n <= n + 1;
+  end
+  assign Q = s == 3; assign P = s == 1 ? 2'bxx : n;
+endmodule
+"""
+# z0 is 1 while the machine is NOT in state 0, so that every register starts at 0
+GATE = """module gate(input K, input A, input B, output Q, output [1:0] P);
+  reg z0 = 0, s1 = 0, s2 = 0, s3 = 0; reg [1:0] n = 0;
+  always @(posedge K) begin
+    z0 <= !((!z0 & !A) | (s1 & !B) | s3); s1 <= !z0 & A; s2 <= (s1 & B) | (s2 & A); s3 <= s2 & !A;
+    n <= {n[1] ^ (s2 & n[0]), n[0] ^ s2};
+  end
+  assign Q = s3; assign P = s1 ? {A, 1'b0} : n;
+endmodule
+"""
+ok = True
+
+
+def check(what, good, more=""):
+    global ok
+    ok &= bool(good)
+    print("ok:  " if good else "FAIL:", what, more)
+
+
+def load(td, gold=GOLD, gate=GATE):
+    f = os.path.join(td, "t.v")
+    open(f, "w").write(gold + gate)
+    return f"read_verilog {f}; proc; flatten; opt_clean"
+
+
+def swap(text, a, b):
+    assert text.count(a) == 1, a
+    return text.replace(a, b)
+
+
+with tempfile.TemporaryDirectory() as td:
+    good = J.prove(load(td))
+    check("two encodings of one machine are proven equal", good[0], good[1])
+
+    for what, a, b in (("a state's condition", "s3 <= s2 & !A", "s3 <= s2 & A"), ("the way back", "| s3);", ");"), ("a counter bit", "n[0] ^ s2}", "n[0] | s2}"),
+                       ("an output", "assign Q = s3", "assign Q = s2"), ("a start value", "s2 = 0", "s2 = 1"), ("the input read", "s1 <= !z0 & A", "s1 <= !z0 & B"),
+                       ("an output that is stuck", "assign Q = s3", "assign Q = 0"), ("where the source's x ends", "assign P = s1 ?", "assign P = s2 ?"),
+                       ("the carry", "(s2 & n[0])", "(s1 & n[0])")):
+        r = J.prove(load(td, gate=swap(GATE, a, b)))
+        check(f"a changed netlist isn't proven: {what}", not r[0], r[1][-60:])
+
+    for what, a, b, say in (("falling edge", "always @(posedge K)", "always @(negedge K)", "falling edge"), ("an undriven signal", "assign Q = s3", "wire u; assign Q = s3 ^ u", "nothing drives"),
+                            ("the clock read as data", "assign Q = s3", "assign Q = s3 & K", "clock as data"), ("an output missing", ", output [1:0] P", ", output [0:0] P", "different outputs"),
+                            ("an asynchronous reset in use", "assign Q = s3", "reg r = 0; always @(posedge K or posedge A) if (A) r <= 0; else r <= B; assign Q = s3 ^ r", "asynchronous"),
+                            ("a latch", "assign Q = s3", "reg l; always @* if (A) l = B; assign Q = s3 ^ l", "clock")):
+        r = J.prove(load(td, gate=swap(GATE, a, b)))
+        check(f"outside the model: {what}", not r[0] and say in r[1], r[1][-90:])
+
+    import subprocess
+    f = J.miter(load(td), td)
+    subprocess.run([sys.executable, "flow/jointsearch.py", td], check=True, capture_output=True)
+    rel = json.load(open(os.path.join(td, "rel.json")))
+    check("the relations by themselves pass the check", J.check(f, rel)[0], str({k: len(v) for k, v in rel.items() if k[0] != "_"}))
+
+    def other(change):
+        r = copy.deepcopy(rel)
+        change(r)
+        return J.check(f, r)
+    for what, change in (("no relations at all", lambda r: r.update(never=[], equal=[], mux=[])), ("a false 'never 1'", lambda r: r["never"].append([[0, 0]])),
+                         ("a false 'equal'", lambda r: r["equal"].append([0, 1])), ("a relation that is false at the start", lambda r: r["never"].append([[0, 1]])),
+                         ("a kind the check doesn't know", lambda r: r.update(always=[]))):
+        r = other(change)
+        check(f"the check refuses: {what}", not r[0], r[1][-50:])
+print("PASS" if ok else "FAIL")
+sys.exit(not ok)
