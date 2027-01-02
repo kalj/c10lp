@@ -7,55 +7,107 @@
 The class measurement only supplies what to check.  **The check at the PIP's own position carries the safety** and is never relaxed "because the
 classes were always right" (Kepler, #84).  Everything unknown or missing in a record refuses the PIP.
 
-RECORDS: {pip: {"kind": "C4>R4", "class": key, "src": [x, y], "dst": [x, y],
-                "measured": [{"pos": name, "bits": digest relative to the anchor or null, "runs": equal runs, "flag": open far or extra bit}, ...],
-                "own": {"verdict": "agree" | ..., "builds": [[driver of the source wire, [continuations of the target wire]], ...]},
+RECORDS: {pip: {"class": key, "gap": frames between the two wires' columns, "other_shape": its shape differs from every measured position's (checks/84),
+                "measured": [{"pip": name, "gap": its own, "bits": digest relative to the anchor or null, "runs": equal runs, "flag": an open far or extra bit}, ...],
+                "own": {"verdict": "agree" | ..., "builds": [{"build": name, "driver": of the source wire, "on": [continuations of the target wire]}, ...]},
                 "certified_into": a certified PIP leads into the target wire}}
-AUDIT: {pip: {"kind", "class", "groups": [...], "how": "probe" | "design", "outcome": "equal" | "more" | "missing" | "other" | "unanswered",
-              "own_bits": (designs) no other routed PIP shares one of its bits}}
+AUDIT: {pip: {"how": "probe" | "design", "design": name, "own_bits": (designs) no other routed PIP of the design shares one of its bits,
+              "outcome": "equal" | "more" | "missing" | "other" | "unanswered"}}: every PIP drawn, the unanswered too
+A PIP's kind, place and risky groups come from its name and its record, never from a label in the audit (Kepler's review, 2 January 2027).
 Names and digests only: the feature bits themselves are not needed here.
 """
 import collections
+import gzip
 import json
+import os
+import re
 import sys
 
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("C4>R4", "R4>R4")                   # each further kind needs a reuse test, a corpus check and Karl's word of its own
 X, Y = (3, 36), (2, 27)                      # the interior
-HOLE = (1, 10, 14, 20)                       # x0, x1, y0, y1: the hole at the left and its neighbours
-GROUPS = ("shape", "edge", "two builds")     # where a failure is expected first
-PER_GROUP, MAX_WRONG = 60, 10                # audited per group; bound on the error rate (95%) x PIPs released
+HOLE = (1, 10, 14, 20)                       # x0, x1, y0, y1
+REACH = {"C4": (1, 4), "R4": (4, 1)}         # columns, rows from a wire's name to where it may still lead: a name outside the hole can reach into it
+GROUPS = ("shape", "edge", "two builds", "gap")  # where a failure is expected first
+PER_GROUP, MAX_WRONG = 60, 10                # audited per group (or all there are); bound on the error rate (95%) x PIPs released
+PER_CLASS, PER_DESIGN, UNANSWERED = 10, 50, 0.1  # checks counted per class and per design; share of the draw that may stay unanswered
+OUTCOMES = ("equal", "more", "missing", "other", "unanswered")
+NAME = re.compile(r"([A-Z0-9_]+)_X(\d+)_Y(\d+)_N\d+_I\d+")
 
 
-def outside(p) -> bool:
-    return not (X[0] <= p[0] <= X[1] and Y[0] <= p[1] <= Y[1])
+def ends(pip: str):
+    """((type, x, y) of the source wire, of the target wire), from the name; None if it isn't one."""
+    m = [NAME.fullmatch(w) for w in pip.split("->")]
+    return tuple((w[1], int(w[2]), int(w[3])) for w in m) if len(m) == 2 and all(m) else None
 
 
-def at_hole(p) -> bool:
-    return HOLE[0] <= p[0] <= HOLE[1] and HOLE[2] <= p[1] <= HOLE[3]
+def kind(pip: str) -> str | None:
+    e = ends(pip)
+    return f"{e[0][0]}>{e[1][0]}" if e else None
+
+
+def at_hole(w) -> bool:
+    dx, dy = REACH.get(w[0], (4, 4))
+    return HOLE[0] - dx <= w[1] <= HOLE[1] + dx and HOLE[2] - dy <= w[2] <= HOLE[3] + dy
+
+
+def whole(n) -> bool:
+    return type(n) is int
 
 
 def builds_enough(builds) -> bool:
-    """Three builds, or two with different drivers of the source wire and no continuation of the target wire in common."""
-    b = [(d, frozenset(c)) for d, c in builds]
-    return len(b) >= 3 or len(b) == 2 and None not in (b[0][0], b[1][0]) and b[0][0] != b[1][0] and bool(b[0][1]) and bool(b[1][1]) and not b[0][1] & b[1][1]
+    """Different builds with at least two different drivers of the source wire: three, or two without a continuation of the target wire in common."""
+    b = {}
+    for e in builds:
+        if not (isinstance(e, dict) and isinstance(e.get("build"), str) and e["build"] and isinstance(e.get("driver"), str) and e["driver"] and e.get("on")):
+            return False
+        b[e["build"]] = (e["driver"], frozenset(e["on"]))
+    v = list(set(b.values()))                # the same driver and the same continuations again is one observation
+    if len({d for d, _ in v}) < 2:
+        return False
+    return len(v) >= 3 or len(v) == 2 and not v[0][1] & v[1][1]
 
 
-def refuse(r: dict) -> str | None:
+def held_lists() -> tuple:
+    """(PIPs that reuse must never bring back, guarded wires).  A missing file stops the run."""
+    def load(f):
+        p = os.path.join(HERE, f)
+        return json.load(gzip.open(p) if f.endswith(".gz") else open(p))
+    a = load("out/assoc_hold.json")
+    bad = set(a["held"]) | set(load("out/d1_excluded.json")["excluded"]) | {h for h, e in load("out/hopfix.json").items() if isinstance(e, dict) and e.get("refused")}
+    bad |= {h for h in re.findall(r"[A-Z0-9_]+->[A-Z0-9_]+", json.dumps(load("docs/goal_d/e56_cut.json.gz"))) if ends(h)}
+    wires = set(load("docs/goal_d/guard_wires.json")["wires"])
+    if len(bad) < 90000 or len(wires) < 237:
+        raise SystemExit(f"STOP: the lists of held PIPs look incomplete ({len(bad)} PIPs, {len(wires)} wires)")
+    return bad, wires
+
+
+def refuse(pip: str, r: dict, held: tuple) -> str | None:
     """Why this PIP doesn't qualify; None: it does."""
-    if r.get("kind") not in KINDS:
+    e = ends(pip)
+    if kind(pip) not in KINDS:
         return "kind not covered"
-    ends = (r.get("src"), r.get("dst"))
-    if None in ends or any(outside(p) for p in ends):
+    if any(not (X[0] <= w[1] <= X[1] and Y[0] <= w[2] <= Y[1]) for w in e):
         return "not in the interior"
-    if any(at_hole(p) for p in ends):
+    if any(at_hole(w) for w in e):
         return "at the hole"
+    if pip in held[0]:
+        return "held, cut or refused before"
+    if set(pip.split("->")) & held[1]:
+        return "a guarded wire"
+    if not (isinstance(r.get("class"), str) and r["class"]) or not whole(r.get("gap")) or type(r.get("other_shape")) is not bool:
+        return "record incomplete"
     m = r.get("measured") or []
-    if any(e.get("flag", True) for e in m):
+    if any(q.get("flag") is not False for q in m):
         return "class: open flag"
-    if len({e.get("pos") for e in m if e.get("pos") and e.get("bits") and e.get("runs", 0) >= 2}) < 3:
-        return "class: fewer than 3 positions in two runs"
-    if len({e.get("bits") for e in m}) != 1:
+    if any(kind(q.get("pip") or "") != kind(pip) or not whole(q.get("gap")) for q in m):
+        return "class: a measured position of another kind, or incomplete"
+    if any(not whole(q.get("runs")) or q["runs"] < 2 or not q.get("bits") for q in m) or len({q["pip"] for q in m}) < 3:
+        return "class: fewer than 3 positions, or one not answered in two runs"
+    if len({q["bits"] for q in m}) != 1:
         return "class: positions differ"
+    if r["gap"] not in {q["gap"] for q in m}:
+        return "column distance not measured in the class"
     own = r.get("own") or {}
     if own.get("verdict") != "agree":
         return f"own position: {own.get('verdict') or 'not checked'}"
@@ -66,41 +118,68 @@ def refuse(r: dict) -> str | None:
     return None
 
 
+def groups(pip: str, r: dict) -> set:
+    """The risky groups a PIP that passed refuse() belongs to (it may be in several)."""
+    g = {"shape"} if r["other_shape"] else set()
+    if any(w[1] in X or w[2] in Y for w in ends(pip)):
+        g.add("edge")
+    if len({b["build"] for b in r["own"]["builds"]}) == 2:
+        g.add("two builds")
+    if {q["gap"] for q in r["measured"]} != {r["gap"]}:
+        g.add("gap")
+    return g
+
+
 def release(passed: dict, audit: dict) -> dict:
-    """{kind: (may it be released, why)}.  passed: {pip: record} that refuse() lets through.  One wrong answer stops its kind."""
+    """{kind: (may it be released, why)}.  passed: {pip: record} that refuse() lets through.  One wrong answer stops its kind; a faulty audit stops all."""
+    for p, e in audit.items():
+        text = None if p in passed else "didn't pass the rule (the audit is drawn from those that did)"
+        if text is None and (e.get("outcome") not in OUTCOMES or e.get("how") not in ("probe", "design")
+                             or e["how"] == "design" and not (e.get("design") and type(e.get("own_bits")) is bool)):
+            text = "has an incomplete audit record"
+        if text:
+            return {k: (False, f"STOP, faulty audit: {p} {text}") for k in KINDS}
     out = {}
-    for kind in KINDS:
-        n = sum(r["kind"] == kind for r in passed.values())
-        a = {p: e for p, e in audit.items() if e.get("kind") == kind}
-        wrong = sorted(p for p, e in a.items() if e.get("outcome") not in ("equal", "unanswered"))
-        stray = sorted(set(a) - set(passed))
-        good = {p: e for p, e in a.items() if p in passed and e.get("outcome") == "equal" and (e.get("how") == "probe" or e.get("how") == "design" and e.get("own_bits") is True)}
-        per = {g: sum(g in e.get("groups", ()) for e in good.values()) for g in GROUPS}
-        bound = 3 * n / len(good) if good else float("inf")                          # 0 wrong of k: rate below 3/k at 95%
-        what = f"{n} PIPs, {len(good)} clean checks in {len({e.get('class') for e in good.values()})} classes, at most {bound:.1f} wrong at 95%"
+    for k in KINDS:
+        pool = {p: groups(p, r) for p, r in passed.items() if kind(p) == k}
+        a = {p: e for p, e in audit.items() if p in pool}
+        wrong = sorted(p for p, e in a.items() if e["outcome"] in ("more", "missing", "other"))
+        silent = sum(e["outcome"] == "unanswered" for e in a.values())
+        good, per_c, per_d = [], collections.Counter(), collections.Counter()
+        for p, e in sorted(a.items()):
+            c, d = passed[p]["class"], e.get("design")
+            if e["outcome"] != "equal" or e["how"] == "design" and (e["own_bits"] is not True or per_d[d] >= PER_DESIGN) or per_c[c] >= PER_CLASS:
+                continue
+            per_c[c] += 1
+            per_d[d] += e["how"] == "design"
+            good.append(p)
+        short = {g: (n, need) for g in GROUPS for n, need in [(sum(g in pool[p] for p in good), min(PER_GROUP, sum(g in v for v in pool.values())))] if n < need}
+        bound = 3 * len(pool) / len(good) if good else float("inf")                  # 0 wrong of n: rate below 3/n at 95%
+        what = f"{len(pool)} PIPs, {len(good)} checks counted in {len(per_c)} classes, {silent} unanswered, at most {bound:.1f} wrong at 95%"
         if wrong:
-            out[kind] = False, f"STOP, {len(wrong)} wrong: {', '.join(wrong[:5])}"
-        elif stray:
-            out[kind] = False, f"{len(stray)} audited PIPs didn't pass the rule (the audit is drawn from those that did): {stray[0]}"
-        elif not n:
-            out[kind] = False, "nothing to release"
+            out[k] = False, f"STOP, {len(wrong)} wrong: {', '.join(wrong[:5])}"
+        elif not pool:
+            out[k] = False, "nothing to release"
+        elif silent > UNANSWERED * len(a):
+            out[k] = False, f"too many unanswered: {what}"
         elif bound >= MAX_WRONG:
-            out[kind] = False, f"too few checks: {what}, must be below {MAX_WRONG}"
-        elif min(per.values()) < PER_GROUP:
-            out[kind] = False, f"fewer than {PER_GROUP} checks in a risky group: {per}"
+            out[k] = False, f"too few checks: {what}, must be below {MAX_WRONG}"
+        elif short:
+            out[k] = False, f"too few checks in a risky group (have, need): {short}"
         else:
-            out[kind] = True, what
+            out[k] = True, what
     return out
 
 
 def main() -> int:
     rec = json.load(open(sys.argv[1]))
-    why = {p: refuse(r) for p, r in rec.items()}
-    for k, v in collections.Counter((rec[p].get("kind"), w or "QUALIFIES") for p, w in why.items()).most_common():
+    held = held_lists()
+    why = {p: refuse(p, r, held) for p, r in rec.items()}
+    for k, v in collections.Counter((kind(p), w or "QUALIFIES") for p, w in why.items()).most_common():
         print(f"{v:7d}  {k[0]}: {k[1]}")
     if len(sys.argv) > 2:
-        for kind, (ok, text) in release({p: rec[p] for p, w in why.items() if w is None}, json.load(open(sys.argv[2]))).items():
-            print(f"{kind}: {'may be released' if ok else 'NOT released'}: {text}")
+        for k, (ok, text) in release({p: rec[p] for p, w in why.items() if w is None}, json.load(open(sys.argv[2]))).items():
+            print(f"{k}: {'may be released' if ok else 'NOT released'}: {text}")
     return 0
 
 
