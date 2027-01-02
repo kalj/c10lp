@@ -47,3 +47,8 @@ GO from Tycho at 18:48 (Karl approved the rule at 36d422f, this audit, and the r
   - an open flag is more;
   - a lost status or a PIP absent from a run is an error.
   All pass.
+
+## The order, committed before chunk 1 is judged (19:33; Kepler on #84, comments 8313768356 / 8313785809)
+- order/order_full.json: the full shuffled order of the 8,651 that audit_draw.py used, random.Random("8312765237|C4>R4") over the sorted pool. sha256 81a5afc98044d2d9b0cf5cc8869a10646b6e94b8b0d169abd9d3e05d330e1dfe. Rebuilt and checked: its greedy first part (2,733 under the cap) lies inside draw.json, and the draw is those plus the 39-PIP group top-up.
+- order/next600.json: the next 600 PIPs in that order that aren't drawn yet, under the cap of 10 per class counted together with the draw. sha256 bb1563ac524e591234439818f5bbb7bb2f3de0d51ba0cca2ea297e576c9b67a7. 443 classes; edge 42, gap 220, shape 162.
+- **NOT to be built.** A continuation changes a rule Karl approved; Karl decides. This only makes it possible and checkable.
