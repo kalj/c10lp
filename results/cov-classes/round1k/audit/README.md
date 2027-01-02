@@ -1,0 +1,24 @@
+# The audit's draw for the PIPs the filter lets through (written 2 Jan ~18:40; NOT RUN: no draw and no audit builds until Karl approves and Kepler answers)
+
+- audit_draw.py: per kind, the size comes from the filter's own release rule (reusegate 36d422f, ec8890f0). Counted checks n must satisfy 3 x PIPs / n < 10, so n = floor(0.3 x PIPs) + 1. Other limits:
+  - at most 10 per class (more aren't counted);
+  - at least 60 per risky group, or all of the group;
+  - 50% of the classes;
+  - a margin for unanswered checks (default 5%).
+- Method (the seed is given when the draw is made):
+  - Shuffle the pool (random.Random(SEED|kind)) and take PIPs in that order while their class has fewer than 10.
+  - Each risky group short of ceil(60 / 0.95) = 64 (or all of the group) gets more of its PIPs, in the same order and under the same cap.
+  - The class share is checked, not forced.
+  - Writes draw.json (sorted PIP list) and draw_about.json (counts, hashes of the records, of reusegate and of the draw).
+- The real pool at 36d422f (RECORDS5, computed without drawing):
+  - 8,651 PIPs in 896 classes, all C4->R4.
+  - 2,596 counted checks needed; 2,733 with the 5% margin.
+  - The class cap allows at most 7,761; 448 classes needed.
+  - Groups in the pool: gap 3,240, shape 2,375, edge 793, two builds 99 (so at least 64 of the 99).
+- Dry run (dryrun.py, dryrun.txt, dryrun_about.json): made-up records, not from any build. 900 made-up classes, 12,767 made-up C4->R4 PIPs built to pass refuse().
+  - Drawn: 4,064 (needed 3,831, target 4,033); 864 classes reached (450 needed); groups drawn/pool: shape 1,009/3,267, edge 571/1,765, two builds 64/128, gap 1,426/4,443.
+  - A simulated audit (all equal, 3% unanswered) passes release() with "at most 9.7 wrong at 95%". The same audit with one "more" STOPs its kind.
+- Time estimate, from today's measured probe rates (tiersample, --builds 10 --controls 4, two runs A and B, 12 workers):
+  - The 386 ran A then B (4,135 s): 10.7 s per PIP, so 2,733 PIPs ≈ 8.1 h.
+  - The round ran A and B side by side (about 82 min per 659 PIPs): 7.5 s per PIP, so ≈ 5.7 h.
+  - Judging takes about a minute. With the trial designs running beside it, expect the upper figure.

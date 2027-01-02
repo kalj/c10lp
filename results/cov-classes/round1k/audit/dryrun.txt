@@ -1,0 +1,43 @@
+made-up records 12767 | refuse(): {'QUALIFIES': 12767}
+{
+ "records": "b71980806c0dd2a9",
+ "reusegate": "ec8890f031e18e5b",
+ "seed": "dry-run-seed",
+ "margin": 0.05,
+ "kinds": {
+  "C4>R4": {
+   "pool": 12767,
+   "classes": 900,
+   "counted checks needed": 3831,
+   "target with margin": 4033,
+   "drawn": 4064,
+   "class cap allows at most": 7912,
+   "classes reached": 864,
+   "classes needed": 450,
+   "per group drawn (pool)": {
+    "shape": [
+     1009,
+     3267
+    ],
+    "edge": [
+     571,
+     1765
+    ],
+    "two builds": [
+     64,
+     128
+    ],
+    "gap": [
+     1426,
+     4443
+    ]
+   },
+   "ok": true
+  }
+ },
+ "draw sha256": "cf8262da94011231"
+}
+simulated audit, all equal, 3% unanswered: C4>R4 (True, '12640 PIPs (127 unanswered left out), 3937 checks counted in 863 of 900 classes, at most 9.7 wrong at 95% if errors at different positions of a class are independent')
+simulated audit, all equal, 3% unanswered: R4>R4 (False, 'nothing to release')
+same with one 'more': C4>R4 (False, 'STOP, 1 wrong: C4_X10_Y25_N0_I11->R4_X11_Y25_N0_I44')
+same with one 'more': R4>R4 (False, 'nothing to release')
