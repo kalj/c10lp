@@ -9,6 +9,8 @@ a relation fails or now an output is 1.  Direct CNF, CaDiCaL.  Usage: jcheck.py 
 import sys, json
 from pysat.solvers import Cadical153
 
+def fail(why): raise SystemExit('refused: ' + why)
+
 def read(f):
     L = open(f).read().split("\n"); h = L[0].split(); assert h[0] == "aag"
     M, I, Lt, O, A = map(int, h[1:6]); p = 1
@@ -22,6 +24,17 @@ def read(f):
     ands = [tuple(map(int, L[p + i].split())) for i in range(A)]
     assert len(set(inp) | {q for q, _ in lat} | {o for o, _, _ in ands}) == I + Lt + A, "a signal defined twice"
     assert all(x % 2 == 0 for x in inp) and all(q % 2 == 0 for q, _ in lat) and all(o % 2 == 0 for o, _, _ in ands)
+    d = {o: (a & ~1, b & ~1) for o, a, b in ands}; state = {}      # no loops among the gates: a loop could make the clauses contradict each other
+    for r in d:
+        st = [r]
+        while st:
+            v = st[-1]
+            if v not in d or state.get(v) == 2: st.pop(); continue
+            if state.get(v) is None:
+                state[v] = 1; st += [x for x in d[v] if x in d and state.get(x) != 2 and not (state.get(x) == 1 and fail("a loop among the gates"))]
+            else: state[v] = 2; st.pop()
+    known = set(inp) | {q for q, _ in lat} | set(d) | {0}
+    assert all(x & ~1 in known for o, a, b in ands for x in (a, b)) and all(x & ~1 in known for _, x in lat) and all(o & ~1 in known for o in out), "an undefined signal"
     return inp, lat, out, ands
 
 def main(f, relf, drop=None):
@@ -62,6 +75,7 @@ def main(f, relf, drop=None):
                 S.add_clause([-b1, V[c]]); S.add_clause([-b1, V[g], V[t]]); S.add_clause([-b1, -V[g], -V[t]])
                 S.add_clause([-b2, -V[c]]); S.add_clause([-b2, V[g], V[e]]); S.add_clause([-b2, -V[g], -V[e]])
     bad += [lit(o) for o in out]                           # an output is 1 now, in a state that keeps the relations
+    if not S.solve(): fail('the relations can never all hold: nothing would be proven')
     S.add_clause(bad)
     r = S.solve()
     return (not r), f"{len(never)} never, {len(equal)} equal, {len(mux)} mux, {len(out)} outputs, {len(lat)} registers, {len(ands)} gates: " + ("no counter-example" if not r else "a counter-example exists")

@@ -9,3 +9,4 @@ puts the question to CaDiCaL directly (`pip install python-sat`), not to ABC.
 - Controls: `drop=equal:0` and `drop=mux:3` (one relation removed) are no longer proven.
 
 It checks the proof, not how the circuit was made from the source and the netlist.
+- A loop among the gates, an undefined signal, or relations that can never all hold are refused (Tycho's review, 2 January).
