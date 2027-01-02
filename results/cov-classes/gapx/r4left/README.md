@@ -1,4 +1,4 @@
-# The 16 left-going R4->R4 classes of gapx: floorplan and anchor rules (2 Jan ~17:25; exploratory, no builds)
+# The 16 left-going R4->R4 classes of gapx: floorplan and anchor rules (2 Jan ~17:15; exploratory, no builds)
 
 HYPOTHESIS ONLY: the answers had been seen when these rules were tried, so nothing here counts until new positions confirm it (Tycho). Not adopted.
 
