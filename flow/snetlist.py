@@ -626,10 +626,23 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
                   else Reason("failed", "proof attempted and failed, memory contents equal")), p
 
 
+def _registers(top: str) -> int:
+    """the synthesized netlist's registers (no netlist: 0)"""
+    return 0 if not os.path.exists(f"out/{top}.json") else sum(c["type"] == "dffeas" for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values())
+
+
 def prove_source_patiently(src: str, top: str, limit: int = 60, prove=prove_source):
     """prove_source(), repeated once with ten times the limit if it ran out of time, so that a busy machine doesn't decide (#113)"""
+    joint = os.environ.get("C10LP_JOINT") == "1"
+    if joint and _registers(top) > 300:                                  # the usual proof tries for over an hour on PicoRV32 (448) before it gives up
+        print("source proof: a large design, the joint proof first (C10LP_JOINT=1)", flush=True)
+        more = prove_source_joint(src, top)
+        if more[0]:
+            return more
+        print(more[1], flush=True)
+        joint = False
     first = prove(src, top, limit=limit)
-    if first[0] is None and os.environ.get("C10LP_JOINT") == "1":        # #96, off by default: in development
+    if first[0] is None and joint:        # #96, off by default: in development
         print("source proof by pairs of registers didn't close: joint proof (C10LP_JOINT=1)", flush=True)
         more = prove_source_joint(src, top)
         if more[0]:

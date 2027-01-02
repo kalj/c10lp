@@ -26,7 +26,9 @@ with tempfile.TemporaryDirectory() as td:
     a, b, ll = "X3Y4/BUF0;X3Y4/BUF0/LE0_F;1", "X3Y4/BUF1;X3Y4/BUF1/LE0_F;1", "X3Y4/LL0;X3Y4/LL0/LE0_F;1"
     for what, args, want in (("only its register", (a, None), (None, False)), ("read by a LUT, even buffer", (a, "LUT4"), (("even buffer",), False)),
                              ("read by a RAM, odd buffer", (b, "M9K_RAM"), (("odd buffer",), False)), ("local line", (ll, "LUT4"), (("local line",), False)),
-                             ("both buffers", (a + ";" + b, "LUT4"), (("even buffer", "odd buffer"), True)), ("read, no way out", ("", "LUT4"), ((), True))):
+                             ("both buffers", (a + ";" + b, "LUT4"), (("even buffer", "odd buffer"), False)),
+                             ("even buffer and local line", (a + ";" + ll, "M9K_RAM"), (("even buffer", "local line"), False)),
+                             ("all three ways", (a + ";" + b + ";" + ll, "LUT4"), (("even buffer", "local line", "odd buffer"), True)), ("read, no way out", ("", "LUT4"), ((), True))):
         got = found(*args)
         ok &= got == want
         print(f"  {what}: {got}: {'ok' if got == want else 'WRONG, expected ' + str(want)}")

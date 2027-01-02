@@ -1,0 +1,950 @@
+{
+"_about": "#47: LEs whose LUT output leaves them while their register is in use, in 122 designs identical to Quartus's build (two RAMs fed by the same LUTs), 2 Jan 2027",
+"designs": [
+{
+"design": "tw1",
+"ways out": {
+"even buffer": 8,
+"odd buffer": 6
+}
+},
+{
+"design": "tw2",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 3
+}
+},
+{
+"design": "tw3",
+"ways out": {
+"even buffer": 4,
+"even buffer + odd buffer": 1,
+"odd buffer": 7
+}
+},
+{
+"design": "tw4",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 8
+}
+},
+{
+"design": "tw5",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 7
+}
+},
+{
+"design": "tw6",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 5
+}
+},
+{
+"design": "tw7",
+"ways out": {
+"even buffer": 6,
+"even buffer + local line": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw8",
+"ways out": {
+"even buffer": 6,
+"odd buffer": 5
+}
+},
+{
+"design": "tw9",
+"ways out": {
+"even buffer": 3,
+"odd buffer": 10
+}
+},
+{
+"design": "tw10",
+"ways out": {
+"even buffer": 3,
+"even buffer + odd buffer": 2,
+"local line": 1,
+"local line + odd buffer": 1,
+"odd buffer": 3
+}
+},
+{
+"design": "tw11",
+"ways out": {
+"even buffer": 6,
+"odd buffer": 8
+}
+},
+{
+"design": "tw12",
+"ways out": {
+"even buffer": 3,
+"even buffer + local line": 1,
+"odd buffer": 6
+}
+},
+{
+"design": "tw13",
+"ways out": {
+"even buffer": 5,
+"even buffer + local line": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw14",
+"ways out": {
+"even buffer": 6,
+"odd buffer": 8
+}
+},
+{
+"design": "tw15",
+"ways out": {
+"even buffer": 1,
+"local line + odd buffer": 2,
+"odd buffer": 6
+}
+},
+{
+"design": "tw16",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 9
+}
+},
+{
+"design": "tw17",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 2,
+"odd buffer": 6
+}
+},
+{
+"design": "tw18",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 1,
+"odd buffer": 3
+}
+},
+{
+"design": "tw19",
+"ways out": {
+"even buffer": 2,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw20",
+"ways out": {
+"even buffer": 8,
+"even buffer + local line": 1,
+"even buffer + odd buffer": 2,
+"local line + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw21",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 7
+}
+},
+{
+"design": "tw22",
+"ways out": {
+"even buffer": 4,
+"even buffer + local line": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw23",
+"ways out": {
+"even buffer": 3,
+"odd buffer": 5
+}
+},
+{
+"design": "tw24",
+"ways out": {
+"even buffer": 4,
+"even buffer + odd buffer": 2,
+"odd buffer": 6
+}
+},
+{
+"design": "tw25",
+"ways out": {
+"even buffer": 8,
+"even buffer + local line": 2,
+"local line + odd buffer": 1,
+"odd buffer": 6
+}
+},
+{
+"design": "tw26",
+"ways out": {
+"even buffer": 6,
+"odd buffer": 4
+}
+},
+{
+"design": "tw27",
+"ways out": {
+"even buffer": 12,
+"odd buffer": 3
+}
+},
+{
+"design": "tw28",
+"ways out": {
+"even buffer": 8,
+"even buffer + odd buffer": 1,
+"odd buffer": 9
+}
+},
+{
+"design": "tw29",
+"ways out": {
+"even buffer": 4,
+"even buffer + odd buffer": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw30",
+"ways out": {
+"even buffer": 8,
+"even buffer + local line": 1,
+"odd buffer": 10
+}
+},
+{
+"design": "tw31",
+"ways out": {
+"even buffer": 9,
+"even buffer + local line": 1,
+"odd buffer": 1
+}
+},
+{
+"design": "tw32",
+"ways out": {
+"even buffer": 5,
+"local line + odd buffer": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw33",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw34",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw35",
+"ways out": {
+"even buffer": 6,
+"odd buffer": 6
+}
+},
+{
+"design": "tw36",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 3
+}
+},
+{
+"design": "tw37",
+"ways out": {
+"even buffer": 9,
+"even buffer + odd buffer": 1,
+"odd buffer": 3
+}
+},
+{
+"design": "tw38",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 7
+}
+},
+{
+"design": "tw39",
+"ways out": {
+"even buffer": 8,
+"even buffer + odd buffer": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw40",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 7
+}
+},
+{
+"design": "tw41",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 6
+}
+},
+{
+"design": "tw42",
+"ways out": {
+"even buffer": 3,
+"even buffer + local line": 1,
+"odd buffer": 6
+}
+},
+{
+"design": "tw43",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 2,
+"odd buffer": 3
+}
+},
+{
+"design": "tw44",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 3
+}
+},
+{
+"design": "tw45",
+"ways out": {
+"even buffer": 3,
+"even buffer + odd buffer": 1,
+"odd buffer": 9
+}
+},
+{
+"design": "tw46",
+"ways out": {
+"even buffer": 6,
+"odd buffer": 6
+}
+},
+{
+"design": "tw47",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw48",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 7
+}
+},
+{
+"design": "tw49",
+"ways out": {
+"even buffer": 6,
+"even buffer + local line": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw50",
+"ways out": {
+"even buffer": 7,
+"even buffer + odd buffer": 1,
+"odd buffer": 3
+}
+},
+{
+"design": "tw51",
+"ways out": {
+"even buffer": 7,
+"odd buffer": 6
+}
+},
+{
+"design": "tw52",
+"ways out": {
+"even buffer": 4,
+"even buffer + odd buffer": 1,
+"odd buffer": 3
+}
+},
+{
+"design": "tw53",
+"ways out": {
+"even buffer": 4,
+"local line + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw54",
+"ways out": {
+"even buffer": 11,
+"even buffer + odd buffer": 1,
+"local line + odd buffer": 1,
+"odd buffer": 3
+}
+},
+{
+"design": "tw55",
+"ways out": {
+"even buffer": 8,
+"even buffer + odd buffer": 2,
+"odd buffer": 2
+}
+},
+{
+"design": "tw56",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 2
+}
+},
+{
+"design": "tw57",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw58",
+"ways out": {
+"even buffer": 4,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw59",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 5
+}
+},
+{
+"design": "tw60",
+"ways out": {
+"even buffer": 2,
+"even buffer + odd buffer": 1,
+"odd buffer": 8
+}
+},
+{
+"design": "tw61",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 5
+}
+},
+{
+"design": "tw62",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw63",
+"ways out": {
+"even buffer": 5,
+"even buffer + local line": 1,
+"even buffer + odd buffer": 2,
+"odd buffer": 3
+}
+},
+{
+"design": "tw64",
+"ways out": {
+"even buffer": 4,
+"even buffer + local line": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw65",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 4
+}
+},
+{
+"design": "tw66",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw67",
+"ways out": {
+"even buffer": 3,
+"odd buffer": 7
+}
+},
+{
+"design": "tw68",
+"ways out": {
+"even buffer": 7,
+"odd buffer": 7
+}
+},
+{
+"design": "tw69",
+"ways out": {
+"even buffer": 2,
+"even buffer + odd buffer": 1,
+"odd buffer": 6
+}
+},
+{
+"design": "tw70",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 1,
+"odd buffer": 6
+}
+},
+{
+"design": "tw71",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw72",
+"ways out": {
+"even buffer": 13,
+"odd buffer": 4
+}
+},
+{
+"design": "tw73",
+"ways out": {
+"even buffer": 3,
+"odd buffer": 5
+}
+},
+{
+"design": "tw74",
+"ways out": {
+"even buffer": 10,
+"even buffer + odd buffer": 2,
+"odd buffer": 5
+}
+},
+{
+"design": "tw75",
+"ways out": {
+"even buffer": 10,
+"even buffer + local line": 1,
+"odd buffer": 7
+}
+},
+{
+"design": "tw76",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 2,
+"odd buffer": 6
+}
+},
+{
+"design": "tw77",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 10
+}
+},
+{
+"design": "tw78",
+"ways out": {
+"even buffer": 6,
+"odd buffer": 3
+}
+},
+{
+"design": "tw79",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 6
+}
+},
+{
+"design": "tw80",
+"ways out": {
+"even buffer": 7,
+"odd buffer": 8
+}
+},
+{
+"design": "tw81",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 7
+}
+},
+{
+"design": "tw82",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 12
+}
+},
+{
+"design": "tw83",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw84",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 6
+}
+},
+{
+"design": "tw85",
+"ways out": {
+"even buffer": 4,
+"even buffer + local line": 1,
+"local line + odd buffer": 1,
+"odd buffer": 8
+}
+},
+{
+"design": "tw86",
+"ways out": {
+"even buffer": 8,
+"even buffer + odd buffer": 2,
+"odd buffer": 5
+}
+},
+{
+"design": "tw87",
+"ways out": {
+"even buffer": 8,
+"odd buffer": 5
+}
+},
+{
+"design": "tw88",
+"ways out": {
+"even buffer": 2,
+"even buffer + local line": 1,
+"even buffer + odd buffer": 2,
+"odd buffer": 5
+}
+},
+{
+"design": "tw89",
+"ways out": {
+"even buffer": 9,
+"even buffer + local line": 1,
+"even buffer + odd buffer": 1,
+"odd buffer": 6
+}
+},
+{
+"design": "tw90",
+"ways out": {
+"even buffer": 8,
+"even buffer + odd buffer": 1,
+"odd buffer": 7
+}
+},
+{
+"design": "tw91",
+"ways out": {
+"even buffer": 7,
+"even buffer + odd buffer": 1,
+"local line + odd buffer": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw92",
+"ways out": {
+"even buffer": 7,
+"odd buffer": 8
+}
+},
+{
+"design": "tw93",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 11
+}
+},
+{
+"design": "tw94",
+"ways out": {
+"even buffer": 3,
+"odd buffer": 7
+}
+},
+{
+"design": "tw95",
+"ways out": {
+"even buffer": 8,
+"local line + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw96",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 5
+}
+},
+{
+"design": "tw97",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 6
+}
+},
+{
+"design": "tw98",
+"ways out": {
+"even buffer": 10,
+"odd buffer": 3
+}
+},
+{
+"design": "tw99",
+"ways out": {
+"even buffer": 7,
+"even buffer + odd buffer": 1,
+"odd buffer": 6
+}
+},
+{
+"design": "tw100",
+"ways out": {
+"even buffer": 7,
+"odd buffer": 7
+}
+},
+{
+"design": "tw101",
+"ways out": {
+"even buffer": 2,
+"even buffer + local line": 1,
+"odd buffer": 8
+}
+},
+{
+"design": "tw102",
+"ways out": {
+"even buffer": 7,
+"odd buffer": 5
+}
+},
+{
+"design": "tw103",
+"ways out": {
+"even buffer": 6,
+"even buffer + local line": 1,
+"odd buffer": 7
+}
+},
+{
+"design": "tw104",
+"ways out": {
+"even buffer": 5,
+"even buffer + local line": 1,
+"even buffer + odd buffer": 1,
+"local line + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw105",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 1,
+"odd buffer": 6
+}
+},
+{
+"design": "tw106",
+"ways out": {
+"even buffer": 4,
+"local line + odd buffer": 1,
+"odd buffer": 8
+}
+},
+{
+"design": "tw107",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw108",
+"ways out": {
+"even buffer": 6,
+"even buffer + local line": 1,
+"even buffer + odd buffer": 1,
+"odd buffer": 8
+}
+},
+{
+"design": "tw109",
+"ways out": {
+"even buffer": 3,
+"odd buffer": 11
+}
+},
+{
+"design": "tw110",
+"ways out": {
+"even buffer": 5,
+"odd buffer": 9
+}
+},
+{
+"design": "tw111",
+"ways out": {
+"even buffer": 6,
+"odd buffer": 3
+}
+},
+{
+"design": "tw112",
+"ways out": {
+"even buffer": 8,
+"even buffer + local line": 1,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw113",
+"ways out": {
+"even buffer": 7,
+"odd buffer": 7
+}
+},
+{
+"design": "tw114",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 1,
+"odd buffer": 5
+}
+},
+{
+"design": "tw115",
+"ways out": {
+"even buffer": 4,
+"odd buffer": 6
+}
+},
+{
+"design": "tw116",
+"ways out": {
+"even buffer": 4,
+"even buffer + local line": 1,
+"local line + odd buffer": 2,
+"odd buffer": 9
+}
+},
+{
+"design": "tw117",
+"ways out": {
+"even buffer": 5,
+"even buffer + local line": 1,
+"odd buffer": 4
+}
+},
+{
+"design": "tw118",
+"ways out": {
+"even buffer": 6,
+"even buffer + odd buffer": 2,
+"local line + odd buffer": 1,
+"odd buffer": 7
+}
+},
+{
+"design": "tw119",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 2,
+"odd buffer": 5
+}
+},
+{
+"design": "tw120",
+"ways out": {
+"even buffer": 5,
+"even buffer + odd buffer": 1,
+"local line + odd buffer": 1,
+"odd buffer": 3
+}
+},
+{
+"design": "tw121",
+"ways out": {
+"even buffer": 7,
+"odd buffer": 2
+}
+},
+{
+"design": "tw122",
+"ways out": {
+"even buffer": 7,
+"even buffer + local line": 1,
+"even buffer + odd buffer": 1,
+"odd buffer": 4
+}
+}
+]
+}

@@ -125,5 +125,14 @@ for on, first, want in (("1", (None, S.Reason("failed", "x"), None), "joint"), (
     r = S.prove_source_patiently("s.v", "t", prove=lambda *a, **k: first)
     check(f"C10LP_JOINT={on}, the usual proof says {first[0]}: {r[1]}", r[1] == want)
 check("asked once in these four", len(asked) == 1)
+S._registers, usual = lambda top: 448, []               # a large design: the joint proof first; without an answer the usual one, and the joint one not again
+for answer, want in ((True, "joint"), (None, "usual")):
+    asked.clear()
+    S.prove_source_joint = lambda src, top: asked.append(src) or (answer, "joint", None)  # noqa: B023
+    for on in "10":
+        os.environ["C10LP_JOINT"] = on
+        r = S.prove_source_patiently("s.v", "t", prove=lambda *a, **k: usual.append(1) or (None, S.Reason("failed", "usual"), None))
+        check(f"a large design, C10LP_JOINT={on}, the joint proof says {answer}: {r[1]}", r[1] == (want if on == "1" else "usual") and len(asked) == 1)
+check("the usual proof was asked three times", len(usual) == 3)
 print("PASS" if ok else "FAIL")
 sys.exit(not ok)
