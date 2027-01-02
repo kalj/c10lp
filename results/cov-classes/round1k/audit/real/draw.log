@@ -1,0 +1,38 @@
+{
+ "records": "78c94d1ca3a4d4d7",
+ "reusegate": "ec8890f031e18e5b",
+ "seed": "8312765237",
+ "margin": 0.05,
+ "kinds": {
+  "C4>R4": {
+   "pool": 8651,
+   "classes": 896,
+   "counted checks needed": 2596,
+   "target with margin": 2733,
+   "drawn": 2772,
+   "class cap allows at most": 7761,
+   "classes reached": 853,
+   "classes needed": 448,
+   "per group drawn (pool)": {
+    "shape": [
+     777,
+     2375
+    ],
+    "edge": [
+     266,
+     793
+    ],
+    "two builds": [
+     64,
+     99
+    ],
+    "gap": [
+     1013,
+     3240
+    ]
+   },
+   "ok": true
+  }
+ },
+ "draw sha256": "bc2e99bb2faba222"
+}
