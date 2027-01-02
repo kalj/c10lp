@@ -34,6 +34,8 @@ def cells(side: str, routed: str) -> dict:
         r = by_bit[bit]["attributes"].get("ROUTING", "")
         ways = {"local line"} if re.search(r"/LL\d+", r) else set()
         ways |= {("odd" if int(b) % 2 else "even") + " buffer" for b in re.findall(r"/BUF(\d+)", r)}
+        if re.search(r"/LE1[35]_", c["attributes"]["NEXTPNR_BEL"]):
+            ways.add("LE13 or LE15")                     # seen by any way out at LE 0 to 12 and 14 in 2,690 identical designs, never at these (2 Jan 2027, #47)
         out[i] = tuple(sorted(ways))
     return out
 
