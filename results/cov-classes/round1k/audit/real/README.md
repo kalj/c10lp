@@ -52,3 +52,26 @@ GO from Tycho at 18:48 (Karl approved the rule at 36d422f, this audit, and the r
 - order/order_full.json: the full shuffled order of the 8,651 that audit_draw.py used, random.Random("8312765237|C4>R4") over the sorted pool. sha256 81a5afc98044d2d9b0cf5cc8869a10646b6e94b8b0d169abd9d3e05d330e1dfe. Rebuilt and checked: its greedy first part (2,733 under the cap) lies inside draw.json, and the draw is those plus the 39-PIP group top-up.
 - order/next600.json: the next 600 PIPs in that order that aren't drawn yet, under the cap of 10 per class counted together with the draw. sha256 bb1563ac524e591234439818f5bbb7bb2f3de0d51ba0cca2ea297e576c9b67a7. 443 classes; edge 42, gap 220, shape 162.
 - **NOT to be built.** A continuation changes a rule Karl approved; Karl decides. This only makes it possible and checkable.
+
+## compare84.py v3 (66d119b5) and nocause.py (95e64fbd), 19:36, before any answer is read (Kepler on #84 point 2; Tycho point 3)
+- Causes of "no answer", from pjB8's code (a2776f3b, lines 33 and 36):
+  - **in no build** (H = 0);
+  - **no control build** (C = 0 with H > 0; the judge doesn't search then);
+  - **too few honoured builds or controls** (H < 8 or C < 4, searched, no far bit);
+  - "other" for anything else (none is possible in that code).
+  - An empty search with H >= 8, C >= 4 is an "answer" with no near bits, which already counts as "missing".
+- nocause.py, per chunk and run, for every PIP with no answer:
+  - the cause, with the judge's own H and C (it uses the judge's loader and stops if H differs);
+  - a raw reading of every build of that run that routes the PIP: in how many is a PREDICTED bit clear;
+  - "judge found no bits": searched, near = far = 0, H >= 2.
+  - Writes judged/nocause_cNr.json (counts, no bits).
+- classify() v3, after v2's steps 1-2:
+  - a no-answer run with a predicted bit clear in any of its routing builds is "missing" and stops the kind;
+  - a no-answer run where the judge found no bits with H >= 2 is "other", wrong until explained by name;
+  - only the rest is "unanswered", reported by cause per run and by risky group.
+  - A no-answer run without a nocause entry is an error. A chunk with only one run judged is an error.
+  - The final AUDIT_local.json comes from one run over all four chunks; its hash goes in the record.
+- Tests:
+  - compare84 --test, made-up inputs, all cases including the new ones, pass.
+  - nocause.py on the ROUND's old chunk c1A (not audit data): its 11 no-answer PIPs found, all "too few honoured builds or controls", H equal to the judge's, 0 with a predicted bit clear.
+  - The same with the made-up prediction shifted by one frame: 11 of 11 caught as clear. The test files were deleted.
