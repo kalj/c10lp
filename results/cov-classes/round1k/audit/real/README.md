@@ -31,3 +31,19 @@ GO from Tycho at 18:48 (Karl approved the rule at 36d422f, this audit, and the r
 ## The comparison (compare84.py 3b89c3b0, written 19:35, before any answer is read)
 - It applies the rules above per judged chunk and writes AUDIT_local.json (outcomes only, no bits; the input of reusegate.release()) and compare84.json (counts, and the names of any PIP that isn't equal or unanswered).
 - Tycho 19:3x: no chunk is compared with the prediction until Kepler answers the question on too many unanswered PIPs, or until 21:30 (then the old wording stands: too few checks means no release). Judging and hashing per chunk go on.
+
+## compare84.py v2 (e3d9846e, 19:32, before any answer is read; replaces v1 3b89c3b0)
+- Why (Tycho): v1 made every PIP that only one run answers "unanswered", also when that answer differs from the prediction, so a wrong answer could disappear. A difference in one run is enough.
+- v2, in this order:
+  1. An open flag in either run (not refuted by that run's xref; a missing xref entry counts as open) is "more", listed for explanation by name.
+  2. Any run with bits to read (an answer, or a refuted flag) whose near bits differ from the prediction is "more" if a run has a bit too many, else "missing". It doesn't matter whether the other run answered. ("other" can't occur with bit sets; it stays for completeness.)
+  3. Both runs readable and equal to the prediction is "equal". Refuted-flag runs counted this way are listed by name.
+  4. Otherwise "unanswered".
+- Errors, not defaults: a drawn PIP absent from a run's judged file or from PRED, an unknown status, or a readable run without near bits. With all four chunks it asserts that the audit holds exactly the draw.
+- `compare84.py --test` (made-up inputs):
+  - a one-run equal answer is unanswered;
+  - a one-run answer with a bit more, or with a bit missing, stops;
+  - a refuted flag with equal bits is equal; with other bits it stops;
+  - an open flag is more;
+  - a lost status or a PIP absent from a run is an error.
+  All pass.
