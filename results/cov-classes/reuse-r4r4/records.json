@@ -1,0 +1,6502 @@
+[
+{
+"pip": "R4_X27_Y24_N0_I4->R4_X30_Y24_N0_I10",
+"key": "R4|4|-3|0|R4|10|x6y0+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y4_N0_I4->R4_X30_Y4_N0_I10",
+"key": "R4|4|-3|0|R4|10|x6y0+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y16_N0_I4->R4_X30_Y16_N0_I10",
+"key": "R4|4|-3|0|R4|10|x6y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X27_Y8_N0_I4->R4_X30_Y8_N0_I10",
+"key": "R4|4|-3|0|R4|10|x6y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "not answered",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X27_Y20_N0_I4->R4_X30_Y20_N0_I10",
+"key": "R4|4|-3|0|R4|10|x6y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X20_Y3_N0_I16->R4_X23_Y3_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y23_N0_I16->R4_X7_Y23_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y7_N0_I16->R4_X7_Y7_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 38
+},
+{
+"pip": "R4_X20_Y23_N0_I16->R4_X23_Y23_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 13
+},
+{
+"pip": "R4_X20_Y15_N0_I16->R4_X23_Y15_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 22
+},
+{
+"pip": "R4_X20_Y8_N0_I25->R4_X23_Y8_N0_I7",
+"key": "R4|25|-3|0|R4|7|x7y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y24_N0_I25->R4_X7_Y24_N0_I7",
+"key": "R4|25|-3|0|R4|7|x7y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y24_N0_I25->R4_X23_Y24_N0_I7",
+"key": "R4|25|-3|0|R4|7|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X4_Y12_N0_I25->R4_X7_Y12_N0_I7",
+"key": "R4|25|-3|0|R4|7|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X20_Y16_N0_I25->R4_X23_Y16_N0_I7",
+"key": "R4|25|-3|0|R4|7|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X30_Y25_N0_I25->R4_X27_Y25_N0_I21",
+"key": "R4|25|3|0|R4|21|x3y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y5_N0_I25->R4_X27_Y5_N0_I21",
+"key": "R4|25|3|0|R4|21|x3y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y17_N0_I25->R4_X27_Y17_N0_I21",
+"key": "R4|25|3|0|R4|21|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 316
+},
+{
+"pip": "R4_X30_Y9_N0_I25->R4_X27_Y9_N0_I21",
+"key": "R4|25|3|0|R4|21|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 520
+},
+{
+"pip": "R4_X30_Y21_N0_I25->R4_X27_Y21_N0_I21",
+"key": "R4|25|3|0|R4|21|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 263
+},
+{
+"pip": "R4_X31_Y24_N0_I23->R4_X28_Y24_N0_I26",
+"key": "R4|23|3|0|R4|26|x4y0+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y4_N0_I23->R4_X28_Y4_N0_I26",
+"key": "R4|23|3|0|R4|26|x4y0+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y16_N0_I23->R4_X28_Y16_N0_I26",
+"key": "R4|23|3|0|R4|26|x4y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 32
+},
+{
+"pip": "R4_X31_Y8_N0_I23->R4_X28_Y8_N0_I26",
+"key": "R4|23|3|0|R4|26|x4y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 27
+},
+{
+"pip": "R4_X31_Y20_N0_I23->R4_X28_Y20_N0_I26",
+"key": "R4|23|3|0|R4|26|x4y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 35
+},
+{
+"pip": "R4_X23_Y4_N0_I18->R4_X20_Y4_N0_I19",
+"key": "R4|18|3|0|R4|19|x4y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y24_N0_I18->R4_X4_Y24_N0_I19",
+"key": "R4|18|3|0|R4|19|x4y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y8_N0_I18->R4_X4_Y8_N0_I19",
+"key": "R4|18|3|0|R4|19|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X23_Y24_N0_I18->R4_X20_Y24_N0_I19",
+"key": "R4|18|3|0|R4|19|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 298
+},
+{
+"pip": "R4_X23_Y16_N0_I18->R4_X20_Y16_N0_I19",
+"key": "R4|18|3|0|R4|19|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 519
+},
+{
+"pip": "R4_X30_Y23_N0_I8->R4_X27_Y23_N0_I24",
+"key": "R4|8|3|0|R4|24|x3y3+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y3_N0_I8->R4_X27_Y3_N0_I24",
+"key": "R4|8|3|0|R4|24|x3y3+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y15_N0_I8->R4_X27_Y15_N0_I24",
+"key": "R4|8|3|0|R4|24|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 7
+},
+{
+"pip": "R4_X30_Y7_N0_I8->R4_X27_Y7_N0_I24",
+"key": "R4|8|3|0|R4|24|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X30_Y19_N0_I8->R4_X27_Y19_N0_I24",
+"key": "R4|8|3|0|R4|24|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 15
+},
+{
+"pip": "R4_X30_Y25_N0_I23->R4_X27_Y25_N0_I26",
+"key": "R4|23|3|0|R4|26|x3y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y5_N0_I23->R4_X27_Y5_N0_I26",
+"key": "R4|23|3|0|R4|26|x3y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y17_N0_I23->R4_X27_Y17_N0_I26",
+"key": "R4|23|3|0|R4|26|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 37
+},
+{
+"pip": "R4_X30_Y9_N0_I23->R4_X27_Y9_N0_I26",
+"key": "R4|23|3|0|R4|26|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 86
+},
+{
+"pip": "R4_X30_Y21_N0_I23->R4_X27_Y21_N0_I26",
+"key": "R4|23|3|0|R4|26|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 15
+},
+{
+"pip": "R4_X20_Y3_N0_I6->R4_X23_Y3_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y23_N0_I6->R4_X7_Y23_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y7_N0_I6->R4_X7_Y7_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 15
+},
+{
+"pip": "R4_X20_Y23_N0_I6->R4_X23_Y23_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 58
+},
+{
+"pip": "R4_X20_Y15_N0_I6->R4_X23_Y15_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 43
+},
+{
+"pip": "R4_X28_Y23_N0_I6->R4_X31_Y23_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y3_N0_I6->R4_X31_Y3_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y15_N0_I6->R4_X31_Y15_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X28_Y7_N0_I6->R4_X31_Y7_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 129
+},
+{
+"pip": "R4_X28_Y19_N0_I6->R4_X31_Y19_N0_I5",
+"key": "R4|6|-3|0|R4|5|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X23_Y6_N0_I1->R4_X20_Y6_N0_I19",
+"key": "R4|1|3|0|R4|19|x4y2",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y26_N0_I1->R4_X4_Y26_N0_I19",
+"key": "R4|1|3|0|R4|19|x4y2",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y10_N0_I1->R4_X4_Y10_N0_I19",
+"key": "R4|1|3|0|R4|19|x4y2",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X23_Y26_N0_I1->R4_X20_Y26_N0_I19",
+"key": "R4|1|3|0|R4|19|x4y2",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X23_Y14_N0_I1->R4_X20_Y14_N0_I19",
+"key": "R4|1|3|0|R4|19|x4y2",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X32_Y23_N0_I30->R4_X29_Y23_N0_I29",
+"key": "R4|30|3|0|R4|29|X29y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y3_N0_I30->R4_X29_Y3_N0_I29",
+"key": "R4|30|3|0|R4|29|X29y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y15_N0_I30->R4_X29_Y15_N0_I29",
+"key": "R4|30|3|0|R4|29|X29y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 321
+},
+{
+"pip": "R4_X32_Y7_N0_I30->R4_X29_Y7_N0_I29",
+"key": "R4|30|3|0|R4|29|X29y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 191
+},
+{
+"pip": "R4_X32_Y19_N0_I30->R4_X29_Y19_N0_I29",
+"key": "R4|30|3|0|R4|29|X29y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 335
+},
+{
+"pip": "R4_X28_Y23_N0_I16->R4_X31_Y23_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y3_N0_I16->R4_X31_Y3_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y15_N0_I16->R4_X31_Y15_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 9
+},
+{
+"pip": "R4_X28_Y7_N0_I16->R4_X31_Y7_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X28_Y19_N0_I16->R4_X31_Y19_N0_I1",
+"key": "R4|16|-3|0|R4|1|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 15
+},
+{
+"pip": "R4_X29_Y25_N0_I6->R4_X32_Y25_N0_I4",
+"key": "R4|6|-3|0|R4|4|x0y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y5_N0_I6->R4_X32_Y5_N0_I4",
+"key": "R4|6|-3|0|R4|4|x0y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y17_N0_I6->R4_X32_Y17_N0_I4",
+"key": "R4|6|-3|0|R4|4|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X29_Y9_N0_I6->R4_X32_Y9_N0_I4",
+"key": "R4|6|-3|0|R4|4|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X29_Y21_N0_I6->R4_X32_Y21_N0_I4",
+"key": "R4|6|-3|0|R4|4|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X28_Y26_N0_I12->R4_X31_Y26_N0_I11",
+"key": "R4|12|-3|0|R4|11|x7y2+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "not answered",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y6_N0_I12->R4_X31_Y6_N0_I11",
+"key": "R4|12|-3|0|R4|11|x7y2+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y18_N0_I12->R4_X31_Y18_N0_I11",
+"key": "R4|12|-3|0|R4|11|x7y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y22_N0_I12->R4_X31_Y22_N0_I11",
+"key": "R4|12|-3|0|R4|11|x7y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y14_N0_I12->R4_X31_Y14_N0_I11",
+"key": "R4|12|-3|0|R4|11|x7y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y4_N0_I11->R4_X23_Y4_N0_I14",
+"key": "R4|11|-3|0|R4|14|x7y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y24_N0_I11->R4_X7_Y24_N0_I14",
+"key": "R4|11|-3|0|R4|14|x7y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y8_N0_I11->R4_X7_Y8_N0_I14",
+"key": "R4|11|-3|0|R4|14|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 18
+},
+{
+"pip": "R4_X20_Y24_N0_I11->R4_X23_Y24_N0_I14",
+"key": "R4|11|-3|0|R4|14|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 22
+},
+{
+"pip": "R4_X20_Y16_N0_I11->R4_X23_Y16_N0_I14",
+"key": "R4|11|-3|0|R4|14|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 29
+},
+{
+"pip": "R4_X31_Y23_N0_I25->R4_X28_Y23_N0_I25",
+"key": "R4|25|3|0|R4|25|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y3_N0_I25->R4_X28_Y3_N0_I25",
+"key": "R4|25|3|0|R4|25|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y15_N0_I25->R4_X28_Y15_N0_I25",
+"key": "R4|25|3|0|R4|25|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 247
+},
+{
+"pip": "R4_X31_Y7_N0_I25->R4_X28_Y7_N0_I25",
+"key": "R4|25|3|0|R4|25|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 177
+},
+{
+"pip": "R4_X31_Y19_N0_I25->R4_X28_Y19_N0_I25",
+"key": "R4|25|3|0|R4|25|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 201
+},
+{
+"pip": "R4_X29_Y25_N0_I16->R4_X32_Y25_N0_I3",
+"key": "R4|16|-3|0|R4|3|x0y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y5_N0_I16->R4_X32_Y5_N0_I3",
+"key": "R4|16|-3|0|R4|3|x0y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y17_N0_I16->R4_X32_Y17_N0_I3",
+"key": "R4|16|-3|0|R4|3|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X29_Y9_N0_I16->R4_X32_Y9_N0_I3",
+"key": "R4|16|-3|0|R4|3|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 5
+},
+{
+"pip": "R4_X29_Y21_N0_I16->R4_X32_Y21_N0_I3",
+"key": "R4|16|-3|0|R4|3|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X20_Y4_N0_I13->R4_X23_Y4_N0_I12",
+"key": "R4|13|-3|0|R4|12|x7y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y24_N0_I13->R4_X7_Y24_N0_I12",
+"key": "R4|13|-3|0|R4|12|x7y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y8_N0_I13->R4_X7_Y8_N0_I12",
+"key": "R4|13|-3|0|R4|12|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 299
+},
+{
+"pip": "R4_X20_Y24_N0_I13->R4_X23_Y24_N0_I12",
+"key": "R4|13|-3|0|R4|12|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 119
+},
+{
+"pip": "R4_X20_Y16_N0_I13->R4_X23_Y16_N0_I12",
+"key": "R4|13|-3|0|R4|12|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 144
+},
+{
+"pip": "R4_X29_Y25_N0_I4->R4_X32_Y25_N0_I16",
+"key": "R4|4|-3|0|R4|16|x0y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y5_N0_I4->R4_X32_Y5_N0_I16",
+"key": "R4|4|-3|0|R4|16|x0y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y17_N0_I4->R4_X32_Y17_N0_I16",
+"key": "R4|4|-3|0|R4|16|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X29_Y9_N0_I4->R4_X32_Y9_N0_I16",
+"key": "R4|4|-3|0|R4|16|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X29_Y21_N0_I4->R4_X32_Y21_N0_I16",
+"key": "R4|4|-3|0|R4|16|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X31_Y23_N0_I33->R4_X28_Y23_N0_I29",
+"key": "R4|33|3|0|R4|29|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y3_N0_I33->R4_X28_Y3_N0_I29",
+"key": "R4|33|3|0|R4|29|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y15_N0_I33->R4_X28_Y15_N0_I29",
+"key": "R4|33|3|0|R4|29|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 124
+},
+{
+"pip": "R4_X31_Y7_N0_I33->R4_X28_Y7_N0_I29",
+"key": "R4|33|3|0|R4|29|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 122
+},
+{
+"pip": "R4_X31_Y19_N0_I33->R4_X28_Y19_N0_I29",
+"key": "R4|33|3|0|R4|29|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 197
+},
+{
+"pip": "R4_X32_Y24_N0_I25->R4_X29_Y24_N0_I26",
+"key": "R4|25|3|0|R4|26|X29y0+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y4_N0_I25->R4_X29_Y4_N0_I26",
+"key": "R4|25|3|0|R4|26|X29y0+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y16_N0_I25->R4_X29_Y16_N0_I26",
+"key": "R4|25|3|0|R4|26|X29y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 122
+},
+{
+"pip": "R4_X32_Y8_N0_I25->R4_X29_Y8_N0_I26",
+"key": "R4|25|3|0|R4|26|X29y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 66
+},
+{
+"pip": "R4_X32_Y20_N0_I25->R4_X29_Y20_N0_I26",
+"key": "R4|25|3|0|R4|26|X29y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "not answered",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 111
+},
+{
+"pip": "R4_X30_Y25_N0_I33->R4_X27_Y25_N0_I32",
+"key": "R4|33|3|0|R4|32|x3y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y5_N0_I33->R4_X27_Y5_N0_I32",
+"key": "R4|33|3|0|R4|32|x3y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y17_N0_I33->R4_X27_Y17_N0_I32",
+"key": "R4|33|3|0|R4|32|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 157
+},
+{
+"pip": "R4_X30_Y9_N0_I33->R4_X27_Y9_N0_I32",
+"key": "R4|33|3|0|R4|32|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 137
+},
+{
+"pip": "R4_X30_Y21_N0_I33->R4_X27_Y21_N0_I32",
+"key": "R4|33|3|0|R4|32|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 139
+},
+{
+"pip": "R4_X30_Y24_N0_I30->R4_X27_Y24_N0_I31",
+"key": "R4|30|3|0|R4|31|x3y0+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y4_N0_I30->R4_X27_Y4_N0_I31",
+"key": "R4|30|3|0|R4|31|x3y0+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y16_N0_I30->R4_X27_Y16_N0_I31",
+"key": "R4|30|3|0|R4|31|x3y0+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 407
+},
+{
+"pip": "R4_X30_Y8_N0_I30->R4_X27_Y8_N0_I31",
+"key": "R4|30|3|0|R4|31|x3y0+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 160
+},
+{
+"pip": "R4_X30_Y20_N0_I30->R4_X27_Y20_N0_I31",
+"key": "R4|30|3|0|R4|31|x3y0+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 57
+},
+{
+"pip": "R4_X32_Y26_N0_I32->R4_X29_Y26_N0_I28",
+"key": "R4|32|3|0|R4|28|X29y2+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y6_N0_I32->R4_X29_Y6_N0_I28",
+"key": "R4|32|3|0|R4|28|X29y2+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y18_N0_I32->R4_X29_Y18_N0_I28",
+"key": "R4|32|3|0|R4|28|X29y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 136
+},
+{
+"pip": "R4_X32_Y22_N0_I32->R4_X29_Y22_N0_I28",
+"key": "R4|32|3|0|R4|28|X29y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 61
+},
+{
+"pip": "R4_X32_Y14_N0_I32->R4_X29_Y14_N0_I28",
+"key": "R4|32|3|0|R4|28|X29y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 63
+},
+{
+"pip": "R4_X29_Y25_N0_I12->R4_X32_Y25_N0_I11",
+"key": "R4|12|-3|0|R4|11|x0y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y5_N0_I12->R4_X32_Y5_N0_I11",
+"key": "R4|12|-3|0|R4|11|x0y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y17_N0_I12->R4_X32_Y17_N0_I11",
+"key": "R4|12|-3|0|R4|11|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X29_Y9_N0_I12->R4_X32_Y9_N0_I11",
+"key": "R4|12|-3|0|R4|11|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 12
+},
+{
+"pip": "R4_X29_Y21_N0_I12->R4_X32_Y21_N0_I11",
+"key": "R4|12|-3|0|R4|11|x0y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 12
+},
+{
+"pip": "R4_X31_Y25_N0_I24->R4_X28_Y25_N0_I23",
+"key": "R4|24|3|0|R4|23|x4y1+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y5_N0_I24->R4_X28_Y5_N0_I23",
+"key": "R4|24|3|0|R4|23|x4y1+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y17_N0_I24->R4_X28_Y17_N0_I23",
+"key": "R4|24|3|0|R4|23|x4y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 41
+},
+{
+"pip": "R4_X31_Y9_N0_I24->R4_X28_Y9_N0_I23",
+"key": "R4|24|3|0|R4|23|x4y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 51
+},
+{
+"pip": "R4_X31_Y21_N0_I24->R4_X28_Y21_N0_I23",
+"key": "R4|24|3|0|R4|23|x4y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 33
+},
+{
+"pip": "R4_X28_Y23_N0_I0->R4_X31_Y23_N0_I2",
+"key": "R4|0|-3|0|R4|2|x7y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y3_N0_I0->R4_X31_Y3_N0_I2",
+"key": "R4|0|-3|0|R4|2|x7y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y15_N0_I0->R4_X31_Y15_N0_I2",
+"key": "R4|0|-3|0|R4|2|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 12
+},
+{
+"pip": "R4_X28_Y7_N0_I0->R4_X31_Y7_N0_I2",
+"key": "R4|0|-3|0|R4|2|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 8
+},
+{
+"pip": "R4_X28_Y19_N0_I0->R4_X31_Y19_N0_I2",
+"key": "R4|0|-3|0|R4|2|x7y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 16
+},
+{
+"pip": "R4_X20_Y5_N0_I5->R4_X23_Y5_N0_I1",
+"key": "R4|5|-3|0|R4|1|x7y1",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y25_N0_I5->R4_X7_Y25_N0_I1",
+"key": "R4|5|-3|0|R4|1|x7y1",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y9_N0_I5->R4_X7_Y9_N0_I1",
+"key": "R4|5|-3|0|R4|1|x7y1",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 62
+},
+{
+"pip": "R4_X20_Y25_N0_I5->R4_X23_Y25_N0_I1",
+"key": "R4|5|-3|0|R4|1|x7y1",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 5
+},
+{
+"pip": "R4_X20_Y17_N0_I5->R4_X23_Y17_N0_I1",
+"key": "R4|5|-3|0|R4|1|x7y1",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 45
+},
+{
+"pip": "R4_X30_Y23_N0_I23->R4_X27_Y23_N0_I25",
+"key": "R4|23|3|0|R4|25|x3y3+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y3_N0_I23->R4_X27_Y3_N0_I25",
+"key": "R4|23|3|0|R4|25|x3y3+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y15_N0_I23->R4_X27_Y15_N0_I25",
+"key": "R4|23|3|0|R4|25|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 260
+},
+{
+"pip": "R4_X30_Y7_N0_I23->R4_X27_Y7_N0_I25",
+"key": "R4|23|3|0|R4|25|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 448
+},
+{
+"pip": "R4_X30_Y19_N0_I23->R4_X27_Y19_N0_I25",
+"key": "R4|23|3|0|R4|25|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 323
+},
+{
+"pip": "R4_X23_Y9_N0_I1->R4_X20_Y9_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y1",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y25_N0_I1->R4_X4_Y25_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y1",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X23_Y21_N0_I1->R4_X20_Y21_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y1",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X7_Y21_N0_I1->R4_X4_Y21_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y1",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X23_Y17_N0_I1->R4_X20_Y17_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y1",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X30_Y25_N0_I26->R4_X27_Y25_N0_I33",
+"key": "R4|26|3|0|R4|33|x3y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y5_N0_I26->R4_X27_Y5_N0_I33",
+"key": "R4|26|3|0|R4|33|x3y1+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y17_N0_I26->R4_X27_Y17_N0_I33",
+"key": "R4|26|3|0|R4|33|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 532
+},
+{
+"pip": "R4_X30_Y9_N0_I26->R4_X27_Y9_N0_I33",
+"key": "R4|26|3|0|R4|33|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 58
+},
+{
+"pip": "R4_X30_Y21_N0_I26->R4_X27_Y21_N0_I33",
+"key": "R4|26|3|0|R4|33|x3y1+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 106
+},
+{
+"pip": "R4_X31_Y26_N0_I31->R4_X28_Y26_N0_I29",
+"key": "R4|31|3|0|R4|29|x4y2+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y6_N0_I31->R4_X28_Y6_N0_I29",
+"key": "R4|31|3|0|R4|29|x4y2+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y18_N0_I31->R4_X28_Y18_N0_I29",
+"key": "R4|31|3|0|R4|29|x4y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 223
+},
+{
+"pip": "R4_X31_Y22_N0_I31->R4_X28_Y22_N0_I29",
+"key": "R4|31|3|0|R4|29|x4y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 174
+},
+{
+"pip": "R4_X31_Y14_N0_I31->R4_X28_Y14_N0_I29",
+"key": "R4|31|3|0|R4|29|x4y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 299
+},
+{
+"pip": "R4_X20_Y22_N0_I33->R4_X23_Y22_N0_I11",
+"key": "R4|33|-3|0|R4|11|x7y2",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y6_N0_I33->R4_X7_Y6_N0_I11",
+"key": "R4|33|-3|0|R4|11|x7y2",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y26_N0_I33->R4_X7_Y26_N0_I11",
+"key": "R4|33|-3|0|R4|11|x7y2",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X20_Y14_N0_I33->R4_X23_Y14_N0_I11",
+"key": "R4|33|-3|0|R4|11|x7y2",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X4_Y10_N0_I33->R4_X7_Y10_N0_I11",
+"key": "R4|33|-3|0|R4|11|x7y2",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X31_Y25_N0_I28->R4_X28_Y25_N0_I24",
+"key": "R4|28|3|0|R4|24|x4y1+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "not answered",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y5_N0_I28->R4_X28_Y5_N0_I24",
+"key": "R4|28|3|0|R4|24|x4y1+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y17_N0_I28->R4_X28_Y17_N0_I24",
+"key": "R4|28|3|0|R4|24|x4y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y9_N0_I28->R4_X28_Y9_N0_I24",
+"key": "R4|28|3|0|R4|24|x4y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y21_N0_I28->R4_X28_Y21_N0_I24",
+"key": "R4|28|3|0|R4|24|x4y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y26_N0_I25->R4_X27_Y26_N0_I26",
+"key": "R4|25|3|0|R4|26|x3y2+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y6_N0_I25->R4_X27_Y6_N0_I26",
+"key": "R4|25|3|0|R4|26|x3y2+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y18_N0_I25->R4_X27_Y18_N0_I26",
+"key": "R4|25|3|0|R4|26|x3y2+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 321
+},
+{
+"pip": "R4_X30_Y22_N0_I25->R4_X27_Y22_N0_I26",
+"key": "R4|25|3|0|R4|26|x3y2+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 323
+},
+{
+"pip": "R4_X30_Y14_N0_I25->R4_X27_Y14_N0_I26",
+"key": "R4|25|3|0|R4|26|x3y2+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 528
+},
+{
+"pip": "R4_X27_Y26_N0_I13->R4_X30_Y26_N0_I15",
+"key": "R4|13|-3|0|R4|15|x6y2+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y6_N0_I13->R4_X30_Y6_N0_I15",
+"key": "R4|13|-3|0|R4|15|x6y2+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "not answered",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y18_N0_I13->R4_X30_Y18_N0_I15",
+"key": "R4|13|-3|0|R4|15|x6y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y22_N0_I13->R4_X30_Y22_N0_I15",
+"key": "R4|13|-3|0|R4|15|x6y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y14_N0_I13->R4_X30_Y14_N0_I15",
+"key": "R4|13|-3|0|R4|15|x6y2+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y4_N0_I2->R4_X23_Y4_N0_I0",
+"key": "R4|2|-3|0|R4|0|x7y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y24_N0_I2->R4_X7_Y24_N0_I0",
+"key": "R4|2|-3|0|R4|0|x7y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X4_Y8_N0_I2->R4_X7_Y8_N0_I0",
+"key": "R4|2|-3|0|R4|0|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 85
+},
+{
+"pip": "R4_X20_Y24_N0_I2->R4_X23_Y24_N0_I0",
+"key": "R4|2|-3|0|R4|0|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 117
+},
+{
+"pip": "R4_X20_Y16_N0_I2->R4_X23_Y16_N0_I0",
+"key": "R4|2|-3|0|R4|0|x7y0",
+"group": "clean",
+"role": "test",
+"outcome": "not answered",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 182
+},
+{
+"pip": "R4_X30_Y26_N0_I18->R4_X27_Y26_N0_I17",
+"key": "R4|18|3|0|R4|17|x3y2+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y6_N0_I18->R4_X27_Y6_N0_I17",
+"key": "R4|18|3|0|R4|17|x3y2+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y18_N0_I18->R4_X27_Y18_N0_I17",
+"key": "R4|18|3|0|R4|17|x3y2+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 460
+},
+{
+"pip": "R4_X30_Y22_N0_I18->R4_X27_Y22_N0_I17",
+"key": "R4|18|3|0|R4|17|x3y2+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 397
+},
+{
+"pip": "R4_X30_Y14_N0_I18->R4_X27_Y14_N0_I17",
+"key": "R4|18|3|0|R4|17|x3y2+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 453
+},
+{
+"pip": "R4_X32_Y24_N0_I20->R4_X29_Y24_N0_I22",
+"key": "R4|20|3|0|R4|22|X29y0+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y4_N0_I20->R4_X29_Y4_N0_I22",
+"key": "R4|20|3|0|R4|22|X29y0+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y16_N0_I20->R4_X29_Y16_N0_I22",
+"key": "R4|20|3|0|R4|22|X29y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 183
+},
+{
+"pip": "R4_X32_Y8_N0_I20->R4_X29_Y8_N0_I22",
+"key": "R4|20|3|0|R4|22|X29y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 108
+},
+{
+"pip": "R4_X32_Y20_N0_I20->R4_X29_Y20_N0_I22",
+"key": "R4|20|3|0|R4|22|X29y0+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 238
+},
+{
+"pip": "R4_X31_Y23_N0_I18->R4_X28_Y23_N0_I17",
+"key": "R4|18|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y3_N0_I18->R4_X28_Y3_N0_I17",
+"key": "R4|18|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y15_N0_I18->R4_X28_Y15_N0_I17",
+"key": "R4|18|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 33
+},
+{
+"pip": "R4_X31_Y7_N0_I18->R4_X28_Y7_N0_I17",
+"key": "R4|18|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 19
+},
+{
+"pip": "R4_X31_Y19_N0_I18->R4_X28_Y19_N0_I17",
+"key": "R4|18|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 27
+},
+{
+"pip": "R4_X31_Y23_N0_I3->R4_X28_Y23_N0_I27",
+"key": "R4|3|3|0|R4|27|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y3_N0_I3->R4_X28_Y3_N0_I27",
+"key": "R4|3|3|0|R4|27|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y15_N0_I3->R4_X28_Y15_N0_I27",
+"key": "R4|3|3|0|R4|27|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X31_Y7_N0_I3->R4_X28_Y7_N0_I27",
+"key": "R4|3|3|0|R4|27|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 5
+},
+{
+"pip": "R4_X31_Y19_N0_I3->R4_X28_Y19_N0_I27",
+"key": "R4|3|3|0|R4|27|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 16
+},
+{
+"pip": "R4_X30_Y23_N0_I17->R4_X27_Y23_N0_I17",
+"key": "R4|17|3|0|R4|17|x3y3+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y3_N0_I17->R4_X27_Y3_N0_I17",
+"key": "R4|17|3|0|R4|17|x3y3+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y15_N0_I17->R4_X27_Y15_N0_I17",
+"key": "R4|17|3|0|R4|17|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 75
+},
+{
+"pip": "R4_X30_Y7_N0_I17->R4_X27_Y7_N0_I17",
+"key": "R4|17|3|0|R4|17|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 111
+},
+{
+"pip": "R4_X30_Y19_N0_I17->R4_X27_Y19_N0_I17",
+"key": "R4|17|3|0|R4|17|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 52
+},
+{
+"pip": "R4_X23_Y3_N0_I23->R4_X20_Y3_N0_I22",
+"key": "R4|23|3|0|R4|22|x4y3",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y23_N0_I23->R4_X4_Y23_N0_I22",
+"key": "R4|23|3|0|R4|22|x4y3",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y3_N0_I23->R4_X4_Y3_N0_I22",
+"key": "R4|23|3|0|R4|22|x4y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 27
+},
+{
+"pip": "R4_X23_Y23_N0_I23->R4_X20_Y23_N0_I22",
+"key": "R4|23|3|0|R4|22|x4y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 214
+},
+{
+"pip": "R4_X23_Y15_N0_I23->R4_X20_Y15_N0_I22",
+"key": "R4|23|3|0|R4|22|x4y3",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 662
+},
+{
+"pip": "R4_X27_Y25_N0_I5->R4_X30_Y25_N0_I9",
+"key": "R4|5|-3|0|R4|9|x6y1+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y5_N0_I5->R4_X30_Y5_N0_I9",
+"key": "R4|5|-3|0|R4|9|x6y1+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y17_N0_I5->R4_X30_Y17_N0_I9",
+"key": "R4|5|-3|0|R4|9|x6y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X27_Y9_N0_I5->R4_X30_Y9_N0_I9",
+"key": "R4|5|-3|0|R4|9|x6y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 26
+},
+{
+"pip": "R4_X27_Y21_N0_I5->R4_X30_Y21_N0_I9",
+"key": "R4|5|-3|0|R4|9|x6y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X23_Y4_N0_I16->R4_X20_Y4_N0_I18",
+"key": "R4|16|3|0|R4|18|x4y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y24_N0_I16->R4_X4_Y24_N0_I18",
+"key": "R4|16|3|0|R4|18|x4y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y8_N0_I16->R4_X4_Y8_N0_I18",
+"key": "R4|16|3|0|R4|18|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X23_Y24_N0_I16->R4_X20_Y24_N0_I18",
+"key": "R4|16|3|0|R4|18|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X23_Y16_N0_I16->R4_X20_Y16_N0_I18",
+"key": "R4|16|3|0|R4|18|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X30_Y23_N0_I31->R4_X27_Y23_N0_I29",
+"key": "R4|31|3|0|R4|29|x3y3+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y3_N0_I31->R4_X27_Y3_N0_I29",
+"key": "R4|31|3|0|R4|29|x3y3+spine",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y15_N0_I31->R4_X27_Y15_N0_I29",
+"key": "R4|31|3|0|R4|29|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 537
+},
+{
+"pip": "R4_X30_Y7_N0_I31->R4_X27_Y7_N0_I29",
+"key": "R4|31|3|0|R4|29|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 530
+},
+{
+"pip": "R4_X30_Y19_N0_I31->R4_X27_Y19_N0_I29",
+"key": "R4|31|3|0|R4|29|x3y3+spine",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 480
+},
+{
+"pip": "R4_X31_Y23_N0_I1->R4_X28_Y23_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y3_N0_I1->R4_X28_Y3_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y15_N0_I1->R4_X28_Y15_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X31_Y7_N0_I1->R4_X28_Y7_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X31_Y19_N0_I1->R4_X28_Y19_N0_I17",
+"key": "R4|1|3|0|R4|17|x4y3+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 5
+},
+{
+"pip": "R4_X23_Y4_N0_I29->R4_X20_Y4_N0_I28",
+"key": "R4|29|3|0|R4|28|x4y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y24_N0_I29->R4_X4_Y24_N0_I28",
+"key": "R4|29|3|0|R4|28|x4y0",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X7_Y8_N0_I29->R4_X4_Y8_N0_I28",
+"key": "R4|29|3|0|R4|28|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X23_Y24_N0_I29->R4_X20_Y24_N0_I28",
+"key": "R4|29|3|0|R4|28|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 401
+},
+{
+"pip": "R4_X23_Y16_N0_I29->R4_X20_Y16_N0_I28",
+"key": "R4|29|3|0|R4|28|x4y0",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 504
+},
+{
+"pip": "R4_X32_Y25_N0_I12->R4_X29_Y25_N0_I30",
+"key": "R4|12|3|0|R4|30|X29y1+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y5_N0_I12->R4_X29_Y5_N0_I30",
+"key": "R4|12|3|0|R4|30|X29y1+spine+sp",
+"group": "clean",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y17_N0_I12->R4_X29_Y17_N0_I30",
+"key": "R4|12|3|0|R4|30|X29y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 7
+},
+{
+"pip": "R4_X32_Y9_N0_I12->R4_X29_Y9_N0_I30",
+"key": "R4|12|3|0|R4|30|X29y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X32_Y21_N0_I12->R4_X29_Y21_N0_I30",
+"key": "R4|12|3|0|R4|30|X29y1+spine+sp",
+"group": "clean",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X26_Y25_N0_I8->R4_X29_Y25_N0_I8",
+"key": "R4|8|-3|0|R4|8|X29y1+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X26_Y5_N0_I8->R4_X29_Y5_N0_I8",
+"key": "R4|8|-3|0|R4|8|X29y1+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X26_Y17_N0_I8->R4_X29_Y17_N0_I8",
+"key": "R4|8|-3|0|R4|8|X29y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 8
+},
+{
+"pip": "R4_X26_Y9_N0_I8->R4_X29_Y9_N0_I8",
+"key": "R4|8|-3|0|R4|8|X29y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 111
+},
+{
+"pip": "R4_X26_Y21_N0_I8->R4_X29_Y21_N0_I8",
+"key": "R4|8|-3|0|R4|8|X29y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 7
+},
+{
+"pip": "R4_X25_Y24_N0_I9->R4_X29_Y24_N0_I14",
+"key": "R4|9|-4|0|R4|14|X29y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X25_Y4_N0_I9->R4_X29_Y4_N0_I14",
+"key": "R4|9|-4|0|R4|14|X29y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X25_Y16_N0_I9->R4_X29_Y16_N0_I14",
+"key": "R4|9|-4|0|R4|14|X29y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "not answered",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 30
+},
+{
+"pip": "R4_X25_Y8_N0_I9->R4_X29_Y8_N0_I14",
+"key": "R4|9|-4|0|R4|14|X29y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 23
+},
+{
+"pip": "R4_X25_Y20_N0_I9->R4_X29_Y20_N0_I14",
+"key": "R4|9|-4|0|R4|14|X29y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 35
+},
+{
+"pip": "R4_X21_Y26_N0_I12->R4_X24_Y26_N0_I14",
+"key": "R4|12|-3|0|R4|14|X24y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y6_N0_I12->R4_X24_Y6_N0_I14",
+"key": "R4|12|-3|0|R4|14|X24y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y18_N0_I12->R4_X24_Y18_N0_I14",
+"key": "R4|12|-3|0|R4|14|X24y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X21_Y22_N0_I12->R4_X24_Y22_N0_I14",
+"key": "R4|12|-3|0|R4|14|X24y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 9
+},
+{
+"pip": "R4_X21_Y14_N0_I12->R4_X24_Y14_N0_I14",
+"key": "R4|12|-3|0|R4|14|X24y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 37
+},
+{
+"pip": "R4_X29_Y24_N0_I8->R4_X33_Y24_N0_I9",
+"key": "R4|8|-4|0|R4|9|X33y0+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y4_N0_I8->R4_X33_Y4_N0_I9",
+"key": "R4|8|-4|0|R4|9|X33y0+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y16_N0_I8->R4_X33_Y16_N0_I9",
+"key": "R4|8|-4|0|R4|9|X33y0+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 8
+},
+{
+"pip": "R4_X29_Y8_N0_I8->R4_X33_Y8_N0_I9",
+"key": "R4|8|-4|0|R4|9|X33y0+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X29_Y20_N0_I8->R4_X33_Y20_N0_I9",
+"key": "R4|8|-4|0|R4|9|X33y0+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 12
+},
+{
+"pip": "R4_X15_Y24_N0_I6->R4_X18_Y24_N0_I5",
+"key": "R4|6|-3|0|R4|5|N18y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y4_N0_I6->R4_X18_Y4_N0_I5",
+"key": "R4|6|-3|0|R4|5|N18y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y16_N0_I6->R4_X18_Y16_N0_I5",
+"key": "R4|6|-3|0|R4|5|N18y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 11
+},
+{
+"pip": "R4_X15_Y8_N0_I6->R4_X18_Y8_N0_I5",
+"key": "R4|6|-3|0|R4|5|N18y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X15_Y20_N0_I6->R4_X18_Y20_N0_I5",
+"key": "R4|6|-3|0|R4|5|N18y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 11
+},
+{
+"pip": "R4_X32_Y26_N0_I13->R4_X35_Y26_N0_I13",
+"key": "R4|13|-3|0|R4|13|X35y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y6_N0_I13->R4_X35_Y6_N0_I13",
+"key": "R4|13|-3|0|R4|13|X35y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y18_N0_I13->R4_X35_Y18_N0_I13",
+"key": "R4|13|-3|0|R4|13|X35y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 17
+},
+{
+"pip": "R4_X32_Y22_N0_I13->R4_X35_Y22_N0_I13",
+"key": "R4|13|-3|0|R4|13|X35y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 22
+},
+{
+"pip": "R4_X32_Y14_N0_I13->R4_X35_Y14_N0_I13",
+"key": "R4|13|-3|0|R4|13|X35y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X16_Y25_N0_I17->R4_X13_Y25_N0_I17",
+"key": "R4|17|3|0|R4|17|N13y1+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y5_N0_I17->R4_X13_Y5_N0_I17",
+"key": "R4|17|3|0|R4|17|N13y1+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y17_N0_I17->R4_X13_Y17_N0_I17",
+"key": "R4|17|3|0|R4|17|N13y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 106
+},
+{
+"pip": "R4_X16_Y9_N0_I17->R4_X13_Y9_N0_I17",
+"key": "R4|17|3|0|R4|17|N13y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 59
+},
+{
+"pip": "R4_X16_Y21_N0_I17->R4_X13_Y21_N0_I17",
+"key": "R4|17|3|0|R4|17|N13y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 48
+},
+{
+"pip": "R4_X14_Y25_N0_I4->R4_X18_Y25_N0_I3",
+"key": "R4|4|-4|0|R4|3|N18y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y5_N0_I4->R4_X18_Y5_N0_I3",
+"key": "R4|4|-4|0|R4|3|N18y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y17_N0_I4->R4_X18_Y17_N0_I3",
+"key": "R4|4|-4|0|R4|3|N18y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 781
+},
+{
+"pip": "R4_X14_Y9_N0_I4->R4_X18_Y9_N0_I3",
+"key": "R4|4|-4|0|R4|3|N18y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 604
+},
+{
+"pip": "R4_X14_Y21_N0_I4->R4_X18_Y21_N0_I3",
+"key": "R4|4|-4|0|R4|3|N18y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 584
+},
+{
+"pip": "R4_X21_Y26_N0_I25->R4_X18_Y26_N0_I21",
+"key": "R4|25|3|0|R4|21|N18y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y6_N0_I25->R4_X18_Y6_N0_I21",
+"key": "R4|25|3|0|R4|21|N18y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y18_N0_I25->R4_X18_Y18_N0_I21",
+"key": "R4|25|3|0|R4|21|N18y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 55
+},
+{
+"pip": "R4_X21_Y22_N0_I25->R4_X18_Y22_N0_I21",
+"key": "R4|25|3|0|R4|21|N18y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 34
+},
+{
+"pip": "R4_X21_Y14_N0_I25->R4_X18_Y14_N0_I21",
+"key": "R4|25|3|0|R4|21|N18y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 101
+},
+{
+"pip": "R4_X33_Y23_N0_I33->R4_X30_Y23_N0_I28",
+"key": "R4|33|3|0|R4|28|x6y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y3_N0_I33->R4_X30_Y3_N0_I28",
+"key": "R4|33|3|0|R4|28|x6y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y15_N0_I33->R4_X30_Y15_N0_I28",
+"key": "R4|33|3|0|R4|28|x6y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 166
+},
+{
+"pip": "R4_X33_Y7_N0_I33->R4_X30_Y7_N0_I28",
+"key": "R4|33|3|0|R4|28|x6y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 105
+},
+{
+"pip": "R4_X33_Y19_N0_I33->R4_X30_Y19_N0_I28",
+"key": "R4|33|3|0|R4|28|x6y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 158
+},
+{
+"pip": "R4_X17_Y26_N0_I27->R4_X14_Y26_N0_I25",
+"key": "R4|27|3|0|R4|25|X14y2+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X17_Y6_N0_I27->R4_X14_Y6_N0_I25",
+"key": "R4|27|3|0|R4|25|X14y2+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X17_Y18_N0_I27->R4_X14_Y18_N0_I25",
+"key": "R4|27|3|0|R4|25|X14y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 63
+},
+{
+"pip": "R4_X17_Y22_N0_I27->R4_X14_Y22_N0_I25",
+"key": "R4|27|3|0|R4|25|X14y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 37
+},
+{
+"pip": "R4_X17_Y14_N0_I27->R4_X14_Y14_N0_I25",
+"key": "R4|27|3|0|R4|25|X14y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 139
+},
+{
+"pip": "R4_X31_Y24_N0_I10->R4_X34_Y24_N0_I12",
+"key": "R4|10|-3|0|R4|12|N34y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y4_N0_I10->R4_X34_Y4_N0_I12",
+"key": "R4|10|-3|0|R4|12|N34y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y16_N0_I10->R4_X34_Y16_N0_I12",
+"key": "R4|10|-3|0|R4|12|N34y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X31_Y8_N0_I10->R4_X34_Y8_N0_I12",
+"key": "R4|10|-3|0|R4|12|N34y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X31_Y20_N0_I10->R4_X34_Y20_N0_I12",
+"key": "R4|10|-3|0|R4|12|N34y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X22_Y26_N0_I13->R4_X25_Y26_N0_I12",
+"key": "R4|13|-3|0|R4|12|N25y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X22_Y6_N0_I13->R4_X25_Y6_N0_I12",
+"key": "R4|13|-3|0|R4|12|N25y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X22_Y18_N0_I13->R4_X25_Y18_N0_I12",
+"key": "R4|13|-3|0|R4|12|N25y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X22_Y22_N0_I13->R4_X25_Y22_N0_I12",
+"key": "R4|13|-3|0|R4|12|N25y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X22_Y14_N0_I13->R4_X25_Y14_N0_I12",
+"key": "R4|13|-3|0|R4|12|N25y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 14
+},
+{
+"pip": "R4_X16_Y26_N0_I12->R4_X19_Y26_N0_I11",
+"key": "R4|12|-3|0|R4|11|X19y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y6_N0_I12->R4_X19_Y6_N0_I11",
+"key": "R4|12|-3|0|R4|11|X19y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y18_N0_I12->R4_X19_Y18_N0_I11",
+"key": "R4|12|-3|0|R4|11|X19y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 106
+},
+{
+"pip": "R4_X16_Y22_N0_I12->R4_X19_Y22_N0_I11",
+"key": "R4|12|-3|0|R4|11|X19y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 87
+},
+{
+"pip": "R4_X16_Y14_N0_I12->R4_X19_Y14_N0_I11",
+"key": "R4|12|-3|0|R4|11|X19y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 294
+},
+{
+"pip": "R4_X15_Y23_N0_I23->R4_X12_Y23_N0_I22",
+"key": "R4|23|3|0|R4|22|X12y3+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y3_N0_I23->R4_X12_Y3_N0_I22",
+"key": "R4|23|3|0|R4|22|X12y3+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y15_N0_I23->R4_X12_Y15_N0_I22",
+"key": "R4|23|3|0|R4|22|X12y3+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 74
+},
+{
+"pip": "R4_X15_Y7_N0_I23->R4_X12_Y7_N0_I22",
+"key": "R4|23|3|0|R4|22|X12y3+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 46
+},
+{
+"pip": "R4_X15_Y19_N0_I23->R4_X12_Y19_N0_I22",
+"key": "R4|23|3|0|R4|22|X12y3+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 44
+},
+{
+"pip": "R4_X21_Y26_N0_I17->R4_X18_Y26_N0_I17",
+"key": "R4|17|3|0|R4|17|N18y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y6_N0_I17->R4_X18_Y6_N0_I17",
+"key": "R4|17|3|0|R4|17|N18y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y18_N0_I17->R4_X18_Y18_N0_I17",
+"key": "R4|17|3|0|R4|17|N18y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 71
+},
+{
+"pip": "R4_X21_Y22_N0_I17->R4_X18_Y22_N0_I17",
+"key": "R4|17|3|0|R4|17|N18y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 28
+},
+{
+"pip": "R4_X21_Y14_N0_I17->R4_X18_Y14_N0_I17",
+"key": "R4|17|3|0|R4|17|N18y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 110
+},
+{
+"pip": "R4_X24_Y25_N0_I9->R4_X28_Y25_N0_I14",
+"key": "R4|9|-4|0|R4|14|x4y1+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X24_Y5_N0_I9->R4_X28_Y5_N0_I14",
+"key": "R4|9|-4|0|R4|14|x4y1+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X24_Y17_N0_I9->R4_X28_Y17_N0_I14",
+"key": "R4|9|-4|0|R4|14|x4y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 81
+},
+{
+"pip": "R4_X24_Y9_N0_I9->R4_X28_Y9_N0_I14",
+"key": "R4|9|-4|0|R4|14|x4y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 101
+},
+{
+"pip": "R4_X24_Y21_N0_I9->R4_X28_Y21_N0_I14",
+"key": "R4|9|-4|0|R4|14|x4y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 85
+},
+{
+"pip": "R4_X20_Y24_N0_I25->R4_X17_Y24_N0_I26",
+"key": "R4|25|3|0|R4|26|X17y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y4_N0_I25->R4_X17_Y4_N0_I26",
+"key": "R4|25|3|0|R4|26|X17y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y16_N0_I25->R4_X17_Y16_N0_I26",
+"key": "R4|25|3|0|R4|26|X17y0",
+"group": "block",
+"role": "test",
+"outcome": "not answered",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 30
+},
+{
+"pip": "R4_X20_Y8_N0_I25->R4_X17_Y8_N0_I26",
+"key": "R4|25|3|0|R4|26|X17y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 28
+},
+{
+"pip": "R4_X20_Y20_N0_I25->R4_X17_Y20_N0_I26",
+"key": "R4|25|3|0|R4|26|X17y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 24
+},
+{
+"pip": "R4_X23_Y24_N0_I11->R4_X26_Y24_N0_I9",
+"key": "R4|11|-3|0|R4|9|X26y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X23_Y4_N0_I11->R4_X26_Y4_N0_I9",
+"key": "R4|11|-3|0|R4|9|X26y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X23_Y16_N0_I11->R4_X26_Y16_N0_I9",
+"key": "R4|11|-3|0|R4|9|X26y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 16
+},
+{
+"pip": "R4_X23_Y8_N0_I11->R4_X26_Y8_N0_I9",
+"key": "R4|11|-3|0|R4|9|X26y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X23_Y20_N0_I11->R4_X26_Y20_N0_I9",
+"key": "R4|11|-3|0|R4|9|X26y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 31
+},
+{
+"pip": "R4_X18_Y25_N0_I13->R4_X21_Y25_N0_I11",
+"key": "R4|13|-3|0|R4|11|x5y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X18_Y5_N0_I13->R4_X21_Y5_N0_I11",
+"key": "R4|13|-3|0|R4|11|x5y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X18_Y17_N0_I13->R4_X21_Y17_N0_I11",
+"key": "R4|13|-3|0|R4|11|x5y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 152
+},
+{
+"pip": "R4_X18_Y9_N0_I13->R4_X21_Y9_N0_I11",
+"key": "R4|13|-3|0|R4|11|x5y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 95
+},
+{
+"pip": "R4_X18_Y21_N0_I13->R4_X21_Y21_N0_I11",
+"key": "R4|13|-3|0|R4|11|x5y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 113
+},
+{
+"pip": "R4_X13_Y25_N0_I27->R4_X10_Y25_N0_I33",
+"key": "R4|27|3|0|R4|33|x2y1+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X13_Y5_N0_I27->R4_X10_Y5_N0_I33",
+"key": "R4|27|3|0|R4|33|x2y1+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X13_Y17_N0_I27->R4_X10_Y17_N0_I33",
+"key": "R4|27|3|0|R4|33|x2y1+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 15
+},
+{
+"pip": "R4_X13_Y9_N0_I27->R4_X10_Y9_N0_I33",
+"key": "R4|27|3|0|R4|33|x2y1+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 11
+},
+{
+"pip": "R4_X13_Y21_N0_I27->R4_X10_Y21_N0_I33",
+"key": "R4|27|3|0|R4|33|x2y1+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 11
+},
+{
+"pip": "R4_X21_Y24_N0_I15->R4_X25_Y24_N0_I12",
+"key": "R4|15|-4|0|R4|12|N25y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y4_N0_I15->R4_X25_Y4_N0_I12",
+"key": "R4|15|-4|0|R4|12|N25y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y16_N0_I15->R4_X25_Y16_N0_I12",
+"key": "R4|15|-4|0|R4|12|N25y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 319
+},
+{
+"pip": "R4_X21_Y8_N0_I15->R4_X25_Y8_N0_I12",
+"key": "R4|15|-4|0|R4|12|N25y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 205
+},
+{
+"pip": "R4_X21_Y20_N0_I15->R4_X25_Y20_N0_I12",
+"key": "R4|15|-4|0|R4|12|N25y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 370
+},
+{
+"pip": "R4_X34_Y24_N0_I23->R4_X31_Y24_N0_I22",
+"key": "R4|23|3|0|R4|22|x7y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y4_N0_I23->R4_X31_Y4_N0_I22",
+"key": "R4|23|3|0|R4|22|x7y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y16_N0_I23->R4_X31_Y16_N0_I22",
+"key": "R4|23|3|0|R4|22|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 163
+},
+{
+"pip": "R4_X34_Y8_N0_I23->R4_X31_Y8_N0_I22",
+"key": "R4|23|3|0|R4|22|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 181
+},
+{
+"pip": "R4_X34_Y20_N0_I23->R4_X31_Y20_N0_I22",
+"key": "R4|23|3|0|R4|22|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 193
+},
+{
+"pip": "R4_X28_Y23_N0_I26->R4_X25_Y23_N0_I33",
+"key": "R4|26|3|0|R4|33|N25y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y3_N0_I26->R4_X25_Y3_N0_I33",
+"key": "R4|26|3|0|R4|33|N25y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X28_Y15_N0_I26->R4_X25_Y15_N0_I33",
+"key": "R4|26|3|0|R4|33|N25y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 15
+},
+{
+"pip": "R4_X28_Y7_N0_I26->R4_X25_Y7_N0_I33",
+"key": "R4|26|3|0|R4|33|N25y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 9
+},
+{
+"pip": "R4_X28_Y19_N0_I26->R4_X25_Y19_N0_I33",
+"key": "R4|26|3|0|R4|33|N25y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 16
+},
+{
+"pip": "R4_X30_Y26_N0_I13->R4_X34_Y26_N0_I15",
+"key": "R4|13|-4|0|R4|15|N34y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y6_N0_I13->R4_X34_Y6_N0_I15",
+"key": "R4|13|-4|0|R4|15|N34y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y18_N0_I13->R4_X34_Y18_N0_I15",
+"key": "R4|13|-4|0|R4|15|N34y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X30_Y22_N0_I13->R4_X34_Y22_N0_I15",
+"key": "R4|13|-4|0|R4|15|N34y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X30_Y14_N0_I13->R4_X34_Y14_N0_I15",
+"key": "R4|13|-4|0|R4|15|N34y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 12
+},
+{
+"pip": "R4_X20_Y26_N0_I28->R4_X17_Y26_N0_I26",
+"key": "R4|28|3|0|R4|26|X17y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y6_N0_I28->R4_X17_Y6_N0_I26",
+"key": "R4|28|3|0|R4|26|X17y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y18_N0_I28->R4_X17_Y18_N0_I26",
+"key": "R4|28|3|0|R4|26|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 22
+},
+{
+"pip": "R4_X20_Y22_N0_I28->R4_X17_Y22_N0_I26",
+"key": "R4|28|3|0|R4|26|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 11
+},
+{
+"pip": "R4_X20_Y14_N0_I28->R4_X17_Y14_N0_I26",
+"key": "R4|28|3|0|R4|26|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 75
+},
+{
+"pip": "R4_X17_Y3_N0_I16->R4_X20_Y3_N0_I4",
+"key": "R4|16|-3|0|R4|4|x4y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y23_N0_I16->R4_X36_Y23_N0_I4",
+"key": "R4|16|-3|0|R4|4|x4y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y7_N0_I16->R4_X36_Y7_N0_I4",
+"key": "R4|16|-3|0|R4|4|x4y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X17_Y23_N0_I16->R4_X20_Y23_N0_I4",
+"key": "R4|16|-3|0|R4|4|x4y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 125
+},
+{
+"pip": "R4_X33_Y15_N0_I16->R4_X36_Y15_N0_I4",
+"key": "R4|16|-3|0|R4|4|x4y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 5
+},
+{
+"pip": "R4_X34_Y26_N0_I24->R4_X31_Y26_N0_I23",
+"key": "R4|24|3|0|R4|23|x7y2+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y6_N0_I24->R4_X31_Y6_N0_I23",
+"key": "R4|24|3|0|R4|23|x7y2+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y18_N0_I24->R4_X31_Y18_N0_I23",
+"key": "R4|24|3|0|R4|23|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 26
+},
+{
+"pip": "R4_X34_Y22_N0_I24->R4_X31_Y22_N0_I23",
+"key": "R4|24|3|0|R4|23|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 15
+},
+{
+"pip": "R4_X34_Y14_N0_I24->R4_X31_Y14_N0_I23",
+"key": "R4|24|3|0|R4|23|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 26
+},
+{
+"pip": "R4_X21_Y25_N0_I6->R4_X25_Y25_N0_I5",
+"key": "R4|6|-4|0|R4|5|N25y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y5_N0_I6->R4_X25_Y5_N0_I5",
+"key": "R4|6|-4|0|R4|5|N25y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y17_N0_I6->R4_X25_Y17_N0_I5",
+"key": "R4|6|-4|0|R4|5|N25y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 106
+},
+{
+"pip": "R4_X21_Y9_N0_I6->R4_X25_Y9_N0_I5",
+"key": "R4|6|-4|0|R4|5|N25y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 120
+},
+{
+"pip": "R4_X21_Y21_N0_I6->R4_X25_Y21_N0_I5",
+"key": "R4|6|-4|0|R4|5|N25y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 130
+},
+{
+"pip": "R4_X14_Y26_N0_I20->R4_X10_Y26_N0_I18",
+"key": "R4|20|4|0|R4|18|x2y2+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y6_N0_I20->R4_X10_Y6_N0_I18",
+"key": "R4|20|4|0|R4|18|x2y2+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y18_N0_I20->R4_X10_Y18_N0_I18",
+"key": "R4|20|4|0|R4|18|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 286
+},
+{
+"pip": "R4_X14_Y22_N0_I20->R4_X10_Y22_N0_I18",
+"key": "R4|20|4|0|R4|18|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 144
+},
+{
+"pip": "R4_X14_Y14_N0_I20->R4_X10_Y14_N0_I18",
+"key": "R4|20|4|0|R4|18|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 373
+},
+{
+"pip": "R4_X16_Y23_N0_I11->R4_X19_Y23_N0_I9",
+"key": "R4|11|-3|0|R4|9|X19y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y3_N0_I11->R4_X19_Y3_N0_I9",
+"key": "R4|11|-3|0|R4|9|X19y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y15_N0_I11->R4_X19_Y15_N0_I9",
+"key": "R4|11|-3|0|R4|9|X19y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 62
+},
+{
+"pip": "R4_X16_Y7_N0_I11->R4_X19_Y7_N0_I9",
+"key": "R4|11|-3|0|R4|9|X19y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 15
+},
+{
+"pip": "R4_X16_Y19_N0_I11->R4_X19_Y19_N0_I9",
+"key": "R4|11|-3|0|R4|9|X19y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 21
+},
+{
+"pip": "R4_X33_Y23_N0_I18->R4_X30_Y23_N0_I17",
+"key": "R4|18|3|0|R4|17|x6y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y3_N0_I18->R4_X30_Y3_N0_I17",
+"key": "R4|18|3|0|R4|17|x6y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y15_N0_I18->R4_X30_Y15_N0_I17",
+"key": "R4|18|3|0|R4|17|x6y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 346
+},
+{
+"pip": "R4_X33_Y7_N0_I18->R4_X30_Y7_N0_I17",
+"key": "R4|18|3|0|R4|17|x6y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 332
+},
+{
+"pip": "R4_X33_Y19_N0_I18->R4_X30_Y19_N0_I17",
+"key": "R4|18|3|0|R4|17|x6y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 336
+},
+{
+"pip": "R4_X14_Y23_N0_I0->R4_X17_Y23_N0_I2",
+"key": "R4|0|-3|0|R4|2|X17y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y3_N0_I0->R4_X17_Y3_N0_I2",
+"key": "R4|0|-3|0|R4|2|X17y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y15_N0_I0->R4_X17_Y15_N0_I2",
+"key": "R4|0|-3|0|R4|2|X17y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 318
+},
+{
+"pip": "R4_X14_Y7_N0_I0->R4_X17_Y7_N0_I2",
+"key": "R4|0|-3|0|R4|2|X17y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 252
+},
+{
+"pip": "R4_X14_Y19_N0_I0->R4_X17_Y19_N0_I2",
+"key": "R4|0|-3|0|R4|2|X17y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 299
+},
+{
+"pip": "R4_X34_Y24_N0_I22->R4_X31_Y24_N0_I18",
+"key": "R4|22|3|0|R4|18|x7y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y4_N0_I22->R4_X31_Y4_N0_I18",
+"key": "R4|22|3|0|R4|18|x7y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y16_N0_I22->R4_X31_Y16_N0_I18",
+"key": "R4|22|3|0|R4|18|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 16
+},
+{
+"pip": "R4_X34_Y8_N0_I22->R4_X31_Y8_N0_I18",
+"key": "R4|22|3|0|R4|18|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 141
+},
+{
+"pip": "R4_X34_Y20_N0_I22->R4_X31_Y20_N0_I18",
+"key": "R4|22|3|0|R4|18|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 23
+},
+{
+"pip": "R4_X11_Y26_N0_I5->R4_X14_Y26_N0_I1",
+"key": "R4|5|-3|0|R4|1|X14y2+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X11_Y6_N0_I5->R4_X14_Y6_N0_I1",
+"key": "R4|5|-3|0|R4|1|X14y2+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X11_Y18_N0_I5->R4_X14_Y18_N0_I1",
+"key": "R4|5|-3|0|R4|1|X14y2+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 158
+},
+{
+"pip": "R4_X11_Y22_N0_I5->R4_X14_Y22_N0_I1",
+"key": "R4|5|-3|0|R4|1|X14y2+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 138
+},
+{
+"pip": "R4_X11_Y14_N0_I5->R4_X14_Y14_N0_I1",
+"key": "R4|5|-3|0|R4|1|X14y2+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 359
+},
+{
+"pip": "R4_X21_Y23_N0_I16->R4_X24_Y23_N0_I4",
+"key": "R4|16|-3|0|R4|4|X24y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y3_N0_I16->R4_X24_Y3_N0_I4",
+"key": "R4|16|-3|0|R4|4|X24y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y15_N0_I16->R4_X24_Y15_N0_I4",
+"key": "R4|16|-3|0|R4|4|X24y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 9
+},
+{
+"pip": "R4_X21_Y7_N0_I16->R4_X24_Y7_N0_I4",
+"key": "R4|16|-3|0|R4|4|X24y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 7
+},
+{
+"pip": "R4_X21_Y19_N0_I16->R4_X24_Y19_N0_I4",
+"key": "R4|16|-3|0|R4|4|X24y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 11
+},
+{
+"pip": "R4_X21_Y26_N0_I7->R4_X24_Y26_N0_I7",
+"key": "R4|7|-3|0|R4|7|X24y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y6_N0_I7->R4_X24_Y6_N0_I7",
+"key": "R4|7|-3|0|R4|7|X24y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y18_N0_I7->R4_X24_Y18_N0_I7",
+"key": "R4|7|-3|0|R4|7|X24y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 7
+},
+{
+"pip": "R4_X21_Y22_N0_I7->R4_X24_Y22_N0_I7",
+"key": "R4|7|-3|0|R4|7|X24y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 8
+},
+{
+"pip": "R4_X21_Y14_N0_I7->R4_X24_Y14_N0_I7",
+"key": "R4|7|-3|0|R4|7|X24y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 30
+},
+{
+"pip": "R4_X24_Y25_N0_I8->R4_X27_Y25_N0_I10",
+"key": "R4|8|-3|0|R4|10|x3y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X24_Y5_N0_I8->R4_X27_Y5_N0_I10",
+"key": "R4|8|-3|0|R4|10|x3y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X24_Y17_N0_I8->R4_X27_Y17_N0_I10",
+"key": "R4|8|-3|0|R4|10|x3y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 11
+},
+{
+"pip": "R4_X24_Y9_N0_I8->R4_X27_Y9_N0_I10",
+"key": "R4|8|-3|0|R4|10|x3y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X24_Y21_N0_I8->R4_X27_Y21_N0_I10",
+"key": "R4|8|-3|0|R4|10|x3y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X13_Y26_N0_I28->R4_X10_Y26_N0_I27",
+"key": "R4|28|3|0|R4|27|x2y2+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X13_Y6_N0_I28->R4_X10_Y6_N0_I27",
+"key": "R4|28|3|0|R4|27|x2y2+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X13_Y18_N0_I28->R4_X10_Y18_N0_I27",
+"key": "R4|28|3|0|R4|27|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X13_Y22_N0_I28->R4_X10_Y22_N0_I27",
+"key": "R4|28|3|0|R4|27|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 22
+},
+{
+"pip": "R4_X13_Y14_N0_I28->R4_X10_Y14_N0_I27",
+"key": "R4|28|3|0|R4|27|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 14
+},
+{
+"pip": "R4_X34_Y23_N0_I27->R4_X31_Y23_N0_I26",
+"key": "R4|27|3|0|R4|26|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y3_N0_I27->R4_X31_Y3_N0_I26",
+"key": "R4|27|3|0|R4|26|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y15_N0_I27->R4_X31_Y15_N0_I26",
+"key": "R4|27|3|0|R4|26|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 104
+},
+{
+"pip": "R4_X34_Y7_N0_I27->R4_X31_Y7_N0_I26",
+"key": "R4|27|3|0|R4|26|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 52
+},
+{
+"pip": "R4_X34_Y19_N0_I27->R4_X31_Y19_N0_I26",
+"key": "R4|27|3|0|R4|26|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 73
+},
+{
+"pip": "R4_X30_Y24_N0_I2->R4_X33_Y24_N0_I0",
+"key": "R4|2|-3|0|R4|0|X33y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y4_N0_I2->R4_X33_Y4_N0_I0",
+"key": "R4|2|-3|0|R4|0|X33y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y16_N0_I2->R4_X33_Y16_N0_I0",
+"key": "R4|2|-3|0|R4|0|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X30_Y8_N0_I2->R4_X33_Y8_N0_I0",
+"key": "R4|2|-3|0|R4|0|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X30_Y20_N0_I2->R4_X33_Y20_N0_I0",
+"key": "R4|2|-3|0|R4|0|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 9
+},
+{
+"pip": "R4_X14_Y26_N0_I12->R4_X17_Y26_N0_I11",
+"key": "R4|12|-3|0|R4|11|X17y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y6_N0_I12->R4_X17_Y6_N0_I11",
+"key": "R4|12|-3|0|R4|11|X17y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y18_N0_I12->R4_X17_Y18_N0_I11",
+"key": "R4|12|-3|0|R4|11|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 254
+},
+{
+"pip": "R4_X14_Y22_N0_I12->R4_X17_Y22_N0_I11",
+"key": "R4|12|-3|0|R4|11|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 288
+},
+{
+"pip": "R4_X14_Y14_N0_I12->R4_X17_Y14_N0_I11",
+"key": "R4|12|-3|0|R4|11|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 371
+},
+{
+"pip": "R4_X35_Y26_N0_I30->R4_X31_Y26_N0_I30",
+"key": "R4|30|4|0|R4|30|x7y2+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y6_N0_I30->R4_X31_Y6_N0_I30",
+"key": "R4|30|4|0|R4|30|x7y2+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y18_N0_I30->R4_X31_Y18_N0_I30",
+"key": "R4|30|4|0|R4|30|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 195
+},
+{
+"pip": "R4_X35_Y22_N0_I30->R4_X31_Y22_N0_I30",
+"key": "R4|30|4|0|R4|30|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 173
+},
+{
+"pip": "R4_X35_Y14_N0_I30->R4_X31_Y14_N0_I30",
+"key": "R4|30|4|0|R4|30|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 214
+},
+{
+"pip": "R4_X27_Y24_N0_I28->R4_X24_Y24_N0_I27",
+"key": "R4|28|3|0|R4|27|X24y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y4_N0_I28->R4_X24_Y4_N0_I27",
+"key": "R4|28|3|0|R4|27|X24y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X27_Y16_N0_I28->R4_X24_Y16_N0_I27",
+"key": "R4|28|3|0|R4|27|X24y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 31
+},
+{
+"pip": "R4_X27_Y8_N0_I28->R4_X24_Y8_N0_I27",
+"key": "R4|28|3|0|R4|27|X24y0",
+"group": "block",
+"role": "test",
+"outcome": "not answered",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 34
+},
+{
+"pip": "R4_X27_Y20_N0_I28->R4_X24_Y20_N0_I27",
+"key": "R4|28|3|0|R4|27|X24y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 44
+},
+{
+"pip": "R4_X14_Y25_N0_I28->R4_X11_Y25_N0_I27",
+"key": "R4|28|3|0|R4|27|x3y1+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y5_N0_I28->R4_X11_Y5_N0_I27",
+"key": "R4|28|3|0|R4|27|x3y1+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y17_N0_I28->R4_X11_Y17_N0_I27",
+"key": "R4|28|3|0|R4|27|x3y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 125
+},
+{
+"pip": "R4_X14_Y9_N0_I28->R4_X11_Y9_N0_I27",
+"key": "R4|28|3|0|R4|27|x3y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 80
+},
+{
+"pip": "R4_X14_Y21_N0_I28->R4_X11_Y21_N0_I27",
+"key": "R4|28|3|0|R4|27|x3y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 78
+},
+{
+"pip": "R4_X36_Y24_N0_I26->R4_X33_Y24_N0_I27",
+"key": "R4|26|3|0|R4|27|X33y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X36_Y4_N0_I26->R4_X33_Y4_N0_I27",
+"key": "R4|26|3|0|R4|27|X33y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X36_Y16_N0_I26->R4_X33_Y16_N0_I27",
+"key": "R4|26|3|0|R4|27|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 79
+},
+{
+"pip": "R4_X36_Y8_N0_I26->R4_X33_Y8_N0_I27",
+"key": "R4|26|3|0|R4|27|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 39
+},
+{
+"pip": "R4_X36_Y20_N0_I26->R4_X33_Y20_N0_I27",
+"key": "R4|26|3|0|R4|27|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 35
+},
+{
+"pip": "R4_X14_Y24_N0_I32->R4_X10_Y24_N0_I31",
+"key": "R4|32|4|0|R4|31|x2y0+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y4_N0_I32->R4_X10_Y4_N0_I31",
+"key": "R4|32|4|0|R4|31|x2y0+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y16_N0_I32->R4_X10_Y16_N0_I31",
+"key": "R4|32|4|0|R4|31|x2y0+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 255
+},
+{
+"pip": "R4_X14_Y8_N0_I32->R4_X10_Y8_N0_I31",
+"key": "R4|32|4|0|R4|31|x2y0+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 92
+},
+{
+"pip": "R4_X14_Y20_N0_I32->R4_X10_Y20_N0_I31",
+"key": "R4|32|4|0|R4|31|x2y0+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 559
+},
+{
+"pip": "R4_X17_Y6_N0_I2->R4_X20_Y6_N0_I4",
+"key": "R4|2|-3|0|R4|4|x4y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y26_N0_I2->R4_X36_Y26_N0_I4",
+"key": "R4|2|-3|0|R4|4|x4y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y6_N0_I2->R4_X36_Y6_N0_I4",
+"key": "R4|2|-3|0|R4|4|x4y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X17_Y26_N0_I2->R4_X20_Y26_N0_I4",
+"key": "R4|2|-3|0|R4|4|x4y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 94
+},
+{
+"pip": "R4_X33_Y18_N0_I2->R4_X36_Y18_N0_I4",
+"key": "R4|2|-3|0|R4|4|x4y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X35_Y26_N0_I25->R4_X31_Y26_N0_I26",
+"key": "R4|25|4|0|R4|26|x7y2+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y6_N0_I25->R4_X31_Y6_N0_I26",
+"key": "R4|25|4|0|R4|26|x7y2+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y18_N0_I25->R4_X31_Y18_N0_I26",
+"key": "R4|25|4|0|R4|26|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 180
+},
+{
+"pip": "R4_X35_Y22_N0_I25->R4_X31_Y22_N0_I26",
+"key": "R4|25|4|0|R4|26|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 131
+},
+{
+"pip": "R4_X35_Y14_N0_I25->R4_X31_Y14_N0_I26",
+"key": "R4|25|4|0|R4|26|x7y2+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 174
+},
+{
+"pip": "R4_X13_Y26_N0_I26->R4_X10_Y26_N0_I33",
+"key": "R4|26|3|0|R4|33|x2y2+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X13_Y6_N0_I26->R4_X10_Y6_N0_I33",
+"key": "R4|26|3|0|R4|33|x2y2+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X13_Y18_N0_I26->R4_X10_Y18_N0_I33",
+"key": "R4|26|3|0|R4|33|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X13_Y22_N0_I26->R4_X10_Y22_N0_I33",
+"key": "R4|26|3|0|R4|33|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X13_Y14_N0_I26->R4_X10_Y14_N0_I33",
+"key": "R4|26|3|0|R4|33|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X22_Y26_N0_I8->R4_X26_Y26_N0_I10",
+"key": "R4|8|-4|0|R4|10|X26y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X22_Y6_N0_I8->R4_X26_Y6_N0_I10",
+"key": "R4|8|-4|0|R4|10|X26y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X22_Y18_N0_I8->R4_X26_Y18_N0_I10",
+"key": "R4|8|-4|0|R4|10|X26y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 147
+},
+{
+"pip": "R4_X22_Y22_N0_I8->R4_X26_Y22_N0_I10",
+"key": "R4|8|-4|0|R4|10|X26y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 153
+},
+{
+"pip": "R4_X22_Y14_N0_I8->R4_X26_Y14_N0_I10",
+"key": "R4|8|-4|0|R4|10|X26y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 311
+},
+{
+"pip": "R4_X17_Y24_N0_I11->R4_X20_Y24_N0_I9",
+"key": "R4|11|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y4_N0_I11->R4_X36_Y4_N0_I9",
+"key": "R4|11|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X17_Y8_N0_I11->R4_X20_Y8_N0_I9",
+"key": "R4|11|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 64
+},
+{
+"pip": "R4_X33_Y16_N0_I11->R4_X36_Y16_N0_I9",
+"key": "R4|11|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X17_Y16_N0_I11->R4_X20_Y16_N0_I9",
+"key": "R4|11|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 82
+},
+{
+"pip": "R4_X26_Y26_N0_I13->R4_X30_Y26_N0_I15",
+"key": "R4|13|-4|0|R4|15|x6y2+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X26_Y6_N0_I13->R4_X30_Y6_N0_I15",
+"key": "R4|13|-4|0|R4|15|x6y2+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X26_Y18_N0_I13->R4_X30_Y18_N0_I15",
+"key": "R4|13|-4|0|R4|15|x6y2+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 23
+},
+{
+"pip": "R4_X26_Y22_N0_I13->R4_X30_Y22_N0_I15",
+"key": "R4|13|-4|0|R4|15|x6y2+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 27
+},
+{
+"pip": "R4_X26_Y14_N0_I13->R4_X30_Y14_N0_I15",
+"key": "R4|13|-4|0|R4|15|x6y2+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 74
+},
+{
+"pip": "R4_X34_Y25_N0_I25->R4_X31_Y25_N0_I21",
+"key": "R4|25|3|0|R4|21|x7y1+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y5_N0_I25->R4_X31_Y5_N0_I21",
+"key": "R4|25|3|0|R4|21|x7y1+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y17_N0_I25->R4_X31_Y17_N0_I21",
+"key": "R4|25|3|0|R4|21|x7y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 62
+},
+{
+"pip": "R4_X34_Y9_N0_I25->R4_X31_Y9_N0_I21",
+"key": "R4|25|3|0|R4|21|x7y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 102
+},
+{
+"pip": "R4_X34_Y21_N0_I25->R4_X31_Y21_N0_I21",
+"key": "R4|25|3|0|R4|21|x7y1+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 49
+},
+{
+"pip": "R4_X35_Y23_N0_I33->R4_X31_Y23_N0_I30",
+"key": "R4|33|4|0|R4|30|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y3_N0_I33->R4_X31_Y3_N0_I30",
+"key": "R4|33|4|0|R4|30|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y15_N0_I33->R4_X31_Y15_N0_I30",
+"key": "R4|33|4|0|R4|30|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 342
+},
+{
+"pip": "R4_X35_Y7_N0_I33->R4_X31_Y7_N0_I30",
+"key": "R4|33|4|0|R4|30|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 309
+},
+{
+"pip": "R4_X35_Y19_N0_I33->R4_X31_Y19_N0_I30",
+"key": "R4|33|4|0|R4|30|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 367
+},
+{
+"pip": "R4_X34_Y24_N0_I21->R4_X31_Y24_N0_I27",
+"key": "R4|21|3|0|R4|27|x7y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y4_N0_I21->R4_X31_Y4_N0_I27",
+"key": "R4|21|3|0|R4|27|x7y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y16_N0_I21->R4_X31_Y16_N0_I27",
+"key": "R4|21|3|0|R4|27|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 150
+},
+{
+"pip": "R4_X34_Y8_N0_I21->R4_X31_Y8_N0_I27",
+"key": "R4|21|3|0|R4|27|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 133
+},
+{
+"pip": "R4_X34_Y20_N0_I21->R4_X31_Y20_N0_I27",
+"key": "R4|21|3|0|R4|27|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 329
+},
+{
+"pip": "R4_X23_Y25_N0_I5->R4_X26_Y25_N0_I9",
+"key": "R4|5|-3|0|R4|9|X26y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X23_Y5_N0_I5->R4_X26_Y5_N0_I9",
+"key": "R4|5|-3|0|R4|9|X26y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X23_Y17_N0_I5->R4_X26_Y17_N0_I9",
+"key": "R4|5|-3|0|R4|9|X26y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 28
+},
+{
+"pip": "R4_X23_Y9_N0_I5->R4_X26_Y9_N0_I9",
+"key": "R4|5|-3|0|R4|9|X26y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 20
+},
+{
+"pip": "R4_X23_Y21_N0_I5->R4_X26_Y21_N0_I9",
+"key": "R4|5|-3|0|R4|9|X26y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 20
+},
+{
+"pip": "R4_X17_Y23_N0_I13->R4_X21_Y23_N0_I15",
+"key": "R4|13|-4|0|R4|15|x5y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X17_Y3_N0_I13->R4_X21_Y3_N0_I15",
+"key": "R4|13|-4|0|R4|15|x5y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X17_Y15_N0_I13->R4_X21_Y15_N0_I15",
+"key": "R4|13|-4|0|R4|15|x5y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 91
+},
+{
+"pip": "R4_X17_Y7_N0_I13->R4_X21_Y7_N0_I15",
+"key": "R4|13|-4|0|R4|15|x5y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 165
+},
+{
+"pip": "R4_X17_Y19_N0_I13->R4_X21_Y19_N0_I15",
+"key": "R4|13|-4|0|R4|15|x5y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 120
+},
+{
+"pip": "R4_X15_Y25_N0_I26->R4_X12_Y25_N0_I27",
+"key": "R4|26|3|0|R4|27|X12y1+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y5_N0_I26->R4_X12_Y5_N0_I27",
+"key": "R4|26|3|0|R4|27|X12y1+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y17_N0_I26->R4_X12_Y17_N0_I27",
+"key": "R4|26|3|0|R4|27|X12y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 387
+},
+{
+"pip": "R4_X15_Y9_N0_I26->R4_X12_Y9_N0_I27",
+"key": "R4|26|3|0|R4|27|X12y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 184
+},
+{
+"pip": "R4_X15_Y21_N0_I26->R4_X12_Y21_N0_I27",
+"key": "R4|26|3|0|R4|27|X12y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 53
+},
+{
+"pip": "R4_X35_Y23_N0_I21->R4_X31_Y23_N0_I20",
+"key": "R4|21|4|0|R4|20|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y3_N0_I21->R4_X31_Y3_N0_I20",
+"key": "R4|21|4|0|R4|20|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y15_N0_I21->R4_X31_Y15_N0_I20",
+"key": "R4|21|4|0|R4|20|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 773
+},
+{
+"pip": "R4_X35_Y7_N0_I21->R4_X31_Y7_N0_I20",
+"key": "R4|21|4|0|R4|20|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 433
+},
+{
+"pip": "R4_X35_Y19_N0_I21->R4_X31_Y19_N0_I20",
+"key": "R4|21|4|0|R4|20|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 697
+},
+{
+"pip": "R4_X15_Y24_N0_I13->R4_X19_Y24_N0_I12",
+"key": "R4|13|-4|0|R4|12|X19y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y4_N0_I13->R4_X19_Y4_N0_I12",
+"key": "R4|13|-4|0|R4|12|X19y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y16_N0_I13->R4_X19_Y16_N0_I12",
+"key": "R4|13|-4|0|R4|12|X19y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 445
+},
+{
+"pip": "R4_X15_Y8_N0_I13->R4_X19_Y8_N0_I12",
+"key": "R4|13|-4|0|R4|12|X19y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 304
+},
+{
+"pip": "R4_X15_Y20_N0_I13->R4_X19_Y20_N0_I12",
+"key": "R4|13|-4|0|R4|12|X19y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 666
+},
+{
+"pip": "R4_X32_Y24_N0_I13->R4_X35_Y24_N0_I12",
+"key": "R4|13|-3|0|R4|12|X35y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y4_N0_I13->R4_X35_Y4_N0_I12",
+"key": "R4|13|-3|0|R4|12|X35y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X32_Y16_N0_I13->R4_X35_Y16_N0_I12",
+"key": "R4|13|-3|0|R4|12|X35y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 48
+},
+{
+"pip": "R4_X32_Y8_N0_I13->R4_X35_Y8_N0_I12",
+"key": "R4|13|-3|0|R4|12|X35y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 51
+},
+{
+"pip": "R4_X32_Y20_N0_I13->R4_X35_Y20_N0_I12",
+"key": "R4|13|-3|0|R4|12|X35y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 41
+},
+{
+"pip": "R4_X22_Y26_N0_I9->R4_X25_Y26_N0_I10",
+"key": "R4|9|-3|0|R4|10|N25y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X22_Y6_N0_I9->R4_X25_Y6_N0_I10",
+"key": "R4|9|-3|0|R4|10|N25y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X22_Y18_N0_I9->R4_X25_Y18_N0_I10",
+"key": "R4|9|-3|0|R4|10|N25y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 8
+},
+{
+"pip": "R4_X22_Y22_N0_I9->R4_X25_Y22_N0_I10",
+"key": "R4|9|-3|0|R4|10|N25y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 2
+},
+{
+"pip": "R4_X22_Y14_N0_I9->R4_X25_Y14_N0_I10",
+"key": "R4|9|-3|0|R4|10|N25y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 8
+},
+{
+"pip": "R4_X36_Y24_N0_I25->R4_X33_Y24_N0_I26",
+"key": "R4|25|3|0|R4|26|X33y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X36_Y4_N0_I25->R4_X33_Y4_N0_I26",
+"key": "R4|25|3|0|R4|26|X33y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X36_Y16_N0_I25->R4_X33_Y16_N0_I26",
+"key": "R4|25|3|0|R4|26|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 85
+},
+{
+"pip": "R4_X36_Y8_N0_I25->R4_X33_Y8_N0_I26",
+"key": "R4|25|3|0|R4|26|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 79
+},
+{
+"pip": "R4_X36_Y20_N0_I25->R4_X33_Y20_N0_I26",
+"key": "R4|25|3|0|R4|26|X33y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 67
+},
+{
+"pip": "R4_X31_Y23_N0_I8->R4_X35_Y23_N0_I8",
+"key": "R4|8|-4|0|R4|8|X35y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y3_N0_I8->R4_X35_Y3_N0_I8",
+"key": "R4|8|-4|0|R4|8|X35y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X31_Y15_N0_I8->R4_X35_Y15_N0_I8",
+"key": "R4|8|-4|0|R4|8|X35y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 41
+},
+{
+"pip": "R4_X31_Y7_N0_I8->R4_X35_Y7_N0_I8",
+"key": "R4|8|-4|0|R4|8|X35y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 46
+},
+{
+"pip": "R4_X31_Y19_N0_I8->R4_X35_Y19_N0_I8",
+"key": "R4|8|-4|0|R4|8|X35y3",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 44
+},
+{
+"pip": "R4_X14_Y25_N0_I32->R4_X11_Y25_N0_I31",
+"key": "R4|32|3|0|R4|31|x3y1+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y5_N0_I32->R4_X11_Y5_N0_I31",
+"key": "R4|32|3|0|R4|31|x3y1+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y17_N0_I32->R4_X11_Y17_N0_I31",
+"key": "R4|32|3|0|R4|31|x3y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 68
+},
+{
+"pip": "R4_X14_Y9_N0_I32->R4_X11_Y9_N0_I31",
+"key": "R4|32|3|0|R4|31|x3y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 23
+},
+{
+"pip": "R4_X14_Y21_N0_I32->R4_X11_Y21_N0_I31",
+"key": "R4|32|3|0|R4|31|x3y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 58
+},
+{
+"pip": "R4_X17_Y20_N0_I28->R4_X20_Y20_N0_I9",
+"key": "R4|28|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y4_N0_I28->R4_X36_Y4_N0_I9",
+"key": "R4|28|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y24_N0_I28->R4_X36_Y24_N0_I9",
+"key": "R4|28|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 3
+},
+{
+"pip": "R4_X33_Y16_N0_I28->R4_X36_Y16_N0_I9",
+"key": "R4|28|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "undecidable (companion)",
+"v2_box": "mux box + 1",
+"corpus_builds": 1
+},
+{
+"pip": "R4_X33_Y8_N0_I28->R4_X36_Y8_N0_I9",
+"key": "R4|28|-3|0|R4|9|x4y0",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 8
+},
+{
+"pip": "R4_X34_Y24_N0_I26->R4_X31_Y24_N0_I24",
+"key": "R4|26|3|0|R4|24|x7y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y4_N0_I26->R4_X31_Y4_N0_I24",
+"key": "R4|26|3|0|R4|24|x7y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "not answered",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y16_N0_I26->R4_X31_Y16_N0_I24",
+"key": "R4|26|3|0|R4|24|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y8_N0_I26->R4_X31_Y8_N0_I24",
+"key": "R4|26|3|0|R4|24|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X34_Y20_N0_I26->R4_X31_Y20_N0_I24",
+"key": "R4|26|3|0|R4|24|x7y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y25_N0_I27->R4_X26_Y25_N0_I33",
+"key": "R4|27|3|0|R4|33|X26y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y5_N0_I27->R4_X26_Y5_N0_I33",
+"key": "R4|27|3|0|R4|33|X26y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X29_Y17_N0_I27->R4_X26_Y17_N0_I33",
+"key": "R4|27|3|0|R4|33|X26y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 161
+},
+{
+"pip": "R4_X29_Y9_N0_I27->R4_X26_Y9_N0_I33",
+"key": "R4|27|3|0|R4|33|X26y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 138
+},
+{
+"pip": "R4_X29_Y21_N0_I27->R4_X26_Y21_N0_I33",
+"key": "R4|27|3|0|R4|33|X26y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 145
+},
+{
+"pip": "R4_X14_Y26_N0_I31->R4_X10_Y26_N0_I30",
+"key": "R4|31|4|0|R4|30|x2y2+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y6_N0_I31->R4_X10_Y6_N0_I30",
+"key": "R4|31|4|0|R4|30|x2y2+spine",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X14_Y18_N0_I31->R4_X10_Y18_N0_I30",
+"key": "R4|31|4|0|R4|30|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 144
+},
+{
+"pip": "R4_X14_Y22_N0_I31->R4_X10_Y22_N0_I30",
+"key": "R4|31|4|0|R4|30|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 98
+},
+{
+"pip": "R4_X14_Y14_N0_I31->R4_X10_Y14_N0_I30",
+"key": "R4|31|4|0|R4|30|x2y2+spine",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 820
+},
+{
+"pip": "R4_X21_Y23_N0_I8->R4_X24_Y23_N0_I7",
+"key": "R4|8|-3|0|R4|7|X24y3",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y3_N0_I8->R4_X24_Y3_N0_I7",
+"key": "R4|8|-3|0|R4|7|X24y3",
+"group": "block",
+"role": "learning",
+"outcome": "not answered",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y15_N0_I8->R4_X24_Y15_N0_I7",
+"key": "R4|8|-3|0|R4|7|X24y3",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y7_N0_I8->R4_X24_Y7_N0_I7",
+"key": "R4|8|-3|0|R4|7|X24y3",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X21_Y19_N0_I8->R4_X24_Y19_N0_I7",
+"key": "R4|8|-3|0|R4|7|X24y3",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y25_N0_I26->R4_X17_Y25_N0_I28",
+"key": "R4|26|3|0|R4|28|X17y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y5_N0_I26->R4_X17_Y5_N0_I28",
+"key": "R4|26|3|0|R4|28|X17y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y17_N0_I26->R4_X17_Y17_N0_I28",
+"key": "R4|26|3|0|R4|28|X17y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 92
+},
+{
+"pip": "R4_X20_Y9_N0_I26->R4_X17_Y9_N0_I28",
+"key": "R4|26|3|0|R4|28|X17y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 32
+},
+{
+"pip": "R4_X20_Y21_N0_I26->R4_X17_Y21_N0_I28",
+"key": "R4|26|3|0|R4|28|X17y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 29
+},
+{
+"pip": "R4_X33_Y24_N0_I24->R4_X30_Y24_N0_I22",
+"key": "R4|24|3|0|R4|22|x6y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y4_N0_I24->R4_X30_Y4_N0_I22",
+"key": "R4|24|3|0|R4|22|x6y0+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X33_Y16_N0_I24->R4_X30_Y16_N0_I22",
+"key": "R4|24|3|0|R4|22|x6y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 129
+},
+{
+"pip": "R4_X33_Y8_N0_I24->R4_X30_Y8_N0_I22",
+"key": "R4|24|3|0|R4|22|x6y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 79
+},
+{
+"pip": "R4_X33_Y20_N0_I24->R4_X30_Y20_N0_I22",
+"key": "R4|24|3|0|R4|22|x6y0+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 114
+},
+{
+"pip": "R4_X16_Y24_N0_I2->R4_X19_Y24_N0_I0",
+"key": "R4|2|-3|0|R4|0|X19y0",
+"group": "block",
+"role": "learning",
+"outcome": "not answered",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y4_N0_I2->R4_X19_Y4_N0_I0",
+"key": "R4|2|-3|0|R4|0|X19y0",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y16_N0_I2->R4_X19_Y16_N0_I0",
+"key": "R4|2|-3|0|R4|0|X19y0",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y8_N0_I2->R4_X19_Y8_N0_I0",
+"key": "R4|2|-3|0|R4|0|X19y0",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y20_N0_I2->R4_X19_Y20_N0_I0",
+"key": "R4|2|-3|0|R4|0|X19y0",
+"group": "block",
+"role": "test",
+"outcome": "no prediction",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y26_N0_I4->R4_X19_Y26_N0_I16",
+"key": "R4|4|-3|0|R4|16|X19y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in one run",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y6_N0_I4->R4_X19_Y6_N0_I16",
+"key": "R4|4|-3|0|R4|16|X19y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X16_Y18_N0_I4->R4_X19_Y18_N0_I16",
+"key": "R4|4|-3|0|R4|16|X19y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 79
+},
+{
+"pip": "R4_X16_Y22_N0_I4->R4_X19_Y22_N0_I16",
+"key": "R4|4|-3|0|R4|16|X19y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 48
+},
+{
+"pip": "R4_X16_Y14_N0_I4->R4_X19_Y14_N0_I16",
+"key": "R4|4|-3|0|R4|16|X19y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 119
+},
+{
+"pip": "R4_X20_Y26_N0_I29->R4_X17_Y26_N0_I30",
+"key": "R4|29|3|0|R4|30|X17y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y6_N0_I29->R4_X17_Y6_N0_I30",
+"key": "R4|29|3|0|R4|30|X17y2",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X20_Y18_N0_I29->R4_X17_Y18_N0_I30",
+"key": "R4|29|3|0|R4|30|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 154
+},
+{
+"pip": "R4_X20_Y22_N0_I29->R4_X17_Y22_N0_I30",
+"key": "R4|29|3|0|R4|30|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 26
+},
+{
+"pip": "R4_X20_Y14_N0_I29->R4_X17_Y14_N0_I30",
+"key": "R4|29|3|0|R4|30|X17y2",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 45
+},
+{
+"pip": "R4_X35_Y23_N0_I19->R4_X31_Y23_N0_I21",
+"key": "R4|19|4|0|R4|21|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y3_N0_I19->R4_X31_Y3_N0_I21",
+"key": "R4|19|4|0|R4|21|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y15_N0_I19->R4_X31_Y15_N0_I21",
+"key": "R4|19|4|0|R4|21|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 688
+},
+{
+"pip": "R4_X35_Y7_N0_I19->R4_X31_Y7_N0_I21",
+"key": "R4|19|4|0|R4|21|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 602
+},
+{
+"pip": "R4_X35_Y19_N0_I19->R4_X31_Y19_N0_I21",
+"key": "R4|19|4|0|R4|21|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 333
+},
+{
+"pip": "R4_X30_Y25_N0_I1->R4_X34_Y25_N0_I2",
+"key": "R4|1|-4|0|R4|2|N34y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y5_N0_I1->R4_X34_Y5_N0_I2",
+"key": "R4|1|-4|0|R4|2|N34y1",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X30_Y17_N0_I1->R4_X34_Y17_N0_I2",
+"key": "R4|1|-4|0|R4|2|N34y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X30_Y9_N0_I1->R4_X34_Y9_N0_I2",
+"key": "R4|1|-4|0|R4|2|N34y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 4
+},
+{
+"pip": "R4_X30_Y21_N0_I1->R4_X34_Y21_N0_I2",
+"key": "R4|1|-4|0|R4|2|N34y1",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 6
+},
+{
+"pip": "R4_X15_Y25_N0_I28->R4_X12_Y25_N0_I24",
+"key": "R4|28|3|0|R4|24|X12y1+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y5_N0_I28->R4_X12_Y5_N0_I24",
+"key": "R4|28|3|0|R4|24|X12y1+spine+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X15_Y17_N0_I28->R4_X12_Y17_N0_I24",
+"key": "R4|28|3|0|R4|24|X12y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "not answered",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 12
+},
+{
+"pip": "R4_X15_Y9_N0_I28->R4_X12_Y9_N0_I24",
+"key": "R4|28|3|0|R4|24|X12y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 18
+},
+{
+"pip": "R4_X15_Y21_N0_I28->R4_X12_Y21_N0_I24",
+"key": "R4|28|3|0|R4|24|X12y1+spine+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "mux box + 1",
+"corpus_builds": 10
+},
+{
+"pip": "R4_X35_Y23_N0_I32->R4_X31_Y23_N0_I31",
+"key": "R4|32|4|0|R4|31|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y3_N0_I32->R4_X31_Y3_N0_I31",
+"key": "R4|32|4|0|R4|31|x7y3+sp",
+"group": "block",
+"role": "learning",
+"outcome": "answered in both runs",
+"v2": null,
+"v2_box": null,
+"corpus_builds": null
+},
+{
+"pip": "R4_X35_Y15_N0_I32->R4_X31_Y15_N0_I31",
+"key": "R4|32|4|0|R4|31|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 397
+},
+{
+"pip": "R4_X35_Y7_N0_I32->R4_X31_Y7_N0_I31",
+"key": "R4|32|4|0|R4|31|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 410
+},
+{
+"pip": "R4_X35_Y19_N0_I32->R4_X31_Y19_N0_I31",
+"key": "R4|32|4|0|R4|31|x7y3+sp",
+"group": "block",
+"role": "test",
+"outcome": "equal",
+"v2": "agree",
+"v2_box": "class box + 1 (no mux box)",
+"corpus_builds": 392
+}
+]

@@ -59,3 +59,10 @@ Developed-here numbers, 337 test PIPs with a mux box:
 | wrong third bit added: (a) fails | – | 306 of 306 |
 
 No-mux-box PIPs (35): v2 class box agree 33, undecidable 2; plants caught 21 / 21 each; wrong third bit 28 / 28. Undecidable and no-mux-box PIPs stay "not confirmed" in both variants. The numbers that count come from the frozen v2 on the R4->R4 reuse test and the round's audit.
+
+## Per-PIP records (records.json, 2 Jan ~06:10)
+One record per PIP: pip, key (class key: wire kinds and geometry, no bits), group (clean / block), role (learning / test), outcome (test: compare.json's verdict; learning: answered in both runs / one run / not answered / flagged), v2 and v2_box (frozen v2's verdict and box kind, test PIPs only), corpus_builds (test PIPs only). No bits and no frame positions.
+
+## Code reading of frozen v2 (Tycho / Kepler #84, 2 Jan ~06:00)
+- (a) Can an uncertified routed PIP's bits explain a bit near the mux? **Yes, in frozen v2**: the explanation set is the switch model's bits of every routed PIP in the build (cconf.py fb = Model.bits), with no certified filter. It must not, so this is v3: only PIPs certified on master 1895d23 may explain. Count of affected PIPs with the certified-only rule: **0 of 372** here (352 agree, 18 undecidable, 2 unexplained, all unchanged) and 0 of 372 in the R4->R4 test. v3 is judged on the round's audit PIPs.
+- (b) A bit also set in the reference design: the corpus index stores a build's cells as build AND NOT reference (classsolve._one, lo_quartus_0000.rbf), so such a bit is never "set": it is not seen. For (a) that is safe: a predicted bit set in the reference would read as off and fail (none of the 372 predictions has one). For (b) it is a blind spot: a missing bit that the reference also sets can't be seen. The v2 box holds reference-set cells for 1 of 372 test PIPs here and 0 of 372 in the R4->R4 test.

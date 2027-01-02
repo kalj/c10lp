@@ -52,3 +52,6 @@ cconf.py f50a8ebb (v1) and the frozen cconf2.py 1c59c868 (v2), not changed since
   - higher-row bit removed: v1 caught 56, missed 5, undecidable 2, no box 33; v2 caught 63 of 63, plus 33 of 33.
   - wrong third bit added: (a) fails in 284 of 284 (mux box) and 66 of 66 (class box).
   - shuffled predictions (v1): predicted bit off 300, no box 72, agree 0.
+
+## Per-PIP records (records.json, 2 Jan ~06:10)
+One record per PIP: pip, key (class key: wire kinds and geometry, no bits), group (clean / block), role (learning / test), outcome (test: compare.json's verdict; learning: answered in both runs / one run / not answered / flagged), v2 and v2_box (frozen v2's verdict and box kind, test PIPs only), corpus_builds (test PIPs only). No bits and no frame positions.

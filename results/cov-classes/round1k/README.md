@@ -26,3 +26,13 @@ Per chunk two runs side by side: A (--nets 20 --pack 5), B (--nets 30 --pack 4),
   3. its target wire has a certified PIP into it (master 1895d23).
 - The report gives the whole chain from 15,880 down to that number: keys not measured (no answer / two positions / disagreement / flag), then per PIP: fewer than 2 corpus builds, no certified PIP into v, v2 undecidable, v2 unexplained bit, v2 predicted bit off.
 - **Points per day** = covered PIPs / 11,562 / days, where days = the round's wall time (selection to report) / 24 h. The wall time per stage is reported beside it.
+
+## Added after the start (2 Jan ~06:10, Tycho / Kepler #84); the fixed definition above stays
+- **A stricter build count, as a second line**: 3 or more corpus builds, or 2 builds whose drivers of the source wire differ AND whose continuations out of the target wire differ. Before the run, over the round's 15,880 PIPs: the present count (≥ 2 builds) and the stricter one by group:
+  | | ≥ 2 builds and stricter | ≥ 2 builds, not stricter | < 2 builds |
+  |---|---|---|---|
+  | not hole, certified PIP into v | 14,868 | 243 | 515 |
+  | not hole, no certified PIP into v | 158 | 5 | 6 |
+  | hole (an end in or next to X1-10, Y14-20) | 85 (70 with a certified PIP into v) | 0 | 0 |
+- **Hole PIPs are reported apart, as not coverable for now**: 85 PIPs in 45 keys.
+- **v3 of check (b)** (code reading (a), see reuse-c4r4/README.md): only certified routed PIPs may explain. Judged on the audit PIPs beside v2; the count of PIPs whose verdict changes goes in the report.
