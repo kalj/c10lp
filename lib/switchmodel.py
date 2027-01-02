@@ -860,7 +860,8 @@ def entries() -> list:
         return []
     on = [nm for nm, env, d in (("entry71", "C10LP_ENTRY71", "1"), ("entry78", "C10LP_ENTRY78", "1"),
                                 ("entry56", "C10LP_ENTRY56", tablefp.ENTRY56_DEFAULT), ("entry74", "C10LP_ENTRY74", "1"),
-                                ("entry106", "C10LP_ENTRY106", tablefp.ROM_DEFAULT), ("entry106ram", "C10LP_RAM106", tablefp.RAM_DEFAULT))
+                                ("entry106", "C10LP_ENTRY106", tablefp.ROM_DEFAULT), ("entry106ram", "C10LP_RAM106", tablefp.RAM_DEFAULT),
+                                ("entry84", "C10LP_ENTRY84", tablefp.REUSE_DEFAULT))
           if (os.environ.get(env) or d) == "1"]             # (empty = the default, as tablefp.settings reads it)
     # an entry switched on must have its files (2026-12-27): read as empty, a flag-on run silently tested nothing
     missing = [f"out/{nm}_{w}.json" for nm in on for w in ("codes", "keys") if not os.path.exists(os.path.join(OUT, f"{nm}_{w}.json"))]
@@ -879,12 +880,14 @@ def guard_entry(nm: str, out: str | None = None) -> None:
     out = out or OUT
     p = os.path.join(out, f"{nm}_base.json")
     if not os.path.exists(p):
-        if nm == "entry74":                              # reviewed with its record: never without it
+        if nm in ("entry74", "entry84"):                 # reviewed with its record: never without it
             raise SystemExit(f"{nm}: out/{nm}_base.json is missing")
         return
     base = json.load(open(p))
     if nm == "entry74" and not (base.get("files") and base.get("held")):
         raise SystemExit(f"{nm}: out/{nm}_base.json names no files or no held switches")
+    if nm == "entry84" and not (set(base.get("files") or {}) >= {"entry84_codes.json", "entry84_keys.json"} and (base.get("audit") or {}).get("released")):
+        raise SystemExit(f"{nm}: out/{nm}_base.json names no files or no audit that released them")
     for f, want in base.get("files", {}).items():
         if hashlib.sha256(open(os.path.join(out, f), "rb").read()).hexdigest() != want:
             raise SystemExit(f"{nm}: out/{f} isn't the reviewed file")

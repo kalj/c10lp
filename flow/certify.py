@@ -398,6 +398,7 @@ class Strict:
                 if self.exists is not None:
                     self.exists.setdefault(k_, set()).update(tuple(p_) for p_ in e_.get("die_positions_routed", ()))
         self.heldout = {}
+        self.reused = (load("entry84_keys.json") or {})["reused"] if "entry84" in S.entries() else {}      # #84: {PIP: its bits}
         # #74 (Kepler): the edge entry's switches already used in an identical design; C10LP_ENTRY74_SEEN=1 certifies only those
         self.edge, self.edge_seen = frozenset(), frozenset()
         self.edge_only_seen = os.environ.get("C10LP_ENTRY74_SEEN") == "1"
@@ -716,6 +717,12 @@ class Strict:
                 return ("measured in the corpus, held out; sweep, dual, rate, block, companion; not yet used in an identical "
                         "design (goal D)")
             return "not: the held-out corpus measurement differs from the model's cells"
+        # #84 (Karl, 2027-01-02; mapping/reusegate.py): bits measured at other positions of the class, seen in Quartus's builds at this one,
+        # in a pool whose random audit found none wrong.  By full name only: nothing follows for another PIP of the class
+        if f"{u}->{v}" in self.reused:
+            if cells and sorted(map(tuple, cells)) == sorted(map(tuple, self.reused[f"{u}->{v}"])):
+                return "reused from its class, seen in the corpus at its own position; audited (goal D)"
+            return "not: the reused bits differ from these cells"
         # #55 (Kepler's three conditions, Karl's planning 2026-12-18; goal D only): a guarded r4r4 switch may certify
         # through an accepted class code, with every gate below; without one it stays refused (tests/test_r4r4guard.py)
         if (self.csol or self.csol_pool) and (not guarded or os.environ.get("C10LP_GOALD") == "1") and pu and pv:

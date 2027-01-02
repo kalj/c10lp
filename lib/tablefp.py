@@ -44,6 +44,7 @@ DB_SETTINGS = {"C10LP_STRICT": "0", "C10LP_GOALD": "0", "C10LP_LONG": "1", "C10L
 ROM_DEFAULT = "1"          # #106: ROMs in the M9K blocks, on by default in goal D since 2026-12-31 (Karl); C10LP_ENTRY106=0 turns them off
 RAM_DEFAULT = "1"          # #106: and RAMs (C10LP_RAM106=0 turns them off)
 ENTRY56_DEFAULT = "1"      # #56: the M9K output entry, on by default in goal D; C10LP_ENTRY56=0 turns it off
+REUSE_DEFAULT = "0"        # #84: feature bits reused from other positions of the class (mapping/reuseentry.py); off until its audit has passed
 
 
 def rom_on(env: dict | None = None) -> bool:
@@ -90,6 +91,8 @@ def settings(env=None) -> dict:
         s["C10LP_ENTRY74"] = env.get("C10LP_ENTRY74", "1") or "1"       # #74's edge C4 entry: on by default since 2026-12-31 (Karl), =0 turns it off
         if env.get("C10LP_ENTRY74_SEEN") == "1":                     # only its switches used in an identical design (Kepler)
             s["C10LP_ENTRY74_SEEN"] = "1"
+        if (env.get("C10LP_ENTRY84") or REUSE_DEFAULT) == "1":       # #84, reused feature bits: listed only when on
+            s["C10LP_ENTRY84"] = "1"
         if rom_on(env):                                              # #106: listed only when on
             s["C10LP_ENTRY106"] = "1"
         if ram_on(env):
@@ -172,6 +175,8 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
             names += ["entry56_codes.json", "entry56_keys.json"]
         if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: on by default in goal D since 2026-12-31 (Karl); =0 turns it off
             names += ["entry74_codes.json", "entry74_keys.json", "entry74_seen.json", "entry74_base.json"]
+        if settings(env).get("C10LP_ENTRY84") == "1":              # #84, reused feature bits (REUSE_DEFAULT)
+            names += ["entry84_codes.json", "entry84_keys.json", "entry84_base.json"]
         if rom_on(env):                                            # #106: ROMs in the M9K blocks
             names += ["entry106_codes.json", "entry106_keys.json", "entry106_seen.json", "m9k_strict.json"]
         if ram_on(env):                                            # #106: and RAMs
