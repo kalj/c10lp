@@ -48,3 +48,31 @@ Names and counts only; no bit positions.
 - about 01:39 (Tycho's hypothesis, tested): those 16 are all bits of a frame's 2 CRC bytes; the stored CRC equals crc16 of the frame's data in 2,664 of 2,664 pilot builds for each; 20 random data offsets were all recognised as data. A CRC bit is computed from other bits and cannot be a PIP's feature bit, so the judge now leaves frame CRC bytes out of every reading (crc_dropped). Pilot rerun with it: A 367 answered, 0 flagged, 3 no answer; B 365 answered, 1 flagged (the mapped bit of R4_X20_Y8_N0_I9->C4_X21_Y9_N0_I7, refuted by A 8/11), 4 no answer.
 - The cross-run rule (Tycho): a flag is refuted only by an honoured build of the other run with the bit off and the answer bits set; otherwise the PIP stays unanswered. In the pilot 16 of 17 flags were refuted that way; the 17th (R4_X32_Y14_N0_I8->C4_X33_Y10_N0_I18) is a CRC bit.
 - Workers 12 per run (timing batch: 40 PIPs, A 145 builds in 539 s, B 180 builds in 605 s, peak RSS about 3 GB each, run side by side).
+
+## Results, first pass (answers hashed 02:35:47, logs/answers_hashed.txt; key opened after)
+Run A: 1,456 builds in 2,677 s; run B: 1,819 builds in 3,291 s; 12 workers each, side by side, peak RSS 6.3 / 6.4 GB. About 90 CPU-s per PIP and run on this mix; planning ~8 / ~12 min single-threaded.
+
+1. Hidden, 0 missing: **PASS**. A: 291 answered, all exactly the certified bits. B: 290 answered, all exact.
+2. Hidden, plus more ≤ 1/100: **PASS**, 0 in both runs.
+3. Far controls: **FAIL** as written. R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20 (#60) is answered, not flagged, in both runs (A 17 honoured / 6 controls, B 22 / 13), with 1 bit, "different" from this checkout's model bit.
+   - Open point, partly settled below: hopsolve gives #60 two bits. The answer is the second. The first is off in 10 of 17 (A) and 12 of 22 (B) honoured builds, and in no control. Wherever it is set, the next PIP C4_X6_Y10_N0_I20->C16_X6_Y0_N0_I0 is routed and its model bits hold it. So the PIP doesn't need it; the judge's answer stands. Its far bit lies inside pjB's near box, so pjB cannot flag it.
+   - C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16: answered = certified in both. LE_BUFFER_X14_Y28_N0_I9->R4_X14_Y28_N0_I16: answered = certified in B, no answer in A (4 controls). LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11: no honoured build in either run.
+4. Planted pass: **PASS**. 229 hidden 2-bit PIPs planted. In each run 228 flagged, 1 no answer (no honoured build), 0 answered; the 177 others unchanged.
+5. Run agreement: **PASS**. 386 of 386 PIPs answered in both runs give the same bits (hidden 285, siblings 40, gap 59, controls 2).
+6. Driver subset: not run yet. In-run splits by driver (≥ 6 builds): 21 same, 2 plus more.
+7. Extra corpus bits: **no missing-bit candidate**.
+   - Sweep over the corpus index, answers of run A: 21 gap, 40 hidden, 6 siblings and 1 control have an extra bit.
+   - Settled from both runs' builds: 14 gap, 16 hidden, 3 siblings and 1 control fully as companions' bits (off in an honoured build with the answer set). The rest (7 gap, 24 hidden, 3 siblings) also have bits set in every honoured build, but every such bit is set in every control of both runs (source wire's). None is set in no control or in only some.
+   - Plant (one true bit of each 2-bit answer, 245): found again by the sweep 245 of 245, and in the settling it lands in the second group with no control every time.
+8. Flags without a plant: 1 of 812 PIP-runs (C4_X6_Y20_N0_I20->R4_X7_Y21_N0_I15, hidden, B, 6 honoured, a mapped bit), refuted by A (off in 2 of 6 honoured with the answer). False-alarm share: 1 refuted of 1.
+
+- Subsets 8 / 4: 4,020 of 4,020 the same as the full answer.
+- Siblings: 40 of 40 exact in both runs.
+- Not answered (not counted as answers), run A 13: hidden 9 (C4->R4 rim 4, interior 2 of which 1 at_rim; R4->C4 rim 2; R4->R4 rim 1), gap 2 (R4->C4 next 1, rim 1), controls 2 (the LE_BUFFER ones). 8 of the 11 non-control ones are at_rim. Run B 12: hidden 9 (R4->R4 rim 2, interior 2 of which 1 at_rim; R4->C4 rim 1, interior 2; C4->R4 rim 1, interior 1), gap 2 (R4->C4 rim), control 1. Reasons: fewer than 10 honoured builds or fewer than 5 controls.
+- Dropped since a control has it (Tycho's check): bits set in all honoured builds and in some but not all controls: 1 bit in 1 hidden PIP in A, none in B. Not a true bit, and outside v's mux block (the frame × row box of the certified bits into v). All other dropped bits are set in every control (always-on).
+
+## Second pass (b), named, defined before it runs
+Same builds and the same judge, with a narrower near box: the one LAB block tiersample reads at v's anchor (frames f0 − 22 … f0 + 26, rows l0 − 68 … l0 + 3, its --farspan 0). Everything outside is far. To report: #60 flagged or not; hidden flagged / answered / exact; gap flagged. It does not replace the first pass's result.
+
+## open978 batch 3 (forced drivers)
+Neither R4_X22_Y3_N0_I21 nor R4_X4_Y2_N0_I15 has a certified driver, so two uncertified routed drivers were forced. R4_X22_Y3_N0_I21->C4_X23_Y0_N0_I13: clean (12 honoured, far bits off in all). R4_X4_Y2_N0_I15->C4_X6_Y0_N0_I44: open (5 honoured, far bits set in all 5). #60 control: needed, as always. Since the forced drivers are uncertified, "needed" / "open" can't be told from the driver's own bits: both stay not settled and uncertified.
