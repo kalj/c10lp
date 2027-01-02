@@ -83,7 +83,7 @@ def unsupported(src: str, top: str, *kinds) -> str | None:
     blocks, mod = mapped(src, top, kinds)
     if blocks is None:
         return "Yosys can't map its memories to blocks"
-    if not any(c["type"] in CELLS.values() or c["type"].startswith("$mem") for c in mod["cells"].values()):
+    if not any(any(c["type"] in k for k in CELLS.values()) or c["type"].startswith("$mem") for c in mod["cells"].values()):
         return NO_MEMORY
     free = set()
     for k in kinds:                                      # RAMs first, as the placement does

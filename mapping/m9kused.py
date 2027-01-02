@@ -71,7 +71,7 @@ def ram(a: list, tops: set) -> int:
     print(f"{len(tops) - len(left)} identical RAM designs, {len(left)} left out {left[:3]}; positions: 512 words {dict(sites[False])}, 16-256 words {dict(sites[True])}, 10-36 bits {dict(sites['wide'])}; "
           f"{len(sw)} of {len(entry)} RAM entry switches used, {len(pc)} port codes")
     if "--table" in a:
-        if left or not sites[False]:
+        if left or not any(sites.values()):
             raise SystemExit("m9kused: no table: designs left out, or none")
         ports = {}
         for s, k, ln in sorted(pc):
