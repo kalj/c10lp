@@ -47,3 +47,9 @@ class-carried certified switch at the edges and around the hole (r3-281) is done
 **After r3-289 / r3-289z (29 Dec, morning):** 13 flaws in all, every one at the die's rim (X1-X5, X36-X40, Y1-Y4, Y28 corners). Kepler on #102: rim rule proposed; the rim sample (r3-292) measures the class-carried codes there.
 
 **The rim sample (r3-292, 29 Dec):** 7,879 rim codes confirmed, 8 flaws (above and the two from 07:45 / 08:05), all at the outermost rows and columns. With r3-293 showing the whole rim can be held at no measured cost, the unevidenced rim is deferred (DECISIONS 2026-12-29), not probed further.
+
+**Near miss, 1 January 2027 (#71 / #78's entries; found while cutting #56's):** the certifier counted an entry's key at every position where Quartus is
+seen to use the PIP (switch), not only at the positions the entry lists. 403 released PIPs were certified that way, and 179 of them had neither a probe nor
+an identical design at their own position. All 179 have been probed since and confirmed (`results/own56/rel179/` on the results branch), so none of the
+released PIPs was wrong. An entry's key now counts at its listed positions only, for all three entries (`flow/certify.py`). Regression test:
+`tests/test_entry56_positions.py`; it checks this on #56's entry.

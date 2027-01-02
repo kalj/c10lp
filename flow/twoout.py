@@ -3,11 +3,15 @@
 validated: those seen in designs identical to Quartus's build.  Read from the design as built (the netlist step adds LUTs in front of a RAM after
 packing: a look at the packed design alone misses them, 1 Jan 2027, PicoRV32)."""
 import json
+import os
 import re
 
 # {ways out of the LE: cells in designs identical to Quartus's build, 1 Jan 2027: 60 designs with RAMs (#96, #106)}
-SEEN = {("even buffer",): 45, ("odd buffer",): 39, ("local line",): 24,
-        ("even buffer", "local line"): 1, ("local line", "odd buffer"): 2}      # the last two in PicoRV32 (#96) only
+SEEN = {("even buffer",): 45, ("odd buffer",): 39, ("local line",): 24}
+# both at once: in trial builds only (PicoRV32, #96), not accepted otherwise
+TRIAL = {("even buffer", "local line"): 1, ("local line", "odd buffer"): 2}
+if os.environ.get("C10LP_RAM_TRIAL") == "1":
+    SEEN = {**SEEN, **TRIAL}
 
 
 def cells(side: str, routed: str) -> dict:

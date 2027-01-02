@@ -30,6 +30,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
 import lutpos  # noqa: E402
+import m9ksites  # noqa: E402
 import router  # noqa: E402
 import routemap as R  # noqa: E402
 import switchmodel as S  # noqa: E402
@@ -671,10 +672,16 @@ def main() -> int:
             m9k_outputs(t, bel, sx, sy, ms["outputs"], "Q")
         print(f"  M9K, strict: {len(msites)} ROM sites, certified switches only", flush=True)
         if tablefp.ram_on():
-            # #106, in development (C10LP_RAM106=1): the same blocks as 512x9 RAMs, a second bel in the site's tile (a design has one block):
+            # #106: the same blocks as 512x9 RAMs, a second bel in the site's tile (a design has one block):
             # write address A, read address B, data D, write enable WE, from the block's own lines; read data from port B's buffers
             rsites = {s_: x_ for s_, x_ in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].items() if x_["ready"] and s_ in msites}
+            held = tablefp.ram_held()
             for site, ms in rsites.items():
+                line, buf = f"LOCAL_INTERCONNECT_{site}_N0_I", f"M4K_BUFFER_{site}_N0_I"
+                ctl = f"M4K_LEFT_CONTROL_INPUT_{site}_N0_I11"
+                ms = dict(ms, lines={ln: [u for u in us if f"{u}->{line}{ln}" not in held] for ln, us in ms["lines"].items()},
+                          pins={p: [ln for ln in lns if p != "WE" or f"{line}{ln}->{ctl}" not in held and m9ksites.we_line_ok(site, ln)] for p, lns in ms["pins"].items()},
+                          outputs={k: [b, [v for v in vs if f"{buf}{b}->{v}" not in held]] for k, (b, vs) in ms["outputs"].items()})
                 sx, sy = map(int, re.match(r"X(\d+)_Y(\d+)$", site).groups())
                 t = tiles[(sx, sy)]
                 bel = t.create_bel("RAM", "M9K_RAM", z=1)
@@ -753,7 +760,13 @@ def main() -> int:
                         | {f"PW_{nd}" for nd, pads in pw.items() if pad in pads}):
             t.create_wire(w, "IO_PATH")
         for s_, d_ in sorted(pips[pad]):
-            t.create_pip(s_, d_, timing_class=pip_class(s_, d_))
+            # C10LP_PREFER, validation only, as for the LABs below: a switch into a RAM block's line (benny's pilot: never priced here)
+            # They have no delay otherwise, so with a list the listed ones get a quarter of a LAB line's, and the others
+            # 20 times it: with the full delay for the others, 6 RAMs used 1 of 334 listed switches
+            tc = pip_class(s_, d_)
+            if PREFER and d_.startswith("ML") and s_.startswith("PW_"):
+                tc = "LOCAL_INTERCONNECT" + ("_P" if f"{s_[3:]}->LOCAL_INTERCONNECT_X{pad[0]}_Y{pad[1]}_N0_I{d_[2:]}" in PREFER else "_X")
+            t.create_pip(s_, d_, timing_class=tc)
     # PW wires that join a database node (R4, C4, LE buffer: added to those nodes below) or span pad tiles
     pw_extra = collections.defaultdict(list)            # node name -> [NodeWire] to add
     for nd, pads in pw.items():
@@ -876,6 +889,7 @@ def main() -> int:
         ch.timing.set_pip_class("DEFAULT", c, TimingValue(v))
         if PREFER:
             ch.timing.set_pip_class("DEFAULT", c + "_P", TimingValue(max(1, v // 4)))
+            ch.timing.set_pip_class("DEFAULT", c + "_X", TimingValue(20 * v))
     lut = ch.timing.add_cell_variant("DEFAULT", "LUT4")
     for i in range(4):
         lut.add_comb_arc(f"I[{i}]", "F", TimingValue(0))   # the arc's delay sits on the LUT_IN<i> pseudo-pip

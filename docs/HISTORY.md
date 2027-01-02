@@ -1,5 +1,7 @@
 # History
 
+*Terms: this document keeps the words used when it was written: switch or hop = PIP, cell = bit, code = feature bits. See the README's [Glossary](../README.md#glossary).*
+
 Milestones, components and board results up to goal C, moved from STATUS.md on 2026-12-15 as they stood then. Day-by-day detail: `RESEARCH_LOG.md`.
 
 ## Milestones

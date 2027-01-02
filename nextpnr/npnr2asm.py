@@ -114,7 +114,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
         cells_v[c] = v
     fixed = json.load(open(os.path.join(OUT, "m9k_fixed.json")))
     if sd.get("rams"):
-        # #106, in development (C10LP_RAM106=1): a RAM's configuration and its 28 input pins' codes (out/m9kram_ports.json)
+        # #106: a RAM's configuration and its 28 input pins' codes (out/m9kram_ports.json)
         import m9kblock as MB
         site, table = f"X{sx}_Y{sy}", json.load(open(os.path.join(OUT, "m9kram_ports.json")))
         on, off = MB.block_cells(site, *(((18, 512), [0] * 512) if next(iter(sd["rams"].values()))["depth"] == 512 else (MB.X36, [0] * 256)), "BUF", "dual old")

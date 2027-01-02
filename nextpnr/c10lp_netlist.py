@@ -143,7 +143,7 @@ def torn(design: dict, a: str, here: dict, steered: dict) -> bool:
 
 
 def strict_ram_site(design: dict, ram: dict, here: dict, tag: str, steered: dict):
-    """#106, in development (C10LP_RAM106=1): strict_rom_site() for a RAM (out/m9kram_strict.json, same fields, "pins" for its 28 inputs).
+    """#106: strict_rom_site() for a RAM (out/m9kram_strict.json, same fields, "pins" for its 28 inputs).
     A pin that only a few LEs can drive gets a pass-through LUT in one of them, unless it has the same driver as another such pin."""
     exits, steer = {}, {}
     if os.environ.get("C10LP_RAM_SPREAD", "1") == "1":
@@ -194,7 +194,7 @@ def main() -> int:
     roms = ynet.roms(path, top)
     rams = ynet.rams(path, top)
     if rams and not (strict_rom() and tablefp.ram_on()):
-        raise SystemExit("a RAM in a memory block: C10LP_RAM106=1 in strict mode only (#106, in development)")
+        raise SystemExit("a RAM in a memory block: in strict mode only, and not with C10LP_RAM106=0 (#106)")
     rom_sites, rom_exits, rom_steer = strict_sites(design, rams, roms) if strict_rom() else ({}, {}, {})
     chain_pos, root_bel = {}, {}                        # F1: inst -> (its chain's start inst, position in the chain)
     if carry:
