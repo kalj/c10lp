@@ -2,7 +2,7 @@
 
 The filter is mapping/reusegate.py on research/84-reuse-rule (1575c08, sha256 ef224d21e2b3a393). Nothing uses it, and no certificate comes from it. The records stay on benny; only the scripts, their hashes and counts are here.
 
-## Scripts, fixed before any v3 output of the round is read (2 Jan 15:36)
+## Scripts, fixed before any v3 output of the round is read (2 Jan, pushed 15:25)
 - records.py (sha256 3db07595078fe82c): the round's results (tile version, analyse_tile.py 080f7355; v3 = cconf3.py 01da54bf on covt/) -> RECORDS, one per pool PIP (15,880 = 15,768 in the 993 measured classes + 112 in the 7 two-position classes):
   - kind, class, both ends' positions;
   - one entry per position of the class (3, or the 5 of the 2 reuse-measured keys): a digest of the answer's bits relative to the tile anchor; runs = 2 only if answered in both runs and equal, 1 if answered in one run, 0 if unanswered or the runs differ; the open flag (a run flagged it and its xref doesn't refute it);
