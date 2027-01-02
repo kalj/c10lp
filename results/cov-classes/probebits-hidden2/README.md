@@ -54,7 +54,7 @@ Run A: 1,456 builds in 2,677 s; run B: 1,819 builds in 3,291 s; 12 workers each,
 
 1. Hidden, 0 missing: **PASS**. A: 291 answered, all exactly the certified bits. B: 290 answered, all exact.
 2. Hidden, plus more ≤ 1/100: **PASS**, 0 in both runs.
-3. Far controls: **FAIL** as written. R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20 (#60) is answered, not flagged, in both runs (A 17 honoured / 6 controls, B 22 / 13), with 1 bit, "different" from this checkout's model bit.
+3. Far controls: **FAIL** as written. R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20 (#60) is answered, not flagged, in both runs (A 17 honoured / 6 controls, B 22 / 13), with 1 bit, "different" from this checkout's (old) model bit, which is hopsolve's first bit.
    - Open point, partly settled below: hopsolve gives #60 two bits. The answer is the second. The first is off in 10 of 17 (A) and 12 of 22 (B) honoured builds, and in no control. Wherever it is set, the next PIP C4_X6_Y10_N0_I20->C16_X6_Y0_N0_I0 is routed and its model bits hold it. So the PIP doesn't need it; the judge's answer stands. Its far bit lies inside pjB's near box, so pjB cannot flag it.
    - C4_X37_Y17_N0_I5->R4_X38_Y17_N0_I16: answered = certified in both. LE_BUFFER_X14_Y28_N0_I9->R4_X14_Y28_N0_I16: answered = certified in B, no answer in A (4 controls). LE_BUFFER_X5_Y10_N0_I22->LOCAL_INTERCONNECT_X4_Y10_N0_I11: no honoured build in either run.
 4. Planted pass: **PASS**. 229 hidden 2-bit PIPs planted. In each run 228 flagged, 1 no answer (no honoured build), 0 answered; the 177 others unchanged.
@@ -76,3 +76,10 @@ Same builds and the same judge, with a narrower near box: the one LAB block tier
 
 ## open978 batch 3 (forced drivers)
 Neither R4_X22_Y3_N0_I21 nor R4_X4_Y2_N0_I15 has a certified driver, so two uncertified routed drivers were forced. R4_X22_Y3_N0_I21->C4_X23_Y0_N0_I13: clean (12 honoured, far bits off in all). R4_X4_Y2_N0_I15->C4_X6_Y0_N0_I44: open (5 honoured, far bits set in all 5). #60 control: needed, as always. Since the forced drivers are uncertified, "needed" / "open" can't be told from the driver's own bits: both stay not settled and uncertified.
+
+## Second pass (b): results
+- R4_X5_Y14_N0_I28->C4_X6_Y10_N0_I20 (#60): flagged in both runs.
+- Hidden: A 187 flagged / 107 answered, all exact / 6 no answer; B 188 / 108 exact / 4.
+- Gap: 41 flagged / 20 answered in both runs. Siblings: 8 flagged / 32 exact.
+- In every flagged hidden PIP, the far bit includes the PIP's own certified bit, outside v's single LAB block (A: C4->R4 57, R4->C4 118, R4->R4 12). So the one-LAB box flags nearly all known PIPs. It flags #60 only as one of them and is not usable as a far test; the first pass stands.
+- #60 under the first pass: the answer (hopsolve's second bit) is set in every honoured build and no control. The old model bit (hopsolve's first) is off in 10 of 17 (A) and 12 of 22 (B) honoured builds and in no control. Where it is set, C4_X6_Y10_N0_I20->C16_X6_Y0_N0_I0 is routed and its model bits hold it. So the judge's answer is right and the old model bit belongs to the next PIP. Criterion 3 stays FAIL as written.
