@@ -30,6 +30,7 @@ with tempfile.TemporaryDirectory() as td:
                              ("even buffer and local line", (a + ";" + ll, "M9K_RAM"), (("even buffer", "local line"), False)),
                              ("the register fed from elsewhere", (a, "LUT4", 7), (("even buffer", twoout.ELSEWHERE), True)),
                              ("two ways at an LE where no design shows them", (a + ";" + b, "LUT4", 5, 15), (("even buffer", "odd buffer"), True)),
+                             ("one way at LE13, where no design shows it", (a, "LUT4", 5, 13), (("even buffer",), True)),
                              ("all three ways", (a + ";" + b + ";" + ll, "LUT4"), (("even buffer", "local line", "odd buffer"), True)), ("read, no way out", ("", "LUT4"), ((), True))):
         got = found(*args)
         ok &= got == want
