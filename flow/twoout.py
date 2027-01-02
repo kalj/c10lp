@@ -3,18 +3,30 @@
 validated: those seen in designs identical to Quartus's build.  Read from the design as built (the netlist step adds LUTs in front of a RAM after
 packing: a look at the packed design alone misses them, 1 Jan 2027, PicoRV32)."""
 import json
+import os
 import re
 
-# {ways out of the LE: cells in designs identical to Quartus's build}.  One way: 60 designs with RAMs, 1 Jan 2027 (#96, #106).  Two at once: 122 designs
-# with two RAMs fed by the same LUTs, all identical (2 Jan 2027: out/twoout_seen.json; LEs 0 to 12, both halves of the LAB).  In every cell, here and in
-# PicoRV32, the register takes the same LUT's output: a register fed from elsewhere beside a LUT that is read is refused (Kepler, #96)
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# one way out: cells in 60 designs with RAMs, identical to Quartus's build, 1 Jan 2027 (#96, #106)
+ONE = {("even buffer",): 45, ("odd buffer",): 39, ("local line",): 24}
+# In every cell of an identical design the register takes the same LUT's output: a register fed from elsewhere beside a LUT that is read is refused
 ELSEWHERE = "register fed from elsewhere"
-SEEN = {("even buffer",): 45, ("odd buffer",): 39, ("local line",): 24,
-        ("even buffer", "odd buffer"): 64, ("even buffer", "local line"): 25, ("local line", "odd buffer"): 17}
+
+
+def seen_two() -> dict:
+    """{(two ways out, the LE's number in its LAB): cells in designs identical to Quartus's build}, from out/twoout_seen.json: no other number is
+    accepted (Kepler, #96)"""
+    n = {}
+    for d in json.load(open(os.path.join(HERE, "out", "twoout_seen.json")))["designs"]:
+        for ways, les in d["ways out at LE"].items():
+            for le, k in les.items():
+                key = tuple(ways.split(" + ")), int(le)
+                n[key] = n.get(key, 0) + k
+    return {k: v for k, v in n.items() if len(k[0]) == 2}
 
 
 def cells(side: str, routed: str) -> dict:
-    """{registered LE whose LUT output is read: its ways out}"""
+    """{registered LE whose LUT output is read: (its ways out, its number in the LAB)}"""
     s = json.load(open(side))
     design = s["design"]
     m = next(iter(json.load(open(routed))["modules"].values()))
@@ -40,10 +52,11 @@ def cells(side: str, routed: str) -> dict:
         ways |= {("odd" if int(b) % 2 else "even") + " buffer" for b in re.findall(r"/BUF(\d+)", r)}
         if m["cells"][f"r_{i}"]["connections"]["D"][0] != bit:
             ways.add(ELSEWHERE)
-        out[i] = tuple(sorted(ways))
+        out[i] = tuple(sorted(ways)), int(re.search(r"/LE(\d+)_", c["attributes"]["NEXTPNR_BEL"])[1])
     return out
 
 
 def refused(found: dict) -> dict:
-    """those with a way out that no identical design shows"""
-    return {i: w for i, w in found.items() if w not in SEEN}
+    """those with a way out that no identical design shows; two ways at once count for the LE numbers they were seen at"""
+    two = seen_two()
+    return {i: (w, le) for i, (w, le) in found.items() if w not in ONE and (w, le) not in two}

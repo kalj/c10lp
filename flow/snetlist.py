@@ -471,8 +471,9 @@ def simulate_source(src: str, top: str, net: str | None = None, cycles: int = 10
         except (jointproof.Unfit, subprocess.TimeoutExpired, FileNotFoundError) as e:
             return None, f"simulation: {str(e)[-200:]}"
     m = re.search(r"SEEN (\d+) BAD (\d+) FIRST (-?\d+)", p.stdout)
-    if not m or m[1] == "0":
-        return None, "simulation: nothing was compared"
+    total = cycles * sum(n for _, n in outs)
+    if not m or 2 * int(m[1]) < total:                   # an output that the source leaves undefined most of the time
+        return None, f"simulation: too little was compared ({m[1] if m else 0} of {total} output values)"
     if m[2] != "0":
         return False, f"simulation side by side: an output differs from the source in cycle {m[3]} after power-up"
     return True, f"simulated side by side for {cycles} cycles, {m[1]} output values compared"

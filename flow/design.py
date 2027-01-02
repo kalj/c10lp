@@ -437,7 +437,7 @@ def main() -> int:
             if _found:
                 print(f"{len(_found)} LEs hand out both outputs")
             if _bad and os.environ.get("C10LP_REGCOMB_TEST") != "1":
-                why.append("a registered LE's combinational output leaves it by " + "; ".join(f"{' and '.join(w) or 'no known way'} ({k_})" for k_, w in list(_bad.items())[:4])
+                why.append("a registered LE's combinational output leaves it by " + "; ".join(f"{' and '.join(w) or 'no known way'} ({k_} at LE{le})" for k_, (w, le) in list(_bad.items())[:4])
                            + ": a form of issue #47 never seen in a design identical to Quartus's")
         except (Exception, SystemExit) as _ex:           # noqa: BLE001  (fail closed if the check can't run; a
             # SystemExit too: ynet.pack's refusal ended the run before the file was renamed .refused)

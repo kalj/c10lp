@@ -117,7 +117,7 @@ module gate(input K, input diff_Q, input B, output Q); reg s = 0; always @(posed
 # through the flow's entry, on a source and a netlist of its own: asked only when the usual proof has no answer, and only with the switch on
 import snetlist as S  # noqa: E402
 
-# the simulation by another program (Kepler, #96): a netlist that equals the source, one with a fault, and nothing to compare
+# the simulation by another program (Kepler, #96): a netlist that equals the source, one with a fault, and too little to compare
 with tempfile.TemporaryDirectory() as td:
     src, net = f"{td}/s.v", f"{td}/n.json"
     for what, body, want in (("equal", "always @(posedge K) begin n <= n + {3'd0, A}; end assign Q = n[3] ^ B;", True),
