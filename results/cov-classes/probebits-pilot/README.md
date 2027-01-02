@@ -56,3 +56,8 @@ For each answered gap PIP and each hidden certified PIP we looked for near-box b
 - The group in question, 1-bit gap answers inside a certified sibling's code (104 PIPs): 10 or more builds 58 none / 5 extra; 4-9 builds 13 / 4; 1-3 builds 3 / 19. The 1-bit hidden PIPs of that kind: 14 none / 1 extra.
 - Plant control: one bit removed from each 2-bit answer (142 gap, 35 hidden) was found again in 177 of 177.
 - The real evidence that nothing is missing: the 166 gap PIPs with 10 or more corpus builds and no extra bit, 58 of them in the sibling group.
+- **The extra bits settled from the pilot's kept builds** (2 Jan, both runs): an extra bit that is off in at least one honoured build with the PIP's answer bits set is a companion's (group 1). One set in every honoured build of both runs was dropped by the judge for a reason, listed (group 2).
+  - Gap, 80 PIPs with an extra bit: 66 settled, all their extra bits companions'. 14 have group-2 bits (130 bits): 9 with 10+ corpus builds, 1 with 4-9, 4 with 1-3. Every one of those 130 bits is set in every control of both runs, so it goes with the source wire whether or not the PIP is used; it is not the PIP's.
+  - Hidden certified, 9 PIPs: 5 settled as companions'. 4 have group-2 bits (48 bits), all set in every control of both runs, the same harmless pattern.
+  - Plant: one true bit of each 2-bit answer (142 gap, 35 hidden) treated as extra lands in group 2 every time (177 of 177), and it is set in no control in either run. A missing bit would look like that; no extra bit does.
+  - Group 1 over all: 8,976 gap and 8 hidden extra bits.
