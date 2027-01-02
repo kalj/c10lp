@@ -60,11 +60,14 @@ def whole(n) -> bool:
 
 def builds_enough(builds) -> bool:
     """Different builds, with at least two different drivers of the source wire and two different continuations of the target wire: three such
-    builds, or two without a continuation in common."""
+    builds, or two without a continuation in common.  A build whose driver the corpus index can't name ("driver": null) never counts; its
+    bits were still compared for the verdict."""
     b = {}
     for e in builds:
         if not isinstance(e, dict) or not (isinstance(e.get("build"), str) and e["build"]) or e["build"] in b:
             return False
+        if "driver" in e and e["driver"] is None:
+            continue
         on = e.get("on")
         if not isinstance(on, list) or not on or not all(isinstance(w, str) and NAME.fullmatch(w) for w in [e.get("driver"), *on]):
             return False
