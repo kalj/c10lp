@@ -1,0 +1,19 @@
+check: old filter on RECORDS4 QUALIFIES 10874 | on RECORDS3h 6172
+== old (c6b59158 on RECORDS4) -> new (36d422f on RECORDS5), PIPs qualifying or measured-itself on either side ==
+  4843  other | QUALIFIES | QUALIFIES
+  3808  386 | QUALIFIES | QUALIFIES
+  1329  other | QUALIFIES | measured itself: its own evidence, not reuse
+   894  386 | QUALIFIES | measured itself: its own evidence, not reuse
+   141  386 | own position: too few independent builds | measured itself: its own evidence, not reuse
+   123  other | own position: too few independent builds | measured itself: its own evidence, not reuse
+    93  386 | own position: undecidable (companion) | measured itself: its own evidence, not reuse
+    84  other | own position: undecidable (companion) | measured itself: its own evidence, not reuse
+    20  other | own position: no box | measured itself: its own evidence, not reuse
+     6  386 | own position: no box | measured itself: its own evidence, not reuse
+     4  386 | own position: hidden bit | measured itself: its own evidence, not reuse
+     3  other | own position: unexplained bit | measured itself: its own evidence, not reuse
+     2  386 | own position: unexplained bit | measured itself: its own evidence, not reuse
+     1  other | own position: hidden bit | measured itself: its own evidence, not reuse
+new QUALIFIES 8651 | measured itself 2700 | of those among the earlier 6,172: 1329 | not among them: 1371 | measured itself that was in the 10,874: 2223
+new-position PIPs of the 386 that are measured itself: 380
+QUALIFIES: in the 10,874 8651 | not in it 0 | 10,874 lost: 0

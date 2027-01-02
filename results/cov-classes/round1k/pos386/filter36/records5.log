@@ -1,0 +1,10 @@
+records 15880 | classes 386 | sha256 78c94d1ca3a4d4d7
+('386 class', 'other_shape', False, 'changed') 762
+('386 class', 'other_shape', False, 'same') 3595
+('386 class', 'other_shape', True, 'changed') 544
+('386 class', 'other_shape', True, 'same') 1537
+('new position', 'runs 1', 'no flag', 'same bits as kept') 6
+('new position', 'runs 2', 'no flag', 'same bits as kept') 380
+('other class', 'other_shape', False, 'same') 7377
+('other class', 'other_shape', True, 'changed') 122
+('other class', 'other_shape', True, 'same') 1943

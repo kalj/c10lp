@@ -1,0 +1,42 @@
+classes of the earlier 6,172: 519 | the 386: 386
+earlier classes, distinct column distances among their 3 measured positions: {1: 194, 2: 325}
+386 classes, before (the 3 round positions incl. the one at the hole): {1: 379, 2: 7}
+386 classes, kept two + new (the ones that count by place): {1: 382, 2: 4}
+386 classes, all four: {1: 379, 2: 7}
+round classes (3 positions each), distances x place: {('single', 'all placed ok'): 206, ('single', 'a position not placed ok'): 447, ('mixed', 'all placed ok'): 337, ('mixed', 'a position not placed ok'): 8}
+386: {('replaced gap in kept gaps', 'kept two equal gap', 'new gap in kept'): 379, ('replaced gap NOT in kept gaps', 'kept two equal gap', 'new gap in kept'): 3, ('replaced gap in kept gaps', 'kept two differ', 'new gap in kept'): 3, ('replaced gap NOT in kept gaps', 'kept two equal gap', 'new gap not in kept'): 1}
+pool PIPs' gap values: {-35: 10598, 95: 3882, 105: 1340, 367: 30, 109: 30}
+('mixed', 'dx=-3') 345
+('mixed', 'members in the routed file: any not placed ok') 345
+('mixed', 'spread < 25') 345
+('single', 'dx=1') 653
+('single', 'member spread in X >= 25') 207
+('single', 'members in the routed file: any not placed ok') 583
+('single', 'members: all placed ok') 70
+('single', 'spread < 25') 446
+why not placed ok, round positions: {'at the hole': 452, 'guarded wire': 3}
+mixed chosen at X<=10 mean 1.0 min 0 max 1
+mixed chosen in hole-rows Y14-20 mean 0.3 min 0 max 1
+mixed member X range mean 23.9 min 16 max 24
+mixed member Y range mean 18.9 min 16 max 20
+mixed members mean 15.3 min 12 max 17
+mixed min X of members mean 8.0 min 8 max 11
+single chosen at X<=10 mean 1.3 min 0 max 2
+single chosen in hole-rows Y14-20 mean 0.1 min 0 max 1
+single member X range mean 25.7 min 16 max 32
+single member Y range mean 19.0 min 12 max 20
+single members mean 16.2 min 12 max 23
+single min X of members mean 6.8 min 4 max 20
+== the 6,438 PIPs of the 386 classes: reason at c6b59158 on RECORDS3h -> on RECORDS4 ==
+  4702  class: a measured position is held, at the hole or not in the interior  ->  QUALIFIES
+   618  at the hole  ->  at the hole
+   595  class: a measured position is held, at the hole or not in the interior  ->  own position: too few independent builds
+   370  class: a measured position is held, at the hole or not in the interior  ->  own position: undecidable (companion)
+    86  class: a measured position is held, at the hole or not in the interior  ->  class: fewer than 3 positions, or one not answered in two runs
+    34  class: a measured position is held, at the hole or not in the interior  ->  own position: no box
+    16  class: a measured position is held, at the hole or not in the interior  ->  own position: hidden bit
+     8  class: a measured position is held, at the hole or not in the interior  ->  own position: unexplained bit
+     3  a guarded wire  ->  a guarded wire
+     3  class: a measured position is held, at the hole or not in the interior  ->  column distance not measured in the class
+     2  held, cut or refused before  ->  held, cut or refused before
+     1  class: a measured position is held, at the hole or not in the interior  ->  own position: no corpus build

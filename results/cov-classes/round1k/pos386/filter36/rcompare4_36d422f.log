@@ -1,0 +1,77 @@
+== filter (../c10lp-rgate/mapping/reusegate.py, sha256 ec8890f031e18e5b, as is) ==
+   8651  QUALIFIES
+   2700  measured itself: its own evidence, not reuse
+   1706  at the hole
+   1405  class: a measured position not answered in two runs
+    790  own position: too few independent builds
+    436  own position: undecidable (companion)
+    119  own position: no box
+     38  class: fewer than 3 positions that are not held, at the hole or outside the interior
+     12  own position: hidden bit
+     12  own position: unexplained bit
+      4  a guarded wire
+      3  held, cut or refused before
+      3  column distance not measured in the class
+      1  own position: no corpus build
+== chain (v3, cert into v on 1895d23) ==
+  14697  COVERED
+    508  fewer than 2 corpus builds
+    292  v3 undecidable (companion)
+    163  no certified PIP into v
+    112  key two positions
+     85  hole
+     20  v3 hidden bit
+      3  v3 unexplained bit
+== chain reason x filter reason ==
+   8651  chain: COVERED                            | filter: QUALIFIES
+   1577  chain: COVERED                            | filter: at the hole
+   1172  chain: COVERED                            | filter: class: a measured position not answered in two runs
+     20  chain: COVERED                            | filter: class: fewer than 3 positions that are not held, at the hole or outside the interior
+      1  chain: COVERED                            | filter: column distance not measured in the class
+      3  chain: COVERED                            | filter: held, cut or refused before
+   2486  chain: COVERED                            | filter: measured itself: its own evidence, not reuse
+    787  chain: COVERED                            | filter: own position: too few independent builds
+     17  chain: fewer than 2 corpus builds         | filter: at the hole
+     80  chain: fewer than 2 corpus builds         | filter: class: a measured position not answered in two runs
+     12  chain: fewer than 2 corpus builds         | filter: class: fewer than 3 positions that are not held, at the hole or outside the interior
+      2  chain: fewer than 2 corpus builds         | filter: column distance not measured in the class
+    122  chain: fewer than 2 corpus builds         | filter: measured itself: its own evidence, not reuse
+      3  chain: fewer than 2 corpus builds         | filter: own position: no box
+      1  chain: fewer than 2 corpus builds         | filter: own position: no corpus build
+      3  chain: fewer than 2 corpus builds         | filter: own position: too few independent builds
+    259  chain: fewer than 2 corpus builds         | filter: own position: undecidable (companion)
+      9  chain: fewer than 2 corpus builds         | filter: own position: unexplained bit
+     85  chain: hole                               | filter: at the hole
+     11  chain: key two positions                  | filter: at the hole
+    101  chain: key two positions                  | filter: class: a measured position not answered in two runs
+      4  chain: no certified PIP into v            | filter: a guarded wire
+      7  chain: no certified PIP into v            | filter: at the hole
+     12  chain: no certified PIP into v            | filter: class: a measured position not answered in two runs
+     24  chain: no certified PIP into v            | filter: measured itself: its own evidence, not reuse
+    116  chain: no certified PIP into v            | filter: own position: no box
+      1  chain: v3 hidden bit                      | filter: at the hole
+      2  chain: v3 hidden bit                      | filter: class: a measured position not answered in two runs
+      5  chain: v3 hidden bit                      | filter: measured itself: its own evidence, not reuse
+     12  chain: v3 hidden bit                      | filter: own position: hidden bit
+      8  chain: v3 undecidable (companion)         | filter: at the hole
+     38  chain: v3 undecidable (companion)         | filter: class: a measured position not answered in two runs
+      6  chain: v3 undecidable (companion)         | filter: class: fewer than 3 positions that are not held, at the hole or outside the interior
+     63  chain: v3 undecidable (companion)         | filter: measured itself: its own evidence, not reuse
+    177  chain: v3 undecidable (companion)         | filter: own position: undecidable (companion)
+      3  chain: v3 unexplained bit                 | filter: own position: unexplained bit
+== summary ==
+chain COVERED 14697 | filter QUALIFIES 8651 | both 8651 | covered, not qualified 6046 | qualified, not covered 0
+covered, not qualified, by filter reason: {'at the hole': 1577, 'measured itself: its own evidence, not reuse': 2486, 'class: a measured position not answered in two runs': 1172, 'own position: too few independent builds': 787, 'class: fewer than 3 positions that are not held, at the hole or outside the interior': 20, 'held, cut or refused before': 3, 'column distance not measured in the class': 1}
+qualified, not covered, by chain reason: {}
+== what the two-runs rule costs ==
+qualifies with one-run answers accepted 8909 | as is 8651 | lost to the two-runs rule 258 | of them chain-covered 258
+== the rule on measured positions ==
+refused by it: PIPs 38 in 3 classes | lost only to it (would qualify otherwise): PIPs 0 in 0 classes
+  measured positions that break it (in the refused classes): {'at the hole': 3}
+  of the 0 classes lost only to it, offering another position that passes: 0 | positions needed (one per bad position): 0
+== build rules on chain-covered PIPs ==
+chain stricter count 14601 | filter builds_enough 13334 | filter yes chain no 0 | filter no chain yes 1267
+  covered, refused by builds_enough, why: {'a build without a single driver': 1040, 'one driver only': 256, 'a build with no continuation': 67}
+  records with a build name twice: 0
+== held lists on the pool == {'held, cut or refused before': 3, 'a guarded wire': 4}
+== groups of the qualifying PIPs == {'shape': 2375, 'gap': 3240, 'edge': 793, 'two builds': 99} | in no group 2750
