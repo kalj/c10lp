@@ -83,3 +83,12 @@ Neither R4_X22_Y3_N0_I21 nor R4_X4_Y2_N0_I15 has a certified driver, so two unce
 - Gap: 41 flagged / 20 answered in both runs. Siblings: 8 flagged / 32 exact.
 - In every flagged hidden PIP, the far bit includes the PIP's own certified bit, outside v's single LAB block (A: C4->R4 57, R4->C4 118, R4->R4 12). So the one-LAB box flags nearly all known PIPs. It flags #60 only as one of them and is not usable as a far test; the first pass stands.
 - #60 under the first pass: the answer (hopsolve's second bit) is set in every honoured build and no control. The old model bit (hopsolve's first) is off in 10 of 17 (A) and 12 of 22 (B) honoured builds and in no control. Where it is set, C4_X6_Y10_N0_I20->C16_X6_Y0_N0_I0 is routed and its model bits hold it. So the judge's answer is right and the old model bit belongs to the next PIP. Criterion 3 stays FAIL as written.
+
+## Criterion 3, final wording (Tycho, 2 Jan ~03:05)
+FAIL as written. The premise was wrong: #60's bit lies inside the target wire's own span, so it was never "far" for this judge's box. That far bits are caught rests on the planted pass alone (228 of 229 planted PIPs flagged per run, 1 with no honoured build, 0 answered).
+
+## Fixed step from now on
+A bit set in all honoured builds and in some but not all controls is listed and explained before the answer counts (here: 1 of 812 PIP-runs, not a true bit).
+
+## Timing batch C4->R4 (defined before selection and runs)
+About 100 gap PIPs of kind C4->R4 only (zones 30 / 42 / 28, new seed, none used before), 8 honoured + 4 controls per PIP, two runs with the same settings as hidden2 (A --nets 20 --pack 5, B --nets 30 --pack 4), 12 workers each, side by side. Purpose: speed at the smaller build count for this kind. Criteria: the two runs agree on every PIP answered in both; no flag left unrefuted by the other run. Judge pjB.py unchanged except the answer threshold (8 honoured / 4 controls instead of 10 / 5). Answers stay local; counts only here.
