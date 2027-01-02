@@ -49,3 +49,9 @@ Per chunk two runs side by side: A (--nets 20 --pack 5), B (--nets 30 --pack 4),
   - the frozen version is the control: where its prediction differs from the tile version's, v3 must reject it. The report gives how many it rejects, accepts and can't decide. If it accepts many, the check can't tell the two apart and the confirmation is worth little.
 - Read so far: no v2 / v3 output (the four corpus checks were started at 12:38 and none had written output when this note was written).
 - Not part of this: no table entry and no certificate; the evidence rule is Karl's.
+- **Split by column gap (Tycho 2 Jan ~12:48), fixed 12:50 before any v3 output is read** (no corpus-check output existed at 12:47). The reuse tests never tested reuse across different column gaps: in every key the offset was the same at all positions. So the v3 chain on covt/ is reported in two groups:
+  - (a) PIPs with the same gap (C4's column frames to R4's column frames) as all their learning positions: 10,486 PIPs;
+  - (b) PIPs with a gap that only some of their learning positions have: 5,282 PIPs (none has a gap that no learning position has).
+  - For each: PIPs in, agree, undecidable, no box, rejected, covered. The stop rule above applies to (b) as well; the split only describes the result and loosens nothing.
+  - Audit PIPs (300): (a) 200 equal, 2 class two positions; (b) 98 equal. The 98 are above 60, but they were read before the anchor change, so they are not blind.
+- Scripts for the report, written before any corpus-check output was read: gapsplit.py 6491d569 (writes tile/gapsplit.json); report2.py fc2e8663 gives the per-version, per-check counts by block column / not, every v3-rejected PIP on covt/ by name, the control and the gap split. chain.py 81760093 / chain_tile.py 0893ec68 give the chain from 15,880.
