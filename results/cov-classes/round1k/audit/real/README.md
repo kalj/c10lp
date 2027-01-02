@@ -27,3 +27,7 @@ GO from Tycho at 18:48 (Karl approved the rule at 36d422f, this audit, and the r
 - **unanswered**: only one run answers, or none, even if the one answer is equal. No re-probing to fill gaps, no replacements.
 - One more / missing / other stops the kind; Tycho is told at once, and the runs still finish.
 - Then reusegate.release() (36d422f) judges the audit: AUDIT = {pip: {"how": "probe", "outcome": ...}}, with the draw.
+
+## The comparison (compare84.py 3b89c3b0, written 19:35, before any answer is read)
+- It applies the rules above per judged chunk and writes AUDIT_local.json (outcomes only, no bits; the input of reusegate.release()) and compare84.json (counts, and the names of any PIP that isn't equal or unanswered).
+- Tycho 19:3x: no chunk is compared with the prediction until Kepler answers the question on too many unanswered PIPs, or until 21:30 (then the old wording stands: too few checks means no release). Judging and hashing per chunk go on.
