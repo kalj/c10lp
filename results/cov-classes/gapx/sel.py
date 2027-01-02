@@ -1,5 +1,5 @@
 # Blind test of reuse across column distances, all three kinds (Tycho 2 Jan ~15:35; Kepler #84 comment 8308919163, question 3). Written 2 Jan
-# ~15:40, before any build. Replaces the "blind draw of 100 from group (b)". A test of the method: no table entry, no certificate.
+# ~15:30, before any build. Replaces the "blind draw of 100 from group (b)". A test of the method: no table entry, no certificate.
 # Usage (cwd c10lp-us978, master 1895d23, C10LP_GOALD=1): sel.py  -> key/SEL.json (never read by the runs), hops.json, pcodes.json, key/PRED_c4r4.json
 #
 # Distance ("gap", whole frames) of a PIP u->v: frame of vanchor(u's X, R) minus frame of vanchor(v's X, R), R = the R4 wire's row (R4->R4: the

@@ -1,4 +1,4 @@
-# Column-distance reuse test, step 2 after key/PRED.json is hashed (written 2 Jan ~15:45, before any build). Usage: compare.py (any cwd)
+# Column-distance reuse test, step 2 after key/PRED.json is hashed (written 2 Jan ~15:32, before any build). Usage: compare.py (any cwd)
 # Per test PIP: verdict = "equal" if every run's answer equals the prediction; else per differing run "missing a bit" (answer < prediction) /
 # "has more" (answer > prediction) / "other"; "unanswered" if no run answered it ("flagged, unanswered" apart); "no prediction" if its class
 # had none. Counts per kind and per sort of distance (C4->R4: learnt by 2 / by 1 of the class's learning positions; R4->R4 / R4->C4: learnt by

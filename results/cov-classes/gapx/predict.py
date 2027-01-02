@@ -1,4 +1,4 @@
-# Column-distance reuse test, step 1 after the answers are hashed (written 2 Jan ~15:45, before any build). Usage: predict.py (cwd c10lp-us978)
+# Column-distance reuse test, step 1 after the answers are hashed (written 2 Jan ~15:32, before any build). Usage: predict.py (cwd c10lp-us978)
 # R4->R4 and R4->C4: predictions from the learning positions alone. Each learning answer (each run) is taken relative to the PIP's anchor:
 #   R4->C4: tile (C4's X, R4's Y);  R4->R4: tile (r4r4model.drive_lab(u's X, v's X), the row)  (the rule in sel.py, fixed before any build).
 #   A class gets a prediction if its learning position at the second distance (learn[2]) and at least one at the first (learn[0:2]) are answered
