@@ -1,4 +1,4 @@
-# The #84 audit: draw and rules (written 2 Jan 18:5x, before the first build)
+# The #84 audit: draw and rules (written 2 Jan 18:52, before the first build)
 
 GO from Tycho at 18:48 (Karl approved the rule at 36d422f, this audit, and the release if nothing is wrong, per Tycho; Kepler agreed on #84, comment 8312765237).
 
