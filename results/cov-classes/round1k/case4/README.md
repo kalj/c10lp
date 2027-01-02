@@ -39,3 +39,26 @@ So 4 cases survive the look: 1 predicted bit off and 3 unexplained bits. Under t
 - hops.json b56d168204c41687 (the 4 PIPs), pcodes.json 81ab22a2cf6071c3 (placeholders), key/PRED.json 3012e7d51796e39d (the frozen tile prediction for them; local, bits), run.sh 74cfa88b398c577b, pjB8.py a2776f3bee967a9d.
 - A --nets 20 --pack 5 seed 115401, B --nets 30 --pack 4 seed 115402, --builds 10 --controls 4, --farspan 4 (far reading on), 12 workers, one after the other. Starts when gapx's run A has ended, before gapx's run B (gapx's driver is paused with SIGSTOP between its runs; its run A continues).
 - Then the answers are hashed and compared with the prediction: equal / missing a bit / has more / other / unanswered, and any far bit.
+
+## Raw reading, no builds (2 Jan ~16:05; raw.py, Tycho's check)
+The index stores, per build, the cells set in the build and not in the reference design lo_quartus_0000.rbf (classsolve._one: build & ~reference). A bit set in the reference is therefore never in the index, and v3 reads it as not set.
+- C4_X3_Y7_N0_I12->R4_X4_Y10_N0_I15, read raw from the RBFs:
+
+| | in the reference | 76 builds routing it | 76 builds not routing it (fixed draw, seed 20270102) |
+|---|---|---|---|
+| predicted bit 1 (the control) | not set | raw set 76, index set 76 | raw set 0, index 0 |
+| predicted bit 2 (v3's "off" bit) | set | raw set 76, index 0 | raw set 5, index 0 |
+
+  The "off" bit is set in every build that routes the PIP: the prediction is right and the index hid the bit. It is set in the reference and in 5 of 76 builds that don't route the PIP, so it is a bit that most designs clear; the builds can't show it through the index. v3's verdict should have been "undecidable", not "predicted bit off".
+- Of the 15,768 PIPs in the check's prediction, only this one has a predicted bit set in the reference (15,767 have none). So no other verdict changes.
+- The probe judge (pjB8 / pj.py search) reads the RBFs raw (set in every H build, in no control), with no reference subtraction, so the bit can be seen there when the controls clear it, as 71 of the 76 non-routing builds do.
+
+## The 3 unexplained bits
+- The index only holds cells set in the build and not in the reference, so each extra cell is set in the build, raw.
+- C4_X19_Y2_N0_I17->R4_X20_Y5_N0_I4 and C4_X31_Y2_N0_I14->R4_X32_Y5_N0_I14 are measured positions of their own classes, answered in two runs with no far bit. So the probe at these very positions found the PIP's bits without the extra cells, and the far reading (bits in every H build, in no control) found nothing extra. The extra cells in their one corpus build each go with something else in that build.
+- Row Y2 as a whole (C4 in row Y2): agree 683, undecidable 38, no box 6, unexplained bit 2 (these two). Other row-Y2 members of their classes: 2 agree each. No sign of a row-wide cause.
+- C4_X35_Y15_N0_I11->R4_X32_Y17_N0_I32: class members 13 agree, 3 undecidable; its measured positions (X11_Y3, X35_Y23, X35_Y3) answered in two runs with no far bit.
+- The probe of the 4 goes ahead as hashed.
+
+## Filter at the head c6b59158 (a build with "on": [] is skipped too; reusegate.py sha256 16e69b829feaa685)
+QUALIFIES 6,173 (3282fc0: 5,372; fa7c103: 2,448); qualified and not covered 0. Too few independent builds 459. Covered, refused by builds_enough: 1,269 (a build without a single driver 1,040, one driver only 257, no continuation 68). Two-runs rule: 239. Lost only to the measured-position rule: 4,791 PIPs in 386 classes, all 386 with another position that passes.
