@@ -87,3 +87,4 @@ GO from Tycho at 18:48 (Karl approved the rule at 36d422f, this audit, and the r
   - nocause v4 on the round's old chunk c1A gives the same result as v3. With a made-up empty prediction for one PIP it stops with "an empty prediction". The test files were deleted.
 - Also here, unchanged: extra84.py (ad400891, Tycho: a list, not counted, of no-answer runs where the judge saw near bits beyond the prediction) and chunkcmp.sh (runs nocause A/B, compare84 and extra84 after each chunk's "judged and hashed" line).
 - chunkcmp.sh was stopped at 19:49 (no comparison had run) and restarted after this push. These versions are fixed for the whole audit.
+- Note (Tycho, on reading v4): compare84 --test's "named twice" case calls main(), which reads the local key/PRED.json first. So --test only runs to the end on benny, where that file is. No change made; the scripts stay fixed.
