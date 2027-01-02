@@ -54,10 +54,10 @@ def r1_cap(netlist: dict) -> int:
 
 # In a design of more connections than this router2 gets the seeds and router1 none: on SERV (3,800) router1 had 2,000 left after 11,000
 # routes, router2 finished each of five placements within 40 iterations (#96); the UART's boxes were all routed by router2 too.
-LARGE = 600
+LARGE = int(os.environ.get("C10LP_LARGE", "600"))
 
 
-CAPS = ["--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]      # route() sets router1's for the design
+CAPS = [*os.environ.get("C10LP_NPNR_ARGS", "").split(), "--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]      # route() sets router1's for the design
 
 
 R2_SEEDS = 4                                              # router2 seeds per round, independent of NPNR_PAR (#10)

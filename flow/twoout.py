@@ -3,14 +3,31 @@
 validated: those seen in designs identical to Quartus's build.  Read from the design as built (the netlist step adds LUTs in front of a RAM after
 packing: a look at the packed design alone misses them, 1 Jan 2027, PicoRV32)."""
 import json
+import os
 import re
 
-# {ways out of the LE: cells in designs identical to Quartus's build, 1 Jan 2027: 60 designs with RAMs (#96, #106)}
-SEEN = {("even buffer",): 45, ("odd buffer",): 39, ("local line",): 24}      # both at once: in trial builds only (PicoRV32, #96), not accepted
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# LE 13 and 15 (carry chains only) show neither one way out nor two in an identical design: refused there (Kepler, #96)
+# In every cell of an identical design the register takes the same LUT's output: a register fed from elsewhere beside a LUT that is read is refused
+ELSEWHERE = "register fed from elsewhere"
+
+
+def seen() -> dict:
+    """{(ways out, the LE's number in its LAB): cells in designs identical to Quartus's build}: one way from out/twoout_one_seen.json, two from
+    out/twoout_seen.json.  Nothing else is accepted (Kepler, #96)."""
+    n = {}
+    for f, ways_out in (("twoout_one_seen.json", 1), ("twoout_seen.json", 2)):
+        for d in json.load(open(os.path.join(HERE, "out", f)))["designs"]:
+            for ways, les in d["ways out at LE"].items():
+                for le, k in les.items():
+                    key = tuple(ways.split(" + ")), int(le)
+                    if len(key[0]) == ways_out:
+                        n[key] = n.get(key, 0) + k
+    return n
 
 
 def cells(side: str, routed: str) -> dict:
-    """{registered LE whose LUT output is read: its ways out}"""
+    """{registered LE whose LUT output is read: (its ways out, its number in the LAB)}"""
     s = json.load(open(side))
     design = s["design"]
     m = next(iter(json.load(open(routed))["modules"].values()))
@@ -34,12 +51,13 @@ def cells(side: str, routed: str) -> dict:
         r = by_bit[bit]["attributes"].get("ROUTING", "")
         ways = {"local line"} if re.search(r"/LL\d+", r) else set()
         ways |= {("odd" if int(b) % 2 else "even") + " buffer" for b in re.findall(r"/BUF(\d+)", r)}
-        if re.search(r"/LE1[35]_", c["attributes"]["NEXTPNR_BEL"]):
-            ways.add("LE13 or LE15")                     # seen by any way out at LE 0 to 12 and 14 in 2,690 identical designs, never at these (2 Jan 2027, #47)
-        out[i] = tuple(sorted(ways))
+        if m["cells"][f"r_{i}"]["connections"]["D"][0] != bit:
+            ways.add(ELSEWHERE)
+        out[i] = tuple(sorted(ways)), int(re.search(r"/LE(\d+)_", c["attributes"]["NEXTPNR_BEL"])[1])
     return out
 
 
 def refused(found: dict) -> dict:
-    """those with a way out that no identical design shows"""
-    return {i: w for i, w in found.items() if w not in SEEN}
+    """those with a way out that no identical design shows at that LE number"""
+    ok = seen()
+    return {i: (w, le) for i, (w, le) in found.items() if (w, le) not in ok}

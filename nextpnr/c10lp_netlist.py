@@ -85,7 +85,8 @@ def strict_sites(design: dict, rams: dict, roms: dict):
                 design[f"m{i}_rb{k}"] = dict(mask=0xAAAA, inputs={"DATAA": a}, net=f"m{i}_block_{k}", registered=False, q=None, src=f"m{i}_block_{k}")
                 ins[k] = f"m{i}_block_{k}"
     for i, (kind, name, mem) in enumerate(mems):
-        ready = sorted((s for s in tables[kind] if s not in at.values()), key=lambda s: far(s, pos(next(iter(at.values()))) if at else (6, 6)))
+        wide = mem.get("width", 9) if kind == "ram" else 9        # #96: more than 9 bits only where those pins have a line and a way out
+        ready = sorted((s for s in tables[kind] if s not in at.values() and tables[kind][s].get("wide", 9) >= wide), key=lambda s: far(s, pos(next(iter(at.values()))) if at else (6, 6)))
         named, n = want[i] if i < len(want) else None, 0 if at else skip
         if named and named not in ready or n >= len(ready):
             raise SystemExit(f"no ready M9K site for {kind.upper()} {name}: {named or n} ({' '.join(ready)})")
@@ -132,15 +133,22 @@ def strict_rom_site(design: dict, rom: dict, here: dict, tag: str, steered: dict
     return exits, steer
 
 
+SHARED = 200
+
+
 def torn(design: dict, a: str, here: dict, steered: dict) -> bool:
-    """Is net a's driver placed for another block already (steered), where it can't reach this one's lines?"""
-    return any(i in steered and not [x for x in steered[i] if x in here["drive"]] for i, d in design.items() if (d["q"] if d["registered"] else d["net"]) == a)
+    """Is net a's driver placed for another block already (steered), with fewer than SHARED LEs that suit both?  (42 for the blocks at X13_Y11 and
+    X25_Y11: the placer found no legal place there for five registers with a clock enable, PicoRV32, #96)"""
+    return any(i in steered and len([x for x in steered[i] if x in here["drive"]]) < SHARED for i, d in design.items() if (d["q"] if d["registered"] else d["net"]) == a)
 
 
 def strict_ram_site(design: dict, ram: dict, here: dict, tag: str, steered: dict):
     """#106: strict_rom_site() for a RAM (out/m9kram_strict.json, same fields, "pins" for its 28 inputs).
     A pin that only a few LEs can drive gets a pass-through LUT in one of them, unless it has the same driver as another such pin."""
     exits, steer = {}, {}
+    if os.environ.get("C10LP_RAM_SPREAD", "1") == "1":
+        import ramspread                                 # #96: a wide RAM needs its hard lines: a LUT at an LE that reaches each
+        here = dict(here, **{"from": {**here["from"], **ramspread.places(here, [p for p, a in ram["pins"].items() if a is not None], set(here["from"]))}})
     for k, q in enumerate(ram["data"]):
         readers = [(d, p) for d in design.values() for p, n in d["inputs"].items() if n == q]
         if readers and here["near"].get(str(k)):
@@ -327,7 +335,7 @@ def main() -> int:
     for name, r in rams.items():
         if r["clk"] != clk:
             raise SystemExit(f"{name}: the RAM's clock must be the design's clock")
-        conn = {"CLK": [bit(clk)], **{pin if pin == "WE" else f"{pin[0]}[{pin[1]}]": [bit(a)] for pin, a in r["pins"].items() if a is not None},
+        conn = {"CLK": [bit(clk)], **{pin if pin == "WE" else f"{pin[0]}[{pin[1:]}]": [bit(a)] for pin, a in r["pins"].items() if a is not None},
                 **{f"Q[{k}]": [bit(q)] for k, q in enumerate(r["data"]) if q in used}}
         cells[f"ram_{name}"] = dict(type="M9K_RAM", parameters={}, attributes={}, connections=conn,
                                     port_directions={k: "output" if k.startswith("Q") else "input" for k in conn})
@@ -533,6 +541,10 @@ def main() -> int:
                 cells[f"{kind}_{rname}"]["attributes"]["BEL"] = f"{site.replace('_', '')}/{kind.upper()}"
                 print(f"{kind.upper()} {rname} at M9K {site} (strict)", flush=True)
             print(f"{len(rom_exits)} pass-through LUTs at the memories", flush=True)
+            for i, les in rom_exits.items():             # one place only: fixed, or the placer fills it with something else first (#96, PicoRV32)
+                if len(les) == 1 and len(les[0]) == 3 and i in cells and "BEL" not in cells[i]["attributes"]:
+                    cells[i]["attributes"]["BEL"] = f"X{les[0][0]}Y{les[0][1]}/LE{les[0][2]}_LUT"
+                    regions.pop(i, None)
         elif roms:
             # M8: the ROM's site, from the M9K path library (m9kpaths.json): its address routes start at LE buffers
             # of certain LABs and its data routes end at lines of others, so the cells driving the address must sit
@@ -701,6 +713,14 @@ def main() -> int:
                         regions[root] = fit
                     del starts[root]
             regions["_starts"] = starts
+        if os.environ.get("C10LP_STRICT") == "1" and os.environ.get("C10LP_TWO", "1") == "1":
+            import twobuf                                # #96: an LE that hands out both its outputs goes where both buffers lead somewhere
+            read = {b for c in cells.values() for q, bs in c["connections"].items() if c["port_directions"][q] == "input" for b in bs}
+            two = [i for i, d in design.items() if d["registered"] and i not in chain_pos and bits.get(d["net"]) in read and bits.get(d["q"]) in read
+                   and sum(bits[d["net"]] in c["connections"].get(q, []) for c in cells.values() for q in c["connections"] if c["port_directions"][q] == "input") > 1]
+            if two:
+                regions["_two"] = {"cells": two, "weak": twobuf.weak()}
+                print(f"{len(two)} LEs hand out both outputs: kept to LEs whose two buffers both lead somewhere", flush=True)
         json.dump(regions, open(out.replace(".json", "_regions.json"), "w"), indent=1)
     netnames = {n: {"bits": [b], "hide_name": 0, "attributes": {}} for n, b in bits.items()}
     json.dump({"creator": "c10lp_netlist.py", "modules": {top: {"attributes": {"top": "00000000000000000000000000000001"},

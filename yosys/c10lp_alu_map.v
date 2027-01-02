@@ -47,5 +47,8 @@ module _80_c10lp_alu (A, B, CI, BI, X, Y, CO);
         C10LP_ALU #(.MASK(mask(_TECHMAP_CONSTVAL_BI_, i == 0, _TECHMAP_CONSTVAL_CI_)), .CHAIN_START(i == 0))
             alu (.A(AA[i]), .B(BB[i]), .CI(i == 0 ? 1'b0 : C[i]), .S(Y[i]), .CO(C[i + 1]));
     end endgenerate
-    assign CO = C[Y_WIDTH:1];
+    // logic can't read a carry that the next LE takes (the chain would have to be split): it is that LE's sum ^ a ^ b instead, one LUT (the signed
+    // comparison's overflow, PicoRV32, #96).  The last carry leaves through an LE of its own (flow/ynet.py)
+    wire [Y_WIDTH-1:0] P = AA ^ (_TECHMAP_CONSTVAL_BI_ ? ~BB : BB) ^ Y;
+    assign CO = {C[Y_WIDTH], P[Y_WIDTH-1:1]};
 endmodule

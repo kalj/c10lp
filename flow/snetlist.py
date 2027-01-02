@@ -138,8 +138,8 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
             b = int(m[5])
             return le_sig(int(m[2]), int(m[3]), 2 * (b // 2), b % 2)
         if m and m[1] == "M4K_BUFFER" and (b := blocks.get(f"X{m[2]}_Y{m[3]}")):
-            bit = int(m[5]) - m9kblock.FIRST_BUFFER[b.get("kind", "rom")]
-            if 0 <= bit < 9:                             # another port's buffer: not traced, a problem
+            bit = m9kblock.data_bit(b.get("kind", "rom"), int(m[5]))
+            if bit < (36 if b.get("wide") else 9):                             # another port's buffer: not traced, a problem
                 return f"rom_{m[2]}_{m[3]}_q[{bit}]"
         for nd in (w,) + tuple(seen):
             if nd in pin_of and pin_of[nd] in PINS:
@@ -252,13 +252,19 @@ def decompile(rbf: bytes, ports=("K", "A", "B", "C", "D", "Q"), names=None, deco
         if b.get("kind") == "ram":                       # #106: every input is connected (m9kdecode.decode_ram), except the
             # data pins of a narrower RAM: undefined here, so a design that reads such a bit can't be proven
             at = {}
-            for pin in [f"{c}{k}" for c in "ABD" for k in range(9)] + ["WE"]:
+            for pin in [f"{c}{k}" for c in "ABD" for k in range(36 if c == "D" and b.get("wide") else 9)] + ["WE"]:
                 if pin in b["pins"] and b["pins"][pin] is None:          # an address pin (16 to 256 words, m9kdecode.decode_ram): 0 reads 0, the top ones 1
                     at[pin] = None if pin[0] == "D" else "1'b0" if pin[1] == "0" else "1'b1"
                     continue
                 at[pin] = trace(f"LOCAL_INTERCONNECT_{site}_N0_I{b['pins'].get(pin)}")
                 if at[pin] is None:
                     problems.append(f"M9K {site} pin {pin}: source not traced")
+            if b.get("wide"):                                # #96: 256 x 36, its eight address bits on pins 1-8
+                bus = lambda c: "{" + ", ".join(at[f"{c}{k}"] or "1'bx" for k in (range(35, -1, -1) if c == "D" else range(8, 0, -1))) + "}"  # noqa: E731
+                init, unknown = sum(w << (36 * a) for a, w in enumerate(b["words"])), "1'bx"
+                roms.append(f"  wire [35:0] {nm}_q;\n  C10LP_M9K_RAMW #(.INIT(9216'h{init:x})) {nm} (.CLK_C(K), .PORT_R_CLK(K), .PORT_W_CLK(K), .PORT_R_ADDR({bus('B')}), "
+                            f".PORT_R_RD_DATA({nm}_q), .PORT_W_ADDR({bus('A')}), .PORT_W_WR_EN({at['WE'] or unknown}), .PORT_W_WR_DATA({bus('D')}));")
+                continue
             bus = lambda c: "{" + ", ".join(at[f"{c}{k}"] or "1'bx" for k in reversed(range(9))) + "}"  # noqa: E731
             init, unknown = sum(w << (9 * a) for a, w in enumerate(b["words"])), "1'bx"
             roms.append(f"  wire [8:0] {nm}_q;\n  C10LP_M9K_RAM #(.INIT(4608'h{init:x})) {nm} (.CLK_C(K), .PORT_R_CLK(K), .PORT_W_CLK(K), .PORT_R_ADDR({bus('B')}), "
@@ -358,7 +364,7 @@ def prove(top: str, path: str):
     stay unproven at every stage (Kepler on #88)."""
     import eqproof
     if "C10LP_M9K_R" in open(path).read() or any(
-            c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM") for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
+            c["type"] in ("C10LP_M9K_ROM", "C10LP_M9K_RAM", "C10LP_M9K_RAMW") for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values()):
         return prove_roms(top, path)
     # gold: the source with unused ports padded to the decoded module's interface
     # gold: Yosys's synthesized netlist (what the flow placed), its cells through Yosys's own simulation models
@@ -378,7 +384,7 @@ def prove_roms(top: str, path: str):
     """prove() for a design with M9K ROMs (#106): the blocks are cut out of both sides, contents compared here, clock and
     address proven equal (flow/m9kproof.py).  Same models and register pairing as above."""
     import m9kproof
-    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v yosys/c10lp_m9kram_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
+    models = ("read_verilog -overwrite -lib yosys/c10lp_m9k_bb.v yosys/c10lp_m9kram_bb.v yosys/c10lp_m9kramw_bb.v; read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; "
               "read_verilog -overwrite data/dffeas_equiv.v; read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
     mods = []
     with tempfile.TemporaryDirectory() as td:
@@ -408,6 +414,97 @@ class Reason(str):
         return r
 
 
+def _source_load(src: str, top: str, net: str | None) -> tuple:
+    """(commands that read the cells' models, commands that leave the source as gold and the netlist as gate, the netlist's cell types)"""
+    import srcrom
+    models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
+              "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
+    cells = {c["type"] for c in json.load(open(net or f"out/{top}.json"))["modules"][top]["cells"].values()}
+    if "C10LP_M9K_RAM" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9kram_sim.v; "
+    if "C10LP_M9K_RAMW" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9kramw_sim.v; "
+    if "C10LP_M9K_ROM" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
+    load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
+            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; "
+            f"{srcrom.MODEL_X if cells & set(srcrom.RAMS) else ''}flatten; memory -nomap; memory_map; opt_clean; splitnets; rename {top} gate; "
+            "design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
+    return models, load, cells
+
+
+def simulate_source(src: str, top: str, net: str | None = None, cycles: int = 100_000, limit: int = 600) -> tuple:
+    """Icarus Verilog runs the source and the synthesized netlist side by side with random inputs, each held for 1 to 200 cycles, from power-up.  It shares
+    nothing with the joint proof but the cells' models, so it can catch a fault in the proof (Kepler, #96).  Outputs are compared where the source
+    gives 0 or 1.  -> (equal?, what it saw); None: it couldn't run or compared nothing."""
+    import jointproof
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            models, _, _ = _source_load(src, top, net)
+            jointproof._yosys(f"read_verilog {src}; hierarchy -top {top}; proc; write_json {td}/ports.json", limit)
+            d = json.load(open(net or f"out/{top}.json"))
+            for c in d["modules"][top]["cells"].values():                    # contents left open are 0 on the chip (ynet.rams, roms)
+                if isinstance(c.get("parameters", {}).get("INIT"), str):
+                    c["parameters"]["INIT"] = c["parameters"]["INIT"].replace("x", "0")
+            json.dump(d, open(f"{td}/net.json", "w"))
+            jointproof._yosys(f"read_json {td}/net.json; {models}hierarchy -top {top}; proc; flatten; opt_clean; rename {top} the_netlist; "
+                              f"write_verilog -noattr {td}/gate.v", limit)
+            ports = {p: (x["direction"], len(x["bits"])) for p, x in json.load(open(f"{td}/ports.json"))["modules"][top]["ports"].items()}
+            ins, outs = ([(p, n) for p, (d, n) in ports.items() if d == way and p != "K"] for way in ("input", "output"))
+            if ports.get("K") != ("input", 1) or not outs or len(ins) + len(outs) + 1 != len(ports):
+                return None, "simulation: it needs the clock K, inputs and outputs"
+            wire = lambda side: ", ".join([".K(K)"] + [f".{p}(i_{p})" for p, _ in ins] + [f".{p}({side}_{p})" for p, _ in outs])  # noqa: E731
+            new = " ".join(f"i_{p} = {{{(n + 31) // 32}{{$urandom(seed)}}}};" for p, n in ins)
+            look = " ".join(f"for (k = 0; k < {n}; k = k + 1) if (a_{p}[k] !== 1'bx && a_{p}[k] !== 1'bz) begin seen = seen + 1; "
+                            f"if (a_{p}[k] !== b_{p}[k]) begin if (!bad) first = t; bad = bad + 1; end end" for p, n in outs)
+            open(f"{td}/tb.v", "w").write(
+                "`timescale 1ns/1ps\nmodule side_by_side; reg K = 0; integer t, k, left = 0, seed = 96, seen = 0, bad = 0, first = -1;\n"
+                + "".join(f"reg [{n - 1}:0] i_{p} = 0;\n" for p, n in ins) + "".join(f"wire [{n - 1}:0] a_{p}, b_{p};\n" for p, n in outs)
+                + f"{top} a({wire('a')}); the_netlist b({wire('b')});\n"
+                + f"initial begin #1; for (t = 0; t < {cycles}; t = t + 1) begin\n"
+                + f"if (left == 0) begin {new} left = 1 + ($urandom(seed) % 200); end left = left - 1;\n#5 {look}\n#5 K = 1; #5 K = 0; end\n"
+                + '$display("SEEN %0d BAD %0d FIRST %0d", seen, bad, first); $finish; end endmodule\n')
+            for cmd in (["iverilog", "-g2012", "-s", "side_by_side", "-o", f"{td}/x", f"{td}/tb.v", src, f"{td}/gate.v"], ["vvp", "-n", f"{td}/x"]):
+                p = subprocess.run(cmd, capture_output=True, text=True, timeout=limit)
+                if p.returncode:
+                    return None, f"simulation: {cmd[0]}: {(p.stderr or p.stdout).strip()[-200:]}"
+        except (jointproof.Unfit, subprocess.TimeoutExpired, FileNotFoundError) as e:
+            return None, f"simulation: {str(e)[-200:]}"
+    m = re.search(r"SEEN (\d+) BAD (\d+) FIRST (-?\d+)", p.stdout)
+    total = cycles * sum(n for _, n in outs)
+    if not m or 2 * int(m[1]) < total:                   # an output that the source leaves undefined most of the time
+        return None, f"simulation: too little was compared ({m[1] if m else 0} of {total} output values)"
+    if m[2] != "0":
+        return False, f"simulation side by side: an output differs from the source in cycle {m[3]} after power-up"
+    return True, f"simulated side by side for {cycles} cycles, {m[1]} output values compared"
+
+
+def prove_source_joint(src: str, top: str, net: str | None = None, limit: int = 1800) -> tuple:
+    """The source proof through relations between the registers of both sides (flow/jointproof.py, #96), for designs where no pairing of registers closes the
+    usual one: (True, how, run), (None, Reason "failed", run), or (False, Reason "different", run) if a simulation by another program, run first, shows a
+    difference.  No proof is accepted without that simulation."""
+    same, seen = simulate_source(src, top, net)
+    if not same:
+        return same, Reason("different" if same is False else "failed", f"joint proof: {seen}"), subprocess.CompletedProcess([], 1, "", "")
+    import jointproof
+    import srcrom
+    models, load, cells = _source_load(src, top, net)
+    none, why = subprocess.CompletedProcess([], 1, "", ""), "no comparison of the memories"
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            arrays = cells & {"C10LP_M9K_ROM", *srcrom.RAMS}
+            jointproof._yosys(f"read_verilog {src}; hierarchy -top {top}; proc; write_json {td}/ports.json", limit)
+            design = {"gold": jointproof.ports(json.load(open(f"{td}/ports.json"))["modules"][top]),
+                      "gate": jointproof.ports(json.load(open(net or f"out/{top}.json"))["modules"][top])}
+            for ld in (x for x, _ in srcrom.loads(models, src, top, net or f"out/{top}.json", td, limit, early=True)) if arrays else (load,):
+                good, why = jointproof.prove(ld, limit, design)          # each pairing of the memories is a whole comparison: the first one proven is enough
+                if good:
+                    return True, f"{'memory contents compared, arrays cut out; ' if arrays else ''}joint proof, relations checked: {why}; {seen}", subprocess.CompletedProcess([], 0, why, "")
+        except (srcrom.Unpaired, jointproof.Unfit, subprocess.TimeoutExpired) as e:
+            why = str(e)
+    return None, Reason("failed", f"joint proof: {why}"), none
+
+
 def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cycles: int = 20):
     """Is Yosys's synthesized netlist (net, default out/TOP.json) equivalent to the Verilog source, read without synthesis?  prove()
     starts from that netlist, and so does Quartus's build in the cross-check, so neither sees what synthesis itself changes
@@ -421,17 +518,8 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     Source registers without a starting value count as 0, what the device gives them."""
     import eqproof
     import srcrom
-    models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
-              "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
-    cells = {c["type"] for c in json.load(open(net or f"out/{top}.json"))["modules"][top]["cells"].values()}
-    rom = bool(cells & {"C10LP_M9K_ROM", "C10LP_M9K_RAM"})
-    if "C10LP_M9K_RAM" in cells:
-        models += "read_verilog -overwrite yosys/c10lp_m9kram_sim.v; "
-    if "C10LP_M9K_ROM" in cells:
-        models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
-    load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
-            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; "
-            f"{srcrom.MODEL_X if 'C10LP_M9K_RAM' in cells else ''}flatten; memory -nomap; memory_map; opt_clean; splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
+    models, load, cells = _source_load(src, top, net)
+    rom = bool(cells & {"C10LP_M9K_ROM", *srcrom.RAMS})
 
     def run(cmd, limit=limit, load=None):
         try:
@@ -588,9 +676,28 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
                   else Reason("failed", "proof attempted and failed, memory contents equal")), p
 
 
+def _registers(top: str) -> int:
+    """the synthesized netlist's registers (no netlist: 0)"""
+    return 0 if not os.path.exists(f"out/{top}.json") else sum(c["type"] == "dffeas" for c in json.load(open(f"out/{top}.json"))["modules"][top]["cells"].values())
+
+
 def prove_source_patiently(src: str, top: str, limit: int = 60, prove=prove_source):
     """prove_source(), repeated once with ten times the limit if it ran out of time, so that a busy machine doesn't decide (#113)"""
+    joint = os.environ.get("C10LP_JOINT") == "1"
+    if joint and _registers(top) > 300:                                  # the usual proof tries for over an hour on PicoRV32 (448) before it gives up
+        print("source proof: a large design, the joint proof first (C10LP_JOINT=1)", flush=True)
+        more = prove_source_joint(src, top)
+        if more[0] is not None:                          # proven, or a simulation shows a difference
+            return more
+        print(more[1], flush=True)
+        joint = False
     first = prove(src, top, limit=limit)
+    if first[0] is None and joint:        # #96, off by default: in development
+        print("source proof by pairs of registers didn't close: joint proof (C10LP_JOINT=1)", flush=True)
+        more = prove_source_joint(src, top)
+        if more[0] is not None:                          # proven, or a simulation shows a difference
+            return more
+        print(more[1], flush=True)
     if first[0] is not None or getattr(first[1], "kind", None) not in ("timeout", "not compared"):
         return first
     print(f"source proof out of time ({limit} s a step): once more with {10 * limit} s a step", flush=True)

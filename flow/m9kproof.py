@@ -33,18 +33,20 @@ import tempfile
 import eqproof
 
 ROM = "C10LP_M9K_ROM"
-RAM = "C10LP_M9K_RAM"
+RAM, RAMW = "C10LP_M9K_RAM", "C10LP_M9K_RAMW"            # 512 x 9; 256 x 36 (#96, the same argument)
+WORD, ABITS = {ROM: 9, RAM: 9, RAMW: 36}, {ROM: 9, RAM: 9, RAMW: 8}
 PINS = {"PORT_R_CLK": 1, "PORT_R_ADDR": 9, "PORT_R_RD_DATA": 9}
 RAM_PINS = {**PINS, "CLK_C": 1, "PORT_W_CLK": 1, "PORT_W_ADDR": 9, "PORT_W_WR_EN": 1, "PORT_W_WR_DATA": 9}
+RAMW_PINS = {**RAM_PINS, "PORT_R_ADDR": 8, "PORT_W_ADDR": 8, "PORT_R_RD_DATA": 36, "PORT_W_WR_DATA": 36}
 SHORT = {"PORT_R_CLK": "clk", "PORT_R_ADDR": "addr", "PORT_R_RD_DATA": "q", "CLK_C": "clkc", "PORT_W_CLK": "wclk", "PORT_W_ADDR": "waddr",
          "PORT_W_WR_EN": "we", "PORT_W_WR_DATA": "d"}
 
 
 def _init(cell: dict) -> str:
-    v = cell["parameters"]["INIT"]
-    if not isinstance(v, str) or not re.fullmatch(r"[01xz]*", v) or len(v) > 4608:
-        raise ValueError("m9kproof: INIT isn't a bit string of at most 4608 bits")
-    return v.replace("x", "0").replace("z", "0").rjust(4608, "0")
+    v, n = cell["parameters"]["INIT"], WORD[cell["type"]] << ABITS[cell["type"]]
+    if not isinstance(v, str) or not re.fullmatch(r"[01xz]*", v) or len(v) > n:
+        raise ValueError(f"m9kproof: INIT isn't a bit string of at most {n} bits")
+    return v.replace("x", "0").replace("z", "0").rjust(n, "0")
 
 
 def _read_bits(mod: dict, name: str) -> tuple:
@@ -55,7 +57,7 @@ def _read_bits(mod: dict, name: str) -> tuple:
             if n != name or pin != "PORT_R_RD_DATA":
                 used |= set(bits)
     q = mod["cells"][name]["connections"]["PORT_R_RD_DATA"]
-    if len(set(q)) != 9 or any(isinstance(b, str) for b in q):
+    if len(set(q)) != WORD[mod["cells"][name]["type"]] or any(isinstance(b, str) for b in q):
         raise ValueError(f"m9kproof: {name}: data pins tied together or to a constant")
     return tuple(k for k, b in enumerate(q) if b in used)
 
@@ -70,11 +72,11 @@ def roms(mod: dict) -> dict:
                 raise ValueError(f"m9kproof: {n}: not the ROM cell's pins and parameters")
             rd, v = _read_bits(mod, n), _init(c)          # v: bit 4607 first; word w bit k = v[4607 - (9 * w + k)]
             out[n] = rd, "".join(x if (4607 - i) % 9 in rd else "0" for i, x in enumerate(v))
-        elif c["type"] == RAM:
-            if {p: len(b) for p, b in c["connections"].items()} != RAM_PINS or set(c["parameters"]) != {"INIT"}:
+        elif c["type"] in (RAM, RAMW):
+            if {p: len(b) for p, b in c["connections"].items()} != (RAM_PINS if c["type"] == RAM else RAMW_PINS) or set(c["parameters"]) != {"INIT"}:
                 raise ValueError(f"m9kproof: {n}: not the RAM cell's pins and parameters")
-            _read_bits(mod, n)                            # its data pins: nine separate nets
-            out[n] = "RAM", _init(c)                      # never equal to a ROM's entry, so the two kinds are never paired
+            _read_bits(mod, n)                            # its data pins: separate nets
+            out[n] = c["type"], _init(c)                      # never equal to a ROM's entry, so the two kinds are never paired
     return out
 
 
@@ -84,11 +86,12 @@ def narrow(gold: dict, gate: dict) -> tuple[dict, dict]:
     gold, gate = copy.deepcopy(gold), copy.deepcopy(gate)
     for m in (gold, gate):
         roms(m)                                          # the cells' pins and parameters checked
-        for n in [n for n, c in m["cells"].items() if c["type"] == RAM]:
+        for n in [n for n, c in m["cells"].items() if c["type"] in (RAM, RAMW)]:
             c, v = m["cells"][n], _init(m["cells"][n])
             d = c["connections"]["PORT_W_WR_DATA"]
-            free = {k for k in range(9) if isinstance(d[k], str)} - set(_read_bits(m, n))
-            c["parameters"]["INIT"] = "".join("0" if (4607 - i) % 9 in free else x for i, x in enumerate(v))
+            w = WORD[c["type"]]
+            free = {k for k in range(w) if isinstance(d[k], str)} - set(_read_bits(m, n))
+            c["parameters"]["INIT"] = "".join("0" if (len(v) - 1 - i) % w in free else x for i, x in enumerate(v))
             c["connections"]["PORT_W_WR_DATA"] = ["0" if k in free else b for k, b in enumerate(d)]
     return gold, gate
 
@@ -108,15 +111,15 @@ def constant_pins(mod: dict) -> dict:
                 word = lambda w: v[4608 - 9 * (w + 1):4608 - 9 * w]  # noqa: E731
                 c["parameters"]["INIT"] = "".join(word(w & ~mask | val) if w & mask == mask else "0" * 9 for w in reversed(range(512)))
                 c["connections"]["PORT_R_ADDR"] = ["1" if k in const else b for k, b in enumerate(a)]
-        elif c["type"] == RAM:
+        elif c["type"] in (RAM, RAMW):
             # both ports constant on the same pins, with the same values: the other pins, in order, become the lowest ones, the constants 0
             r, w = (c["connections"][p] for p in ("PORT_R_ADDR", "PORT_W_ADDR"))
             const = {k: b for k, b in enumerate(r) if isinstance(b, str)}
-            if const and const == {k: b for k, b in enumerate(w) if isinstance(b, str)} and not set(const.values()) - {"0", "1"} and len(r) == len(w) == 9:
-                v, free = _init(c), [k for k in range(9) if k not in const]
+            if const and const == {k: b for k, b in enumerate(w) if isinstance(b, str)} and not set(const.values()) - {"0", "1"} and len(r) == len(w) == ABITS[c["type"]]:
+                v, free, wd = _init(c), [k for k in range(len(r)) if k not in const], WORD[c["type"]]
                 base = sum(1 << k for k, b in const.items() if b == "1")
                 at = [base + sum(1 << k for i, k in enumerate(free) if a >> i & 1) for a in range(1 << len(free))]
-                c["parameters"]["INIT"] = "0" * 9 * (512 - len(at)) + "".join(v[4608 - 9 * (a + 1):4608 - 9 * a] for a in reversed(at))
+                c["parameters"]["INIT"] = "0" * wd * ((1 << len(r)) - len(at)) + "".join(v[len(v) - wd * (a + 1):len(v) - wd * a] for a in reversed(at))
                 for p, bits in (("PORT_R_ADDR", r), ("PORT_W_ADDR", w)):
                     c["connections"][p] = [bits[k] for k in free] + ["0"] * len(const)
     return mod

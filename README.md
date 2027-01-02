@@ -26,7 +26,7 @@ cross-check is optional validation.
 |---|---|
 | **Placement** | anywhere on the die |
 | **Logic, I/O** | LUT logic, registers on the 48 MHz clock (enable, asynchronous and synchronous clear); inputs D1..D4, output D5; arithmetic on carry chains |
-| **Block memory** | memories of up to 512 words x 9 bits each, with synchronous read: ROMs (`$readmemh`) at 37 checked positions and RAMs (one write port with a write enable, one read port) at 6; several per design (`C10LP_ENTRY106=0` turns both off, `C10LP_RAM106=0` the RAMs). Any other memory, and a multiply, is built as logic |
+| **Block memory** | memories of up to 512 words x 9 bits each, with synchronous read: ROMs (`$readmemh`) at 37 checked positions and RAMs (one write port with a write enable, one read port) at 6, where up to 256 words of 10 to 36 bits fit too, without starting contents (29 to 34 bits by position); several per design (`C10LP_ENTRY106=0` turns both off, `C10LP_RAM106=0` the RAMs). Any other memory, and a multiply, is built as logic |
 | **Not yet** | larger memories in the blocks, the embedded multipliers, a PLL (goal F) |
 
 Not every design certifies: only the PIPs certified so far are used, so a design whose routing needs others is

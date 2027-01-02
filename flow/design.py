@@ -49,20 +49,26 @@ ONLY_INIT0 = "dfflegalize -cell $_DFFE_PN0P_ 0"
 FEW, MANY = 4, 16
 
 
-LIBS = {"ram": "memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt; ", "rom": "memory_libmap -lib yosys/c10lp_m9k.txt; "}
-CELLS = {"ram": "C10LP_M9K_RAM", "rom": "C10LP_M9K_ROM"}
+def wide_rams() -> bool:
+    """#96, in development: is there a position for a RAM of more than 9 bits ("wide": its usable data bits; C10LP_RAM106=1)?"""
+    f = os.path.join(OUT, "m9kram_strict.json")
+    return tablefp.ram_on() and os.path.exists(f) and any(x["ready"] and x.get("wide", 9) > 9 for x in json.load(open(f))["sites"].values())
+
+
+LIBS = {"ram": "memory_libmap -logic-cost-rom 0 -lib yosys/c10lp_m9kram.txt" + (" -lib yosys/c10lp_m9kramw.txt" if wide_rams() else "") + "; ", "rom": "memory_libmap -lib yosys/c10lp_m9k.txt; "}
+CELLS = {"ram": ("C10LP_M9K_RAM", "C10LP_M9K_RAMW"), "rom": ("C10LP_M9K_ROM",)}
 NO_MEMORY = "it has no memory"
 
 
 def mapped(src: str, top: str, kinds: tuple):
     """({kind: the blocks that synthesis makes of the design's memories with these libraries, in this order}, the module); None: Yosys can't"""
     pre = os.path.join(OUT, f"{top}_{'_'.join(kinds)}.json")
-    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v; read_verilog {src}; hierarchy -top {top}; "
+    p = subprocess.run(["yosys", "-q", "-p", f"read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v yosys/c10lp_m9kramw_bb.v; read_verilog {src}; hierarchy -top {top}; "
                         f"proc; opt; memory -nomap; {''.join(LIBS[k] for k in kinds)}opt; flatten; opt; write_json {pre}"], capture_output=True, text=True, cwd=HERE)
     if p.returncode:
         return None, None
     mod = json.load(open(pre))["modules"][top]
-    return {k: [c for c in mod["cells"].values() if c["type"] == CELLS[k]] for k in kinds}, mod
+    return {k: [c for c in mod["cells"].values() if c["type"] in CELLS[k]] for k in kinds}, mod
 
 
 def positions(kind: str) -> set:
@@ -77,16 +83,16 @@ def unsupported(src: str, top: str, *kinds) -> str | None:
     blocks, mod = mapped(src, top, kinds)
     if blocks is None:
         return "Yosys can't map its memories to blocks"
-    if not any(c["type"] in CELLS.values() or c["type"].startswith("$mem") for c in mod["cells"].values()):
+    if not any(any(c["type"] in k for k in CELLS.values()) or c["type"].startswith("$mem") for c in mod["cells"].values()):
         return NO_MEMORY
     free = set()
     for k in kinds:                                      # RAMs first, as the placement does
         what = {"rom": "memory", "ram": "RAM"}[k]
         if not blocks[k]:
             return f"no memory of it fits a {what} block"
-        of = collections.Counter(re.sub(r"\.\d+\.\d+$", "", n) for n, c in mod["cells"].items() if c["type"] == CELLS[k])          # <memory>.<i>.<j>
-        if big := {m: n for m, n in of.items() if n > 1}:                      # the proof against the source pairs a block with a memory
-            return f"{max(big.values())} memory blocks needed for one memory ({min(big)}), one is supported"
+        parts = collections.Counter(re.sub(r"\.\d+$", "", n) for n, c in mod["cells"].items() if c["type"] in CELLS[k])      # <memory>.<copy>.<part>
+        if big := {m: n for m, n in parts.items() if n > 1}:                   # the proof against the source pairs a block with a memory, or with its
+            return f"{max(big.values())} memory blocks needed for one memory ({min(big).rsplit('.', 1)[0]}), one is supported"       # copy for one read port
         free |= positions(k)
         need, room = sum(len(blocks[x]) for x in kinds[:kinds.index(k) + 1]), len(free)
         if need > room:
@@ -113,6 +119,9 @@ def unsupported_ram_block(block: dict, mod: dict) -> str | None:
     bits = max([k + 1 for p in ("PORT_R_ADDR", "PORT_W_ADDR") for k, b in enumerate(con[p]) if b != "0"], default=0)
     if bits < 4:
         return f"{1 << bits} words: too few"
+    if block["type"] == "C10LP_M9K_RAMW" and "1" in block["parameters"]["INIT"]:
+        # no Quartus build from Verilog with contents has shown the order of the 36 bits in them yet (Kepler, #96)
+        return "a RAM of more than 9 bits with starting contents"
     tied = [t for t in tied if "ADDR" not in t or int(t[t.index("[") + 1:-1]) < bits]          # the top address bits of a memory of fewer than 512 words
     return f"constant pins: {', '.join(tied)}" if tied else None
 
@@ -202,7 +211,7 @@ def main() -> int:
     if both:
         print("NOTE: the memories go to RAM and ROM blocks")
         is_ram = is_rom = True
-        rom = "read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "").replace("read_verilog -lib yosys/c10lp_m9k_bb.v; ", "")
+        rom = "read_verilog -lib yosys/c10lp_m9k_bb.v; read_verilog -lib yosys/c10lp_m9kram_bb.v yosys/c10lp_m9kramw_bb.v; " + (rom or "").replace("read_verilog -lib yosys/c10lp_m9k_bb.v; ", "")
         mem = f"hierarchy -top {top}; proc; opt; memory -nomap; {LIBS['ram']}{LIBS['rom']}opt; "
     elif not hard and not is_rom and tablefp.ram_on():
         why = unsupported(src, top, "ram")
@@ -210,7 +219,7 @@ def main() -> int:
             print(f"NOTE: {'the memory goes to a RAM block' if why is None else f'no RAM block: {why}'}")
         if why is None:
             is_ram = True
-            rom = "read_verilog -lib yosys/c10lp_m9kram_bb.v; " + (rom or "")
+            rom = "read_verilog -lib yosys/c10lp_m9kram_bb.v yosys/c10lp_m9kramw_bb.v; " + (rom or "")
             mem = f"hierarchy -top {top}; proc; opt; memory -nomap; {LIBS['ram']}opt; "
     run(["yosys", "-q", "-p", f"{rom}read_verilog {src}; {mem}{syn}; {base} -run map_ffs:; write_json out/{top}.json"], "Yosys")
     cells = json.load(open(os.path.join(OUT, f"{top}.json")))["modules"][top]["cells"].values()
@@ -428,7 +437,7 @@ def main() -> int:
             if _found:
                 print(f"{len(_found)} LEs hand out both outputs")
             if _bad and os.environ.get("C10LP_REGCOMB_TEST") != "1":
-                why.append("a registered LE's combinational output leaves it by " + "; ".join(f"{' and '.join(w) or 'no known way'} ({k_})" for k_, w in list(_bad.items())[:4])
+                why.append("a registered LE's combinational output leaves it by " + "; ".join(f"{' and '.join(w) or 'no known way'} ({k_} at LE{le})" for k_, (w, le) in list(_bad.items())[:4])
                            + ": a form of issue #47 never seen in a design identical to Quartus's")
         except (Exception, SystemExit) as _ex:           # noqa: BLE001  (fail closed if the check can't run; a
             # SystemExit too: ynet.pack's refusal ended the run before the file was renamed .refused)

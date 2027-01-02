@@ -15,7 +15,8 @@ read address, data and write enable, with reads of the word being written.  RV_C
 pins instead of registers.  RV_SHALLOW=1 too: 16 to 256 words.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused).
 RV_GATED=1: a RAM only at positions in out/entry106ram_seen.json, as a user gets it (without it: a trial, which collects that evidence).
 RV_MULTI=1 (for ROMs, or for RAMs with RV_RAM=1): 2 or 3 such memories in one design, each fed by the one before; in a third of the designs two of them
-have the same contents.  RV_UNREAD=1 (with RV_RAM=1): one or more data bits of each RAM are read by nothing.  RV_MIX=1 (with RV_RAM=1): the first a RAM, the last a ROM.  The first goes to the design's position, the others to the ones nearest to it."""
+have the same contents.  RV_UNREAD=1 (with RV_RAM=1): one or more data bits of each RAM are read by nothing.  RV_WIDE=1 (with RV_RAM=1, #96): 10 bits or more; as a user gets them only
+with RV_ZERO=1, contents all 0 (others are refused and built from logic).  RV_MIX=1 (with RV_RAM=1): the first a RAM, the last a ROM.  The first goes to the design's position, the others to the ones nearest to it."""
 import collections
 import concurrent.futures as cf
 import json
@@ -29,6 +30,8 @@ import time
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "out")
 RAM = os.environ.get("RV_RAM") == "1"
+WIDE = {s: x["wide"] for s, x in json.load(open(os.path.join(OUT, "m9kram_strict.json")))["sites"].items() if x["ready"] and x.get("wide", 9) > 9} \
+    if os.environ.get("RV_WIDE") == "1" else {}          # site -> the widest RAM it can take
 RES = os.environ.get("RV_RES", os.path.join(OUT, "ramval.json" if RAM else "romval.json"))
 
 
@@ -108,6 +111,31 @@ endmodule
 """
 
 
+def wide_source(top: str, rnd: random.Random, most: int) -> str:
+    """RV_WIDE=1: a RAM of 10 to `most` bits and 16 to 256 words, every pin with a signal of its own."""
+    w, n = rnd.randint(10, most), rnd.choice([4, 5, 6, 7, 8])
+    near, i, j = rnd.random() < 0.5, *rnd.sample(range(w), 2)
+    ra = "wa" if near else rnd.choice(["ra + 1'd1", f"{{ra[{n - 2}:0], ~(ra[{n - 1}] ^ B)}}"])
+    return f"""module {top}(input wire K, input wire A, input wire B, input wire C, input wire D, output reg Q);
+  reg [{w - 1}:0] mem [0:{(1 << n) - 1}];
+  initial $readmemh("out/{top}.hex", mem);
+  reg [{n - 1}:0] wa = {"1" if near else "0"}, ra = 0;
+  reg [{w - 1}:0] d = 1, q, s = 0;
+  reg we = 0;
+  always @(posedge K) begin
+    wa <= {rnd.choice(["wa + 1'd1", f"{{wa[{n - 2}:0], ~(wa[{n - 1}] ^ A)}}"])};
+    ra <= {ra};
+    d <= {{d[{w - 2}:0], d[{w - 1}] ^ d[{rnd.randrange(w - 1)}] ^ {rnd.choice("ABCD")}}};
+    we <= {rnd.choice(["C", "C ^ D", "~we", "d[2]"])};
+    if (we) mem[wa] <= d;
+    q <= mem[ra];
+    s <= {{s[{w - 2}:0], s[{w - 1}]}} ^ q;
+    Q <= s[{i}] {rnd.choice("&|^")} s[{j}];
+  end
+endmodule
+"""
+
+
 def several(top: str, rnd: random.Random) -> list:
     """RV_MULTI=1: writes the design; [(words, width, kind) of each memory].  Two alike: the same module, so the same size and contents."""
     n = rnd.choice([2, 2, 3])
@@ -136,7 +164,7 @@ def box(site: str) -> str:
     return f"{clip(x - 8, y - 4, x + 8, y + 4)};{clip(1, 1, x + 8, y + 6)}"
 
 
-def contents_control(top: str, site: str, words: int, rnd: random.Random) -> list:
+def contents_control(top: str, site: str, words: int, rnd: random.Random, width: int = 9) -> list:
     """Criterion A8 of #106: one contents bit of our file changed (its checksums corrected), three times; [did the comparison with Quartus's
     build report exactly that cell?].  A comparison that is blind to the contents would call wrong ROMs identical."""
     sys.path[:0] = [os.path.join(HERE, d) for d in ("lib", "flow", "mapping")]
@@ -149,7 +177,8 @@ def contents_control(top: str, site: str, words: int, rnd: random.Random) -> lis
     g, seen = rbfgeom.infer(q), []
     for _ in range(3):
         # a ROM of fewer words is at the top of the block (an address input that is not connected reads 1), a RAM at every other word there
-        f, by, b = m9kpatch.cell(site, rnd.choice(range(512 - 2 * words, 512, 2)) if RAM and words < 512 else 512 - words + rnd.randrange(words), rnd.randrange(9))
+        f, by, b = m9kpatch.cell(site, rnd.choice(range(512 - 2 * words, 512, 2)) if RAM and words < 512 else 512 - words + rnd.randrange(words), rnd.randrange(9)) \
+            if width <= 9 else m9kpatch.cell(site, 256 - words + rnd.randrange(words), (18 + rnd.randrange(width)) % 36, (36, 256))
         x, o = bytearray(mine), g.preamble + f * g.frame + by
         x[o] ^= 1 << b
         lutpatch.patch_crc(x, g)
@@ -165,7 +194,7 @@ def one(site: str, seed: int) -> dict:
     size, addr = partial(rnd) if os.environ.get("RV_PARTIAL") == "1" else (512, "a")
     words = [rnd.randrange(512) for _ in range(size)]
     open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words) + "\n")
-    open(os.path.join(OUT, f"{top}.v"), "w").write(ram_source(top, rnd) if RAM else source(top, rnd, size, addr))
+    open(os.path.join(OUT, f"{top}.v"), "w").write(wide_source(top, rnd, WIDE[site]) if WIDE else ram_source(top, rnd) if RAM else source(top, rnd, size, addr))
     rec = {"site": site, "certified": False, "identical": None, **({"words": size, "address": addr} if addr != "a" else {})}
     if os.environ.get("RV_MULTI") == "1":
         rec["memories"] = several(top, rnd)
@@ -173,8 +202,11 @@ def one(site: str, seed: int) -> dict:
     elif RAM:
         size = 1 + int(re.search(r"mem \[0:(\d+)\]", open(os.path.join(OUT, f"{top}.v")).read())[1])
         rec["words"] = size
-        open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words[:size]) + "\n")
         rec["width"] = int(re.search(r"reg \[(\d+):0\] mem", open(os.path.join(OUT, f"{top}.v")).read())[1]) + 1
+        words = [rnd.getrandbits(rec["width"]) for _ in range(size)] if WIDE else words[:size]
+        if os.environ.get("RV_ZERO") == "1":
+            words = [0] * size
+        open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words) + "\n")
     env = dict(os.environ, C10LP_ROM_SITE=site, C10LP_ROM_TRIES="1", C10LP_REGIONS=box(site), C10LP_OUT_REGION="4,5,8,8", NPNR_PAR="2",
                C10LP_SEEDS="4", C10LP_ROUNDS="4", **({"C10LP_RAM_TRIAL": "1"} if RAM and os.environ.get("RV_GATED") != "1" else {}))
 
@@ -190,6 +222,8 @@ def one(site: str, seed: int) -> dict:
     rec["source"] = "none" if not said else "proven, contents compared" if "memory contents compared" in said[0] else \
         "proven" if said[0].startswith("SOURCE") else said[0][:200]
     rec["certified"] = rc == 0 and "STRICT: certified by construction" in o and "EQUIVALENT (" in o and "REFUSED" not in o
+    placed = os.path.join(OUT, f"npnr_{top}.json")       # a memory built from logic says nothing about the blocks (2 Jan 2027: 21 designs, 0 blocks)
+    rec["blocks"] = sum(c["type"] in ("M9K_RAM", "M9K_ROM") for c in next(iter(json.load(open(placed))["modules"].values()))["cells"].values()) if os.path.exists(placed) else None
     if not rec["certified"]:
         why = [ln for ln in o.splitlines() if "REFUSED" in ln or "Error" in ln or "error" in ln or "not measured" in ln or "fails" in ln]
         rec["why"] = " | ".join(why[-3:])[-500:] or o[-300:]
@@ -200,7 +234,7 @@ def one(site: str, seed: int) -> dict:
     if h and d and h[1] == h[2]:                         # no comparison isn't a difference: "identical" stays None
         rec["identical"] = "whole file: identical to Quartus's except the RCF-mode bit" in o
     if rec["identical"]:
-        rec["contents_control"] = contents_control(top, site, size, rnd)
+        rec["contents_control"] = contents_control(top, site, size, rnd, rec.get("width", 9))
     if not rec["identical"]:
         rec["why"] = d[0][:300] if d else o[-300:]
     return rec
@@ -215,7 +249,7 @@ def main() -> int:
         raise SystemExit("romval: set C10LP_GOALD=1 and C10LP_ENTRY106=1")
     if RAM and (not tablefp.ram_on() or os.environ.get("RV_PARTIAL") == "1"):
         raise SystemExit("romval: RV_RAM=1 needs C10LP_RAM106=1, and no RV_PARTIAL")
-    ready = [s for s, x in json.load(open(os.path.join(OUT, "m9kram_strict.json" if RAM else "m9k_strict.json")))["sites"].items() if x["ready"]]
+    ready = [s for s, x in json.load(open(os.path.join(OUT, "m9kram_strict.json" if RAM else "m9k_strict.json")))["sites"].items() if x["ready"] and (not WIDE or s in WIDE)]
     got = json.load(open(RES)) if os.path.exists(RES) else {}
     with cf.ThreadPoolExecutor(jobs) as ex:
         todo = {ex.submit(one, ready[s % len(ready)], s): s for s in range(s0, s0 + n) if f"rv{s}" not in got}
@@ -228,6 +262,7 @@ def main() -> int:
     false = [k for k, r in got.items() if r["certified"] and r["identical"] is False]
     print(f"{len(got)} designs, {len(cert)} certified, {sum(r['identical'] is True for r in cert)} identical, "
           f"{sum(r['identical'] is None for r in cert)} not compared, {len(false)} false certificates {false}; "
+          f"{sum(not r.get('blocks', 1) for r in cert)} certified without a memory block; "
           f"sites with an identical design: {len({r['site'] for r in cert if r['identical']})} of {len(ready)}")
     blind = [k for k, r in got.items() if not all(r.get("contents_control", [True]))]
     src = collections.Counter(r.get("source", "not stored") for r in cert)

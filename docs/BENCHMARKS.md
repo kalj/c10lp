@@ -14,6 +14,9 @@ placement and routing. A new row is added when something changes; old rows stay.
 | 2026-12-31 | SERV, other areas | 975 | 3,864 | X3–25, Y3–15 | certified, identical, proven from the Verilog source | 43 MHz | fail | 4062e7f |
 | 2026-12-31 | SERV, other areas | 975 | 3,864 | X28–50, Y3–15 | certified, identical, proven from the Verilog source | 42 MHz | fail | 4062e7f |
 | 2026-12-31 | SERV, other areas | 975 | 3,864 | X3–25, Y14–26 | refused: one net can't be routed |  |  | 4062e7f |
+| 2027-01-02 | **PicoRV32**, RISC-V, 32 registers in memory blocks, 16-word program in logic | 1,577 | 5,249 branches | X8–44, Y2–27 | **identical, with certified PIPs (switches) only.** Proven from the Verilog source by the joint proof (`C10LP_JOINT=1`, off by default, in development). Not run on the board: too slow for its 48 MHz clock | 27 MHz | fail: 26 MHz in the slowest corner | 6b8d45d |
+| 2027-01-02 | PicoRV32 again, with #56's PIPs and the ways out of an LE that 122 aimed designs validated | 1,577 | 5,241 branches | X8–44, Y2–27 | **certified by the flow, identical, proven from the Verilog source** (`C10LP_JOINT=1`, off by default), 20 minutes. **On the board, 13:52: 1,056,000 clock steps right, 0 wrong** (clock stepped by software; `hwtests/steptest.py`) | 41 MHz | fail: 29 MHz in the slowest corner | daba1e0 |
+| 2027-01-02 | UART loopback again, in eleven areas | 229 | 673–682 branches | eleven boxes over the chip | **8 of 11 certified, all identical**, proven from the Verilog source; b4, b9, b10 refused (above and around the hole, bottom-left corner). With every PIP the model knows, b10 routes; b4 is too slow and b9 finds no route | 85–97 MHz where printed | pass, all 8 | 43d10d4 |
 
 Counted as `npnr_io.connections()` does: every input of a cell that isn't a constant.
 

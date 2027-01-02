@@ -201,10 +201,12 @@ RAM_NAMES = {512: "25d1 45d1 65d1 85d1 a5d1 c5d1 e5d1 g5d1 i5d1", 256: "a5d1 c5d
 def _nth(name: str, k: int) -> str:
     """The name of block 0's read data, for the design's block k: instance u<k>, contents rom<k>.mif.  Quartus's suffix is a checksum, four
     digits of 0-9a-v, lowest first, that grows by the codes of the characters added to the contents file's name (1 Jan, a build with seven blocks)."""
-    if not k:
-        return name
+    return _grown(name, sum(map(ord, str(k))), k) if k else name
+
+
+def _grown(name: str, by: int, k) -> str:
     m, dig = re.match(r"altsyncram:u\|altsyncram_(\w+):auto_generated\|(q_\w)$", name), "0123456789abcdefghijklmnopqrstuv"
-    n = sum(dig.index(c) * 32 ** i for i, c in enumerate(m[1])) + sum(map(ord, str(k)))
+    n = sum(dig.index(c) * 32 ** i for i, c in enumerate(m[1])) + by
     suffix = ""
     while n:
         n, r = divmod(n, 32)
@@ -214,7 +216,11 @@ def _nth(name: str, k: int) -> str:
 
 def ram_name(width: int, depth: int = 512, k: int = 0) -> str:
     """Quartus's name of a RAM's read data; it depends on the size (read from builds of ramp:sdpnWxD, W = 1 to 9).  k: the design's k-th block"""
-    return _nth(f"altsyncram:u|altsyncram_{RAM_NAMES[depth].split()[width - 1]}:auto_generated|q_b", k)
+    if width <= 9:
+        return _nth(f"altsyncram:u|altsyncram_{RAM_NAMES[depth].split()[width - 1]}:auto_generated|q_b", k)
+    # the checksum has the width's characters in it twice: 54 of 54 names above, and 10 of 10 read from builds of 10 to 36 bits (#96)
+    more = 2 * (sum(map(ord, str(width))) - ord("9"))
+    return _nth(_grown(f"altsyncram:u|altsyncram_{RAM_NAMES[depth].split()[8]}:auto_generated|q_b", more, ""), k)
 
 
 def rom_name(k: int = 0) -> str:
@@ -427,7 +433,7 @@ def emit(top, design, les, rcf, ports, dirs, clocks, out_net, dw, outpath=None, 
     for i_, r_ in enumerate(rom or []):
         import xdev
         open(os.path.join(OUT, f"ypnr_{top}{f'.{i_}' if i_ else ''}.mif"), "w").write(
-            xdev.rom_mif(r_["init"] if r_.get("depth", 512) == 512 else r_["init"][512 - 2 * r_["depth"]::2], r_.get("width", 9)))
+            xdev.rom_mif(r_["init"][256 - r_["depth"]:] if r_.get("x36") else r_["init"] if r_.get("depth", 512) == 512 else r_["init"][512 - 2 * r_["depth"]::2], r_.get("width", 9)))
     with open(os.path.join(OUT, f"ypnr_{top}_locs.qsf"), "w") as f:
         for i, (x, y, n) in sorted(les.items(), key=lambda kv: kv[1]):
             d = design[i]

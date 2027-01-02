@@ -53,10 +53,10 @@ def node(x: int, y: int, w: str):
     m = re.match(r"Q(\d)$", w)                           # M8: an M9K tile's data output / own lines
     if m:                                                # (M10: in the multiplier columns X18 / X34 its DSP_BUFFER)
         return f"DSP_BUFFER_X{x}_Y{y}_N0_I{m[1]}" if x in (18, 34) else f"M4K_BUFFER_X{x}_Y{y}_N0_I{m[1]}"
-    m = re.match(r"RQ(\d)$", w)                          # #106: a RAM's read data, port B's buffers
+    m = re.match(r"RQ(\d+)$", w)                          # #106: a RAM's read data, port B's buffers
     if m:
         import m9kblock
-        return f"M4K_BUFFER_X{x}_Y{y}_N0_I{m9kblock.FIRST_BUFFER['ram'] + int(m[1])}"
+        return f"M4K_BUFFER_X{x}_Y{y}_N0_I{m9kblock.buffer_of('ram', int(m[1]))}"
     m = re.match(r"DL(\d+)$", w)                         # M10: a multiplier column's own lines
     if m:
         return f"LOCAL_INTERCONNECT_X{x}_Y{y}_N0_I{m[1]}"
@@ -121,7 +121,7 @@ def m9k_cells(rom_at: dict, rom_addr: list, sd: dict, rom_data=()):
         code = {MB.cell(site, tuple(o)) for o in table["write enable"]}
         at = {pin: re.match(r"LOCAL_INTERCONNECT_X\d+_Y\d+_N0_I(\d+)$", path[-1])[1] for _x, _y, pin, path in rom_addr}
         (ram,) = sd["rams"].values()
-        if sorted(at) != sorted(p for p, a in ram["pins"].items() if a is not None) or set(ram["pins"]) != set(table["ports"]) or len(set(at.values())) != len(at):
+        if sorted(at) != sorted(p for p, a in ram["pins"].items() if a is not None) or set(table["ports"]) - set(ram["pins"]) - {f"D{k}" for k in range(9, 36)} or set(ram["pins"]) - set(table["ports"]) or len(set(at.values())) != len(at):
             raise SystemExit(f"M9K {site}: not every input pin of the RAM on a line of its own: {at}")
         for pin, ln in at.items():
             if ln not in table["ports"][pin]:
@@ -188,7 +188,7 @@ def m9k_contents(sx: int, sy: int, sd: dict):
     import rbfgeom
     if sd.get("rams"):                                   # every bit: it can be read after a write to another address, too
         (ram,) = sd["rams"].values()
-        rom, rbits = dict(ram, addr=[]), list(range(9))
+        rom, rbits = dict(ram, addr=[]), list(range(36 if ram["x36"] else 9))
     else:
         (rom,) = sd["roms"].values()
     used = {q for q in rom["data"]} & {v for d in sd["design"].values() for v in d["inputs"].values()}
@@ -208,7 +208,7 @@ def m9k_contents(sx: int, sy: int, sd: dict):
                 continue
             for b in rbits:
                 if val >> b & 1:
-                    f, p, pl = m9kpatch.cell(site, w | ones, b)
+                    f, p, pl = m9kpatch.cell(site, w | ones, b, *([(36, 256)] if rom.get("x36") else []))
                     off = 32 + f * 255 + p
                     if not buf[off] >> pl & 1:
                         buf[off] |= 1 << pl
@@ -387,7 +387,7 @@ def main() -> int:
                 blocks[name].append((path, f"\tdest = ( o[0], DATA{dm[1]}[{dm[2]}] );"))
                 nroutes += 1
                 continue
-            wm = re.match(r"RAM_(WE|[ABD]\d)$", m[3]) if m else None
+            wm = re.match(r"RAM_(WE|[AB]\d|D\d+)$", m[3]) if m else None
             if wm:
                 # #106: a RAM's input: the route ends at the block's own line; the write enable's goes on to its control input
                 path, w, root = [], parent[wire], None
@@ -401,7 +401,7 @@ def main() -> int:
                     rname[name] = f"{in_port[name]}~input"
                 pin, node_ = wm[1], rom_at[int(m[1]), int(m[2])][:-3]
                 rom_addr.append((int(m[1]), int(m[2]), pin, path))
-                port, k = {"W": ("PORTAWE", 0), "A": (f"PORTAADDR[{pin[1]}]", 0), "B": (f"PORTBADDR[{pin[1]}]", 0), "D": ("PORTADATAIN[0]", pin[1])}[pin[0]]
+                port, k = {"W": ("PORTAWE", 0), "A": (f"PORTAADDR[{pin[1]}]", 0), "B": (f"PORTBADDR[{pin[1]}]", 0), "D": ("PORTADATAIN[0]", pin[1:])}[pin[0]]
                 blocks[name].append((path + ([f"M4K_LEFT_CONTROL_INPUT_X{m[1]}_Y{m[2]}_N0_I11"] if pin == "WE" else []), f"\tdest = ( {node_}[{k}], {port} );"))
                 nroutes += 1
                 continue
@@ -502,7 +502,7 @@ def main() -> int:
     used_ = {v for d in design.values() for v in d["inputs"].values()}
     for at_, (kind, n_, r_) in sorted(mems.items(), key=lambda x: order.index(x[1][:2])):
         rom = rom or []
-        rom.append(dict(site=at_, init=r_["init"], data=[q if q in blocks else None for q in r_["data"]], pins=r_["pins"], width=r_["width"], depth=r_["depth"])
+        rom.append(dict(site=at_, init=r_["init"], data=[q if q in blocks else None for q in r_["data"]], pins=r_["pins"], width=r_["width"], depth=r_["depth"], x36=r_["x36"])
                    if kind == "rams" else
                    dict(site=at_, init=r_["init"], data=[q if q in used_ else None for q in r_["data"]], addr=[a_ if not a_.startswith("1'b") else None for a_ in r_["addr"]]))
     a = ypnr.emit(top, design, les, rcf, sd["ports"], sd["dirs"], set(sd["clocks"]), sd["out_net"], dw,
