@@ -605,8 +605,12 @@ class Strict:
             return r
         if Strict._T84 is None:
             import json as _j
-            Strict._T84 = {k: sorted(map(tuple, e)) for k, e in _j.load(open(os.path.join(HERE, "out", "entry84t_codes.json"))).items()
-                           if not k.startswith("_")}
+            import lutpos as _lp
+            import routegraph as _rg
+            # in the model's one spelling (issue #13, routegraph.cell_of): the table spells 3 bits as byte 0 (the frame marker), the
+            # same cell as byte 252 of the plane above, which is the bit set in the corpus builds routing those PIPs (2 Jan, t293-run/spell3.py)
+            Strict._T84 = {k: sorted(tuple(_rg.cell_of(f, i + _lp.PLANE_START[pl]) or (f, i, pl)) for f, i, pl in e)
+                           for k, e in _j.load(open(os.path.join(HERE, "out", "entry84t_codes.json"))).items() if not k.startswith("_")}
         h_ = f"{u}->{v}"
         if h_ not in Strict._T84:
             return r
