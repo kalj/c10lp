@@ -1,4 +1,4 @@
-# records5.py (2 Jan ~18:45, Tycho, for reusegate 36d422f / ec8890f0): records4.py (7274fd7c's version) with two changes. (1) No position is replaced:
+# records5.py (2 Jan ~18:35, Tycho, for reusegate 36d422f / ec8890f0): records4.py (7274fd7c's version) with two changes. (1) No position is replaced:
 # per class in pos386-run/key/SEL.json, "measured" = ALL its positions, the 3 earlier ones (kept + the replaced one) and the new one. (2) other_shape is
 # computed, for EVERY pool PIP, against the measured positions that pass the filter's place test only (reusegate.misplaced / held lists at 36d422f).
 # For the 386 classes these are the kept two + the new one, as in records4.py. Usage (cwd c10lp-us978, C10LP_GOALD=1): records5.py OUT.json

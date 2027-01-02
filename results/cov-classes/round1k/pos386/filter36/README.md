@@ -1,4 +1,4 @@
-# The 386 at the filter's new head (research/84-reuse-rule 36d422f, reusegate.py sha256 ec8890f031e18e5b), 2 Jan ~18:55
+# The 386 at the filter's new head (research/84-reuse-rule 36d422f, reusegate.py sha256 ec8890f031e18e5b), 2 Jan ~18:39
 
 - records5.py: no position replaced. Each of the 386 classes has all 4 measured positions (the 3 round positions, including the one at the hole, plus the new one). other_shape is computed for every pool PIP against the measured positions that pass the place test only; for the 386 this gives the same values as records4 (0 differ). RECORDS5 78c94d1c (local).
 - rcompare4.py = rcompare3.py with the filter file's own sha256 in the header (the old header named fa7c103 as a fixed text; the c6b59158 runs did run c6b59158, sha 16e69b82) and the new place rule's text.

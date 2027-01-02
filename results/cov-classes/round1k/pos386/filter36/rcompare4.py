@@ -1,4 +1,4 @@
-# rcompare4.py (2 Jan ~18:50): rcompare3.py (cf9b5c2e) for reusegate 36d422f: the header prints the filter file's own sha256 (not a fixed commit),
+# rcompare4.py (2 Jan ~18:37): rcompare3.py (cf9b5c2e) for reusegate 36d422f: the header prints the filter file's own sha256 (not a fixed commit),
 # and POSRULE is the new place rule's text. Nothing else changed. Usage: rcompare4.py RECORDS.json RGATE_WORKTREE
 # Compare mapping/reusegate.py (fa7c103, sha256 52b45e5513881e38) per PIP with chain_tile.py's v3 chain (master 1895d23), reason by reason.
 # rcompare2.py (c8f8de5f, 57c227d) with the held tuple of fa7c103 and the counts Tycho asked for on 2 Jan ~15:38. Written 2 Jan ~15:40, before
