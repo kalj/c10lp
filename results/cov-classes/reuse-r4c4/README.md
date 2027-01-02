@@ -21,3 +21,21 @@ As the reuse tests: A (--nets 20 --pack 5), B (--nets 30 --pack 4), --builds 10 
 - Hashes (sha256, first 16): run.sh 512d56f1c08654ad, predict.py c259384d994dfa77 (reuse4-run/predict.py with the tile anchor and this selection's four groups), compare.py 6e199bb154f83b06 (reuse-run/compare.py with the four groups and the forced-wrong test PIP apart), pjB8.py a2776f3bee967a9d, memwatch.sh 5f2e15fb158d7a02 (16 GB per run), hops.json eecf3b9292c68f70, pcodes.json 18a978b716b03397, key/SEL.json a9d6b7975d3a9ed4.
 - Runs: A --nets 20 --pack 5 seed 115201, B --nets 30 --pack 4 seed 115202, --builds 10 --controls 4, 12 workers. Each run starts only when at least 22 GB is free (the round's corpus checks hold about 36 GB), so B may start later than A.
 - C4->R4 reuse (reuse-c4r4, 358 of 358) used v's anchor too. There the offset between v's anchor and the tile was the same at all 5 positions in all 130 keys (0 of 390 test PIPs differ), so its column gaps were equal and the old anchor gave the same result.
+
+## Results (2 Jan 2027, 15:04-15:08)
+Run A: 1,820 builds in 3,634 s, peak RSS 8.3 GB. Run B (started 13:47 at the memory gate): 2,275 builds in 4,562 s, peak 8.9 GB. Judge pjB8.py: A 635 answer / 14 no answer / 1 flagged, B 641 answer / 9 no answer. Answers hashed 15:04:23 (logs/answers_hashed.txt); prediction from the learning positions made and hashed after (predict.py c259384d, key/PRED.json sha256 d0b0a29573eb29e9, 15:07:40), then compared (compare.py 6e199bb1).
+- Predictions: 129 of 130 keys. 1 hole key had no prediction because a learning position was unanswered in both runs. 0 keys' learning positions disagreed.
+  - 387 test PIPs with a prediction: 330 with 1 bit, 57 with 2.
+- **Main number: 385 of 385 answered test PIPs equal the prediction.** 0 missing a bit, 0 with more, 0 other.
+  - 377 of them were answered in both runs, all equal; 8 in one run only (1 of these flagged in the other run).
+  - 2 test PIPs were answered in neither run; 3 have no prediction (the hole key above).
+  - Split:
+    - r3-288 wrong 27 / 27, including 9 / 9 of the forced-wrong test PIPs (the PIPs r3-288 found wrong or doubtful: the prediction from the class's learning positions equals the measurement, not r3-288's model bits)
+    - hole 72 / 72
+    - block 197 / 197
+    - clean 89 / 89
+    - C4 wire not in a block column 313 / 313 (305 in both runs); in X13/18/25/34 72 / 72 (72 in both)
+- Run agreement: 629 of 629 PIPs answered in both runs give the same bits (all 650 PIPs, learning and test).
+- Differences to explain: none.
+- Bound: per key, 0 of 129 keys with an error, below about 2.3% of keys at 95% (rule of three). Per PIP, 0 of 385 would give below about 0.8% only if the PIPs were independent.
+- Corpus check of the predictions (cconf2 1c59c868 and cconf3 01da54bf, as the round): queued at 15:08 behind a 24 GB memory gate, results to follow here.
