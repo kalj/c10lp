@@ -443,11 +443,14 @@ def prove_source_joint(src: str, top: str, net: str | None = None, limit: int = 
     with tempfile.TemporaryDirectory() as td:
         try:
             arrays = cells & {"C10LP_M9K_ROM", *srcrom.RAMS}
+            jointproof._yosys(f"read_verilog {src}; hierarchy -top {top}; proc; write_json {td}/ports.json", limit)
+            design = {"gold": jointproof.ports(json.load(open(f"{td}/ports.json"))["modules"][top]),
+                      "gate": jointproof.ports(json.load(open(net or f"out/{top}.json"))["modules"][top])}
             for ld in (x for x, _ in srcrom.loads(models, src, top, net or f"out/{top}.json", td, limit, early=True)) if arrays else (load,):
-                good, why = jointproof.prove(ld, limit)          # each pairing of the memories is a whole comparison: the first one proven is enough
+                good, why = jointproof.prove(ld, limit, design)          # each pairing of the memories is a whole comparison: the first one proven is enough
                 if good:
                     return True, f"{'memory contents compared, arrays cut out; ' if arrays else ''}joint proof, relations checked: {why}", subprocess.CompletedProcess([], 0, why, "")
-        except (srcrom.Unpaired, subprocess.TimeoutExpired) as e:
+        except (srcrom.Unpaired, jointproof.Unfit, subprocess.TimeoutExpired) as e:
             why = str(e)
     return None, Reason("failed", f"joint proof: {why}"), none
 

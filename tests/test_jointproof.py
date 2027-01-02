@@ -79,11 +79,23 @@ module gate(input K, input A, input B, output Q, output any_value); reg s = 0; a
     D = """module gold(input K, input diff_Q, input B, output Q); reg s = 0; always @(posedge K) s <= B; assign Q = s ^ diff_Q; endmodule
 module gate(input K, input diff_Q, input B, output Q); reg s = 0; always @(posedge K) s <= B; assign Q = s; endmodule
 """
-    for what, text, say in (("an output any_value", X, "already has a signal named any_value"), ("the same circuits, output v", X.replace("any_value", "v"), "found no relations"),
-                            ("an input diff_Q", D, "already has a signal named diff_Q"), ("the same circuits, input v", D.replace("diff_Q", "v"), "not proved"),
-                            ("any_value inside one side", D.replace("diff_Q", "v").replace("assign Q = s ^ v", "wire any_value = s ^ v; assign Q = any_value"), "named any_value")):
+    for what, text, say in (("an output any_value", X, "found no relations"), ("the same circuits, output v", X.replace("any_value", "v"), "found no relations"),
+                            ("an input diff_Q", D, "not proved"), ("the same circuits, input v", D.replace("diff_Q", "v"), "not proved"),
+                            ("any_value inside one side", D.replace("diff_Q", "v").replace("assign Q = s ^ v", "wire any_value = s ^ v; assign Q = any_value"), "not proved"),
+                            ("the name itself, escaped", D.replace("diff_Q", "\\\\$joint$diff$Q "), "")):
         r = J.prove(load(td, gold=text, gate=""))
         check(f"names of the comparison's own: {what}", not r[0] and say in r[1], r[1][-60:])
+    # Kepler's control: turn round each output bit of the netlist and tie off each input it reads, one at a time; none may be proven
+    for what, a, b in (("output Q inverted", "assign Q = s3", "assign Q = !s3"), ("output P[0] inverted", "{A, 1'b0} : n", "{A, 1'b0} : n ^ 2'd1"),
+                       ("output P[1] inverted", "{A, 1'b0} : n", "{A, 1'b0} : n ^ 2'd2"), ("input A tied off", "s1 <= !z0 & A", "s1 <= !z0 & 1'b1"),
+                       ("input B tied off", "s1 & !B", "s1 & 1'b1")):
+        r = J.prove(load(td, gate=swap(GATE, a, b)))
+        check(f"the whole chain sees: {what}", not r[0], r[1][-50:])
+    d = {"gold": {"K": ("input", 1), "A": ("input", 1), "B": ("input", 1), "Q": ("output", 1), "P": ("output", 2)}}
+    check("the design's ports are all there", J.prove(load(td), design=d)[0])
+    for what, more in (("a port that is gone", {"R": ("output", 1)}), ("another width", {"P": ("output", 3)}), ("another direction", {"B": ("output", 1)})):
+        r = J.prove(load(td), design={"gold": {**d["gold"], **more}})
+        check(f"refused: {what}", not r[0] and "lost the design's port" in r[1], r[1])
     open(os.path.join(td, "none.aag"), "w").write("aag 1 1 0 0 0\n2\n")
     check("the check refuses a circuit without outputs", not J.check(os.path.join(td, "none.aag"), {"never": [], "equal": [], "mux": []})[0])
 

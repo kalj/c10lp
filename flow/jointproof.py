@@ -34,6 +34,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAIN = ("$dff", "$dffe", "$sdff", "$sdffe", "$sdffce")      # the registers without an asynchronous control
 
 
+ANY, DIFF = "$joint$any_value", "$joint$diff$"              # the signals miter() adds: names that no Verilog identifier can have
+
+
 class Unfit(ValueError):
     """these two circuits can't be compared this way, and why"""
 
@@ -146,8 +149,8 @@ def miter(load: str, td: str, limit: float = 600) -> str:
     if other := [p for p, x in gate["ports"].items() if x["direction"] == "input" and wide.get(p, len(x["bits"])) != len(x["bits"])]:
         raise Unfit(f"inputs of different widths: {other[:6]}")
     # the names this function adds: a port of the design with one of them would be replaced, and a difference there never seen (#96, Kepler)
-    mine = {"any_value"} | {f"diff_{p}" for p in outs[0]}
-    if taken := sorted(mine & {p for m in (gold, gate) for p in m["ports"]} | {n for m in (gold, gate) for n in m["netnames"] if n == "any_value"}):
+    mine = {ANY} | {DIFF + p for p in outs[0]}
+    if taken := sorted(mine & {p for m in (gold, gate) for p in m["ports"]} | {n for m in (gold, gate) for n in m["netnames"] if n == ANY}):
         raise Unfit(f"the design already has a signal named {taken[0]}")
     blank = sum(b in ("x", "z") for x in gold["ports"].values() if x["direction"] == "output" for b in x["bits"])
     for p, x in gold["ports"].items():                   # an output that is x: any value, 0
@@ -157,8 +160,8 @@ def miter(load: str, td: str, limit: float = 600) -> str:
     given = _undefined(gold, gate)
     for m, side, bits in ((gold, "input", list(given.values())), (gate, "output", list(given))):
         if given:
-            m["ports"]["any_value"] = {"direction": side, "bits": bits}
-            m["netnames"]["any_value"] = {"hide_name": 0, "bits": bits, "attributes": {}}
+            m["ports"][ANY] = {"direction": side, "bits": bits}
+            m["netnames"][ANY] = {"hide_name": 0, "bits": bits, "attributes": {}}
     bit = [10]
 
     def new(n):
@@ -168,7 +171,7 @@ def miter(load: str, td: str, limit: float = 600) -> str:
     con = {"gold": {}, "gate": {}}
     for side, m in (("gold", gold), ("gate", gate)):
         for p, x in m["ports"].items():
-            if x["direction"] == "input" and p != "any_value":
+            if x["direction"] == "input" and p != ANY:
                 if p not in top["ports"]:
                     top["ports"][p] = {"direction": "input", "bits": new(len(x["bits"]))}
                     top["netnames"][p] = {"hide_name": 0, "bits": top["ports"][p]["bits"], "attributes": {}}
@@ -176,20 +179,20 @@ def miter(load: str, td: str, limit: float = 600) -> str:
             elif x["direction"] == "output":
                 con[side][p] = new(len(x["bits"]))
     if given:
-        con["gold"]["any_value"] = con["gate"]["any_value"]
+        con["gold"][ANY] = con["gate"][ANY]
     for i, p in enumerate(outs[0]):
         w, y = outs[0][p], new(outs[0][p])
         par = {"A_SIGNED": 0, "B_SIGNED": 0, "A_WIDTH": w, "B_WIDTH": w, "Y_WIDTH": w}
         top["cells"][f"ux_{i}"] = {"hide_name": 0, "type": "$xor", "parameters": {k: format(v, "032b") for k, v in par.items()}, "attributes": {},
                                    "port_directions": {"A": "input", "B": "input", "Y": "output"},
                                    "connections": {"A": con["gold"][p], "B": con["gate"][p], "Y": y}}
-        top["ports"][f"diff_{p}"] = {"direction": "output", "bits": y}
-        top["netnames"][f"diff_{p}"] = {"hide_name": 0, "bits": y, "attributes": {}}
+        top["ports"][DIFF + p] = {"direction": "output", "bits": y}
+        top["netnames"][DIFF + p] = {"hide_name": 0, "bits": y, "attributes": {}}
     for side, m in (("gold", gold), ("gate", gate)):
         top["cells"][f"u_{side}"] = {"hide_name": 0, "type": side, "parameters": {}, "attributes": {},
                                      "port_directions": {p: x["direction"] for p, x in m["ports"].items()}, "connections": con[side]}
     # by what was built, not by names: each input bit of a side is an input of the whole (or the other side's any_value), each output pair is compared
-    free = {b for x in top["ports"].values() if x["direction"] == "input" for b in x["bits"]} | set(con["gate"].get("any_value", []))
+    free = {b for x in top["ports"].values() if x["direction"] == "input" for b in x["bits"]} | set(con["gate"].get(ANY, []))
     for side, m in (("gold", gold), ("gate", gate)):
         if lost := [p for p, x in m["ports"].items() if x["direction"] == "input" and not set(con[side][p]) <= free]:
             raise Unfit(f"the comparison lost the input {lost[0]}")
@@ -201,9 +204,11 @@ def miter(load: str, td: str, limit: float = 600) -> str:
     json.dump({"modules": {"gold": gold, "gate": gate, "top": top}}, open(b, "w"))
     _yosys(f"read_json {b}; hierarchy -check -top top; flatten; techmap; opt_clean; dfflegalize -cell $_DFF_P_ 0; techmap; opt_clean; abc -g AND; "
            f"techmap; opt_clean; setundef -init -zero; write_aiger -zinit -ascii -symbols {f}", limit)
-    n = int(open(f).readline().split()[4])
-    if n != sum(outs[0].values()):
-        raise Unfit(f"{n} outputs in the miter, {sum(outs[0].values())} compared")
+    # what Yosys made of it (Kepler, #96): as many inputs and outputs as went in
+    _aag, _m, ni, _nl, no, _na = open(f).readline().split()
+    width = sum(len(x["bits"]) for x in top["ports"].values() if x["direction"] == "input")
+    if int(no) != sum(outs[0].values()) or int(ni) != width:
+        raise Unfit(f"{no} outputs and {ni} inputs in the miter, {sum(outs[0].values())} and {width} went in")
     return f
 
 
@@ -310,11 +315,21 @@ def check(miter, rel, limit=3000):
     return False, "not proved: " + " ".join(q.split())[-160:]
 
 
-def prove(load: str, limit: float = 1200) -> tuple:
-    """Are the modules gold and gate that `load` leaves equal?  -> (True, how), or (False, why it isn't proven: nothing about a difference)"""
+def ports(mod: dict) -> dict:
+    return {p: (x["direction"], len(x["bits"])) for p, x in mod["ports"].items()}
+
+
+def prove(load: str, limit: float = 1200, design: dict | None = None) -> tuple:
+    """Are the modules gold and gate that `load` leaves equal?  -> (True, how), or (False, why it isn't proven: nothing about a difference)
+    design: {"gold": the source's ports, "gate": the netlist's} as ports() gives them before anything was renamed, cut or moved; both sides must
+    still have them all.  (Cutting a memory out adds ports.)"""
     with tempfile.TemporaryDirectory() as td:
         try:
             f = miter(load, td, limit)
+            for side, want in (design or {}).items():
+                have = ports(json.load(open(os.path.join(td, "pair.json")))["modules"][side])
+                if lost := sorted(p for p in want if have.get(p) != want[p]):
+                    raise Unfit(f"{side} lost the design's port {lost[0]} on the way")
         except Unfit as e:
             return False, str(e)
         except subprocess.TimeoutExpired:
