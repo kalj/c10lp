@@ -1,0 +1,35 @@
+[  279] circuit: inputs 69 registers 1062 outputs 165 gates 10755
+[  282] unchanged: True
+[  282] unchanged, simulation finds a difference: None (1 s)
+[  323] 20 {('refused', 'differs in simulation'): 16, ('refused', 'no difference seen'): 4}
+[  370] 40 {('refused', 'differs in simulation'): 26, ('refused', 'no difference seen'): 12, ('accepted', 'no difference seen'): 2}
+[  415] 60 {('refused', 'differs in simulation'): 39, ('refused', 'no difference seen'): 18, ('accepted', 'no difference seen'): 3}
+[  460] 80 {('refused', 'differs in simulation'): 49, ('refused', 'no difference seen'): 26, ('accepted', 'no difference seen'): 5}
+[  502] 100 {('refused', 'differs in simulation'): 65, ('refused', 'no difference seen'): 30, ('accepted', 'no difference seen'): 5}
+[  548] 120 {('refused', 'differs in simulation'): 77, ('refused', 'no difference seen'): 37, ('accepted', 'no difference seen'): 6}
+[  594] 140 {('refused', 'differs in simulation'): 90, ('refused', 'no difference seen'): 43, ('accepted', 'no difference seen'): 7}
+[  635] 160 {('refused', 'differs in simulation'): 105, ('refused', 'no difference seen'): 48, ('accepted', 'no difference seen'): 7}
+[  680] 180 {('refused', 'differs in simulation'): 113, ('refused', 'no difference seen'): 59, ('accepted', 'no difference seen'): 8}
+[  724] 200 {('refused', 'differs in simulation'): 123, ('refused', 'no difference seen'): 69, ('accepted', 'no difference seen'): 8}
+[  767] 220 {('refused', 'differs in simulation'): 137, ('refused', 'no difference seen'): 75, ('accepted', 'no difference seen'): 8}
+[  809] 240 {('refused', 'differs in simulation'): 151, ('refused', 'no difference seen'): 81, ('accepted', 'no difference seen'): 8}
+[  853] 260 {('refused', 'differs in simulation'): 164, ('refused', 'no difference seen'): 88, ('accepted', 'no difference seen'): 8}
+[  895] 280 {('refused', 'differs in simulation'): 178, ('refused', 'no difference seen'): 94, ('accepted', 'no difference seen'): 8}
+[  939] 300 {('refused', 'differs in simulation'): 189, ('refused', 'no difference seen'): 103, ('accepted', 'no difference seen'): 8}
+[  983] 320 {('refused', 'differs in simulation'): 205, ('refused', 'no difference seen'): 106, ('accepted', 'no difference seen'): 9}
+[ 1028] 340 {('refused', 'differs in simulation'): 216, ('refused', 'no difference seen'): 114, ('accepted', 'no difference seen'): 10}
+[ 1073] 360 {('refused', 'differs in simulation'): 228, ('refused', 'no difference seen'): 122, ('accepted', 'no difference seen'): 10}
+[ 1115] 380 {('refused', 'differs in simulation'): 241, ('refused', 'no difference seen'): 129, ('accepted', 'no difference seen'): 10}
+[ 1158] 400 {('refused', 'differs in simulation'): 254, ('refused', 'no difference seen'): 135, ('accepted', 'no difference seen'): 11}
+[ 1158] RESULT, wrongly accepted: []
+('gate input inverted', 'accepted', 'no difference seen') 6
+('gate input inverted', 'refused', 'differs in simulation') 54
+('gate input inverted', 'refused', 'no difference seen') 40
+('gate input replaced', 'accepted', 'no difference seen') 5
+('gate input replaced', 'refused', 'differs in simulation') 54
+('gate input replaced', 'refused', 'no difference seen') 41
+('register input inverted', 'refused', 'differs in simulation') 74
+('register input inverted', 'refused', 'no difference seen') 26
+('register input replaced', 'refused', 'differs in simulation') 72
+('register input replaced', 'refused', 'no difference seen') 28
+
