@@ -1,0 +1,72 @@
+== filter (reusegate.py fa7c103 as is) ==
+  10874  QUALIFIES
+   1706  at the hole
+   1063  class: a measured position is held, at the hole or not in the interior
+   1054  own position: too few independent builds
+    613  own position: undecidable (companion)
+    380  class: fewer than 3 positions, or one not answered in two runs
+    145  own position: no box
+     17  own position: hidden bit
+     17  own position: unexplained bit
+      4  a guarded wire
+      3  held, cut or refused before
+      3  column distance not measured in the class
+      1  own position: no corpus build
+== chain (v3, cert into v on 1895d23) ==
+  14697  COVERED
+    508  fewer than 2 corpus builds
+    292  v3 undecidable (companion)
+    163  no certified PIP into v
+    112  key two positions
+     85  hole
+     20  v3 hidden bit
+      3  v3 unexplained bit
+== chain reason x filter reason ==
+  10874  chain: COVERED                            | filter: QUALIFIES
+   1577  chain: COVERED                            | filter: at the hole
+    851  chain: COVERED                            | filter: class: a measured position is held, at the hole or not in the interior
+    341  chain: COVERED                            | filter: class: fewer than 3 positions, or one not answered in two runs
+      1  chain: COVERED                            | filter: column distance not measured in the class
+      3  chain: COVERED                            | filter: held, cut or refused before
+   1050  chain: COVERED                            | filter: own position: too few independent builds
+     17  chain: fewer than 2 corpus builds         | filter: at the hole
+     72  chain: fewer than 2 corpus builds         | filter: class: a measured position is held, at the hole or not in the interior
+     20  chain: fewer than 2 corpus builds         | filter: class: fewer than 3 positions, or one not answered in two runs
+      2  chain: fewer than 2 corpus builds         | filter: column distance not measured in the class
+      5  chain: fewer than 2 corpus builds         | filter: own position: no box
+      1  chain: fewer than 2 corpus builds         | filter: own position: no corpus build
+      4  chain: fewer than 2 corpus builds         | filter: own position: too few independent builds
+    373  chain: fewer than 2 corpus builds         | filter: own position: undecidable (companion)
+     14  chain: fewer than 2 corpus builds         | filter: own position: unexplained bit
+     85  chain: hole                               | filter: at the hole
+     11  chain: key two positions                  | filter: at the hole
+    101  chain: key two positions                  | filter: class: a measured position is held, at the hole or not in the interior
+      4  chain: no certified PIP into v            | filter: a guarded wire
+      7  chain: no certified PIP into v            | filter: at the hole
+      1  chain: no certified PIP into v            | filter: class: a measured position is held, at the hole or not in the interior
+     11  chain: no certified PIP into v            | filter: class: fewer than 3 positions, or one not answered in two runs
+    140  chain: no certified PIP into v            | filter: own position: no box
+      1  chain: v3 hidden bit                      | filter: at the hole
+      2  chain: v3 hidden bit                      | filter: class: a measured position is held, at the hole or not in the interior
+     17  chain: v3 hidden bit                      | filter: own position: hidden bit
+      8  chain: v3 undecidable (companion)         | filter: at the hole
+     36  chain: v3 undecidable (companion)         | filter: class: a measured position is held, at the hole or not in the interior
+      8  chain: v3 undecidable (companion)         | filter: class: fewer than 3 positions, or one not answered in two runs
+    240  chain: v3 undecidable (companion)         | filter: own position: undecidable (companion)
+      3  chain: v3 unexplained bit                 | filter: own position: unexplained bit
+== summary ==
+chain COVERED 14697 | filter QUALIFIES 10874 | both 10874 | covered, not qualified 3823 | qualified, not covered 0
+covered, not qualified, by filter reason: {'own position: too few independent builds': 1050, 'class: a measured position is held, at the hole or not in the interior': 851, 'class: fewer than 3 positions, or one not answered in two runs': 341, 'at the hole': 1577, 'column distance not measured in the class': 1, 'held, cut or refused before': 3}
+qualified, not covered, by chain reason: {}
+== what the two-runs rule costs ==
+qualifies with one-run answers accepted 11189 | as is 10874 | lost to the two-runs rule 315 | of them chain-covered 315
+== the rule on measured positions ==
+refused by it: PIPs 1063 in 71 classes | lost only to it (would qualify otherwise): PIPs 0 in 0 classes
+  measured positions that break it (in the refused classes): {'at the hole': 71}
+  of the 0 classes lost only to it, offering another position that passes: 0 | positions needed (one per bad position): 0
+== build rules on chain-covered PIPs ==
+chain stricter count 14601 | filter builds_enough 13334 | filter yes chain no 0 | filter no chain yes 1267
+  covered, refused by builds_enough, why: {'one driver only': 256, 'a build with no continuation': 67, 'a build without a single driver': 1040}
+  records with a build name twice: 0
+== held lists on the pool == {'held, cut or refused before': 3, 'a guarded wire': 4}
+== groups of the qualifying PIPs == {'gap': 4111, 'shape': 2375, 'edge': 1259, 'two builds': 132} | in no group 3742

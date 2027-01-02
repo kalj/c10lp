@@ -1,0 +1,8 @@
+reusegate c6b59158 (16e69b82) | QUALIFIES before 6172 | with the 386 10874 | new 4702 | lost 0
+== all qualifying (10874): per group (a PIP may be in several) {'gap': 4111, 'shape': 2375, 'edge': 1259, 'two builds': 132} | in no group 3742
+   by combination: {'none': 3742, 'gap': 3697, 'shape': 1862, 'edge': 770, 'edge+shape': 271, 'gap+shape': 209, 'edge+gap': 184, 'two builds': 72, 'edge+two builds': 20, 'shape+two builds': 19, 'gap+two builds': 14, 'edge+gap+shape': 7, 'edge+shape+two builds': 7}
+   by kind: {'C4->R4': 10874} | kind in no group: {'C4->R4': 3742}
+== newly qualifying (4702): per group (a PIP may be in several) {'edge': 735, 'shape': 1393, 'gap': 19, 'two builds': 71} | in no group 2736
+   by combination: {'none': 2736, 'shape': 1160, 'edge': 499, 'edge+shape': 217, 'two builds': 41, 'gap': 18, 'edge+two builds': 15, 'shape+two builds': 11, 'edge+shape+two builds': 4, 'gap+shape': 1}
+   by kind: {'C4->R4': 4702} | kind in no group: {'C4->R4': 2736}
+classes of the qualifying: 899

@@ -1,0 +1,9 @@
+2027-01-02 16:29:27 waiting for gapx run B to end (a line starting with a date and "run B rc=" in gapx-run/logs/driver.log)
+2027-01-02 17:11:28 gapx run B ended
+2027-01-02 17:11:28 run A start (nets 20 pack 5 seed 115501)
+2027-01-02 17:42:39 run A rc=0 1081 builds 6237824 KB 1871.32 s
+2027-01-02 17:42:39 run B start (nets 30 pack 4 seed 115502)
+2027-01-02 18:20:23 run B rc=0 1351 builds 6556200 KB 2264.50 s
+2027-01-02 18:20:35 judge A rc=0 PIPs 386 {'answer': 384, 'no answer': 2}
+2027-01-02 18:20:38 judge B rc=0 PIPs 386 {'answer': 382, 'no answer': 4}
+2027-01-02 18:20:43 judged and hashed
