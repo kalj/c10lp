@@ -23,3 +23,9 @@ From the learning positions' answers only: each learning answer relative to v's 
 3. Every difference is explained from the builds or listed as unexplained.
 
 Counts and PIP names only; no bits.
+
+## Changed before the runs (2 Jan ~03:00, Tycho)
+- Redrawn with the same seed: 50 clean keys + 80 block keys (was 100 + 30; the first selection is kept locally as key_v1). New hashes: sel.py 8b414176, SEL.json 71e6df7f, hops.json e836237b, predict.py 581f92c9 (unchanged).
+- Per block key, recorded at selection: whether its 5 positions all have the same v column, and which block columns it touches. Of the 80: same v column 76 (X34 26, X25 19, X18 14, X13 13, X13+X18 4); different v columns 4 (all X18+X34). Results are reported split by these.
+- Pool outside both groups: 407 keys touch the hole or only some members touch a block column; not drawn.
+- Predictions stay relative to v's anchor with no shift correction. No second, shift-corrected prediction: I have no measured per-column shift for R4->R4 (the X34 shift was measured on C4->R4).
