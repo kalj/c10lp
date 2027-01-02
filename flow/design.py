@@ -164,6 +164,25 @@ def alone(top: str):
     return f
 
 
+def trial_hops(top: str) -> list:
+    """#84 trial table (research/84-trial293, C10LP_ENTRY84T=1): the trial table's PIPs the route of TOP uses (out/ypnr_TOP.rcf)."""
+    sys.path[:0] = [os.path.join(HERE, x) for x in ("lib", "flow", "mapping", "hwtests")]
+    import rcfforce as F
+    t84 = {k for k in json.load(open(os.path.join(OUT, "entry84t_codes.json"))) if not k.startswith("_")}
+    rcf = open(os.path.join(OUT, f"ypnr_{top}.rcf")).read()
+    return sorted({f"{u}->{v}" for _s, bl in F.branches(rcf).items() for p, _d in bl for u, v in zip(p, p[1:])} & t84)
+
+
+def trial_end(rbf: str, top: str, verdict: str, rc: int) -> int:
+    """With C10LP_ENTRY84T=1 every file is a trial: never a certificate, never loadable; renamed .refused, whatever the checks said."""
+    used = trial_hops(top)
+    if os.path.exists(rbf):
+        os.replace(rbf, rbf + ".refused")
+    print(f"TRIAL, NOT CERTIFIED (#84 trial table on; trial PIPs used: {len(used)}: {', '.join(used) or 'none'}); {verdict}; "
+          f"the file is {rbf}.refused, not to be loaded")
+    return rc
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 2:
@@ -452,6 +471,8 @@ def main() -> int:
             if os.path.exists(rbf):
                 os.replace(rbf, rbf + ".refused")
             print(f"STRICT: REFUSED ({'; '.join(why)}); the file is {rbf}.refused, not to be loaded")
+            if os.environ.get("C10LP_ENTRY84T") == "1":
+                print(f"TRIAL, NOT CERTIFIED (#84 trial table on; trial PIPs used: {', '.join(trial_hops(top)) or 'none'})")
             return 1
     if "--no-check" in sys.argv and strict:
         # #93: a certified file stands on its certificate and the independent check above; the Quartus cross-check is
@@ -460,6 +481,8 @@ def main() -> int:
             print("NOTE: a RAM trial (C10LP_RAM_TRIAL=1): not loadable without a same-run Quartus comparison (#106)")
         if "SOURCE EQUIVALENT" not in e.stdout:            # Kepler, #108: the netlist proof alone is not the same claim; since #113 it is refused
             raise SystemExit("design.py: no proof against the source, and yet not refused: a fault of the flow")
+        if os.environ.get("C10LP_ENTRY84T") == "1":
+            return trial_end(rbf, top, "not cross-checked with Quartus", 0)
         print(f"-> {rbf}: certified by construction and independently checked (decode, proof) against the source; not cross-checked "
               "with Quartus (validation only)")
         return 0
@@ -506,6 +529,8 @@ def main() -> int:
     peri = sum(ours[i] != board[i] for i in range(32 + 255, 32 + 37 * 255))
     print(f"gate: {'PASS' if not errs else errs}; periphery bytes differing from the board-tested files: {peri}")
     ok = exact and t and not errs and peri == 0
+    if os.environ.get("C10LP_ENTRY84T") == "1":
+        return trial_end(rbf, top, f"cross-check {'IDENTICAL' if exact else 'NOT IDENTICAL'}, timing {'PASS' if t else 'FAIL'}, gate {'PASS' if not errs else 'FAIL'}", 0 if ok else 1)
     print(f"-> {rbf}: {'all checks PASS, safe to load (SRAM)' if ok else 'checks FAILED: do not load'}")
     return 0 if ok else 1
 

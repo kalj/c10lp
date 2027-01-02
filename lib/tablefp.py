@@ -90,6 +90,8 @@ def settings(env=None) -> dict:
         s["C10LP_ENTRY74"] = env.get("C10LP_ENTRY74", "1") or "1"       # #74's edge C4 entry: on by default since 2026-12-31 (Karl), =0 turns it off
         if env.get("C10LP_ENTRY74_SEEN") == "1":                     # only its switches used in an identical design (Kepler)
             s["C10LP_ENTRY74_SEEN"] = "1"
+        if env.get("C10LP_ENTRY84T") == "1":                         # #84 trial table (research/84-trial293): listed only when on
+            s["C10LP_ENTRY84T"] = "1"
         if rom_on(env):                                              # #106: listed only when on
             s["C10LP_ENTRY106"] = "1"
         if ram_on(env):
@@ -172,6 +174,8 @@ def fingerprint(env=None, certifier: bool = True, hops: bool = True) -> str:
             names += ["entry56_codes.json", "entry56_keys.json"]
         if settings(env).get("C10LP_ENTRY74") == "1":              # #74 edge C4 entry: on by default in goal D since 2026-12-31 (Karl); =0 turns it off
             names += ["entry74_codes.json", "entry74_keys.json", "entry74_seen.json", "entry74_base.json"]
+        if settings(env).get("C10LP_ENTRY84T") == "1":             # #84 trial table: trial builds only, never certified
+            names += ["entry84t_codes.json", "entry84t_keys.json"]
         if rom_on(env):                                            # #106: ROMs in the M9K blocks
             names += ["entry106_codes.json", "entry106_keys.json", "entry106_seen.json", "m9k_strict.json"]
         if ram_on(env):                                            # #106: and RAMs

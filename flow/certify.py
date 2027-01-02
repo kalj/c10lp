@@ -556,6 +556,7 @@ class Strict:
         return r.startswith("rule") and (u.startswith("R4_") or u.startswith("LE_BUFFER_")) and "->" not in u
 
     _EXACT = None
+    _T84 = None                                          # #84 trial table (C10LP_ENTRY84T=1), loaded on first use
 
     @staticmethod
     def exact_exists() -> set | None:
@@ -592,7 +593,25 @@ class Strict:
             if _rim.at_rim(u, v) and h_ not in Strict.validated() and h_ not in Strict.position_confirmed() \
                     and h_ not in Strict.corpus_swept():
                 return "not: rim deferral: a class-carried code at the rim without validation evidence (#102)"
-        return r
+        return self._trial(u, v, cells, r)
+
+    TRIAL = "TRIAL #84: the trial table's measured feature bits, NOT CERTIFIED (trial builds only)"
+
+    def _trial(self, u: str, v: str, cells, r: str) -> str:
+        """#84 trial table (research/84-trial293 only, C10LP_ENTRY84T=1): a PIP of the trial table, by its full name, that no other
+        tier certifies passes with the TRIAL verdict (never "certified"; design.py then renames the file .refused and says so), if
+        the cells the assembler writes for it are the table's.  Off: r unchanged."""
+        if not r.startswith("not") or "entry84t" not in S.entries():
+            return r
+        if Strict._T84 is None:
+            import json as _j
+            Strict._T84 = {k: sorted(map(tuple, e)) for k, e in _j.load(open(os.path.join(HERE, "out", "entry84t_codes.json"))).items()
+                           if not k.startswith("_")}
+        h_ = f"{u}->{v}"
+        if h_ not in Strict._T84:
+            return r
+        c_ = self.m.bits(u, v) if cells is None else cells
+        return Strict.TRIAL if c_ and sorted(map(tuple, c_)) == Strict._T84[h_] else r
 
     def _status(self, u: str, v: str, cells=None, tag=None) -> str:
         """"rule", "measured here", "measured for its class", or a reason it isn't (starting with "not")."""
