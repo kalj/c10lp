@@ -100,3 +100,17 @@ About 100 gap PIPs of kind C4->R4 only (zones 30 / 42 / 28, new seed, none used 
 - Pass 1: 55 the same, 3 flagged, 2 with no honoured build (R4_X13_Y9_N0_I11->C4_X14_Y10_N0_I8, R4_X23_Y27_N0_I32->C4_X23_Y28_N0_I11), 0 missing.
 - 52 of 60 measured the same under both drivers; the other 8 had a flag, an extra bit or no build in one pass; 0 missing.
 - All 6 flags (C4_X21_Y22_N0_I16->R4_X18_Y25_N0_I33 in both passes; C4_X27_Y20_N0_I22->R4_X28_Y22_N0_I11, R4_X39_Y22_N0_I12->C4_X40_Y23_N0_I9 in pass 0; R4_X13_Y11_N0_I7->C4_X14_Y7_N0_I17, R4_X3_Y11_N0_I4->R4_X7_Y11_N0_I10 in pass 1) are refuted by main run A: the bit is off in 7/11, 9/12, 6/12, 7/11, 6/13, 3/13 honoured builds with the answer set.
+
+## Speed batches at 8 + 4 (2 Jan, 03:05-03:14), results
+50 gap PIPs per kind, runs A / B side by side, 12 workers each.
+- C4->R4: A 120 builds in 394 s, B 150 in 459 s, peak 3.0 / 3.1 GB. Answered 32 / 34, no answer 17 / 15, flagged 1 / 1. 25 answered in both, all 25 agree.
+  - C4_X1_Y19_N0_I21->R4_X2_Y21_N0_I12's flag is refuted by the other run.
+  - C4_X5_Y16_N0_I12->R4_X6_Y20_N0_I8's flag (source wire in the hole) is not refuted, so "no flag left unrefuted" fails for 1 PIP; it stays unanswered.
+  - Drawn over all zones including the rim.
+- R4->R4: A 120 builds in 390 s, B 150 in 454 s, peak 2.9 / 3.0 GB. Answered 42 / 38, no answer 8 / 10, flagged 0 / 2 (both refuted by A). 30 answered in both, all 30 agree.
+- Rate (corrected after Tycho): hidden2 did 812 PIP-runs in 3,291 s, about 890 an hour; these batches about 790. In PIPs answered in both runs per hour of wall time: hidden2 at 12 + 6 about 420; 8 + 4 C4->R4 about 200, R4->R4 about 240. Small batches pay more for planning and share builds less, so batch size and build count are not separated here.
+- Why C4->R4 PIPs got no answer: tiersample planned 12 builds each (8 probe + 4 control). In most cases Quartus honoured 7 of the 8 probe builds; one build routed otherwise. That is one build short, not a planning gap.
+  - A: next 6 with fewer than 8 honoured, 1 no control; interior 2 with fewer than 4 controls, 1 both; rim 3 controls, 2 honoured, 2 both.
+  - B: next 5 honoured; rim 6 honoured, 1 controls, 1 no control; interior 1 each.
+  - Two PIPs had only 2-4 honoured and no control in their run.
+  - A top-up pass of a few builds for PIPs one short would fix most of them.
