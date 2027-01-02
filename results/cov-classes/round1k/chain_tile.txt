@@ -1,0 +1,53 @@
+== chain (v2, cert into v on 1895d23) ==
+pool PIPs 15880
+  out: key two positions 112
+in measured classes 15768
+  apart: hole PIPs (not coverable for now) 85
+left 15683
+  out: fewer than 2 corpus builds 508
+left 15175
+  out: no certified PIP into v 163
+left 15012
+  out: v2, predicted bit off 1
+  out: v2, undecidable (companion) 292
+  out: v2, unexplained bit 3
+COVERED 14716
+  of them stricter build count 14620
+== chain (v3, cert into v on 1895d23) ==
+pool PIPs 15880
+  out: key two positions 112
+in measured classes 15768
+  apart: hole PIPs (not coverable for now) 85
+left 15683
+  out: fewer than 2 corpus builds 508
+left 15175
+  out: no certified PIP into v 163
+left 15012
+  out: v3, predicted bit off 1
+  out: v3, undecidable (companion) 292
+  out: v3, unexplained bit 3
+COVERED 14716
+  of them stricter build count 14620
+== v2 vs v3 ==
+PIPs checked by both 15765 | verdict differs 3
+  {('undecidable (companion)', 'unexplained bit'): 3}
+covered v2 14716 | covered v3 14716 | in v2 not v3 0 | in v3 not v2 0
+== chain (v2, cert into v on 24064081 (extra line)) ==
+pool PIPs 15880
+  out: key two positions 112
+in measured classes 15768
+  apart: hole PIPs (not coverable for now) 85
+left 15683
+  out: fewer than 2 corpus builds 508
+left 15175
+  out: no certified PIP into v 163
+left 15012
+  out: v2, predicted bit off 1
+  out: v2, undecidable (companion) 292
+  out: v2, unexplained bit 3
+COVERED 14716
+  of them stricter build count 14620
+== audit (one PIP per key) ==
+{'equal': 298, 'class two positions': 2}
+keys whose audit PIP is measured-class and answered: 298
+== classes == {'measured': 993, 'two positions': 7}

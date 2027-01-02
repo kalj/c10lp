@@ -1,0 +1,42 @@
+== frozen (analyse.py f29692a9), v2 ==
+  not block column: PIPs in 7033, agree 6479, no box 22, no corpus build 2, rejected (predicted bit off) 1, rejected (unexplained bit) 10, undecidable 519
+  block column: PIPs in 3453, agree 3260, no corpus build 1, rejected (unexplained bit) 5, undecidable 187
+== frozen (analyse.py f29692a9), v3 ==
+  not block column: PIPs in 7033, agree 6479, no box 22, no corpus build 2, rejected (predicted bit off) 1, rejected (unexplained bit) 12, undecidable 517
+  block column: PIPs in 3453, agree 3260, no corpus build 1, rejected (unexplained bit) 5, undecidable 187
+  covered under the rule (v3 agree, >= 2 builds, certified PIP into v, not hole): {'block column': 3259, 'not block column': 6405} total 9664
+== tile (analyse_tile.py 080f7355), v2 ==
+  not block column: PIPs in 8403, agree 7822, no box 26, no corpus build 2, rejected (predicted bit off) 1, rejected (unexplained bit) 10, undecidable 542
+  block column: PIPs in 7365, agree 6969, no box 158, no corpus build 1, rejected (unexplained bit) 7, undecidable 230
+== tile (analyse_tile.py 080f7355), v3 ==
+  not block column: PIPs in 8403, agree 7822, no box 26, no corpus build 2, rejected (predicted bit off) 1, rejected (unexplained bit) 12, undecidable 540
+  block column: PIPs in 7365, agree 6969, no box 158, no corpus build 1, rejected (unexplained bit) 8, undecidable 229
+  covered under the rule (v3 agree, >= 2 builds, certified PIP into v, not hole): {'block column': 6968, 'not block column': 7748} total 14716
+== confirmation: v3 on covt, every rejected PIP (look at each) ==
+  C4_X15_Y23_N0_I11->R4_X16_Y25_N0_I12 | unexplained bit | builds 1 | not block column | v2 unexplained bit
+  C4_X19_Y24_N0_I9->R4_X16_Y25_N0_I24 | unexplained bit | builds 1 | block column | v2 unexplained bit
+  C4_X19_Y2_N0_I17->R4_X20_Y5_N0_I4 | unexplained bit | builds 1 | block column | v2 unexplained bit
+  C4_X22_Y4_N0_I8->R4_X23_Y4_N0_I3 | unexplained bit | builds 1 | not block column | v2 undecidable (companion)
+  C4_X27_Y12_N0_I16->R4_X28_Y15_N0_I8 | unexplained bit | builds 1 | not block column | v2 undecidable (companion)
+  C4_X30_Y11_N0_I0->R4_X31_Y11_N0_I9 | unexplained bit | builds 1 | not block column | v2 unexplained bit
+  C4_X30_Y21_N0_I8->R4_X31_Y21_N0_I7 | unexplained bit | builds 1 | not block column | v2 unexplained bit
+  C4_X30_Y9_N0_I9->R4_X31_Y10_N0_I11 | unexplained bit | builds 1 | not block column | v2 unexplained bit
+  C4_X31_Y11_N0_I6->R4_X32_Y12_N0_I1 | unexplained bit | builds 1 | not block column | v2 unexplained bit
+  C4_X31_Y19_N0_I16->R4_X32_Y22_N0_I12 | unexplained bit | builds 1 | not block column | v2 unexplained bit
+  C4_X31_Y23_N0_I1->R4_X32_Y24_N0_I0 | unexplained bit | builds 1 | not block column | v2 unexplained bit
+  C4_X31_Y23_N0_I16->R4_X32_Y26_N0_I12 | unexplained bit | builds 2 | not block column | v2 unexplained bit
+  C4_X31_Y2_N0_I14->R4_X32_Y5_N0_I14 | unexplained bit | builds 1 | not block column | v2 unexplained bit
+  C4_X35_Y13_N0_I11->R4_X32_Y13_N0_I24 | unexplained bit | builds 1 | block column | v2 undecidable (companion)
+  C4_X35_Y15_N0_I11->R4_X32_Y17_N0_I32 | unexplained bit | builds 4 | block column | v2 unexplained bit
+  C4_X35_Y23_N0_I6->R4_X36_Y24_N0_I1 | unexplained bit | builds 1 | block column | v2 unexplained bit
+  C4_X35_Y24_N0_I8->R4_X36_Y26_N0_I9 | unexplained bit | builds 1 | block column | v2 unexplained bit
+  C4_X35_Y8_N0_I6->R4_X36_Y9_N0_I15 | unexplained bit | builds 1 | block column | v2 unexplained bit
+  C4_X35_Y9_N0_I20->R4_X36_Y12_N0_I16 | unexplained bit | builds 1 | block column | v2 unexplained bit
+  C4_X3_Y7_N0_I12->R4_X4_Y10_N0_I15 | predicted bit off | builds 76 | not block column | v2 predicted bit off
+  C4_X3_Y7_N0_I23->R4_X4_Y9_N0_I11 | unexplained bit | builds 2 | not block column | v2 unexplained bit
+== control: frozen prediction differs from the tile one ==
+  PIPs in both versions 10486 | prediction differs 0 | only in tile (class 'disagreement' under frozen) 5282
+  v3 on the frozen prediction: {}
+  v2 on the frozen prediction: {}
+== v3 on covt, gap group (a) == {'PIPs in': 10486, 'agree': 9739, 'no box': 22, 'no corpus build': 3, 'rejected (predicted bit off)': 1, 'rejected (unexplained bit)': 17, 'undecidable': 704} | covered 9664
+== v3 on covt, gap group (b) == {'PIPs in': 5282, 'agree': 5052, 'no box': 162, 'rejected (unexplained bit)': 3, 'undecidable': 65} | covered 5052
