@@ -68,34 +68,67 @@ static int hexDigit(char ch) {
   return ch >= '0' && ch <= '9' ? ch - '0' : ch >= 'a' && ch <= 'f' ? ch - 'a' + 10 : ch >= 'A' && ch <= 'F' ? ch - 'A' + 10 : -1;
 }
 
-static void gclkSync() { while (GCLK->STATUS.bit.SYNCBUSY) {} }
+// Every wait has a limit: these units stand still when their clock does, and touching a register that is still busy stops the CPU for good.
+static bool settled(bool (*busy)()) {
+  for (uint32_t t = micros(); busy();) if (micros() - t > 50000) return false;
+  return true;
+}
+static bool gclkOk() { return settled([]() -> bool { return GCLK->STATUS.bit.SYNCBUSY; }); }
+static bool tcOk() { return settled([]() -> bool { return TC4->COUNT32.STATUS.bit.SYNCBUSY; }); }
 
-// D5 (PB11) is GCLK_IO5: as an input it clocks generator 5, which clocks TC4 + TC5 as a 32-bit counter.
-static void countEdges(uint32_t ms) {
-  PM->APBCMASK.reg |= PM_APBCMASK_TC4 | PM_APBCMASK_TC5;
-  pinPeripheral(OUT_PIN, PIO_AC_CLK);
-  GCLK->GENDIV.reg = GCLK_GENDIV_ID(5); gclkSync();
-  GCLK->GENCTRL.reg = GCLK_GENCTRL_ID(5) | GCLK_GENCTRL_SRC_GCLKIN | GCLK_GENCTRL_GENEN; gclkSync();   // OE stays 0: the pin is an input
-  GCLK->CLKCTRL.reg = GCLK_CLKCTRL_ID(GCM_TC4_TC5) | GCLK_CLKCTRL_GEN_GCLK5 | GCLK_CLKCTRL_CLKEN; gclkSync();
-  // the counter's own registers need its clock: with no edges on D5 a synchronisation never ends, hence the limit
-  uint32_t n = 0, us = 0;
-  bool ok = true;
-  auto wait = [&ok]() { uint32_t t = micros(); while (TC4->COUNT32.STATUS.bit.SYNCBUSY) if (micros() - t > 50000) { ok = false; return; } };
-  TC4->COUNT32.CTRLA.reg = TC_CTRLA_SWRST; wait();
-  if (ok) { TC4->COUNT32.CTRLA.reg = TC_CTRLA_MODE_COUNT32 | TC_CTRLA_WAVEGEN_NFRQ; wait(); }
-  if (ok) { TC4->COUNT32.CTRLA.reg |= TC_CTRLA_ENABLE; wait(); }
-  if (ok) {
-    TC4->COUNT32.READREQ.reg = TC_READREQ_RREQ | TC_READREQ_ADDR(0x10); wait();
-    uint32_t a = TC4->COUNT32.COUNT.reg, t0 = micros();
-    while (micros() - t0 < ms * 1000) {}
-    TC4->COUNT32.READREQ.reg = TC_READREQ_RREQ | TC_READREQ_ADDR(0x10); wait();
-    us = micros() - t0; n = TC4->COUNT32.COUNT.reg - a;
+static bool tcClock(uint32_t gen) {                         // the counter's clock: off, then from this generator
+  GCLK->CLKCTRL.reg = GCLK_CLKCTRL_ID(GCM_TC4_TC5);
+  if (!settled([]() -> bool { *(volatile uint8_t *)&GCLK->CLKCTRL.reg = GCM_TC4_TC5; return GCLK->CLKCTRL.bit.CLKEN; })) return false;
+  GCLK->CLKCTRL.reg = GCLK_CLKCTRL_ID(GCM_TC4_TC5) | GCLK_CLKCTRL_GEN(gen) | GCLK_CLKCTRL_CLKEN;
+  return gclkOk();
+}
+
+static bool tcCount(uint32_t &n) {
+  TC4->COUNT32.READREQ.reg = TC_READREQ_RREQ | TC_READREQ_ADDR(0x10);
+  if (!tcOk()) return false;
+  n = TC4->COUNT32.COUNT.reg;
+  return true;
+}
+
+// D5 (PB11) is GCLK_IO5: as an input it clocks generator 5, which clocks TC4 + TC5 as a 32-bit counter.  The counter is set up and put away on the
+// main clock; it is on D5 only after D5 was seen to change, and only its count is read then.
+static const char *countEdges(uint32_t ms, uint32_t &n, uint32_t &us) {
+  int changes = 0, last = digitalRead(OUT_PIN);
+  for (uint32_t t = micros(); micros() - t < 50000 && changes < 8;) {
+    int v = digitalRead(OUT_PIN);
+    changes += v != last;
+    last = v;
   }
-  GCLK->CLKCTRL.reg = GCLK_CLKCTRL_ID(GCM_TC4_TC5); gclkSync();
-  GCLK->GENCTRL.reg = GCLK_GENCTRL_ID(5); gclkSync();
+  if (changes < 8) return "none";                           // fewer than 4 pulses in 50 ms: below about 80 Hz, or none
+  PM->APBCMASK.reg |= PM_APBCMASK_TC4 | PM_APBCMASK_TC5;
+  if (!tcClock(0)) return "err1";
+  TC4->COUNT32.CTRLA.reg = TC_CTRLA_SWRST;
+  if (!tcOk()) return "err2";
+  TC4->COUNT32.CTRLA.reg = TC_CTRLA_MODE_COUNT32 | TC_CTRLA_WAVEGEN_NFRQ;
+  if (!tcOk()) return "err3";
+  TC4->COUNT32.CTRLA.reg |= TC_CTRLA_ENABLE;
+  if (!tcOk()) return "err4";
+  pinPeripheral(OUT_PIN, PIO_AC_CLK);
+  GCLK->GENDIV.reg = GCLK_GENDIV_ID(5);
+  if (!gclkOk()) return "err5";
+  GCLK->GENCTRL.reg = GCLK_GENCTRL_ID(5) | GCLK_GENCTRL_SRC_GCLKIN | GCLK_GENCTRL_GENEN;              // OE stays 0: the pin is an input
+  if (!gclkOk()) return "err6";
+  uint32_t a = 0, t0 = 0;
+  bool ok = tcClock(5) && tcCount(a);
+  if (ok) {
+    t0 = micros();
+    while (micros() - t0 < ms * 1000) {}
+    ok = tcCount(n);
+    us = micros() - t0;
+    n -= a;
+  }
+  bool back = tcClock(0) && tcOk();                         // on the main clock every open request ends
+  if (back) {
+    TC4->COUNT32.CTRLA.reg = TC_CTRLA_SWRST;
+    back = tcOk();
+  }
   pinMode(OUT_PIN, INPUT);
-  if (!ok) { Serial.println("edges=none"); return; }        // too few edges to run the counter: below about 100 Hz, or none
-  Serial.print("edges="); Serial.print(n); Serial.print(" us="); Serial.println(us);
+  return !back ? "err7" : ok ? nullptr : "stopped";
 }
 
 static void handle(const char *c) {
@@ -147,7 +180,11 @@ static void handle(const char *c) {
   } else if (c[0] == 'F') {
     long ms = atol(c + 1);
     if (ms < 1 || ms > 2000) { Serial.println("err"); return; }
-    countEdges(ms);
+    uint32_t n = 0, us = 0;
+    const char *why = countEdges(ms, n, us);
+    Serial.print("edges=");
+    if (why) { Serial.println(why); return; }
+    Serial.print(n); Serial.print(" us="); Serial.println(us);
   } else if (c[0] == 'P') {
     Serial.print("pull=");
     pinMode(OUT_PIN, INPUT_PULLUP); delay(2); Serial.print(digitalRead(OUT_PIN));

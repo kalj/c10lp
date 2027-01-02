@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -37,11 +38,13 @@ def inputs(seed: int, n: int) -> list:
 
 def simulate(top: str, ins: list) -> str:
     """D5 after every pulse by Icarus Verilog: a string of 0, 1 and x"""
+    head = re.search(rf"module\s+{top}\s*\((.*?)\)\s*;", open(os.path.join(OUT, f"{top}.v")).read(), re.S)[1]
+    pins = ", ".join([".K(K)", ".Q(Q)"] + [f".{p}(d[{i}])" for i, p in enumerate("ABCD") if re.search(rf"\b{p}\b", head)])
     with tempfile.TemporaryDirectory() as td:
         open(f"{td}/in.hex", "w").write("\n".join(f"{v:x}" for v in ins) + "\n")
         open(f"{td}/tb.v", "w").write(f"""`timescale 1ns/1ps
 module tb; reg K = 0; reg [3:0] v [0:{len(ins) - 1}]; reg [3:0] d = 0; wire Q; integer i;
-  {top} dut (.K(K), .A(d[0]), .B(d[1]), .C(d[2]), .D(d[3]), .Q(Q));
+  {top} dut ({pins});
   initial begin $readmemh("{td}/in.hex", v);
     for (i = 0; i < {len(ins)}; i = i + 1) begin d = v[i]; #10 K = 1; #10 K = 0; #10 $write("%b", Q); end
     $display(""); $finish; end
