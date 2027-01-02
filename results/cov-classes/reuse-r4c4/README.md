@@ -15,7 +15,7 @@ Runs after the round of 1,000 and its audit, before the 503 undecided inputs. Sa
 ## Runs (planned)
 As the reuse tests: A (--nets 20 --pack 5), B (--nets 30 --pack 4), --builds 10 --controls 4 (the round's setting), 12 workers, judge pjB8.py (a2776f3b), xref both ways, answers hashed before the prediction is made.
 
-## Scripts fixed before the first build (2 Jan ~13:05)
+## Scripts fixed before the first build (2 Jan 12:46; the "~13:05" in the predict.py and compare.py headers is a slip, they were written at ~12:45)
 - **Anchor (Tycho 2 Jan ~12:45, after the round's C4->R4 anchor flaw).** An R4->C4 PIP is anchored at the tile tile_pips gives it: the corner turn sits in the C4's driver LAB at the R4's row, i.e. tile (C4's X, R4's Y). The model bits of the 76,940 certified R4->C4 PIPs agree: all lie in the C4's column, and at a fixed row offset from the R4's row, whatever the C4's row. 68,098 are in a LAB column; 8,842 have the C4 in a block column, where they lie in the frames after the LAB column before it, as vanchor treats such columns.
 - On this selection the tile anchor and v's anchor differ by the same offset at all 5 positions of every key: 0 of the 390 test PIPs differ from their learning positions. So the earlier anchor would give the same result; predict.py uses the tile anchor anyway.
 - Hashes (sha256, first 16): run.sh 512d56f1c08654ad, predict.py c259384d994dfa77 (reuse4-run/predict.py with the tile anchor and this selection's four groups), compare.py 6e199bb154f83b06 (reuse-run/compare.py with the four groups and the forced-wrong test PIP apart), pjB8.py a2776f3bee967a9d, memwatch.sh 5f2e15fb158d7a02 (16 GB per run), hops.json eecf3b9292c68f70, pcodes.json 18a978b716b03397, key/SEL.json a9d6b7975d3a9ed4.
