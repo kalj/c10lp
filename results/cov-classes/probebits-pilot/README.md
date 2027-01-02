@@ -46,3 +46,13 @@ Bit positions stay on benny. The raw builds are kept on benny until the result i
 6. **r3-288's 20 wrong:** for every model bit the probe did not return (21 bits over the 20 PIPs), the bit is not set in all honoured builds, in both runs. That is case (c), so "the model has one bit too many" holds for all 20.
 
 Criterion 6 above reads: none returns the model's bits; for the 19 with 1 bit returned, the other model bit is not set in all honoured builds (case c), and for LE_BUFFER_X30_Y22_N0_I24->R4_X26_Y22_N0_I28 neither model bit is.
+
+## Missing-bit direction on the corpus (2 Jan, Tycho)
+For each answered gap PIP and each hidden certified PIP we looked for near-box bits that are set in every corpus build routing the PIP, are not in the answer, and are not explained by the build's other routed PIPs in at least one of those builds ("extra bit"). Counts by number of corpus builds:
+- gap, 10 or more builds: 166 with none, 23 with an extra bit.
+- gap, 4-9 builds: 41 with none, 13 with an extra bit.
+- gap, 1-3 builds: 6 with none, 44 with an extra bit.
+- hidden certified (all 10 or more builds; their codes are known right): 41 with none, 9 with an extra bit. So an extra bit on its own does not show a missing one: the corpus designs carry companions that the model has no bits for.
+- The group in question, 1-bit gap answers inside a certified sibling's code (104 PIPs): 10 or more builds 58 none / 5 extra; 4-9 builds 13 / 4; 1-3 builds 3 / 19. The 1-bit hidden PIPs of that kind: 14 none / 1 extra.
+- Plant control: one bit removed from each 2-bit answer (142 gap, 35 hidden) was found again in 177 of 177.
+- The real evidence that nothing is missing: the 166 gap PIPs with 10 or more corpus builds and no extra bit, 58 of them in the sibling group.
