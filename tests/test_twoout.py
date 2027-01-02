@@ -14,8 +14,8 @@ import twoout  # noqa: E402
 ok = True
 LUT = {"F": "output"}
 with tempfile.TemporaryDirectory() as td:
-    def found(routing, reader):
-        cells = {"le0": dict(type="LUT4", port_directions=LUT, connections={"F": [5]}), "r_le0": dict(type="DFF", port_directions={"D": "input", "Q": "output"}, connections={"D": [5], "Q": [6]})}
+    def found(routing, reader, d=5):
+        cells = {"le0": dict(type="LUT4", port_directions=LUT, connections={"F": [5]}), "r_le0": dict(type="DFF", port_directions={"D": "input", "Q": "output"}, connections={"D": [d], "Q": [6]})}
         if reader:
             cells["x"] = dict(type=reader, port_directions={"P": "input"}, connections={"P": [5]})
         side, routed = os.path.join(td, "s.json"), os.path.join(td, "r.json")
@@ -28,6 +28,7 @@ with tempfile.TemporaryDirectory() as td:
                              ("read by a RAM, odd buffer", (b, "M9K_RAM"), (("odd buffer",), False)), ("local line", (ll, "LUT4"), (("local line",), False)),
                              ("both buffers", (a + ";" + b, "LUT4"), (("even buffer", "odd buffer"), False)),
                              ("even buffer and local line", (a + ";" + ll, "M9K_RAM"), (("even buffer", "local line"), False)),
+                             ("the register fed from elsewhere", (a, "LUT4", 7), (("even buffer", twoout.ELSEWHERE), True)),
                              ("all three ways", (a + ";" + b + ";" + ll, "LUT4"), (("even buffer", "local line", "odd buffer"), True)), ("read, no way out", ("", "LUT4"), ((), True))):
         got = found(*args)
         ok &= got == want

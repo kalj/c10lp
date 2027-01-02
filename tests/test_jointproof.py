@@ -117,6 +117,23 @@ module gate(input K, input diff_Q, input B, output Q); reg s = 0; always @(posed
 # through the flow's entry, on a source and a netlist of its own: asked only when the usual proof has no answer, and only with the switch on
 import snetlist as S  # noqa: E402
 
+# the simulation by another program (Kepler, #96): a netlist that equals the source, one with a fault, and nothing to compare
+with tempfile.TemporaryDirectory() as td:
+    src, net = f"{td}/s.v", f"{td}/n.json"
+    for what, body, want in (("equal", "always @(posedge K) begin n <= n + {3'd0, A}; end assign Q = n[3] ^ B;", True),
+                             ("a counter that counts B", "always @(posedge K) begin n <= n + {3'd0, B}; end assign Q = n[3] ^ B;", False)):
+        text = "module t(input K, input A, input B, output Q); reg [3:0] n = 0; %s endmodule\n"
+        open(src, "w").write(text % "always @(posedge K) begin n <= n + {3'd0, A}; end assign Q = n[3] ^ B;")
+        open(f"{td}/g.v", "w").write(text % body)
+        subprocess.run(["yosys", "-q", "-p", f"read_verilog {td}/g.v; synth -flatten -top t; write_json {net}"], check=True)
+        r = S.simulate_source(src, "t", net, cycles=3000)
+        check(f"simulation side by side, {what}: {r[1]}", r[0] is want)
+    r = S.prove_source_joint(src, "t", net)
+    check(f"the joint proof isn't even asked then: {r[1]}", r[0] is False and r[1].kind == "different")
+    open(src, "w").write("module t(input K, input A, input B, output Q); assign Q = 1'bx; endmodule\n")
+    r = S.simulate_source(src, "t", net, cycles=100)
+    check(f"a source that is never defined: {r[1]}", r[0] is None)
+
 asked = []
 S.prove_source_joint = lambda src, top: asked.append(src) or (True, "joint", None)
 for on, first, want in (("1", (None, S.Reason("failed", "x"), None), "joint"), ("0", (None, S.Reason("failed", "x"), None), "x"), ("1", (False, S.Reason("different", "d"), None), "d"),

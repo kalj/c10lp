@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# #96: an M9K as a 256 x 36 RAM, for memories of up to 256 words and more than 9 bits (in development, off by default); otherwise as
+# #96: an M9K as a 256 x 36 RAM, for memories of up to 256 words and more than 9 bits (used when out/m9kram_strict.json has a position for one: flow/design.py wide_rams()); otherwise as
 # yosys/c10lp_m9kram.txt.  A memory with two read ports becomes two blocks with the same contents.  Left as cell C10LP_M9K_RAMW.
 ram block \C10LP_M9K_RAMW {
 	abits 8;

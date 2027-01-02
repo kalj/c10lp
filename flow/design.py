@@ -119,6 +119,9 @@ def unsupported_ram_block(block: dict, mod: dict) -> str | None:
     bits = max([k + 1 for p in ("PORT_R_ADDR", "PORT_W_ADDR") for k, b in enumerate(con[p]) if b != "0"], default=0)
     if bits < 4:
         return f"{1 << bits} words: too few"
+    if block["type"] == "C10LP_M9K_RAMW" and "1" in block["parameters"]["INIT"]:
+        # no Quartus build from Verilog with contents has shown the order of the 36 bits in them yet (Kepler, #96)
+        return "a RAM of more than 9 bits with starting contents"
     tied = [t for t in tied if "ADDR" not in t or int(t[t.index("[") + 1:-1]) < bits]          # the top address bits of a memory of fewer than 512 words
     return f"constant pins: {', '.join(tied)}" if tied else None
 

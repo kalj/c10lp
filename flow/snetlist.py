@@ -433,9 +433,58 @@ def _source_load(src: str, top: str, net: str | None) -> tuple:
     return models, load, cells
 
 
+def simulate_source(src: str, top: str, net: str | None = None, cycles: int = 100_000, limit: int = 600) -> tuple:
+    """Icarus Verilog runs the source and the synthesized netlist side by side with random inputs, each held for 1 to 200 cycles, from power-up.  It shares
+    nothing with the joint proof but the cells' models, so it can catch a fault in the proof (Kepler, #96).  Outputs are compared where the source
+    gives 0 or 1.  -> (equal?, what it saw); None: it couldn't run or compared nothing."""
+    import jointproof
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            models, _, _ = _source_load(src, top, net)
+            jointproof._yosys(f"read_verilog {src}; hierarchy -top {top}; proc; write_json {td}/ports.json", limit)
+            d = json.load(open(net or f"out/{top}.json"))
+            for c in d["modules"][top]["cells"].values():                    # contents left open are 0 on the chip (ynet.rams, roms)
+                if isinstance(c.get("parameters", {}).get("INIT"), str):
+                    c["parameters"]["INIT"] = c["parameters"]["INIT"].replace("x", "0")
+            json.dump(d, open(f"{td}/net.json", "w"))
+            jointproof._yosys(f"read_json {td}/net.json; {models}hierarchy -top {top}; proc; flatten; opt_clean; rename {top} the_netlist; "
+                              f"write_verilog -noattr {td}/gate.v", limit)
+            ports = {p: (x["direction"], len(x["bits"])) for p, x in json.load(open(f"{td}/ports.json"))["modules"][top]["ports"].items()}
+            ins, outs = ([(p, n) for p, (d, n) in ports.items() if d == way and p != "K"] for way in ("input", "output"))
+            if ports.get("K") != ("input", 1) or not outs or len(ins) + len(outs) + 1 != len(ports):
+                return None, "simulation: it needs the clock K, inputs and outputs"
+            wire = lambda side: ", ".join([".K(K)"] + [f".{p}(i_{p})" for p, _ in ins] + [f".{p}({side}_{p})" for p, _ in outs])  # noqa: E731
+            new = " ".join(f"i_{p} = {{{(n + 31) // 32}{{$urandom(seed)}}}};" for p, n in ins)
+            look = " ".join(f"for (k = 0; k < {n}; k = k + 1) if (a_{p}[k] !== 1'bx && a_{p}[k] !== 1'bz) begin seen = seen + 1; "
+                            f"if (a_{p}[k] !== b_{p}[k]) begin if (!bad) first = t; bad = bad + 1; end end" for p, n in outs)
+            open(f"{td}/tb.v", "w").write(
+                "`timescale 1ns/1ps\nmodule side_by_side; reg K = 0; integer t, k, left = 0, seed = 96, seen = 0, bad = 0, first = -1;\n"
+                + "".join(f"reg [{n - 1}:0] i_{p} = 0;\n" for p, n in ins) + "".join(f"wire [{n - 1}:0] a_{p}, b_{p};\n" for p, n in outs)
+                + f"{top} a({wire('a')}); the_netlist b({wire('b')});\n"
+                + f"initial begin #1; for (t = 0; t < {cycles}; t = t + 1) begin\n"
+                + f"if (left == 0) begin {new} left = 1 + ($urandom(seed) % 200); end left = left - 1;\n#5 {look}\n#5 K = 1; #5 K = 0; end\n"
+                + '$display("SEEN %0d BAD %0d FIRST %0d", seen, bad, first); $finish; end endmodule\n')
+            for cmd in (["iverilog", "-g2012", "-s", "side_by_side", "-o", f"{td}/x", f"{td}/tb.v", src, f"{td}/gate.v"], ["vvp", "-n", f"{td}/x"]):
+                p = subprocess.run(cmd, capture_output=True, text=True, timeout=limit)
+                if p.returncode:
+                    return None, f"simulation: {cmd[0]}: {(p.stderr or p.stdout).strip()[-200:]}"
+        except (jointproof.Unfit, subprocess.TimeoutExpired, FileNotFoundError) as e:
+            return None, f"simulation: {str(e)[-200:]}"
+    m = re.search(r"SEEN (\d+) BAD (\d+) FIRST (-?\d+)", p.stdout)
+    if not m or m[1] == "0":
+        return None, "simulation: nothing was compared"
+    if m[2] != "0":
+        return False, f"simulation side by side: an output differs from the source in cycle {m[3]} after power-up"
+    return True, f"simulated side by side for {cycles} cycles, {m[1]} output values compared"
+
+
 def prove_source_joint(src: str, top: str, net: str | None = None, limit: int = 1800) -> tuple:
     """The source proof through relations between the registers of both sides (flow/jointproof.py, #96), for designs where no pairing of registers closes the
-    usual one: (True, how, run) or (None, Reason "failed", run).  It never says "different"."""
+    usual one: (True, how, run), (None, Reason "failed", run), or (False, Reason "different", run) if a simulation by another program, run first, shows a
+    difference.  No proof is accepted without that simulation."""
+    same, seen = simulate_source(src, top, net)
+    if not same:
+        return same, Reason("different" if same is False else "failed", f"joint proof: {seen}"), subprocess.CompletedProcess([], 1, "", "")
     import jointproof
     import srcrom
     models, load, cells = _source_load(src, top, net)
@@ -449,7 +498,7 @@ def prove_source_joint(src: str, top: str, net: str | None = None, limit: int = 
             for ld in (x for x, _ in srcrom.loads(models, src, top, net or f"out/{top}.json", td, limit, early=True)) if arrays else (load,):
                 good, why = jointproof.prove(ld, limit, design)          # each pairing of the memories is a whole comparison: the first one proven is enough
                 if good:
-                    return True, f"{'memory contents compared, arrays cut out; ' if arrays else ''}joint proof, relations checked: {why}", subprocess.CompletedProcess([], 0, why, "")
+                    return True, f"{'memory contents compared, arrays cut out; ' if arrays else ''}joint proof, relations checked: {why}; {seen}", subprocess.CompletedProcess([], 0, why, "")
         except (srcrom.Unpaired, jointproof.Unfit, subprocess.TimeoutExpired) as e:
             why = str(e)
     return None, Reason("failed", f"joint proof: {why}"), none
@@ -637,7 +686,7 @@ def prove_source_patiently(src: str, top: str, limit: int = 60, prove=prove_sour
     if joint and _registers(top) > 300:                                  # the usual proof tries for over an hour on PicoRV32 (448) before it gives up
         print("source proof: a large design, the joint proof first (C10LP_JOINT=1)", flush=True)
         more = prove_source_joint(src, top)
-        if more[0]:
+        if more[0] is not None:                          # proven, or a simulation shows a difference
             return more
         print(more[1], flush=True)
         joint = False
@@ -645,7 +694,7 @@ def prove_source_patiently(src: str, top: str, limit: int = 60, prove=prove_sour
     if first[0] is None and joint:        # #96, off by default: in development
         print("source proof by pairs of registers didn't close: joint proof (C10LP_JOINT=1)", flush=True)
         more = prove_source_joint(src, top)
-        if more[0]:
+        if more[0] is not None:                          # proven, or a simulation shows a difference
             return more
         print(more[1], flush=True)
     if first[0] is not None or getattr(first[1], "kind", None) not in ("timeout", "not compared"):

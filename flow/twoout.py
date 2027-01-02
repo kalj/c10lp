@@ -6,9 +6,11 @@ import json
 import re
 
 # {ways out of the LE: cells in designs identical to Quartus's build}.  One way: 60 designs with RAMs, 1 Jan 2027 (#96, #106).  Two at once: 122 designs
-# with two RAMs fed by the same LUTs, all identical (2 Jan 2027: out/twoout_seen.json), and two builds of PicoRV32
+# with two RAMs fed by the same LUTs, all identical (2 Jan 2027: out/twoout_seen.json; LEs 0 to 12, both halves of the LAB).  In every cell, here and in
+# PicoRV32, the register takes the same LUT's output: a register fed from elsewhere beside a LUT that is read is refused (Kepler, #96)
+ELSEWHERE = "register fed from elsewhere"
 SEEN = {("even buffer",): 45, ("odd buffer",): 39, ("local line",): 24,
-        ("even buffer", "odd buffer"): 64, ("even buffer", "local line"): 28, ("local line", "odd buffer"): 20}
+        ("even buffer", "odd buffer"): 64, ("even buffer", "local line"): 25, ("local line", "odd buffer"): 17}
 
 
 def cells(side: str, routed: str) -> dict:
@@ -36,6 +38,8 @@ def cells(side: str, routed: str) -> dict:
         r = by_bit[bit]["attributes"].get("ROUTING", "")
         ways = {"local line"} if re.search(r"/LL\d+", r) else set()
         ways |= {("odd" if int(b) % 2 else "even") + " buffer" for b in re.findall(r"/BUF(\d+)", r)}
+        if m["cells"][f"r_{i}"]["connections"]["D"][0] != bit:
+            ways.add(ELSEWHERE)
         out[i] = tuple(sorted(ways))
     return out
 
