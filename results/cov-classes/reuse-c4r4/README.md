@@ -16,3 +16,19 @@ As reuse-r4r4: two runs at 8 + 4 (A --nets 20 --pack 5 seed 114401, B --nets 30 
 2. The two runs agree for ≥ 99% of the PIPs answered in both.
 3. Every difference explained from the builds or listed as unexplained.
 Counts and PIP names only; no bits.
+
+## Results (2 Jan 2027, 04:26-04:30)
+Run A: 1,560 builds in 3,482 s, peak RSS 8.6 GB. Run B: 1,950 builds in 4,236 s, peak 9.1 GB. Answers hashed 04:26:13 (logs/answers_hashed.txt); prediction from the learning positions hashed after (PRED.json sha256 eaf17fe9…), then compared (compare.py 8ec8becd).
+- Predictions: 124 of 130 keys (27 of 30 clean, 97 of 100 block). 6 keys had no prediction because a learning position was unanswered in both runs. 0 keys' learning positions disagreed.
+  - 372 test PIPs with a prediction: 237 with 2 bits, 135 with 1.
+- **Main number (criterion 1): 358 of 358 answered test PIPs equal the prediction.** 0 missing a bit, 0 with more, 0 other.
+  - 265 of them were answered in both runs, all equal.
+  - 14 test PIPs were not answered in either run, and 1 was flagged in one run.
+  - Split:
+    - clean 78 / 78
+    - block 280 / 280 (X13 72, X13+X18 20, X18 81, X25 77, X34 30; all 100 block keys have one v column)
+    - C4 wire not in a block column 301 / 301 (223 in both runs)
+    - C4 wire in a block column (X13/18/25/34) 57 / 57 (42 in both)
+- Run agreement (criterion 2): 470 of 470 PIPs answered in both runs give the same bits (all 650 PIPs, learning and test).
+- Differences to explain (criterion 3): none.
+- With 358 test PIPs and 0 wrong, the error rate is below about 0.8% at 95% (rule of three); below 1.0% for the 301 outside block columns.
