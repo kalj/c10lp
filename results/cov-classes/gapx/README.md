@@ -38,13 +38,13 @@ Why: in the three reuse tests the distance between the two wires' columns was th
 Test PIPs answered in both runs: 255, runs agree 255. No test PIP got a wrong prediction.
 - C4->R4 (the blind test of the round's group (b)): 100 of 100 equal, 12 of them at a column distance only one learning position had. The tile anchor holds at distances the class was barely or not directly learnt at.
 - R4->C4: 80 of 80 equal; the anchor vanchor(C4 x, R4 y) holds across distances.
-- R4->R4 (anchor drive_lab: v's column for right-going wires, v's column + 3 for left-going ones): the 16 classes whose learning positions disagree are all left-going (shift +3 / +4) with learning positions at column distances 105 and 363 (or 130 and 398): a block column lies between the PIP's wires at one distance and not at the other. By class:
+- R4->R4 (anchor drive_lab: v's column for right-going wires, v's column + 3 for left-going ones): the 16 classes whose learning positions disagree are all left-going (shift +3 / +4) with learning positions at column distances 105 and 363 (or 130 and 398). The large distance presumably means a block column between the two wires' columns at that position (inferred from the frame count, not checked against the floorplan here). By class:
 
 | R4->R4 classes | learning gaps | agree | disagree |
 |---|---|---|---|
-| left-going, no block column between | 95/105, 130/140 | 13 | 0 |
-| left-going, block column between at one position | 105/363, 130/398 | 2 | 16 |
-| right-going, block column between at one position | -367/-105, -402/-144 | 9 | 0 |
+| left-going, small distances only | 95/105, 130/140 | 13 | 0 |
+| left-going, large distance (block column, inferred) at one position | 105/363, 130/398 | 2 | 16 |
+| right-going, large distance (block column, inferred) at one position | -367/-105, -402/-144 | 9 | 0 |
 
   So for left-going R4->R4 PIPs the anchor v's column + 3 doesn't carry across a block column (where the bits go there isn't settled by this test). The 24 agreeing classes' 48 test PIPs are all equal. R4->R4 reuse across a block column needs its own rule or measurement; nothing here is certified.
 - Not a table entry, not a certificate.
