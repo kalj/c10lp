@@ -27,3 +27,8 @@ Result on 1 Jan: 0 failures.
 
 ## The data behind it
 - Per driver and far bit, the bits are all-or-nothing across that driver's builds: 297 driver records with all far bits always set, 135 with some always and the rest never, 0 mixed (since o1-o3; 232 / 78 / 0 before).
+
+## Against the #56-on table (2 Jan 2027, ~02:57)
+origin/research/56-default e82739b, fresh worktree (c10lp-g56, copy.txt inputs), C10LP_GOALD=1 with C10LP_ENTRY56 unset (on by default there). The strict PIP list from flow/sdecode.py build has 612,491 PIPs (611,984 LAB PIPs + 507 from pin paths), as expected.
+- Compared with master 1895d23's list here (602,727): 9,765 only in the #56-on list, and 1 only in master's: R4_X35_Y20_N0_I9->LOCAL_INTERCONNECT_X38_Y20_N0_I34.
+- Guard: selftest 432 (u, driver) cases, 0 failures. 237 guarded wires; certified drivers on them, in the new list and against master's: 0; not ok: 0. No wire leaves the guard list.
