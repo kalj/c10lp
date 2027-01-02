@@ -31,4 +31,4 @@ Run A: 1,560 builds in 3,482 s, peak RSS 8.6 GB. Run B: 1,950 builds in 4,236 s,
     - C4 wire in a block column (X13/18/25/34) 57 / 57 (42 in both)
 - Run agreement (criterion 2): 470 of 470 PIPs answered in both runs give the same bits (all 650 PIPs, learning and test).
 - Differences to explain (criterion 3): none.
-- With 358 test PIPs and 0 wrong, the error rate is below about 0.8% at 95% (rule of three); below 1.0% for the 301 outside block columns.
+- With 358 test PIPs and 0 wrong, the error rate is below about 0.84% at 95% (rule of three: 3 / 358); below about 1.0% for the 301 outside block columns.
