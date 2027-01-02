@@ -35,5 +35,11 @@ with tempfile.TemporaryDirectory() as td:
         got = found(*args)
         ok &= got == want
         print(f"  {what}: {got}: {'ok' if got == want else 'WRONG, expected ' + str(want)}")
+les = {}
+for (ways, le), k in twoout.seen().items():
+    les.setdefault(ways, set()).add(le)
+where = len(les) == 6 and all(v == {*range(13), 14} for v in les.values())
+print(f"  the evidence files: {len(les)} ways or pairs of ways, each at LE 0 to 12 and 14: {'ok' if where else 'WRONG: ' + str(les)}")
+ok &= where
 print("PASS" if ok else "FAIL")
 sys.exit(not ok)
