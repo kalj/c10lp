@@ -52,4 +52,4 @@ class-carried certified switch at the edges and around the hole (r3-281) is done
 seen to use the PIP (switch), not only at the positions the entry lists. 403 released PIPs were certified that way, and 179 of them had neither a probe nor
 an identical design at their own position. All 179 have been probed since and confirmed (`results/own56/rel179/` on the results branch), so none of the
 released PIPs was wrong. An entry's key now counts at its listed positions only, for all three entries (`flow/certify.py`). Regression test:
-`tests/test_entry56_positions.py`; it checks this on #56's entry.
+`tests/test_entry56_positions.py`, for all three entries; with the old rule put back it fails.
