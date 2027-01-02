@@ -1,6 +1,6 @@
 # Round of 1,000 C4->R4 class keys (Karl, 1 Jan: timed, reusable feature bits, interior only)
 
-Written and hashed before the run (2 Jan ~06:05). Nothing here becomes a certificate: the evidence rule is Karl's decision. Feature bits stay on benny; this branch gets counts and PIP names only.
+Written and hashed before the run (2 Jan 05:47; the run started 05:47:59). Nothing here becomes a certificate: the evidence rule is Karl's decision. Feature bits stay on benny; this branch gets counts and PIP names only.
 
 ## Pool and selection
 - Pool (pool.py 0b9c86531019cec6): missing C4->R4 PIPs (seen, minus certified on master 1895d23, minus #56's entry), both wires x 3-36 and y 2-27, and (C4 wire's X, R4 wire's Y) a LAB position (the one tile the certificate walk lists a C4->R4 PIP in). 86,574 PIPs in 18,637 keys. The list itself stays local (POOL_local.json 46d8a9b2af24d269).
