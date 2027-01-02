@@ -15,7 +15,8 @@ read address, data and write enable, with reads of the word being written.  RV_C
 pins instead of registers.  RV_SHALLOW=1 too: 16 to 256 words.  RV_NARROW=1 too: 1 to 8 bits wide (the block's upper data pins unused).
 RV_GATED=1: a RAM only at positions in out/entry106ram_seen.json, as a user gets it (without it: a trial, which collects that evidence).
 RV_MULTI=1 (for ROMs, or for RAMs with RV_RAM=1): 2 or 3 such memories in one design, each fed by the one before; in a third of the designs two of them
-have the same contents.  RV_UNREAD=1 (with RV_RAM=1): one or more data bits of each RAM are read by nothing.  RV_WIDE=1 (with RV_RAM=1, #96): 10 bits or more.  RV_MIX=1 (with RV_RAM=1): the first a RAM, the last a ROM.  The first goes to the design's position, the others to the ones nearest to it."""
+have the same contents.  RV_UNREAD=1 (with RV_RAM=1): one or more data bits of each RAM are read by nothing.  RV_WIDE=1 (with RV_RAM=1, #96): 10 bits or more; as a user gets them only
+with RV_ZERO=1, contents all 0 (others are refused and built from logic).  RV_MIX=1 (with RV_RAM=1): the first a RAM, the last a ROM.  The first goes to the design's position, the others to the ones nearest to it."""
 import collections
 import concurrent.futures as cf
 import json
@@ -203,6 +204,8 @@ def one(site: str, seed: int) -> dict:
         rec["words"] = size
         rec["width"] = int(re.search(r"reg \[(\d+):0\] mem", open(os.path.join(OUT, f"{top}.v")).read())[1]) + 1
         words = [rnd.getrandbits(rec["width"]) for _ in range(size)] if WIDE else words[:size]
+        if os.environ.get("RV_ZERO") == "1":
+            words = [0] * size
         open(os.path.join(OUT, f"{top}.hex"), "w").write("\n".join(f"{w:03x}" for w in words) + "\n")
     env = dict(os.environ, C10LP_ROM_SITE=site, C10LP_ROM_TRIES="1", C10LP_REGIONS=box(site), C10LP_OUT_REGION="4,5,8,8", NPNR_PAR="2",
                C10LP_SEEDS="4", C10LP_ROUNDS="4", **({"C10LP_RAM_TRIAL": "1"} if RAM and os.environ.get("RV_GATED") != "1" else {}))
@@ -219,6 +222,8 @@ def one(site: str, seed: int) -> dict:
     rec["source"] = "none" if not said else "proven, contents compared" if "memory contents compared" in said[0] else \
         "proven" if said[0].startswith("SOURCE") else said[0][:200]
     rec["certified"] = rc == 0 and "STRICT: certified by construction" in o and "EQUIVALENT (" in o and "REFUSED" not in o
+    placed = os.path.join(OUT, f"npnr_{top}.json")       # a memory built from logic says nothing about the blocks (2 Jan 2027: 21 designs, 0 blocks)
+    rec["blocks"] = sum(c["type"] in ("M9K_RAM", "M9K_ROM") for c in next(iter(json.load(open(placed))["modules"].values()))["cells"].values()) if os.path.exists(placed) else None
     if not rec["certified"]:
         why = [ln for ln in o.splitlines() if "REFUSED" in ln or "Error" in ln or "error" in ln or "not measured" in ln or "fails" in ln]
         rec["why"] = " | ".join(why[-3:])[-500:] or o[-300:]
@@ -257,6 +262,7 @@ def main() -> int:
     false = [k for k, r in got.items() if r["certified"] and r["identical"] is False]
     print(f"{len(got)} designs, {len(cert)} certified, {sum(r['identical'] is True for r in cert)} identical, "
           f"{sum(r['identical'] is None for r in cert)} not compared, {len(false)} false certificates {false}; "
+          f"{sum(not r.get('blocks', 1) for r in cert)} certified without a memory block; "
           f"sites with an identical design: {len({r['site'] for r in cert if r['identical']})} of {len(ready)}")
     blind = [k for k, r in got.items() if not all(r.get("contents_control", [True]))]
     src = collections.Counter(r.get("source", "not stored") for r in cert)
