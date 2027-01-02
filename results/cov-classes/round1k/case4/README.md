@@ -62,3 +62,19 @@ The index stores, per build, the cells set in the build and not in the reference
 
 ## Filter at the head c6b59158 (a build with "on": [] is skipped too; reusegate.py sha256 16e69b829feaa685)
 QUALIFIES 6,173 (3282fc0: 5,372; fa7c103: 2,448); qualified and not covered 0. Too few independent builds 459. Covered, refused by builds_enough: 1,269 (a build without a single driver 1,040, one driver only 257, no continuation 68). Two-runs rule: 239. Lost only to the measured-position rule: 4,791 PIPs in 386 classes, all 386 with another position that passes.
+
+## Probe result (built 16:14:56-16:22, judged and hashed 16:22:02)
+A 14 builds, B 14 builds. Answers hashed before the comparison (answers_hashed.txt: A_c 019775a7, B_c 76c85e97). Counts: A_counts.json, B_counts.json (bits stay local).
+
+| PIP | run A | run B |
+|---|---|---|
+| C4_X3_Y7_N0_I12->R4_X4_Y10_N0_I15 (case 1) | answer, 10 H / 4 C, equal, far 0 | answer, 9 H / 4 C, equal, far 0 |
+| C4_X19_Y2_N0_I17->R4_X20_Y5_N0_I4 | answer, 10 / 4, equal, far 0 | answer, 10 / 4, equal, far 0 |
+| C4_X31_Y2_N0_I14->R4_X32_Y5_N0_I14 | answer, 10 / 4, equal, far 0 | answer, 10 / 4, equal, far 0 |
+| C4_X35_Y15_N0_I11->R4_X32_Y17_N0_I32 | no answer (3 controls, under 4); near set equal, far 0 | answer, 10 / 4, equal, far 0 |
+
+- Every answer equals the frozen tile prediction, no far bit in either run (far reading on, --farspan 4); subsets of 8 H / 4 C: same 5 of 5 for each answer. xref: nothing to cross-check (no flags).
+- Case 1: the reference-set bit is found in both runs (the controls clear it), so both predicted bits belong to the PIP, as the raw reading said.
+- The 3 unexplained bits: at their own positions the PIPs have exactly the predicted bits and nothing more, far reading included. The extra cells in their corpus builds belong to something else in those builds.
+- tiersample's own summary line ("wrong or doubtful 4", "far cell ... the code lacks it 4") compares with the placeholder pcodes.json ([[0, 0, 7]] for each PIP), not with the prediction: it carries no information here.
+- With these, all 21 v3 cases of the round are explained: 17 by other routed PIPs, 1 by the reference (hidden bit), 3 by the probe.
