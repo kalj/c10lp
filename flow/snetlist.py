@@ -414,6 +414,44 @@ class Reason(str):
         return r
 
 
+def _source_load(src: str, top: str, net: str | None) -> tuple:
+    """(commands that read the cells' models, commands that leave the source as gold and the netlist as gate, the netlist's cell types)"""
+    import srcrom
+    models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
+              "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
+    cells = {c["type"] for c in json.load(open(net or f"out/{top}.json"))["modules"][top]["cells"].values()}
+    if "C10LP_M9K_RAM" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9kram_sim.v; "
+    if "C10LP_M9K_RAMW" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9kramw_sim.v; "
+    if "C10LP_M9K_ROM" in cells:
+        models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
+    load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
+            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; "
+            f"{srcrom.MODEL_X if cells & set(srcrom.RAMS) else ''}flatten; memory -nomap; memory_map; opt_clean; splitnets; rename {top} gate; "
+            "design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
+    return models, load, cells
+
+
+def prove_source_joint(src: str, top: str, net: str | None = None, limit: int = 1800) -> tuple:
+    """The source proof through relations between the registers of both sides (flow/jointproof.py, #96), for designs where no pairing of registers closes the
+    usual one: (True, how, run) or (None, Reason "failed", run).  It never says "different"."""
+    import jointproof
+    import srcrom
+    models, load, cells = _source_load(src, top, net)
+    none, why = subprocess.CompletedProcess([], 1, "", ""), "no comparison of the memories"
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            arrays = cells & {"C10LP_M9K_ROM", *srcrom.RAMS}
+            for ld in (x for x, _ in srcrom.loads(models, src, top, net or f"out/{top}.json", td, limit, early=True)) if arrays else (load,):
+                good, why = jointproof.prove(ld, limit)
+                if good:
+                    return True, f"{'memory contents compared, arrays cut out; ' if arrays else ''}joint proof, relations checked: {why}", subprocess.CompletedProcess([], 0, why, "")
+        except (srcrom.Unpaired, subprocess.TimeoutExpired) as e:
+            why = str(e)
+    return None, Reason("failed", f"joint proof: {why}"), none
+
+
 def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cycles: int = 20):
     """Is Yosys's synthesized netlist (net, default out/TOP.json) equivalent to the Verilog source, read without synthesis?  prove()
     starts from that netlist, and so does Quartus's build in the cross-check, so neither sees what synthesis itself changes
@@ -427,19 +465,8 @@ def prove_source(src: str, top: str, net: str | None = None, limit: int = 60, cy
     Source registers without a starting value count as 0, what the device gives them."""
     import eqproof
     import srcrom
-    models = ("read_verilog -overwrite +/intel/cyclone10lp/cells_sim.v; read_verilog -overwrite data/dffeas_equiv.v; "
-              "read_verilog -overwrite yosys/c10lp_alu_sim.v; ")
-    cells = {c["type"] for c in json.load(open(net or f"out/{top}.json"))["modules"][top]["cells"].values()}
+    models, load, cells = _source_load(src, top, net)
     rom = bool(cells & {"C10LP_M9K_ROM", *srcrom.RAMS})
-    if "C10LP_M9K_RAM" in cells:
-        models += "read_verilog -overwrite yosys/c10lp_m9kram_sim.v; "
-    if "C10LP_M9K_RAMW" in cells:
-        models += "read_verilog -overwrite yosys/c10lp_m9kramw_sim.v; "
-    if "C10LP_M9K_ROM" in cells:
-        models += "read_verilog -overwrite yosys/c10lp_m9k_sim.v; "      # #106: the block as a memory with an output register
-    load = (f"{models}read_verilog -overwrite {src}; hierarchy -top {top}; proc; flatten; memory -nomap; memory_map; opt_clean; splitnets; "
-            f"rename {top} gold; design -stash gold; read_json {net or f'out/{top}.json'}; {models}hierarchy -top {top}; proc; "
-            f"{srcrom.MODEL_X if cells & set(srcrom.RAMS) else ''}flatten; memory -nomap; memory_map; opt_clean; splitnets; rename {top} gate; design -stash gate; design -copy-from gold -as gold gold; design -copy-from gate -as gate gate; ")
 
     def run(cmd, limit=limit, load=None):
         try:
@@ -599,6 +626,12 @@ def _source_roms(models: str, src: str, top: str, net: str, limit: int, run) -> 
 def prove_source_patiently(src: str, top: str, limit: int = 60, prove=prove_source):
     """prove_source(), repeated once with ten times the limit if it ran out of time, so that a busy machine doesn't decide (#113)"""
     first = prove(src, top, limit=limit)
+    if first[0] is None and os.environ.get("C10LP_JOINT") == "1":        # #96, off by default: in development
+        print("source proof by pairs of registers didn't close: joint proof (C10LP_JOINT=1)", flush=True)
+        more = prove_source_joint(src, top)
+        if more[0]:
+            return more
+        print(more[1], flush=True)
     if first[0] is not None or getattr(first[1], "kind", None) not in ("timeout", "not compared"):
         return first
     print(f"source proof out of time ({limit} s a step): once more with {10 * limit} s a step", flush=True)

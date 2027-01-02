@@ -86,5 +86,16 @@ with tempfile.TemporaryDirectory() as td:
                          ("a kind the check doesn't know", lambda r: r.update(always=[]))):
         r = other(change)
         check(f"the check refuses: {what}", not r[0], r[1][-50:])
+# through the flow's entry, on a source and a netlist of its own: asked only when the usual proof has no answer, and only with the switch on
+import snetlist as S  # noqa: E402
+
+asked = []
+S.prove_source_joint = lambda src, top: asked.append(src) or (True, "joint", None)
+for on, first, want in (("1", (None, S.Reason("failed", "x"), None), "joint"), ("0", (None, S.Reason("failed", "x"), None), "x"), ("1", (False, S.Reason("different", "d"), None), "d"),
+                        ("1", (True, "proven", None), "proven")):
+    os.environ["C10LP_JOINT"] = on
+    r = S.prove_source_patiently("s.v", "t", prove=lambda *a, **k: first)
+    check(f"C10LP_JOINT={on}, the usual proof says {first[0]}: {r[1]}", r[1] == want)
+check("asked once in these four", len(asked) == 1)
 print("PASS" if ok else "FAIL")
 sys.exit(not ok)
