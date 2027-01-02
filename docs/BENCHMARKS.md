@@ -14,6 +14,7 @@ placement and routing. A new row is added when something changes; old rows stay.
 | 2026-12-31 | SERV, other areas | 975 | 3,864 | X3–25, Y3–15 | certified, identical, proven from the Verilog source | 43 MHz | fail | 4062e7f |
 | 2026-12-31 | SERV, other areas | 975 | 3,864 | X28–50, Y3–15 | certified, identical, proven from the Verilog source | 42 MHz | fail | 4062e7f |
 | 2026-12-31 | SERV, other areas | 975 | 3,864 | X3–25, Y14–26 | refused: one net can't be routed |  |  | 4062e7f |
+| 2027-01-02 | **PicoRV32**, RISC-V, 32 registers in memory blocks, 16-word program in logic | 1,577 | 5,249 branches | X8–44, Y2–27 | **identical, with certified PIPs (switches) only.** Proven from the Verilog source by the joint proof (`C10LP_JOINT=1`, off by default, in development). Not run on the board: too slow for its 48 MHz clock | 27 MHz | fail: 26 MHz in the slowest corner | 6b8d45d |
 
 Counted as `npnr_io.connections()` does: every input of a cell that isn't a constant.
 
