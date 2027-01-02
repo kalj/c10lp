@@ -12,7 +12,7 @@ Written and hashed before any run (sha256, first 8: sel.py 15b91edd, SEL.json 00
 - Per key: 2 learning and 3 test positions, as far apart as the key allows (greedy farthest points over v's position, Manhattan). 130 × 5 = 650 PIPs.
 
 ## Runs
-Two runs at 8 honoured + 4 controls (A --nets 20 --pack 5, B --nets 30 --pack 4), 12 workers each, side by side. Per run: stop at 16 GB (ulimit -v) or 3 h. Judge pjB8.py (hidden2's pjB.py, a776f3b… with the 8 / 4 threshold), CRC bytes left out, cross-run refutation (xref.py), the fixed dropped-by-some-controls listing.
+Two runs at 8 honoured + 4 controls (A --nets 20 --pack 5, B --nets 30 --pack 4), 12 workers each, side by side. Per run: stop at 16 GB (ulimit -v) or 3 h. Judge pjB8.py (hidden2's pjB.py, a2776f3b with the 8 / 4 threshold), CRC bytes left out, cross-run refutation (xref.py), the fixed dropped-by-some-controls listing.
 
 ## Prediction (before the test answers are opened)
 From the learning positions' answers only: each learning answer relative to v's anchor. If the two agree, that relative set moved to each test position's anchor is the prediction. If they disagree, or one has no answer, the key gets no prediction (counted). The predictions are written and hashed before the test positions' answers are read.
