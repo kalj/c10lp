@@ -32,7 +32,7 @@ GO from Tycho at 18:48 (Karl approved the rule at 36d422f, this audit, and the r
 - It applies the rules above per judged chunk and writes AUDIT_local.json (outcomes only, no bits; the input of reusegate.release()) and compare84.json (counts, and the names of any PIP that isn't equal or unanswered).
 - Tycho 19:3x: no chunk is compared with the prediction until Kepler answers the question on too many unanswered PIPs, or until 21:30 (then the old wording stands: too few checks means no release). Judging and hashing per chunk go on.
 
-## compare84.py v2 (e3d9846e, 19:32, before any answer is read; replaces v1 3b89c3b0)
+## compare84.py v2 (5886c37d, 19:32, before any answer is read; replaces v1 3b89c3b0)
 - Why (Tycho): v1 made every PIP that only one run answers "unanswered", also when that answer differs from the prediction, so a wrong answer could disappear. A difference in one run is enough.
 - v2, in this order:
   1. An open flag in either run (not refuted by that run's xref; a missing xref entry counts as open) is "more", listed for explanation by name.

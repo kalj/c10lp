@@ -1,4 +1,4 @@
-# compare84.py v2 (2 Jan ~19:45, before any audit answer is read; replaces v1 3b89c3b0). Why: v1 made every PIP that only one run answers
+# compare84.py v2 (2 Jan ~19:30, before any audit answer is read; replaces v1 3b89c3b0). Why: v1 made every PIP that only one run answers
 # "unanswered", also when that one answer differs from the prediction, so a wrong answer could vanish (Tycho 19:4x). The rule, in this order:
 #   1. an open flag in either run (status "flagged" and that run's xref, judged/xref_cN{r}in{other}.json, not "refuted"; a missing xref entry is
 #      open) -> "more", listed for explanation by name (CRC bit or a named companion PIP);
