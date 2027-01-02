@@ -44,3 +44,18 @@ cconf.py (f50a8ebb), corpus index (161,911 builds; routes and set bits). Per tes
 - Controls:
   - Shuffled predictions (another key's of the same size at this position): predicted bit off 337, no box 35, agree 0.
   - Plant (2-bit predictions with one true bit removed): (b) reports it in 185, misses 30, no box 21, undecidable 1. All 30 misses have the removed bit outside v's mux box and never explained, so (b) is blind outside the box its certified siblings span.
+
+## Variant 2 of check (b) (developed here, 2 Jan ~05:00; frozen before use on unseen data)
+cconf2.py sha256 1c59c868 (uses cconf.py f50a8ebb). Box = v's mux box widened by 1 frame and 1 row on every side. The margin comes from this data: every measured learning bit lies inside v's mux box or at most 1 frame / 1 row outside. For a v with no certified PIP into it, v2 uses the class's learning bits moved to this position, +1, reported apart (weak plants there). A first try (one shared envelope at v's anchor, 402 frames wide) rejected 236 of 337 right predictions and was dropped before the freeze.
+
+Developed-here numbers, 337 test PIPs with a mux box:
+| | v1 | v2 |
+|---|---|---|
+| right prediction: agree | 319 | 319 |
+| right prediction: undecidable (companion) | 18 | 16 |
+| right prediction: unexplained bit (false rejection) | 0 | 2 |
+| plant, lower-row bit removed: caught | 171 of 216 | 216 of 216 |
+| plant, higher-row bit removed: caught | 166 of 216 | 216 of 216 |
+| wrong third bit added: (a) fails | – | 306 of 306 |
+
+No-mux-box PIPs (35): v2 class box agree 33, undecidable 2; plants caught 21 / 21 each; wrong third bit 28 / 28. Undecidable and no-mux-box PIPs stay "not confirmed" in both variants. The numbers that count come from the frozen v2 on the R4->R4 reuse test and the round's audit.
