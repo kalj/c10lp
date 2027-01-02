@@ -44,7 +44,7 @@ BAD = {"flag set": meas(0, flag=True), "flag null": meas(0, flag=None), "flag 0"
        "continuations as text": own([{**B[0], "on": W["c1"]}, B[1]]), "a blank in a name": own([{**B[0], "driver": W["d2"] + " "}, B[1]]),
        "measured at the rim": meas(0, pip="C4_X2_Y9_N0_I1->R4_X3_Y10_N0_I2"), "measured at the hole": meas(0, pip="C4_X8_Y15_N0_I1->R4_X9_Y15_N0_I2"),
        "no continuation known": own([bd("b1", "d1"), B[1]]), "driver not known": own([bd("b1", None, "c1"), B[1]]), "only one known": own([bd("b1", None, "c1"), bd("b2", None, "c3"), B[1]]),
-       "driver missing": own([*B, {"build": "b3", "on": [W["c3"]]}]), "driver empty": own([*B, {**B[0], "build": "b3", "driver": ""}]), "no certified way in": but(certified_into=False), "certified way in: 1": but(certified_into=1)}
+       "continuations missing": own([*B, {"build": "b3", "driver": W["d1"]}]), "continuations null": own([*B, {**B[0], "build": "b3", "on": None}]), "driver missing": own([*B, {"build": "b3", "on": [W["c3"]]}]), "driver empty": own([*B, {**B[0], "build": "b3", "driver": ""}]), "no certified way in": but(certified_into=False), "certified way in: 1": but(certified_into=1)}
 for name, r in BAD.items():
     assert G.refuse(PIP, r, NONE), name
 for k in GOOD:                                            # a missing field refuses
@@ -62,6 +62,7 @@ for name, p in NAMES.items():
 assert G.refuse(PIP, GOOD, ({PIP}, set(), set())) and all(G.refuse(PIP, GOOD, (set(), {w}, set())) for w in PIP.split("->"))
 assert G.refuse(PIP, GOOD, (set(), set(), {"k"})) and G.refuse(PIP, GOOD, ({GOOD["measured"][1]["pip"]}, set(), set()))    # a held class; a held measured position
 assert G.refuse(PIP, own([bd("b1", "d1", "c1"), bd("b2", "d2", "c1"), bd("b3", "d1", "c2")]), NONE) is None      # three that differ may share a continuation
+assert G.refuse(PIP, own([*B, bd("b3", "d1")]), NONE) is None
 assert G.refuse(PIP, own([*B, bd("b3", None, "c3")]), NONE) is None                    # a build without a named driver adds and takes nothing
 bad, wires, keys = G.held_lists()
 assert len(keys) == 12 and len(bad) > 90000 and "C4_X1_Y6_N0_I2->R4_X2_Y6_N0_I15" in bad                                            # a PIP Quartus refused
