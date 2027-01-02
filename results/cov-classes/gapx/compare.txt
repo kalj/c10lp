@@ -1,0 +1,19 @@
+('C4>R4', 'learnt by 1', 'equal') 12
+('C4>R4', 'learnt by 1', 'equal', 'in both runs') 12
+('C4>R4', 'learnt by 2', 'equal') 88
+('C4>R4', 'learnt by 2', 'equal', 'in both runs') 86
+('R4>C4', 'learnt by one (second)', 'equal') 40
+('R4>C4', 'learnt by one (second)', 'equal', 'in both runs') 38
+('R4>C4', 'learnt by one', 'equal') 40
+('R4>C4', 'learnt by one', 'equal', 'in both runs') 40
+('R4>R4', 'learnt by none', 'no prediction') 3
+('R4>R4', 'learnt by none', 'no prediction', 'in both runs') 3
+('R4>R4', 'learnt by one (second)', 'equal') 24
+('R4>R4', 'learnt by one (second)', 'equal', 'in both runs') 24
+('R4>R4', 'learnt by one (second)', 'no prediction') 13
+('R4>R4', 'learnt by one (second)', 'no prediction', 'in both runs') 13
+('R4>R4', 'learnt by one', 'equal') 24
+('R4>R4', 'learnt by one', 'equal', 'in both runs') 24
+('R4>R4', 'learnt by one', 'no prediction') 16
+('R4>R4', 'learnt by one', 'no prediction', 'in both runs') 15
+test PIPs answered in both runs: 255 runs agree: 255
