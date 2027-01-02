@@ -1,0 +1,17 @@
+[    0] circuit: inputs 69 registers 1062 outputs 165 gates 10755
+[    3] unchanged: True
+[    4] unchanged, simulation finds a difference: None (1 s)
+[    6] control, no fault: none | control, a register input inverted: YES
+[   58] accepted 24 gate input inverted | a difference in a state that keeps the relations: none | in any state at all: YES
+[   79] accepted 33 gate input replaced | a difference in a state that keeps the relations: none | in any state at all: YES
+[   96] accepted 40 gate input inverted | a difference in a state that keeps the relations: none | in any state at all: YES
+[  147] accepted 65 gate input replaced | a difference in a state that keeps the relations: none | in any state at all: YES
+[  165] accepted 73 gate input replaced | a difference in a state that keeps the relations: none | in any state at all: YES
+[  240] accepted 108 gate input inverted | a difference in a state that keeps the relations: none | in any state at all: YES
+[  270] accepted 121 gate input replaced | a difference in a state that keeps the relations: none | in any state at all: YES
+[  375] accepted 172 gate input inverted | a difference in a state that keeps the relations: none | in any state at all: YES
+[  660] accepted 312 gate input inverted | a difference in a state that keeps the relations: none | in any state at all: YES
+[  687] accepted 324 gate input inverted | a difference in a state that keeps the relations: none | in any state at all: YES
+[  828] accepted 397 gate input replaced | a difference in a state that keeps the relations: none | in any state at all: YES
+[  832] RESULT {'refused': 389, 'accepted': 11} Counter({('none', 'YES'): 11})
+
