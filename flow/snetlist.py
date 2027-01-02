@@ -444,7 +444,7 @@ def prove_source_joint(src: str, top: str, net: str | None = None, limit: int = 
         try:
             arrays = cells & {"C10LP_M9K_ROM", *srcrom.RAMS}
             for ld in (x for x, _ in srcrom.loads(models, src, top, net or f"out/{top}.json", td, limit, early=True)) if arrays else (load,):
-                good, why = jointproof.prove(ld, limit)
+                good, why = jointproof.prove(ld, limit)          # each pairing of the memories is a whole comparison: the first one proven is enough
                 if good:
                     return True, f"{'memory contents compared, arrays cut out; ' if arrays else ''}joint proof, relations checked: {why}", subprocess.CompletedProcess([], 0, why, "")
         except (srcrom.Unpaired, subprocess.TimeoutExpired) as e:

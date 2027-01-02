@@ -7,7 +7,12 @@ instruction flags synthesis recodes), so that no pairing of registers closes the
   search     flow/jointsearch.py simulates it and collects relations between registers that hold and keep themselves      NOT trusted
   check()    the relations hold at power-up, every clock step keeps them, and they force every output of the miter to 0   trusted
 
-A fault in the search can only leave a design unproven.  Off by default: C10LP_JOINT=1 (flow/snetlist.py).
+A fault in the search can only leave a design unproven.  Off by default: C10LP_JOINT=1 (flow/snetlist.py).  With memory blocks, flow/srcrom.py also changes
+the two sides before miter() (cuts the arrays out, moves reads at a registered address): trusted too, tests/test_earlyreads.py.
+
+What a proof means, besides "equal from power-up on, for every input":
+  - a register without a starting value counts as 0 on both sides, what the device gives it;
+  - where the source reads an undefined value (x), any value of the netlist is accepted, also one that depends on the state; the answer says when.
 
   jointproof.py MITER.aag REL.json      exit 0: no output of MITER can ever be 1
 
@@ -140,8 +145,15 @@ def miter(load: str, td: str, limit: float = 600) -> str:
     wide = {p: len(x["bits"]) for p, x in gold["ports"].items() if x["direction"] == "input"}
     if other := [p for p, x in gate["ports"].items() if x["direction"] == "input" and wide.get(p, len(x["bits"])) != len(x["bits"])]:
         raise Unfit(f"inputs of different widths: {other[:6]}")
+    # the names this function adds: a port of the design with one of them would be replaced, and a difference there never seen (#96, Kepler)
+    mine = {"any_value"} | {f"diff_{p}" for p in outs[0]}
+    if taken := sorted(mine & {p for m in (gold, gate) for p in m["ports"]} | {n for m in (gold, gate) for n in m["netnames"] if n == "any_value"}):
+        raise Unfit(f"the design already has a signal named {taken[0]}")
+    blank = sum(b in ("x", "z") for x in gold["ports"].values() if x["direction"] == "output" for b in x["bits"])
     for p, x in gold["ports"].items():                   # an output that is x: any value, 0
         x["bits"] = ["0" if b in ("x", "z") and x["direction"] == "output" else b for b in x["bits"]]
+    blank += sum(b in ("x", "z") for c in gold["cells"].values() for p, bits in c["connections"].items() if c["port_directions"][p] == "input" for b in bits)
+    json.dump(blank, open(os.path.join(td, "undefined.json"), "w"))
     given = _undefined(gold, gate)
     for m, side, bits in ((gold, "input", list(given.values())), (gate, "output", list(given))):
         if given:
@@ -176,6 +188,15 @@ def miter(load: str, td: str, limit: float = 600) -> str:
     for side, m in (("gold", gold), ("gate", gate)):
         top["cells"][f"u_{side}"] = {"hide_name": 0, "type": side, "parameters": {}, "attributes": {},
                                      "port_directions": {p: x["direction"] for p, x in m["ports"].items()}, "connections": con[side]}
+    # by what was built, not by names: each input bit of a side is an input of the whole (or the other side's any_value), each output pair is compared
+    free = {b for x in top["ports"].values() if x["direction"] == "input" for b in x["bits"]} | set(con["gate"].get("any_value", []))
+    for side, m in (("gold", gold), ("gate", gate)):
+        if lost := [p for p, x in m["ports"].items() if x["direction"] == "input" and not set(con[side][p]) <= free]:
+            raise Unfit(f"the comparison lost the input {lost[0]}")
+    seen = [x["connections"] for n, x in top["cells"].items() if n.startswith("ux_")]
+    shown = {b for x in top["ports"].values() if x["direction"] == "output" for b in x["bits"]}
+    if any(not any(x["A"] == con["gold"][p] and x["B"] == con["gate"][p] and set(x["Y"]) <= shown for x in seen) for p in outs[0]):
+        raise Unfit("the comparison lost an output")
     b, f = os.path.join(td, "both.json"), os.path.join(td, "secn.aag")
     json.dump({"modules": {"gold": gold, "gate": gate, "top": top}}, open(b, "w"))
     _yosys(f"read_json {b}; hierarchy -check -top top; flatten; techmap; opt_clean; dfflegalize -cell $_DFF_P_ 0; techmap; opt_clean; abc -g AND; "
@@ -206,6 +227,8 @@ def read(f):
 
 def check(miter, rel, limit=3000):
     inp, lat, out, ands = read(miter)
+    if not out:
+        return False, "nothing is compared: no outputs"
     if set(rel) - {"_about", "never", "equal", "mux"}:
         return False, "unknown kind of relation"
     never, equal, mux = rel["never"], rel["equal"], rel["mux"]
@@ -304,7 +327,10 @@ def prove(load: str, limit: float = 1200) -> tuple:
         if p.returncode or not os.path.exists(rel):
             return False, "the search found no relations that keep themselves: " + (p.stderr.strip() or p.stdout.strip() or "-").split("\n")[-1][-160:]
         try:
-            return check(f, json.load(open(rel)), limit)
+            good, why = check(f, json.load(open(rel)), limit)
+            if good and (n := json.load(open(os.path.join(td, "undefined.json")))):
+                why += f"; the source reads undefined values at {n} places, where any value is accepted"
+            return good, why
         except SystemExit as e:
             return False, str(e)
 

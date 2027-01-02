@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The joint proof (flow/jointproof.py, #96) on a small machine whose state is a number in the source and one register per state in the netlist, so that no
 register of one side equals one of the other.  The search must find a proof, and the check must refuse: a changed netlist (each of 9), a changed set of
-relations (each of 5), and circuits outside the one-clock model (each of 6)."""
+relations (each of 5), circuits outside the one-clock model (each of 6) and a design with a signal named like one of the comparison's own."""
 import copy
 import json
 import os
@@ -70,6 +70,22 @@ with tempfile.TemporaryDirectory() as td:
                             ("a latch", "assign Q = s3", "reg l; always @* if (A) l = B; assign Q = s3 ^ l", "clock")):
         r = J.prove(load(td, gate=swap(GATE, a, b)))
         check(f"outside the model: {what}", not r[0] and say in r[1], r[1][-90:])
+
+    check("the answer says that the source reads undefined values", "undefined values" in good[1])
+    # a port named like one the comparison adds (#96): any_value (Kepler's pair), diff_Q (an input next to the output Q)
+    X = """module gold(input K, input A, input B, output Q, output any_value); reg s = 0; always @(posedge K) s <= A ? 1'bx : B; assign Q = s; assign any_value = s; endmodule
+module gate(input K, input A, input B, output Q, output any_value); reg s = 0; always @(posedge K) s <= A ? ~s : B; assign Q = s; assign any_value = ~s; endmodule
+"""
+    D = """module gold(input K, input diff_Q, input B, output Q); reg s = 0; always @(posedge K) s <= B; assign Q = s ^ diff_Q; endmodule
+module gate(input K, input diff_Q, input B, output Q); reg s = 0; always @(posedge K) s <= B; assign Q = s; endmodule
+"""
+    for what, text, say in (("an output any_value", X, "already has a signal named any_value"), ("the same circuits, output v", X.replace("any_value", "v"), "found no relations"),
+                            ("an input diff_Q", D, "already has a signal named diff_Q"), ("the same circuits, input v", D.replace("diff_Q", "v"), "not proved"),
+                            ("any_value inside one side", D.replace("diff_Q", "v").replace("assign Q = s ^ v", "wire any_value = s ^ v; assign Q = any_value"), "named any_value")):
+        r = J.prove(load(td, gold=text, gate=""))
+        check(f"names of the comparison's own: {what}", not r[0] and say in r[1], r[1][-60:])
+    open(os.path.join(td, "none.aag"), "w").write("aag 1 1 0 0 0\n2\n")
+    check("the check refuses a circuit without outputs", not J.check(os.path.join(td, "none.aag"), {"never": [], "equal": [], "mux": []})[0])
 
     import subprocess
     f = J.miter(load(td), td)
