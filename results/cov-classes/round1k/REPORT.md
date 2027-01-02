@@ -1,4 +1,4 @@
-# Round of 1,000: report (2 Jan 16:25; counts and PIP names only)
+# Round of 1,000: report (2 Jan 16:20; counts and PIP names only)
 
 Corpus checks all done 16:15:04 (cc.done). Scripts written before any v2 / v3 output was read: report2.py fc2e8663, chain.py 81760093, chain_tile.py 0893ec68. Full outputs: report2.txt, chain_frozen.txt, chain_tile.txt.
 
