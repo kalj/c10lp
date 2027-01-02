@@ -93,3 +93,11 @@ A bit set in all honoured builds and in some but not all controls is listed and 
 ## Timing batch C4->R4 (defined before selection and runs)
 About 100 gap PIPs of kind C4->R4 only (zones 30 / 42 / 28, new seed, none used before), 8 honoured + 4 controls per PIP, two runs with the same settings as hidden2 (A --nets 20 --pack 5, B --nets 30 --pack 4), 12 workers each, side by side. Purpose: speed at the smaller build count for this kind. Criteria: the two runs agree on every PIP answered in both; no flag left unrefuted by the other run. Judge pjB.py unchanged except the answer threshold (8 honoured / 4 controls instead of 10 / 5). Answers stay local; counts only here.
 - Changed before the runs (Tycho, ~03:15): two separate batches of 50, timed per kind, same settings and criteria. C4->R4: 50 gap PIPs, zones 15 / 21 / 14. R4->R4: 50 gap PIPs, both wires interior (X 3-36, Y 2-27); 40 with the wires' anchors 3 columns apart, 10 with other offsets (pools: 26,986 and 6,599). R4->R4 starts when C4->R4 ends.
+
+## Driver subset (criterion 6), 2 Jan ~02:56
+60 hidden PIPs whose source wire has ≥ 2 routable certified drivers; pass p forced driver p (open135's fdrv.py), 6 honoured + 3 controls per PIP and pass (108 + 109 builds). pjB unchanged: all "no answer" by its 10 / 5 threshold, so the near sets are compared directly with the certified bits.
+- Pass 0: 56 the same (51 with ≥ 6 honoured, 5 with fewer), 1 plus more (R4_X36_Y26_N0_I28->C4_X37_Y27_N0_I8, only 2 controls), 3 flagged, 0 missing.
+- Pass 1: 55 the same, 3 flagged, 2 with no honoured build (R4_X13_Y9_N0_I11->C4_X14_Y10_N0_I8, R4_X23_Y27_N0_I32->C4_X23_Y28_N0_I11), 0 missing.
+- The same under both drivers: 52 of 60. No PIP gives different bits under its two drivers.
+- All 6 flags (C4_X21_Y22_N0_I16->R4_X18_Y25_N0_I33 in both passes; C4_X27_Y20_N0_I22->R4_X28_Y22_N0_I11, R4_X39_Y22_N0_I12->C4_X40_Y23_N0_I9 in pass 0; R4_X13_Y11_N0_I7->C4_X14_Y7_N0_I17, R4_X3_Y11_N0_I4->R4_X7_Y11_N0_I10 in pass 1) are refuted by main run A: the bit is off in 7/11, 9/12, 6/12, 7/11, 6/13, 3/13 honoured builds with the answer set.
+- Criterion 6: met for every PIP with enough builds under both drivers; the one "plus more" has 2 controls.
