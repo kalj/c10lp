@@ -6,7 +6,7 @@ One new position for each of the 386 classes that the filter (reusegate.py at c6
 - run.sh ed1eccd272aaeb7c: waits for gapx's run B to end, then A (--nets 20 --pack 5, seed 115501) and B (--nets 30 --pack 4, seed 115502), --builds 10 --controls 4, --farspan 4 (far reading on), 12 workers; pjB8 per run, xref both ways, answers hashed before the comparison.
 - Incident, fixed: the first run of sel386.py (16:27:54) wrote its 3 outputs into round1k-run/ (rcompare3's code sets D to that directory), over the round's selection files. Nothing read them meanwhile. Restored by rerunning the round's sel.py (19902dcb): key/SEL.json e63efab8fef2c4c7 and hops.json e4b7bd76b95d2ae9, equal to the recorded hashes. sel386.py now resets D; its rerun gave the same 3 hashes in pos386-run/.
 
-## Result (2 Jan 18:20-18:45)
+## Result (2 Jan 18:20-18:27)
 - Builds: run A 1,081, run B done 18:20; judged with pjB8 (18:20:35 / 18:20:38), answers hashed 18:20:43 (A_c 9ce9dd35, B_c c5f6b4de, near bits A = B byte for byte b018347a), then compared with key/PRED.json.
 - Answers: run A 384, run B 382 of 386; no flag in either run; cross-reference 0 and 0.
 - Against the frozen tile prediction: **equal in both runs 380; equal in one run, no answer in the other 6; different 0.** Every new position has the same bits (relative to the anchor) as its class's two kept positions.
