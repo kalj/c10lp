@@ -64,6 +64,11 @@ assert G.refuse(PIP, GOOD, (set(), set(), {"k"})) and G.refuse(PIP, GOOD, ({GOOD
 assert G.refuse(PIP, own([bd("b1", "d1", "c1"), bd("b2", "d2", "c1"), bd("b3", "d1", "c2")]), NONE) is None      # three that differ may share a continuation
 assert G.refuse(PIP, own([*B, bd("b3", "d1")]), NONE) is None
 assert G.refuse(PIP, own([*B, bd("b3", None, "c3")]), NONE) is None                    # a build without a named driver adds and takes nothing
+HOLED = {**GOOD["measured"][0], "pip": "C4_X8_Y15_N0_I1->R4_X9_Y15_N0_I2"}              # Kepler, 2 January: nothing measured is left out of the record
+four = lambda **kw: G.refuse(PIP, but(measured=GOOD["measured"] + [{**HOLED, **kw}]), NONE)
+assert four() is None and "differ" in four(bits="s2") and "two runs" in four(runs=1) and "two runs" in four(bits=None) and "flag" in four(flag=True)
+assert "distance" in G.refuse(PIP, but(gap=50, measured=GOOD["measured"] + [{**HOLED, "gap": 50}]), NONE)                    # a distance measured only at the hole
+assert "itself" in G.refuse(GOOD["measured"][0]["pip"], GOOD, NONE)                     # a measured position would be right for certain in the audit
 bad, wires, keys = G.held_lists()
 assert len(keys) == 12 and len(bad) > 90000 and "C4_X1_Y6_N0_I2->R4_X2_Y6_N0_I15" in bad                                            # a PIP Quartus refused
 

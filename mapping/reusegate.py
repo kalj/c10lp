@@ -7,8 +7,8 @@
 The class measurement only supplies what to check.  **The check at the PIP's own position carries the safety** and is never relaxed "because the
 classes were always right" (Kepler, #84).  Everything unknown or missing in a record refuses the PIP.
 
-RECORDS: {pip: {"class": key, "gap": frames between the two wires' columns, "other_shape": its shape differs from every measured position's (checks/84),
-                "measured": [{"pip": name, "gap": its own, "bits": digest relative to the anchor or null, "runs": equal runs, "flag": an open far or extra bit}, ...],
+RECORDS: {pip: {"class": key, "gap": frames between the two wires' columns, "other_shape": its shape differs from that of every measured position that counts (checks/84),
+                "measured": ALL measured positions of the class, none left out: [{"pip": name, "gap": its own, "bits": digest relative to the anchor or null, "runs": equal runs, "flag": an open far or extra bit}, ...],
                 "own": {"verdict": "agree" | ..., "builds": [{"build": name, "driver": of the source wire, "on": [continuations of the target wire]}, ...]},
                 "certified_into": a certified PIP leads into the target wire}}
 AUDIT: {pip: {"how": "probe" | "design", "design": name, "own_bits": (designs) no other routed PIP of the design shares one of its bits,
@@ -118,13 +118,16 @@ def refuse(pip: str, r: dict, held: tuple) -> str | None:
         return "class: open flag"
     if any(kind(q.get("pip") or "") != kind(pip) or not whole(q.get("gap")) for q in m):
         return "class: a measured position of another kind, or incomplete"
-    if any(misplaced(q["pip"]) or q["pip"] in held[0] or set(q["pip"].split("->")) & held[1] for q in m):
-        return "class: a measured position is held, at the hole or not in the interior"
-    if any(not whole(q.get("runs")) or q["runs"] < 2 or not q.get("bits") for q in m) or len({q["pip"] for q in m}) < 3:
-        return "class: fewer than 3 positions, or one not answered in two runs"
-    if len({q["bits"] for q in m}) != 1:
+    if any(not whole(q.get("runs")) or q["runs"] < 2 or not q.get("bits") for q in m):
+        return "class: a measured position not answered in two runs"
+    if len({q["bits"] for q in m}) > 1:      # wherever they are: a class that differs at the hole misses something, perhaps elsewhere too
         return "class: positions differ"
-    if r["gap"] not in {q["gap"] for q in m}:
+    good = [q for q in m if not (misplaced(q["pip"]) or q["pip"] in held[0] or set(q["pip"].split("->")) & held[1])]
+    if len({q["pip"] for q in good}) < 3:
+        return "class: fewer than 3 positions that are not held, at the hole or outside the interior"
+    if pip in {q["pip"] for q in m}:
+        return "measured itself: its own evidence, not reuse"
+    if r["gap"] not in {q["gap"] for q in good}:
         return "column distance not measured in the class"
     own = r.get("own") or {}
     if own.get("verdict") != "agree":
