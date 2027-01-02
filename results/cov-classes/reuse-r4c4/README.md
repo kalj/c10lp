@@ -61,5 +61,5 @@ cconf3.py (01da54bf, only PIPs certified on master 1895d23 explain a box bit) an
   - The probe measured all 4 equal to the prediction in both runs (at least 8 honoured builds and 4 controls each), without the extra bit.
   - So the 4 are explained: 0 surviving cases. The first three show that an R4 wire's bits towards one C4 can fall inside the widened box of its neighbour C4 PIP, which v3 can't see while those PIPs have no model bits.
 
-## Per-PIP records (records.json, records.py sha256 cc53a8fcf8e35d76; 2 Jan 15:33)
+## Per-PIP records (records.json, records.py sha256 cc53a8fcf8e35d76; 2 Jan, pushed 15:28)
 All 650 PIPs, as reuse-c4r4's records.json: pip, key, group (with "forced wrong" apart), role (learning / test), runs (which runs answered: A+B / A / B / none), flagged_in, outcome (test: compare.py's verdict; learning: answered in both runs / one run / not answered / flagged), v3 and v2 verdict (cconf3 / cconf2 on ccin/), box, corpus_builds (corpus builds routing it). Names and verdicts only, no bits.
