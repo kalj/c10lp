@@ -13,10 +13,8 @@ LES = [n for n in range(16) if not (STRICT and n in (13, 15))]
 
 
 _BELS = None
-# #115, trial, off by default: C10LP_POOR="N:file", file = {"x,y": [LAB input lines that the chip's middle reaches over certified PIPs, ...]}:
-# LABs with fewer than N stay empty, unless a cell has no other LAB
-_n, _f = (os.environ.get("C10LP_POOR") or ":").split(":", 1)
-POOR = {tuple(map(int, k.split(","))) for k, v in json.load(open(_f)).items() if v[0] < int(_n)} if STRICT and _f else set()
+# #115: LABs left empty because few certified PIPs lead into them, "x,y;x,y;..." from npnr_io.py (C10LP_POOR), unless a cell has no other LAB
+POOR = {tuple(map(int, e.split(","))) for e in os.environ.get("C10LP_POOR_LABS", "").split(";") if e} if STRICT else set()
 
 
 def rich(labs):

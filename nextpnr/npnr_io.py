@@ -26,6 +26,9 @@ import threading
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 OUT = os.path.join(HERE, "out")
+sys.path.insert(0, os.path.join(HERE, "nextpnr"))
+import islands  # noqa: E402
+
 NPNR = os.environ.get("NEXTPNR_BIN", os.path.join(HERE, "..", "nextpnr", "build", "nextpnr-himbaechel"))   # the binary (issue #18)
 
 
@@ -55,6 +58,8 @@ def r1_cap(netlist: dict) -> int:
 # In a design of more connections than this router2 gets the seeds and router1 none: on SERV (3,800) router1 had 2,000 left after 11,000
 # routes, router2 finished each of five placements within 40 iterations (#96); the UART's boxes were all routed by router2 too.
 LARGE = int(os.environ.get("C10LP_LARGE", "600"))
+# #115: leave LABs empty that have fewer than this many of their ~38 input lines within reach over certified PIPs (26: 35 LABs on 2 January 2027); 0: off
+POOR = int(os.environ.get("C10LP_POOR", "0"))
 
 
 CAPS = [*os.environ.get("C10LP_NPNR_ARGS", "").split(), "--router2-max-iter", str(R2_MAX_ITER), "--router1-max-arcs", str(R1_MAX_ARCS)]      # route() sets router1's for the design
@@ -130,6 +135,8 @@ def route(slow: dict) -> int:
     work = os.path.join(OUT, f"npnr_{top}_io_regions.json")
     routed, log = os.path.join(OUT, f"npnr_{top}_routed.json"), os.path.join(OUT, f"npnr_{top}.log")
     env = dict(os.environ, C10LP_REGION=region, C10LP_CELL_REGIONS=work)
+    if POOR and os.environ.get("C10LP_STRICT") == "1":
+        env["C10LP_POOR_LABS"] = ";".join(f"{x},{y}" for x, y in sorted(islands.few(POOR)))
     # a real timing target (the default 12 MHz makes detours free: cnt_sclr's routes wandered from X6 to X30, through
     # many rarely used hops); timing-driven placement and routing then keep nets short
     lock = threading.Lock()

@@ -19,9 +19,11 @@ import hashlib
 import json
 import os
 import re
+import threading
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = (range(10, 30), range(10, 20))                 # interior LABs whose LE outputs seed the search
+MIDDLE = (range(22, 23), range(10, 11))                 # few(): one LAB; SOURCE holds LABs beside the hole, which would count as reached from themselves
 _LI = re.compile(r"LOCAL_INTERCONNECT_X(\d+)_Y(\d+)_")
 _LE = re.compile(r"LE_BUFFER_X(\d+)_Y(\d+)_")
 
@@ -31,8 +33,8 @@ def table() -> str:
                         else "strict_switches.json")
 
 
-def compute(pips) -> set:
-    """Island LABs (x, y) of a set of certified PIPs 'u->v'."""
+def reached(pips, source=SOURCE) -> dict:
+    """{LAB (x, y): how many of its local lines certified PIPs 'u->v' reach from the LE outputs of the source LABs}."""
     g, li = collections.defaultdict(list), collections.defaultdict(set)
     for k in pips:
         if "->" not in k:
@@ -45,7 +47,7 @@ def compute(pips) -> set:
     src = []
     for u in g:
         m = _LE.match(u)
-        if m and int(m[1]) in SOURCE[0] and int(m[2]) in SOURCE[1]:
+        if m and int(m[1]) in source[0] and int(m[2]) in source[1]:
             src.append(u)
     seen, st = set(src), list(src)
     while st:
@@ -53,7 +55,30 @@ def compute(pips) -> set:
             if v not in seen:
                 seen.add(v)
                 st.append(v)
-    return {lab for lab, ws in li.items() if not ws & seen}
+    return {lab: len(ws & seen) for lab, ws in li.items()}
+
+
+def compute(pips) -> set:
+    """Island LABs (x, y) of a set of certified PIPs 'u->v'."""
+    return {lab for lab, n in reached(pips).items() if not n}
+
+
+def few(n: int, path: str | None = None) -> set:
+    """#115: LABs with fewer than n local lines reached, islands included: the router gets stuck where the placer fills them.  Cached as islands()."""
+    path = path or table()
+    key = hashlib.sha256(open(path, "rb").read()).hexdigest()
+    cp = path + ".reached.json"
+    try:
+        d = json.load(open(cp))
+        if d.get("key") == key:
+            return {(x, y) for x, y, k in d["reached"] if k < n}
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    r = {lab: k for lab, k in reached(json.load(open(path)), MIDDLE).items() if lab[1]}        # (row 0 has pins, no LABs)
+    tmp = f"{cp}.{os.getpid()}.{threading.get_ident()}"
+    json.dump({"key": key, "reached": sorted([x, y, k] for (x, y), k in r.items())}, open(tmp, "w"))
+    os.replace(tmp, cp)
+    return {lab for lab, k in r.items() if k < n}
 
 
 def islands(path: str | None = None) -> set:

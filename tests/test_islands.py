@@ -28,7 +28,13 @@ if isl != {(5, 1)}:
 if I.compute(pips | {"R4_X15_Y15_N0_I1->LOCAL_INTERCONNECT_X5_Y1_N0_I4"}) != set():
     print("FAIL: a certified PIP into the island did not remove it"); ok = False
 
+if I.reached(pips, (range(15, 16), range(15, 16))) != {(17, 15): 1, (5, 1): 0, (30, 5): 1}:
+    print("FAIL: lines reached", I.reached(pips, (range(15, 16), range(15, 16)))); ok = False
+
 if os.path.exists(I.table()):
+    sets = [I.few(n) for n in (1, 15, 26)]                      # #115: LABs to leave empty
+    if not sets[0] <= sets[1] <= sets[2] or not 0 < len(sets[2]) < 60 or any(15 < x < 50 and 3 < y < 26 for x, y in sets[2]):
+        print("FAIL: LABs with few ways in", sorted(sets[2])); ok = False
     real = I.islands()
     if any(x in I.SOURCE[0] and y in I.SOURCE[1] for x, y in real):
         print("FAIL: an island inside the source block"); ok = False
