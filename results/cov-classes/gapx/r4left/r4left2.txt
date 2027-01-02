@@ -1,0 +1,13 @@
+LAB columns 36 | interior columns without a LAB anchor (block columns): [13, 18, 25, 34]
+v.x + 0                                                                | the 16: 0 | the 15 agreeing left-going: 0
+v.x + 1                                                                | the 16: 0 | the 15 agreeing left-going: 0
+v.x + 2                                                                | the 16: 0 | the 15 agreeing left-going: 0
+v.x + 3                                                                | the 16: 0 | the 15 agreeing left-going: 15
+v.x + 4                                                                | the 16: 16 | the 15 agreeing left-going: 15
+v.x + 5                                                                | the 16: 16 | the 15 agreeing left-going: 15
+LAB column 1 after v (block skipped)                                   | the 16: 0 | the 15 agreeing left-going: 0
+LAB column 2 after v (block skipped)                                   | the 16: 0 | the 15 agreeing left-going: 0
+LAB column 3 after v (block skipped)                                   | the 16: 4 | the 15 agreeing left-going: 0
+LAB column 4 after v (block skipped)                                   | the 16: 4 | the 15 agreeing left-going: 0
+LAB column 5 after v (block skipped)                                   | the 16: 4 | the 15 agreeing left-going: 0
+drive_lab, but v.x + 4 if a block column lies in (v.x, v.x + 3]        | the 16: 4 | the 15 agreeing left-going: 0

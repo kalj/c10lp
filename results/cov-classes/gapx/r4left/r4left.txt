@@ -1,0 +1,28 @@
+LAB columns 36 | interior columns without a LAB anchor (block columns): [13, 18, 25, 34]
+('agree', 'left', "a block column between the wires (or at u's column) at some position") 15
+('agree', 'right', "a block column between the wires (or at u's column) at some position") 2
+('agree', 'right', 'no block column between') 7
+('disagree', 'left', "a block column between the wires (or at u's column) at some position") 16
+('agree', 'left', '1 LAB column before u toward v (block columns skipped)', 'differ') 13
+('agree', 'left', '1 LAB column before u toward v (block columns skipped)', 'positions agree') 2
+('agree', 'left', '3 LAB columns past v toward u (block columns skipped)', 'differ') 15
+('agree', 'left', 'drive_lab (the current rule)', 'positions agree') 15
+('agree', 'left', "u's column", 'positions agree') 15
+('agree', 'left', "u's column - 1", 'differ') 13
+('agree', 'left', "u's column - 1", 'positions agree') 2
+('agree', 'left', "v's column", 'differ') 15
+('agree', 'right', '1 LAB column before u toward v (block columns skipped)', 'too few answers / no anchor') 9
+('agree', 'right', '3 LAB columns past v toward u (block columns skipped)', 'too few answers / no anchor') 9
+('agree', 'right', 'drive_lab (the current rule)', 'positions agree') 9
+('agree', 'right', "u's column", 'differ') 9
+('agree', 'right', "u's column - 1", 'differ') 9
+('agree', 'right', "v's column", 'positions agree') 9
+('disagree', 'left', '1 LAB column before u toward v (block columns skipped)', 'differ') 16
+('disagree', 'left', '3 LAB columns past v toward u (block columns skipped)', 'differ') 12
+('disagree', 'left', '3 LAB columns past v toward u (block columns skipped)', 'positions agree') 4
+('disagree', 'left', 'drive_lab (the current rule)', 'differ') 16
+('disagree', 'left', "u's column", 'differ') 13
+('disagree', 'left', "u's column", 'positions agree') 3
+('disagree', 'left', "u's column - 1", 'differ') 16
+('disagree', 'left', "v's column", 'differ') 16
+the 16 disagreeing classes: ['R4|10|3|0|R4|25|x7y1', 'R4|10|3|0|R4|33|x7y0', 'R4|15|3|0|R4|31|x7y3', 'R4|21|3|0|R4|18|x7y2', 'R4|23|3|0|R4|22|x7y0', 'R4|24|3|0|R4|23|x7y0', 'R4|24|3|0|R4|24|x7y1', 'R4|26|3|0|R4|33|x7y1', 'R4|27|3|0|R4|33|x7y0', 'R4|28|3|0|R4|27|x7y1', 'R4|32|3|0|R4|29|x7y2', 'R4|32|4|0|R4|31|x7y1', 'R4|33|3|0|R4|30|x7y3', 'R4|33|4|0|R4|29|x7y0', 'R4|33|4|0|R4|30|x7y3', 'R4|9|3|0|R4|28|x7y3']
