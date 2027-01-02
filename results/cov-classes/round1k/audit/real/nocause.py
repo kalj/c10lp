@@ -1,3 +1,4 @@
+# nocause.py v4 (2 Jan ~19:50; Kepler #84 comment 8313895304: cause "other" and an empty prediction are errors). v3's header:
 # nocause.py CHUNK RUN (2 Jan ~19:40, before any audit answer is read; Kepler on #84, point 2): for every PIP the judge (pjB8 a2776f3b) gave
 # "no answer" in this run, its cause from pjB8's own code, and a raw reading of the builds that route it. Causes (pjB8 lines 33/36):
 #   "in no build" (H = 0); "no control build" (C = 0, H > 0: the judge doesn't search); "too few honoured builds or controls" (H < 8 or C < 4,
@@ -26,9 +27,10 @@ for k in keys:
     if e["H"] == 0: cause = "in no build"
     elif e["C"] == 0: cause = "no control build"
     elif e["H"] < 8 or e["C"] < 4: cause = "too few honoured builds or controls"
-    else: cause = "other"
+    else: raise SystemExit(f"{k}: no answer with H {e['H']} >= 8 and C {e['C']} >= 4 and no far bit: a cause pjB8's code doesn't have")
     pb = []
     if k not in PRED: raise SystemExit(f"{k} absent from PRED")
+    if not PRED[k]["bits"]: raise SystemExit(f"{k}: an empty prediction")
     for f, L in PRED[k]["bits"]:
         g = G.cell_of(f, L)
         if not g: raise SystemExit(f"{k}: a predicted bit without a cell")

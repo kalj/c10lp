@@ -75,3 +75,15 @@ GO from Tycho at 18:48 (Karl approved the rule at 36d422f, this audit, and the r
   - compare84 --test, made-up inputs, all cases including the new ones, pass.
   - nocause.py on the ROUND's old chunk c1A (not audit data): its 11 no-answer PIPs found, all "too few honoured builds or controls", H equal to the judge's, 0 with a predicted bit clear.
   - The same with the made-up prediction shifted by one frame: 11 of 11 caught as clear. The test files were deleted.
+
+## v4: compare84.py (b79c9f39) and nocause.py (c86628f7), 19:50, before any answer is compared (Kepler on #84, comment 8313895304)
+- Why, per point:
+  1. "The judge found no bits" is listed, not a stop. If every predicted bit is set in every build that routes the PIP, there is no evidence against the prediction: the judge finds nothing because a control has the bit too, or there are too few builds. Such a run is "unanswered", listed with name, run, H and C. A run without an answer still stops the kind when a predicted bit is clear in a routing build.
+  2. An empty prediction is an error in both scripts. **Drawn PIPs with an empty prediction: 0 of 2,772** (1,640 have 2 bits, 1,132 have 1).
+  3. nocause's cause "other" is an error (pjB8's code has no such case).
+  4. The audit holding exactly the draw is an explicit error (check_draw), not an assert. A chunk named twice is refused.
+- Tests:
+  - compare84 --test adds all four points, and checks that a clear predicted bit still stops a "no bits" run. All pass.
+  - nocause v4 on the round's old chunk c1A gives the same result as v3. With a made-up empty prediction for one PIP it stops with "an empty prediction". The test files were deleted.
+- Also here, unchanged: extra84.py (ad400891, Tycho: a list, not counted, of no-answer runs where the judge saw near bits beyond the prediction) and chunkcmp.sh (runs nocause A/B, compare84 and extra84 after each chunk's "judged and hashed" line).
+- chunkcmp.sh was stopped at 19:49 (no comparison had run) and restarted after this push. These versions are fixed for the whole audit.
