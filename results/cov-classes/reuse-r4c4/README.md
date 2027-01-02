@@ -38,4 +38,25 @@ Run A: 1,820 builds in 3,634 s, peak RSS 8.3 GB. Run B (started 13:47 at the mem
 - Run agreement: 629 of 629 PIPs answered in both runs give the same bits (all 650 PIPs, learning and test).
 - Differences to explain: none.
 - Bound: per key, 0 of 129 keys with an error, below about 2.3% of keys at 95% (rule of three). Per PIP, 0 of 385 would give below about 0.8% only if the PIPs were independent.
-- Corpus check of the predictions (cconf2 1c59c868 and cconf3 01da54bf, as the round): queued at 15:08 behind a 24 GB memory gate, results to follow here.
+
+## Corpus check of the predictions (2 Jan 15:13-15:18)
+cconf3.py (01da54bf, only PIPs certified on master 1895d23 explain a box bit) and cconf2.py (1c59c868, any routed PIP's model bits explain), corpus index as the round, cwd c10lp-us978.
+- First try (cc.sh) failed at once in cconf3.py line 16: the scripts read the selection format of reuse-c4r4 ("keys" / "block_keys"). Second try (cc2.sh): the scripts unchanged, run on ccin/, copies of PRED, compare, A/B_local and SEL with the four groups merged under "keys" (130 keys; ccin/key/SEL.json sha256 9871ec4157f897bd).
+- Anchor: cconf.py places the predicted bits where PRED gives them (absolute), so checks (a) and (b) don't depend on the anchor. It uses v's anchor only for the shuffled control and for v2's class box when no certified PIP leads into v. On this selection the offset between v's anchor and the tile is the same at all positions of a key, and all 387 test PIPs with a prediction have a mux box, so neither applies.
+- 387 test PIPs with a prediction, each with at least 1 corpus build, all with a mux box.
+
+| | v3 (cconf3) | v2 (cconf2) |
+|---|---|---|
+| agree | 336 | 336 |
+| predicted bit off | 0 | 0 |
+| undecidable (a companion PIP into or out of v in every build) | 47 | 48 |
+| unexplained bit | 4 | 3 |
+
+- Controls (both versions): plant with one predicted bit removed, caught 57 of 57 (lower row) and 57 of 57 (higher row); wrong third bit added, (a) fails 374 of 374.
+- The 4 unexplained bits, each looked at (un4.py, un4b.py; local): every one of the 4 test PIPs has 1 corpus build, with 1 unexplained box bit in it. In every case that bit follows another PIP routed in the same build, in every corpus build that routes that PIP, almost none of which route the test PIP:
+  - R4_X10_Y21_N0_I17->C4_X10_Y22_N0_I0: set in 12 of 12 builds routing R4_X10_Y21_N0_I17->C4_X10_Y17_N0_I12 (same R4 wire, another C4; no model bits).
+  - R4_X26_Y14_N0_I6->C4_X25_Y15_N0_I5: set in 3 of 3 builds routing R4_X26_Y14_N0_I6->C4_X25_Y10_N0_I17 (same R4 wire, another C4; no model bits).
+  - R4_X21_Y22_N0_I13->C4_X20_Y18_N0_I21: set in 6 of 6 builds routing R4_X21_Y22_N0_I13->C4_X20_Y23_N0_I10 (same R4 wire, another C4; no model bits).
+  - R4_X13_Y20_N0_I17->C4_X14_Y21_N0_I0: set in 7,455 of 7,455 builds routing C4_X14_Y20_N0_I12->C4_X14_Y16_N0_I12, which has model bits but isn't certified on 1895d23 (so v3 can't use it; v2 calls this PIP undecidable).
+  - The probe measured all 4 equal to the prediction in both runs (at least 8 honoured builds and 4 controls each), without the extra bit.
+  - So the 4 are explained: 0 surviving cases. The first three show that an R4 wire's bits towards one C4 can fall inside the widened box of its neighbour C4 PIP, which v3 can't see while those PIPs have no model bits.
