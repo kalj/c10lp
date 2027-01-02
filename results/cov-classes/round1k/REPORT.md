@@ -29,3 +29,9 @@ Corpus checks all done 16:15:04 (cc.done). Scripts written before any v2 / v3 ou
 pool 15,880 -> key two positions 112 out -> hole 85 apart -> fewer than 2 corpus builds 508 -> no certified PIP into v 163 -> v3 not agree 296 (undecidable 292, unexplained 3, predicted off 1) -> COVERED 14,716 (stricter build count 14,620). With the hidden-bit verdicts in the records: 14,697 (hidden/README.md). v2 and v3 give the same COVERED (3 PIPs differ: undecidable in v2, unexplained in v3). The extra line 24064081 doesn't change it. Audit (one PIP per key): equal 298, class two positions 2.
 
 Not a table entry, not a certificate.
+
+## Anchor control with known-wrong predictions (Tycho 2 Jan ~16:30; shift.py 6b74da72, run 16:27-16:41)
+- A random 1,000 of group (b)'s 5,282 PIPs (seed 20270102; all 5,282 would have taken over an hour beside gapx B). Each got the shifted prediction the frozen rule would make: its class's answer at one learning position with another column distance (seed "PIP|20270102"), relative to that position's old anchor (v's tile), placed at the PIP's old anchor. All 1,000 differ from the tile prediction. Hashed before the check: ctrl/key/PRED.json eb1881eb41f70447, ctrl/sample.json 77de33a41dc2ea80.
+- cconf3.py 01da54bf unchanged on ctrl/ (824 s, 11.7 GB; cconf3.json efd89cc9be077e88). Pass rule, fixed before the run: of the PIPs where tile v3 said "agree" to the right prediction, v3 must reject at least 95% of the shifted ones.
+- Result: all 1,000 shifted: predicted bit off 965, no box 35 (the same 35 tile v3 has no box for), accepted 0. Of the 948 with tile v3 "agree": rejected 948 (100%, all "predicted bit off"), accepted 0. Passes.
+- So v3 tells the two anchors apart on these PIPs: a prediction placed with the wrong anchor has its bits off in the corpus builds, and the 95.6% agreement of group (b) under the tile anchor is evidence for it.
